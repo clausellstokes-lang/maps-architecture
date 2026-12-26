@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/tx/write-door.test.ts > the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts > every store into a column is the door's or an allowlisted one, and no allowlist entry is stale
+write-door guard: 595 files, 169 column stores; allowlisted by function: 
+packages/kernel/src/index/spatial.ts:204 [bulk] (attachIndex) p.indexHome.vertex.fill(-1)
+packages/kernel/src/index/spatial.ts:205 [bulk] (attachIndex) p.indexHome.edge.fill(-1)
+packages/kernel/src/index/spatial.ts:206 [bulk] (attachIndex) col.fill(-1)
+packages/layout/src/pipeline/runner.ts:379 [store] (run > batch) p.faces[lv.level].stage[f] = rank
+
+ ✓ |kernel| test/tx/write-door.test.ts (3 tests) 7171ms
+   ✓ the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts (2)
+     ✓ every store into a column is the door's or an allowlisted one, and no allowlist entry is stale 6714ms
+   ✓ the guard's mutants: a planted probe read through the same compiler host (1)
+     ✓ names every form — dotted, compound, ++, chained index, alias, destructured alias, for-of alias, bulk, subarray view, a column passed to a storing helper, replacement, and a store under a non-kernel package — and never a door call or a count 452ms
+stdout | test/tx/write-door.test.ts > the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts > every store into a column is the door's or an allowlisted one, and no allowlist entry is stale
+write-door guard: 595 files, 169 column stores; allowlisted by function: 
+packages/kernel/src/index/spatial.ts:204 [bulk] (attachIndex) p.indexHome.vertex.fill(-1)
+packages/kernel/src/index/spatial.ts:205 [bulk] (attachIndex) p.indexHome.edge.fill(-1)
+packages/kernel/src/index/spatial.ts:206 [bulk] (attachIndex) col.fill(-1)
+packages/layout/src/pipeline/runner.ts:379 [store] (run > batch) p.faces[lv.level].stage[f] = rank
+
+ ✓ |kernel-tiny| test/tx/write-door.test.ts (3 tests) 5681ms
+   ✓ the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts (2)
+     ✓ every store into a column is the door's or an allowlisted one, and no allowlist entry is stale 5226ms
+   ✓ the guard's mutants: a planted probe read through the same compiler host (1)
+     ✓ names every form — dotted, compound, ++, chained index, alias, destructured alias, for-of alias, bulk, subarray view, a column passed to a storing helper, replacement, and a store under a non-kernel package — and never a door call or a count 451ms
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  05:54:42
+   Duration  17.67s (tests 74%, transform 18%, import 7%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-37.json

@@ -1,0 +1,11 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/index/source.test.ts (2 tests) 120ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  05:53:35
+   Duration  385ms (tests 59%, setup 18%, transform 17%, import 4%, worker 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-17.json

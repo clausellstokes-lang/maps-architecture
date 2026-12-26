@@ -1,0 +1,11 @@
+17c17
+< import { setOwner, clearFiner, removeEdges, retypeEdges, tx } from '../../../src/tx/index.js';
+---
+> import { setOwner, clearFiner, removeEdges, retypeEdges, tx, type CommitRecord } from '../../../src/tx/index.js';
+45a46,48
+> /** Did the commit of a removal, a cut or a rekey move a vertex (its record's `moved`)? */
+> const seated = (r: Result & { ok: true }): boolean => ((r.value as { readonly record?: CommitRecord | null } | null)?.record?.moved.length ?? 0) > 0;
+> 
+138a142,143
+>           // A removal can seat a chain's own point on the edge it leaves, with its row (M0-a-06's round S15, C-0741): its place is another.
+>           if (seated(r)) restarted(p);

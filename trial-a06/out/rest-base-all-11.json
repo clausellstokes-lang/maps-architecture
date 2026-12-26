@@ -1,0 +1,23 @@
+{
+ "tree": "base",
+ "seed": 11,
+ "mode": "all",
+ "seqs": 2500,
+ "batches": 2500,
+ "refused": {},
+ "restored": 7919,
+ "r071": 255,
+ "r142": 0,
+ "worst": 1.4094051677474568,
+ "later": 11332,
+ "l071": 561,
+ "l142": 0,
+ "worstLater": 1.4094051677474568,
+ "digest": 0,
+ "probs": {},
+ "unequal": 0,
+ "hist": {},
+ "ex": [],
+ "rows": {},
+ "rowsText": []
+}

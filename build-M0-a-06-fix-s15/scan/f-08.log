@@ -1,0 +1,16 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/arr/bands/vertexcontact.test.ts (18 tests) 4996ms
+   ✓ J264 (C-0381): where the one overlay finds no route, kerb(F) is read in two steps — the edge spines’ kerb less the vertex-only spines’ parts (3)
+     ✓ B-FUZZ seed 1012 network 1855 (three chords converging on the frame corner, a square profile band up to 595 cm through F’s vertex): the one overlay refuses; the staged read commits, clear of the vertex-only band, within the edge spines’ kerb 2178ms
+     ✓ B-FUZZ seed 20261011 network 2182 (chords 0.29° apart from the frame corner, bands of 26 and 37 cm, thinner than the attraction): the one overlay refuses; the staged region is an attracted case (§3.7) — within an overlay’s move of the vertex-only band — and commits 885ms
+   ✓ C-0380 (2): the census’s two promises — a refused edge spines’ kerb stays refused; the reach test reads a profile band’s wider end (5)
+     ✓ B-FUZZ seed 20261011 draw 1525 face 1 (the edge spines’ kerb refused 'no route' once): read now, kerb(F) clear of the vertex-only band, corridorUnion commits 693ms
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  05:53:17
+   Duration  6.86s (tests 75%, transform 21%, import 3%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-08.json

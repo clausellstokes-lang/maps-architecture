@@ -1,0 +1,11 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/gate/no-elevation.test.ts (3 tests) 56ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  05:53:32
+   Duration  310ms (tests 39%, transform 27%, setup 27%, import 4%, worker 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-14.json

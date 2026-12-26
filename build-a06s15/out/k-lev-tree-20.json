@@ -1,0 +1,65 @@
+{
+ "tree": "tree",
+ "seed": 20,
+ "seqs": 2907,
+ "removals": 6825,
+ "seats": 511,
+ "refused": 25,
+ "twinRefused": {
+  "also L3": 14,
+  "also L2": 4,
+  "L2 alone refuses": 1
+ },
+ "parties": {
+  "one level": 16,
+  "vertex finer, on a coarser run": 8,
+  "edge finer, on a coarser run": 1
+ },
+ "differs": {
+  "L3 a seat not written": 26,
+  "L2 a seat not written": 31,
+  "L2 other": 2
+ },
+ "codes": {
+  "laying an L# batch wrote the L# index (insert of face # (L#)) outsi": 28,
+  "laying a chain vertex inside a finer face at (#, #) (kept content)": 1275,
+  "laying insert: no route from (#, #) to (#, #) keeps clearance (§#) ": 2,
+  "laying a chain vertex within attractCm of a finer edge at (#, #) (k": 109,
+  "laying a chain vertex within attractCm of a finer vertex at (#, #) ": 58,
+  "laying the chain would share a finer edge at (#, #)–(#, #) (kept co": 13,
+  "laying the chain would split a finer face at (#, #) (kept content)": 104,
+  "laying the chain comes within attractCm of a finer edge at (#, #)–(": 31,
+  "laying the chain would cross a finer edge at (#, #)–(#, #) (kept co": 31,
+  "laying the chain passes within attractCm of a finer vertex at (#, #": 8,
+  "laying empty": 2
+ },
+ "probs": {
+  "unequal as laid": 93
+ },
+ "left": 0,
+ "ex": [
+  "vertex finer, on a coarser run clearance: the vertex (2420, 2137) stands within minEdge of the edge (4000, 1307)–(2406, 2162) (§3.10) #123 x:0",
+  "vertex finer, on a coarser run clearance: the vertex (902, 1695) stands within minEdge of the edge (1561, 1618)–(878, 1674) (§3.10) #675 x:0,x:1",
+  "L2 differs #926 x:0,x:1,x:2",
+  "vertex finer, on a coarser run clearance: the vertex (2301, 1853) stands within minEdge of the edge (2273, 1870)–(4000, 2202) (§3.10) #1055 x:0",
+  "vertex finer, on a coarser run clearance: the vertex (1329, 2515) stands within minEdge of the edge (1305, 2499)–(1452, 2500) (§3.10) #1199 x:0,x:1",
+  "vertex finer, on a coarser run clearance: the vertex (2673, 2322) stands within minEdge of the edge (2727, 2342)–(1184, 2476) (§3.10) #1617 x:2",
+  "vertex finer, on a coarser run clearance: the vertex (3543, 1907) stands within minEdge of the edge (3632, 1924)–(3504, 1926) (§3.10) #1926 x:1",
+  "edge finer, on a coarser run clearance: the vertex (2316, 1756) stands within minEdge of the edge (1800, 1691)–(2336, 1779) (§3.10) #1965 x:0",
+  "vertex finer, on a coarser run clearance: the vertex (2391, 1609) stands within minEdge of the edge (1424, 1562)–(2409, 1634) (§3.10) #1981 x:2",
+  "vertex finer, on a coarser run clearance: the vertex (650, 2220) stands within minEdge of the edge (547, 2200)–(674, 2201) (§3.10) #2059 x:2,x:1,x:0",
+  "L2 differs #2481 x:3,x:1,x:2"
+ ],
+ "rows": {
+  "index-freshness: an L# batch wrote the L# index (insert of face # (L#)) outside its promotions and demotions": 44,
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 47
+ },
+ "rowsText": [
+  "index-freshness: an L3 batch wrote the L2 index (insert of face 2 (L2)) outside its promotions and demotions",
+  "index-freshness: an L4 batch wrote the L2 index (insert of face 2 (L2)) outside its promotions and demotions",
+  "index-freshness: an L4 batch wrote the L3 index (insert of face 2 (L3)) outside its promotions and demotions",
+  "clearance: the vertex (2138, 1320) stands within minEdge of the edge (1832, 1110)–(2186, 1364)",
+  "clearance: the vertex (2138, 1320) stands within minEdge of the edge (1832, 1110)–(2186, 1364)",
+  "clearance: the vertex (2420, 2137) stands within minEdge of the edge (4000, 1307)–(2406, 2162)"
+ ]
+}

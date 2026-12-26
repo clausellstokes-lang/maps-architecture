@@ -1,0 +1,6 @@
+[[[[0,2000],[4000,1961]],"A",1],[[[1720,1983],[1787,2069],[2126,2389]],"X",1],[[[1787,2069],[1616,2452]],"f",3]] [1787,1983] 0.423229883832646 clearance: the vertex (1787, 1983) stands within minEdge of the edge (4000, 1961)–(0, 2000) (§3.10) null []
+{
+ "refused clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#.#)": 738,
+ "warp stopped short, far": 729,
+ "warp stopped short, near": 23
+}

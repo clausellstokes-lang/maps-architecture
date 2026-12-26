@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-a06s15/base/plat
+
+
+ Test Files  2 passed (2)
+      Tests  2 passed (2)
+   Start at  07:38:36
+   Duration  24.59s (tests 89%, transform 9%, import 1%)
+

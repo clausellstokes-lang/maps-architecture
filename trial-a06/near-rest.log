@@ -1,0 +1,4 @@
+near rc=1: 68 of 68 files, 1920 tests passed, 3 failed, seed 717281942, strength 100
+  red: packages/kernel/test/faces/net.test.ts > LINE 1: the net holds what the arena holds on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit
+  red: packages/kernel/test/faces/net.test.ts > LINE 1: the net holds what the arena holds the same content in other slots is the same net
+  red: packages/kernel/test/faces/proveSubdivision.test.ts > clearance: a standing vertex beside a part of a split edge, joined to its end by an edge outside the sources or by none (Q284 (a)) the commit reads what the load split: a part, or an edge's end, beside a vertex outside the sources (line 5 (B))

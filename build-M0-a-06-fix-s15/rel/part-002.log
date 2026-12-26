@@ -1,0 +1,80 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+determinism determinism-spike: 4 seeds (city), 3 stages; verdict fail
+cross-host fail: node-x64-rosetta/off ran on native-x64, node-x64-rosetta/on ran on native-x64 DIFFERS
+in-process (0 seeds) vs null: not compared
+distinctness: 0 stream keys, 0 lineage hashes, collisions 0 / 0, entity lineages shared 0
+oracle: 0 batches, 0 mismatches; dilation 0 runs, 0 differ (0 clock reads); op order 0 runs, 0 differ (0 batches permuted)
+matching: 0 pairs, survive 0 succeed 0 tombstone 0 fresh 0; duplicate ids 0 (after the mint; 0 suffixed ~k), silent re-binds 0
+refused stages: 0 (the 0 in-process seeds only; 4 cross-host-only seeds compared, not counted); timings: 0 stamped (0 contended — reported, never a result)
+first difference: seed 3, stage scratch.planted (cross-host node-x64-rosetta/on (model))
+FAIL cross-host: 1 run(s) differ, 0 failed
+determinism: summary /tmp/plat-determinism-JNZnMA/summary.json
+determinism: full report /tmp/plat-determinism-JNZnMA/determinism-spike.json
+determinism: --seeds takes a count, a range a..b or a list of distinct u32 seeds; usage: corepack pnpm bench -- determinism [--seeds N | a..b | s,s,…] [--pairs N] [--checks N] [--size city|test] [--legs <leg,…>] [--workers off|on|both] [--jobs N] [--no-timing] [--idle-ms N] [--repeats N] [--entry <plat path> --stages <id,…>]
+determinism determinism-spike: 4 seeds (city), 3 stages; verdict pass
+cross-host pass: node-x64-rosetta/off ran on native-x64
+in-process (0 seeds) vs null: not compared
+distinctness: 0 stream keys, 0 lineage hashes, collisions 0 / 0, entity lineages shared 0
+oracle: 0 batches, 0 mismatches; dilation 0 runs, 0 differ (0 clock reads); op order 0 runs, 0 differ (0 batches permuted)
+matching: 0 pairs, survive 0 succeed 0 tombstone 0 fresh 0; duplicate ids 0 (after the mint; 0 suffixed ~k), silent re-binds 0
+refused stages: 0 (the 0 in-process seeds only; 4 cross-host-only seeds compared, not counted); timings: 0 stamped (0 contended — reported, never a result)
+determinism: full report /tmp/plat-determinism-JNZnMA/determinism-spike.json
+determinism determinism-spike: 4 seeds (city), 3 stages; verdict incomplete
+cross-host incomplete: node-arm64/off blocked, node-x64-rosetta/off ran on native-x64
+in-process (0 seeds) vs null: not compared
+distinctness: 0 stream keys, 0 lineage hashes, collisions 0 / 0, entity lineages shared 0
+oracle: 0 batches, 0 mismatches; dilation 0 runs, 0 differ (0 clock reads); op order 0 runs, 0 differ (0 batches permuted)
+matching: 0 pairs, survive 0 succeed 0 tombstone 0 fresh 0; duplicate ids 0 (after the mint; 0 suffixed ~k), silent re-binds 0
+refused stages: 0 (the 0 in-process seeds only; 4 cross-host-only seeds compared, not counted); timings: 0 stamped (0 contended — reported, never a result)
+determinism: full report /tmp/plat-determinism-JNZnMA/determinism-spike.json
+determinism: crosshost: the entry "nowhere/at-all.ts" does not exist under plat/
+ ✓ |bench| test/determinism/runner.test.ts (4 tests) 224069ms
+   ✓ the runner reproduces its own report (1)
+     ✓ byte for byte on a second run (seeded): the whole spike city — the fusion spike, the site spike and the records tree — at seed 4, its pairs and the check runs (hardening S1, check note 5; seed 4 since M0-c-04 S5, J712) 223138ms
+   ✓ the command (1)
+     ✓ writes the report and the summary it is asked for, and exits by the verdict (a planted table: fail, 1) 891ms
+ ✓ |bench| test/determinism/spike.test.ts (7 tests) 42326ms
+   ✓ an un-instrumented run (1)
+     ✓ is runBase: the same roots at every stage, the same root and report 17807ms
+   ✓ the oracle after every batch (2)
+     ✓ compares every committed batch and finds the maintained root equal to the recomputed one; the run is unchanged 6220ms
+     ✓ misses at the batch after which a vertex was moved behind the digest's back (a negative control) 5931ms
+   ✓ op order (3)
+     ✓ permutes every declared batch of two ops or more and gives the same roots at every stage 5321ms
+     ✓ is seen when a switch really changes a batch (an op dropped: a negative control) 1732ms
+     ✓ renumbers the arena's slots before S1, derives on the renumbered arena, and gives the same roots 5305ms
+ ✓ |bench| test/determinism/stages.test.ts (5 tests) 17227ms
+   ✓ a seed through the table (2)
+     ✓ gives each stage the run's own digest there, derives each spike once, and leaves the switches to the carry 17218ms
+ ✓ |bench| test/fusion/derive.test.ts (12 tests) 43932ms
+   ✓ both runs (9)
+     ✓ the restart guard counts a registered stage the order never ran 5570ms
+ ✓ |bench| test/fusion/drift.test.ts (27 tests) 136595ms
+   ✓ S8 ≡ S9 on the river fixture (N-59’s routed finding; C-0437 (3), (4)) (2)
+     ✓ base river seeds 2 and 4 (900 ha, 30 ha walled): no block beyond the bound — S9’s block read where L2 holds no record (the L1 face itself) and its faces’ pinched holes loop by loop 118669ms
+     ✓ flat fusion seed 5 (test size): a split child whose kerb falls in two parts holds a seed in each; the record’s counts are its blocks’ (C-0439 (3), C-0570) 16985ms
+ ✓ |bench| test/fusion-ng/entry.test.ts (8 tests) 91ms
+ ✓ |bench| test/fusion-ng/gate.test.ts (3 tests) 39345ms
+   ✓ the gate re-run through M0-c-06's entry (3)
+     ✓ seed 1, both runs, the test size: M0-c-06's report shape as its entry wrote it, its bars, the tables loaded, nothing refused; M0-c-06's summary untouched (N-03) 39329ms
+ ✓ |bench| test/fusion-ng/phase-a.test.ts (3 tests) 25588ms
+   ✓ phase a on the fixture (seed 1, the test size) (3)
+     ✓ the seed's doc: every working block of S8 with its district, band, depth class and interior; the wall; the junction row equal to M0-c-06's measure 25429ms
+ ✓ |bench| test/fusion-ng/phase-b.test.ts (6 tests) 6867ms
+   ✓ phase b: S8 on synthetic hood outlines (5)
+     ✓ each hood runs as one district through S1 + S8: its blocks, its lanes, the outline as the arena holds it with every lane junction on it 3732ms
+     ✓ a recalibrated cut table reaches S8 in the real hood stage (S8Input.tables.cut, C-0442 (6)): the shipped table given explicitly changes nothing, settings.flattenM 30 changes the hood's lanes and blocks 3063ms
+ ✓ |bench| test/fusion-ng/planted.test.ts (4 tests) 855ms
+   ✓ a hood S8 refuses (the M0-c-07 notes' row 3) (1)
+     ✓ the real hood run records S8's refusal; the run clause fails, the hood is left out of the statistics, the census classes it LAWFUL / MAKE-IT-SUCCEED with its seed 824ms
+ ✓ |bench| test/fusion-ng/tables.test.ts (8 tests) 100ms
+ ✓ |bench| test/fusion-ng/verdicts.test.ts (10 tests) 63ms
+
+ Test Files  12 passed (12)
+      Tests  97 passed (97)
+   Start at  05:55:02
+   Duration  554.76s (tests 97%, import 2%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/rel/part-002.json

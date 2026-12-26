@@ -1,0 +1,11 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/geom/common.test.ts (3 tests) 42ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  05:53:34
+   Duration  504ms (transform 66%, tests 13%, setup 12%, import 8%, worker 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-15.json

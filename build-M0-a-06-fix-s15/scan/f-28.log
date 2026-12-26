@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/rng/no-string.test.ts (7 tests) 732ms
+   ✓ the mixer: no string reaches it (§6.1, §14) (5)
+     ✓ compiles cleanly for the checker that reads it 337ms
+     ✓ finds a planted string in a mixer-shaped source (the scan can fail) 368ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  05:54:06
+   Duration  1.91s (import 43%, tests 42%, transform 13%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-28.json

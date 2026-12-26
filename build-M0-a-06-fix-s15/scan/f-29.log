@@ -1,0 +1,11 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/rng/registry.test.ts (24 tests) 109ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  05:54:08
+   Duration  461ms (transform 43%, tests 37%, setup 13%, import 6%, worker 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-29.json

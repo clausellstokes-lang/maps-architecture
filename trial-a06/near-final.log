@@ -1,0 +1,3 @@
+near rc=1: 38 of 38 files, 1551 tests passed, 2 failed, seed 689791708, strength full
+  red: packages/kernel/test/tx/source.test.ts > src/tx: every tie-break reads a canonical key, never a slot the folder holds the item's modules
+  red: packages/kernel/test/tx/source.test.ts > src/tx: every tie-break reads a canonical key, never a slot the folder holds the item's modules

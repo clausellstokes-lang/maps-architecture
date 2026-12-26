@@ -1,0 +1,199 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/judge-towns.test.ts > every judgement of twelve towns is its original to the bit > all five asked
+plan-first, the judge on towns: {"interiorOf":1674,"judgeCut":2684,"shortSide":3328,"needleSuspected":3322,"poleOf":200}
+
+ ✓ |bench| test/plan-first/judge-towns.test.ts (13 tests) 39298ms
+   ✓ every judgement of twelve towns is its original to the bit (13)
+     ✓ fusion 1 4704ms
+     ✓ fusion 2 3186ms
+     ✓ fusion 3 2918ms
+     ✓ fusion 4 3088ms
+     ✓ fusion 5 3065ms
+     ✓ fusion 6 2747ms
+     ✓ integrated 1 3311ms
+     ✓ integrated 2 2958ms
+     ✓ integrated 3 3320ms
+     ✓ integrated 4 3407ms
+     ✓ integrated 5 3273ms
+     ✓ integrated 6 3309ms
+stdout | test/plan-first/judge.test.ts > each judgement on a stress face is its original to the bit > curved
+plan-first, the judge, curved: 1667 faces, {"split":2210,"crossing":310,"suspected":902,"width":527,"contact":226,"angle":61}
+
+stdout | test/plan-first/judge.test.ts > each judgement on a stress face is its original to the bit > round-joined
+plan-first, the judge, round-joined: 1667 faces, {"split":1807,"width":920,"suspected":1120,"contact":479,"angle":56,"crossing":72}
+
+stdout | test/plan-first/judge.test.ts > each judgement on a stress face is its original to the bit > triangular
+plan-first, the judge, triangular: 1667 faces, {"split":1745,"crossing":649,"suspected":1214,"width":675,"contact":197,"angle":68}
+
+stdout | test/plan-first/judge.test.ts > each judgement on a stress face is its original to the bit > C-shaped
+plan-first, the judge, C-shaped: 1667 faces, {"crossing":2055,"suspected":2084,"width":264,"split":728,"contact":225,"angle":62}
+
+stdout | test/plan-first/judge.test.ts > each judgement on a stress face is its original to the bit > holed
+plan-first, the judge, holed: 1667 faces, {"split":362,"width":124,"suspected":1922,"slit":599,"crossing":1957,"contact":99,"holes":180,"angle":13}
+
+stdout | test/plan-first/judge.test.ts > each judgement on a stress face is its original to the bit > concave
+plan-first, the judge, concave: 1667 faces, {"split":2031,"suspected":1133,"width":605,"angle":132,"crossing":528,"contact":38}
+
+ ✓ |bench| test/plan-first/judge.test.ts (6 tests) 20195ms
+   ✓ each judgement on a stress face is its original to the bit (6)
+     ✓ curved 1458ms
+     ✓ round-joined 729ms
+     ✓ triangular 456ms
+     ✓ C-shaped 16534ms
+     ✓ holed 546ms
+     ✓ concave 465ms
+stdout | test/plan-first/ladder-faces-calls.test.ts > stress faces, the kernel calls limited: the plan is the arena ladder's > none of it empty
+plan-first, the ladder, 50 faces a kind, cut.kernelCalls 6: {"districts":300,"refused":0,"blocks":1149,"lanes":889,"slits":12,"portals":0,"crossings":0,"courts":10,"stopped":102,"holed":50,"spines":28,"tries":1533,"live":4114,"why":{"E_NOT_TWO_CROSSINGS":1,"angle":1,"contact":34,"floor":1,"holes":1,"kerb-arrival":140,"landing":11,"needle":8,"none":125,"slit":3,"width":317,"work_cut":102}}
+
+ ✓ |bench| test/plan-first/ladder-faces-calls.test.ts (7 tests) 16759ms
+   ✓ stress faces, the kernel calls limited: the plan is the arena ladder's (7)
+     ✓ curved 4120ms
+     ✓ round-joined 2872ms
+     ✓ triangular 1382ms
+     ✓ C-shaped 3850ms
+     ✓ holed 2470ms
+     ✓ concave 2059ms
+stdout | test/plan-first/ladder-faces-candidates.test.ts > stress faces, the candidates limited: the plan is the arena ladder's > none of it empty
+plan-first, the ladder, 50 faces a kind, cut.candidates 9: {"districts":300,"refused":0,"blocks":1203,"lanes":957,"slits":12,"portals":0,"crossings":0,"courts":8,"stopped":107,"holed":50,"spines":42,"tries":1591,"live":4372,"why":{"E_NOT_TWO_CROSSINGS":1,"angle":1,"contact":34,"floor":1,"holes":1,"kerb-arrival":137,"landing":10,"needle":8,"none":125,"slit":2,"width":309,"work_cut":106}}
+
+ ✓ |bench| test/plan-first/ladder-faces-candidates.test.ts (7 tests) 18093ms
+   ✓ stress faces, the candidates limited: the plan is the arena ladder's (7)
+     ✓ curved 4219ms
+     ✓ round-joined 3092ms
+     ✓ triangular 1487ms
+     ✓ C-shaped 4373ms
+     ✓ holed 2646ms
+     ✓ concave 2270ms
+stdout | test/plan-first/ladder-faces-depth.test.ts > stress faces, the depth of the recursion limited: the plan is the arena ladder's > none of it empty
+plan-first, the ladder, 50 faces a kind, cut.recursionDepth 2: {"districts":300,"refused":0,"blocks":800,"lanes":595,"slits":11,"portals":0,"crossings":0,"courts":5,"stopped":158,"holed":50,"spines":84,"tries":996,"live":2883,"why":{"angle":2,"contact":19,"holes":1,"kerb-arrival":201,"landing":11,"needle":9,"slit":2,"width":136}}
+
+ ✓ |bench| test/plan-first/ladder-faces-depth.test.ts (7 tests) 13426ms
+   ✓ stress faces, the depth of the recursion limited: the plan is the arena ladder's (7)
+     ✓ curved 3276ms
+     ✓ round-joined 2121ms
+     ✓ triangular 1162ms
+     ✓ C-shaped 3549ms
+     ✓ holed 2033ms
+     ✓ concave 1263ms
+stdout | test/plan-first/ladder-faces.test.ts > stress faces: the plan is the arena ladder's > none of it empty
+plan-first, the ladder, 50 faces a kind: {"districts":300,"refused":0,"blocks":3418,"lanes":3418,"slits":27,"portals":0,"crossings":0,"courts":16,"stopped":0,"holed":50,"spines":273,"tries":5113,"live":13955,"why":{"E_NOT_TWO_CROSSINGS":5,"angle":5,"contact":110,"floor":3,"holes":1,"kerb-arrival":307,"landing":21,"needle":22,"slit":3,"width":1179}}
+
+ ✓ |bench| test/plan-first/ladder-faces.test.ts (7 tests) 49905ms
+   ✓ stress faces: the plan is the arena ladder's (7)
+     ✓ curved 10451ms
+     ✓ round-joined 10253ms
+     ✓ triangular 2830ms
+     ✓ C-shaped 8466ms
+     ✓ holed 8322ms
+     ✓ concave 9577ms
+stdout | test/plan-first/ladder-fusion-river.test.ts > fusion, with a river: the plan is the arena ladder's town > none of it empty
+plan-first, the ladder, fusion river: {"districts":227,"refused":0,"blocks":1631,"lanes":1537,"slits":0,"portals":0,"crossings":0,"courts":7,"stopped":0,"holed":0,"spines":133,"tries":2486,"live":6458,"why":{"E_NOT_TWO_CROSSINGS":3,"contact":71,"kerb-arrival":292,"landing":75,"needle":7,"width":466}}
+
+ ✓ |bench| test/plan-first/ladder-fusion-river.test.ts (13 tests) 390574ms
+   ✓ fusion, with a river: the plan is the arena ladder's town (13)
+     ✓ seed 1 35801ms
+     ✓ seed 2 47337ms
+     ✓ seed 3 46829ms
+     ✓ seed 4 36878ms
+     ✓ seed 5 26037ms
+     ✓ seed 6 34552ms
+     ✓ seed 7 36650ms
+     ✓ seed 8 25550ms
+     ✓ seed 9 10592ms
+     ✓ seed 10 34009ms
+     ✓ seed 11 36190ms
+     ✓ seed 12 20136ms
+stdout | test/plan-first/ladder-fusion.test.ts > fusion: the plan is the arena ladder's town > none of it empty
+plan-first, the ladder, fusion: {"districts":94,"refused":0,"blocks":1337,"lanes":1356,"slits":0,"portals":0,"crossings":0,"courts":6,"stopped":0,"holed":0,"spines":113,"tries":2052,"live":5489,"why":{"E_NOT_TWO_CROSSINGS":5,"angle":13,"contact":36,"kerb-arrival":222,"landing":46,"needle":4,"width":343}}
+
+ ✓ |bench| test/plan-first/ladder-fusion.test.ts (13 tests) 83850ms
+   ✓ fusion: the plan is the arena ladder's town (13)
+     ✓ seed 1 10356ms
+     ✓ seed 2 7703ms
+     ✓ seed 3 7479ms
+     ✓ seed 4 7394ms
+     ✓ seed 5 7105ms
+     ✓ seed 6 6433ms
+     ✓ seed 7 6490ms
+     ✓ seed 8 5856ms
+     ✓ seed 9 5748ms
+     ✓ seed 10 6333ms
+     ✓ seed 11 6555ms
+     ✓ seed 12 6389ms
+stdout | test/plan-first/ladder-integrated-river.test.ts > integrated, with a river: the plan is the arena ladder's town > none of it empty
+plan-first, the ladder, integrated river: {"districts":96,"refused":0,"blocks":2147,"lanes":1993,"slits":0,"portals":317,"crossings":0,"courts":31,"stopped":0,"holed":0,"spines":64,"tries":3522,"live":8428,"why":{"E_NOT_TWO_CROSSINGS":5,"angle":9,"contact":78,"crossing":2,"kerb-arrival":479,"landing":75,"needle":11,"none":15,"width":691}}
+
+ ✓ |bench| test/plan-first/ladder-integrated-river.test.ts (13 tests) 416309ms
+   ✓ integrated, with a river: the plan is the arena ladder's town (13)
+     ✓ seed 1 37155ms
+     ✓ seed 2 49417ms
+     ✓ seed 3 47665ms
+     ✓ seed 4 37849ms
+     ✓ seed 5 27684ms
+     ✓ seed 6 35667ms
+     ✓ seed 7 36073ms
+     ✓ seed 8 28664ms
+     ✓ seed 9 11913ms
+     ✓ seed 10 36615ms
+     ✓ seed 11 41740ms
+     ✓ seed 12 25859ms
+stdout | test/plan-first/ladder-integrated.test.ts > integrated: the plan is the arena ladder's town > none of it empty
+plan-first, the ladder, integrated: {"districts":96,"refused":0,"blocks":2083,"lanes":2004,"slits":0,"portals":364,"crossings":0,"courts":19,"stopped":0,"holed":0,"spines":69,"tries":3603,"live":8450,"why":{"E_NOT_TWO_CROSSINGS":2,"angle":10,"contact":149,"kerb-arrival":544,"landing":41,"needle":14,"none":6,"width":648}}
+
+ ✓ |bench| test/plan-first/ladder-integrated.test.ts (13 tests) 100205ms
+   ✓ integrated: the plan is the arena ladder's town (13)
+     ✓ seed 1 10442ms
+     ✓ seed 2 8078ms
+     ✓ seed 3 8989ms
+     ✓ seed 4 8772ms
+     ✓ seed 5 8280ms
+     ✓ seed 6 7586ms
+     ✓ seed 7 9610ms
+     ✓ seed 8 7187ms
+     ✓ seed 9 6972ms
+     ✓ seed 10 7726ms
+     ✓ seed 11 8074ms
+     ✓ seed 12 8479ms
+stdout | test/plan-first/switched.test.ts > twelve towns with every switch on, in groups > none of it empty
+plan-first, switched: {"towns":12,"groups":6,"late":80,"pieces":1892,"halves":420,"spines":210}
+
+ ✓ |bench| test/plan-first/switched.test.ts (13 tests) 219739ms
+   ✓ twelve towns with every switch on, in groups (13)
+     ✓ fusion 1 10843ms
+     ✓ fusion 2 7385ms
+     ✓ fusion 3 43315ms
+     ✓ fusion 4 5393ms
+     ✓ fusion 5 5397ms
+     ✓ fusion 6 33095ms
+     ✓ integrated 1 13579ms
+     ✓ integrated 2 11884ms
+     ✓ integrated 3 44069ms
+     ✓ integrated 4 6556ms
+     ✓ integrated 5 6211ms
+     ✓ integrated 6 32005ms
+stdout | test/plan-first/town-fusion-river.test.ts > fusion, with a river: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first fusion river: {"districts":227,"replayed":227,"faces":1978,"lines":2866,"farLines":398,"ends":5732,"junctionEnds":4973,"levelZeroEnds":21,"levelZeroWays":0,"seams":0,"twoSeamLines":0,"portals":0,"runs":2866,"runPortals":0,"bounding":0,"seamAt":0,"seamByFarSide":0,"junctionRows":4066,"cuts":1529,"refusedBoth":1,"takenOut":4,"lanes":1524,"slits":0,"lanePortals":0,"crossroads":0,"sequences":3632,"sequenceCuts":20814,"sequenceArms":5186}; stopped []
+
+ ✓ |bench| test/plan-first/town-fusion-river.test.ts (13 tests) 344396ms
+   ✓ fusion, with a river: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 33666ms
+     ✓ seed 2 36700ms
+     ✓ seed 3 34869ms
+     ✓ seed 4 30712ms
+     ✓ seed 5 23915ms
+     ✓ seed 6 32863ms
+     ✓ seed 7 30845ms
+     ✓ seed 8 25674ms
+     ✓ seed 9 19234ms
+     ✓ seed 10 27346ms
+     ✓ seed 11 28572ms
+     ✓ seed 12 19989ms
+
+ Test Files  12 passed (12)
+      Tests  125 passed (125)
+   Start at  05:59:01
+   Duration  1730.07s (tests 99%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/rel/part-004.json

@@ -1,0 +1,38 @@
+{
+ "tree": "trial-wt",
+ "seed": 3,
+ "seqs": 1841,
+ "stood": 5261,
+ "removals": 8259,
+ "refusedSeq": 4,
+ "codes": {
+  "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 4
+ },
+ "kinds": {
+  "v finer, e=batch": 1,
+  "v finer, e finer, foot at an end, d<23.5, one level": 2,
+  "v finer, e=batch, d<23.5": 1
+ },
+ "digest": 0,
+ "probs": {},
+ "ex": [
+  "[697,0,{\"bl\":1,\"vl\":2,\"el\":1,\"d\":24.32,\"end\":348.2,\"deg\":2,\"steiner\":false,\"v\":[2452,2486],\"e\":[1687,2039,2769,2632]}]",
+  "[740,0,{\"bl\":2,\"vl\":4,\"el\":4,\"d\":15.34,\"end\":23.6,\"deg\":1,\"steiner\":false,\"v\":[2178,2162],\"e\":[2186,2135,1906,2374]}]",
+  "[911,0,{\"bl\":2,\"vl\":3,\"el\":2,\"d\":23.16,\"end\":877.2,\"deg\":1,\"steiner\":false,\"v\":[941,2812],\"e\":[2352,1836,200,3282]}]",
+  "[1751,0,{\"bl\":2,\"vl\":4,\"el\":4,\"d\":16.06,\"end\":25.4,\"deg\":1,\"steiner\":false,\"v\":[980,1508],\"e\":[979,1478,754,1861]}]"
+ ],
+ "maxStanding": 1.3660415438775226,
+ "moved": 73,
+ "endUnequal": 0,
+ "seatSeq": 73,
+ "rows": {
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 5
+ },
+ "rowsText": [
+  "clearance: the vertex (2452, 2486) stands within minEdge of the edge (1687, 2039)–(2769, 2632)",
+  "clearance: the vertex (2178, 2162) stands within minEdge of the edge (2186, 2135)–(1906, 2374)",
+  "clearance: the vertex (2178, 2162) stands within minEdge of the edge (2186, 2135)–(2388, 2454)",
+  "clearance: the vertex (941, 2812) stands within minEdge of the edge (2352, 1836)–(200, 3282)",
+  "clearance: the vertex (980, 1508) stands within minEdge of the edge (979, 1478)–(754, 1861)"
+ ]
+}

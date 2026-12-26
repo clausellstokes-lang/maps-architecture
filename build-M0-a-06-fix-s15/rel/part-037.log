@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |site| test/hydro/strategy.test.ts (9 tests) 569ms
+   ✓ baseRivers.rivers(bp, terrain, water, ctx, k) (§4.12) (8)
+     ✓ two runs of one blueprint and seed are byte-identical; the water and the terrain arrays alike 422ms
+ ✓ |site| test/hydro/surface.test.ts (7 tests) 811ms
+   ✓ the river's surface (§4.2 S1 (3); C-0175 (1)) (7)
+     ✓ outlets are the open border; walls are never admitted; levels within the cap of the height; parents lead down to an outlet 758ms
+ ✓ |site| test/scaffold/smoke.test.ts (3 tests) 12ms
+ ✓ |site| test/terrain/primitives.test.ts (11 tests) 233ms
+ ✓ |site| test/terrain/range.test.ts (8 tests) 2342ms
+   ✓ the one door (the checker's source facts) (2)
+     ✓ no source of @plat/site writes an Int32Array's cells but range.ts (a type-checked scan) 2217ms
+ ✓ |site| test/terrain/raster.test.ts (10 tests) 341ms
+ ✓ |site| test/terrain/relief-bar.test.ts (3 tests) 795ms
+   ✓ §13.1 / §16 M0 (e): the relief fixtures (the exit bar) (3)
+     ✓ the same bar at TOWN and METROPOLIS: the 3 000 m fixture stores unclamped, the 40 000 m one clamps and counts 354ms
+ ✓ |site| test/terrain/resources.test.ts (17 tests) 435ms
+ ✓ |site| test/terrain/sampler.test.ts (7 tests) 189ms
+ ✓ |site| test/terrain/strategy.test.ts (13 tests) 2038ms
+   ✓ baseTerrain.terrain(bp, ctx, k) (§4.12) (8)
+     ✓ two runs of one blueprint and seed are byte-identical; another seed gives another terrain 1215ms
+   ✓ S1 (1)'s heightfield mechanism (§4.2 S1 (1)) (5)
+     ✓ adds the fine octave inside the frame (the built extent at S1) only: the margin is the coarse grid's bilinear refinement 405ms
+ ✓ |site| test/water/crossings.test.ts (12 tests) 87ms
+ ✓ |site| test/water/exit-bar.test.ts (2 tests) 77912ms
+   ✓ the exit bar: S1's L0 batch on 100 river seeds (§4.2 S1 (5), (8), (9); §16 M0 (e)) (2)
+     ✓ 100 seeds on the CITY rung (100 ha frame): every commit holds every hard invariant, every deck_end resolves, sites ≥ 40 m apart, every deck within ±10° of the averaged flow's normal 19253ms
+     ✓ three full CITY frames, among them a ring the fast path refuses (the kernel's buffer takes it): the same checks 58656ms
+
+ Test Files  12 passed (12)
+      Tests  102 passed (102)
+   Start at  07:11:31
+   Duration  95.20s (tests 92%, import 5%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/rel/part-037.json

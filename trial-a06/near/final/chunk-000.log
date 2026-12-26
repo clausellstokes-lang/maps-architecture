@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/trial-wt/plat
+
+ ✓ |kernel| test/invariants/fuzz.test.ts (24 tests) 3966ms
+   ✓ B-FUZZ: the suite on every batch of the fuzz runs (20)
+     ✓ seed 1: no batch the oracles accept is refused by the suite; every arena passes the CI sweep 305ms
+     ✓ seed 6: no batch the oracles accept is refused by the suite; every arena passes the CI sweep 425ms
+     ✓ seed 10: no batch the oracles accept is refused by the suite; every arena passes the CI sweep 431ms
+   ✓ §13.2 cost model: a count that grows with the arena fails (2)
+     ✓ an L2 lane inside the corner block, then its removal: the same checked counts at k = 4, 8, 12, 16 (an interior block in each) 416ms
+   ✓ B-FUZZ: the suite on warp steps (M0-a-13's moves), the held set and the moved vertices as its context (1)
+     ✓ 100 warp cases over random arrangements: no valid step refused by the suite; every arena passes the CI sweep 948ms
+ ✓ |kernel| test/invariants/fixtures.test.ts (147 tests) 1388ms
+ ✓ |kernel| test/tx/chains.test.ts (4 tests) 775ms
+   ✓ T-tx-new-1: runsOfPairs ≡ edgeRuns ≡ the transaction's walk (C-0146 (5)) (4)
+     ✓ property: any pair subset of a pool arena (repeats and listing order aside) gives one answer from the three 713ms
+ ✓ |kernel| test/tx/clauses.test.ts (16 tests) 218ms
+ ✓ |kernel| test/invariants/debug.test.ts (7 tests) 213ms
+ ✓ |kernel| test/invariants/expect.test.ts (10 tests) 162ms
+ ✓ |kernel-tiny| test/tx/chains.test.ts (4 tests) 753ms
+   ✓ T-tx-new-1: runsOfPairs ≡ edgeRuns ≡ the transaction's walk (C-0146 (5)) (4)
+     ✓ property: any pair subset of a pool arena (repeats and listing order aside) gives one answer from the three 662ms
+ ✓ |kernel-tiny| test/tx/clauses.test.ts (16 tests) 224ms
+
+ Test Files  8 passed (8)
+      Tests  228 passed (228)
+   Start at  02:58:51
+   Duration  16.11s (tests 52%, import 23%, transform 22%, setup 2%)
+
+    Isolate  8 workers spawned · ~141ms startup each (spawn + environment, per file)
+             at least ~986ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/trial-a06/near/final/chunk-000.json

@@ -1,0 +1,11 @@
+64 64 a row the vertex carries doubled differs in 0
+68 68 the strangers before the restored differs in 0
+77 EXIT at Module.outgoing (/home/user/maps-scratch/waves/build-a06s15/light/77/plat/packages/kernel/src/arena/walk.ts:50:3)
+    at parties (/home/user/maps-scratch/waves/build-a06s15/probe/lib.mts:21:764)
+    at <anonymous> (/home/user/maps-scratch/waves/build-a06s15/probe/lev.mts:22:45)
+
+Node.js v24.12.0
+
+83 83 the bend not asked where the edge goes through a vertex differs in 0
+87 87 a vertex between the edge and its parts differs in 0
+88 88 a vertex across the edge differs in 0

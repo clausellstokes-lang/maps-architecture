@@ -1,0 +1,115 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/arr/booleans-buffers/second-try.test.ts (11 tests) 2845ms
+   ✓ the overlay first: a region it gives is its own, and the engine is never called (2)
+     ✓ booleans, buffer, offsetFace and insetRing on inputs the overlay commits 411ms
+   ✓ Q222: S6’s overlay at relief-60 seed 183 (1)
+     ✓ the overlay refuses for want of a route; booleans commits, its ring 50 m from the boundary at every vertex 2108ms
+ ✓ |kernel| test/arr/bands/switch-prod.test.ts (2 tests) 211ms
+ ✓ |kernel| test/arr/bands/thin.test.ts (9 tests) 58ms
+ ✓ |kernel| test/arr/bands/tileRings.test.ts (7 tests) 1615ms
+   ✓ tileRings (§3.4 the seed clip) (7)
+     ✓ random rectangles: each ring’s pieces are it less every earlier ring, exactly; the pieces never overlap 1477ms
+ ✓ |kernel| test/arr/bands/vertexcontact.test.ts (18 tests) 4846ms
+   ✓ J264 (C-0381): where the one overlay finds no route, kerb(F) is read in two steps — the edge spines’ kerb less the vertex-only spines’ parts (3)
+     ✓ B-FUZZ seed 1012 network 1855 (three chords converging on the frame corner, a square profile band up to 595 cm through F’s vertex): the one overlay refuses; the staged read commits, clear of the vertex-only band, within the edge spines’ kerb 2085ms
+     ✓ B-FUZZ seed 20261011 network 2182 (chords 0.29° apart from the frame corner, bands of 26 and 37 cm, thinner than the attraction): the one overlay refuses; the staged region is an attracted case (§3.7) — within an overlay’s move of the vertex-only band — and commits 877ms
+   ✓ C-0380 (2): the census’s two promises — a refused edge spines’ kerb stays refused; the reach test reads a profile band’s wider end (5)
+     ✓ B-FUZZ seed 20261011 draw 1525 face 1 (the edge spines’ kerb refused 'no route' once): read now, kerb(F) clear of the vertex-only band, corridorUnion commits 616ms
+stdout | test/arr/bands/widthstep.test.ts > N-52 (2): a junction’s corridor_split stays within its reach; a width step between near-collinear spines is straight-through > §13.2 at a width step swept over 0.01°–20° (both turns, both width orders): every split within reach, S8’s working block ≡ S9’s block
+width-step sweep: 93 cases, 54 left turns, wedges at ["dy 1608, hw 163 → 300","dy 1608, hw 300 → 163","dy 2183, hw 163 → 300","dy 2183, hw 300 → 163"]
+
+ ✓ |kernel| test/arr/bands/widthstep.test.ts (10 tests) 6653ms
+   ✓ N-52 (2): a junction’s corridor_split stays within its reach; a width step between near-collinear spines is straight-through (4)
+     ✓ §13.2 at a width step swept over 0.01°–20° (both turns, both width orders): every split within reach, S8’s working block ≡ S9’s block 4077ms
+   ✓ each target of a junction pinned (checks/M0-a-09-s1.md lines 1–3; C-0277 (2)–(4), C-0281) (5)
+     ✓ a near-straight width step of nearly equal half-widths (1°–4°, both turns): the two-point split at J, no wedge — meet’s near-parallel tolerance 1799ms
+ ✓ |kernel| test/arr/booleans-buffers/booleans.test.ts (30 tests) 4208ms
+   ✓ a property over random rectangles (inclusion–exclusion within the split tolerance of §3.7) (1)
+     ✓ area(A ∪ B) + area(A ∩ B) = area(A) + area(B), and xor = union − intersection 3724ms
+ ❯ |kernel| test/arr/booleans-buffers/buffer.test.ts (28 tests | 1 failed) 5835ms
+   ✓ buffer: strips and ends on one straight segment (4)
+     ✓ a flat end stops the strip at its end point: the exact rectangle 36ms
+     ✓ a square end extends the strip by the half-width beyond its end point 17ms
+     ✓ a round end is a fan of chords on the circle (every vertex within the half-width, none beyond it by more than the snap) 32ms
+     ✓ reports no move warning: nothing moved beyond the hot pixel (an unattracted case of §3.7) 11ms
+   ✓ the round chords: the sagitta rule (§3.7) (3)
+     ✓ ≈ 27 chords per full circle at a 3 m radius (27 or 28, the ceiling of 2π ÷ 2·acos(1 − 2 ÷ 300)) 0ms
+     ✓ every step keeps a sagitta of at most 2 cm, and one step fewer would not 1ms
+     ✓ a round end of 3 m takes half a circle of chords: 13–15 arc vertices beyond the end point 21ms
+   ✓ buffer: joins (§3.7; §13.1 further limits) (9)
+     ✓ a miter join extends the two outer edges to their meeting point 21ms
+     ✓ a square join cuts the corner square at the half-width from the vertex 10ms
+     ✓ a round join keeps every vertex within the half-width of the chain 7ms
+     ✓ the miter limit: a sharp turn is cut square at twice the half-width from the vertex 21ms
+     ✓ a miter within the limit (a right angle: √2 · w < 2 w) is not cut 9ms
+     ✓ a reversal (a 180° turn) joins ahead of the vertex under every join kind 32ms
+     ✓ the miter limit on both sides of its bound: a 110° turn keeps its miter point (w ÷ cos 55° ≈ 1.74 w), a 125° turn is cut at 2 w 18ms
+     ✓ with per-point half-widths a join uses its vertex’s own half-width (C-0196 (2)) 8ms
+     ✓ a straight-on vertex has no join: the strip is the one rectangle 4ms
+   ✓ buffer: half-widths (4)
+     ✓ per-point half-widths make each segment a trapezoid (§3.7: sampled at each end) 6ms
+     ✓ one half-width per input point of every chain, in order 11ms
+     ✓ a list of another length, a negative or a non-finite half-width is the caller’s error 1ms
+     ✓ a coordinate off the lattice is E_OUT_OF_RANGE 1ms
+   ✓ buffer: the empty result (§3.11) (2)
+     ✓ no chain, a zero half-width and a chain of one distinct point are E_DEGENERATE empty 0ms
+     ✓ a part the first union level would leave alone still passes the insertion rules: a 3 cm buffer collapses to empty, no sub-minEdge ring 8ms
+   ❯ a property over random chains: valid output covering every chain point, inside the half-width (4)
+     ✓ every output ring simple, outer rings counter-clockwise, every vertex within 2 w (+ √2 · attractCm when attracted) of the chain 5119ms
+     × Q211: the chain the scratch overlay finds no route on gives one ring that holds every clause 395ms
+     ✓ the clauses bind: a planted result that breaks one is named by it 1ms
+     ✓ bufferParts gives counter-clockwise lattice parts only 0ms
+   ✓ the scaled quotient: buffer and insetRing divide through num/exact.ts divScaled (§3.2 (8), C-0044) (2)
+     ✓ the same value — or the same null — on the boundary values (negative, half, the floor 2⁻²⁰, max, infinite, NaN) 12ms
+     ✓ the same value on the quotients the folder’s constructions take: sagitta, arc steps, miter, cut legs, clips 28ms
+ ✓ |kernel| test/arr/booleans-buffers/growth.test.ts (3 tests) 518ms
+   ✓ the scratch overlay reads the vertex columns after its last allocation (N-53 (5)) (3)
+     ✓ booleans, buffer, offsetFace and insetRing under planted growth equal their default-size results 440ms
+ ✓ |kernel| test/arr/booleans-buffers/inset-bisection.test.ts (3 tests) 75ms
+ ✓ |kernel| test/arr/booleans-buffers/offset-inset.test.ts (22 tests) 4544ms
+   ✓ §13.1 properties (2)
+     ✓ insetRing empties monotonically: each inset inside the one before, the area never growing, once collapsed always collapsed 1114ms
+     ✓ offset(−d) ∘ offset(+d) ⊆ original (within the snap, perimeter × 1 cm; within perimeter × √2 · attractCm where a step moved a feature, §3.7 — the perimeter of both sets) 2724ms
+ ✓ |kernel| test/arr/booleans-buffers/onepass.test.ts (21 tests) 3273ms
+   ✓ the region is what the operands’ own winding numbers say, and its rings are valid (1)
+     ✓ over random operands, every operation and both fill rules 1798ms
+   ✓ the operands’ order: rings permuted or started elsewhere give the same bytes (1)
+     ✓ over random operands at every size 535ms
+   ✓ one operand, two, five; one reader, several (2)
+     ✓ several readers in one call get what one call each gives, at k = 1, 2 and 5, under both rules 463ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > a property over random chains: valid output covering every chain point, inside the half-width > Q211: the chain the scratch overlay finds no route on gives one ring that holds every clause
+AssertionError: expected { ok: true, …(2) } to match object { Object (ok, code, ...) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "E_INVARIANT",
+-   "detail": StringMatching /^insert: no route from/,
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ test/arr/booleans-buffers/buffer.test.ts:286:79
+    284|
+    285|   it('Q211: the chain the scratch overlay finds no route on gives one …
+    286|     expect(buffer([Q211.chain], Q211.w, 'round', 'round', { by: 'overl…
+       |                                                                               ^
+    287|     const r = buffer([Q211.chain], Q211.w, 'round', 'round');
+    288|     expect(brokenClause(Q211.chain, Q211.w, r)).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  1 failed | 163 passed (164)
+   Start at  06:28:10
+   Duration  40.87s (tests 88%, import 6%, transform 5%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/rel/part-011.json

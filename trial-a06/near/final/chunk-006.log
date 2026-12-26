@@ -1,0 +1,12 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/trial-wt/plat
+
+ ✓ |kernel| test/warp/validate.test.ts (15 tests) 179ms
+ ✓ |kernel| test/warp/smooth.test.ts (5 tests) 88ms
+
+ Test Files  2 passed (2)
+      Tests  20 passed (20)
+   Start at  03:07:47
+   Duration  2.51s (transform 64%, import 20%, tests 12%, setup 3%)
+
+JSON report written to /home/user/maps-scratch/waves/trial-a06/near/final/chunk-006.json

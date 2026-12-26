@@ -1,0 +1,220 @@
+regression 286 @0 insert way ok f082e9676eb547ba 17cc8fe77c1b3491
+regression 286 @1 insert way ok 23e037210db2acc6 e3da8d02ee1f428b
+regression 286 @2 remove way ok 29d6ed407813aa41 789289a1187165fc
+regression 286 @3 stretch ok d39e097d9ca21526 7a8e243076071886
+regression 286 @4 remove way ok f49dab127b7f62ff 08035b5054ba078c
+regression 286 @5 insert way ok 94bb6d5ad4443320 981f7d0d8794d504
+regression 286 @6 insert way ok 4ce83c6aa533a6dc 06c57225d1ebbd34
+regression 286 @7 insert way ok 78978bf3ab64baad 1aba11026c7b85b8
+regression 286 @8 insert way ok ac9afb1c19594f7c 8d11225db85366bf
+regression 286 @9 remove way ok 19a343cd47c389c9 67adee21164f1828
+regression 286 @10 insert way ok ccf79306e8f9493a 550203662317ba2c
+regression 286 @11 insert way ok 06794a5315f47325 b6ac468c6cb7605a
+regression 286 @12 insert lane ok a6333887bf86a115 0592c35eb931cc04
+regression 286 @13 remove way ok 5049142f36d9d8d3 a2d831d6e265bd06
+regression 286 @14 insert way E_KEPT the chain would split a finer face at (3867.5, 2118.5) (kept content) 5049142f36d9d8d3 74234e98afe7498f
+regression 286 @15 insert way E_KEPT a chain vertex inside a finer face at (549, 2650) (kept content) 5049142f36d9d8d3 74234e98afe7498f
+regression 286 @16 insert way E_KEPT the chain would cross a finer edge at (2116, 3136)–(2459, 3260) (kept content) 5049142f36d9d8d3 74234e98afe7498f
+regression 286 @17 stretch E_INVARIANT (way, way:7) lies in 2 parts, more than the 1 it declares (§3.10 role consistency; split it by rekey first, §3.4) 5049142f36d9d8d3 74234e98afe7498f
+regression 286 @18 insert way E_KEPT the chain would split a finer face at (3857.5, 2235.5) (kept content) 5049142f36d9d8d3 74234e98afe7498f
+regression 286 @19 remove lane ok 678a3295f8a29865 38c719c359c95dc1
+regression 418 @0 insert way ok 5cc74b0097ce16d9 f002416b1fa8352d
+regression 418 @1 setOwner ok 9e47ba160c3a4611 885a469675d7d0a4
+regression 418 @2 insert way ok d1ce1a5b50f1ac91 8a03ebde02c8700a
+regression 418 @3 setOwner ok 2d5a89434f989af0 b2bf953ab539152d
+regression 418 @4 stretch (rekeyed) ok c5634bad246c4cc3 774b4a78bd8f9d85
+regression 418 @5 stretch E_INVARIANT (way, way:2) lies in 2 parts, more than the 1 it declares (§3.10 role consistency; split it by rekey first, §3.4) c5634bad246c4cc3 74234e98afe7498f
+regression 418 @6 insert way ok 6a54ad866c5aef5c b3c868248bed22ad
+regression 418 @7 stretch ok 0f9b4b1e92f6c64c bcb80d509526bc39
+regression 418 @8 stretch ok 000d98ecf994ef19 20251051d6e4b440
+regression 418 @9 insert lane ok 22efd169779da682 c2e6f6bd2feea745
+regression 418 @10 insert lane ok 410b3213bbfecb40 0f074e828e0f1ade
+regression 418 @11 insert way E_KEPT a chain vertex inside a finer face at (675, 2177) (kept content) 410b3213bbfecb40 74234e98afe7498f
+regression 418 @12 remove lane ok 7e85ee7b0f89f0cc 888943aabcdadd9e
+regression 418 @13 remove way ok d905cd35364f6e88 aa10f1b10c38bcb4
+regression 418 @14 remove way ok 54d1bfd496deb39f 33c7528f4716351e
+regression 418 @15 insert way E_KEPT a chain vertex inside a finer face at (1666, 224) (kept content) 54d1bfd496deb39f 74234e98afe7498f
+regression 418 @16 insert way E_KEPT a chain vertex inside a finer face at (3236, 2098) (kept content) 54d1bfd496deb39f 74234e98afe7498f
+regression 418 @17 clear ok 3a6d4d1524f68aea f2c86290be353400
+regression 418 @18 insert way ok 065f7402608f586f 422e2e68f0c25776
+regression 418 @19 setOwner ok 7028f4bf3207ca57 38b5dae69bdcd210
+regression 649 @0 insert way ok fff4c2555a4649d7 f002416b1fa8352d
+regression 649 @1 insert way ok 68c420f480f1f9a0 90b162c2e360a11a
+regression 649 @2 insert way ok e2cbc11b2f132492 be12be8af1c13dfb
+regression 649 @3 insert way ok 31814de225537599 89b7b72b3ad6c527
+regression 649 @4 clear ok 31814de225537599 74234e98afe7498f
+regression 649 @5 clear ok 31814de225537599 74234e98afe7498f
+regression 649 @6 insert way ok 9efbd9713710ff13 aa954c47041c0205
+regression 649 @7 setOwner ok 075ea1ef121d6661 98f713f2f1545586
+regression 649 @8 remove way ok 6103e7680e1aa389 05fd03203fc33bb8
+regression 649 @9 remove way ok 132a4d9e6675d09f 361765edb97d21c2
+regression 649 @10 insert way ok aa7fbc9ea0e3c56f be5bb7d4c631a037
+regression 649 @11 setOwner ok fa920941d1ef2c22 3135a46ffdbf25c8
+regression 649 @12 insert lane ok f19f51e16a15966f 742601648b52eb65
+regression 649 @13 remove way ok 4d94411c42466da2 acf72873672218ad
+regression 649 @14 insert lane ok 40d406d99e15226c b3b75efbbf571976
+regression 649 @15 setOwner ok 3b8a4a0a454ec758 eb93397c614c9a42
+regression 649 @16 insert way E_KEPT the chain would split a finer face at (752, 439) (kept content) 3b8a4a0a454ec758 74234e98afe7498f
+regression 649 @17 insert way E_KEPT a chain vertex inside a finer face at (1824, 382) (kept content) 3b8a4a0a454ec758 74234e98afe7498f
+regression 649 @18 insert way E_KEPT a chain vertex inside a finer face at (2280, 416) (kept content) 3b8a4a0a454ec758 74234e98afe7498f
+regression 649 @19 remove way ok 997c9801925d65a0 b8ee2e9637baf806
+regression 1072 @0 insert way ok 9ef4567737e553d1 f002416b1fa8352d
+regression 1072 @1 setOwner ok 3b42b6ed5a1eef78 885a469675d7d0a4
+regression 1072 @2 stretch ok a3829cfac8e55862 2b54e0c27490bc9d
+regression 1072 @3 insert way ok c15d68de55d80c2d 6d2e2e8659eb28db
+regression 1072 @4 stretch (rekeyed) ok 785ac01530720500 037f075f7065698a
+regression 1072 @5 remove way ok 0f36ab9e3d810e34 8947562233fe360f
+regression 1072 @6 insert way ok 9660c9c38e330914 6e54fb4309a11242
+regression 1072 @7 insert way ok 476e122a04aa2397 bfacfad5cd36cc31
+regression 1072 @8 stretch (rekeyed) ok 3429f7262ce95b79 9cbe9a200554ea37
+regression 1072 @9 stretch (rekeyed) ok 06ea876bde8c4e7e 9eb1802d49c04817
+regression 1072 @10 stretch ok 06ea876bde8c4e7e 74234e98afe7498f
+regression 1072 @11 remove way ok 62913741943227b8 926a1477e0100e8f
+regression 1072 @12 insert way ok 268c12cf112eb3d3 0348f1208279ccba
+regression 1072 @13 insert lane ok 1d6e4a2d5ef56e4a 3a7ad221847e9f31
+regression 1072 @14 stretch (rekeyed) ok bd6dadb6ae9ae835 44b949318ba5fff7
+regression 1072 @15 stretch (rekeyed) ok 19ce2d87ebfe31b1 eaf539d22528c1da
+regression 1072 @16 stretch (rekeyed) ok 6ea95b7e053622a3 60f6c0568575ff18
+regression 1072 @17 setOwner ok 5224a007c6674b6e 799c91fbfec04f3b
+regression 1072 @18 insert way E_KEPT a chain vertex inside a finer face at (776, 2234) (kept content) 5224a007c6674b6e 74234e98afe7498f
+regression 1072 @19 stretch ok 5224a007c6674b6e 74234e98afe7498f
+regression 5413 @0 insert way ok b7e61562cce62c03 f002416b1fa8352d
+regression 5413 @1 setOwner ok 60ea2dc6a0e45aea 885a469675d7d0a4
+regression 5413 @2 stretch (rekeyed) ok ce6ba2966bd47ac9 2b54e0c27490bc9d
+regression 5413 @3 insert way ok 7ab0de79e5f4202a 01593b653eff2854
+regression 5413 @4 setOwner ok 0112079f84c5b1e3 e0c8ff0545bee6c0
+regression 5413 @5 insert way ok addf4d2842c04be0 59d09b5bfd8bab00
+regression 5413 @6 insert way ok 02f73393ca9f64f4 ed7bc16d8062d2e6
+regression 5413 @7 insert lane ok c0604f242800e35b 0da2ac00e18e9cb0
+regression 5413 @8 insert lane ok f8adc1f235b49beb 7d4e0480ce655c66
+regression 5413 @9 stretch (rekeyed) ok 2c583ca0d4a30b2a 8850d5ccf1752f08
+regression 5413 @10 setOwner ok 2d43d0ef129fe9ae 83069d39a5fe923c
+regression 5413 @11 setOwner ok 94c20220831728f0 5da14687546fb4bd
+regression 5413 @12 stretch (rekeyed) ok a2ffb3cf511ef88f 6e967adfe913e255
+regression 5413 @13 stretch (rekeyed) ok 320f969abab82087 e942e1b2f6281ea0
+regression 5413 @14 insert way E_KEPT a chain vertex inside a finer face at (911, 2566) (kept content) 320f969abab82087 74234e98afe7498f
+regression 5413 @15 insert way E_KEPT a chain vertex inside a finer face at (1255, 2305) (kept content) 320f969abab82087 74234e98afe7498f
+regression 5413 @16 remove lane ok d96aa6212ff1c41e a9f3a51c80838106
+regression 5413 @17 insert way E_KEPT a chain vertex inside a finer face at (877, 2217) (kept content) d96aa6212ff1c41e 74234e98afe7498f
+regression 5413 @18 remove lane ok d743294a1560b77e b0abe22b623130f7
+regression 5413 @19 insert lane ok d8e63e57804a9353 58917e2647e739a6
+regression 5413 @20 insert way E_KEPT the chain would split a finer face at (2217.5, 2693.5) (kept content) d8e63e57804a9353 74234e98afe7498f
+regression 5413 @21 insert lane ok 1de61af3788ce128 9b03f7a76c973da3
+regression 5413 @22 clear ok 1de61af3788ce128 74234e98afe7498f
+regression 5413 @23 remove lane ok 685ea757947bbb18 d9da6b09281fd996
+regression 5413 @24 setOwner ok 252416ba730948eb e28cf9de804c982b
+regression 5413 @25 setOwner ok c24c3873d5a6c46f 8ac237fabefc9f00
+regression 5413 @26 insert lane ok ad613811ef0f61d4 4db60921cb0f70e8
+regression 5413 @27 stretch (rekeyed) ok ad613811ef0f61d4 74234e98afe7498f
+regression 5413 @28 remove way E_INVARIANT clearance: the vertex (1376, 1330) stands within minEdge of the edge (0, 353)–(2485, 2163) (§3.10) ad613811ef0f61d4 74234e98afe7498f
+regression 5413 @29 insert lane ok db5be6a8f57788c9 80e081fdf388b266
+regression 5606 @0 insert way ok cb5fbd852e1518b9 f002416b1fa8352d
+regression 5606 @1 insert lane ok e4c7ef2496c5994e 4fe52c5eb4e87ede
+regression 5606 @2 remove lane ok 5c9283a6ce8350ac 44ccc89e0efb6260
+regression 5606 @3 remove way ok 4fcaec7b53bf5f35 5e94461338439d73
+regression 5606 @4 insert way ok 3cdccb4b38de7ba2 a73369dcdac28e6a
+regression 5606 @5 insert way ok 04ce8f560d67662f 573e8c977b1fd233
+regression 5606 @6 insert lane ok 3dfb1a5e1bd714d9 f3cea6e3fa1701c5
+regression 5606 @7 insert lane ok 449451fede0d3117 1747b5c78d33edea
+regression 5606 @8 insert way E_KEPT a chain vertex inside a finer face at (1058, 210) (kept content) 449451fede0d3117 74234e98afe7498f
+regression 5606 @9 clear ok 449451fede0d3117 74234e98afe7498f
+regression 5606 @10 remove way E_INVARIANT clearance: the vertex (2499, 1756) stands within minEdge of the edge (1879, 1530)–(4000, 2395) (§3.10) 449451fede0d3117 74234e98afe7498f
+regression 5606 @11 remove way ok 277dbb234533848a d30bcdd2546fbe9a
+regression 5606 @12 insert lane ok 24e1820b35973d76 892eab0d25a75bc8
+regression 5606 @13 stretch (rekeyed) ok d724ddbaeff77609 36e657a3631f19e3
+regression 5606 @14 clear ok d724ddbaeff77609 74234e98afe7498f
+regression 5606 @15 remove lane ok 177ee8877dff5718 eefc88862979e979
+regression 5606 @16 insert lane ok 1e67f38b14e7543a ec21e33a7ec6e773
+regression 5606 @17 remove lane ok a3beaa1c61aaf0f2 12c7a73d0583bf7c
+regression 5606 @18 insert way E_KEPT a chain vertex inside a finer face at (1166, 1339) (kept content) a3beaa1c61aaf0f2 74234e98afe7498f
+regression 5606 @19 stretch (rekeyed) ok a3beaa1c61aaf0f2 74234e98afe7498f
+regression 5606 @20 remove way ok c9ea72c0398f222b 26969c769c0b96fc
+regression 5606 @21 insert way E_KEPT a chain vertex inside a finer face at (2192, 1175) (kept content) c9ea72c0398f222b 74234e98afe7498f
+regression 5606 @22 insert way E_KEPT a chain vertex inside a finer face at (670, 2426) (kept content) c9ea72c0398f222b 74234e98afe7498f
+regression 5606 @23 insert way E_KEPT a chain vertex inside a finer face at (2064, 2697) (kept content) c9ea72c0398f222b 74234e98afe7498f
+regression 5606 @24 insert way E_KEPT a chain vertex inside a finer face at (2088, 2132) (kept content) c9ea72c0398f222b 74234e98afe7498f
+regression 5606 @25 insert way E_KEPT a chain vertex inside a finer face at (1016, 2280) (kept content) c9ea72c0398f222b 74234e98afe7498f
+regression 5606 @26 insert way E_KEPT a chain vertex inside a finer face at (3644, 1531) (kept content) c9ea72c0398f222b 74234e98afe7498f
+regression 5606 @27 insert way E_KEPT a chain vertex within attractCm of a finer edge at (1058, 427) (kept content) c9ea72c0398f222b 74234e98afe7498f
+regression 5606 @28 insert way E_KEPT a chain vertex inside a finer face at (2088, 1661) (kept content) c9ea72c0398f222b 74234e98afe7498f
+regression 5606 @29 insert way E_KEPT a chain vertex inside a finer face at (3219, 2246) (kept content) c9ea72c0398f222b 74234e98afe7498f
+regression 51 @0 insert way ok 90b7ac5a306eaa5d f002416b1fa8352d
+regression 51 @1 insert way ok 14aab2fdc78aa30f 42eefc5e72dc5020
+regression 51 @2 insert way ok b70945672016f440 e4b35a063fb6b013
+regression 51 @3 insert way ok bb0275f7f122f714 bb912dddda9ab16c
+regression 51 @4 insert way ok 901eda40f09d6f3b 99d791011b536b77
+regression 51 @5 stretch (rekeyed) ok 1ee07f6e1e602c14 bb250cf0ce86a992
+regression 51 @6 insert lane ok bf7d2babbf6ab6b3 e4ebe75b40c3cfa5
+regression 51 @7 stretch E_INVARIANT (way, way:5) lies in 2 parts, more than the 1 it declares (§3.10 role consistency; split it by rekey first, §3.4) bf7d2babbf6ab6b3 74234e98afe7498f
+regression 51 @8 insert lane ok 72c6a04e85096534 8f8208aebfd3dfda
+regression 51 @9 insert way E_KEPT a chain vertex inside a finer face at (1064, 3145) (kept content) 72c6a04e85096534 74234e98afe7498f
+regression 51 @10 insert way E_KEPT the chain passes within attractCm of a finer vertex at (956, 2757) off every route of level ≤ L1 (kept content) 72c6a04e85096534 74234e98afe7498f
+regression 51 @11 clear ok 72c6a04e85096534 74234e98afe7498f
+regression 51 @12 stretch (rekeyed) ok 5d3f76dfd13b7bdf 27bbb8dea83e679a
+regression 51 @13 insert way E_KEPT a chain vertex inside a finer face at (3320, 1053) (kept content) 5d3f76dfd13b7bdf 74234e98afe7498f
+regression 51 @14 insert lane ok 6533bc50871d8203 59b533c56064591a
+regression 51 @15 stretch (rekeyed) ok 20832ca3a37d555c a2d28e51a8061c8c
+regression 51 @16 remove lane ok e0b9a82760347cf8 4e3d630c9e39d199
+regression 51 @17 insert way E_KEPT a chain vertex inside a finer face at (701, 3512) (kept content) e0b9a82760347cf8 74234e98afe7498f
+regression 51 @18 remove way ok 86520731d4f2cfdd 42d619b9f90bf858
+regression 51 @19 stretch (rekeyed) ok 5f5105dc830d2a39 66b421be89b0e217
+regression 93 @0 insert way ok ee5aeb0858f9d694 17cc8fe77c1b3491
+regression 93 @1 clear ok ee5aeb0858f9d694 74234e98afe7498f
+regression 93 @2 insert along ok b50124869f46d040 0855100e8f916f22
+regression 93 @3 insert way ok 6c3a9f848ce146d0 d93c96d12d6937de
+regression 93 @4 clear ok 6c3a9f848ce146d0 74234e98afe7498f
+regression 93 @5 insert lane ok 6b5b808c620b71d8 d005307a3722376d
+regression 93 @6 insert way E_KEPT the chain would cross a finer edge at (2275, 1632)–(3705, 2069) (kept content) 6b5b808c620b71d8 74234e98afe7498f
+regression 93 @7 stretch E_INVARIANT (way, way:0) lies in 2 parts, more than the 1 it declares (§3.10 role consistency; split it by rekey first, §3.4) 6b5b808c620b71d8 74234e98afe7498f
+regression 93 @8 insert along ok e8a98c6c9401ceaa 42440c0ef947a5cd
+regression 93 @9 remove way ok 2e4b6bc8b0e5fffa b615cb76185c0526
+regression 93 @10 remove lane ok 28d07ce5d27f2939 f76a74e481ad3d19
+regression 93 @11 insert along ok 48b9a3052a49de71 73657bedd8526a31
+regression 93 @12 clear ok 48b9a3052a49de71 74234e98afe7498f
+regression 93 @13 insert along ok e9f8ae7ce6bc774a f8a75c9f9404a9b1
+regression 93 @14 insert way E_KEPT a chain vertex inside a finer face at (536, 1481) (kept content) e9f8ae7ce6bc774a 74234e98afe7498f
+regression 93 @15 insert way E_KEPT a chain vertex inside a finer face at (1472, 247) (kept content) e9f8ae7ce6bc774a 74234e98afe7498f
+regression 93 @16 insert way E_KEPT a chain vertex inside a finer face at (3268, 2026) (kept content) e9f8ae7ce6bc774a 74234e98afe7498f
+regression 93 @17 insert lane ok f518d6091437b70e 53b77ae9dc014eb9
+regression 93 @18 remove lane ok d38e6dc5c8365ffb 7000986e0adb9218
+regression 93 @19 setOwner ok 4861d159d87e57e6 4ff4377267195e1b
+regression 52 @0 insert way ok 8527e91c6eba53ab 17cc8fe77c1b3491
+regression 52 @1 stretch (rekeyed) ok 80c2ed768063531a 11af02f72b2dd7ab
+regression 52 @2 insert way ok 4217e654295e9e65 2a7449878b438c72
+regression 52 @3 stretch (rekeyed) ok fe599c94462b8f90 38bf19d770a9fdab
+regression 52 @4 insert lane ok e71f2d88a69e8bea 70f0d3f5348464dd
+regression 52 @5 stretch (rekeyed) ok e71f2d88a69e8bea 74234e98afe7498f
+regression 52 @6 insert along ok 936514226ddce67e 77d32644f7c9f814
+regression 52 @7 insert way E_KEPT a chain vertex inside a finer face at (827, 2765) (kept content) 936514226ddce67e 74234e98afe7498f
+regression 52 @8 insert along ok 49644efe999bf33e 01346217364bb21d
+regression 52 @9 remove lane ok 934fb721a54d5e0a 6ecf857e31f2d36c
+regression 52 @10 insert along ok 0e05070b41ca678e b8a5f002ac99d102
+regression 52 @11 remove way ok fa77e67a76d59496 d11dfcde17519e69
+regression 52 @12 insert way E_KEPT a chain vertex inside a finer face at (2355, 3438) (kept content) fa77e67a76d59496 74234e98afe7498f
+regression 52 @13 remove lane ok fb1757b01e4fa9d5 020337a1cb4c6458
+regression 52 @14 remove way ok 7d6acfafc021dd39 b27d748f8634fc6f
+regression 52 @15 insert way E_KEPT a chain vertex inside a finer face at (2491, 2052) (kept content) 7d6acfafc021dd39 74234e98afe7498f
+regression 52 @16 insert way E_KEPT a chain vertex inside a finer face at (3199, 2613) (kept content) 7d6acfafc021dd39 74234e98afe7498f
+regression 52 @17 insert way E_KEPT a chain vertex inside a finer face at (3486, 652) (kept content) 7d6acfafc021dd39 74234e98afe7498f
+regression 52 @18 insert way E_KEPT a chain vertex inside a finer face at (1243, 2188) (kept content) 7d6acfafc021dd39 74234e98afe7498f
+regression 52 @19 insert way E_KEPT a chain vertex inside a finer face at (3498, 546) (kept content) 7d6acfafc021dd39 74234e98afe7498f
+regression 106 @0 insert way ok d131d36d99e04fa9 f002416b1fa8352d
+regression 106 @1 insert way ok 23304da38137b031 d667c2e5538540bc
+regression 106 @2 stretch (rekeyed) ok 5ef40a33498dbcc7 e7ea9d6046d714a9
+regression 106 @3 insert along ok 74ccbf5c683c3bfb c3ddd0a01613f880
+regression 106 @4 insert along ok 7031ddd9a811b589 48b57df5b13ccca3
+regression 106 @5 insert along ok 978296e6d443bee9 b31c2ded742faaf6
+regression 106 @6 insert lane ok 46c3c7a278f31ee5 ad4f758b52e133bd
+regression 106 @7 remove way ok 3d8448149ab41642 7de6b0e6ae2323da
+regression 106 @8 setOwner ok 7a25a67bb26c6443 70b74e7c76513b3a
+regression 106 @9 insert along ok 17126665975e0eb4 69ce5b6dfedef27b
+regression 106 @10 remove lane ok aa4b50d4b8c88c9c 0e02eef4c19762b3
+regression 106 @11 stretch (rekeyed) ok aa4b50d4b8c88c9c 74234e98afe7498f
+regression 106 @12 insert along ok 62f9d0c0b07464e5 196f821be2eeb065
+regression 106 @13 insert way E_KEPT a chain vertex inside a finer face at (1361, 3049) (kept content) 62f9d0c0b07464e5 74234e98afe7498f
+regression 106 @14 insert along ok bf6dd47201a092ce bd5dd1be3ff9db74
+regression 106 @15 insert way E_KEPT a chain vertex inside a finer face at (2292, 1159) (kept content) bf6dd47201a092ce 74234e98afe7498f
+regression 106 @16 insert along ok 3b0cd66a51eb45f6 4a89e1b245eb8a81
+regression 106 @17 insert along ok 6c1e3fa6c37e5f10 e967a10712e0ec41
+regression 106 @18 remove way ok a9d10a336995ace1 9619365a52c4146b
+regression 106 @19 stretch (rekeyed) ok 89b753c905965fa8 7c7759c0cce62b8c

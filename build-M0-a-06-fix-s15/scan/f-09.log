@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/arr/booleans-buffers/second-try.test.ts (11 tests) 2960ms
+   ✓ the overlay first: a region it gives is its own, and the engine is never called (2)
+     ✓ booleans, buffer, offsetFace and insetRing on inputs the overlay commits 482ms
+   ✓ Q222: S6’s overlay at relief-60 seed 183 (1)
+     ✓ the overlay refuses for want of a route; booleans commits, its ring 50 m from the boundary at every vertex 2132ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  05:53:18
+   Duration  4.62s (tests 66%, transform 28%, import 4%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-09.json

@@ -1,0 +1,115 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+tiers.test: the real tier:pr manifest inside the bundle: 10 built job(s), 63 unit(s) a run
+ ✓ |bench| test/timing-phase/tiers.test.ts (18 tests) 6689ms
+   ✓ the REAL tier:pr manifest inside the measuring process (Q262): a bundle of the phase's own recipe, run by plain node, with a planted executor (1)
+     ✓ no job fails to load; every unit of every built job is asked for in both runs; reportProblems finds nothing wrong with pr-whole.json 6492ms
+wiring.test: the gate table's Chromium bundle (production option): {"build":"production","from":"the Chromium worker's bundle (M0-d-06's buildCrossHostBundles with { production: true }, C-0466), scanned","debugFlagLeft":false,"keepNames":0}, 1992196 bytes
+ ✓ |bench| test/timing-phase/wiring.test.ts (9 tests) 1102ms
+   ✓ the Chromium leg's stage table (C-0082): the gates' calls, bundled for the browser by M0-d-06's bundler (3)
+     ✓ the table bundles for the node and browser legs (esbuild only; no browser is launched) 619ms
+     ✓ the timing phase's Chromium bundle (bundleCache: M0-d-06's production option, C-0466) scans production: the free flag gone, no __name 446ms
+stdout | test/worklimits/entry.test.ts > the coefficients are reproducible from the same reports > the shipped workLimits.json is exactly version 2 (the hand-over pending) or exactly the v3 hand-over
+workLimits.json: version 2 — the hand-over (fixtures/workLimits.v3.json) waits on the session’s ruling (C-0445)
+
+ ✓ |bench| test/worklimits/entry.test.ts (23 tests) 1175ms
+ ✓ |bench| test/worklimits/fit.test.ts (47 tests) 1703ms
+stdout | test/worklimits/live.test.ts > the dry run on the live summaries: a report, printed and not asserted > corepack pnpm bench -- worklimits as the entry runs it in-process: its lines printed; it reads the four and writes only its report
+worklimits dry run on the live summaries (exit 1; informative, not asserted — the pins read fixtures/summaries/):
+worklimits: cut.candidates (faces) measured; p999 13.557243478260682 × 1.5 = 20.335865217391024 from 3 block(s); perUnit 256 → 20.335865217391024, floor 16384 → 20.335865217391024
+worklimits: cut.kernelCalls (faces) measured; p999 2.100199999999995 × 1.5 = 3.1502999999999926 from 3 block(s); perUnit 64 → 3.1502999999999926, floor 4096 → 3.1502999999999926
+worklimits: cut.recursionDepth (faces, log2) measured; p999 3 × 1.5 = 4.5 from 3 block(s); perUnit 4 → 4.5, floor 16 → 4.5
+worklimits: field.cells (frameCells) measured; p999 3 × 1.5 = 4.5 from 4 block(s); perUnit 32 → 4.5, floor 4096 → 4.5
+worklimits: grower.turns (faces) measured; p999 2.7025638888888888 × 1.5 = 4.053845833333333 from 4 block(s); perUnit 16 → 4.053845833333333, floor 1024 → 4.053845833333333
+worklimits: growth.candidates (landHa) measured; p999 160.67301993619617 × 1.5 = 241.00952990429425 from 6 block(s); perUnit 2048 → 241.00952990429425, floor 32768 → 241.00952990429425
+worklimits: growth.proposals (landHa) measured; p999 160.6594469941277 × 1.5 = 240.98917049119154 from 6 block(s); perUnit 256 → 240.98917049119154, floor 4096 → 240.98917049119154
+worklimits: hydro.cells (frameCells) measured; p999 1 × 1.5 = 1.5 from 4 block(s); perUnit 16 → 1.5, floor 4096 → 1.5
+worklimits: index.rebuilds (faces) unmeasured; perUnit 1 → 1, floor 64 → 64
+worklimits: insert.attractQueries (vertices) measured; p999 167.5 × 1.5 = 251.25 from 23 block(s); perUnit 64 → 251.25, floor 4096 → 251.25
+worklimits: insert.crossings (vertices) measured; p999 1.5 × 1.5 = 2.25 from 22 block(s); perUnit 32 → 2.25, floor 4096 → 2.25
+worklimits: insert.placementCandidates (vertices) measured; p999 2 × 1.5 = 3 from 23 block(s); perUnit 64 → 3, floor 4096 → 3
+worklimits: insert.points (vertices) measured; p999 24 × 1.5 = 36 from 23 block(s); perUnit 16 → 36, floor 1024 → 36
+worklimits: route.nodes (latticeNodes) measured; p999 19.97302693169387 × 1.5 = 29.959540397540806 from 12 block(s); perUnit 8 → 29.959540397540806, floor 4096 → 29.959540397540806
+worklimits: skeleton.events (vertices) floored; p999 1.1538461538461537 × 1.5 = 1.7307692307692306 from 1 block(s); perUnit 8 → 8, floor 64 → 64
+worklimits: tx.facesWalked (faces) measured; p999 17 × 1.5 = 25.5 from 23 block(s); perUnit 32 → 25.5, floor 4096 → 25.5
+worklimits: warp.halvings (fixed) fixed-skipped; perUnit 0 → 0, floor 8 → 8
+worklimits: M0-c-06 runs/0 (fusion) S1: batches not recorded, E_WORK_LIMIT before not recorded, after UNBOUNDED — no block for insert.points, insert.attractQueries, insert.placementCandidates, insert.crossings, tx.facesWalked, hydro.cells (never counted as 0)
+worklimits: M0-c-06 runs/0 (fusion) S3: batches not recorded, E_WORK_LIMIT before not recorded, after UNBOUNDED — no block for insert.points, insert.attractQueries, insert.placementCandidates, insert.crossings, tx.facesWalked, route.nodes (never counted as 0)
+worklimits: M0-c-06 runs/0 (fusion) S4: batches not recorded, E_WORK_LIMIT before not recorded, after UNBOUNDED — no block for insert.points, insert.attractQueries, insert.placementCandidates, insert.crossings, tx.facesWalked, route.nodes (never counted as 0)
+worklimits: M0-c-06 runs/0 (fusion) S5: 3000 batches, E_WORK_LIMIT before 0, after UNBOUNDED — no block for insert.points, insert.attractQueries, insert.placementCandidates, insert.crossings, tx.facesWalked, route.nodes (never counted as 0)
+worklimits: M0-c-06 runs/0 (fusion) S8: 31780 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-c-06 runs/1 (integrated) S1: batches not recorded, E_WORK_LIMIT before not recorded, after UNBOUNDED — no block for insert.points, insert.attractQueries, insert.placementCandidates, insert.crossings, tx.facesWalked, hydro.cells (never counted as 0)
+worklimits: M0-c-06 runs/1 (integrated) S3: batches not recorded, E_WORK_LIMIT before not recorded, after UNBOUNDED — no block for insert.points, insert.attractQueries, insert.placementCandidates, insert.crossings, tx.facesWalked, route.nodes (never counted as 0)
+worklimits: M0-c-06 runs/1 (integrated) S4: batches not recorded, E_WORK_LIMIT before not recorded, after UNBOUNDED — no block for insert.points, insert.attractQueries, insert.placementCandidates, insert.crossings, tx.facesWalked, route.nodes (never counted as 0)
+worklimits: M0-c-06 runs/1 (integrated) S5: 3000 batches, E_WORK_LIMIT before 0, after UNBOUNDED — no block for insert.points, insert.attractQueries, insert.placementCandidates, insert.crossings, tx.facesWalked, route.nodes (never counted as 0)
+worklimits: M0-c-06 runs/1 (integrated) S6: batches not recorded, E_WORK_LIMIT before not recorded, after UNBOUNDED — no block for insert.points, insert.attractQueries, insert.placementCandidates, insert.crossings, tx.facesWalked, grower.turns, field.cells (never counted as 0)
+worklimits: M0-c-06 runs/1 (integrated) S8: 33569 batches, E_WORK_LIMIT before 0, after ≤ 34 = 1.013 per 1 000
+worklimits: M0-e-06 groups/0 (relief-60/default) S1: 400 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/0 (relief-60/default) S3: 600 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/0 (relief-60/default) S4: 200 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/0 (relief-60/default) S5: 1804 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/0 (relief-60/default) S6: 199 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/1 (relief-60/coarse) S1: 400 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/1 (relief-60/coarse) S3: 600 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/1 (relief-60/coarse) S4: 200 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/1 (relief-60/coarse) S5: 1790 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/1 (relief-60/coarse) S6: 198 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/2 (relief-3000/default) S1: 399 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/2 (relief-3000/default) S3: 597 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/2 (relief-3000/default) S4: 201 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/2 (relief-3000/default) S5: 1725 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/2 (relief-3000/default) S6: 195 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/3 (relief-3000/coarse) S1: 401 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/3 (relief-3000/coarse) S3: 600 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/3 (relief-3000/coarse) S4: 202 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/3 (relief-3000/coarse) S5: 1733 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-e-06 groups/3 (relief-3000/coarse) S6: 196 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-b-04 work (one-face districts, CITY block scale) S8: 1500 batches, E_WORK_LIMIT before not recorded, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-k-04 primitives/corridorUnion corridorUnion: 10000 batches, E_WORK_LIMIT before 0, after ≤ 10 = 1.000 per 1 000
+worklimits: M0-k-04 primitives/insertChain insertChain: 9301 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-k-04 primitives/skeleton skeleton: 10000 batches, E_WORK_LIMIT before 0, after ≤ 0 (none can reach the limit) = 0.000 per 1 000
+worklimits: M0-k-04 primitives/splitFace splitFace: 8576 batches, E_WORK_LIMIT before 0, after ≤ 8 = 0.933 per 1 000
+worklimits: 123366 batches; E_WORK_LIMIT before 0 (8 row(s) unrecorded), after ≤ 52 on the bounded rows; worst 1.013 per 1 000 (target ≤ 1); 9 row(s) unbounded; report /tmp/worklimits-live-VtkxUB/worklimits-report.json
+worklimits: the hit rate is UNBOUNDED at 9 stage row(s): the spikes ran stages charging counters their summaries carry no block for (C-0444 (7), C-0446) — missing blocks: M0-c-06 runs/0 (fusion) S1: insert.points, insert.attractQueries, insert.placementCandidates, insert.crossings, tx.facesWalked, hydro.cells; M0-c-06 runs/0 (fusion) S3: insert.points, insert.attractQueries, insert.placementCandidates, insert.crossings, tx.facesWalked, route.nodes; M0-c-06 runs/0 (fusion) S4: insert.points, insert.attractQueries, insert.placementCandidates, insert.crossings, tx.facesWalked, route.nodes; … 6 more
+worklimits: a stage is over 1 work cut per 1 000 batches at the fitted coefficients — §5.1 (5)'s fallback is M1's sweep
+worklimits: the hit-rate report does not pass; nothing written
+
+ ✓ |bench| test/worklimits/live.test.ts (7 tests) 267ms
+ ✓ |bench| test/worklimits/stagework.test.ts (27 tests) 1363ms
+ ✓ |kernel| test/arena/debug-flag.test.ts (2 tests) 236ms
+ ✓ |kernel| test/arena/registry-version.test.ts (8 tests) 28ms
+ ✓ |kernel| test/arena/resolve.test.ts (31 tests) 974ms
+   ✓ Q33: the stamp carries the restore generation (C-0313) (9)
+     ✓ property: a stamp is current exactly when no commit and no restore across commits has happened since it was read 335ms
+   ✓ edgeRuns: the one run ordering (C-0146 (5); exported by path) (4)
+     ✓ on the tx fuzz arenas (random batches of ways, lanes, removals, re-owns, clears): every pair subset and every live chain gives the oracle's runs 385ms
+ ✓ |kernel| test/arena/support.test.ts (5 tests) 20ms
+ ✓ |kernel| test/arr/bands/band.test.ts (4 tests) 341ms
+stdout | test/arr/bands/bfuzz.test.ts > B-FUZZ (§13.1): the band operations on PLAT_FUZZ_RUNS random cases each > kerb, corridorUnion and bandUnion on random street networks: 0 crashes, 0 invalid outputs
+REFUSAL kerb insertChain E_INVARIANT arr: a kept face of the dry-run holds a point of a part deeper than an insertion moves a boundary point (N-45) CAUSE displaced part 2: displaced (2379, 3989) -> (2379, 3964) 25 cm onto a vertex it made INPUT [{"a":2673,"b":7962,"hw":421,"knots":null,"ends":"round"},{"a":10243,"b":7963,"hw":14,"knots":null,"ends":"round"},{"a":3211,"b":10200,"hw":581,"knots":null,"ends":"square"}]
+REFUSAL corridorUnion insertChain E_INVARIANT arr: a kept face of the dry-run holds a point of a part deeper than an insertion moves a boundary point (N-45) CAUSE displaced part 2: displaced (2379, 3989) -> (2379, 3964) 25 cm onto a vertex it made INPUT [{"a":2673,"b":7962,"hw":421,"knots":null,"ends":"round"},{"a":10243,"b":7963,"hw":14,"knots":null,"ends":"round"},{"a":3211,"b":10200,"hw":581,"knots":null,"ends":"square"}]
+REFUSAL kerb insertChain E_INVARIANT arr: a kept face of the dry-run holds a point of a part deeper than an insertion moves a boundary point (N-45) CAUSE displaced part 2: displaced (13, 2552) -> (38, 2552) 25 cm onto a vertex it made; displaced (7, 3030) -> (0, 3032) 7.28 cm onto an L1 vertex; merged (13, 2552) into (38, 2552) 25 cm INPUT [{"a":12384,"b":44,"hw":30,"knots":null,"ends":"square"},{"a":9967,"b":12968,"hw":510,"knots":[503,481],"ends":"square"},{"a":4829,"b":6930,"hw":19,"knots":[395,170],"ends":"square"}]
+REFUSAL corridorUnion insertChain E_INVARIANT arr: a kept face of the dry-run holds a point of a part deeper than an insertion moves a boundary point (N-45) CAUSE displaced part 2: displaced (13, 2552) -> (38, 2552) 25 cm onto a vertex it made; displaced (7, 3030) -> (0, 3032) 7.28 cm onto an L1 vertex; merged (13, 2552) into (38, 2552) 25 cm INPUT [{"a":12384,"b":44,"hw":30,"knots":null,"ends":"square"},{"a":9967,"b":12968,"hw":510,"knots":[503,481],"ends":"square"},{"a":4829,"b":6930,"hw":19,"knots":[395,170],"ends":"square"}]
+B-FUZZ bands: 1000 networks, 998 committed; refusals per operation {"kerb":{"insertChain":2,"own":0},"corridorUnion":{"insertChain":2,"own":0},"bandUnion":{"insertChain":0,"own":0}} (insertChain's counted against its measured cap; own capped at 1); by cause {"kerb":{"displaced":2},"corridorUnion":{"displaced":2}}; closings {"chord":0,"along":1,"pinned":0,"folded":0,"longestChordCm":0}
+
+stdout | test/arr/bands/bfuzz.test.ts > B-FUZZ (§13.1): the band operations on PLAT_FUZZ_RUNS random cases each > the widened family (notes row 13): bent chords, dead-end antennae and ring ways (islands: faces with holes) — 0 crashes, 0 invalid outputs
+REFUSAL kerb insertChain E_INVARIANT arr: a part edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45) CAUSE no-route part 4: no-route from (378, 635) INPUT [{"kind":"dead","a":11249,"b":7,"x":548,"y":407,"w":982,"h":1084,"hw":91,"knots":[78,29],"ends":"round"},{"kind":"bent","a":12318,"b":6,"x":3489,"y":2602,"w":406,"h":999,"hw":245,"knots":[202,292],"ends":"square"},{"kind":"dead","a":13972,"b":8,"x":403,"y":1765,"w":1512,"h":415,"hw":27,"knots":null,"ends":"round"}]
+REFUSAL corridorUnion insertChain E_INVARIANT arr: a part edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45) CAUSE no-route part 4: no-route from (378, 635) INPUT [{"kind":"dead","a":11249,"b":7,"x":548,"y":407,"w":982,"h":1084,"hw":91,"knots":[78,29],"ends":"round"},{"kind":"bent","a":12318,"b":6,"x":3489,"y":2602,"w":406,"h":999,"hw":245,"knots":[202,292],"ends":"square"},{"kind":"dead","a":13972,"b":8,"x":403,"y":1765,"w":1512,"h":415,"hw":27,"knots":null,"ends":"round"}]
+B-FUZZ bands (widened): 200 networks, 199 committed, 86 faces with a hole; refusals per operation {"kerb":{"insertChain":1,"own":0},"corridorUnion":{"insertChain":1,"own":0},"bandUnion":{"insertChain":0,"own":0}} (counted and logged, uncapped: the session's ruling, notes row 13 of round S14); by cause {"kerb":{"no-route":1},"corridorUnion":{"no-route":1}}; closings {"chord":0,"along":1,"pinned":0,"folded":0,"longestChordCm":0}
+
+stdout | test/arr/bands/bfuzz.test.ts > B-FUZZ (§13.1): the band operations on PLAT_FUZZ_RUNS random cases each > tileRings on random ring lists: 0 crashes, every piece simple and counter-clockwise, or the overlap refusal
+B-FUZZ tileRings: 1000 cases, 24 overlap results; refusals {"insertChain":0,"own":0} (insertChain's counted against its measured cap; own capped at 1)
+
+ ✓ |kernel| test/arr/bands/bfuzz.test.ts (3 tests) 57735ms
+   ✓ B-FUZZ (§13.1): the band operations on PLAT_FUZZ_RUNS random cases each (3)
+     ✓ kerb, corridorUnion and bandUnion on random street networks: 0 crashes, 0 invalid outputs 30442ms
+     ✓ the widened family (notes row 13): bent chords, dead-end antennae and ring ways (islands: faces with holes) — 0 crashes, 0 invalid outputs 24267ms
+     ✓ tileRings on random ring lists: 0 crashes, every piece simple and counter-clockwise, or the overlap refusal 3024ms
+
+ Test Files  12 passed (12)
+      Tests  184 passed (184)
+   Start at  06:22:40
+   Duration  84.19s (tests 87%, transform 7%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/rel/part-008.json

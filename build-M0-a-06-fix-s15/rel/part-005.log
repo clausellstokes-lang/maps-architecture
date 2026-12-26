@@ -1,0 +1,154 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/town-fusion.test.ts > fusion: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first fusion: {"districts":94,"replayed":94,"faces":1525,"lines":2491,"farLines":218,"ends":4982,"junctionEnds":4321,"levelZeroEnds":0,"levelZeroWays":0,"seams":0,"twoSeamLines":0,"portals":0,"runs":2491,"runPortals":0,"bounding":0,"seamAt":0,"seamByFarSide":0,"junctionRows":3657,"cuts":1340,"refusedBoth":2,"takenOut":1,"lanes":1337,"slits":0,"lanePortals":0,"crossroads":0,"sequences":1504,"sequenceCuts":8813,"sequenceArms":1594}; stopped []
+
+ ✓ |bench| test/plan-first/town-fusion.test.ts (13 tests) 159676ms
+   ✓ fusion: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 14337ms
+     ✓ seed 2 13234ms
+     ✓ seed 3 12116ms
+     ✓ seed 4 12343ms
+     ✓ seed 5 12771ms
+     ✓ seed 6 13386ms
+     ✓ seed 7 15247ms
+     ✓ seed 8 14261ms
+     ✓ seed 9 14513ms
+     ✓ seed 10 12936ms
+     ✓ seed 11 12639ms
+     ✓ seed 12 11883ms
+stdout | test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first integrated river: {"districts":96,"replayed":96,"faces":2414,"lines":2948,"farLines":272,"ends":5896,"junctionEnds":5310,"levelZeroEnds":45,"levelZeroWays":0,"seams":734,"twoSeamLines":108,"portals":1353,"runs":2948,"runPortals":1644,"bounding":1110,"seamAt":40006,"seamByFarSide":296,"junctionRows":4722,"cuts":1985,"refusedBoth":4,"takenOut":3,"lanes":1978,"slits":0,"lanePortals":313,"crossroads":0,"sequences":1536,"sequenceCuts":9156,"sequenceArms":1444}; stopped []
+
+ ✓ |bench| test/plan-first/town-integrated-river.test.ts (13 tests) 402658ms
+   ✓ integrated, with a river: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 36652ms
+     ✓ seed 2 43652ms
+     ✓ seed 3 48047ms
+     ✓ seed 4 34019ms
+     ✓ seed 5 30573ms
+     ✓ seed 6 34164ms
+     ✓ seed 7 30425ms
+     ✓ seed 8 28955ms
+     ✓ seed 9 22513ms
+     ✓ seed 10 31757ms
+     ✓ seed 11 33619ms
+     ✓ seed 12 28271ms
+stdout | test/plan-first/town-integrated.test.ts > integrated: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first integrated: {"districts":96,"replayed":96,"faces":2278,"lines":3146,"farLines":320,"ends":6292,"junctionEnds":5580,"levelZeroEnds":0,"levelZeroWays":0,"seams":1092,"twoSeamLines":214,"portals":2112,"runs":3146,"runPortals":2386,"bounding":1466,"seamAt":39625,"seamByFarSide":150,"junctionRows":4849,"cuts":1990,"refusedBoth":5,"takenOut":3,"lanes":1982,"slits":0,"lanePortals":370,"crossroads":0,"sequences":1536,"sequenceCuts":9086,"sequenceArms":1334}; stopped []
+
+ ✓ |bench| test/plan-first/town-integrated.test.ts (13 tests) 213020ms
+   ✓ integrated: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 19643ms
+     ✓ seed 2 18871ms
+     ✓ seed 3 17535ms
+     ✓ seed 4 17838ms
+     ✓ seed 5 17414ms
+     ✓ seed 6 16251ms
+     ✓ seed 7 18900ms
+     ✓ seed 8 18660ms
+     ✓ seed 9 16683ms
+     ✓ seed 10 18350ms
+     ✓ seed 11 15955ms
+     ✓ seed 12 16910ms
+stdout | test/plan-first/written-fusion-river.test.ts > fusion, with a river: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, fusion river: {"districts":227,"lanes":1623,"groups":6,"late":137,"pieces":1821,"moved":3,"seeds":1,"since":0,"minted":6460,"seams":0,"portals":0}
+
+ ✓ |bench| test/plan-first/written-fusion-river.test.ts (13 tests) 879890ms
+   ✓ fusion, with a river: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 81694ms
+     ✓ seed 2 112188ms
+     ✓ seed 3 103710ms
+     ✓ seed 4 82958ms
+     ✓ seed 5 59994ms
+     ✓ seed 6 76442ms
+     ✓ seed 7 75564ms
+     ✓ seed 8 57901ms
+     ✓ seed 9 21552ms
+     ✓ seed 10 80988ms
+     ✓ seed 11 84602ms
+     ✓ seed 12 42287ms
+stdout | test/plan-first/written-fusion.test.ts > fusion: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, fusion: {"districts":94,"lanes":1449,"groups":6,"late":69,"pieces":1540,"moved":1,"seeds":0,"since":0,"minted":5679,"seams":0,"portals":0}
+
+ ✓ |bench| test/plan-first/written-fusion.test.ts (13 tests) 174856ms
+   ✓ fusion: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 17995ms
+     ✓ seed 2 13994ms
+     ✓ seed 3 14660ms
+     ✓ seed 4 14802ms
+     ✓ seed 5 14885ms
+     ✓ seed 6 14924ms
+     ✓ seed 7 14969ms
+     ✓ seed 8 12368ms
+     ✓ seed 9 12895ms
+     ✓ seed 10 14839ms
+     ✓ seed 11 14391ms
+     ✓ seed 12 14122ms
+stdout | test/plan-first/written-integrated-river.test.ts > integrated, with a river: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, integrated river: {"districts":96,"lanes":2105,"groups":5,"late":65,"pieces":2303,"moved":7,"seeds":1,"since":0,"minted":8761,"seams":443,"portals":350}
+
+ ✓ |bench| test/plan-first/written-integrated-river.test.ts (13 tests) 932250ms
+   ✓ integrated, with a river: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 89252ms
+     ✓ seed 2 119036ms
+     ✓ seed 3 110529ms
+     ✓ seed 4 86145ms
+     ✓ seed 5 63647ms
+     ✓ seed 6 76950ms
+     ✓ seed 7 78688ms
+     ✓ seed 8 62214ms
+     ✓ seed 9 23082ms
+     ✓ seed 10 81219ms
+     ✓ seed 11 86591ms
+     ✓ seed 12 54889ms
+stdout | test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, integrated: {"districts":96,"lanes":2153,"groups":5,"late":70,"pieces":2300,"moved":4,"seeds":1,"since":0,"minted":8890,"seams":503,"portals":374}
+
+ ✓ |bench| test/plan-first/written-integrated.test.ts (13 tests) 184600ms
+   ✓ integrated: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 17447ms
+     ✓ seed 2 13550ms
+     ✓ seed 3 14991ms
+     ✓ seed 4 15103ms
+     ✓ seed 5 15387ms
+     ✓ seed 6 14839ms
+     ✓ seed 7 19387ms
+     ✓ seed 8 13711ms
+     ✓ seed 9 13880ms
+     ✓ seed 10 15486ms
+     ✓ seed 11 15478ms
+     ✓ seed 12 15334ms
+ ✓ |bench| test/profile/analysers.test.ts (11 tests) 12ms
+profile: --seed is required; usage: corepack pnpm bench -- profile --seed N [--run fusion|integrated] [--stage S8] [--mode plain|cpu|count] [--cuts] [--window N] [--out DIR] [--tag T] [--interval µs] [--top N] [--frame-ha N --walled-ha N] [--no-cut-count] [--load-max L] [--load-wait S] [--fns a,b] [--joint A>B] [--exclude F]
+ ✓ |bench| test/profile/entry.test.ts (15 tests) 9ms
+ ✓ |bench| test/scaffold/smoke.test.ts (3 tests) 13ms
+scan: 2925 files (whole text 25, sources 1544, JSON strings 125, bytes only 1231); normalisationVersion 1
+scan: 120 hits (token 8, 3-gram 50, colour 0, file 0, list 62); 120 allowed, 0 unreviewed
+scan: report /tmp/plat-k06-scan-out-2x3yWR/scan-report.json (19400 bytes)
+ ✓ |bench| test/scan/scan.test.ts (9 tests) 19378ms
+   ✓ the entry resolves plat/ from its own place (N-23: a scratch copy scans itself) (3)
+     ✓ on this tree, the real run stops naming denylist.json (exit 2) while the list is absent; with the list present it runs (exit 0 or 1, never 2) 7058ms
+     ✓ on this tree with a deny-list present (a synthetic one beside it), the real run scans plat/ and exits 0 or 1, never 2 (K6-6) 12223ms
+ ✓ |bench| test/site/compose.test.ts (12 tests) 92945ms
+   ✓ the spike only watches: the derivation equals runBase's through S6 (3)
+     ✓ relief-60, seed 1: the stage roots S1 – S6, the S6 records and the report's bugs equal runBase's (which goes on to S8) 40667ms
+     ✓ S6 composed by the harness with the switch off is the base's S6: the same roots, districts and fields digest 14181ms
+   ✓ R12-5's coarsening switch (C-0080): one step coarser hydrology and fields, nothing upstream changed (1)
+     ✓ relief-60, seed 1: hydrology 25 → 32 m, fields 32 → 48 m, the heights before the carve identical, the switch reported 13523ms
+   ✓ the receipts on a derivation, each with its negative control (relief-60, seed 1, the test size) (5)
+     ✓ D8: every hydrology cell and every land cell has a direction and drains off the grid; one undefined land cell is counted 3031ms
+     ✓ containment, sampled inside the perimeter; a perimeter widened to the frame reaches the hinterland and is caught 345ms
+     ✓ the corpus takes every L1 face a district owns and every L0 face a water body owns; the fields' receipts hold and see the switch 2531ms
+   ✓ hardening round S3: a refused stage's record carries the runner's code and detail (Q122) (1)
+     ✓ a refusal planted at S5's end (relief-60 default seed 1, test size, which otherwise commits whole): the record names S5 with the runner's code and its detail text, and the class carries it once 16981ms
+   ✓ hardening round S3: the record's per-stage work rows (Q118) (1)
+     ✓ relief-60 default seed 1 (test size): every façade batch in kernelBatches with its overlay's counts; route.nodes at S3 and S4 from the slice's and S4's reports over the lattice 1581ms
+
+ Test Files  12 passed (12)
+      Tests  141 passed (141)
+   Start at  06:04:03
+   Duration  3076.15s (tests 100%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/rel/part-005.json

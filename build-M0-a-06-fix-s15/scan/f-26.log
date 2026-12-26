@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/noise/adapter.test.ts (5 tests) 513ms
+   ✓ the simplex-noise adapter (§14: one adapter file; C-0065) (5)
+     ✓ takes values in [−1, 1] and is 0 on the lattice corners (simplex noise's own property) 383ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  05:54:00
+   Duration  958ms (tests 64%, transform 23%, setup 7%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-26.json

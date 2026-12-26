@@ -1,0 +1,71 @@
+{
+ "tree": "tree",
+ "seed": 21,
+ "seqs": 2900,
+ "removals": 6817,
+ "seats": 483,
+ "refused": 40,
+ "twinRefused": {
+  "also L3": 25,
+  "also L2": 6
+ },
+ "parties": {
+  "vertex finer, on a coarser run": 17,
+  "one level": 22,
+  "edge finer, on a coarser run": 1
+ },
+ "differs": {
+  "L2 a seat not written": 27,
+  "L3 a seat not written": 21,
+  "L2 other": 2,
+  "L3 other": 3
+ },
+ "codes": {
+  "laying a chain vertex inside a finer face at (#, #) (kept content)": 1260,
+  "laying the chain would cross a finer edge at (#, #)–(#, #) (kept co": 35,
+  "laying the chain would split a finer face at (#, #) (kept content)": 120,
+  "laying insert: no route from (#, #) to (#, #) keeps clearance (§#) ": 1,
+  "laying an L# batch wrote the L# index (insert of face # (L#)) outsi": 36,
+  "laying a chain vertex within attractCm of a finer edge at (#, #) (k": 112,
+  "laying the chain passes within attractCm of a finer vertex at (#, #": 8,
+  "laying the chain would share a finer edge at (#, #)–(#, #) (kept co": 10,
+  "laying the chain comes within attractCm of a finer edge at (#, #)–(": 32,
+  "laying a chain vertex within attractCm of a finer vertex at (#, #) ": 56,
+  "laying empty": 2
+ },
+ "probs": {
+  "unequal as laid": 100
+ },
+ "left": 0,
+ "ex": [
+  "vertex finer, on a coarser run clearance: the vertex (3249, 1920) stands within minEdge of the edge (3798, 1736)–(3031, 2015) (§3.10) #28 x:0,x:1,x:3",
+  "vertex finer, on a coarser run clearance: the vertex (1235, 1443) stands within minEdge of the edge (1213, 1457)–(1857, 1504) (§3.10) #30 x:1",
+  "vertex finer, on a coarser run clearance: the vertex (2344, 1780) stands within minEdge of the edge (2364, 1762)–(1894, 1770) (§3.10) #84 x:1,x:0",
+  "vertex finer, on a coarser run clearance: the vertex (2026, 2257) stands within minEdge of the edge (2005, 2240)–(4000, 2691) (§3.10) #640 x:2,x:0",
+  "vertex finer, on a coarser run clearance: the vertex (2993, 2392) stands within minEdge of the edge (3016, 2378)–(0, 2670) (§3.10) #708 x:2",
+  "vertex finer, on a coarser run clearance: the vertex (1613, 1465) stands within minEdge of the edge (1647, 1408)–(0, 2760) (§3.10) #856 x:2",
+  "vertex finer, on a coarser run clearance: the vertex (2211, 2357) stands within minEdge of the edge (2178, 2364)–(4000, 2669) (§3.10) #976 x:2",
+  "vertex finer, on a coarser run clearance: the vertex (1542, 2072) stands within minEdge of the edge (0, 1487)–(1575, 2061) (§3.10) #1028 x:3,x:2",
+  "vertex finer, on a coarser run clearance: the vertex (1586, 1827) stands within minEdge of the edge (1905, 1653)–(1554, 1816) (§3.10) #1428 x:2",
+  "vertex finer, on a coarser run clearance: the vertex (1915, 1448) stands within minEdge of the edge (1948, 1433)–(0, 1443) (§3.10) #1465 x:0",
+  "vertex finer, on a coarser run clearance: the vertex (1768, 1866) stands within minEdge of the edge (1238, 1830)–(1801, 1881) (§3.10) #1596 x:1",
+  "edge finer, on a coarser run clearance: the vertex (573, 1345) stands within minEdge of the edge (547, 1363)–(702, 1410) (§3.10) #1915 x:0",
+  "L2 differs #2448 x:1,x:0",
+  "L3 differs #2448 x:1,x:0",
+  "L3 differs #2541 x:1,x:0",
+  "L2 differs #2812 x:1,x:0",
+  "L3 differs #2812 x:1,x:0"
+ ],
+ "rows": {
+  "index-freshness: an L# batch wrote the L# index (insert of face # (L#)) outside its promotions and demotions": 58,
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 78
+ },
+ "rowsText": [
+  "index-freshness: an L4 batch wrote the L3 index (insert of face 4 (L3)) outside its promotions and demotions",
+  "clearance: the vertex (3249, 1920) stands within minEdge of the edge (3798, 1736)–(3031, 2015)",
+  "clearance: the vertex (1235, 1443) stands within minEdge of the edge (1213, 1457)–(1857, 1504)",
+  "clearance: the vertex (1235, 1443) stands within minEdge of the edge (1213, 1457)–(1857, 1504)",
+  "index-freshness: an L4 batch wrote the L2 index (insert of face 1 (L2)) outside its promotions and demotions",
+  "index-freshness: an L4 batch wrote the L3 index (insert of face 1 (L3)) outside its promotions and demotions"
+ ]
+}

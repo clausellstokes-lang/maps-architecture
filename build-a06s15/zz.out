@@ -1,0 +1,12 @@
+[2021,2021] [2000,2900] laying failed m: expected { ok: false, …(2) } to match object { ok: true }
+(2 matching properties omitted from actual)
+[2021,2021] [2100,2900] laying failed m: expected { ok: false, …(2) } to match object { ok: true }
+(2 matching properties omitted from actual)
+[2021,2021] [2300,2900] laying failed m: expected { ok: false, …(2) } to match object { ok: true }
+(2 matching properties omitted from actual)
+[2023,2023] [2000,2900] laying failed m: expected { ok: false, …(2) } to match object { ok: true }
+(2 matching properties omitted from actual)
+[2023,2023] [2100,2900] laying failed m: expected { ok: false, …(2) } to match object { ok: true }
+(2 matching properties omitted from actual)
+[2023,2023] [2300,2900] laying failed m: expected { ok: false, …(2) } to match object { ok: true }
+(2 matching properties omitted from actual)

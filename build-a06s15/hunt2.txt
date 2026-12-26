@@ -1,0 +1,12 @@
+64 64 a row the vertex carries doubled differs in 0
+68 68 the strangers before the restored differs in 0
+77 77 the new point beside another edge differs in 16
+   T #11 x:2 E_INVARIANT clearance: the vertex (1338, 2060) stands within minEdge of the edge (0, 2019)–(1591, 2046) (§3.10) 2181 -1161117816 
+   M #11 x:2 E_INVARIANT clearance: the vertex (1338, 2042) stands within minEdge of the edge (0, 1901)–(1537, 2044) (§3.10) 2181 -1161117816
+   T #41 x:2 E_INVARIANT clearance: the vertex (1393, 1792) stands within minEdge of the edge (1514, 1793)–(0, 1874) (§3.10) 2050 227130394 
+   M #41 x:2 E_INVARIANT clearance: the vertex (1393, 1799) stands within minEdge of the edge (1572, 1790)–(0, 2031) (§3.10) 2050 227130394
+   T #50 x:0,y:1 E_INVARIANT clearance: the vertex (1730, 1722) stands within minEdge of the edge (1952, 1722)–(0, 1827) (§3.10) 2611 1762622068 
+   M #50 x:0,y:1 E_INVARIANT clearance: the vertex (1731, 1734) stands within minEdge of the edge (1909, 1728)–(0, 2006) (§3.10) 2611 1762622068
+83 83 the bend not asked where the edge goes through a vertex differs in 0
+87 87 a vertex between the edge and its parts differs in 0
+88 88 a vertex across the edge differs in 0

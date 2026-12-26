@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/arr/bands/observer.test.ts > line 6 (a), (c): the observer's relation classes against derived.test.ts's reading > line 8's fixtures and a corpus slice: equal classes wherever the two no-move readings agree; an attracted first read never no-move (OB1)
+OBSERVER classes: 45 reads, 45 with both classes, no-move readings agree on 45, disagree on 0 (REPORTED: []); attracted first reads 28
+
+stdout | test/arr/bands/observer.test.ts > line 6 (b): the arena form of the definition oracle > on every corpus face it judges (line 8's fixtures, round S20's F1 counterexample, B-FUZZ chord networks): at GRID_CM the capped form IS the oracle (judge) on the arena's truth — X's whole verdict, X + 10 cm's samples; its vertex and simplicity checks are the same at its capped step, so X + 10 cm failed by a vertex or simplicity fault is failed at the capped step; where the record's and the arena's chain geometry coincide, the two readings and verdicts are equal — the sample-only catches at the capped step and the record-against-arena verdicts elsewhere counted, never asserted
+OBSERVER arena form: 38 faces judged by both forms; at GRID_CM the capped form = judge on the arena's truth on all; the record's chain geometry the arena's on 21 (readings and verdicts equal), elsewhere the verdicts on X equal on 17 of 17 (counted: []); X + 10 cm failed by the arena truth's oracle on 37: at the capped step 36 with a vertex or simplicity fault (asserted, all caught), 1 by samples alone, caught 0 of 1 (counted, never asserted); the record form's X + 10 cm verdict differs on 0 (counted: []); UNJUDGED {"profile reading":9}; the fixtures' floors {"judged":31,"same":14,"planted":30,"byVertex":29,"sampleOnly":1}
+
+stdout | test/arr/bands/observer.test.ts > line 6 (b): the arena form of the definition oracle > round S20's F1, a named fixture (network [{a: 11879, b: 919, hw: 10, round}], face 1): X + 10 cm is failed by the record form by 13 samples; the arena form at GRID_CM reads the same 13; at its capped step (22.80 cm) it has no sample in the ≈ 2 cm strip and no vertex fault — clean: the capped form does not promise a sample-only catch
+OBSERVER F1 fixture: face 1 area 2080000 cm²; X + 10 cm: record 13 misses (judged 4873 of 5200), arena at GRID_CM 13 (judged 4873 of 5200), arena at step 22.80 0 misses, 0 vertex faults (judged 3710 of 3990); first record misses ["(370, 2730) band read as kerb","(350, 2830) band read as kerb","(330, 2930) band read as kerb"]
+
+stdout | test/arr/bands/observer.test.ts > line 6 (c): the lineage, the identity and the plants > a two-cut fixture: each grandchild's parent is the child it was cut from (the latest containing content), never the root (OB2); the identity holds or is classed
+OBSERVER two-cut: T3 ORACLE two-cut: distinct keys judged 6 of 6 (share 1.000), clean 6, faults 0; UNJUDGED by class {}; samples per face median 4005, p99 4047, faces at the cap 6 | T4 IDENTITY two-cut: distinct contents with a parent 4; I(F) = X(F) 4; unequal by class {}; roots 2
+
+stdout | test/arr/bands/observer.test.ts > line 6 (c): the lineage, the identity and the plants > both plants FAIL: the comparand +5 cm on every no-move read fails the relation; X +10 cm before the oracle fails the oracle
+OBSERVER plants: relation +5 cm 1 failures on 11 no-move reads; oracle +10 cm 28 faults of 29 judged
+
+stdout | test/arr/bands/observer.test.ts > J785 (2): the local arbitration (the served region against X, the truth read at the difference) > a MOVED read of the corpus (the ring and holeSlit fixtures) is X-RIGHT, and X-WRONG with X +10 cm; no fixture read is X-WRONG unplanted (LA2)
+OBSERVER local arbitration (fixtures): ["half face 0 MOVED → UNDECIDED","half face 1 MOVED → UNDECIDED","half face 2 MOVED → UNDECIDED","oblique face 1 MOVED → THIN","ring face 1 MOVED → X-RIGHT","holeSlit face 1 MOVED → X-RIGHT","reach face 0 MOVED → X-RIGHT","reach face 1 MOVED → X-RIGHT","reach face 2 MOVED → X-RIGHT","noReach face 1 MOVED → X-RIGHT","noReach face 2 MOVED → X-RIGHT","narrow face 0 MOVED → THIN","narrow face 1 MOVED → THIN"]
+
+ ✓ |kernel| test/arr/bands/observer.test.ts (10 tests) 50373ms
+   ✓ line 6 (a), (c): the observer's relation classes against derived.test.ts's reading (1)
+     ✓ line 8's fixtures and a corpus slice: equal classes wherever the two no-move readings agree; an attracted first read never no-move (OB1) 4225ms
+   ✓ the observer's reported distances (1)
+     ✓ hausdorffFast is relation.ts's hausdorff (its samples, its segDist): X against X_U and the construction's region on every fixture face 28554ms
+   ✓ line 6 (b): the arena form of the definition oracle (3)
+     ✓ on every corpus face it judges (line 8's fixtures, round S20's F1 counterexample, B-FUZZ chord networks): at GRID_CM the capped form IS the oracle (judge) on the arena's truth — X's whole verdict, X + 10 cm's samples; its vertex and simplicity checks are the same at its capped step, so X + 10 cm failed by a vertex or simplicity fault is failed at the capped step; where the record's and the arena's chain geometry coincide, the two readings and verdicts are equal — the sample-only catches at the capped step and the record-against-arena verdicts elsewhere counted, never asserted 3688ms
+   ✓ line 6 (c): the lineage, the identity and the plants (2)
+     ✓ both plants FAIL: the comparand +5 cm on every no-move read fails the relation; X +10 cm before the oracle fails the oracle 9529ms
+   ✓ J785 (2): the local arbitration (the served region against X, the truth read at the difference) (3)
+     ✓ a MOVED read of the corpus (the ring and holeSlit fixtures) is X-RIGHT, and X-WRONG with X +10 cm; no fixture read is X-WRONG unplanted (LA2) 4240ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  05:52:24
+   Duration  52.47s (tests 96%, transform 3%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-06.json

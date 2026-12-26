@@ -1,0 +1,29 @@
+{
+ "tree": "base",
+ "seed": 12,
+ "mode": "all",
+ "seqs": 2500,
+ "batches": 2500,
+ "refused": {
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 1
+ },
+ "restored": 8102,
+ "r071": 264,
+ "r142": 0,
+ "worst": 1.1940056468751055,
+ "later": 11823,
+ "l071": 535,
+ "l142": 0,
+ "worstLater": 1.1940056468751055,
+ "digest": 0,
+ "probs": {},
+ "unequal": 0,
+ "hist": {},
+ "ex": [],
+ "rows": {
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 1
+ },
+ "rowsText": [
+  "clearance: the vertex (780, 1058) stands within minEdge of the edge (828, 945)–(667, 1183)"
+ ]
+}

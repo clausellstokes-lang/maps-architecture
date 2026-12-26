@@ -1,0 +1,140 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5cd/standing.test.ts (3 tests) 83ms
+ ❯ |layout| test/growth/s5cd/trim.test.ts (42 tests | 2 failed) 159982ms
+   ✓ the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) (6)
+     ✓ a real trim beside it (the end 10 m beyond the boundary): cut at the exit, a new `end` row there, the old one dropped 45ms
+     ✓ a trim of 30 cm (the exit beyond attractCm of the end): cut at the exit, a new `end` row 11ms
+     ✓ the exit 0.4 cm short of the end (on the lattice, the end itself): no stretch removed, no refusal, the street final with its own `end` row 7ms
+     ✓ the exit 2 cm short of the end (way:65's case: within attractCm, the cut lands on the end vertex): no stretch removed, no refusal, the street final with its own `end` row 5ms
+     ✓ the exit 26 cm short of the end (attractCm, inclusive): no stretch removed, no refusal, the street final with its own `end` row 5ms
+     ✓ a real trim after it in the same batch takes the next junction id: the untrimmed street burns none (B-1, M8) 8ms
+   ✓ the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) (6)
+     ✓ its `to` names no row: `E_DEGENERATE` counted, the street left provisional, nothing written 20ms
+     ✓ its `to` is a bearing (an end the kernel would not mark): `E_DEGENERATE` counted, the street left provisional, nothing written 8ms
+     ✓ its end row holds a second arm: `E_DEGENERATE` counted, the street left provisional, nothing written 9ms
+     ✓ its end row is of another kind (a T): `E_DEGENERATE` counted, the street left provisional, nothing written 11ms
+     ✓ its end row is another street's: `E_DEGENERATE` counted, the street left provisional, nothing written 11ms
+     ✓ a street whose step ends within the snap reach of a dead end does not snap to it: the `end` row keeps its one arm 13ms
+   ✓ the trim asks what else stands on the part it removes, just beyond the boundary (Q243) (15)
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond 30ms
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond, the street running south (the trim reads its run in reverse) 13ms
+     ✓ an arterial across the provisional end, 45 degrees, 35 cm beyond 13ms
+     ✓ an arterial across the provisional end, 42 degrees, 27 cm beyond 11ms
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond, on the end vertex itself: nothing to trim 10ms
+     ✓ an arterial across the provisional end, control: 45 degrees, 6 m beyond: the cut stays at the exit 14ms
+     ✓ an arterial across the provisional end, control: 90 degrees, 60 cm beyond, the street ending on it: the cut stays at the exit 11ms
+     ✓ two provisional ends that cross, 45 degrees, 28 cm beyond, the straight one first: both end on the vertex they share 19ms
+     ✓ two provisional ends that cross, 45 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share 9ms
+     ✓ two provisional ends that cross, 35 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share 17ms
+     ✓ by hand: a way that ends on its end vertex, 30 cm beyond the boundary: nothing to trim 5ms
+     ✓ by hand: control: an arterial across the part that stays, 40 cm inside: the cut stays at the exit 5ms
+     ✓ by hand: control: a way that ends on the street 10 cm inside the boundary: the cut lands on its vertex 6ms
+     ✓ by hand: a way that ends on the street within reach of the street's own T, the exit 10 cm beyond that T 6ms
+     ✓ control, by hand: a lane's own junction on the street 10 cm inside the boundary: the cut lands on it, the street stays, the junction stands on both ways 5ms
+   ✓ the trim reads a street from the vertex its `from` junction stands on (Q247) (12)
+     ✓ north, the first point 19 cm from a bend of the main road, which takes it: cut at the boundary, the part on the main road kept 6ms
+     ✓ north, an oblique main road with no bend near: the T stands on the lattice point beside, 1 cm off: cut at the boundary, the part on the main road kept 6ms
+     ✓ south, the same as the first: cut at the boundary, the part on the main road kept 5ms
+     ✓ north, the first point on the bend itself: cut at the boundary, the part on the main road kept 5ms
+     ✓ south, the first point on the bend itself: cut at the boundary, the part on the main road kept 6ms
+     ✓ goes whole, with its T and its end row: 9 m inside, 50 m outside: the inner part is shorter than a block 5ms
+     ✓ goes whole, with its T and its end row: the exit 20 cm beyond its own T, on which the cut lands: nothing of it is inside 4ms
+     ✓ goes whole, with its T and its end row: the same, its first point on the bend itself 4ms
+     ✓ goes whole, with its T and its end row: the same, a lane 4ms
+     ✓ goes whole, with its T and its end row: the same, a lane whose first point the bend took 5ms
+     ✓ a street that comes back beside its own T: the end nearer to the recorded point is the wrong one 4ms
+     ✓ its `from` row on neither end: counted `E_RUNS`, nothing written, still provisional 3ms
+   ❯ the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) (2)
+     × the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand 68911ms
+     × the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand 81818ms
+   ✓ the trim on a town whose street it read from the wrong end (Q247) (1)
+     ✓ flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more 8854ms
+ ✓ |layout| test/infill/bands/blockDepthRange.test.ts (14 tests) 13ms
+ ✓ |layout| test/infill/bands/granularityBands.test.ts (20 tests) 22ms
+ ✓ |layout| test/infill/bands/properties.test.ts (5 tests) 253ms
+ ✓ |layout| test/infill/bands/shipped.test.ts (6 tests) 19ms
+ ✓ |layout| test/infill/fabric/batchDoor.test.ts (6 tests) 21670ms
+   ✓ S8’s district batches go through the runner’s batch door (queue row Q39, RL3) (5)
+     ✓ with a floor for `block` injected the row reads pass, counted once per committed district batch; the batches’ kernel work is charged under cut.kernelCalls 3075ms
+     ✓ with a floor no block meets every district is refused with the kernel’s code, nothing of it committed, and the row reads failed (M0-x-02’s note 32) 1238ms
+     ✓ the map is the one the façade gives: equal roots, lanes, blocks, portals and records; the door’s faces alone carry S8’s rank 2321ms
+     ✓ the base run: S8’s blocks carry S8’s rank and every committed district batch counts one evaluation of the row 13880ms
+   ✓ a district the door refuses leaves the shared width map as it was (notes N-19, on the door’s way) (1)
+     ✓ a door that runs the batch’s callback and then refuses: every width of the refused run gone, the entries and their order kept 1036ms
+ ✓ |layout| test/infill/fabric/cells.test.ts (3 tests) 1700ms
+   ✓ S8 refuses an unreadable cut cell instead of standing in a constant (notes N-12) (3)
+     ✓ the shipped cells read as numbers: the same fixture runs 1638ms
+ ✓ |layout| test/infill/fabric/continuation.test.ts (4 tests) 5481ms
+   ✓ step 10 through S8: a crossroads at an interior junction (notes N-6) (2)
+     ✓ collinear (B due north): the antenna’s cut continues across L at J — admitted, a lane ends at J 1826ms
+     ✓ 9° off the arrival (beyond 6°, inside 12° and 60°): refused continuation-angle, and the face is cut by a later rung 1729ms
+   ✓ step 10 never crosses a district-boundary edge (notes N-6, N-23 (a)) (2)
+     ✓ L bounds the district (its east half the second district’s): refused continuation-boundary 1014ms
+     ✓ L in no seam, but B — through J — the district’s seam: the end read on the interior spine L is refused continuation-boundary all the same 908ms
+ ✓ |layout| test/infill/fabric/deep.test.ts (6 tests) 522ms
+   ✓ the deep test: 0.6 × the band’s plot depth (N-27, E12) (3)
+     ✓ chooses the treatment by the shares and the reach by the weights, cumulatively; a spine treatment is open 492ms
+ ✓ |layout| test/infill/fabric/fwork.test.ts (6 tests) 1978ms
+   ✓ F-WORK on cut.recursionDepth (C-0085) (4)
+     ✓ cuts fewer faces than the unlimited run, with every block still recorded 1629ms
+ ✓ |layout| test/infill/fabric/holedStars.test.ts (3 tests) 3393ms
+   ✓ a holed face whose plan is refused E_NOT_TWO_CROSSINGS ends its ladder (queue row Q92 (a)) (2)
+     ✓ the shipped cells: ‘flatten’ and ‘far run’ are both met on faces with a hole; each such face ends cut, slit or, within rung (d)’s bound, a court; none stands unresolved, no district is refused 2370ms
+     ✓ the MFCG preset: ‘flatten’ and ‘far run’ are both met on faces with a hole; each such face ends cut, slit or, within rung (d)’s bound, a court; none stands unresolved, no district is refused 806ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) > the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+AssertionError: expected [ 14, 11 ] to deeply equal [ 13, 11 ]
+
+- Expected
++ Received
+
+  [
+-   13,
++   14,
+    11,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:504:55
+    502|       ]);
+    503|       const pr3 = s5.prune[2];
+    504|       expect([pr3.trimmed.length, pr3.pruned.length]).toEqual([c.trims…
+       |                                                       ^
+    505|       expect(pr3.trimmed.some((x) => x.way === c.way)).toBe(false);
+    506|       const g3 = s5.growth[2];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) > the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+AssertionError: expected [ 8, 6 ] to deeply equal [ 9, 9 ]
+
+- Expected
++ Received
+
+  [
+-   9,
+-   9,
++   8,
++   6,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:504:55
+    502|       ]);
+    503|       const pr3 = s5.prune[2];
+    504|       expect([pr3.trimmed.length, pr3.pruned.length]).toEqual([c.trims…
+       |                                                       ^
+    505|       expect(pr3.trimmed.some((x) => x.way === c.way)).toBe(false);
+    506|       const g3 = s5.growth[2];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  2 failed | 116 passed (118)
+   Start at  07:01:42
+   Duration  208.05s (tests 95%, import 4%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/rel/part-029.json

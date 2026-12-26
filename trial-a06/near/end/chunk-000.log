@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/trial-wt/plat
+
+ ✓ |kernel| test/invariants/fuzz.test.ts (16 tests) 2993ms
+   ✓ B-FUZZ: the suite on every batch of the fuzz runs (12)
+     ✓ seed 6: no batch the oracles accept is refused by the suite; every arena passes the CI sweep 364ms
+     ✓ seed 10: no batch the oracles accept is refused by the suite; every arena passes the CI sweep 442ms
+   ✓ §13.2 cost model: a count that grows with the arena fails (2)
+     ✓ an L2 lane inside the corner block, then its removal: the same checked counts at k = 4, 8, 12, 16 (an interior block in each) 398ms
+   ✓ B-FUZZ: the suite on warp steps (M0-a-13's moves), the held set and the moved vertices as its context (1)
+     ✓ 48 warp cases over random arrangements: no valid step refused by the suite; every arena passes the CI sweep 542ms
+ ✓ |kernel| test/invariants/fixtures.test.ts (147 tests) 1331ms
+ ✓ |kernel| test/tx/chains.test.ts (4 tests) 113ms
+ ✓ |kernel| test/tx/clauses.test.ts (16 tests) 241ms
+ ✓ |kernel| test/invariants/debug.test.ts (7 tests) 190ms
+ ✓ |kernel| test/invariants/expect.test.ts (10 tests) 192ms
+ ✓ |kernel-tiny| test/tx/chains.test.ts (4 tests) 124ms
+ ✓ |kernel-tiny| test/tx/clauses.test.ts (16 tests) 215ms
+
+ Test Files  8 passed (8)
+      Tests  220 passed (220)
+   Start at  03:21:19
+   Duration  13.95s (tests 42%, transform 28%, import 27%, setup 3%)
+
+    Isolate  8 workers spawned · ~131ms startup each (spawn + environment, per file)
+             at least ~917ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/trial-a06/near/end/chunk-000.json

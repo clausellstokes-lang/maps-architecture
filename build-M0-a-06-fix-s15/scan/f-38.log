@@ -1,0 +1,11 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/types/types.test.ts (7 tests) 98ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  05:54:49
+   Duration  990ms (import 52%, transform 31%, tests 12%, setup 4%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-38.json

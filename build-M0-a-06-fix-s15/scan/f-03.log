@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/arr/bands/exactread.test.ts (6 tests) 1249ms
+   ✓ LINE 2: the exact read — X with its spine map and splits, writing nothing, refusing typed (6)
+     ✓ (i), (ii), (iv) every live L1 face of line 8's fixtures 675ms
+     ✓ (i), (ii), (iv) the corpus: 10 B-FUZZ chord networks, three S8-style cuts each 505ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  05:51:51
+   Duration  3.40s (transform 51%, tests 39%, import 8%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-03.json

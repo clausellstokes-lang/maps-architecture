@@ -1,0 +1,66 @@
+{
+ "tree": "tree",
+ "seed": 7,
+ "seqs": 2902,
+ "removals": 6806,
+ "seats": 488,
+ "refused": 25,
+ "twinRefused": {
+  "also L3": 10,
+  "also L2": 4
+ },
+ "parties": {
+  "one level": 18,
+  "vertex finer, on a coarser run": 7
+ },
+ "differs": {
+  "L2 a seat not written": 25,
+  "L3 a seat not written": 33,
+  "L2 other": 1
+ },
+ "codes": {
+  "laying a chain vertex inside a finer face at (#, #) (kept content)": 1299,
+  "laying a chain vertex within attractCm of a finer vertex at (#, #) ": 42,
+  "laying the chain would split a finer face at (#, #) (kept content)": 97,
+  "laying a chain vertex within attractCm of a finer edge at (#, #) (k": 99,
+  "laying an L# batch wrote the L# index (insert of face # (L#)) outsi": 33,
+  "laying the chain would cross a finer edge at (#, #)–(#, #) (kept co": 31,
+  "laying the chain comes within attractCm of a finer edge at (#, #)–(": 30,
+  "laying the chain passes within attractCm of a finer vertex at (#, #": 9,
+  "laying the chain would share a finer edge at (#, #)–(#, #) (kept co": 7,
+  "laying insert: no route from (#, #) to (#, #) keeps clearance (§#) ": 6
+ },
+ "probs": {
+  "unequal as laid": 98,
+  "L# face # does not lie in its parent (L# face #)": 2,
+  "nesting: an L# island face lies across its parent's boundary": 2
+ },
+ "left": 0,
+ "ex": [
+  "vertex finer, on a coarser run clearance: the vertex (750, 2085) stands within minEdge of the edge (836, 1698)–(716, 2121) (§3.10) #333 x:3,x:2",
+  "L3 face 4 does not lie in its parent (L2 face 1) #471 x:0",
+  "nesting: an L3 island face lies across its parent's boundary #471 x:0",
+  "L3 face 4 does not lie in its parent (L2 face 1) #471 x:1",
+  "nesting: an L3 island face lies across its parent's boundary #471 x:1",
+  "vertex finer, on a coarser run clearance: the vertex (1447, 1799) stands within minEdge of the edge (1270, 1815)–(1461, 1824) (§3.10) #489 x:3",
+  "vertex finer, on a coarser run clearance: the vertex (1895, 1419) stands within minEdge of the edge (1942, 1400)–(0, 1582) (§3.10) #684 x:0",
+  "vertex finer, on a coarser run clearance: the vertex (2148, 1369) stands within minEdge of the edge (0, 1323)–(2161, 1394) (§3.10) #1291 x:1,x:0",
+  "vertex finer, on a coarser run clearance: the vertex (2946, 1621) stands within minEdge of the edge (2076, 1335)–(2971, 1652) (§3.10) #1545 x:0",
+  "vertex finer, on a coarser run clearance: the vertex (2022, 1588) stands within minEdge of the edge (2002, 1562)–(2046, 1568) (§3.10) #1679 x:1",
+  "vertex finer, on a coarser run clearance: the vertex (1198, 2315) stands within minEdge of the edge (1291, 2293)–(956, 2345) (§3.10) #2202 x:2",
+  "L2 differs #2496 x:1"
+ ],
+ "rows": {
+  "index-freshness: an L# batch wrote the L# index (insert of face # (L#)) outside its promotions and demotions": 50,
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 39,
+  "nesting: an L# island face lies across its parent's boundary": 2
+ },
+ "rowsText": [
+  "index-freshness: an L3 batch wrote the L2 index (insert of face 1 (L2)) outside its promotions and demotions",
+  "clearance: the vertex (1646, 1708) stands within minEdge of the edge (1627, 1686)–(3236, 2066)",
+  "clearance: the vertex (1646, 1708) stands within minEdge of the edge (1627, 1686)–(3236, 2066)",
+  "clearance: the vertex (3136, 1602) stands within minEdge of the edge (3118, 1213)–(3113, 1650)",
+  "clearance: the vertex (750, 2085) stands within minEdge of the edge (836, 1698)–(716, 2121)",
+  "clearance: the vertex (750, 2085) stands within minEdge of the edge (836, 1698)–(716, 2121)"
+ ]
+}

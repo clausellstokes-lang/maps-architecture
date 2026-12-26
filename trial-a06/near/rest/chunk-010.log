@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/trial-wt/plat
+
+ ✓ |kernel| test/insert/step3-5/stretch.test.ts (60 tests) 1037ms
+   ✓ LINE 5 (round S18): in the fifth pass an anchor of the bound's reach changes no step-3 contact (r8 read once) (1)
+     ✓ 2 000 segments over 40 random arenas: the same obstacle with and without the anchor; the anchor alone moves some outside the fifth pass 651ms
+stdout | test/insert/step3-5/snapRound.test.ts > §13.1: snap rounding idempotent and terminating within 3 passes > every segment's routing ends within 3 passes (W_SNAP_PASSES never reported), over 1 500 random multi-chain arenas
+snap rounding: the most passes any segment took 2; 4694 crossings resolved
+
+stdout | test/insert/step3-5/snapRound.test.ts > the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry wins), reproduced in order > ≈ 6.4 % of cut endpoints attracted, displaced p50 ≈ 13 cm and at most attractCm; every resulting edge ≥ 25.5 cm
+Chaikin×2 spines: median segment 8.06 m over 2596; 2930 cut endpoints, 6.55 % attracted, displaced p50 13.3 cm, at most 25.6 cm; shortest resulting edge 26.02 cm (§3.6: 7.9 m, 6.38 %, 12.9 cm, 26 cm, 25.6 cm)
+
+ ✓ |kernel| test/insert/step3-5/snapRound.test.ts (25 tests) 9737ms
+   ✓ §13.1: snap rounding idempotent and terminating within 3 passes (2)
+     ✓ re-inserting a chain's rounded output (each run of its edges) into the arena it made changes nothing (content, slots and index alike), over 400 random arenas 1455ms
+     ✓ every segment's routing ends within 3 passes (W_SNAP_PASSES never reported), over 1 500 random multi-chain arenas 5624ms
+   ✓ the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry wins), reproduced in order (1)
+     ✓ ≈ 6.4 % of cut endpoints attracted, displaced p50 ≈ 13 cm and at most attractCm; every resulting edge ≥ 25.5 cm 2585ms
+ ✓ |kernel| test/io/corrupt.test.ts (16 tests) 95ms
+ ✓ |kernel| test/io/compact.test.ts (5 tests) 2104ms
+   ✓ compactSlots (§3.9, §3.3) (5)
+     ✓ is dense, keeps the arena as it is, and leaves the original untouched 540ms
+     ✓ keeps every stored start, renamed: each vertex's out, each face's outer half-edge and hole entries (C-0207 (10)) 606ms
+     ✓ the next random batch does the same on the compacted copy as on the original 466ms
+ ✓ |kernel| test/io/format.test.ts (4 tests) 75ms
+ ✓ |kernel| test/io/digests.test.ts (2 tests) 842ms
+   ✓ the loaded arena's per-level route digests (§3.9, M0-d-04) (2)
+     ✓ equal the original's on every level, recomputed and maintained, over random arenas 800ms
+ ✓ |kernel-tiny| test/insert/step3-5/stretch.test.ts (60 tests) 1014ms
+   ✓ LINE 5 (round S18): in the fifth pass an anchor of the bound's reach changes no step-3 contact (r8 read once) (1)
+     ✓ 2 000 segments over 40 random arenas: the same obstacle with and without the anchor; the anchor alone moves some outside the fifth pass 654ms
+stdout | test/insert/step3-5/snapRound.test.ts > §13.1: snap rounding idempotent and terminating within 3 passes > every segment's routing ends within 3 passes (W_SNAP_PASSES never reported), over 1 500 random multi-chain arenas
+snap rounding: the most passes any segment took 2; 4694 crossings resolved
+
+stdout | test/insert/step3-5/snapRound.test.ts > the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry wins), reproduced in order > ≈ 6.4 % of cut endpoints attracted, displaced p50 ≈ 13 cm and at most attractCm; every resulting edge ≥ 25.5 cm
+Chaikin×2 spines: median segment 8.06 m over 2596; 2930 cut endpoints, 6.55 % attracted, displaced p50 13.3 cm, at most 25.6 cm; shortest resulting edge 26.02 cm (§3.6: 7.9 m, 6.38 %, 12.9 cm, 26 cm, 25.6 cm)
+
+ ✓ |kernel-tiny| test/insert/step3-5/snapRound.test.ts (25 tests) 10035ms
+   ✓ §13.1: snap rounding idempotent and terminating within 3 passes (2)
+     ✓ re-inserting a chain's rounded output (each run of its edges) into the arena it made changes nothing (content, slots and index alike), over 400 random arenas 1381ms
+     ✓ every segment's routing ends within 3 passes (W_SNAP_PASSES never reported), over 1 500 random multi-chain arenas 5679ms
+   ✓ the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry wins), reproduced in order (1)
+     ✓ ≈ 6.4 % of cut endpoints attracted, displaced p50 ≈ 13 cm and at most attractCm; every resulting edge ≥ 25.5 cm 2893ms
+
+ Test Files  8 passed (8)
+      Tests  197 passed (197)
+   Start at  03:19:10
+   Duration  31.00s (tests 83%, transform 10%, import 6%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/trial-a06/near/rest/chunk-010.json

@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/arr/bands/register.test.ts > the refusal register (N-44 (4)): each case refuses cleanly, and every refusal still met replays on insertChain alone > R1 (seed -1876657629): kerb and corridorUnion — typed, no throw, nothing written, insertChain's
+register R1: kerb refused on 0 faces; corridorUnion committed
+
+stdout | test/arr/bands/register.test.ts > the refusal register (N-44 (4)): each case refuses cleanly, and every refusal still met replays on insertChain alone > R2 (seed B-FUZZ tileRings PR run 2026-10-05 21:0x): tileRings — typed, no throw, insertChain's
+register R2: tileRings committed
+
+stdout | test/arr/bands/register.test.ts > the refusal register (N-44 (4)): each case refuses cleanly, and every refusal still met replays on insertChain alone > every case refused in a PR-size B-FUZZ run (refusals.json): typed, no throw, nothing written, insertChain's
+REGISTER case 107 bandUnion insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 1: displaced (6, 1382) -> (32, 1382) 26 cm onto a vertex it made
+REGISTER case 132 bandUnion insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 0: displaced (5, 2091) -> (30, 2091) 25 cm onto a vertex it made; displaced (2270, 955) -> (2290, 964) 21.93 cm onto an L2 vertex
+REGISTER case 203 kerb insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 3: displaced (16, 962) -> (47, 962) 31 cm (fallback) onto a vertex it made
+REGISTER case 204 corridorUnion insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 3: displaced (16, 962) -> (47, 962) 31 cm (fallback) onto a vertex it made
+REGISTER case 236 bandUnion insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 3: displaced (3989, 3749) -> (3964, 3749) 25 cm onto a vertex it made
+REGISTER case 283 corridorUnion insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 5: displaced (3993, 2793) -> (3964, 2793) 29 cm (fallback) onto a vertex it made
+REGISTER case 291 bandUnion insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 0: displaced (3583, 3978) -> (3583, 3953) 25 cm onto a vertex it made
+register refusals.json: 323 cases; still refused per operation and class {"bandUnion":{"insertChain":4,"own":0},"kerb":{"insertChain":1,"own":0},"corridorUnion":{"insertChain":2,"own":0}}
+
+ ✓ |kernel| test/arr/bands/register.test.ts (3 tests) 16419ms
+   ✓ the refusal register (N-44 (4)): each case refuses cleanly, and every refusal still met replays on insertChain alone (3)
+     ✓ every case refused in a PR-size B-FUZZ run (refusals.json): typed, no throw, nothing written, insertChain's 16165ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  05:52:58
+   Duration  18.41s (tests 90%, transform 8%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-07.json

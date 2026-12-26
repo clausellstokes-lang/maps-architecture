@@ -1,0 +1,16 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/insert/step3-5/register.test.ts (5 tests) 742ms
+   ✓ N-43: the S3 closing check's repros, on the S4 router (and S5's third pass, C-0217) (3)
+     ✓ N-43 A (n43a-buffer, the buffer group of s3-inflight seed 770804368): all 161 chains commit within the bound, the arena valid — s157 no longer leaves a vertex within minEdge of a split edge, s160 no longer throws 334ms
+ ✓ |kernel-tiny| test/insert/step3-5/register.test.ts (5 tests) 702ms
+   ✓ N-43: the S3 closing check's repros, on the S4 router (and S5's third pass, C-0217) (3)
+     ✓ N-43 A (n43a-buffer, the buffer group of s3-inflight seed 770804368): all 161 chains commit within the bound, the arena valid — s157 no longer leaves a vertex within minEdge of a split edge, s160 no longer throws 309ms
+
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  05:53:49
+   Duration  4.45s (transform 55%, tests 35%, import 9%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-22.json

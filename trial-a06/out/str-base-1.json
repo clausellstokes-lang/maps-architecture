@@ -1,0 +1,35 @@
+{
+ "tree": "base",
+ "seed": 1,
+ "seqs": 1852,
+ "stood": 5176,
+ "removals": 8102,
+ "refusedSeq": 88,
+ "codes": {
+  "E_INVARIANT clearance: the edge (#, #)–(#, #) stands within minEdge of the vertex (#, #) (§#)": 5,
+  "finer: E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 11,
+  "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 83
+ },
+ "kinds": {},
+ "digest": 0,
+ "probs": {},
+ "ex": [
+  "over 637 1.42",
+  "over 1594 1.46"
+ ],
+ "maxStanding": 1.4584344681758405,
+ "moved": 0,
+ "endUnequal": 0,
+ "over142": 2,
+ "rows": {
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 104
+ },
+ "rowsText": [
+  "clearance: the vertex (3368, 3142) stands within minEdge of the edge (1221, 1856)–(3800, 3366)",
+  "clearance: the vertex (2471, 1054) stands within minEdge of the edge (200, 848)–(3800, 1209)",
+  "clearance: the vertex (364, 2512) stands within minEdge of the edge (2132, 2033)–(200, 2531)",
+  "clearance: the vertex (1167, 2561) stands within minEdge of the edge (1445, 2552)–(200, 2705)",
+  "clearance: the vertex (3404, 2454) stands within minEdge of the edge (200, 635)–(3800, 2665)",
+  "clearance: the vertex (2886, 2832) stands within minEdge of the edge (3800, 2669)–(2699, 2837)"
+ ]
+}

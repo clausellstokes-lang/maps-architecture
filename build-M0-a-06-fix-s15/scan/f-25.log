@@ -1,0 +1,11 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/medial/dual.test.ts (6 tests) 96ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  05:53:58
+   Duration  773ms (transform 65%, tests 16%, import 12%, setup 6%, worker 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-25.json

@@ -1,0 +1,48 @@
+{
+ "tree": "tree",
+ "seed": 3,
+ "seqs": 2407,
+ "removals": 4920,
+ "refused": 229,
+ "seats": 647,
+ "codes": {
+  "laying a chain vertex inside a finer face at (#, #) (kept": 1128,
+  "laying the chain would share a finer edge at (#, #)–(#, #": 40,
+  "laying the chain comes within attractCm of a finer edge a": 180,
+  "clearance: the edge (#, #)–(#, #) stands within minEdge of the vertex (#, #) (§#)": 8,
+  "laying the chain would split a finer face at (#, #) (kept": 15,
+  "laying a chain vertex within attractCm of a finer edge at": 38,
+  "laying the chain would cross a finer edge at (#, #)–(#, #": 4,
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 221,
+  "and without": 137,
+  "laying insert: no route from (#, #) to (#, #) keeps clear": 8,
+  "laying a chain vertex within attractCm of a finer vertex ": 5,
+  "laying the batch exceeded its work limit": 10,
+  "laying the chain passes within attractCm of a finer verte": 3
+ },
+ "probs": {
+  "as laid": 93,
+  "simple-faces: the rotation at (#, #) is out of angular order: a face ring crosses itself there": 1
+ },
+ "digest": 87,
+ "ex": [
+  "digest #2",
+  "digest #26",
+  "digest #58",
+  "digest #109",
+  "digest #109",
+  "simple-faces: the rotation at (0, 2032) is out of angular order: a face ring crosses itself there #157",
+  "digest #160",
+  "digest #210",
+  "digest #276",
+  "digest #323"
+ ],
+ "rowsText": [
+  "clearance: the vertex (2157, 1682) stands within minEdge of the edge (0, 1582)–(2389, 1699)",
+  "clearance: the vertex (1988, 1959) stands within minEdge of the edge (2041, 1936)–(0, 2343)",
+  "clearance: the vertex (1685, 2390) stands within minEdge of the edge (0, 2344)–(4000, 2463)",
+  "clearance: the vertex (1711, 2002) stands within minEdge of the edge (1667, 1978)–(1811, 1991)",
+  "clearance: the vertex (1454, 1969) stands within minEdge of the edge (0, 1602)–(1624, 1995)",
+  "clearance: the vertex (1242, 2158) stands within minEdge of the edge (0, 2174)–(1629, 2178)"
+ ]
+}

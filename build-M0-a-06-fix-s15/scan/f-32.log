@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/skeleton/spikeclass.test.ts (46 tests) 967ms
+   ✓ the spike class: events within 1 mm and 1 cm coalesced at the event validate (§3.8; Q180 (a), hardening round S7) (46)
+     ✓ fusion river seed 7 water #0 (4): validates for every use it failed on, byte for byte 425ms
+
+ Test Files  1 passed (1)
+      Tests  46 passed (46)
+   Start at  05:54:22
+   Duration  2.43s (transform 48%, tests 43%, import 7%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-32.json

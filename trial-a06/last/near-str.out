@@ -1,0 +1,30 @@
+{
+ "tree": "waves/trial-a06/mutwt",
+ "seed": 11,
+ "seqs": 636,
+ "stood": 1818,
+ "removals": 2840,
+ "refusedSeq": 1,
+ "codes": {
+  "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (undefined, undefined)–(undefined, undefined) (§#)": 1
+ },
+ "kinds": {},
+ "digest": 0,
+ "probs": {},
+ "ex": [],
+ "maxStanding": 1.2207172887677997,
+ "moved": 22,
+ "endUnequal": 0,
+ "seatSeq": 22,
+ "parties": {
+  "other": 1
+ },
+ "rows": {
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 1
+ },
+ "block": {},
+ "rowsText": [
+  "clearance: the vertex (1375, 1182) stands within minEdge of the edge (1378, 1153)–(1251, 1504)"
+ ]
+}
+DIST {"v<25":27,"v<15":1} min 5.201668831210058

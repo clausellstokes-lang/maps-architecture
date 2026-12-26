@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/skeleton/golden.test.ts (11 tests) 6697ms
+   ✓ §3.8 *Decision*: the tolerant reading’s water class pinned by a whole face on every reader (hardening round S4) (3)
+     ✓ relief-60 seed 3’s water face, roof: only the tolerant reading finishes, and its validated skeleton is byte for byte 2455ms
+     ✓ relief-60 seed 3’s water face, spine: only the tolerant reading finishes, and its validated skeleton is byte for byte 2026ms
+     ✓ relief-60 seed 3’s water face, regions: only the tolerant reading finishes, and its validated skeleton is byte for byte 2185ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  05:54:21
+   Duration  8.07s (tests 85%, transform 13%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-31.json

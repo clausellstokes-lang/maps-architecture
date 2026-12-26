@@ -1,0 +1,138 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/trial-wt/plat
+
+ ✓ |kernel| test/warp/fixtures.test.ts (65 tests) 649ms
+ ✓ |kernel| test/warp/simplify-oracle.test.ts (9 tests) 5959ms
+   ✓ simplify equals its plain form on families of chains (3)
+     ✓ walks of up to 40 points, open and closed, with obstacles and pins 1130ms
+     ✓ walks on a few lattice points: repeated points, folds, touches, and ties of area at every step 924ms
+   ✓ simplify equals its plain form, case by case (6)
+     ✓ a ring of 2 000 vertices among 5 000 obstacle vertices, with under a hundredth of the exact tests 3732ms
+ ✓ |kernel| test/warp/bfuzz.test.ts (4 tests) 60323ms
+   ✓ B-FUZZ: random fields over random arrangements (warp) (4)
+     ✓ 10000 cases: every committed step valid, held vertices unmoved, ≤ 8 halvings, a no-op writes nothing 60273ms
+ ✓ |kernel| test/warp/simplify.test.ts (12 tests) 749ms
+   ✓ simplify: B-FUZZ (random chains — every output a simple sub-sequence keeping ends and pins) (1)
+     ✓ random walks, closed and open, with random obstacles 719ms
+stdout | test/tx/write-door.test.ts > the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts > every store into a column is the door's or an allowlisted one, and no allowlist entry is stale
+write-door guard: 595 files, 169 column stores; allowlisted by function: 
+packages/kernel/src/index/spatial.ts:204 [bulk] (attachIndex) p.indexHome.vertex.fill(-1)
+packages/kernel/src/index/spatial.ts:205 [bulk] (attachIndex) p.indexHome.edge.fill(-1)
+packages/kernel/src/index/spatial.ts:206 [bulk] (attachIndex) col.fill(-1)
+packages/layout/src/pipeline/runner.ts:379 [store] (run > batch) p.faces[lv.level].stage[f] = rank
+
+ ✓ |kernel| test/tx/write-door.test.ts (3 tests) 7962ms
+   ✓ the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts (2)
+     ✓ every store into a column is the door's or an allowlisted one, and no allowlist entry is stale 7185ms
+   ✓ the guard's mutants: a planted probe read through the same compiler host (1)
+     ✓ names every form — dotted, compound, ++, chained index, alias, destructured alias, for-of alias, bulk, subarray view, a column passed to a storing helper, replacement, and a store under a non-kernel package — and never a door call or a count 772ms
+ ❯ |kernel| test/tx/source.test.ts (13 tests | 1 failed) 20ms
+   ❯ src/tx: every tie-break reads a canonical key, never a slot (13)
+     × the folder holds the item's modules 10ms
+     ✓ chains.ts: each sort's comparator names its key 1ms
+     ✓ frames.ts: each sort's comparator names its key 0ms
+     ✓ index.ts: each sort's comparator names its key 0ms
+     ✓ ops.ts: each sort's comparator names its key 0ms
+     ✓ profile.ts: each sort's comparator names its key 1ms
+     ✓ relevel.ts: each sort's comparator names its key 2ms
+     ✓ savepoint.ts: each sort's comparator names its key 0ms
+     ✓ seats.ts: each sort's comparator names its key 1ms
+     ✓ state.ts: each sort's comparator names its key 1ms
+     ✓ tx.ts: each sort's comparator names its key 1ms
+     ✓ types.ts: each sort's comparator names its key 0ms
+     ✓ writers.ts: each sort's comparator names its key 0ms
+stdout | test/tx/write-door.test.ts > the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts > every store into a column is the door's or an allowlisted one, and no allowlist entry is stale
+write-door guard: 595 files, 169 column stores; allowlisted by function: 
+packages/kernel/src/index/spatial.ts:204 [bulk] (attachIndex) p.indexHome.vertex.fill(-1)
+packages/kernel/src/index/spatial.ts:205 [bulk] (attachIndex) p.indexHome.edge.fill(-1)
+packages/kernel/src/index/spatial.ts:206 [bulk] (attachIndex) col.fill(-1)
+packages/layout/src/pipeline/runner.ts:379 [store] (run > batch) p.faces[lv.level].stage[f] = rank
+
+ ✓ |kernel-tiny| test/tx/write-door.test.ts (3 tests) 7669ms
+   ✓ the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts (2)
+     ✓ every store into a column is the door's or an allowlisted one, and no allowlist entry is stale 6983ms
+   ✓ the guard's mutants: a planted probe read through the same compiler host (1)
+     ✓ names every form — dotted, compound, ++, chained index, alias, destructured alias, for-of alias, bulk, subarray view, a column passed to a storing helper, replacement, and a store under a non-kernel package — and never a door call or a count 681ms
+ ❯ |kernel-tiny| test/tx/source.test.ts (13 tests | 1 failed) 21ms
+   ❯ src/tx: every tie-break reads a canonical key, never a slot (13)
+     × the folder holds the item's modules 10ms
+     ✓ chains.ts: each sort's comparator names its key 1ms
+     ✓ frames.ts: each sort's comparator names its key 0ms
+     ✓ index.ts: each sort's comparator names its key 0ms
+     ✓ ops.ts: each sort's comparator names its key 0ms
+     ✓ profile.ts: each sort's comparator names its key 1ms
+     ✓ relevel.ts: each sort's comparator names its key 2ms
+     ✓ savepoint.ts: each sort's comparator names its key 1ms
+     ✓ seats.ts: each sort's comparator names its key 1ms
+     ✓ state.ts: each sort's comparator names its key 1ms
+     ✓ tx.ts: each sort's comparator names its key 1ms
+     ✓ types.ts: each sort's comparator names its key 0ms
+     ✓ writers.ts: each sort's comparator names its key 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/tx/source.test.ts > src/tx: every tie-break reads a canonical key, never a slot > the folder holds the item's modules
+AssertionError: expected [ 'chains.ts', 'frames.ts', …(10) ] to deeply equal [ 'chains.ts', 'frames.ts', …(9) ]
+
+- Expected
++ Received
+
+@@ -4,10 +4,11 @@
+    "index.ts",
+    "ops.ts",
+    "profile.ts",
+    "relevel.ts",
+    "savepoint.ts",
++   "seats.ts",
+    "state.ts",
+    "tx.ts",
+    "types.ts",
+    "writers.ts",
+  ]
+
+ ❯ test/tx/source.test.ts:17:26
+     15|   const files = readdirSync(DIR).filter((f) => f.endsWith('.ts'));
+     16|   it('the folder holds the item\'s modules', () => {
+     17|     expect(files.sort()).toEqual(['chains.ts', 'frames.ts', 'index.ts'…
+       |                          ^
+     18|   });
+     19|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel-tiny| test/tx/source.test.ts > src/tx: every tie-break reads a canonical key, never a slot > the folder holds the item's modules
+AssertionError: expected [ 'chains.ts', 'frames.ts', …(10) ] to deeply equal [ 'chains.ts', 'frames.ts', …(9) ]
+
+- Expected
++ Received
+
+@@ -4,10 +4,11 @@
+    "index.ts",
+    "ops.ts",
+    "profile.ts",
+    "relevel.ts",
+    "savepoint.ts",
++   "seats.ts",
+    "state.ts",
+    "tx.ts",
+    "types.ts",
+    "writers.ts",
+  ]
+
+ ❯ test/tx/source.test.ts:17:26
+     15|   const files = readdirSync(DIR).filter((f) => f.endsWith('.ts'));
+     16|   it('the folder holds the item\'s modules', () => {
+     17|     expect(files.sort()).toEqual(['chains.ts', 'frames.ts', 'index.ts'…
+       |                          ^
+     18|   });
+     19|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 6 passed (8)
+      Tests  2 failed | 120 passed (122)
+   Start at  03:06:14
+   Duration  91.83s (tests 92%, transform 5%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/trial-a06/near/final/chunk-005.json

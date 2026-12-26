@@ -1,0 +1,2 @@
+near rc=1: 38 of 38 files, 1544 tests passed, 1 failed, seed 1059569420, strength 300
+  red: packages/kernel/test/tx/oracle.test.ts > the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact PLAT_FUZZ_RUNS batches (300) with the frame observer on — tiny tables

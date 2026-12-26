@@ -1,0 +1,11 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/arena/roles.test.ts (7 tests) 28ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  05:51:50
+   Duration  713ms (transform 78%, import 9%, setup 7%, tests 5%, worker 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-00.json

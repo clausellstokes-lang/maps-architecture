@@ -1,0 +1,74 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/trial-wt/plat
+
+ ✓ |kernel| test/tx/savepoint.test.ts (47 tests) 3075ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 2188ms
+stdout | test/tx/restore.test.ts > N-47 property: 2500 random insertions at every level, each removed by a later batch, restore the arena > the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before
+N-47 property: {"cases":2500,"inserted":1727,"refusedInsert":773,"refusedRemove":0,"exact":1709,"rotated":18,"sharedEnd":0,"foldedBase":0,"ownChildren":750,"coarserBatch":277,"threeSegments":565,"byLevel":[152,229,340,506,500],"baseLevels":[624,660,742,943,0]}
+
+stdout | test/tx/restore.test.ts > B-1 zigzag property: 2000 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena > the records per level, the encoded chunk refs, the level digests and the content print as before the insert
+B-1 zigzag property: {"cases":2000,"inserted":1916,"refusedInsert":84,"refusedRemove":0,"threePlus":1701,"exact":1916,"rotated":0,"sharedEnd":0,"foldedBase":0,"coarserBatch":429,"lifo":312,"byLevel":[86,191,368,640,631]}
+
+stdout | test/tx/restore.test.ts > B-1 targeted property: 20 chains whose crossings lie only on the piece they split, removed, restore the arena > every kept case restores the records per level, the encoded chunk refs, the level digests and the content print
+B-1 targeted property: {"HARD":20,"INNER":2,"candidates":170192,"nearEnd":20,"inner":2,"realised":18,"refused":1,"sharedEnd":0,"foldedBase":0,"exact":22,"coarserBatch":8}
+
+ ✓ |kernel| test/tx/restore.test.ts (23 tests) 36596ms
+   ✓ N-47 property: 2500 random insertions at every level, each removed by a later batch, restore the arena (1)
+     ✓ the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before 12440ms
+   ✓ B-1 zigzag property: 2000 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena (1)
+     ✓ the records per level, the encoded chunk refs, the level digests and the content print as before the insert 22752ms
+   ✓ B-1 targeted property: 20 chains whose crossings lie only on the piece they split, removed, restore the arena (1)
+     ✓ every kept case restores the records per level, the encoded chunk refs, the level digests and the content print 846ms
+ ✓ |kernel| test/tx/removals.test.ts (32 tests) 417ms
+ ✓ |kernel| test/tx/runs.test.ts (48 tests) 12086ms
+   ✓ LINE 1 (Q181): the flag stands while the run survives, whatever rides along on either side (15)
+     ✓ a lane at each of the 17 own points of the register's pass4 chain, removed, then that chain: as before each 6384ms
+   ✓ LINE 2 (Q228): the rows say what split a run (14)
+     ✓ six arrangements of three and four junctions, every removal order: A alone 910ms
+     ✓ 200 drawn arrangements of three to six junctions, a drawn order: A alone 1654ms
+     ✓ 200 drawn arrangements whose roads end on A, cross it, or cross it at a point of their own: A alone 1703ms
+ ✓ |kernel| test/tx/shape.test.ts (30 tests) 710ms
+ ✓ |kernel| test/tx/seats.test.ts (20 tests) 4562ms
+   ✓ Q373 (a), drawn (1)
+     ✓ 60 arrangements, the roads one a batch or all in one: every removal commits with every row green, or the clearance row refuses it; L1 as without the finer chains; the line alone at the end 3181ms
+ ✓ |kernel-tiny| test/tx/savepoint.test.ts (47 tests) 2960ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 2124ms
+stdout | test/tx/restore.test.ts > N-47 property: 2500 random insertions at every level, each removed by a later batch, restore the arena > the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before
+N-47 property: {"cases":2500,"inserted":1727,"refusedInsert":773,"refusedRemove":0,"exact":1709,"rotated":18,"sharedEnd":0,"foldedBase":0,"ownChildren":750,"coarserBatch":277,"threeSegments":565,"byLevel":[152,229,340,506,500],"baseLevels":[624,660,742,943,0]}
+
+stdout | test/tx/restore.test.ts > B-1 zigzag property: 2000 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena > the records per level, the encoded chunk refs, the level digests and the content print as before the insert
+B-1 zigzag property: {"cases":2000,"inserted":1916,"refusedInsert":84,"refusedRemove":0,"threePlus":1701,"exact":1916,"rotated":0,"sharedEnd":0,"foldedBase":0,"coarserBatch":429,"lifo":312,"byLevel":[86,191,368,640,631]}
+
+stdout | test/tx/restore.test.ts > B-1 targeted property: 20 chains whose crossings lie only on the piece they split, removed, restore the arena > every kept case restores the records per level, the encoded chunk refs, the level digests and the content print
+B-1 targeted property: {"HARD":20,"INNER":2,"candidates":170192,"nearEnd":20,"inner":2,"realised":18,"refused":1,"sharedEnd":0,"foldedBase":0,"exact":22,"coarserBatch":8}
+
+ ✓ |kernel-tiny| test/tx/restore.test.ts (23 tests) 35168ms
+   ✓ N-47 property: 2500 random insertions at every level, each removed by a later batch, restore the arena (1)
+     ✓ the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before 12730ms
+   ✓ B-1 zigzag property: 2000 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena (1)
+     ✓ the records per level, the encoded chunk refs, the level digests and the content print as before the insert 21028ms
+   ✓ B-1 targeted property: 20 chains whose crossings lie only on the piece they split, removed, restore the arena (1)
+     ✓ every kept case restores the records per level, the encoded chunk refs, the level digests and the content print 776ms
+ ✓ |kernel-tiny| test/tx/removals.test.ts (32 tests) 410ms
+ ✓ |kernel-tiny| test/tx/runs.test.ts (48 tests) 11737ms
+   ✓ LINE 1 (Q181): the flag stands while the run survives, whatever rides along on either side (15)
+     ✓ a lane at each of the 17 own points of the register's pass4 chain, removed, then that chain: as before each 5946ms
+   ✓ LINE 2 (Q228): the rows say what split a run (14)
+     ✓ six arrangements of three and four junctions, every removal order: A alone 774ms
+     ✓ 200 drawn arrangements of three to six junctions, a drawn order: A alone 1560ms
+     ✓ 200 drawn arrangements whose roads end on A, cross it, or cross it at a point of their own: A alone 1939ms
+   ✓ LINE 2, the guard: a stranger near the line behind a split that drifted off it (3)
+     ✓ a stranger one level finer is never read: every removal commits, the L2 digest is the one without it, and at stations 12 and 13 it is seated on A (round S15) 383ms
+ ✓ |kernel-tiny| test/tx/shape.test.ts (30 tests) 616ms
+ ✓ |kernel-tiny| test/tx/seats.test.ts (20 tests) 4257ms
+   ✓ Q373 (a), drawn (1)
+     ✓ 60 arrangements, the roads one a batch or all in one: every removal commits with every row green, or the clearance row refuses it; L1 as without the finer chains; the line alone at the end 2886ms
+
+ Test Files  12 passed (12)
+      Tests  400 passed (400)
+   Start at  03:04:10
+   Duration  123.09s (tests 93%, transform 4%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/trial-a06/near/final/chunk-004.json

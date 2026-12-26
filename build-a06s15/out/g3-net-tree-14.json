@@ -1,0 +1,55 @@
+{
+ "tree": "tree",
+ "seed": 14,
+ "seqs": 2500,
+ "fine": 9348,
+ "batches": 2494,
+ "refused": 7,
+ "codes": {
+  "without finer refused": 6,
+  "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 7
+ },
+ "kinds": {
+  "?": 7
+ },
+ "forms": {},
+ "orders": 4402,
+ "orderDiffers": 57,
+ "bitsAfterRefusal": 0,
+ "digest": 0,
+ "over142": 0,
+ "probs": {},
+ "seats": 32,
+ "seatMoved": 0,
+ "ex": [
+  "order 192",
+  "order 192",
+  "order 192",
+  "order 278",
+  "order 278",
+  "refused 352 undefined clearance: the vertex (1534, 1962) stands within minEdge of the edge (1495, 1772)–(1515, 1990) (§3.10)",
+  "order 464",
+  "refused 488 undefined clearance: the vertex (2171, 2384) stands within minEdge of the edge (1978, 2265)–(2260, 2409) (§3.10)",
+  "refused 500 undefined clearance: the vertex (2324, 1605) stands within minEdge of the edge (2725, 1256)–(1685, 2234) (§3.10)",
+  "order 601",
+  "order 601",
+  "order 601"
+ ],
+ "parties": {
+  "vertex finer, on a coarser run": 1,
+  "one level": 6
+ },
+ "rows": {
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 32,
+  "index-freshness: an L# batch wrote the L# index (insert of face # (L#)) outside its promotions and demotions": 5
+ },
+ "block": {},
+ "rowsText": [
+  "clearance: the vertex (1691, 2451) stands within minEdge of the edge (1664, 2459)–(1856, 2495)",
+  "clearance: the vertex (1691, 2451) stands within minEdge of the edge (1664, 2459)–(1800, 2555)",
+  "clearance: the vertex (1534, 1962) stands within minEdge of the edge (1495, 1772)–(1515, 1990)",
+  "clearance: the vertex (1565, 2042) stands within minEdge of the edge (1534, 1962)–(1615, 2095)",
+  "clearance: the vertex (1534, 1962) stands within minEdge of the edge (1495, 1772)–(1515, 1990)",
+  "clearance: the vertex (1565, 2042) stands within minEdge of the edge (1534, 1962)–(1615, 2095)"
+ ]
+}

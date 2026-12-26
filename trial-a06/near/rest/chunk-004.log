@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/trial-wt/plat
+
+ ✓ |kernel| test/index/query.test.ts (20 tests) 27500ms
+   ✓ queries agree with the oracle (§3.3) (6)
+     ✓ on the hand-built arenas at every level: all static, all in the grid, after a rebuild, and mixed 385ms
+     ✓ around a finer vertex off its coarser route (OFFLINE): points and small boxes, all static, all in the grid, rebuilt 486ms
+     ✓ along a run with finer vertices off their coarser routes three levels deep (CHAIN): static, grid, rebuilt, mixed 24399ms
+     ✓ on random rectilinear arenas with holes, all static and all in the grid 1063ms
+     ✓ answers identically before and after a rebuild of the partitions it reads (§13.1) 507ms
+ ✓ |kernel| test/index/pointlocate.test.ts (7 tests) 2690ms
+   ✓ pointLocate (§3.4) (7)
+     ✓ reads every coarser record on the level-n route three levels deep (CHAIN): static, grid, rebuilt, mixed 1226ms
+     ✓ reads its own child at L4 on the L4 route and at L3 on the L3 route (CHAIN4): static, grid, rebuilt, mixed (N-s1c-1) 931ms
+ ✓ |kernel| test/index/checks.test.ts (16 tests) 66ms
+ ✓ |kernel| test/index/items.test.ts (8 tests) 625ms
+   ✓ faceArea2 (§3.10’s area measure, homed beside faceRouteRings; C-0345) (1)
+     ✓ equals the faces’ and the invariant suite’s copies on every face of the fixtures and of the fuzz arenas 557ms
+ ✓ |kernel| test/index/grid.test.ts (4 tests) 1931ms
+   ✓ the dynamic uniform grid (§3.3) (4)
+     ✓ agrees with a model under 20 000 random puts, takes and replacements; candidates exact and each once 1911ms
+stdout | test/index/fuzz.test.ts > the index levels and freshness row on every fuzz batch (§3.10; the exit bar) > holds on 4 random arenas × 40 batches, the index agreeing with the arena and the oracle after each
+fuzz: 137 batches on 4 arenas; ops [["rewalk",18],["split",56],["regroup",17],["promote",13],["slide",6],["reuse",8],["dissolve",14],["demote",5]]; tombstoned 752, re-levelled 23, deleted 16, reused 8, rebuild moments 33
+
+ ✓ |kernel| test/index/fuzz.test.ts (3 tests) 531ms
+   ✓ the index levels and freshness row on every fuzz batch (§3.10; the exit bar) (3)
+     ✓ holds on 4 random arenas × 40 batches, the index agreeing with the arena and the oracle after each 505ms
+
+ Test Files  6 passed (6)
+      Tests  58 passed (58)
+   Start at  03:12:20
+   Duration  36.43s (tests 94%, transform 4%, import 1%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/trial-a06/near/rest/chunk-004.json

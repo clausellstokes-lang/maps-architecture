@@ -1,0 +1,102 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/trial-wt/plat
+
+ ❯ |kernel| test/faces/proveSubdivision.test.ts (49 tests | 1 failed) 716ms
+   ✓ the lawful record (1)
+     ✓ is proved and loaded, and leaves what splitFace and insertChain leave 91ms
+   ✓ the proof on the record alone: one planted fault each (27)
+     ✓ sign: a hole ring taken for a face of its own 8ms
+     ✓ sign: an outer ring and a hole in each other's place 5ms
+     ✓ sign: a hole ring that turns left 7ms
+     ✓ twice: a ring two faces name 7ms
+     ✓ area: a face left out 4ms
+     ✓ area: a face counted to another source 6ms
+     ✓ source: two faces of one area, each counted to the other's source 8ms
+     ✓ source: two sources of one area, all the faces of each counted to the other 12ms
+     ✓ source: each side of the outline's edges by itself, two sources apart with their faces exchanged (Q284 (b), N-s2c-1) 14ms
+     ✓ open: a line inside a face that the face does not name as a hole 3ms
+     ✓ open: a ring that turns on to the far side of the outline 7ms
+     ✓ meet: a line drawn across another 8ms
+     ✓ meet: a corner on another line, and two edges along each other from one vertex 10ms
+     ✓ clearance: a new vertex 24 cm from an edge it does not meet; 25 cm is clear 5ms
+     ✓ clearance: a new edge past a standing vertex, and an edge shorter than minEdge 23ms
+     ✓ clearance: a new edge with a standing end, past a standing vertex no edge joins to it: the pure proof refuses it, not the door alone (N-s4c-1) 13ms
+     ✓ attract: two consecutive new points of one line 26 cm apart, which insertChain draws together and splitFace refuses; 27 cm loads 24ms
+     ✓ attract: a landing near a point of its line passes, another line's or the line's own end; where neither point is a landing it does not 7ms
+     ✓ attract: a line of one edge, 26 cm long, passes with a landing at either end or at both 25ms
+     ✓ shape: a line that meets a standing edge or an earlier line between its ends; a later line may end there 18ms
+     ✓ rotation: two rings joined across a crossing, their areas and sides whole 7ms
+     ✓ rotation: one line given as two rings, each turning back where the other goes on 10ms
+     ✓ nesting: a hole counted to the face beside its own 3ms
+     ✓ nesting: a hole inside another hole of the face it is counted to 7ms
+     ✓ bend: a split vertex off its standing edge, or before the one it follows 11ms
+     ✓ bend: a split vertex past the far end of its edge, inside the source where the end is a reflex corner 6ms
+     ✓ shape: arrays that do not hold together 34ms
+   ✓ the door reads the arena: a record that no longer fits it (11)
+     ✓ outline: an edge of it split since, a line drawn into the source since, a vertex elsewhere, a face that is gone 27ms
+     ✓ outline: a standing vertex that is gone, its slot free and its point still in the table 13ms
+     ✓ outline: a side of the source the record leaves out 5ms
+     ✓ outline: two edges of it in each other's place 3ms
+     ✓ outline: one edge named twice, its two sides split apart 3ms
+     ✓ outline: two standing dead ends of the source at one vertex, each given as the other 17ms
+     ✓ outline: the face inside a standing ring given as a part of the source round it 6ms
+     ✓ far: a face where none stands, none where a face stands, another face 21ms
+     ✓ far: every split edge of one ring is held to the face proved on it 10ms
+     ✓ row: a key the vertex carries already, one given twice, a role of edges or the kernel's own, no such vertex 16ms
+     ✓ a finer face inside the source is kept content: E_KEPT, as insertChain refuses it 13ms
+   ❯ clearance: a standing vertex beside a part of a split edge, joined to its end by an edge outside the sources or by none (Q284 (a)) (5)
+     ✓ the part ends where the joining edge ends: the record loads 13ms
+     ✓ no edge joins the vertex to the part: the door refuses it, not the pure proof 6ms
+     ✓ the record splits the joining edge itself: refused by the door 7ms
+     ✓ a part between two new vertices, which no standing edge can reach: refused by the pure proof 5ms
+     × the commit reads what the load split: a part, or an edge's end, beside a vertex outside the sources (line 5 (B)) 22ms
+   ✓ a vertex put into an outline edge, and what stands beyond it (line 5) (5)
+     ✓ bend: it passes an edge that leaves the end of the split edge: refused by the door at either end; 1 cm nearer it loads 44ms
+     ✓ bend: a twice-split edge whose last vertex passes an edge that leaves its end, 1 cm nearer it loads (N-s4c-2) 15ms
+     ✓ a twice-split edge whose FIRST vertex passes an edge that leaves its start: the mirror of the case before, at the end a (N-s5c-2) 16ms
+     ✓ bend: beside the same edge the door's own cut loads and equals splitFace's 25ms
+     ✓ clearance: a new vertex within minEdge of an edge outside the sources: refused at the commit, bent (24 cm) or not (24.5 cm) 24ms
+ ✓ |kernel| test/faces/split.test.ts (33 tests) 487ms
+stdout | test/faces/netRecord.test.ts > LINE 3: the record of a net's cuts, loaded, is the same cuts made one by one > on PLAT_FUZZ_RUNS / 10 fuzz faces cut 1 to 20 times
+netRecord: {"records":11,"cuts":89,"joins":6,"splits":81,"twice":5,"shared":4,"uncut":2,"rows":55,"coarse":4,"wanted":7,"most":19,"marked":1}
+
+ ✓ |kernel| test/faces/netRecord.test.ts (14 tests) 1408ms
+   ✓ LINE 3: the record of a net's cuts, loaded, is the same cuts made one by one (1)
+     ✓ on PLAT_FUZZ_RUNS / 10 fuzz faces cut 1 to 20 times 1073ms
+ ✓ |kernel| test/faces/shared.test.ts (6 tests) 1764ms
+   ✓ src/faces: the shared predicates (kernel-plan.md §1.6) (6)
+     ✓ insideRing equals the folder's own ring test on random star faces, off the rings and at their vertices' heights 1526ms
+ ✓ |kernel| test/faces/source.test.ts (16 tests) 33ms
+ ✓ |kernel| test/index/adapter.test.ts (3 tests) 139ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/faces/proveSubdivision.test.ts > clearance: a standing vertex beside a part of a split edge, joined to its end by an edge outside the sources or by none (Q284 (a)) > the commit reads what the load split: a part, or an edge's end, beside a vertex outside the sources (line 5 (B))
+AssertionError: expected 'clearance: the vertex (1950, 1023) st…' to match /^clearance: the vertex \(1950, 1023\)…/
+
+- Expected:
+/^clearance: the vertex \(1950, 1023\) stands within minEdge of the edge \(1000, 1000\)–\(2000, 1000\)/
+
++ Received:
+"clearance: the vertex (1950, 1023) stands within minEdge of the edge (2000, 1000)–(1000, 1000) (§3.10)"
+
+ ❯ test/faces/proveSubdivision.test.ts:901:34
+    899|     // The upper face alone, cut from the joining edge: the vertex los…
+    900|     const r = move(plan(p, [both(p)[1]], joinCut), [1975, 1011.5], [19…
+    901|     expect(refusedInArena(p, r)).toMatch(/^clearance: the vertex \(195…
+       |                                  ^
+    902|   });
+    903| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 120 passed (121)
+   Start at  03:12:10
+   Duration  8.45s (tests 61%, transform 23%, import 12%, setup 3%)
+
+    Isolate  6 workers spawned · ~139ms startup each (spawn + environment, per file)
+             at least ~695ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/trial-a06/near/rest/chunk-003.json

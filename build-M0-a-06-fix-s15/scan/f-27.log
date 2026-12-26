@@ -1,0 +1,11 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/num/api-surface.test.ts (4 tests) 30ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  05:54:01
+   Duration  3.18s (transform 58%, import 39%, setup 1%, tests 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-27.json

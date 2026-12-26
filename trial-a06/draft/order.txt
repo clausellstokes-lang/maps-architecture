@@ -1,0 +1,1 @@
+base 162, tree 165 of 8 574. The three more are one sequence that the base refuses in every order; it now commits, and the orders differ in one finer vertex's Steiner flag alone (not traced further)

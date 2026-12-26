@@ -1,0 +1,15 @@
+f-str-tree-1 str.mts tree 2000 1
+f-str-tree-2 str.mts tree 2000 2
+f-str-tree-3 str.mts tree 2000 3
+f-net-tree-3 net.mts tree 2500 3
+f-net-tree-4 net.mts tree 2500 4
+f-mid-tree-1 mid.mts tree 1500 1
+f-mid-tree-2 mid.mts tree 1500 2
+f-lev-tree-4 lev.mts tree 3000 4
+f-lev-base-4 lev.mts base 3000 4
+f-lev-tree-5 lev.mts tree 3000 5
+f-lev-base-5 lev.mts base 3000 5
+f-lev-tree-6 lev.mts tree 3000 6
+f-lev-base-6 lev.mts base 3000 6
+f-rest-tree-1 rest3.mts tree 2500 2 many
+f-rest-tree-2 rest3.mts tree 2500 2 all

@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/arr/bands/ladder.test.ts (9 tests) 18106ms
+   ✓ LINE 4 (i): the second rung is the construction's operation, on the arena the first found (2)
+     ✓ a planted first-rung refusal: draw 1109 of seed 20261011, and draw 72, whose construction closes an end along the run and reads its face again 690ms
+   ✓ LINE 4 (iii): the read ladder (2)
+     ✓ the lay on every face of line 8's fixtures and of the corpus it serves; the construction's read on the faces of the run whose lay refused 685ms
+   ✓ LINE 4 (iv), (v): the switch is one arena's; absent, one run (2)
+     ✓ (v) absent: one run an operation, refused ones included, no exact read and no lay — the fixtures, the corpus, the networks the construction refuses in the run 15974ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  05:51:56
+   Duration  20.05s (tests 91%, transform 7%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-04.json

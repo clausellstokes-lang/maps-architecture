@@ -1,0 +1,12 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/insert/step3-5/reentry.test.ts (57 tests) 1094ms
+ ✓ |kernel-tiny| test/insert/step3-5/reentry.test.ts (57 tests) 1048ms
+
+ Test Files  2 passed (2)
+      Tests  114 passed (114)
+   Start at  05:53:49
+   Duration  5.42s (transform 48%, tests 42%, import 8%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-21.json

@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/trial-wt/plat
+
+ ✓ |kernel| test/io/roundtrip.test.ts (13 tests) 6972ms
+   ✓ the arena block round trip (§13.1, §3.9) (10)
+     ✓ loads the chunks in any order: partitions are taken level by level, key by key (§3.9 *Load*) 1512ms
+     ✓ a loaded arena takes further batches as the original does: same arena after each, and round-trips again 1015ms
+     ✓ random batch arenas (default mix): save → load → save byte-identical, equal, every hard invariant 2437ms
+     ✓ random batch arenas (along mix): save → load → save byte-identical, equal, every hard invariant 1714ms
+ ✓ |kernel| test/io/outer-ring.test.ts (3 tests) 68ms
+
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  03:19:42
+   Duration  9.08s (tests 80%, transform 15%, import 4%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/trial-a06/near/rest/chunk-011.json

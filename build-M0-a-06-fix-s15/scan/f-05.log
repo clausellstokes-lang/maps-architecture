@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > main ladder at seed 20261112: 1000 networks
+LADDER main 20261112 ladder: 1000 networks, 1000 committed; reads rung 1 / 2 / both refused 2245 / 0 / 0; operations 1860 / 0 / 0, doomed 0; engine runs 1860 of 1860 operations, at most 1; second rungs against the copy 0, problems 0; faces 2245: exact 2180, within 1 cm 4, within the bound 61, beyond 0; difference pieces 73, faces with one not thin 0; mixed faces 0; refused by cause {}; Q90's class 0; inexact first-rung faces {"within the bound; UNCLASSED":1,"within the bound; (i) (iii)":61,"within the bound; (iv)":1,"within the bound; (i) (iii) (iv)":2}; closings {"along":4,"folded":1}
+
+stdout | test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > main unswitched at seed 20261112: 10 networks served the construction in one run, the ladder beside every read
+LADDER main 20261112 unswitched: 10 networks, 10 committed; reads rung 1 / 2 / both refused 0 / 18 / 0; operations 0 / 19 / 0, doomed 0; engine runs 19 of 19 operations, at most 1; second rungs against the copy 0, problems 0; faces 18: exact 18, within 1 cm 0, within the bound 0, beyond 0; difference pieces 0, faces with one not thin 0; mixed faces 0; refused by cause {}; Q90's class 0; inexact first-rung faces {}; closings {}
+WATCH main: reads 54 (bandUnion's 18); rungs 1 / 2 / refused on both 36 / 0 / 0; first rung refused {}; lays off X 8 (12 pieces, 0 not thin); L1 lays with a finer record within attractCm 0 of 18 (0 records); a lay: 40.28 work units, 1.11 insertions, 5.72 vertices against X's 6.00; ms a read: exact 0.64, lay 0.92, served 2.03
+
+stdout | test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > widened ladder at seed 20261112: 200 networks
+LADDER widened 20261112 ladder: 200 networks, 200 committed; reads rung 1 / 2 / both refused 566 / 0 / 0; operations 400 / 0 / 0, doomed 0; engine runs 400 of 400 operations, at most 1; second rungs against the copy 0, problems 0; faces 566: exact 524, within 1 cm 3, within the bound 37, beyond 2; difference pieces 61, faces with one not thin 2; mixed faces 0; refused by cause {}; Q90's class 0; inexact first-rung faces {"within the bound; (i) (iii) (iv)":3,"within the bound; (i) (iii)":37,"beyond the bound; (i) (iii)":2}; closings {"along":1}
+
+stdout | test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > widened unswitched at seed 20261112: 10 networks served the construction in one run, the ladder beside every read
+LADDER widened 20261112 unswitched: 10 networks, 10 committed; reads rung 1 / 2 / both refused 0 / 19 / 0; operations 0 / 20 / 0, doomed 0; engine runs 20 of 20 operations, at most 1; second rungs against the copy 0, problems 0; faces 19: exact 19, within 1 cm 0, within the bound 0, beyond 0; difference pieces 0, faces with one not thin 0; mixed faces 0; refused by cause {}; Q90's class 0; inexact first-rung faces {}; closings {}
+WATCH widened: reads 57 (bandUnion's 19); rungs 1 / 2 / refused on both 38 / 0 / 0; first rung refused {}; lays off X 20 (38 pieces, 0 not thin); L1 lays with a finer record within attractCm 0 of 19 (0 records); a lay: 138.11 work units, 2.05 insertions, 17.05 vertices against X's 18.05; ms a read: exact 0.87, lay 2.96, served 6.77
+
+ ✓ |kernel| test/arr/bands/ladderfuzz.test.ts (6 tests) 39266ms
+   ✓ LINE 6 (A): the B-FUZZ bands population on the ladder (6)
+     ✓ the thin bar has teeth: a second-rung commit moved 30 cm is not thin against the read of any mixed face that has a block, and unmoved it is (the first mixed network of the run) 1140ms
+     ✓ main ladder at seed 20261112: 1000 networks 25327ms
+     ✓ widened ladder at seed 20261112: 200 networks 11792ms
+     ✓ widened unswitched at seed 20261112: 10 networks served the construction in one run, the ladder beside every read 747ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  05:52:16
+   Duration  40.99s (tests 96%, transform 3%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-05.json

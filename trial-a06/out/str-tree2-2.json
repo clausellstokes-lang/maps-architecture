@@ -1,0 +1,46 @@
+{
+ "tree": "trial-wt",
+ "seed": 2,
+ "seqs": 1841,
+ "stood": 5184,
+ "removals": 8196,
+ "refusedSeq": 6,
+ "codes": {
+  "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 6
+ },
+ "kinds": {
+  "v finer, e=batch": 2,
+  "v finer, e finer, d<23.5, one level": 4
+ },
+ "digest": 0,
+ "probs": {},
+ "ex": [
+  "[23,0,{\"bl\":1,\"vl\":2,\"el\":1,\"d\":23.81,\"end\":45.9,\"deg\":2,\"steiner\":false,\"v\":[2132,1826],\"e\":[1719,1750,2171,1860]}]",
+  "[197,1,{\"bl\":1,\"vl\":4,\"el\":4,\"d\":7.53,\"end\":26.2,\"deg\":1,\"steiner\":false,\"v\":[1869,2839],\"e\":[1873,2812,1743,3098]}]",
+  "[436,0,{\"bl\":2,\"vl\":3,\"el\":2,\"d\":23.91,\"end\":61.8,\"deg\":2,\"steiner\":false,\"v\":[2272,2603],\"e\":[2207,2590,3800,2314]}]",
+  "[546,0,{\"bl\":1,\"vl\":4,\"el\":4,\"d\":16.67,\"end\":63.5,\"deg\":1,\"steiner\":false,\"v\":[1336,2929],\"e\":[1289,2677,1327,2994]}]",
+  "[1018,1,{\"bl\":2,\"vl\":4,\"el\":4,\"d\":6.33,\"end\":29.3,\"deg\":1,\"steiner\":false,\"v\":[2240,2473],\"e\":[2239,2443,2370,2965]}]",
+  "[1203,0,{\"bl\":1,\"vl\":4,\"el\":4,\"d\":18.6,\"end\":27.2,\"deg\":1,\"steiner\":false,\"v\":[3039,1067],\"e\":[2871,1468,3031,1035]}]",
+  "over 1273 1.49"
+ ],
+ "maxStanding": 1.485170758042072,
+ "moved": 62,
+ "endUnequal": 0,
+ "seatSeq": 62,
+ "over142": 1,
+ "rows": {
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 6
+ },
+ "block": {
+  "free": 77,
+  "carried": 2
+ },
+ "rowsText": [
+  "clearance: the vertex (2132, 1826) stands within minEdge of the edge (1719, 1750)–(2171, 1860)",
+  "clearance: the vertex (1869, 2839) stands within minEdge of the edge (1873, 2812)–(1743, 3098)",
+  "clearance: the vertex (2272, 2603) stands within minEdge of the edge (3800, 2314)–(2207, 2590)",
+  "clearance: the vertex (1336, 2929) stands within minEdge of the edge (1289, 2677)–(1327, 2994)",
+  "clearance: the vertex (2240, 2473) stands within minEdge of the edge (2239, 2443)–(2370, 2965)",
+  "clearance: the vertex (3039, 1067) stands within minEdge of the edge (3031, 1035)–(2871, 1468)"
+ ]
+}

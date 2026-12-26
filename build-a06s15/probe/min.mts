@@ -1,0 +1,4 @@
+import { T, put, run, TX, drop } from './lib.mts';
+let c: any[] = [[[[0,1608],[4000,2472]],"A",1,false],[[[2043,2049],[4000,1613]],"x:0",1,false],[[[3240,2308],[4000,1742]],"x:1",1,false],[[[1894,2017],[753,0]],"x:2",1,false],[[[2566,2162],[4000,3081]],"x:3",1,false],[[[3244,2129],[3269,2287],[3565,2161]],"f:0",2,false],[[[3240,2308],[2956,2192],[3111,2193]],"f:1",4,true],[[[3278,2280],[3458,2665],[3510,2373]],"f:2",3,false],[[[2087,2032],[1599,1835],[2554,2424]],"f:3",3,false],[[[2343,2368],[1894,2017],[2111,2584]],"f:4",3,false]];
+const bad = (d: any[]) => { const p = T.framed(); for (const [a, e, l, z] of d) if (!put(p, a, e, l, 'invisible', z).ok) return ''; const r = drop(p, 'x:0', 1); return r.code === 'THROW' ? r.detail : ''; };
+for (let again = true; again;) { again = false; for (let i = c.length - 1; i > 1; i--) { const d = c.filter((_, j) => j !== i); if (bad(d)) { c = d; again = true; } } } console.log(bad(c), JSON.stringify(c));

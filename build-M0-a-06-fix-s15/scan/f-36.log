@@ -1,0 +1,12 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/tx/source.test.ts (13 tests) 15ms
+ ✓ |kernel-tiny| test/tx/source.test.ts (13 tests) 14ms
+
+ Test Files  2 passed (2)
+      Tests  26 passed (26)
+   Start at  05:54:41
+   Duration  504ms (transform 39%, setup 37%, tests 15%, import 5%, worker 4%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-36.json

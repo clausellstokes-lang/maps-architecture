@@ -1,0 +1,55 @@
+{
+ "tree": "tree",
+ "seed": 6,
+ "seqs": 2499,
+ "fine": 9510,
+ "batches": 2492,
+ "refused": 10,
+ "codes": {
+  "without finer refused": 7,
+  "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 10
+ },
+ "kinds": {
+  "?": 10
+ },
+ "forms": {},
+ "orders": 4625,
+ "orderDiffers": 73,
+ "bitsAfterRefusal": 0,
+ "digest": 0,
+ "over142": 0,
+ "probs": {},
+ "seats": 38,
+ "seatMoved": 0,
+ "ex": [
+  "order 41",
+  "order 41",
+  "order 41",
+  "order 52",
+  "order 92",
+  "order 92",
+  "order 92",
+  "order 296",
+  "order 296",
+  "order 296",
+  "order 350",
+  "order 350"
+ ],
+ "parties": {
+  "one level": 8,
+  "vertex finer, on a coarser run": 2
+ },
+ "rows": {
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 31,
+  "index-freshness: an L# batch wrote the L# index (insert of face # (L#)) outside its promotions and demotions": 14
+ },
+ "block": {},
+ "rowsText": [
+  "clearance: the vertex (1552, 2136) stands within minEdge of the edge (2145, 518)–(1503, 2200)",
+  "clearance: the vertex (2029, 1725) stands within minEdge of the edge (2128, 1742)–(2010, 1749)",
+  "clearance: the vertex (2029, 1725) stands within minEdge of the edge (2128, 1742)–(2010, 1749)",
+  "index-freshness: an L4 batch wrote the L3 index (insert of face 1 (L3)) outside its promotions and demotions",
+  "clearance: the vertex (838, 1757) stands within minEdge of the edge (827, 1733)–(886, 1748)",
+  "clearance: the vertex (2359, 2460) stands within minEdge of the edge (2546, 2035)–(2333, 2585)"
+ ]
+}

@@ -1,0 +1,4 @@
+swept false clearance: the vertex (2096, 2024) stands within minEdge of the edge (200, 2000)–(3800, 2000) (§3.10) null [] []
+swept without n true  ["2096,2000"]
+warp true 
+own THROW tx 8/L1/callback/commit: insert: no rotation slot for a new edge at vertex 6

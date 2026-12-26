@@ -1,0 +1,47 @@
+{
+ "tree": "tree",
+ "seed": 2,
+ "seqs": 2391,
+ "removals": 4922,
+ "refused": 282,
+ "seats": 626,
+ "codes": {
+  "laying a chain vertex inside a finer face at (#, #) (kept": 1133,
+  "laying a chain vertex within attractCm of a finer edge at": 50,
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 267,
+  "and without": 144,
+  "laying the chain comes within attractCm of a finer edge a": 144,
+  "laying the chain would share a finer edge at (#, #)–(#, #": 36,
+  "laying insert: no route from (#, #) to (#, #) keeps clear": 8,
+  "laying a chain vertex within attractCm of a finer vertex ": 7,
+  "laying the chain would cross a finer edge at (#, #)–(#, #": 4,
+  "laying the batch exceeded its work limit": 12,
+  "laying the chain would split a finer face at (#, #) (kept": 22,
+  "clearance: the edge (#, #)–(#, #) stands within minEdge of the vertex (#, #) (§#)": 15
+ },
+ "probs": {
+  "as laid": 109,
+  "simple-faces: the rotation at (#, #) is out of angular order: a face ring crosses itself there": 1
+ },
+ "digest": 92,
+ "ex": [
+  "digest #40",
+  "digest #45",
+  "digest #72",
+  "digest #82",
+  "digest #89",
+  "digest #89",
+  "simple-faces: the rotation at (2080, 2294) is out of angular order: a face ring crosses itself there #119",
+  "digest #121",
+  "digest #121",
+  "digest #123"
+ ],
+ "rowsText": [
+  "clearance: the vertex (1887, 2033) stands within minEdge of the edge (4000, 1804)–(0, 2250)",
+  "clearance: the vertex (1887, 2033) stands within minEdge of the edge (4000, 1804)–(0, 2250)",
+  "clearance: the vertex (1082, 2323) stands within minEdge of the edge (0, 2295)–(1385, 2314)",
+  "clearance: the vertex (1907, 1981) stands within minEdge of the edge (0, 1931)–(2018, 1990)",
+  "clearance: the vertex (1907, 1981) stands within minEdge of the edge (2018, 1990)–(0, 1991)",
+  "clearance: the vertex (1907, 1981) stands within minEdge of the edge (0, 1931)–(2018, 1990)"
+ ]
+}

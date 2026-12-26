@@ -1,0 +1,60 @@
+{
+ "tree": "base",
+ "seed": 3,
+ "seqs": 1841,
+ "stood": 5261,
+ "removals": 8127,
+ "refusedSeq": 79,
+ "codes": {
+  "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 77,
+  "finer: E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 18,
+  "finer: E_INVARIANT clearance: the edge (#, #)–(#, #) stands within minEdge of the vertex (#, #) (§#)": 3,
+  "E_INVARIANT clearance: the edge (#, #)–(#, #) stands within minEdge of the vertex (#, #) (§#)": 2
+ },
+ "kinds": {},
+ "digest": 0,
+ "probs": {},
+ "ex": [
+  "finer [102,\"f:0\",null]",
+  "finer [223,\"f:2\",null]",
+  "finer [262,\"f:0\",null]",
+  "finer [278,\"f:2\",null]",
+  "finer [404,\"f:0\",null]",
+  "finer [405,\"f:1\",null]",
+  "finer [736,\"f:0\",null]",
+  "finer [773,\"f:0\",null]",
+  "finer [776,\"f:0\",null]",
+  "finer [905,\"f:1\",null]",
+  "finer [950,\"f:2\",null]",
+  "finer [988,\"f:1\",null]",
+  "finer [992,\"f:1\",null]",
+  "finer [1415,\"f:1\",null]",
+  "finer [1456,\"f:0\",null]",
+  "finer [1506,\"f:0\",null]",
+  "finer [1606,\"f:0\",null]",
+  "finer [1607,\"f:1\",null]",
+  "finer [1662,\"f:0\",null]",
+  "finer [1857,\"f:1\",null]",
+  "finer [1946,\"f:0\",null]"
+ ],
+ "maxStanding": 1.3660415438775226,
+ "moved": 0,
+ "endUnequal": 0,
+ "parties": {
+  "vertex finer, on a coarser run": 75,
+  "vertex finer": 2,
+  "one level": 2
+ },
+ "rows": {
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 103
+ },
+ "block": {},
+ "rowsText": [
+  "clearance: the vertex (2210, 2714) stands within minEdge of the edge (3800, 2531)–(931, 2817)",
+  "clearance: the vertex (2945, 1761) stands within minEdge of the edge (2952, 1735)–(2706, 1868)",
+  "clearance: the vertex (2945, 1761) stands within minEdge of the edge (2952, 1735)–(2829, 2010)",
+  "clearance: the vertex (2061, 2333) stands within minEdge of the edge (2407, 2150)–(1180, 2713)",
+  "clearance: the vertex (593, 1485) stands within minEdge of the edge (200, 1327)–(647, 1477)",
+  "clearance: the vertex (989, 1454) stands within minEdge of the edge (597, 1235)–(1341, 1600)"
+ ]
+}

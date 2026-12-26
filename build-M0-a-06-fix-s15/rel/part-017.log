@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/io/format.test.ts (4 tests) 77ms
+ ✓ |kernel| test/invariants/debug.test.ts (7 tests) 152ms
+ ✓ |kernel| test/invariants/expect.test.ts (10 tests) 131ms
+ ✓ |kernel| test/invariants/fixtures.test.ts (147 tests) 1468ms
+ ✓ |kernel| test/invariants/fuzz.test.ts (16 tests) 2868ms
+   ✓ B-FUZZ: the suite on every batch of the fuzz runs (12)
+     ✓ seed 10: no batch the oracles accept is refused by the suite; every arena passes the CI sweep 368ms
+   ✓ §13.2 cost model: a count that grows with the arena fails (2)
+     ✓ an L2 lane inside the corner block, then its removal: the same checked counts at k = 4, 8, 12, 16 (an interior block in each) 449ms
+   ✓ B-FUZZ: the suite on warp steps (M0-a-13's moves), the held set and the moved vertices as its context (1)
+     ✓ 48 warp cases over random arrangements: no valid step refused by the suite; every arena passes the CI sweep 539ms
+ ✓ |kernel| test/io/compact.test.ts (5 tests) 2729ms
+   ✓ compactSlots (§3.9, §3.3) (5)
+     ✓ is dense, keeps the arena as it is, and leaves the original untouched 736ms
+     ✓ leaves no table full: the loaded and the compacted arena take their next allocation without a growth (C-0207) 371ms
+     ✓ keeps every stored start, renamed: each vertex's out, each face's outer half-edge and hole entries (C-0207 (10)) 773ms
+     ✓ numbers slots canonically: an arena and its reload compact to the same tables 314ms
+     ✓ the next random batch does the same on the compacted copy as on the original 532ms
+ ✓ |kernel| test/io/corrupt.test.ts (16 tests) 231ms
+ ✓ |kernel| test/io/digests.test.ts (2 tests) 893ms
+   ✓ the loaded arena's per-level route digests (§3.9, M0-d-04) (2)
+     ✓ equal the original's on every level, recomputed and maintained, over random arenas 855ms
+ ✓ |kernel| test/io/outer-ring.test.ts (3 tests) 106ms
+ ✓ |kernel| test/io/roundtrip.test.ts (13 tests) 8245ms
+   ✓ the arena block round trip (§13.1, §3.9) (10)
+     ✓ loads the chunks in any order: partitions are taken level by level, key by key (§3.9 *Load*) 1753ms
+     ✓ a loaded arena takes further batches as the original does: same arena after each, and round-trips again 1223ms
+     ✓ random batch arenas (default mix): save → load → save byte-identical, equal, every hard invariant 3046ms
+     ✓ random batch arenas (along mix): save → load → save byte-identical, equal, every hard invariant 1888ms
+ ✓ |kernel| test/medial/axis.test.ts (27 tests) 77955ms
+   ✓ medialAxis — a holed face is a graph with h cycles (5)
+     ✓ h = 1 … 4 holes, rotated and placed anywhere, holes in either orientation: connected, exactly h independent cycles 3197ms
+     ✓ M0-a-11's §13.1 holed polygons at seeds 1, 2 and 3 (1 000 each; holes 50 cm and more from the other rings, corners ≥ 6°): resolved, connected, exactly h cycles 57454ms
+     ✓ every face whose rings keep 8 – 60 cm from each other (holes and a slot of one ring), rotated anywhere: resolved, connected, exactly h cycles 3859ms
+   ✓ medialAxis — narrow passages (the pieces near another ring refined, C-0176 (1)) (4)
+     ✓ below the bound the construction cannot resolve the passage (C-0176 (4)): a hole 2 – 4 cm from the outer ring (pieces stuck at the 8 cm floor), or 5 – 7 cm from it all round (the refinement's bound reached), is answered, unresolved, every node inside and no arc meeting a ring 691ms
+   ✓ medialAxis — §3.11 and the refusals (7)
+     ✓ never throws on random lattice ring sets (self-crossing, repeated, touching): every node inside by the even–odd rule, no arc meeting a ring 11608ms
+ ✓ |kernel| test/insert/step3-5/stretch.test.ts (60 tests) 1033ms
+   ✓ LINE 5 (round S18): in the fifth pass an anchor of the bound's reach changes no step-3 contact (r8 read once) (1)
+     ✓ 2 000 segments over 40 random arenas: the same obstacle with and without the anchor; the anchor alone moves some outside the fifth pass 641ms
+ ✓ |kernel-tiny| test/insert/step3-5/stretch.test.ts (60 tests) 1101ms
+   ✓ LINE 5 (round S18): in the fifth pass an anchor of the bound's reach changes no step-3 contact (r8 read once) (1)
+     ✓ 2 000 segments over 40 random arenas: the same obstacle with and without the anchor; the anchor alone moves some outside the fifth pass 707ms
+
+ Test Files  13 passed (13)
+      Tests  370 passed (370)
+   Start at  06:34:36
+   Duration  106.12s (tests 93%, transform 4%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/rel/part-017.json

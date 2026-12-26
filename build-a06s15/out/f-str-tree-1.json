@@ -1,0 +1,36 @@
+{
+ "tree": "tree",
+ "seed": 1,
+ "seqs": 1852,
+ "stood": 5176,
+ "removals": 8268,
+ "refusedSeq": 2,
+ "codes": {
+  "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 2
+ },
+ "kinds": {},
+ "digest": 0,
+ "probs": {},
+ "ex": [
+  "over 637 1.42",
+  "over 1594 1.46"
+ ],
+ "maxStanding": 1.4584344681758405,
+ "moved": 86,
+ "endUnequal": 0,
+ "seatSeq": 85,
+ "parties": {
+  "vertex finer, on a coarser run": 1,
+  "one level": 1
+ },
+ "over142": 2,
+ "rows": {
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 3
+ },
+ "block": {},
+ "rowsText": [
+  "clearance: the vertex (1772, 1779) stands within minEdge of the edge (274, 1011)–(3800, 2885)",
+  "clearance: the vertex (3484, 1234) stands within minEdge of the edge (3480, 1204)–(3480, 1405)",
+  "clearance: the vertex (3484, 1234) stands within minEdge of the edge (3480, 1204)–(3867, 1407)"
+ ]
+}

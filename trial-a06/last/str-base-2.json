@@ -1,0 +1,55 @@
+{
+ "tree": "base",
+ "seed": 2,
+ "seqs": 1841,
+ "stood": 5184,
+ "removals": 8074,
+ "refusedSeq": 74,
+ "codes": {
+  "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 72,
+  "finer: E_INVARIANT clearance: the edge (#, #)–(#, #) stands within minEdge of the vertex (#, #) (§#)": 2,
+  "finer: E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 12,
+  "E_INVARIANT clearance: the edge (#, #)–(#, #) stands within minEdge of the vertex (#, #) (§#)": 2
+ },
+ "kinds": {},
+ "digest": 0,
+ "probs": {},
+ "ex": [
+  "finer [28,\"f:0\",null]",
+  "finer [250,\"f:1\",null]",
+  "finer [292,\"f:0\",null]",
+  "finer [704,\"f:1\",null]",
+  "finer [796,\"f:0\",null]",
+  "finer [823,\"f:0\",null]",
+  "finer [993,\"f:2\",null]",
+  "finer [1121,\"f:3\",null]",
+  "finer [1131,\"f:0\",null]",
+  "over 1273 1.49",
+  "finer [1284,\"f:2\",null]",
+  "finer [1353,\"f:1\",null]",
+  "finer [1416,\"f:0\",null]",
+  "finer [1443,\"f:1\",null]",
+  "finer [1502,\"f:1\",null]"
+ ],
+ "maxStanding": 1.485170758042072,
+ "moved": 0,
+ "endUnequal": 0,
+ "parties": {
+  "vertex finer, on a coarser run": 68,
+  "one level": 4,
+  "vertex finer": 2
+ },
+ "over142": 1,
+ "rows": {
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 90
+ },
+ "block": {},
+ "rowsText": [
+  "clearance: the vertex (2434, 1457) stands within minEdge of the edge (2668, 1382)–(200, 2459)",
+  "clearance: the vertex (2132, 1826) stands within minEdge of the edge (1719, 1750)–(2171, 1860)",
+  "clearance: the vertex (1036, 2019) stands within minEdge of the edge (3800, 1911)–(200, 2084)",
+  "clearance: the vertex (3068, 2675) stands within minEdge of the edge (2684, 2573)–(3800, 2944)",
+  "clearance: the vertex (3409, 875) stands within minEdge of the edge (3800, 652)–(2996, 1056)",
+  "clearance: the vertex (2973, 2556) stands within minEdge of the edge (3309, 2440)–(1206, 3007)"
+ ]
+}

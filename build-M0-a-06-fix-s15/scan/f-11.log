@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/facade/stubs.test.ts (12 tests) 1675ms
+   ✓ the stub table equals M0.md §4b's kernel entries (the exit bar) (6)
+     ✓ every notBuilt('…') the kernel's sources throw is a refused row's site with its milestone, and every site throws it 1596ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  05:53:25
+   Duration  4.53s (transform 45%, tests 38%, import 15%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-11.json

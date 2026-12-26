@@ -1,0 +1,26 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/arr/bands/deadend.test.ts > N-57 (2): a kerb piece closing on a spine-less edge by a chord within attractCm > a synthetic dead-end lane meeting a spine-less edge at 10–20°, its round cap’s last chord swept 20–40 cm: every case closes
+dead-end sweep at 10–20°: {"cases":1616,"judged":148,"near":0,"nearLast":0,"exact":136}
+
+stdout | test/arr/bands/deadend.test.ts > N-57 (2): a kerb piece closing on a spine-less edge by a chord within attractCm > a synthetic dead-end lane whose round cap meets a spine-less edge slanted 10–20°, the last chord swept 20–40 cm: every case closes
+dead-end sweep: {"cases":1584,"judged":376,"near":0,"nearLast":0,"exact":372}
+
+ ✓ |kernel| test/arr/bands/deadend.test.ts (13 tests) 31131ms
+   ✓ N-57 (2): a kerb piece closing on a spine-less edge by a chord within attractCm (6)
+     ✓ face 871 (integrated seed 34, block:bjan449v4zkxj): corridorUnion's block ≡ kerb(F), Hausdorff 0, no kerb edge with one face on both sides 397ms
+     ✓ a synthetic dead-end lane meeting a spine-less edge at 10–20°, its round cap’s last chord swept 20–40 cm: every case closes 15441ms
+     ✓ a synthetic dead-end lane whose round cap meets a spine-less edge slanted 10–20°, the last chord swept 20–40 cm: every case closes 12305ms
+   ✓ N-57 (2), round S4: B-FUZZ networks where round S3 closed a dangling tip onto a far boundary vertex (2)
+     ✓ PLAT_FUZZ_SEED 1012, case 3186 (round S9, J433's declared shift): face 1's read refuses KEPT_DEEP — its strip's run end (23, 397) on F's L1 edge, 23 cm from the L0 frame, placed 39 cm into F — insertChain's by cause, nothing written 377ms
+     ✓ PLAT_FUZZ_SEED 20261011, case 3140: corridorUnion's block of face 5 stays within 26.0 cm of kerb(F), never at the far vertex, and bandUnion commits 1428ms
+   ✓ N-57 (2): the closing along the kerb's run, on a network round S9's dry-run still sends there (1)
+     ✓ PLAT_FUZZ_SEED 1012, draw 2243 (a sweep of 10⁴ draws under round S9: 3 along closings, no other kind): face 2 closed along its run, by kerb(F) 389ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  05:51:50
+   Duration  33.05s (tests 95%, transform 4%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-01.json

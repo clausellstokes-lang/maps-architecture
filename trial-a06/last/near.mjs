@@ -1,0 +1,1 @@
+process.on('exit',()=>{const d=globalThis.__d??[];const h={};for(const [k,x] of d){const b=k+(x<0.71?'<.71':x<2?'<2':x<5?'<5':x<15?'<15':'<25');h[b]=(h[b]??0)+1}console.log('DIST',JSON.stringify(h),'min',Math.min(...d.map(x=>x[1])))});

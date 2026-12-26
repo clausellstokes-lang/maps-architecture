@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/oracles/budget.test.ts (10 tests) 3339ms
+   ✓ polygon-clipping runs under a step budget (KI-6) (7)
+     ✓ the register’s oracleHang case H-offsetFace-6101: its buffer call answers under another turn and agrees with Clipper2 1048ms
+     ✓ the register’s oracleHang case end to end: the harness’s oracleOffset on its face terminates and both oracles agree 1152ms
+     ✓ agreement-buffer’s case at PLAT_FUZZ_SEED=1595 (1 000 runs): answered under the 270° turn and agrees with Clipper2 1037ms
+ ✓ |testkit| test/oracles/crosscheck.test.ts (5 tests) 53ms
+ ✓ |testkit| test/oracles/load.test.ts (4 tests) 30ms
+ ✓ |testkit| test/oracles/region-check.test.ts (9 tests) 296ms
+ ✓ |testkit| test/oracles/regression.test.ts (11 tests) 94ms
+stdout | test/oracles/report.test.ts > the comparison harness reports both shares and the draw count > end to end on random booleans and buffers: every case judged against each oracle, recorded once under its operation
+oracles/report: {"unattractedDrawMin":100000,"ops":{"buffer":{"draws":500,"unattracted":317,"attracted":183,"unattractedPass":317,"attractedPass":62,"unattractedShare":0.634,"attractedShare":0.366,"failures":{"invalid":121},"refusals":{},"unjudged":0},"difference":{"draws":514,"unattracted":329,"attracted":185,"unattractedPass":329,"attractedPass":65,"unattractedShare":0.6400778210116731,"attractedShare":0.35992217898832685,"failures":{"invalid":120},"refusals":{},"unjudged":0},"intersection":{"draws":485,"unattracted":320,"attracted":165,"unattractedPass":319,"attractedPass":68,"unattractedShare":0.6597938144329897,"attractedShare":0.3402061855670103,"failures":{"invalid":97,"faces":1},"refusals":{},"unjudged":0},"union":{"draws":526,"unattracted":336,"attracted":190,"unattractedPass":336,"attractedPass":71,"unattractedShare":0.6387832699619772,"attractedShare":0.3612167300380228,"failures":{"invalid":119},"refusals":{},"unjudged":0},"xor":{"draws":475,"unattracted":317,"attracted":158,"unattractedPass":316,"attractedPass":44,"unattractedShare":0.6673684210526316,"attractedShare":0.33263157894736844,"failures":{"invalid":114,"faces":1},"refusals":{},"unjudged":0}}}
+
+ ✓ |testkit| test/oracles/report.test.ts (5 tests) 19175ms
+   ✓ the comparison harness reports both shares and the draw count (5)
+     ✓ end to end on random booleans and buffers: every case judged against each oracle, recorded once under its operation 19082ms
+ ✓ |testkit| test/oracles/rings.test.ts (10 tests) 394ms
+   ✓ the face count after snapping (§3.7) (4)
+     ✓ agrees with the loop count on simple rings 343ms
+ ✓ |testkit| test/oracles/split.test.ts (10 tests) 11769ms
+   ✓ the split decision reads the warning list only (7)
+     ✓ gives the verdict the split of its warnings whatever the geometry, ours and the oracle 7229ms
+   ✓ a planted 2 cm shift in ours fails the unattracted comparison (3)
+     ✓ booleans: ours with every boundary point moved 2 cm out or in fails; ours unshifted passes 2221ms
+     ✓ buffers: ours buffered 2 cm wider fails; the other oracle’s buffer passes 2292ms
+ ✓ |testkit| test/parity/check.test.ts (16 tests) 59ms
+ ✓ |testkit| test/parity/metrics.test.ts (27 tests) 436ms
+   ✓ R4 on block OBB axes (C-0018) (3)
+     ✓ uniformly random orientations give ≈ 0 373ms
+ ✓ |testkit| test/parity/ngfaces.test.ts (9 tests) 21ms
+ ✓ |testkit| test/parity/parity.test.ts (35 tests) 53ms
+
+ Test Files  12 passed (12)
+      Tests  151 passed (151)
+   Start at  07:29:07
+   Duration  46.87s (tests 79%, import 11%, transform 10%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/rel/part-048.json

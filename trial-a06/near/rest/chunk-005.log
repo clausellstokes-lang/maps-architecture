@@ -1,0 +1,59 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/trial-wt/plat
+
+ ✓ |kernel| test/insert/step1-2/attract.test.ts (25 tests) 131ms
+stdout | test/insert/step1-2/bfuzz.test.ts > B-FUZZ: attractVertex (the attraction class; the bound of §3.6 Existing geometry wins) > never throws; the arena keeps §3.10’s rows; an incoming vertex moves at most √2 · attractCm but by the placement’s fallback, which lands on the nearer endpoint of its exact position’s sub-edge; a split vertex lies on its route
+B-FUZZ attractVertex: 92 written cases; placement fallbacks 0
+
+stdout | test/insert/step1-2/bfuzz.test.ts > B-FUZZ: near-frame split sequences (§3.10 after every split; the split’s own ends, C-0284) > never throws; after every split of a chord meeting the frame at a shallow corner §3.10 holds; a split whose ends cannot clear lands on an end, writing nothing; a refusal writes nothing
+B-FUZZ near-frame splits: 657 splits, 291 written, 358 on an edge whose ends cannot clear once split
+
+ ✓ |kernel| test/insert/step1-2/bfuzz.test.ts (4 tests) 788ms
+   ✓ B-FUZZ: near-frame split sequences (§3.10 after every split; the split’s own ends, C-0284) (1)
+     ✓ never throws; after every split of a chord meeting the frame at a shallow corner §3.10 holds; a split whose ends cannot clear lands on an end, writing nothing; a refusal writes nothing 382ms
+stdout | test/index/rebuild.test.ts > rebuild work never grows with the number of commits (§13.2’s cost-model claim; the exit bar) > a stage’s 240 edits in 1, 8, 60 or 240 commits: no rebuild per commit, the same rebuild work at its end
+cost model (index.rebuilds, items rebuilt):
+  generation, 1 commits: 0 + 9 rebuilds, 0 + 409 items
+  generation, 8 commits: 0 + 9 rebuilds, 0 + 409 items
+  generation, 60 commits: 0 + 9 rebuilds, 0 + 409 items
+  generation, 240 commits: 0 + 9 rebuilds, 0 + 409 items
+  a rebuild per commit, 24 commits: 157 rebuilds, 5024 items
+  a rebuild per commit, 240 commits: 502 rebuilds, 17913 items
+
+stdout | test/index/rebuild.test.ts > rebuild work never grows with the number of commits (§13.2’s cost-model claim; the exit bar) > an editing session: rebuild moment (2) keeps the rebuild work per commit flat as the commits grow
+editing session (n = 2000, threshold 500): 1000 commits → 1 rebuilds, 2.00 items per commit; 4000 commits → 7 rebuilds, 3.50 items per commit
+
+ ✓ |kernel| test/index/rebuild.test.ts (9 tests) 9222ms
+   ✓ rebuild work never grows with the number of commits (§13.2’s cost-model claim; the exit bar) (2)
+     ✓ a stage’s 240 edits in 1, 8, 60 or 240 commits: no rebuild per commit, the same rebuild work at its end 9046ms
+ ✓ |kernel| test/insert/step1-2/classes.test.ts (18 tests) 18ms
+stdout | test/index/rates.test.ts > flatbush construction rates (§3.3; reported, CONTENDED) > packs 1 000 and 8 000 boxes, and rebuilds partitions of those sizes
+construction rates (CONTENDED, reported, not gating):
+  1000 items: pack 0.607 ms, partition rebuild 1.575 ms (design: 0.24 ms)
+  8000 items: pack 2.274 ms, partition rebuild 4.149 ms (design: 2.3 ms)
+
+ ✓ |kernel| test/index/rates.test.ts (1 test) 352ms
+   ✓ flatbush construction rates (§3.3; reported, CONTENDED) (1)
+     ✓ packs 1 000 and 8 000 boxes, and rebuilds partitions of those sizes 350ms
+ ✓ |kernel| test/index/source.test.ts (2 tests) 122ms
+ ✓ |kernel-tiny| test/insert/step1-2/attract.test.ts (25 tests) 119ms
+stdout | test/insert/step1-2/bfuzz.test.ts > B-FUZZ: attractVertex (the attraction class; the bound of §3.6 Existing geometry wins) > never throws; the arena keeps §3.10’s rows; an incoming vertex moves at most √2 · attractCm but by the placement’s fallback, which lands on the nearer endpoint of its exact position’s sub-edge; a split vertex lies on its route
+B-FUZZ attractVertex: 92 written cases; placement fallbacks 0
+
+stdout | test/insert/step1-2/bfuzz.test.ts > B-FUZZ: near-frame split sequences (§3.10 after every split; the split’s own ends, C-0284) > never throws; after every split of a chord meeting the frame at a shallow corner §3.10 holds; a split whose ends cannot clear lands on an end, writing nothing; a refusal writes nothing
+B-FUZZ near-frame splits: 657 splits, 291 written, 358 on an edge whose ends cannot clear once split
+
+ ✓ |kernel-tiny| test/insert/step1-2/bfuzz.test.ts (4 tests) 777ms
+   ✓ B-FUZZ: near-frame split sequences (§3.10 after every split; the split’s own ends, C-0284) (1)
+     ✓ never throws; after every split of a chord meeting the frame at a shallow corner §3.10 holds; a split whose ends cannot clear lands on an end, writing nothing; a refusal writes nothing 382ms
+ ✓ |kernel-tiny| test/insert/step1-2/classes.test.ts (18 tests) 17ms
+
+ Test Files  9 passed (9)
+      Tests  106 passed (106)
+   Start at  03:12:57
+   Duration  14.94s (tests 84%, transform 9%, import 4%, setup 3%)
+
+    Isolate  9 workers spawned · ~126ms startup each (spawn + environment, per file)
+             at least ~1.01s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/trial-a06/near/rest/chunk-005.json

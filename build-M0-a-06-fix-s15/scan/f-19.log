@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/insert/step3-5/fifthPass.test.ts (11 tests) 3458ms
+   ✓ LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) (6)
+     ✓ the source 939ms
+     ✓ red under P5-INSIDE: a fifth attempt planted inside passes 549ms
+     ✓ red under P5-INSIDE behind an alias 417ms
+     ✓ red under P5-NOEXT: extended false 373ms
+     ✓ red under P5-ENDRULES: the end rule off 319ms
+     ✓ a comment naming a fifth attempt inside passes is not one 368ms
+   ✓ LINE 5 (round S18): the fifth pass reads the split route (P5-NOEXT) (1)
+     ✓ eight lines crossing near (1 950, 1 950), then a five-point chain: its last segment split at its midpoint, its end on (1 962, 2 071) 411ms
+ ✓ |kernel-tiny| test/insert/step3-5/fifthPass.test.ts (11 tests) 3760ms
+   ✓ LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) (6)
+     ✓ the source 951ms
+     ✓ red under P5-INSIDE: a fifth attempt planted inside passes 646ms
+     ✓ red under P5-INSIDE behind an alias 549ms
+     ✓ red under P5-NOEXT: extended false 394ms
+     ✓ red under P5-ENDRULES: the end rule off 341ms
+     ✓ a comment naming a fifth attempt inside passes is not one 351ms
+   ✓ LINE 5 (round S18): the fifth pass reads the split route (P5-NOEXT) (1)
+     ✓ eight lines crossing near (1 950, 1 950), then a five-point chain: its last segment split at its midpoint, its end on (1 962, 2 071) 432ms
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  05:53:36
+   Duration  11.18s (tests 66%, transform 23%, import 10%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-19.json

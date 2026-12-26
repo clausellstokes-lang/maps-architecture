@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/skeleton/fineclass.test.ts (47 tests) 8855ms
+   ✓ faces the three earlier readings lose and the fine reading validates (§3.8; Q221, Q197 (a), hardening round S9) (36)
+     ✓ relief-3000/coarse/273/S3 (5): validates for every use the contract admits, byte for byte 1440ms
+     ✓ relief-3000/coarse/285/S3 (5): validates for every use the contract admits, byte for byte 922ms
+     ✓ relief-60/coarse/280/S3 (5): validates for every use the contract admits, byte for byte 745ms
+     ✓ relief-60/coarse/321/S1 (8): validates for every use the contract admits, byte for byte 3027ms
+     ✓ relief-3000/coarse/285/S3#0~1.29 (6): validates for every use the contract admits, byte for byte 616ms
+   ✓ a rescued river’s place and form (§3.8 *Decision*: derived again from the same rings, identically) (5)
+     ✓ moved to the origin: the same arcs, faces, edges and events, its nodes and times within 1e-8 cm 332ms
+     ✓ started at another vertex, or reversed: the same graph byte for byte (its edges name the caller’s own indices) 401ms
+     ✓ mirrored and turned a quarter, it validates 321ms
+
+ Test Files  1 passed (1)
+      Tests  47 passed (47)
+   Start at  05:54:10
+   Duration  10.36s (tests 87%, transform 11%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-30.json

@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |tables| test/data/tables.test.ts (34 tests) 75ms
+ ✓ |tables| test/loader/bands.test.ts (15 tests) 35ms
+ ✓ |tables| test/loader/ladder.test.ts (24 tests) 46ms
+ ✓ |tables| test/loader/loader.test.ts (44 tests) 32ms
+ ✓ |tables| test/scaffold/smoke.test.ts (3 tests) 14ms
+ ✓ |tables| test/workLimits/law.test.ts (13 tests) 83ms
+ ✓ |tables| test/workLimits/report.test.ts (5 tests) 404ms
+   ✓ the F-WORK report (5)
+     ✓ property: totals add up, each rate is cuts × 1 000 ÷ batches, and input order never changes the report 393ms
+ ✓ |tables| test/workLimits/table.test.ts (40 tests) 219ms
+ ✓ |testkit| test/constructive/cases.test.ts (327 tests) 5223ms
+   ✓ every M0 case's generator, 1000 draws (139)
+     ✓ limit/cap-rebuild-threshold yields lattice input snap accepts, its witness holding 471ms
+ ✓ |testkit| test/constructive/coverage.test.ts (9 tests) 35ms
+ ✓ |testkit| test/constructive/deferred.test.ts (60 tests) 86ms
+ ✓ |testkit| test/constructive/halvings.test.ts (3 tests) 450ms
+   ✓ limit/cap-move-halvings: p beyond attractCm, every halving failing (N-2) (3)
+     ✓ is green on the kernel: a no-op after exactly 8 halvings, on seeds 0 … 39 415ms
+
+ Test Files  12 passed (12)
+      Tests  577 passed (577)
+   Start at  07:13:08
+   Duration  20.28s (tests 36%, transform 34%, import 28%, setup 2%)
+
+     Import  |tables| 245 modules were evaluated 1852 times · 2.46s total, 41% of tracked time
+             ~2.13s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/rel/part-039.json

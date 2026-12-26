@@ -1,0 +1,47 @@
+{
+ "tree": "tree",
+ "seed": 6,
+ "seqs": 2406,
+ "removals": 4976,
+ "refused": 244,
+ "seats": 644,
+ "codes": {
+  "laying the chain would split a finer face at (#, #) (kept": 19,
+  "laying the chain comes within attractCm of a finer edge a": 213,
+  "laying a chain vertex inside a finer face at (#, #) (kept": 1155,
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 233,
+  "and without": 115,
+  "clearance: the edge (#, #)–(#, #) stands within minEdge of the vertex (#, #) (§#)": 11,
+  "laying the chain would share a finer edge at (#, #)–(#, #": 24,
+  "laying a chain vertex within attractCm of a finer vertex ": 7,
+  "laying the batch exceeded its work limit": 8,
+  "laying a chain vertex within attractCm of a finer edge at": 35,
+  "laying the chain passes within attractCm of a finer verte": 1,
+  "laying insert: no route from (#, #) to (#, #) keeps clear": 10,
+  "laying the chain would cross a finer edge at (#, #)–(#, #": 5
+ },
+ "probs": {
+  "as laid": 94
+ },
+ "digest": 99,
+ "ex": [
+  "digest #38",
+  "digest #53",
+  "digest #60",
+  "digest #64",
+  "digest #69",
+  "digest #69",
+  "digest #71",
+  "digest #127",
+  "digest #181",
+  "digest #190"
+ ],
+ "rowsText": [
+  "clearance: the vertex (1634, 2150) stands within minEdge of the edge (0, 1908)–(1772, 2185)",
+  "clearance: the vertex (1634, 2150) stands within minEdge of the edge (0, 1908)–(1772, 2185)",
+  "clearance: the vertex (2124, 1968) stands within minEdge of the edge (0, 1594)–(4000, 2278)",
+  "clearance: the vertex (2124, 1968) stands within minEdge of the edge (0, 1594)–(4000, 2278)",
+  "clearance: the vertex (1551, 1966) stands within minEdge of the edge (1690, 1970)–(0, 2056)",
+  "clearance: the vertex (1398, 2309) stands within minEdge of the edge (0, 2256)–(1593, 2340)"
+ ]
+}

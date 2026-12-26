@@ -1,0 +1,7 @@
+64 a row the vertex carries doubled exit 0 645 passed []
+68 the strangers before the restored exit 0 645 passed []
+83 the bend not asked where the edge goes through a vertex exit 0 645 passed []
+84 the rows not told whose one-rings changed exit 0 645 passed []
+87 a vertex between the edge and its parts exit 0 645 passed []
+88 a vertex across the edge exit 0 645 passed []
+91 a ring moved to another part not listed exit 0 645 passed []

@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/insert/step3-5/lifecycle.test.ts (33 tests) 3946ms
+   ✓ N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) (15)
+     ✓ control-refused (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 473ms
+     ✓ relanded (random, pass 1, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 522ms
+     ✓ pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 718ms
+     ✓ pass2-optional (random, pass 2, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 330ms
+   ✓ RQ2: a lane ended on an own point of the pass4 case's last chain, and removed, leaves the arena as before it (2)
+     ✓ at (3134, 2551); then the chain removed whole restores the other run exactly 401ms
+     ✓ at (2567, 2363); then the chain removed whole restores the other run exactly 420ms
+ ✓ |kernel-tiny| test/insert/step3-5/lifecycle.test.ts (33 tests) 3867ms
+   ✓ N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) (15)
+     ✓ control-refused (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 453ms
+     ✓ relanded (random, pass 1, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 561ms
+     ✓ pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 641ms
+     ✓ pass2-optional (random, pass 2, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 328ms
+   ✓ RQ2: a lane ended on an own point of the pass4 case's last chain, and removed, leaves the arena as before it (2)
+     ✓ at (3134, 2551); then the chain removed whole restores the other run exactly 430ms
+     ✓ at (2567, 2363); then the chain removed whole restores the other run exactly 403ms
+
+ Test Files  2 passed (2)
+      Tests  66 passed (66)
+   Start at  05:53:37
+   Duration  11.17s (tests 72%, transform 24%, import 4%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-20.json

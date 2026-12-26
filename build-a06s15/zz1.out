@@ -1,0 +1,29 @@
+0 X true  moved [] [{"code":"W_ATTRACTED","count":1,"at":{"x":2027,"y":2021}}] | without true  [] digest equal true []
+3 X true  moved [] [{"code":"W_ATTRACTED","count":1,"at":{"x":2026,"y":2021}}] | without true  [] digest equal true []
+4 X true  moved [] [{"code":"W_ATTRACTED","count":1,"at":{"x":2024,"y":2012}}] | without false clearance: the vertex (2024, 2012) stands within minEdge of the edge (4000, 1897)–(2000, 2000) (§3.10)  digest equal true []
+5 X true  moved [] [{"code":"W_ATTRACTED","count":1,"at":{"x":2022,"y":2019}}] | without false clearance: the vertex (2022, 2019) stands within minEdge of the edge (4000, 1895)–(2000, 2000) (§3.10)  digest equal true []
+11 X true  moved [] [{"code":"W_ATTRACTED","count":1,"at":{"x":2024,"y":2019}}] | without true  [] digest equal true []
+19 X true  moved [] [{"code":"W_ATTRACTED","count":1,"at":{"x":2029,"y":2019}}] | without false clearance: the vertex (2029, 2019) stands within minEdge of the edge (4000, 1739)–(2000, 2000) (§3.10)  digest equal true []
+22 X true  moved [] [{"code":"W_ATTRACTED","count":1,"at":{"x":2025,"y":2009}}] | without true  [] digest equal true []
+27 X true  moved [] [{"code":"W_ATTRACTED","count":1,"at":{"x":2025,"y":2018}}] | without true  [] digest equal true []
+32 X true  moved [] [{"code":"W_ATTRACTED","count":1,"at":{"x":2029,"y":2016}}] | without false clearance: the vertex (2029, 2016) stands within minEdge of the edge (4000, 1554)–(2000, 2000) (§3.10)  digest equal true []
+40 X true  moved [] [{"code":"W_ATTRACTED","count":1,"at":{"x":2026,"y":2013}}] | without false clearance: the vertex (2026, 2013) stands within minEdge of the edge (4000, 1612)–(2000, 2000) (§3.10)  digest equal true []
+43 X true  moved [] [{"code":"W_ATTRACTED","count":1,"at":{"x":2030,"y":2020}}] | without true  [] digest equal true []
+45 X true  moved [] [{"code":"W_ATTRACTED","count":1,"at":{"x":2025,"y":2022}}] | without true  [] digest equal true []
+{
+ "L2 near mid seated": 132,
+ "L2 off end seated": 748,
+ "L1 near end ok": 62,
+ "L1 near end seated": 414,
+ "L2 off end ok": 128,
+ "L1 off end refused both": 667,
+ "L2 near end seated": 411,
+ "L1 near mid seated": 157,
+ "L1 off end ok": 130,
+ "L2 near end ok": 50,
+ "L2 off mid seated": 1,
+ "L1 near end refused both": 1,
+ "L2 off mid ok": 2,
+ "L1 off mid ok": 1,
+ "L1 off mid refused both": 2
+}

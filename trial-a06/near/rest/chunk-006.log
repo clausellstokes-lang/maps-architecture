@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/trial-wt/plat
+
+stdout | test/insert/step1-2/placement.test.ts > §13.1: a chain crossing an edge next to a vertex standing 25.0 – 25.7 cm from it > the placement rule leaves no edge below minEdge over 200000 crossings (displacement under 1 cm, within 0.71 cm of the crossed edge)
+placement fixture: 200000 crossings, V 25.0 – 25.7 cm from the line (25.000 – 25.700); plain nearest-point rounding leaves 1545 short edges; the rule: 0 short, 0 off the hot pixel, 0 fallbacks, 1545 non-nearest, largest displacement 0.8456 cm (2 above 0.84 cm)
+
+ ✓ |kernel| test/insert/step1-2/placement.test.ts (27 tests) 9348ms
+   ✓ §13.1: a chain crossing an edge next to a vertex standing 25.0 – 25.7 cm from it (1)
+     ✓ the placement rule leaves no edge below minEdge over 200000 crossings (displacement under 1 cm, within 0.71 cm of the crossed edge) 8365ms
+   ✓ the rule’s exported parts: the nearest point, the candidate order, the rotation slot (C-0321) (4)
+     ✓ placementCandidates: the nearest point first, then every other point of the hot-pixel band within reach, nearest first, ties y then x, each once 368ms
+ ✓ |kernel| test/insert/step1-2/splitThrough.test.ts (20 tests) 420ms
+ ✓ |kernel| test/insert/step1-2/decimate.test.ts (17 tests) 81ms
+ ✓ |kernel| test/insert/step1-2/source.test.ts (9 tests) 38ms
+ ✓ |kernel| test/insert/step1-2/closed.test.ts (17 tests) 161ms
+ ✓ |kernel| test/insert/step1-2/growth.test.ts (6 tests) 2176ms
+   ✓ a split at a table’s doubling (N-53 (1)) (6)
+     ✓ property: a run of splits from full tables through two doublings equals the same run at large capacity, split by split 2123ms
+stdout | test/insert/step1-2/placement.test.ts > §13.1: a chain crossing an edge next to a vertex standing 25.0 – 25.7 cm from it > the placement rule leaves no edge below minEdge over 200000 crossings (displacement under 1 cm, within 0.71 cm of the crossed edge)
+placement fixture: 200000 crossings, V 25.0 – 25.7 cm from the line (25.000 – 25.700); plain nearest-point rounding leaves 1545 short edges; the rule: 0 short, 0 off the hot pixel, 0 fallbacks, 1545 non-nearest, largest displacement 0.8456 cm (2 above 0.84 cm)
+
+ ✓ |kernel-tiny| test/insert/step1-2/placement.test.ts (27 tests) 47366ms
+   ✓ §13.1: a chain crossing an edge next to a vertex standing 25.0 – 25.7 cm from it (1)
+     ✓ the placement rule leaves no edge below minEdge over 200000 crossings (displacement under 1 cm, within 0.71 cm of the crossed edge) 46485ms
+   ✓ the rule’s exported parts: the nearest point, the candidate order, the rotation slot (C-0321) (4)
+     ✓ placementCandidates: the nearest point first, then every other point of the hot-pixel band within reach, nearest first, ties y then x, each once 338ms
+ ✓ |kernel-tiny| test/insert/step1-2/splitThrough.test.ts (20 tests) 407ms
+ ✓ |kernel-tiny| test/insert/step1-2/decimate.test.ts (17 tests) 60ms
+ ✓ |kernel-tiny| test/insert/step1-2/source.test.ts (9 tests) 26ms
+ ✓ |kernel-tiny| test/insert/step1-2/closed.test.ts (17 tests) 189ms
+ ✓ |kernel-tiny| test/insert/step1-2/growth.test.ts (6 tests) 2171ms
+   ✓ a split at a table’s doubling (N-53 (1)) (6)
+     ✓ property: a run of splits from full tables through two doublings equals the same run at large capacity, split by split 2120ms
+
+ Test Files  12 passed (12)
+      Tests  192 passed (192)
+   Start at  03:13:13
+   Duration  68.68s (tests 93%, transform 4%, import 2%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/trial-a06/near/rest/chunk-006.json

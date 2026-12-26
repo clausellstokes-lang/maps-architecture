@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/faces/shared.test.ts (6 tests) 1576ms
+   ✓ src/faces: the shared predicates (kernel-plan.md §1.6) (6)
+     ✓ insideRing equals the folder's own ring test on random star faces, off the rings and at their vertices' heights 1381ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  05:53:30
+   Duration  3.23s (tests 51%, transform 41%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-12.json

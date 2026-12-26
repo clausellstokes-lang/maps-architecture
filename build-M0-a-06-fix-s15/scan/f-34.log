@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/tx/runs.test.ts (48 tests) 7891ms
+   ✓ LINE 1 (Q181): the flag stands while the run survives, whatever rides along on either side (15)
+     ✓ a lane at each of the 17 own points of the register's pass4 chain, removed, then that chain: as before each 5347ms
+   ✓ LINE 2 (Q228): the rows say what split a run (14)
+     ✓ six arrangements of three and four junctions, every removal order: A alone 710ms
+ ✓ |kernel-tiny| test/tx/runs.test.ts (48 tests) 8090ms
+   ✓ LINE 1 (Q181): the flag stands while the run survives, whatever rides along on either side (15)
+     ✓ a lane at each of the 17 own points of the register's pass4 chain, removed, then that chain: as before each 5254ms
+   ✓ LINE 2 (Q228): the rows say what split a run (14)
+     ✓ six arrangements of three and four junctions, every removal order: A alone 750ms
+     ✓ 40 drawn arrangements of three to six junctions, a drawn order: A alone 359ms
+     ✓ 40 drawn arrangements whose roads end on A, cross it, or cross it at a point of their own: A alone 323ms
+
+ Test Files  2 passed (2)
+      Tests  96 passed (96)
+   Start at  05:54:29
+   Duration  19.40s (tests 84%, transform 14%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-34.json

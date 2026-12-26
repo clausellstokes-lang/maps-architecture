@@ -1,0 +1,11 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/skeleton/tolerant.test.ts (10 tests) 291ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  05:54:26
+   Duration  1.73s (transform 68%, tests 18%, import 10%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/scan/f-33.json

@@ -1,0 +1,55 @@
+{
+ "tree": "tree",
+ "seed": 9,
+ "seqs": 2500,
+ "fine": 9482,
+ "batches": 2492,
+ "refused": 4,
+ "codes": {
+  "without finer refused": 8,
+  "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 4
+ },
+ "kinds": {
+  "?": 4
+ },
+ "forms": {},
+ "orders": 4359,
+ "orderDiffers": 56,
+ "bitsAfterRefusal": 0,
+ "digest": 0,
+ "over142": 0,
+ "probs": {},
+ "seats": 29,
+ "seatMoved": 0,
+ "ex": [
+  "order 105",
+  "order 105",
+  "order 105",
+  "order 249",
+  "order 301",
+  "order 514",
+  "order 514",
+  "order 514",
+  "order 610",
+  "order 610",
+  "order 610",
+  "order 625"
+ ],
+ "parties": {
+  "one level": 3,
+  "vertex finer, on a coarser run": 1
+ },
+ "rows": {
+  "index-freshness: an L# batch wrote the L# index (insert of face # (L#)) outside its promotions and demotions": 4,
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 19
+ },
+ "block": {},
+ "rowsText": [
+  "index-freshness: an L3 batch wrote the L2 index (insert of face 1 (L2)) outside its promotions and demotions",
+  "clearance: the vertex (2501, 3231) stands within minEdge of the edge (1664, 2707)–(2507, 3263)",
+  "index-freshness: an L4 batch wrote the L3 index (insert of face 3 (L3)) outside its promotions and demotions",
+  "index-freshness: an L4 batch wrote the L3 index (insert of face 2 (L3)) outside its promotions and demotions",
+  "clearance: the vertex (1493, 1256) stands within minEdge of the edge (1477, 1222)–(1261, 3008)",
+  "index-freshness: an L4 batch wrote the L3 index (insert of face 7 (L3)) outside its promotions and demotions"
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "tree": "waves/trial-a06/mutwt",
+ "seed": 12,
+ "seqs": 478,
+ "removals": 1890,
+ "seated": 22,
+ "refusedWith": 2,
+ "refusedWithout": 0,
+ "midDiffers": 4,
+ "coarseDiffers": 0,
+ "probs": {},
+ "ex": [
+  "refused 70 with false without true clearance: the vertex (420, 735) stands within minEdge of the edge (undefined, undefined)–(undefined, undefined) (§3.10)",
+  "mid 123 L2 [] [[2116,837]]",
+  "mid 184 L3 [] [[1823,1791]]",
+  "refused 212 with false without true clearance: the vertex (2749, 2478) stands within minEdge of the edge (undefined, undefined)–(undefined, undefined) (§3.10)",
+  "mid 280 L2 [] [[2744,2428]]",
+  "mid 492 L3 [] [[334,1091]]"
+ ],
+ "kinds": {
+  "undefined": 2
+ },
+ "movedAt": [
+  "41:4",
+  "62:2",
+  "74:0",
+  "164:4",
+  "175:2",
+  "211:2",
+  "214:3",
+  "229:2",
+  "274:0",
+  "274:3",
+  "275:3",
+  "300:0",
+  "325:3",
+  "325:1",
+  "329:1",
+  "330:3",
+  "340:0",
+  "351:3",
+  "402:1",
+  "411:2",
+  "417:1",
+  "429:0",
+  "432:0",
+  "434:4",
+  "439:1",
+  "454:1",
+  "468:1"
+ ],
+ "refusedAt": [
+  "70:3",
+  "212:0"
+ ],
+ "parties": {
+  "other": 2
+ },
+ "rows": {
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 2
+ },
+ "block": {},
+ "rowsText": [
+  "clearance: the vertex (420, 735) stands within minEdge of the edge (200, 620)–(426, 762)",
+  "clearance: the vertex (2749, 2478) stands within minEdge of the edge (1223, 1755)–(2753, 2507)"
+ ]
+}
+DIST {"v<25":45,"v<15":12,"e<25":1,"v<5":2} min 4.1519292439667455

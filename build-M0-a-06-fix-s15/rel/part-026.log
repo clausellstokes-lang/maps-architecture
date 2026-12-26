@@ -1,0 +1,162 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/fields/city.test.ts (1 test) 14344ms
+   ✓ pass 1 on the flat CITY fixture through S3, S4 and S6 (1)
+     ✓ the bar holds on all three fields; the sources are the plaza, markets, main streets, gates and the wall; two runs one digest 14343ms
+ ✓ |layout| test/fields/cuts.test.ts (9 tests) 200ms
+ ✓ |layout| test/fields/edt.test.ts (4 tests) 1411ms
+   ✓ distanceTransform: exact (Felzenszwalb–Huttenlocher) (4)
+     ✓ equals the brute-force squared distance on 300 random grids and masks, its nearest index a source at that distance 1153ms
+ ✓ |layout| test/fields/pass1.test.ts (21 tests) 7753ms
+   ✓ FieldBands (the here-bar: the cuts give the shares' land within one cell; C-0049) (2)
+     ✓ on 8 seeds, all three fields: every band holds its share of the land within one cell; the middle band comfortable 2788ms
+   ✓ the soft terms at weight 0 (C-0049) (3)
+     ✓ byte-identical on a wet site too (a river strip, the terrain and a wells raster, where q(x) is not 0): rows at weight 0 equal rows removed 362ms
+   ✓ ε (§4.5: a low-frequency fBm from the field.chance stream with a declared share, 0.15) (6)
+     ✓ its raster is the blur of the stream's fBm normalised over the grid (its own mean subtracted), scaled once: read independently at every cell 387ms
+     ✓ kernels with no variance over the land carry no share to scale against: ε vanishes, the field is the kernels' constant, no NaN 1014ms
+   ✓ the per-face values and the driver-only state (3)
+     ✓ every face of the district fixture, seeds 1 – 8, all three fields: its value is the mean of the stored (clamped) values over its cells, read independently 399ms
+   ✓ pass 1 is a function of committed state (1)
+     ✓ two runs over two arenas built afresh at one seed are byte-identical; another seed differs 846ms
+ ✓ |layout| test/fields/relief.test.ts (6 tests) 529ms
+ ✓ |layout| test/fields/sources.test.ts (6 tests) 67ms
+ ✓ |layout| test/fields/work.test.ts (6 tests) 290ms
+stdout | test/growth/s5ab/bar-1.test.ts > the S5a / S5b bar on CITY seeds 1 – 20 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+1: 4.032 km/km², gates on primaries 1 of 15
+2: 3.878 km/km², gates on primaries 1 of 15
+3: 4.187 km/km², gates on primaries 1 of 15
+4: 4.139 km/km², gates on primaries 1 of 15
+5: 4.041 km/km², gates on primaries 1 of 15
+6: 3.946 km/km², gates on primaries 1 of 15
+7: 4.026 km/km², gates on primaries 1 of 15
+8: 4.083 km/km², gates on primaries 1 of 15
+9: 3.974 km/km², gates on primaries 1 of 15
+10: 4.078 km/km², gates on primaries 1 of 15
+11: 3.846 km/km², gates on primaries 1 of 15
+12: 3.925 km/km², gates on primaries 1 of 15
+13: 4.049 km/km², gates on primaries 1 of 15
+14: 3.962 km/km², gates on primaries 1 of 15
+15: 4.064 km/km², gates on primaries 1 of 15
+16: 4.080 km/km², gates on primaries 1 of 15
+17: 4.085 km/km², gates on primaries 1 of 15
+18: 3.881 km/km², gates on primaries 1 of 15
+19: 3.883 km/km², gates on primaries 1 of 15
+20: 3.945 km/km², gates on primaries 1 of 15
+
+ ✓ |layout| test/growth/s5ab/bar-1.test.ts (1 test) 198580ms
+   ✓ the S5a / S5b bar on CITY seeds 1 – 20 (1)
+     ✓ nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 198577ms
+stdout | test/growth/s5ab/bar-2.test.ts > the S5a / S5b bar on CITY seeds 21 – 40 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+21: 3.992 km/km², gates on primaries 1 of 15
+22: 3.977 km/km², gates on primaries 1 of 15
+23: 4.030 km/km², gates on primaries 1 of 15
+24: 4.113 km/km², gates on primaries 1 of 15
+25: 4.058 km/km², gates on primaries 1 of 15
+26: 4.195 km/km², gates on primaries 1 of 15
+27: 4.063 km/km², gates on primaries 1 of 15
+28: 3.948 km/km², gates on primaries 1 of 15
+29: 3.917 km/km², gates on primaries 1 of 15
+30: 4.168 km/km², gates on primaries 1 of 15
+31: 4.159 km/km², gates on primaries 1 of 15
+32: 4.012 km/km², gates on primaries 1 of 15
+33: 4.217 km/km², gates on primaries 1 of 15
+34: 3.992 km/km², gates on primaries 1 of 15
+35: 4.073 km/km², gates on primaries 1 of 15
+36: 4.031 km/km², gates on primaries 1 of 15
+37: 3.921 km/km², gates on primaries 1 of 15
+38: 3.948 km/km², gates on primaries 1 of 15
+39: 3.752 km/km², gates on primaries 1 of 15
+40: 4.201 km/km², gates on primaries 1 of 15
+
+ ✓ |layout| test/growth/s5ab/bar-2.test.ts (1 test) 197921ms
+   ✓ the S5a / S5b bar on CITY seeds 21 – 40 (1)
+     ✓ nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 197919ms
+stdout | test/growth/s5ab/bar-3.test.ts > the S5a / S5b bar on CITY seeds 41 – 60 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+41: 3.895 km/km², gates on primaries 1 of 15
+42: 4.028 km/km², gates on primaries 1 of 15
+43: 4.016 km/km², gates on primaries 1 of 15
+44: 4.031 km/km², gates on primaries 1 of 15
+45: 3.959 km/km², gates on primaries 1 of 15
+46: 3.981 km/km², gates on primaries 1 of 15
+47: 3.895 km/km², gates on primaries 1 of 15
+48: 3.879 km/km², gates on primaries 1 of 15
+49: 4.014 km/km², gates on primaries 1 of 15
+50: 4.032 km/km², gates on primaries 1 of 15
+51: 4.090 km/km², gates on primaries 1 of 15
+52: 3.965 km/km², gates on primaries 1 of 15
+53: 3.823 km/km², gates on primaries 1 of 15
+54: 4.099 km/km², gates on primaries 1 of 15
+55: 4.150 km/km², gates on primaries 1 of 15
+56: 4.046 km/km², gates on primaries 1 of 15
+57: 4.006 km/km², gates on primaries 1 of 15
+58: 4.015 km/km², gates on primaries 1 of 15
+59: 3.899 km/km², gates on primaries 1 of 15
+60: 3.968 km/km², gates on primaries 1 of 15
+
+ ✓ |layout| test/growth/s5ab/bar-3.test.ts (1 test) 202038ms
+   ✓ the S5a / S5b bar on CITY seeds 41 – 60 (1)
+     ✓ nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 202035ms
+stdout | test/growth/s5ab/bar-4.test.ts > the S5a / S5b bar on CITY seeds 61 – 80 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+61: 4.097 km/km², gates on primaries 1 of 15
+62: 4.080 km/km², gates on primaries 1 of 15
+63: 3.934 km/km², gates on primaries 1 of 15
+64: 4.038 km/km², gates on primaries 1 of 15
+65: 3.949 km/km², gates on primaries 1 of 15
+66: 4.008 km/km², gates on primaries 1 of 15
+67: 4.040 km/km², gates on primaries 1 of 15
+68: 4.053 km/km², gates on primaries 1 of 15
+69: 4.043 km/km², gates on primaries 1 of 15
+70: 3.982 km/km², gates on primaries 1 of 15
+71: 4.267 km/km², gates on primaries 1 of 15
+72: 3.988 km/km², gates on primaries 1 of 15
+73: 4.056 km/km², gates on primaries 1 of 15
+74: 3.950 km/km², gates on primaries 1 of 15
+75: 4.036 km/km², gates on primaries 1 of 15
+76: 4.015 km/km², gates on primaries 1 of 15
+77: 4.026 km/km², gates on primaries 1 of 15
+78: 4.124 km/km², gates on primaries 1 of 15
+79: 4.077 km/km², gates on primaries 1 of 15
+80: 3.811 km/km², gates on primaries 1 of 15
+
+ ✓ |layout| test/growth/s5ab/bar-4.test.ts (1 test) 198952ms
+   ✓ the S5a / S5b bar on CITY seeds 61 – 80 (1)
+     ✓ nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 198950ms
+stdout | test/growth/s5ab/bar-5.test.ts > the S5a / S5b bar on CITY seeds 81 – 100 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+81: 4.139 km/km², gates on primaries 1 of 15
+82: 3.896 km/km², gates on primaries 1 of 15
+83: 4.172 km/km², gates on primaries 1 of 15
+84: 4.009 km/km², gates on primaries 1 of 15
+85: 3.943 km/km², gates on primaries 1 of 15
+86: 3.974 km/km², gates on primaries 1 of 15
+87: 4.015 km/km², gates on primaries 1 of 15
+88: 4.104 km/km², gates on primaries 1 of 15
+89: 4.055 km/km², gates on primaries 1 of 15
+90: 4.126 km/km², gates on primaries 1 of 15
+91: 4.038 km/km², gates on primaries 1 of 15
+92: 4.179 km/km², gates on primaries 1 of 15
+93: 3.933 km/km², gates on primaries 1 of 15
+94: 4.039 km/km², gates on primaries 1 of 15
+95: 4.163 km/km², gates on primaries 1 of 15
+96: 3.806 km/km², gates on primaries 1 of 15
+97: 4.117 km/km², gates on primaries 1 of 15
+98: 3.981 km/km², gates on primaries 1 of 15
+99: 3.971 km/km², gates on primaries 1 of 15
+100: 3.917 km/km², gates on primaries 1 of 15
+
+ ✓ |layout| test/growth/s5ab/bar-5.test.ts (1 test) 196295ms
+   ✓ the S5a / S5b bar on CITY seeds 81 – 100 (1)
+     ✓ nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 196293ms
+
+ Test Files  12 passed (12)
+      Tests  58 passed (58)
+   Start at  06:44:29
+   Duration  1031.49s (tests 99%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/rel/part-026.json

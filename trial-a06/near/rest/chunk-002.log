@@ -1,0 +1,78 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/trial-wt/plat
+
+stdout | test/faces/netLand.test.ts > LINE 2: the net and the insertion speak of the same cuts > PLAT_FUZZ_RUNS cuts on fuzz faces: the same refusal, or the same vertices and rings
+netLand: [["E_HOLE_CONTACT",1],["E_NOT_TWO_CROSSINGS",84],["built",9],["cuts",108],["join",7],["keeper",16],["kept",11],["ok",23],["same",108]]
+
+ ✓ |kernel| test/faces/netLand.test.ts (46 tests) 1197ms
+   ✓ LINE 2: the net and the insertion speak of the same cuts (1)
+     ✓ PLAT_FUZZ_RUNS cuts on fuzz faces: the same refusal, or the same vertices and rings 348ms
+   ✓ (b) on an edge it is placed by the placement rule (4)
+     ✓ on a coarser edge already split, it is placed on the run's own route 393ms
+stdout | test/faces/net.test.ts > LINE 1: the net holds what the arena holds > on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit
+net: 9 readings, 16 faces, 5 with a hole, 4 on a coarser star; 0 hold 0 vertices on no ring
+
+stdout | test/faces/net.test.ts > LINE 1: cuts taken back leave the net a fresh one > PLAT_FUZZ_RUNS random sequences of cuts, all undone, field for field; the arena untouched
+net: 110 sequences, 141 cuts made and undone, at most 4 deep
+
+ ❯ |kernel| test/faces/net.test.ts (8 tests | 2 failed) 655ms
+   ❯ LINE 1: the net holds what the arena holds (2)
+     × on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit 301ms
+     × the same content in other slots is the same net 62ms
+   ✓ LINE 1: cuts taken back leave the net a fresh one (1)
+     ✓ PLAT_FUZZ_RUNS random sequences of cuts, all undone, field for field; the arena untouched 233ms
+   ✓ readNet: levels, rows, refusals (4)
+     ✓ a coarser edge keeps its level, its run and every row with the level that added it 11ms
+     ✓ a cut's rows stand by the kernel's order of rows, each key once 5ms
+     ✓ content finer than the level refuses the reading: a vertex on a ring, an edge inside from the outline or clear of it, a chain across 26ms
+     ✓ a face named twice, none, or a dead one is a programming error; so is an undo out of order 3ms
+   ✓ cutNet: what goes to which part (1)
+     ✓ each hole and each vertex on no ring to the part that holds it; the cut face's index to the smaller key 10ms
+stdout | test/faces/loadSubdivision.fuzz.test.ts > random planned faces > a record read off the doors' result is proved, loaded, and leaves the same arena: 0 refusals
+loadSubdivision on random planned faces: {"drawn":95,"loaded":49,"holes":29,"slits":4,"coarse":30,"level1":27,"spurs":24,"inner":41,"finer":15,"rows":40,"two":5,"marked":1}
+
+stdout | test/faces/loadSubdivision.fuzz.test.ts > random planned faces > a lawful record with one or two of its numbers changed is refused, writing nothing, or leaves a valid arena: 0 throws, 0 silent faults
+changed records: {"refused":424,"loaded":56}, refused by [["shape",286],["outline",91],["bend",14],["twice",13],["area",7],["meet",6],["sign",3],["nesting",2],["open",1],["far",1]]
+
+ ✓ |kernel| test/faces/loadSubdivision.fuzz.test.ts (3 tests) 38310ms
+   ✓ random planned faces (3)
+     ✓ a record read off the doors' result is proved, loaded, and leaves the same arena: 0 refusals 1386ms
+     ✓ a lawful record with one or two of its numbers changed is refused, writing nothing, or leaves a valid arena: 0 throws, 0 silent faults 686ms
+     ✓ 10³ loads one after another into one arena: the whole-arena checks after them, the listener's digests as recomputed 36235ms
+ ✓ |kernel| test/faces/loadSubdivision.test.ts (22 tests) 967ms
+ ✓ |kernel| test/faces/merge.test.ts (23 tests) 292ms
+ ✓ |kernel| test/faces/limits.test.ts (11 tests) 134ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/faces/net.test.ts > LINE 1: the net holds what the arena holds > on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit
+AssertionError: expected 0 to be greater than 0
+ ❯ test/faces/net.test.ts:154:54
+    152|     console.log(`net: ${built} readings, ${faces} faces, ${holed} with…
+    153|     expect(built).toBeGreaterThan(RUNS / 20);
+    154|     for (const n of [holed, coarse, held]) expect(n).toBeGreaterThan(0…
+       |                                                      ^
+    155|   }, HARD);
+    156|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/faces/net.test.ts > LINE 1: the net holds what the arena holds > the same content in other slots is the same net
+AssertionError: the slots differed: expected 1 to be greater than 1
+ ❯ test/faces/net.test.ts:173:41
+    171|       { numRuns: Math.ceil(RUNS / 50) },
+    172|     );
+    173|     expect(moved, 'the slots differed').toBeGreaterThan(RUNS / 100);
+       |                                         ^
+    174|   }, HARD);
+    175| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 111 passed (113)
+   Start at  03:11:23
+   Duration  45.85s (tests 92%, transform 4%, import 3%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/trial-a06/near/rest/chunk-002.json

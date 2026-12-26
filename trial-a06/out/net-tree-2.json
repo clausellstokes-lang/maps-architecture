@@ -1,0 +1,55 @@
+{
+ "tree": "trial-wt",
+ "seed": 2,
+ "seqs": 700,
+ "fine": 2678,
+ "batches": 698,
+ "refused": 1,
+ "codes": {
+  "without finer refused": 2,
+  "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 1
+ },
+ "kinds": {
+  "finer vertex": 1
+ },
+ "forms": {
+  "vertex onto edge, deg 1": 28,
+  "vertex onto edge, deg 2": 15,
+  "vertex onto end, deg 2": 7,
+  "vertex onto end, deg 1": 2,
+  "vertex onto edge, deg 3": 2
+ },
+ "orders": 1205,
+ "orderDiffers": 17,
+ "bitsAfterRefusal": 0,
+ "digest": 0,
+ "over142": 0,
+ "probs": {},
+ "seats": 12,
+ "seatMoved": 0,
+ "ex": [
+  "order 1",
+  "order 9",
+  "order 9",
+  "order 9",
+  "order 9",
+  "order 87",
+  "order 87",
+  "order 87",
+  "order 114",
+  "order 182",
+  "order 259",
+  "order 259"
+ ],
+ "rows": {
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 8
+ },
+ "rowsText": [
+  "clearance: the vertex (1098, 2761) stands within minEdge of the edge (1322, 2520)–(1067, 2762)",
+  "clearance: the vertex (1950, 2507) stands within minEdge of the edge (1991, 2405)–(1938, 2747)",
+  "clearance: the vertex (1647, 1680) stands within minEdge of the edge (1703, 1645)–(1605, 1689)",
+  "clearance: the vertex (1647, 1680) stands within minEdge of the edge (1703, 1645)–(1605, 1689)",
+  "clearance: the vertex (1647, 1680) stands within minEdge of the edge (1703, 1645)–(1605, 1689)",
+  "clearance: the vertex (1647, 1680) stands within minEdge of the edge (1703, 1645)–(1605, 1689)"
+ ]
+}

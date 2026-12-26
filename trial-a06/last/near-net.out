@@ -1,0 +1,55 @@
+{
+ "tree": "waves/trial-a06/mutwt",
+ "seed": 13,
+ "seqs": 700,
+ "fine": 2703,
+ "batches": 698,
+ "refused": 1,
+ "codes": {
+  "without finer refused": 2,
+  "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (undefined, undefined)–(undefined, undefined) (§#)": 1
+ },
+ "kinds": {
+  "?": 1
+ },
+ "forms": {},
+ "orders": 1170,
+ "orderDiffers": 17,
+ "bitsAfterRefusal": 0,
+ "digest": 0,
+ "over142": 0,
+ "probs": {},
+ "seats": 11,
+ "seatMoved": 0,
+ "ex": [
+  "order 90",
+  "order 90",
+  "order 90",
+  "order 116",
+  "order 141",
+  "order 141",
+  "order 141",
+  "refused 178 undefined clearance: the vertex (1963, 2247) stands within minEdge of the edge (undefined, undefined)–(undefined, undefined) (§3.10)",
+  "order 195",
+  "order 236",
+  "order 296",
+  "order 296"
+ ],
+ "parties": {
+  "other": 1
+ },
+ "rows": {
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 9,
+  "index-freshness: an L# batch wrote the L# index (insert of face # (L#)) outside its promotions and demotions": 1
+ },
+ "block": {},
+ "rowsText": [
+  "clearance: the vertex (2301, 1971) stands within minEdge of the edge (1565, 701)–(2328, 1985)",
+  "clearance: the vertex (2301, 1971) stands within minEdge of the edge (1926, 1568)–(2328, 1985)",
+  "clearance: the vertex (1963, 2247) stands within minEdge of the edge (1953, 2221)–(1766, 2750)",
+  "clearance: the vertex (1963, 2247) stands within minEdge of the edge (1953, 2221)–(1766, 2750)",
+  "clearance: the vertex (1963, 2247) stands within minEdge of the edge (1953, 2221)–(1766, 2750)",
+  "clearance: the vertex (1963, 2247) stands within minEdge of the edge (1953, 2221)–(1766, 2750)"
+ ]
+}
+DIST {"v<15":5,"v<25":39} min 9.10099111252381

@@ -1,0 +1,22 @@
+// rest3.mts <tree> <N> <seed> <mode>: how far does a vertex that split restoration makes finer stand off its route — in the batch that restores it, and
+// later? mode one: a road a batch, drawn order; mode many: several roads taken in one batch; mode two: the roads of two levels
+import { tree, A, TX, T, IC, rng, put, drop, digest, problems, mask, run, standing, rowsSeen, rowsText } from './lib.mts';
+const [N, SEED, MODE] = [+process.argv[3], +process.argv[4], process.argv[5] ?? 'one'];
+const st: any = { tree, seed: SEED, mode: MODE, seqs: 0, batches: 0, refused: {}, restored: 0, r071: 0, r142: 0, worst: 0, later: 0, l071: 0, l142: 0, worstLater: 0, digest: 0, probs: {}, unequal: 0, hist: {}, ex: [] };
+const bump = (o: any, k: string) => { o[k] = (o[k] ?? 0) + 1; };
+for (let s = 0; s < N; s++) {
+  const r = rng(SEED * 1000003 + s), int = (a: number, b: number) => a + Math.floor(r() * (b - a + 1)); const LA = int(1, 2), p = T.framed(), q = T.framed();
+  const a = [[200, int(600, 3400)], [3800, int(600, 3400)]]; const k = MODE === 'all' ? int(6, 14) : int(3, 9); const at: number[][] = []; for (let i = 0; i < k; i++) { const x = int(300, 3700); if (at.some((z) => Math.abs(z[0] - x) < 90)) { i--; continue; } at.push([x, a[0][1] + (a[1][1] - a[0][1]) * (x - 200) / 3600]); }
+  const roads = at.map(([x, y]) => { const up = r() < .5; return [[x + int(-90, 90), up ? 3950 : 50], [x, y]]; });
+  if (!put(p, a, 'A', LA).ok) continue; put(q, a, 'A', LA); if (roads.some((d, i) => !put(p, d, `x:${i}`, LA).ok)) continue; roads.forEach((d, i) => put(q, d, `x:${i}`, LA));
+  const X = p.vertices.x, Y = p.vertices.y; const fine: [string, number][] = [];
+  roads.forEach((d, i) => { if (r() < (MODE === 'all' ? .5 : .35)) return; let v = -1; for (let z = 0; z < p.slots.vertex.top; z++) if (A.isVertexLive(p, z) && Math.hypot(X[z] - at[i][0], Y[z] - at[i][1]) < 3) v = z; if (v < 0) return; const up = d[0][1] > at[i][1]; const L = int(LA + 1, 4); const pts = [[X[v], Y[v]], [X[v] + int(-200, 200), Y[v] + (up ? -1 : 1) * int(100, 400)]]; if (put(p, pts, `f:${i}`, L).ok) (fine as any).push([`f:${i}`, L, pts]); });
+  st.seqs++; const read = (rec: any) => { const now = new Set<number>(rec?.demoted?.vertices ?? []); for (const z of standing(p)) { const own = now.has(z.v); st[own ? 'restored' : 'later']++; if (z.d > .7101) st[own ? 'r071' : 'l071']++; if (z.d > 1.4201) { st[own ? 'r142' : 'l142']++; if (st.ex.length < 8) st.ex.push([s, own, X[z.v], Y[z.v], +z.d.toFixed(3)]); } const w = own ? 'worst' : 'worstLater'; st[w] = Math.max(st[w], z.d); } };
+  const past: number[] = []; const again = (): void => { // the roads gone so far, taken from a copy in ONE batch
+    const z = T.framed(); put(z, a, 'A', LA); roads.forEach((d, i) => put(z, d, `x:${i}`, LA)); for (const [e, L, pts] of fine as any) put(z, pts, e, L); const c = run(z, LA, (o: any) => { let y: any; for (const i of past) { y = TX.removeEdges(o, { role: 'invisible', entity: `x:${i}` }); if (!y.ok) return y; } return y; });
+    st.again = (st.again ?? 0) + 1; if (!c.ok) return; const now = new Set<number>(c.record.demoted.vertices); for (const y of standing(z)) if (now.has(y.v)) { st.worstAgain = Math.max(st.worstAgain ?? 0, y.d); if (y.d > 1.4201) { st.again142 = (st.again142 ?? 0) + 1; if (st.ex.length < 12) st.ex.push(['again', s, JSON.stringify(a), LA, JSON.stringify(roads), JSON.stringify(fine), JSON.stringify(past), z.vertices.x[y.v], z.vertices.y[y.v], y.d.toFixed(3)]); } } };
+  const ord = [...Array(k).keys()].sort(() => r() - .5); let dead = false;
+  while (ord.length && !dead) { const now = ord.splice(0, MODE === 'many' ? int(1, 4) : MODE === 'all' ? k : 1); const f = (o: any) => { let z: any; for (const i of now) { z = TX.removeEdges(o, { role: 'invisible', entity: `x:${i}` }); if (!z.ok) return z; } return z; }; const c = run(p, LA, f), d = run(q, LA, f); st.batches++; if (!c.ok) { bump(st.refused, mask(c.detail)); dead = true; break; } read(c.record); past.push(...now); if (standing(p).some((z) => z.d > 1.15)) again(); if (digest(p, LA) !== digest(q, LA)) st.digest++; for (const m of problems(p)) bump(st.probs, mask(m)); void d; }
+  if (dead) continue; for (const [e, L] of fine) { const c = drop(p, e, L); if (!c.ok) bump(st.refused, 'finer ' + mask(c.detail)); else read(c.record); } if (T.contentPrint(p) !== T.contentPrint(q)) st.unequal++;
+}
+st.rows = rowsSeen; st.rowsText = rowsText.slice(0, 3); console.log(JSON.stringify(st, null, 1));

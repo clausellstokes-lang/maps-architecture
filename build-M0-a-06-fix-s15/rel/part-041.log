@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/crosshost/plans.test.ts (6 tests) 8ms
+ ✓ |testkit| test/crosshost/planted.test.ts (2 tests) 728ms
+   ✓ a planted Math.random is detected and named by leg, stage and seed (2)
+     ✓ every run differs from the compared run first at stage planted, seed 7, in the model digest 390ms
+     ✓ the same table without the planted stage agrees on every run, and an error thrown alike on every leg agrees too 336ms
+ ✓ |testkit| test/crosshost/production.test.ts (5 tests) 4606ms
+   ✓ the cross-host bundler's production option (hardening round S2) (5)
+     ✓ (a) the production bundles hold no free PLAT_DEBUG_BUILD; the default bundles do 438ms
+     ✓ (a) the browser bundle observes its build: DEBUG_BUILD false in production, true by default 428ms
+     ✓ (a) every Node leg run here observes its build through the runner's bundles option, workers off and on 674ms
+     ✓ (b) the default call is byte-identical to the before image (no option, {}, { production: false }) 2062ms
+     ✓ (c) the production call is the before image plus the define PLAT_DEBUG_BUILD=false and nothing else 1001ms
+ ✓ |testkit| test/crosshost/report.test.ts (11 tests) 10ms
+ ✓ |testkit| test/crosshost/stages.test.ts (15 tests) 448ms
+ ✓ |testkit| test/crosshost/timing.test.ts (1 test) 1594ms
+   ✓ the timing mode (1)
+     ✓ returns one figure per stage per seed on each leg with workers on, and changes no digest 1592ms
+ ✓ |testkit| test/crosshost/workers.test.ts (1 test) 746ms
+   ✓ workers on runs the stages off the main thread, observed from inside a stage (1)
+     ✓ every ran run's cells say 'main' with workers off and 'not main' with workers on 745ms
+ ✓ |testkit| test/determinism/dilation.test.ts (11 tests) 2331ms
+   ✓ the bar: time dilation × 10 and × 0.1 on the kernel fixtures gives byte-identical digests (§16 M0 (d)) (1)
+     ✓ every batch of every fixture: identical outcome digests, and the kernel read no clock 2199ms
+ ✓ |testkit| test/determinism/issue.test.ts (6 tests) 1193ms
+   ✓ the bar: the callback form's issue order — run twice and on renumbered arenas, identical (§13.2) (2)
+     ✓ every M0-a-06 batch fixture (callback batches among declared ones), under three renumbering seeds 566ms
+     ✓ the crowded fixtures and M0-a-07's partitioners 387ms
+ ✓ |testkit| test/determinism/permute-control.test.ts (4 tests) 1544ms
+   ✓ permutationCompare reports a declared batch whose result follows the order its ops were issued in (4)
+     ✓ the true kernel (canonical order): the crowded declared batches are identical under every permutation 986ms
+ ✓ |testkit| test/determinism/permute.test.ts (10 tests) 10850ms
+   ✓ the bar: op permutation on every declared-form fixture of M0-a-06 and M0-a-07 gives identical results (6)
+     ✓ M0-a-06's batch fixtures (sequences.json): every declared batch, reversed and in 8 random orders 630ms
+     ✓ crowded ends (attraction, the order-sensitive rule): six declared batches of 6 – 16 chains, 24 orders each 1708ms
+     ✓ M0-a-07's partitioners as declared ops: splitFace, radialSplit, ringBand, claimSubFace; mergeFaces with splitFace 407ms
+     ✓ M0-a-07's inline declared fixture (claim.test: pinVertices + splitFace) and its other ops declared: connectHole, absorbSliver (hardening round S1, N-6) 455ms
+     ✓ the constructive set in the declared form: each case's run of same-level insertions one declared batch, reversed and in 8 random orders (hardening round S1, N-7) 7379ms
+ ✓ |testkit| test/determinism/print.test.ts (6 tests) 297ms
+
+ Test Files  12 passed (12)
+      Tests  78 passed (78)
+   Start at  07:13:42
+   Duration  39.47s (tests 64%, import 20%, transform 14%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-fix-s15/rel/part-041.json

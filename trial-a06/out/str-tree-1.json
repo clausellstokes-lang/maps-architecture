@@ -1,0 +1,36 @@
+{
+ "tree": "trial-wt",
+ "seed": 1,
+ "seqs": 1852,
+ "stood": 5176,
+ "removals": 8266,
+ "refusedSeq": 2,
+ "codes": {
+  "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 2
+ },
+ "kinds": {
+  "v finer, e=batch, d<23.5": 1,
+  "v finer, e finer, d<23.5, one level": 1
+ },
+ "digest": 0,
+ "probs": {},
+ "ex": [
+  "over 637 1.42",
+  "[1432,1,{\"bl\":2,\"vl\":3,\"el\":2,\"d\":22.34,\"end\":766.1,\"deg\":1,\"steiner\":false,\"v\":[1302,2826],\"e\":[2002,2514,200,3255]}]",
+  "over 1594 1.46",
+  "[1664,2,{\"bl\":1,\"vl\":4,\"el\":4,\"d\":4,\"end\":30,\"deg\":1,\"steiner\":false,\"v\":[3484,1234],\"e\":[3480,1405,3480,1204]}]"
+ ],
+ "maxStanding": 1.4584344681758405,
+ "moved": 85,
+ "endUnequal": 0,
+ "seatSeq": 85,
+ "over142": 2,
+ "rows": {
+  "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 3
+ },
+ "rowsText": [
+  "clearance: the vertex (1302, 2826) stands within minEdge of the edge (2002, 2514)–(200, 3255)",
+  "clearance: the vertex (3484, 1234) stands within minEdge of the edge (3480, 1204)–(3480, 1405)",
+  "clearance: the vertex (3484, 1234) stands within minEdge of the edge (3480, 1204)–(3867, 1407)"
+ ]
+}

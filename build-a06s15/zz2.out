@@ -1,0 +1,9 @@
+{
+ "laying X a chain vertex inside a finer face at (#, #) (kept content)": 367,
+ "seated": 7,
+ "laying X the chain would split a finer face at (#.#, #) (kept content)": 7,
+ "laying X the chain would split a finer face at (#.#, #.#) (kept content)": 9,
+ "laying X the chain would split a finer face at (#, #) (kept content)": 4,
+ "laying X the chain would split a finer face at (#, #.#) (kept content)": 5,
+ "laying X the chain passes within attractCm of a finer vertex at (#, #) off every route of level ≤ L# (kept content)": 1
+}
