@@ -1,7 +1,7 @@
-# Writes spec-M0-c-03-S13.json: the rules are S12's own text (child HV), the rest is this round's. The figures come from figures-s13.json.
+# Writes spec-M0-c-03-S13.json: the rules are S12's own text (child HV, pattern-S12.json), the rest is this round's. The figures come from figures-s13.json.
 import json,os,subprocess
 D=os.path.dirname(os.path.abspath(__file__)); R='/home/user/maps-architecture'
-t=json.loads(subprocess.run(['git','-C',R,'show','origin/wip/child-c04s8:docs/validation/last-stage-2026-12-26/spec-M0-c-03-S12.json'],capture_output=True,text=True,check=True).stdout)['session']
+t=json.load(open(D+'/pattern-S12.json'))['session']
 G=json.load(open(D+'/figures-s13.json'))
 a=t.index("Each 'failing line' below"); b=t.index('WHAT THIS ROUND IS:'); c=t.index("THE HEAD'S DECLARED REDS")
 w=lambda x:x.replace('S12','S13').replace('s12','s13').replace('last-stage-2026-12-26','road-ends-2026-12-26')
