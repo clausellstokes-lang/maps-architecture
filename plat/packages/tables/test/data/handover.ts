@@ -48,8 +48,12 @@ export const HAND_OVERS: Readonly<Record<string, readonly HandOver[]>> = {
 /** `interior/⟨band⟩/laneFallsToAlley`: may a refused back lane of that band fall to a through alley (§4.6; Q270)? */
 const laneFallsToAlley = (value: boolean): Cell => ({ value, unit: 'none', provenance: 'own', calibratable: false });
 
+/** `cut/stop/longM`: the longest a finished block may be (§4.6 step 1; Q390), an option the parity presets switch off (§7.6). */
+const longM: Cell = { value: 160, unit: 'm', provenance: 'own', calibratable: false, extension: { over: 'both', mode: 'option' } };
+
 /** The cells M0-s-02 itself added past version 1, by table, row and cell, each whole: no run item may write them. */
 export const OWN_CELLS: Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, Cell>>>>>> = {
+  cut: { stop: { longM } },
   interior: {
     squalid: { laneFallsToAlley: laneFallsToAlley(true) },
     poor: { laneFallsToAlley: laneFallsToAlley(true) },

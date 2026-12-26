@@ -1,0 +1,14 @@
+over 7000 town %                 5.25              3.15    -40.0%
+over 7000 rows %                11.57              0.00    -100.0%
+towns over 5 %                     23                 2    -91.3%
+longer 160                        901               132    -85.3%
+left whole %                     1.03              0.16    -84.9%
+left ha                        123.30             18.57    -84.9%
+left >2500                        173                19    -89.0%
+left >5000                         63                 3    -95.2%
+left >10000                        19                 2    -89.5%
+blocks                          48591             49939    +2.8%
+S8 cpu s                       434.49            422.99    -2.6%
+districts refused                   0                 0    
+stages failed                       0                 0    
+cpu ratio, median 0.973 worst [(1.037, 'relief-3000c-9'), (1.065, 'relief-3000-9'), (1.078, 'relief-60-34')]

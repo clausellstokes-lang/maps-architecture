@@ -14,7 +14,8 @@
 //   3. planCut (M0-b-02) at attempt 0 — its cut.stop draw recorded (T34-1's replay) — and the ladder: (a) attempts
 //      0, 1, 2 (frames turned 36°, cut.t afresh on the attempt component), (b) the mean normal, (c) the perpendicular cut
 //      sliding (W_CUT_SLID), (d) substitution as a court block for faces ≤ 2 · e_hi² (C-0036), else (c)'s slide again;
-//      no rung restarts anything above the face (§5.1 (1));
+//      no rung restarts anything above the face (§5.1 (1)). A face narrow enough for a block and longer than
+//      `cut.stop.longM` goes up the same rungs, (c) at the midpoint alone, and is an ordinary block when none stands (Q390);
 //   4. each candidate judged before the kernel (ladder.ts `judge`: landing, contact, the class floor — the band's
 //      shallowest plot depth d_lo as the minimum block width, the plot's minimum corner), then `splitFace` (or
 //      `connectHole` for a slit onto a hole, §4.6 *Holes*) with the lane's `way` row; a child below the floor after the
@@ -269,8 +270,11 @@ export interface StopUse {
   /** The district's block-depth range (cm). */
   readonly eLoCm: number;
   readonly eHiCm: number;
-  /** `block` when minor < τ; `cut` when the face went on to the ladder. */
-  readonly outcome: 'block' | 'cut';
+  /**
+   * `block` when minor < τ and the box is no longer than `cut.stop.longM`; `cut` when minor ≥ τ, `long` when only the length speaks
+   * against the block: both go on to the ladder. A `long` face no cut divides is a block all the same (`how` 'stop').
+   */
+  readonly outcome: 'block' | 'cut' | 'long';
 }
 
 /** One rung the ladder took on a face (§5.1 (3): every rung writes a line). */
@@ -291,6 +295,8 @@ export interface RungUse {
   readonly why?: string;
   /** Rung (c): the slide steps (W_CUT_SLID's count). */
   readonly slide?: number;
+  /** Rung (c): the place of the sweep the foot stood at, from 1 (`sweepFeet`); absent for the longest run's midpoint and its slide. */
+  readonly place?: number;
   /** The stream key's text the rung drew on (cut.t at the attempt for rung (a)). */
   readonly key?: string;
 }
@@ -337,9 +343,24 @@ export interface DistrictReport {
   readonly faces: readonly FaceLadder[];
   /** The stage's own warning codes (W_CUT_SLID, W_DEEP_SPINE_REFUSED, W_BLOCK_EDGE_UNREAD, W_BLOCK_SEED_LOST …) and counts. */
   readonly warnings: Readonly<Record<string, number>>;
+  /** The land no block holds, in the order it was met; empty from the ladder on the arena. */
+  readonly remnants: readonly Remnant[];
 }
 
-/** Land of a block beside its one edge (plan/ladder.ts): a further part of its face, or one part of a half its own spine left. */
+/**
+ * Land of a district that no block holds (plan/ladder.ts, 'What no block holds'; queue row Q405): a further part of a face under the
+ * floor of a cut's child ('part'), a face whose land holds no plot ('crumb'), a face its streets leave nothing of ('empty', area 0).
+ * It is in no block, not in the built area and not in the residue; the area is its outer ring's.
+ */
+export interface Remnant {
+  readonly kind: 'part' | 'crumb' | 'empty';
+  readonly areaCm2: number;
+}
+
+/**
+ * Land of a block beside its one edge (plan/ladder.ts): one part of a half its own spine left, or a further part of its face. S8 writes
+ * no 'further' any more: such a part is a block of its own (`everyPart`); a plan without that switch still does.
+ */
 export interface BlockLand {
   readonly kind: 'further' | 'half';
   readonly seed: LatticePoint;
@@ -1555,6 +1576,8 @@ function ladderOn(run: Run, item: Pending): Pending[] {
     return [];
   }
   const plan0 = p0.ok ? p0.value : (p0.partial as CutPlan);
+  // Step 1's second half (Q390): narrow enough for a block and too long for one.
+  const tooLong = plan0.kind !== 'block' && plan0.minorCm < plan0.stop.tauCm;
   const stop: StopUse = {
     face: faceAddr,
     lineage: item.hash,
@@ -1565,7 +1588,7 @@ function ladderOn(run: Run, item: Pending): Pending[] {
     minorCm: plan0.minorCm,
     eLoCm: run.eLo,
     eHiCm: run.eHi,
-    outcome: plan0.kind === 'block' ? 'block' : 'cut',
+    outcome: plan0.kind === 'block' ? 'block' : tooLong ? 'long' : 'cut',
   };
   run.stops.push(stop);
   if (plan0.kind === 'block') {
@@ -1613,8 +1636,9 @@ function ladderOn(run: Run, item: Pending): Pending[] {
     } else run.rungs.push({ face: faceAddr, rung: 'b', attempt: 0, outcome: 'none' });
   }
   // Rung (c), then (d): the slide; a small face becomes a court block, a larger one slides on (never a refused cut again).
+  // A face that is only too long has the midpoint's foot alone, whatever its area, and no squared ends.
   const area = areaOf(kf.rings[0]);
-  const feet = run.stopped === null ? slideFeet(sides, Math.max(1, run.limits.candidates - run.work.candidates)) : [];
+  const feet = run.stopped === null ? slideFeet(sides, tooLong ? 1 : Math.max(1, run.limits.candidates - run.work.candidates)) : [];
   let first = true;
   const squarable: { cand: Candidate; k: number }[] = [];
   for (const foot of feet) {
@@ -1640,7 +1664,7 @@ function ladderOn(run: Run, item: Pending): Pending[] {
   // order — so a face (c) left uncut stands cut, and every face the straight slide cuts or a court takes is as before.
   // Last, in the same way, rung (b)'s cut and then rung (a)'s in attempt order: on a face whose longest run gives no foot
   // two children of the floor's width (a C-shaped face round a slit), they cross it elsewhere (round S9's holed star).
-  if (run.stopped === null && area > run.substitutionMaxCm2) {
+  if (run.stopped === null && !tooLong && area > run.substitutionMaxCm2) {
     for (const { cand, k } of [...squarable, ...planned.map((p) => ({ cand: p, k: 0 }))]) {
       if (run.stopped !== null) break;
       const sq = squaredFarEnd(cand, fv.rings1, run.cells, run.eLo / 2);
@@ -1653,6 +1677,13 @@ function ladderOn(run: Run, item: Pending): Pending[] {
       run.rungs.push({ face: faceAddr, rung: 'c', attempt: 0, outcome: 'refused', why: `squared-${t2.why}`, slide: k });
       if (run.abandoned !== null) return abandoned();
     }
+  }
+  // Only too long, and no cut divides it, or a work limit halted the ladder on it: an ordinary block, no residue. The halt
+  // stays in `workCut`.
+  if (tooLong) {
+    makeBlock(run, fv, item, 'stop', stop);
+    done('block', 1);
+    return [];
   }
   if (run.stopped !== null) {
     run.rungs.push({ face: faceAddr, rung: 'work', attempt: 0, outcome: 'block', why: run.stopped });
@@ -1769,6 +1800,7 @@ export function districtBatch(p: Plat, district: District, seams: readonly Seam[
       rungs: run.rungs,
       faces: run.faces,
       warnings: sortedCounts(run.warnings),
+      remnants: [],
     };
     const warningList = [...run.warnings.keys()].sort(compareKeys).map((k) => [k, run.warnings.get(k) as number] as const);
     return ok({ blocks: run.blocks, ways: run.ways, junctions: run.junctions, seams: run.seams, portals: run.portals, blockFaces: run.blockFaces, minted: run.minted, report, warningList });

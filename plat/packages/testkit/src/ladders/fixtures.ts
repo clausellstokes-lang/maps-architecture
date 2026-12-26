@@ -71,6 +71,14 @@ export const RECT = [P(0, 0), P(20_000, 0), P(20_000, 15_000), P(0, 15_000)];
 export const HEXAGON = [P(11_000, 0), P(5500, 9526), P(-5500, 9526), P(-11_000, 0), P(-5500, -9526), P(5500, -9526)];
 
 /**
+ * Rung (d)'s court, made by hand (M0-b-03, hardening round S14): an L of 90 m arms, 20 m wide. The class floor of its
+ * band is wider than an arm, so wherever a cut stands it leaves a child under the floor: the frames, the mean normal, the midpoint's
+ * foot and the twenty places of rung (c)'s sweep are refused, and its area is within (d)'s bound. The curved face #5 of the family
+ * stood here before the sweep, which cuts it. A court at seeds 1 to 20 (measured 2026-12-26 at the depths of M0-s-02 S2).
+ */
+export const COURT_L = [P(0, 0), P(9000, 0), P(9000, 2000), P(2000, 2000), P(2000, 9000), P(0, 9000)];
+
+/**
  * Rung (c)'s sliding foot, made by hand (C-0269): a yard 174 m × 95 m (its outer ring, then its holes) holding two
  * reserved pads, 132 m × 29 m each, with a passage 14 m wide between them. No generated town is read. The shape is the yard of
  * C-0269 made 1.4 times as large, for M0-s-02 S2's plot depths raise (d)'s area bound (M0-b-03, hardening round S13).
@@ -250,7 +258,7 @@ export const LADDER_FIXTURES: readonly LadderFixture[] = Object.freeze([
   { id: 'cut/antenna', forces: `the small flat town at seed 5 through S8, its district ${ANTENNA_DISTRICT}: a face whose ring carries a dead-end way’s antenna`, run: () => chain({ blueprint: smallFlat(), seed: 5, until: 'S8', override: { S8: { districts: [ANTENNA_DISTRICT] } } }) },
   { id: 'cut/turned-frame', forces: 'M0 (b)’s curved face x05/curved #3: its attempt-0 plan refused, the turned frame cuts', run: () => { const f = familyFace('curved', 3); return runS8Stage(districtOf(f.polygon, f.seed)); } },
   { id: 'cut/mean-normal', forces: 'M0 (b)’s round-joined face x05/round-joined #130: the three frames refused, rung (b) cuts', run: () => { const f = familyFace('round-joined', 130); return runS8Stage(districtOf(f.polygon, f.seed)); } },
-  { id: 'cut/court', forces: 'M0 (b)’s curved face x05/curved #5: a face within (d)’s area bound no rung can cut', run: () => { const f = familyFace('curved', 5); return runS8Stage(districtOf(f.polygon, f.seed)); } },
+  { id: 'cut/court', forces: 'a hand-made L-shaped face (90 m arms, 20 m wide) within (d)’s area bound no rung can cut', run: () => runS8Stage(districtOf([COURT_L], 1)) },
   { id: 'cut/slide', forces: 'a hand-made face with two reserved holes, above (d)’s area bound: the three frames and rung (b) refused, rung (c)’s foot slides 3 steps', run: () => runS8Stage(districtOf(PADDED_YARD, 1)) },
   { id: 'cut/commit', forces: 'the plain rectangle, the proof of its first plan refused once at its first cut: that cut barred, the district planned again', run: () => runS8Stage(districtOf([RECT], 1), firstLaneRefused()) },
   { id: 'work/cut', forces: 'two districts under a test-side cut.recursionDepth floor of 2', run: () => runS8Stage(twoDistricts(7), { tables: { workLimits: lowFloor('cut.recursionDepth', 2) } }) },

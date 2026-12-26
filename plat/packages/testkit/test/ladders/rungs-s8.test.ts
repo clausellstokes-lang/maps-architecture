@@ -10,7 +10,7 @@ import { cutCells, ReportBuilder, s8Stage, type DistrictReport, type ReportSink,
 import { loadTable } from '@plat/tables';
 import { describe, expect, it } from 'vitest';
 import { LADDER_ANTENNA_DISTRICT, LADDER_CONTROLS, LADDER_FIXTURES, ladderChain, ladderLowFloor, ladderReadS8, ladderSmallFlat } from '@plat/testkit';
-import { ABOVE_BOUND_FACE, familyFace, fcutConcave, HEXAGON, L_SHAPE, PADDED_YARD, RECT, twoDistricts } from '../../src/ladders/fixtures.js';
+import { ABOVE_BOUND_FACE, COURT_L, familyFace, fcutConcave, HEXAGON, L_SHAPE, PADDED_YARD, RECT, twoDistricts } from '../../src/ladders/fixtures.js';
 import { districtOf, type S8Case } from '../../src/ladders/support.js';
 
 /** The shoelace area of a ring (cm²). */
@@ -94,19 +94,22 @@ describe('each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8)',
 
   it('cut/court — a face within (d)’s area bound that no rung cuts becomes a court block (the substitution, C-0036)', { timeout: 120_000 }, () => {
     expect(fixture('cut/court').run()).toEqual({ 'S8 F-CUT d': 1 });
-    const f = familyFace('curved', 5);
-    const out = s8Of(districtOf(f.polygon, f.seed));
+    const out = s8Of(districtOf([COURT_L], 1));
     const rep = only(out);
     expect(rep.rungs.at(-1)).toMatchObject({ rung: 'd', outcome: 'block' });
-    expect(rep.rungs.filter((r) => r.rung === 'c').length).toBeGreaterThan(0);
     expect(rep.faces).toHaveLength(1);
     expect(rep.faces[0].outcome).toBe('court');
     expect(out.infill.blockFaces.map((b) => b.how)).toEqual(['court']);
     expect(out.blocks.map((b) => b.interior)).toEqual(['court']);
     expect(rep.residueAreaCm2).toBe(rep.builtAreaCm2);
-    // The face lies within (d)'s bound: the slide stops at its first refused foot and (d) takes it.
-    expect(areaOf(f.polygon[0])).toBeLessThanOrEqual(boundOf(rep, rep.faces[0].face));
-    expect(rep.rungs.filter((r) => r.rung === 'c').length).toBe(1);
+    // The face lies within (d)'s bound: the slide stops at its first refused foot; the sweep is refused at each of its twenty places,
+    // each for the width it leaves (M0-b-03, round S14); then (d) takes it.
+    expect(areaOf(COURT_L)).toBeLessThanOrEqual(boundOf(rep, rep.faces[0].face));
+    const c = rep.rungs.filter((r) => r.rung === 'c');
+    expect(c.filter((r) => r.place === undefined).map((r) => [r.slide, r.why])).toEqual([[0, 'width']]);
+    expect(c.filter((r) => r.place !== undefined).map((r) => [r.place, r.why])).toEqual(Array.from({ length: 20 }, (_, i) => [i + 1, 'width']));
+    // By its shape and not by a draw.
+    for (let seed = 2; seed <= 20; seed += 1) expect(only(s8Of(districtOf([COURT_L], seed))).faces.map((x) => x.outcome), `seed ${String(seed)}`).toEqual(['court']);
   });
 
   it('above (d)’s bound — F-CUT concave #1920 (seed 1), 3.92 × e_hi²: every rung before (c) and every straight foot refused, (c) cuts it, never a court (§4.6 step 8 (d); M0-b-03 N-3)', { timeout: 120_000 }, () => {
@@ -131,7 +134,9 @@ describe('each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8)',
   });
 
   it('cut/slide — a yard with two pads, above (d)’s bound: (a) and (b) refused, (c)’s foot slid 3 steps past refused feet, W_CUT_SLID 3 in S8’s record and in a generation report', { timeout: 120_000 }, () => {
-    expect(fixture('cut/slide').run()).toEqual({ 'S8 F-CUT W_CUT_SLID': 3 });
+    // Two children of the slid face are longer than 160 m (round S14 of M0-b-03): the first frame's cut ends on an edge without a street and
+    // waits, and the turned one's, a slit onto a pad, stands.
+    expect(fixture('cut/slide').run()).toEqual({ 'S8 F-CUT W_CUT_SLID': 3, 'S8 F-CUT a@attempt>=1': 2 });
     // The run writes through a generation report's own sink, as the runner hands it to the stage.
     const st = s8Stage();
     const report = new ReportBuilder('test', { seed: 1, rung: 'CITY' }, () => 'district:x');

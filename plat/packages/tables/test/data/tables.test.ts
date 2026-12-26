@@ -368,6 +368,12 @@ describe('the cells of version 2 (C-0780)', () => {
     expect([flat.value, flat.provenance]).toEqual([1.6, 'M-1 2026-12-25']);
     expect(flat.presets).toEqual({ MFCG: { value: 8, provenance: 'ref:MFCG 12710731 square test (code), P5' } });
   });
+
+  it("cut.json, version 2 still: the longest finished block, the programme's own and an option (C-1220; Q390)", () => {
+    const t = loadTable('cut');
+    expect(t.version).toBe(2);
+    expect(t.cell('stop', 'longM')).toEqual({ value: 160, unit: 'm', provenance: 'own', calibratable: false, extension: { over: 'both', mode: 'option' } });
+  });
 });
 
 // ---- the hand-overs, simulated (M0.md §2's chains; C-0162 (1)) ------------------------------------------------------

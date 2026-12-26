@@ -16,6 +16,7 @@
 //            component (the first boundary hit along the normal); refused by the contact rule (a boundary vertex
 //            within attractCm of its interior: a shallow reflex vertex or an antenna) its foot slides along the run in
 //            steps of 2 · attractCm, alternating sides, the lower (y, x) end first — drawing nothing (W_CUT_SLID);
+//            before a face is given up the plan (plan/ladder.ts) tries it from other places too (`sweepFeet`);
 //   (d)      substitution (bentCutFabric.ts): a face ≤ 2 · e_hi² becomes a court block (C-0036).
 //
 // A candidate's kerb points are extended to the crossed spines as the planner's step 7 does (C-0222 (9): the first
@@ -298,6 +299,44 @@ export function slideFeet(sides: FaceSides, maxFeet: number): SlideFoot[] {
     out.push({ k, foot: at.p, hit: ok && hit !== null ? hit.point : null, hitRing: hit?.ring ?? -1, clear });
   }
   return out;
+}
+
+/** One foot of rung (c)'s sweep: its place in the sweep, from 1, the point on a run and the kerb segment it gives. */
+export interface SweepFoot {
+  readonly place: number;
+  readonly foot: XY;
+  readonly hit: XY;
+  readonly hitRing: number;
+}
+
+/** Where the sweep's feet stand on a run, in their order: shares of the run's length. */
+export const SWEEP_SHARES: readonly number[] = Object.freeze([0.5, 0.375, 0.625, 0.25, 0.75]);
+
+/**
+ * Rung (c)'s sweep: the perpendicular cut from other places than the longest run's midpoint. The runs of the outer ring no
+ * shorter than `minRunCm`, the longest first (ties: the earlier in boundary order); the first share on every one of them, then
+ * the second on every one, and so on. Each foot's perpendicular is clipped at the first boundary hit along the run's inward
+ * normal there. A foot whose segment meets no boundary, leaves the face or fails the contact rule is passed over and keeps its
+ * place in the count. Draws nothing.
+ */
+export function* sweepFeet(sides: FaceSides, minRunCm: number): Generator<SweepFoot> {
+  const runs = sides.runs
+    .map((r, i) => ({ i, r, l: r.ring === 0 ? lineLength(r.points) : 0 }))
+    .filter((x) => x.l > 0 && x.l >= minRunCm)
+    .sort((a, b) => b.l - a.l || a.i - b.i);
+  let place = 0;
+  for (const share of SWEEP_SHARES) {
+    for (const { r, l } of runs) {
+      place += 1;
+      const at = pointAtLength(r.points, share * l);
+      if (at === null) continue;
+      const n = leftOf(sideDir(sides, r, at.p));
+      const hit = rayHit(sides.rings, at.p, n, TOUCH_CM);
+      if (hit === null || !insideFace(sides.rings, along(at.p, n, hit.t / 2)) || !segmentClear(sides.rings, at.p, hit.point, TOUCH_CM)) continue;
+      if (!contactClear(sides.rings, at.p, hit.point)) continue;
+      yield { place, foot: at.p, hit: hit.point, hitRing: hit.ring };
+    }
+  }
 }
 
 /**

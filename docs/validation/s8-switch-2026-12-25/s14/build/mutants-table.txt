@@ -1,0 +1,56 @@
+1-1 RED | < for <= at the length | 3 | × 23 m x 160 m is a block and one centimetre more is cut, at every draw; under a parity preset both are blocks 15ms
+1-2 RED | the length read of the box on the grid's axes | 1 | × along the face's own smallest box, whatever its turn 13ms
+1-3 RED | the option on under a preset | 1 | × 23 m x 160 m is a block and one centimetre more is cut, at every draw; under a parity preset both are blocks 9ms
+1-4 RED | a long face ended as a court, on the plan | 5 | × 300 m x 11 m, thinner than the floor: no cut divides it, and it is an ordinary block that tells of nothing 64ms
+1-5 RED | the same in the arena's ladder | 3 | × 300 m x 11 m, thinner than the floor: no cut divides it, and it is an ordinary block that tells of nothing 71ms
+1-6 RED | its area put in the residue | 4 | × 300 m x 11 m, thinner than the floor: no cut divides it, and it is an ordinary block that tells of nothing 75ms
+1-7 RED | the slide let run on, on the plan | 4 | × rung (c) has the midpoint's foot alone, whatever the area, and the ends of its slide are not squared 106ms
+1-8 RED | the slide let run on, in the arena's ladder | 1 | × rung (c) has the midpoint's foot alone, whatever the area, and the ends of its slide are not squared 142ms
+1-9 RED | 'cut' written for 'long', on the plan | 9 | × 300 m x 30 m between streets: two lanes, three blocks, none longer than 160 m, no residue 126ms
+1-10 RED | the same in the arena's ladder | 3 | × 300 m x 30 m between streets: two lanes, three blocks, none longer than 160 m, no residue 345ms
+1-11 RED | the rule in the plan alone | 4 | × 300 m x 30 m between streets: two lanes, three blocks, none longer than 160 m, no residue 334ms
+1-12 RED | the squared ends of the slide tried, on the plan | 1 | × rung (c) has the midpoint's foot alone, whatever the area, and the ends of its slide are not squared 53ms
+1-13 RED | the work limit asked before the length, on the plan | 1 | × a work limit that halts the ladder on it leaves it an ordinary block, and the halt stays told 21ms
+1-14 RED | the work limit asked before the length, in the arena's ladder | 1 | × a work limit that halts the ladder on it leaves it an ordinary block, and the halt stays told 82ms
+1-15 RED | the cell 170 m | 5 | × 23 m x 160 m is a block and one centimetre more is cut, at every draw; under a parity preset both are blocks 12ms
+2-1 RED | the working axis for the box's long side | 2 | × one direction decides, the face's own box's: under 45 degrees from its long side a cut runs along it, at 45 it does not 5ms
+2-2 RED | the rule on every face | 1 | × a face that is cut for its depth is none of it: 159 m x 120 m, the same plan with the rule and without 287ms
+2-3 RED | 45 degrees read against the short side | 11 | × 300 m x 30 m between streets: two lanes, three blocks, none longer than 160 m, no residue 115ms
+2-4 RED | 45 degrees itself lengthwise | 1 | × one direction decides, the face's own box's: under 45 degrees from its long side a cut runs along it, at 45 it does not 11ms
+2-5 RED | the waiting tried in reverse | 4 | × a street on the south side alone: every cut waits or is refused as lengthwise, and the first that waited stands, square across 35ms
+2-6 RED | the waiting dropped | 4 | × a street on the south side alone: every cut waits or is refused as lengthwise, and the first that waited stands, square across 12ms
+2-7 RED | the end's kind read at the first end alone | 4 | × a street on the south side alone: every cut waits or is refused as lengthwise, and the first that waited stands, square across 25ms
+2-8 RED | at the second end alone | 4 | × a street on the south side alone: every cut waits or is refused as lengthwise, and the first that waited stands, square across 23ms
+2-9 RED | a planned lane that waited not told of | 1 | × a planned lane that waited is told of as any other 27ms
+2-10 RED | waiting charged as a try | 3 | × a street on the south side alone: every cut waits or is refused as lengthwise, and the first that waited stands, square across 53ms
+2-11 RED | no cut refused as lengthwise | 3 | × a street on the south side alone: every cut waits or is refused as lengthwise, and the first that waited stands, square across 36ms
+3-1 RED | the shortest run first | 6 | × the longest side first, equal ones in boundary order; one share on every side before the next share; clipped at the first side met 13ms
+3-2 RED | equal runs in the other order | 1 | × the longest side first, equal ones in boundary order; one share on every side before the next share; clipped at the first side met 21ms
+3-3 RED | every share on one run before the next run | 5 | × the longest side first, equal ones in boundary order; one share on every side before the next share; clipped at the first side met 14ms
+3-4 RED | the holes' runs swept | 1 | × a hole gives no foot and stops one; a foot whose cut passes a corner too close is passed over and keeps its place 9ms
+3-5 RED | the sweep before the slide | 6 | × after kerb-arrival: a court without the sweep, cut at place 2 with it 138ms
+3-6 RED | the sweep on faces under the bound alone | 1 | × a face over the bound of a court is swept as well, once its slide and its squared ends are through 26ms
+3-7 RED | the squared ends left out | 1 | × refused at every place, at one for its arrival alone: that cut once more, ending square 35ms
+3-8 RED | a place not counted when it is passed over | 10 | × the longest side first, equal ones in boundary order; one share on every side before the next share; clipped at the first side met 12ms
+3-9 RED | the first foot taken without its corner asked | 1 | × a hole gives no foot and stops one; a foot whose cut passes a corner too close is passed over and keeps its place 8ms
+3-10 RED | a side as long as the floor left out | 1 | × a side as long as the floor is among them, a shorter one is not 7ms
+3-11 RED | the sweep goes on after a halt | 1 | × a work limit that halts in the sweep ends it, and the face is cut short as before 15ms
+3-12 RED | the sweep told as a slide | 6 | × after kerb-arrival: a court without the sweep, cut at place 2 with it 142ms
+3-13 RED | the first foot of the sweep taken without the ladder's tests | 5 | × after kerb-arrival: a court without the sweep, cut at place 2 with it 140ms
+4-1 RED | e_lo squared for the floor | 3 | × three parts, the small one 18 m wide 25ms
+4-2 RED | the box without the circle | 1 | × the floor is asked of the circle too: a bent arm 4.8 m wide in a box of 21 m is no block 21ms
+4-3 RED | the floor asked of the part the face is planned on | 8 | × 10 m x 9 m: 12 m² of land 54ms
+4-4 RED | the floor read on the face's own ring | 3 | × three parts, the small one 11 m wide, under the floor 29ms
+4-5 RED | a part counted before the turns | 1 | × a part cut at its turn, and one that goes with a child face: each piece of land is held once, or told once 84ms
+4-6 RED | the part written as land of the block | 9 | × three parts, the small one 18 m wide 26ms
+4-7 RED | its key that of the face | 7 | × the largest stops: it is the block, whole and recorded once; the other is cut under the key of the face at index 7, and its pieces are blocks 20ms
+4-8 SURVIVES | the rank counts the parts under the floor | 0 | 
+4-9 RED | the halves left out of the faces ended | 2 | × every face is written down as it ended: its block, a spine's two halves theirs, or no land of its own; once unless a further part was cut (round S12
+4-10 RED | the face entered again at a part's turn | 5 | × every face is written down as it ended: its block, a spine's two halves theirs, or no land of its own; once unless a further part was cut (round S12
+4-11 RED | the crumb's land counted as built | 1 | × 10 m x 9 m: 12 m² of land 61ms
+4-12 RED | an unreadable edge dropped as a crumb | 1 | × a face whose road edge cannot be read keeps its block and its warning 18ms
+4-13 RED | 'part' for 'crumb' | 2 | × 10 m x 9 m: 12 m² of land 59ms
+4-14 RED | the least block e_lo squared | 5 | × the bound is the narrowest plot at the band's shallowest depth, 2.5 m x 12 m: from there on it is a block, at any width 53ms
+4-15 RED | a block at the least area left out | 1 | × the bound is the narrowest plot at the band's shallowest depth, 2.5 m x 12 m: from there on it is a block, at any width 44ms
+4-16 RED | the parts left in a face without a turn not told | 1 | × a child face whose land is recorded but for parts under the floor has none of its own 23ms
+4-17 RED | a face's halves not searched for a part's turn, the taken not left out | 2 | × a part cut at its turn, and one that goes with a child face: each piece of land is held once, or told once 96ms

@@ -1,0 +1,76 @@
+1000x900 further {"stopped":0,"cut":0,"under":0,"blocks":0} rem [{"kind":"crumb","areaCm2":120000}] blocks [] n 0 faces 0block stops block ended [{"face":0,"block":-1}] built 0 
+   parts 0:12
+  off further {"stopped":0,"cut":0,"under":0,"blocks":0} rem [] blocks ["stop:12:1:0"] n 1 faces 0block stops block ended [{"face":0,"block":0}] built 120000 
+   parts 0:12
+5000x500 further {"stopped":0,"cut":0,"under":0,"blocks":0} rem [{"kind":"empty","areaCm2":0}] blocks [] n 0 faces 0empty stops  ended [{"face":0,"block":-1}] built 0 
+   parts 0:
+  off further {"stopped":0,"cut":0,"under":0,"blocks":0} rem [] blocks ["empty:0:0:0"] n 1 faces 0empty stops  ended [{"face":0,"block":0}] built 0 
+   parts 0:
+1100x900 further {"stopped":0,"cut":0,"under":0,"blocks":0} rem [{"kind":"crumb","areaCm2":150000}] blocks [] n 0 faces 0block stops block ended [{"face":0,"block":-1}] built 0 
+   parts 0:15
+  off further {"stopped":0,"cut":0,"under":0,"blocks":0} rem [] blocks ["stop:15:1:0"] n 1 faces 0block stops block ended [{"face":0,"block":0}] built 150000 
+   parts 0:15
+1150x1000 further {"stopped":0,"cut":0,"under":0,"blocks":0} rem [{"kind":"crumb","areaCm2":220000}] blocks [] n 0 faces 0block stops block ended [{"face":0,"block":-1}] built 0 
+   parts 0:22
+  off further {"stopped":0,"cut":0,"under":0,"blocks":0} rem [] blocks ["stop:22:1:0"] n 1 faces 0block stops block ended [{"face":0,"block":0}] built 220000 
+   parts 0:22
+three 3100 2400 further {"stopped":2,"cut":0,"under":0,"blocks":0} rem [] blocks ["stop:2452:1:0","stop:627:1:0","stop:326:1:0"] n 3 faces 0block,0block,0block stops block,block,block ended [{"face":0,"block":0}] built 34052556 
+   parts 0:2452+627+326
+  off further {"stopped":1,"cut":0,"under":1,"blocks":1} rem [] blocks ["stop:2452:1:1"] n 1 faces 0block,0block stops block,block ended [{"face":0,"block":0}] built 30791917 
+   parts 0:2452+627+326
+three 3100 1700 further {"stopped":1,"cut":0,"under":1,"blocks":0} rem [{"kind":"part","areaCm2":1230639}] blocks ["stop:2452:1:0","stop:627:1:0"] n 2 faces 0block,0block stops block,block ended [{"face":0,"block":0}] built 30791917 
+   parts 0:2452+627+123
+  off further {"stopped":1,"cut":0,"under":1,"blocks":1} rem [] blocks ["stop:2452:1:1"] n 1 faces 0block,0block stops block,block ended [{"face":0,"block":0}] built 30791917 
+   parts 0:2452+627+123
+three 3100 1810 further {"stopped":2,"cut":0,"under":0,"blocks":0} rem [] blocks ["stop:2452:1:0","stop:627:1:0","stop:148:1:0"] n 3 faces 0block,0block,0block stops block,block,block ended [{"face":0,"block":0}] built 32276656 
+   parts 0:2452+627+148
+  off further {"stopped":1,"cut":0,"under":1,"blocks":1} rem [] blocks ["stop:2452:1:1"] n 1 faces 0block,0block stops block,block ended [{"face":0,"block":0}] built 30791917 
+   parts 0:2452+627+148
+three back 5600/5600 further {"stopped":0,"cut":2,"under":0,"blocks":0} rem [] blocks ["stop:2452:1:0","stop:525:1:0","stop:955:1:0","stop:387:1:0","stop:403:1:0","stop:1360:2:2","stop:788:1:0"] n 7 faces 0cut,1cut,2block,2cut,3block,3block,3cut,4block,4block,2block,1block stops cut,cut,block,cut,block,block,cut,block,block,block,block ended [{"face":1,"block":0},{"face":3,"block":1},{"face":1,"block":2},{"face":4,"block":3},{"face":1,"block":4},{"face":2,"block":5},{"face":5,"block":5},{"face":0,"block":6}] built 68702368 a cut; a cut; deep refused landing; a cut; deep refused width; deep refused width; a cut; deep refused width; deep refused width; deep cut; deep refused width
+   parts 0:788 1:403 2:587 3:525 4:2452+955+387 5:587
+joined back 15000 3100 s1 further {"stopped":1,"cut":0,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:627:2:2"] n 2 faces 0block,0block stops block,block ended [{"face":0,"block":0},{"face":1,"block":1}] built 30771278 deep refused landing; deep cut
+   parts 0:2450+275 1:274
+joined back 15000 3100 s2 further {"stopped":1,"cut":0,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:627:2:2"] n 2 faces 0block,0block stops block,block ended [{"face":0,"block":0},{"face":1,"block":1}] built 30771278 deep refused landing; deep cut
+   parts 0:2450+270 1:269
+joined back 15000 3100 s3 further {"stopped":1,"cut":0,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:627:2:2"] n 2 faces 0block,0block stops block,block ended [{"face":0,"block":0},{"face":1,"block":1}] built 30771278 deep refused landing; deep cut
+   parts 0:2450+270 1:269
+joined back 15000 3100 s4 further {"stopped":1,"cut":0,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:627:2:2"] n 2 faces 0block,0block stops block,block ended [{"face":0,"block":0},{"face":1,"block":1}] built 30771278 deep refused landing; deep cut
+   parts 0:2450+272 1:271
+joined back 15000 3100 s5 further {"stopped":1,"cut":0,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:627:2:2"] n 2 faces 0block,0block stops block,block ended [{"face":0,"block":0},{"face":1,"block":1}] built 30771278 deep refused landing; deep cut
+   parts 0:2450+274 1:273
+joined back 15000 3100 s6 further {"stopped":1,"cut":0,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:627:2:2"] n 2 faces 0block,0block stops block,block ended [{"face":0,"block":0},{"face":1,"block":1}] built 30771278 deep refused landing; deep cut
+   parts 0:2450+269 1:268
+joined back 15000 3100 s7 further {"stopped":1,"cut":0,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:627:2:2"] n 2 faces 0block,0block stops block,block ended [{"face":0,"block":0},{"face":1,"block":1}] built 30771278 deep refused landing; deep cut
+   parts 0:2450+269 1:268
+joined back 15000 3600 s1 further {"stopped":1,"cut":0,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:902:2:2"] n 2 faces 0block,0block stops block,block ended [{"face":0,"block":0},{"face":1,"block":1}] built 33521278 deep refused landing; deep cut
+   parts 0:2450+403 1:403
+joined back 15000 3600 s2 further {"stopped":1,"cut":0,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:902:2:2"] n 2 faces 0block,0block stops block,block ended [{"face":0,"block":0},{"face":1,"block":1}] built 33521278 deep refused landing; deep cut
+   parts 0:2450+398 1:398
+joined back 15000 3600 s3 further {"stopped":0,"cut":1,"under":1,"blocks":0} rem [{"kind":"part","areaCm2":2147639}] blocks ["stop:2450:1:0","stop:581:1:0"] n 2 faces 0block,0cut,1block stops block,cut,block ended [{"face":0,"block":0},{"face":0,"block":-1},{"face":1,"block":1}] built 30305639 deep refused landing; a cut; deep refused width
+   parts 0:2450+215 1:581
+joined back 15000 3600 s4 further {"stopped":0,"cut":1,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:433:1:0","stop:365:1:0"] n 3 faces 0block,0cut,1block,1block stops block,cut,block,block ended [{"face":0,"block":0},{"face":0,"block":1},{"face":1,"block":2}] built 32489278 deep refused landing; a cut; deep refused width; deep refused width
+   parts 0:2450+433 1:365
+joined back 15000 3600 s5 further {"stopped":0,"cut":1,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:405:1:0","stop:401:1:0"] n 3 faces 0block,0cut,1block,1block stops block,cut,block,block ended [{"face":0,"block":0},{"face":0,"block":1},{"face":1,"block":2}] built 32555278 deep refused landing; a cut; deep refused width; deep refused width
+   parts 0:2450+405 1:401
+joined back 15000 3600 s6 further {"stopped":0,"cut":1,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:429:1:0","stop:364:1:0"] n 3 faces 0block,0cut,1block,1block stops block,cut,block,block ended [{"face":0,"block":0},{"face":0,"block":1},{"face":1,"block":2}] built 32429278 deep refused landing; a cut; deep refused width; deep refused width
+   parts 0:2450+429 1:364
+joined back 15000 3600 s7 further {"stopped":0,"cut":1,"under":1,"blocks":0} rem [{"kind":"part","areaCm2":3182639}] blocks ["stop:2450:1:0","stop:473:1:0"] n 2 faces 0block,0cut,1block stops block,cut,block ended [{"face":0,"block":0},{"face":0,"block":-1},{"face":1,"block":1}] built 29234639 deep refused landing; a cut; deep refused width
+   parts 0:2450+318 1:473
+joined back 15000 3900 s1 further {"stopped":1,"cut":0,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:1091:2:2"] n 2 faces 0block,0block stops block,block ended [{"face":0,"block":0},{"face":1,"block":1}] built 35411278 deep refused landing; deep cut
+   parts 0:2450+492 1:492
+joined back 15000 3900 s2 further {"stopped":0,"cut":1,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:491:1:0","stop:481:1:0"] n 3 faces 0block,0cut,1block,1block stops block,cut,block,block ended [{"face":0,"block":0},{"face":0,"block":1},{"face":1,"block":2}] built 34223278 deep refused landing; a cut; deep refused width; deep refused width
+   parts 0:2450+491 1:481
+joined back 15000 3900 s3 further {"stopped":0,"cut":1,"under":1,"blocks":0} rem [{"kind":"part","areaCm2":2670539}] blocks ["stop:2450:1:0","stop:706:2:2"] n 2 faces 0block,0cut,1block stops block,cut,block ended [{"face":0,"block":0},{"face":0,"block":-1},{"face":1,"block":1},{"face":2,"block":1}] built 31559339 deep refused landing; a cut; deep cut
+   parts 0:2450+267 1:294 2:294
+joined back 15000 3900 s4 further {"stopped":0,"cut":1,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:530:1:0","stop:446:1:0"] n 3 faces 0block,0cut,1block,1block stops block,cut,block,block ended [{"face":0,"block":0},{"face":0,"block":1},{"face":1,"block":2}] built 34262878 deep refused landing; a cut; deep refused width; deep refused width
+   parts 0:2450+530 1:446
+joined back 15000 3900 s5 further {"stopped":0,"cut":1,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:495:1:0","stop:489:1:0"] n 3 faces 0block,0cut,1block,1block stops block,cut,block,block ended [{"face":0,"block":0},{"face":0,"block":1},{"face":1,"block":2}] built 34342078 deep refused landing; a cut; deep refused width; deep refused width
+   parts 0:2450+495 1:489
+joined back 15000 3900 s6 further {"stopped":0,"cut":1,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:525:1:0","stop:445:1:0"] n 3 faces 0block,0cut,1block,1block stops block,cut,block,block ended [{"face":0,"block":0},{"face":0,"block":1},{"face":1,"block":2}] built 34196878 deep refused landing; a cut; deep refused width; deep refused width
+   parts 0:2450+525 1:445
+joined back 15000 3900 s7 further {"stopped":0,"cut":1,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:392:1:0","stop:577:1:0"] n 3 faces 0block,0cut,1block,1block stops block,cut,block,block ended [{"face":0,"block":0},{"face":0,"block":1},{"face":1,"block":2}] built 34183678 deep refused landing; a cut; deep refused width; deep refused width
+   parts 0:2450+392 1:577
+joined 15000 5600 further {"stopped":1,"cut":0,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:752:1:0","stop:569:1:0","stop:471:1:0","stop:301:1:0"] n 5 faces 0cut,1block,1block,1cut,2block,2cut,3block,3block stops cut,block,block,cut,block,cut,block,block ended [{"face":0,"block":0},{"face":1,"block":2},{"face":2,"block":3},{"face":3,"block":4}] built 45435420 a cut; a cut; a cut
+   parts 0:2450+752 1:569 2:471 3:301
+joined 15000 9000 further {"stopped":0,"cut":1,"under":0,"blocks":0} rem [] blocks ["stop:2450:1:0","stop:536:1:0","stop:682:1:0","stop:415:1:0","stop:333:1:0","stop:658:1:0","stop:484:1:0","stop:332:1:0","stop:307:1:0","stop:386:1:0","stop:547:1:0","stop:944:1:0"] n 12 faces 0cut,1block,1cut,2cut,3block,3block,2cut,3block,3block,1cut,2cut,3block,3cut,4block,4block,2cut,3cut,4cut,5block,5block,4block,3block stops cut,block,cut,cut,block,block,cut,block,block,cut,cut,block,cut,block,block,cut,cut,cut,block,block,block,block ended [{"face":0,"block":0},{"face":0,"block":1},{"face":3,"block":2},{"face":2,"block":3},{"face":4,"block":4},{"face":1,"block":5},{"face":6,"block":6},{"face":7,"block":7},{"face":5,"block":8},{"face":10,"block":9},{"face":9,"block":10},{"face":8,"block":11}] built 80738002 a cut; a cut; a cut; a cut; a cut; a cut; a cut; a cut; a cut; a cut
+   parts 0:2450+536 1:658 2:415 3:682 4:333 5:307 6:484 7:332 8:944 9:547 10:386

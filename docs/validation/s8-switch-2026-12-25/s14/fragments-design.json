@@ -1,0 +1,79 @@
+[
+ {
+  "id": "S14-01",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "the face stops as a block when its minor extent is under a threshold drawn for it from\n   `cut.stop`: ",
+  "new": "the face stops as a block when its major extent is at most `cut.stop.longM` = 160 m and its\n   minor extent is under a threshold drawn for it from `cut.stop`: ",
+  "why": "LINE A"
+ },
+ {
+  "id": "S14-02",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "decides whether its frontage rows\n   fit; J-A34.41). ",
+  "new": "decides whether its frontage rows\n   fit; J-A34.41). The limit of 160 m holds in the town, in the rows along a wall and in the loose groups alike, so that no\n   strip of plots runs on without a cross lane; it is our own choice, measured in no source (7 000 m² at a block depth of\n   45.5 m is 154 m; provenance `own`, off in the parity presets). A face that only the limit keeps from stopping, and that\n   no lawful cut divides, is an ordinary block all the same: no residue and no warning. ",
+  "why": "LINE A; J913"
+ },
+ {
+  "id": "S14-03",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "its face and every face it cut one at or above it, replayed from the `cut.stop` draws;",
+  "new": "its face, and every face it cut a minor extent at or above it or a major extent above `cut.stop.longM`, replayed from\n    the `cut.stop` draws;",
+  "why": "T34-1 with LINE A"
+ },
+ {
+  "id": "S14-04",
+  "file": "plat/docs/build/M0.md",
+  "old": "every face it cut one at or above it, replayed from the `cut.stop` draws — M0-b-03)",
+  "new": "every face it cut a minor extent at or above it or a major extent above `cut.stop.longM`, replayed from the `cut.stop`\n  draws — M0-b-03)",
+  "why": "T34-1 with LINE A"
+ },
+ {
+  "id": "S14-05",
+  "file": "plat/docs/build/M0.md",
+  "old": "Its commit clause (blocks below τ, cut faces at or above it, replayed",
+  "new": "Its commit clause (blocks below τ, cut faces at or above it or longer than `cut.stop.longM`, replayed",
+  "why": "T34-1 with LINE A"
+ },
+ {
+  "id": "S14-06",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "T34-1 (the commit clause: blocks below τ, cut faces at or above it, replayed",
+  "new": "T34-1 (the commit clause: blocks below τ, cut faces at or above it or longer than cut.stop.longM, replayed",
+  "why": "T34-1 with LINE A"
+ },
+ {
+  "id": "S14-07",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "after each district's S8 transaction, every block it committed has an OBB minor extent below the τ drawn for the face it came from, and every face the ladder cut had an OBB minor extent at or above its τ — replayed",
+  "new": "once S8 has written a district, in its group's batch or in the last resort's own transaction, every block of it has an OBB minor extent below the τ drawn for the face it came from, and every face cut had an OBB minor extent at or above its τ or an OBB major extent above cut.stop.longM — replayed",
+  "why": "doubt 28; T34-1 with LINE A"
+ },
+ {
+  "id": "S14-08",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "the tests' oracle (FabricStrategy.partition over a district's coarse faces less reservations and wall strips; levelledUnits returns [] and terracedEdges true at M0, their readers M3a's); per district one callback-form L1 transaction: ",
+  "new": "the tests' oracle (FabricStrategy.partition over a district's coarse faces less reservations and wall strips; levelledUnits returns [] and terracedEdges true at M0, their readers M3a's); it alone opens one callback-form L1 transaction for each district it cuts: ",
+  "why": "doubt 28"
+ },
+ {
+  "id": "S14-09",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "a re-run of one district's transaction reproduces its lanes bit for bit",
+  "new": "a re-run of one district, cut alone, reproduces its lanes bit for bit",
+  "why": "doubt 28"
+ },
+ {
+  "id": "S14-10",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "laid straight with each such end turned square over a short last leg; if none stands, F stays whole as a block,\n   reported `unresolved`. ",
+  "new": "laid straight with each such end turned square over a short last leg. **The sweep:** before a face of either kind is given\n   up, (c)'s perpendicular cut is tried from other places: from every run of the outer ring at least `d_lo` long, the\n   longest first, at 1/2 of its length, then on every run at 3/8, 5/8, 1/4 and 3/4; then the cuts of the sweep that only\n   came out of square once more with a squared end. The sweep draws nothing. If none stands, a face within (d)'s bound is\n   the court of (d), a larger one stays whole as a block, reported `unresolved`. **A face that only its length keeps from\n   stopping** (step 1) is cut across: a cut under 45° from the long side of its box is refused, one that ends on a line\n   without a spine waits until every cut between two streets has failed, and the slide is left out. ",
+  "why": "LINES 2 and 3"
+ },
+ {
+  "id": "S14-11",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "When F stops, the largest part is the block, and each further\n   part of at least `e_lo²` takes its turn, the larger first: it stops as further land of the same block, or is cut. A\n   smaller part is counted, not recorded; no cut crosses land already recorded.",
+  "new": "When F stops, the largest part is the block, and each further\n   part that holds the floor of a child (step 8) takes its turn, the larger first: it is a block of its own, or is cut. A\n   smaller part, and a face whose land is empty or too small for the band's narrowest plot at `d_lo`, is no block: it is\n   counted with its area and its kind in the district's report (`remnants`). No cut crosses land already recorded.",
+  "why": "LINE 4"
+ }
+]

@@ -1,0 +1,504 @@
+--- a/plat/packages/tables/data/cut.json
++++ b/plat/packages/tables/data/cut.json
+@@ -4,7 +4,8 @@
+   "section": "§4.6",
+   "rows": {
+     "stop": {
+-      "uniforms": {"value": 4, "unit": "count", "provenance": "ref:NG 1.2.2 per-face stop threshold (code), P1", "calibratable": false}
++      "uniforms": {"value": 4, "unit": "count", "provenance": "ref:NG 1.2.2 per-face stop threshold (code), P1", "calibratable": false},
++      "longM": {"value": 160, "unit": "m", "provenance": "own", "calibratable": false, "extension": {"over": "both", "mode": "option"}}
+     },
+     "t": {
+       "uniforms": {"value": 3, "unit": "count", "provenance": "ref:NG 1.2.2 centroid-and-bell position (code), P2", "calibratable": false},
+--- a/plat/packages/layout/src/infill/planner.ts
++++ b/plat/packages/layout/src/infill/planner.ts
+@@ -186,6 +186,8 @@
+   readonly laneWidthCm: readonly [number, number];
+   readonly ladderTurnCdeg: number;
+   readonly maxFrames: number;
++  /** The longest a finished block may be along its box (`stop.longM`); Infinity when its option is switched off (a parity preset, §7.6). */
++  readonly longCm: number;
+   /** The slope term's cells, or null when its option is switched off (a parity preset, §7.6). */
+   readonly slope: { readonly threshold: number; readonly weightMax: number; readonly scale: number } | null;
+ }
+@@ -247,6 +249,7 @@
+     laneWidthCm: [lane[0] * M_TO_CM, lane[1] * M_TO_CM],
+     ladderTurnCdeg: num(table, 'ladder', 'turnCdeg', preset),
+     maxFrames: num(table, 'ladder', 'maxFrames', preset),
++    longCm: optionOff(table, 'stop', 'longM', preset) ? Infinity : num(table, 'stop', 'longM', preset) * M_TO_CM,
+     slope: slopeOff
+       ? null
+       : { threshold: num(table, 'slope', 'thresholdSlope', preset), weightMax: num(table, 'slope', 'weightMax', preset), scale },
+@@ -1332,7 +1335,7 @@
+     stop = { uniforms: d.uniforms, g: d.g, tauCm: stopThreshold(eLo, eHi, d.g), draw: d.draw };
+   }
+   const base = { stop, minorCm, attempt };
+-  if (minorCm < stop.tauCm) return ok({ kind: 'block', ...base, draws: draws.used });
++  if (minorCm < stop.tauCm && box.value.majorCm <= cells.longCm) return ok({ kind: 'block', ...base, draws: draws.used });
+ 
+   const frame = frameOf(rings[0], box.value, attempt * cells.ladderTurnCdeg, ctx.slope, cells.slope);
+   const sides = sidesOf(rings, cells.turnTolCdeg, ctx.cornerScaleCm ?? cornerScale(face), cells.tangentWindowCm);
+--- a/plat/packages/layout/src/infill/ladder.ts
++++ b/plat/packages/layout/src/infill/ladder.ts
+@@ -300,6 +300,44 @@
+   return out;
+ }
+ 
++/** One foot of rung (c)'s sweep: its place in the sweep, from 1, the point on a run and the kerb segment it gives. */
++export interface SweepFoot {
++  readonly place: number;
++  readonly foot: XY;
++  readonly hit: XY;
++  readonly hitRing: number;
++}
++
++/** Where the sweep's feet stand on a run, in their order: shares of the run's length. */
++export const SWEEP_SHARES: readonly number[] = Object.freeze([0.5, 0.375, 0.625, 0.25, 0.75]);
++
++/**
++ * Rung (c)'s sweep: the perpendicular cut from other places than the longest run's midpoint. The runs of the outer ring no
++ * shorter than `minRunCm`, the longest first (ties: the earlier in boundary order); the first share on every one of them, then
++ * the second on every one, and so on. Each foot's perpendicular is clipped at the first boundary hit along the run's inward
++ * normal there. A foot whose segment meets no boundary, leaves the face or fails the contact rule is passed over and keeps its
++ * place in the count. Draws nothing.
++ */
++export function* sweepFeet(sides: FaceSides, minRunCm: number): Generator<SweepFoot> {
++  const runs = sides.runs
++    .map((r, i) => ({ i, r, l: r.ring === 0 ? lineLength(r.points) : 0 }))
++    .filter((x) => x.l > 0 && x.l >= minRunCm)
++    .sort((a, b) => b.l - a.l || a.i - b.i);
++  let place = 0;
++  for (const share of SWEEP_SHARES) {
++    for (const { r, l } of runs) {
++      place += 1;
++      const at = pointAtLength(r.points, share * l);
++      if (at === null) continue;
++      const n = leftOf(sideDir(sides, r, at.p));
++      const hit = rayHit(sides.rings, at.p, n, TOUCH_CM);
++      if (hit === null || !insideFace(sides.rings, along(at.p, n, hit.t / 2)) || !segmentClear(sides.rings, at.p, hit.point, TOUCH_CM)) continue;
++      if (!contactClear(sides.rings, at.p, hit.point)) continue;
++      yield { place, foot: at.p, hit: hit.point, hitRing: hit.ring };
++    }
++  }
++}
++
+ /**
+  * Rung (c)'s squared ends (queue row Q65; refusal census R-27): a straight candidate's end that stays on a boundary with
+  * no spine (a `kerb` end: a setback line, a reservation's edge, a district bound) must arrive square (§4.6 step 7: it
+--- a/plat/packages/layout/src/infill/bentCutFabric.ts
++++ b/plat/packages/layout/src/infill/bentCutFabric.ts
+@@ -269,8 +269,11 @@
+   /** The district's block-depth range (cm). */
+   readonly eLoCm: number;
+   readonly eHiCm: number;
+-  /** `block` when minor < τ; `cut` when the face went on to the ladder. */
+-  readonly outcome: 'block' | 'cut';
++  /**
++   * `block` when minor < τ and the box is no longer than `cut.stop.longM`; `cut` when minor ≥ τ, `long` when only the length speaks
++   * against the block: both go on to the ladder. A `long` face no cut divides is a block all the same (`how` 'stop').
++   */
++  readonly outcome: 'block' | 'cut' | 'long';
+ }
+ 
+ /** One rung the ladder took on a face (§5.1 (3): every rung writes a line). */
+@@ -291,6 +294,8 @@
+   readonly why?: string;
+   /** Rung (c): the slide steps (W_CUT_SLID's count). */
+   readonly slide?: number;
++  /** Rung (c): the place of the sweep the foot stood at, from 1 (`sweepFeet`); absent for the longest run's midpoint and its slide. */
++  readonly place?: number;
+   /** The stream key's text the rung drew on (cut.t at the attempt for rung (a)). */
+   readonly key?: string;
+ }
+@@ -337,6 +342,17 @@
+   readonly faces: readonly FaceLadder[];
+   /** The stage's own warning codes (W_CUT_SLID, W_DEEP_SPINE_REFUSED, W_BLOCK_EDGE_UNREAD, W_BLOCK_SEED_LOST …) and counts. */
+   readonly warnings: Readonly<Record<string, number>>;
++  /** The built land no block holds, in the order it was met; empty from the ladder on the arena. */
++  readonly remnants: readonly Remnant[];
++}
++
++/**
++ * Built land of a district that no block holds (plan/ladder.ts): a further part of a face under the floor of a cut's child
++ * ('part'), a face whose land holds no plot ('crumb'), a face without land ('empty', area 0).
++ */
++export interface Remnant {
++  readonly kind: 'part' | 'crumb' | 'empty';
++  readonly areaCm2: number;
+ }
+ 
+ /** Land of a block beside its one edge (plan/ladder.ts): a further part of its face, or one part of a half its own spine left. */
+@@ -1555,6 +1571,8 @@
+     return [];
+   }
+   const plan0 = p0.ok ? p0.value : (p0.partial as CutPlan);
++  // Step 1's second half: narrow enough for a block and too long for one.
++  const tooLong = plan0.kind !== 'block' && plan0.minorCm < plan0.stop.tauCm;
+   const stop: StopUse = {
+     face: faceAddr,
+     lineage: item.hash,
+@@ -1565,7 +1583,7 @@
+     minorCm: plan0.minorCm,
+     eLoCm: run.eLo,
+     eHiCm: run.eHi,
+-    outcome: plan0.kind === 'block' ? 'block' : 'cut',
++    outcome: plan0.kind === 'block' ? 'block' : tooLong ? 'long' : 'cut',
+   };
+   run.stops.push(stop);
+   if (plan0.kind === 'block') {
+@@ -1632,7 +1650,7 @@
+     run.rungs.push({ face: faceAddr, rung: 'c', attempt: 0, outcome: 'refused', why: t.why, slide: foot.k });
+     if (run.abandoned !== null) return abandoned();
+     if (t.why === 'kerb-arrival') squarable.push({ cand, k: foot.k });
+-    if (first && area <= run.substitutionMaxCm2) break;
++    if (first && (tooLong || area <= run.substitutionMaxCm2)) break;
+     first = false;
+   }
+   // The slide's squared ends (queue row Q65): on a face above the substitution bound whose every straight foot was
+@@ -1640,7 +1658,7 @@
+   // order — so a face (c) left uncut stands cut, and every face the straight slide cuts or a court takes is as before.
+   // Last, in the same way, rung (b)'s cut and then rung (a)'s in attempt order: on a face whose longest run gives no foot
+   // two children of the floor's width (a C-shaped face round a slit), they cross it elsewhere (round S9's holed star).
+-  if (run.stopped === null && area > run.substitutionMaxCm2) {
++  if (run.stopped === null && !tooLong && area > run.substitutionMaxCm2) {
+     for (const { cand, k } of [...squarable, ...planned.map((p) => ({ cand: p, k: 0 }))]) {
+       if (run.stopped !== null) break;
+       const sq = squaredFarEnd(cand, fv.rings1, run.cells, run.eLo / 2);
+@@ -1654,6 +1672,12 @@
+       if (run.abandoned !== null) return abandoned();
+     }
+   }
++  // Only too long, and no cut divides it: an ordinary block, no residue.
++  if (tooLong) {
++    makeBlock(run, fv, item, 'stop', stop);
++    done('block', 1);
++    return [];
++  }
+   if (run.stopped !== null) {
+     run.rungs.push({ face: faceAddr, rung: 'work', attempt: 0, outcome: 'block', why: run.stopped });
+     makeBlock(run, fv, item, 'work', stop);
+@@ -1769,6 +1793,7 @@
+       rungs: run.rungs,
+       faces: run.faces,
+       warnings: sortedCounts(run.warnings),
++      remnants: [],
+     };
+     const warningList = [...run.warnings.keys()].sort(compareKeys).map((k) => [k, run.warnings.get(k) as number] as const);
+     return ok({ blocks: run.blocks, ways: run.ways, junctions: run.junctions, seams: run.seams, portals: run.portals, blockFaces: run.blockFaces, minted: run.minted, report, warningList });
+--- a/plat/packages/layout/src/infill/plan/ladder.ts
++++ b/plat/packages/layout/src/infill/plan/ladder.ts
+@@ -56,7 +56,7 @@
+ } from '@plat/kernel';
+ import { addressOf, generatedLifecycle, lineageHash, mint, type Block, type Id, type Junction, type LineageKey, type LiveEntry } from '@plat/model';
+ import { loadTable, loadWorkLimits, workLimitOf } from '@plat/tables';
+-import type { BlockFaces, BlockLand, DistrictContext, DistrictReport, FabricFaults, FaceLadder, RungUse, StopUse, WorkCut } from '../bentCutFabric.js';
++import type { BlockFaces, BlockLand, Remnant, DistrictContext, DistrictReport, FabricFaults, FaceLadder, RungUse, StopUse, WorkCut } from '../bentCutFabric.js';
+ import { interiorRow, type InteriorRow } from '../deepInterior.js';
+ import { bandPlotDepth, blockDepthRange, minFrontage } from '../granularityBands.js';
+ import {
+@@ -71,6 +71,7 @@
+   reflexPreCut,
+   slideFeet,
+   snapChain,
++  sweepFeet,
+   squaredFarEnd,
+   straightCandidate,
+   type BlockFloor,
+@@ -97,13 +98,17 @@
+   readonly allLand: boolean;
+   readonly settled: boolean;
+   readonly ground: boolean;
++  readonly across: boolean;
++  readonly sweep: boolean;
++  readonly everyPart: boolean;
++  readonly noCrumb: boolean;
+   readonly spines: SpineRule;
+ }
+ 
+ /** The arena ladder's own way: every switch off. */
+-export const AS_THE_ARENA: PlanHow = Object.freeze({ necks: false, ownCount: false, cutOnLeft: false, byTree: false, allLand: false, settled: false, ground: false, spines: todaysSpines });
++export const AS_THE_ARENA: PlanHow = Object.freeze({ necks: false, ownCount: false, cutOnLeft: false, byTree: false, allLand: false, settled: false, ground: false, across: false, sweep: false, everyPart: false, noCrumb: false, spines: todaysSpines });
+ /** S8's way: every switch on. */
+-export const AT_THE_SWITCH: PlanHow = Object.freeze({ necks: true, ownCount: true, cutOnLeft: true, byTree: true, allLand: true, settled: true, ground: true, spines: fallingSpines });
++export const AT_THE_SWITCH: PlanHow = Object.freeze({ necks: true, ownCount: true, cutOnLeft: true, byTree: true, allLand: true, settled: true, ground: true, across: true, sweep: true, everyPart: true, noCrumb: true, spines: fallingSpines });
+ 
+ /** The places in a face's cut: a child of the tree is 1 or 2, a further part 6 + its rank. No index is used twice. */
+ export const PLACE = Object.freeze({ lane: 0, children: 1, junctions: 3, portals: 5, furtherPart: 6 });
+@@ -373,6 +378,8 @@
+   private readonly needleArmCm: number;
+   private readonly widestHalfCm: number;
+   private readonly newLaneCm: number;
++  /** The least piece of land that is a block (cm²): the narrowest plot at the band's shallowest depth. */
++  private readonly leastCm2: number;
+   private readonly edgeOf: EdgeRead;
+   private readonly p: { u: number; p: number };
+ 
+@@ -403,6 +410,7 @@
+   private most = 0;
+   private edges = 0;
+   private readonly further = { stopped: 0, cut: 0, under: 0, blocks: 0 };
++  private readonly remnants: Remnant[] = [];
+   private readonly settledCount = { read: 0, moved: 0, lost: 0 };
+ 
+   constructor(
+@@ -439,6 +447,7 @@
+     for (const w of input.widths.values()) if (w > widest) widest = w;
+     this.widestHalfCm = widest / 2;
+     this.newLaneCm = this.wcells.bands.lane[1];
++    this.leastCm2 = this.needleArmCm * this.floor.minWidthCm;
+     const read = edgeReader(parts, how.necks);
+     this.edgeOf = (t, f) => {
+       this.edges += 1;
+@@ -516,13 +525,18 @@
+     const recorded = this.recordedIn(rings1);
+     const all = partsOf(r.value).map((x) => x.rings);
+     const free = recorded.length === 0 ? all : all.filter((x) => !recorded.some((s) => insidePart(x, s.seed)));
+-    let picked = free[0];
++    // In a face that holds recorded land the parts left are further parts: `everyPart` holds each to the floor of a cut's child.
++    const own = this.how.everyPart && turn === null && recorded.length > 0 ? free.filter((x) => !this.small(x)) : free;
++    let picked = own[0];
+     if (turn !== null) {
+       const seed = poleOf(turn.part);
+       picked = free.find((x) => seed !== null && insidePart(x, seed)) ?? turn.part.map((ring) => ring.slice());
+     }
+-    if (picked === undefined || rings1.length === 0) return { empty: true, recorded: recorded.length > 0 };
+-    if (turn === null && recorded.length > 0 && areaOf(picked[0]) < this.eLo * this.eLo) {
++    if (picked === undefined || rings1.length === 0) {
++      for (const x of free) this.under(x);
++      return { empty: true, recorded: recorded.length > 0 };
++    }
++    if (!this.how.everyPart && turn === null && recorded.length > 0 && areaOf(picked[0]) < this.eLo * this.eLo) {
+       this.further.under += free.length;
+       return { empty: true, recorded: true };
+     }
+@@ -545,7 +559,7 @@
+         spines.push({ points: run.points, halfWidthCm: town.lines[l].halfWidthCm, bounding: on.bounding, ...(on.bounding ? { portals: on.portals } : {}) });
+       });
+     }
+-    return { face, kf: { rings: picked, spines }, rings1, lines, further: turn === null ? free.slice(1) : [] };
++    return { face, kf: { rings: picked, spines }, rings1, lines, further: turn === null ? free.filter((x) => x !== picked) : [] };
+   }
+ 
+   // ---- one candidate -----------------------------------------------------------------------------------------------------------------
+@@ -790,6 +804,11 @@
+   /** Makes a block of a face that stops (bentCutFabric.ts `makeBlock`): its interior, its record, its accounting. */
+   private makeBlock(view: View | null, item: Pending, how: BlockFaces['how'], stop: StopUse | null): number {
+     const rings = view === null ? [] : view.kf.rings;
++    if (this.how.noCrumb && view !== null && (rings.length === 0 || areaOf(rings[0]) < this.leastCm2)) {
++      if (rings.length === 0) this.remnant('empty', 0);
++      else this.remnant('crumb', areaOf(rings[0]));
++      return -1;
++    }
+     const m = this.mint('block', item);
+     // Without a road edge to read, the block's ground is its face's, and the block is named.
+     const unread = view === null && this.how.ground;
+@@ -835,9 +854,29 @@
+     return at;
+   }
+ 
++  /** Built land that is no block, counted with its area and its kind. */
++  private remnant(kind: Remnant['kind'], areaCm2: number): void {
++    this.remnants.push({ kind, areaCm2 });
++  }
++
++  /** A further part that is no block. */
++  private under(part: Rings): void {
++    this.further.under += 1;
++    if (this.how.everyPart) this.remnant('part', areaOf(part[0]));
++  }
++
++  /** Is a further part of a road edge under the floor a cut's child is held to? */
++  private small(part: Rings): boolean {
++    return underFloor(part, this.floor.minWidthCm, true);
++  }
++
+   /** Land that stops: the block of its face or, at a further part's turn, one more entry of its block's list. Returns the block. */
+   private stopLand(view: View | null, item: Pending, turn: Turn | null, how: BlockFaces['how'], stop: StopUse | null): number {
+     if (turn === null || view === null) return this.makeBlock(view, item, how, stop);
++    if (this.how.everyPart) {
++      this.further.stopped += 1;
++      return this.makeBlock(view, item, how, stop);
++    }
+     const { rings } = view.kf;
+     const seed = poleOf(rings);
+     this.builtArea += areaOf(rings[0]);
+@@ -867,8 +906,7 @@
+     const before = this.town.net.faces.length;
+     /** The face has ended, and with it the face its own spine cut from it. A further part's turn is at a face that ended before. */
+     const end = (block: number): void => {
+-      if (turn !== null) return;
+-      this.ended.push({ face: item.face, block });
++      if (turn === null) this.ended.push({ face: item.face, block });
+       for (let half = before; half < this.town.net.faces.length; half += 1) this.ended.push({ face: half, block });
+     };
+     const view = this.view(item.face, turn);
+@@ -879,7 +917,7 @@
+       }
+       const at = this.makeBlock({ face: item.face, kf: { rings: [], spines: [] }, rings1: [], lines: [], further: [] }, item, 'empty', null);
+       end(at);
+-      check(this.blockFaces[at].seeds.length === 0, 'an empty kerb has no seed');
++      check(at < 0 || this.blockFaces[at].seeds.length === 0, 'an empty kerb has no seed');
+       done('empty', 1);
+       return [];
+     }
+@@ -951,10 +989,28 @@
+       minorCm: plan0.minorCm,
+       eLoCm: this.eLo,
+       eHiCm: this.eHi,
+-      outcome: plan0.kind === 'block' ? 'block' : 'cut',
++      outcome: plan0.kind === 'block' ? 'block' : plan0.minorCm < plan0.stop.tauCm ? 'long' : 'cut',
+     };
+     this.stops.push(stop);
+     if (plan0.kind === 'block') return stopHere('stop', 'block', stop);
++    // A face that is only too long is cut across, between two streets where a cut of any rung can be (`across`): a cut along it is
++    // refused, one with an end on an edge without a street waits, and those waiting are tried in their order once no other is left.
++    const tooLong = stop.outcome === 'long';
++    const { major } = plan0.frame.obb;
++    const waiting: { readonly cand: Candidate; readonly attempt: number; readonly extra: Partial<RungUse> }[] = [];
++    const tryCut = (cand: Candidate, attempt: number, extra: Partial<RungUse> = {}): Tried => {
++      if (tooLong && this.how.across) {
++        const [p, q] = [cand.kerbPoints[0], cand.kerbPoints[cand.kerbPoints.length - 1]];
++        const [x, y] = [q.x - p.x, q.y - p.y];
++        const d = x * major.x + y * major.y;
++        if (2 * d * d > x * x + y * y) return { ok: false, why: 'lengthwise' };
++        if (cand.ends.some((e) => e.kind === 'kerb')) {
++          waiting.push({ cand, attempt, extra });
++          return { ok: false, why: 'waits' };
++        }
++      }
++      return this.tryOn(view, item, cand, attempt, extra);
++    };
+     // The cuts of rungs (a) and (b) refused only for a kerb end that is not square: the last the squared ends try.
+     const planned: Candidate[] = [];
+     for (let attempt = 0; attempt < cells.maxFrames && this.halted === null; attempt += 1) {
+@@ -971,7 +1027,7 @@
+           const chain = snapChain(g.chain);
+           if (chain === null) continue;
+           const cand: Candidate = { rung: 'a', chain, kerbPoints: g.points, ends: [g.ends[0], g.ends[1]], slide: 0 };
+-          const t = this.tryOn(view, item, cand, attempt, key);
++          const t = tryCut(cand, attempt, key);
+           if (t.ok) {
+             this.input.laid?.(this.lanes[this.lanes.length - 1].id, kf, plan, g);
+             return children(t);
+@@ -989,7 +1045,7 @@
+     if (sf.start !== null && this.halted === null) {
+       const b = meanNormalCut(kf, sides, sf.start, sf.far, cells, newLaneCm);
+       if (b !== null) {
+-        const t = this.tryOn(view, item, b, 0);
++        const t = tryCut(b, 0);
+         if (t.ok) return children(t);
+         rung({ rung: 'b', outcome: 'refused', why: t.why });
+         if (t.why === 'kerb-arrival') planned.unshift(b);
+@@ -1007,18 +1063,18 @@
+         if (!this.charge('candidates')) break;
+         continue;
+       }
+-      const t = this.tryOn(view, item, cand, 0);
++      const t = tryCut(cand, 0);
+       if (t.ok) {
+         if (foot.k > 0) this.warn('W_CUT_SLID', foot.k);
+         return children(t);
+       }
+       rung({ rung: 'c', outcome: 'refused', why: t.why, slide: foot.k });
+       if (t.why === 'kerb-arrival') squarable.push({ cand, k: foot.k });
+-      if (first && area <= this.substitutionMaxCm2) break;
++      if (first && (tooLong || area <= this.substitutionMaxCm2)) break;
+       first = false;
+     }
+     // On a face too large for (d): the cuts refused only for their arrival again, ending square — (c)'s, (b)'s, then (a)'s.
+-    if (this.halted === null && area > this.substitutionMaxCm2) {
++    if (this.halted === null && !tooLong && area > this.substitutionMaxCm2) {
+       for (const { cand, k } of [...squarable, ...planned.map((c) => ({ cand: c, k: 0 }))]) {
+         if (this.halted !== null) break;
+         const square = squaredFarEnd(cand, rings1, cells, this.eLo / 2);
+@@ -1031,6 +1087,37 @@
+         rung({ rung: 'c', outcome: 'refused', why: `squared-${t.why}`, slide: k });
+       }
+     }
++    // The sweep: the perpendicular cut from every long side, before the face is given up; then the cuts that wait; and last those of
++    // both refused only for their arrival, ending square.
++    const oblique: { readonly cand: Candidate; readonly extra: Partial<RungUse> }[] = [];
++    if (this.how.sweep) {
++      for (const { place, foot, hit, hitRing } of sweepFeet(sides, this.floor.minWidthCm)) {
++        if (this.halted !== null) break;
++        const cand = straightCandidate(kf, sides.rings, foot, hit, [0, hitRing], cells, newLaneCm, 'c');
++        if (cand === null) continue;
++        const t = tryCut(cand, 0, { place });
++        if (t.ok) return children(t);
++        rung({ rung: 'c', outcome: 'refused', why: t.why, place });
++        if (t.why === 'kerb-arrival') oblique.push({ cand, extra: { place } });
++      }
++    }
++    for (const { cand, attempt, extra } of waiting) {
++      if (this.halted !== null) break;
++      const t = this.tryOn(view, item, cand, attempt, extra);
++      if (t.ok) return children(t);
++      rung({ ...extra, rung: cand.rung, attempt, outcome: 'refused', why: t.why });
++      if (this.how.sweep && t.why === 'kerb-arrival') oblique.push({ cand, extra: extra.place === undefined ? {} : { place: extra.place } });
++    }
++    for (const { cand, extra } of oblique) {
++      if (this.halted !== null) break;
++      const square = squaredFarEnd(cand, rings1, cells, this.eLo / 2);
++      if (square === null) continue;
++      const t = this.tryOn(view, item, square, 0, extra);
++      if (t.ok) return children(t);
++      rung({ ...extra, rung: 'c', outcome: 'refused', why: `squared-${t.why}` });
++    }
++    // Only too long, and no cut divides it: an ordinary block, no residue and no warning.
++    if (tooLong) return stopHere('stop', 'block', stop);
+     if (this.halted !== null) return workCut(this.halted, stop);
+     if (area <= this.substitutionMaxCm2) {
+       rung({ rung: 'd', outcome: 'block' });
+@@ -1045,26 +1132,38 @@
+     const { town, parts } = this;
+     const out: Pending[] = [];
+     /** The faces the stopped one stands in now (its own spine can have halved it) that no further part's cut has taken. */
+-    let open = [view.face, ...town.net.faces.map((_, f) => f)].filter((f, i, all) => all.indexOf(f) === i);
++    const taken = new Set<number>();
++    const faceOf = (seed: LatticePoint): number | undefined => {
++      const holds = (f: number): boolean => !taken.has(f) && insidePart(ringPoints(town, parts, f), seed);
++      if (holds(view.face)) return view.face;
++      const f = town.net.faces.findIndex((_, i) => holds(i));
++      return f < 0 ? undefined : f;
++    };
++    const small = (part: Rings): boolean => (this.how.everyPart ? this.small(part) : areaOf(part[0]) < this.eLo * this.eLo);
++    const last: Rings[] = [];
+     let rank = 0;
+     for (const part of view.further) {
+-      if (areaOf(part[0]) < this.eLo * this.eLo) {
+-        this.further.under += 1;
++      if (small(part)) {
++        last.push(part);
+         continue;
+       }
+       rank += 1;
+       const seed = poleOf(part);
+       if (seed === null) continue;
+-      const face = open.find((f) => insidePart(ringPoints(town, parts, f), seed));
++      const face = faceOf(seed);
+       if (face === undefined) continue; // it went with the child face of an earlier further part's cut
+       const index = PLACE.furtherPart + rank;
+       const next = this.ladder({ face, unit: item.key, index, key: this.hashIn(item.key, index), depth: item.depth, cell: item.cell }, { block, part });
+       if (next.length === 0) continue;
+       this.further.cut += 1;
+-      const taken = new Set(next.map((n) => n.face));
+-      open = open.filter((f) => !taken.has(f));
++      for (const n of next) taken.add(n.face);
+       out.push(...next);
+     }
++    // The parts under the floor last: one that went with a cut's child face is read, and counted, there.
++    for (const part of last) {
++      const seed = this.how.everyPart ? poleOf(part) : null;
++      if (seed === null || faceOf(seed) !== undefined) this.under(part);
++    }
+     return out;
+   }
+ 
+@@ -1135,6 +1234,7 @@
+         rungs: this.rungs,
+         faces: this.faces,
+         warnings: sortedCounts(this.warnings),
++        remnants: this.remnants,
+       },
+       counts: { most: this.most, further: { ...this.further }, settled: { ...this.settledCount }, edges: this.edges, renamed: this.alive.renamed },
+       stopped: this.stopped,

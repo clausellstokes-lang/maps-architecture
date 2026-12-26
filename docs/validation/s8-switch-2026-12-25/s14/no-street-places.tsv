@@ -1,0 +1,43 @@
+town	x_m	y_m	area_m2	part	quarter	next_street_m	last_wall_m	kind
+relief-60-1	297	-278	33	town	riverbank	99	0.0	a quarter's only face
+relief-60-15	137	42	2676	wall	sprawl	23	15.0	a quarter's only face
+relief-60-17	-938	143	1563	wall	sprawl	23	15.0	a quarter's only face
+relief-60-31	341	326	1770	wall	sprawl	23	15.0	a quarter's only face
+relief-60-31	174	290	2772	wall	riverbank	23	15.0	a quarter's only face
+relief-60-34	-379	264	1391	wall	sprawl	23	15.0	a quarter's only face
+relief-60-34	-772	-479	1041	wall	sprawl	23	15.0	a quarter's only face
+relief-60-42	-297	173	1203	wall	riverbank	29	48.2	a quarter's only face
+relief-60-42	-262	160	1311	wall	sprawl	23	15.0	a quarter's only face
+relief-60-42	-972	-68	1963	wall	sprawl	23	15.0	a quarter's only face
+relief-60-47	-128	-196	1912	wall	sprawl	23	15.0	a quarter's only face
+relief-60-47	-178	-431	1026	wall	sprawl	23	15.0	a quarter's only face
+relief-60-9	-259	-962	1315	town	riverbank	68	53.3	a quarter's only face
+relief-60-9	317	-709	1442	wall	sprawl	23	15.0	a quarter's only face
+relief-60-9	-226	-903	1454	wall	sprawl	23	15.0	a quarter's only face
+relief-60c-1	423	-254	2389	wall	riverbank	23	15.0	a quarter's only face
+relief-60c-11	742	369	2126	wall	sprawl	23	15.0	a quarter's only face
+relief-60c-12	-173	403	2112	wall	sprawl	23	15.0	a quarter's only face
+relief-60c-12	-715	-933	1363	wall	sprawl	23	15.0	a quarter's only face
+relief-60c-15	947	234	1264	wall	sprawl	23	15.0	a quarter's only face
+relief-60c-15	-778	266	1803	wall	sprawl	10	15.0	a quarter's only face
+relief-60c-17	-1260	91	1853	wall	sprawl	23	15.0	a quarter's only face
+relief-60c-20	562	-623	3217	town	riverbank	22	8.0	a quarter's only face
+relief-60c-34	-725	-498	1432	wall	sprawl	23	15.0	a quarter's only face
+relief-60c-34	-572	-223	1387	wall	sprawl	23	15.0	a quarter's only face
+relief-60c-38	-316	422	5607	wall	sprawl	23	15.0	a quarter's only face
+relief-60c-9	334	-710	1003	wall	sprawl	23	15.0	a quarter's only face
+relief-60c-9	-216	-953	2023	town	riverbank	22	61.5	a quarter's only face
+relief-60c-9	-196	-907	1902	wall	sprawl	23	15.0	a quarter's only face
+river-13	-309	-859	1570	wall	sprawl	23	15.0	a quarter's only face
+river-190	174	-631	1087	wall	sprawl	23	15.0	a quarter's only face
+river-207	-923	512	1372	wall	sprawl	23	15.0	a quarter's only face
+river-23	-327	269	15152	town	riverbank	23	15.0	a quarter's only face
+river-34	-700	16	1485	wall	sprawl	23	15.0	a quarter's only face
+river-42	397	687	1236	wall	sprawl	23	15.0	a quarter's only face
+river-62	-143	546	3695	wall	sprawl	23	15.0	a quarter's only face
+flat-36	-452	-113	1	town	market	7	281.6	crumb of the cutter (LINE 4)
+relief-3000-10	-40	-755	15	town	craft	7	0.0	crumb of the cutter (LINE 4)
+relief-3000-18	-849	-63	3	town	sprawl	7	0.0	crumb of the cutter (LINE 4)
+relief-3000c-10	-40	-755	15	town	craft	7	0.0	crumb of the cutter (LINE 4)
+relief-60-37	-363	89	2	town	central	7	176.1	crumb of the cutter (LINE 4)
+relief-60c-37	-363	89	2	town	central	7	176.1	crumb of the cutter (LINE 4)

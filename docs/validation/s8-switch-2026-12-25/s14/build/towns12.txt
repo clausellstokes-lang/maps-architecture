@@ -1,0 +1,12 @@
+river 190
+river 207
+river 2
+river 6
+flat 3
+flat 6
+flat 12
+flat 2
+relief-60 5
+relief-60 8
+relief-3000 1
+relief-3000 6

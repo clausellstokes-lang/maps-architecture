@@ -1,0 +1,66 @@
+// Draft pins of round S14 (trial): the length stop, the cut across, the sweep, the land that is no block. Hand districts, bands [12, 20] m.
+import { STAGES, type LatticePoint } from '@plat/kernel';
+import { describe, expect, it } from 'vitest';
+import { cutCells, planCut } from '../../../src/infill/planner.js';
+import { AT_THE_SWITCH, type DistrictPlan, type PlanHow } from '../../../src/infill/plan/ladder.js';
+import { CTX, ring, streamsFor } from '../planner/faces.js';
+import { ARENA, fixture, GROUND, P, runFixture, type Fixture, type FixtureWay } from '../fabric/support.js';
+import { BANDS, drawing, exactEdge, planOf } from './support.js';
+
+import { appendFileSync } from 'node:fs';
+const say = (...a: unknown[]): void => appendFileSync('/home/user/maps-scratch/pins.txt', a.map(String).join(' ') + '\n');
+type Pt = readonly [number, number];
+const REAR = { tables: { interior: drawing('rearPlots') } };
+const NOW: Partial<PlanHow> = AT_THE_SWITCH;
+const street = (id: string, points: readonly Pt[], closed = false): FixtureWay => ({ id, cls: 'secondary', widthCm: 600, points: points.map(([x, y]) => P(x, y)), closed });
+/** One face: streets, and edges without a street. */
+const face = (streets: readonly (readonly Pt[])[], bare: readonly (readonly Pt[])[], seed: Pt, n = 7): Fixture =>
+  fixture(60_000, streets.map((s, i) => street(`way:s${String(i)}`, s, s.length > 2 && bare.length === 0 && streets.length === 1)), [{ seeds: [P(seed[0], seed[1])], prosperity: 0.3, density: 0.5 }], {
+    seed: n,
+    extraL1: (k) => {
+      bare.forEach((b, i) => {
+        const r = k.tx({ key: GROUND, level: 1, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: STAGES.S5 }, stage: STAGES.S5, rederivesFrom: STAGES.S5, workLimit: 100_000_000 }, (o) => k.geom.insertChain(o, b.map(([x, y]) => P(x, y)), [{ role: 'district_bound', entity: `district_bound:b${String(i)}` }], 'mandatory', {}) as never);
+        if (!r.ok) throw new Error(`${r.code} ${r.detail}`);
+      });
+    },
+  });
+const text = (p: DistrictPlan): string => JSON.stringify({ how: p.blockFaces.map((b) => b.how).join(), stops: p.report.stops.map((s) => s.outcome).join(), rungs: p.report.rungs.map((r) => `${r.rung}:${r.outcome}:${r.why ?? ''}:${r.place ?? ''}`).join(' '), ends: p.lanes.map((l) => l.on.spines ?? 0), lanes: p.lanes.map((l) => l.chain.map((q) => `${q.x},${q.y}`).join(' ')), res: p.report.residueAreaCm2, warn: p.report.warnings, remnants: p.report.remnants, further: p.counts.further, land: p.blockFaces.map((b) => b.land.length) });
+const areaOf = (r: readonly LatticePoint[]): number => Math.abs(r.reduce((s, q, i) => s + q.x * r[(i + 1) % r.length].y - r[(i + 1) % r.length].x * q.y, 0)) / 2;
+
+describe('trial', () => {
+  it('the stop', () => {
+    const rect = (w: number, h: number) => ({ rings: [ring([[0, 0], [w, 0], [w, h], [0, h]])] });
+    const out: string[] = [];
+    for (const w of [16_000, 16_001, 20_000]) for (const preset of [undefined, 'MFCG' as const]) { let b = 0; for (let s = 1; s <= 40; s += 1) { const r = planCut(rect(w, 2300), { ...CTX, ...(preset === undefined ? {} : { preset }) }, streamsFor(s)); b += r.ok && r.value.kind === 'block' ? 1 : 0; } out.push(`${String(w)} ${String(preset)} blocks ${String(b)} of 40`); }
+    say(out.join('\n'), cutCells().longCm, cutCells(undefined, 'MFCG').longCm);
+  });
+  const show = (name: string, f: () => Fixture): void => {
+    it(name, { timeout: 300_000 }, () => {
+      const p = planOf(f(), NOW, REAR);
+      say(name, text(p));
+      const a = planOf(f(), {}, REAR); const b = runFixture(f(), { ...ARENA, faults: { kerbRead: exactEdge }, tables: REAR.tables, districts: f().input.districts.map((d) => ({ ...d, bands: BANDS })) });
+      expect(a.report).toEqual(b.infill.report.districts[0]);
+      say(name, 'AS ARENA', text(a), areaOf(p.blockFaces[0]?.kerb ?? []));
+    });
+  };
+  show('sliver 300 x 11', () => face([[[0, 0], [30_000, 0], [30_000, 1100], [0, 1100]]], [], [15_000, 550]));
+  show('L arms 11 m', () => face([[[0, 0], [9000, 0], [9000, 1100], [1100, 1100], [1100, 9000], [0, 9000]]], [], [550, 550]));
+  it('search', { timeout: 300_000 }, () => {
+    for (let n = 1; n <= 30; n += 1) {
+      const mk = (): Fixture => face([[[0, 0], [30_000, 0], [30_000, 3000], [15_000, 3000]]], [[[15_000, 3000], [0, 3000], [0, 0]]], [15_000, 1500], n);
+      const off = planOf(mk(), { ...NOW, across: false }, REAR); const on = planOf(mk(), NOW, REAR);
+      say('HALF seed', n, 'off first', off.lanes[0].chain.map((q) => q.x + ',' + q.y).join(' '), '| on first', on.lanes[0].chain.map((q) => q.x + ',' + q.y).join(' '), '|', on.report.rungs.slice(0, 6).map((r) => r.rung + ':' + r.outcome + ':' + (r.why ?? '')).join(' '));
+    }
+  });
+  it('cutface same', { timeout: 300_000 }, () => {
+    const mk = (n: number): Fixture => face([[[0, 0], [15_900, 0], [15_900, 12_000], [0, 12_000]]], [], [5000, 5000], n);
+    for (let n = 1; n <= 5; n += 1) { const a = planOf(mk(n), NOW, REAR); const b = planOf(mk(n), { ...NOW, across: false, sweep: false }, REAR); say('SAME', n, JSON.stringify(a.report) === JSON.stringify(b.report), a.report.stops.map((x) => x.outcome).join()); }
+    const three = (c: number, small: number): Fixture => fixture(60_000, [street('way:s0', [
+      [0, 0], [15_000, 0], [15_000, 900], [15_800, 900], [15_800, 0], [15_800 + c, 0], [15_800 + c, 3100], [15_800, 3100], [15_800, 1400], [15_000, 1400], [15_000, 2300],
+      [0, 2300], [0, 1400], [-800, 1400], [-800, small], [-800 - small, small], [-800 - small, 0], [-800, 0], [-800, 900], [0, 900],
+    ], true)], [{ seeds: [P(1000, 1000)], prosperity: 0.3, density: 0.5 }]);
+    for (const [c, h] of [[3100, 2400], [3100, 1700], [3100, 1810], [5600, 1700]] as const) { const q = planOf(three(c, h), NOW, REAR); const o = planOf(three(c, h), { ...NOW, everyPart: false, noCrumb: false }, REAR);
+      say('THREE', c, h, JSON.stringify(q.counts.further), JSON.stringify(q.report.remnants), 'blocks', q.blockFaces.map((b) => Math.round(areaOf(b.kerb) / 1e4) + ':' + b.seeds.length + ':' + b.land.length).join(' '), 'stops', q.report.stops.map((x) => x.outcome).join(), 'lanes', q.lanes.length, 'ended', JSON.stringify(q.ended), '| off', JSON.stringify(o.counts.further), o.blockFaces.map((b) => Math.round(areaOf(b.kerb) / 1e4) + ':' + b.land.length).join(' '), 'lanes', o.lanes.length, 'main same', JSON.stringify(q.blocks[0]) === JSON.stringify(o.blocks[0])); }
+    const back = { tables: { interior: drawing('backLane') } }; const q = planOf(three(5600, 5600), NOW, back); say('BACK', JSON.stringify(q.counts.further), q.blocks.map((b) => b.interior).join(), q.lanes.length, JSON.stringify(q.ended), q.report.rungs.map((r) => r.rung + ':' + (r.why ?? r.outcome)).join(' '));
+  });
+});

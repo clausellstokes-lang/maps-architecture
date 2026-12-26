@@ -50,7 +50,7 @@ describe('S8 over two districts sharing an arterial', () => {
     });
   });
 
-  it('the stop test: each face’s cut.stop draw replays from its lineage, τ is the design’s, and the face stops exactly when its minor extent is below τ', { timeout: 120_000 }, () => {
+  it('the stop test: each face’s cut.stop draw replays from its lineage, τ is the design’s, and the face stops when its minor extent is below τ and it is not too long', { timeout: 120_000 }, () => {
     for (const rep of out.infill.report.districts) {
       const d = f.districts.find((x) => x.district.id === rep.district);
       const [eLo, eHi] = blockDepthRange(d!.bands!, undefined);
@@ -63,12 +63,13 @@ describe('S8 over two districts sharing an arterial', () => {
         expect(s.eLoCm).toBe(eLo * 100);
         expect(s.eHiCm).toBe(eHi * 100);
         expect(s.tauCm).toBe(stopThreshold(eLo * 100, eHi * 100, g));
-        expect(s.outcome).toBe(s.minorCm < s.tauCm ? 'block' : 'cut');
+        // Under its τ it is a block, or 'long' where its box is over `cut.stop.longM` (Q390).
+        expect(s.minorCm < s.tauCm ? ['block', 'long'] : ['cut']).toContain(s.outcome);
       }
-      // Rungs (b)–(d) run only on faces whose τ test passed; every face cut or stood after its stop test.
+      // Rungs (b)–(d) run only on faces the stop test sent to the ladder; every face cut or stood after its stop test.
       for (const r of rep.rungs) {
         if (r.rung !== 'b' && r.rung !== 'c' && r.rung !== 'd') continue;
-        expect(rep.stops.find((s) => s.face === r.face)?.outcome).toBe('cut');
+        expect(['cut', 'long']).toContain(rep.stops.find((s) => s.face === r.face)?.outcome);
       }
     }
   });

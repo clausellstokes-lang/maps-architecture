@@ -7,7 +7,7 @@
 import { CONCERNS, createRng, dmath, STAGES, streamKey, Stream } from '@plat/kernel';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { planCut, stopThreshold, type StopRecord } from '../../../src/infill/planner.js';
+import { cutCells, planCut, stopThreshold, type StopRecord } from '../../../src/infill/planner.js';
 import { asCut, CTX, FACES, ring, streamsFor } from './support.js';
 
 describe('τ = e_lo · (e_hi / e_lo)^g (§4.6 step 1)', () => {
@@ -104,6 +104,40 @@ describe('the stop test (§4.6 step 1)', () => {
         expect(r.value.minorCm).toBeCloseTo(3000, 6);
         expect(r.value.kind).toBe(r.value.minorCm < r.value.stop.tauCm ? 'block' : 'cut');
       }
+    }
+  });
+});
+
+describe('the longest a block may be (§4.6 step 1; Q390)', () => {
+  const blocks = (face: ReturnType<typeof rect>, preset?: 'MFCG'): number => {
+    let n = 0;
+    for (let seed = 1; seed <= 40; seed += 1) {
+      const r = planCut(face, { ...CTX, ...(preset === undefined ? {} : { preset }) }, streamsFor(seed));
+      if (r.ok && r.value.kind === 'block') n += 1;
+    }
+    return n;
+  };
+
+  it('23 m x 160 m is a block and one centimetre more is cut, at every draw; under a parity preset both are blocks', () => {
+    expect([cutCells().longCm, cutCells(undefined, 'MFCG').longCm]).toEqual([16_000, Infinity]);
+    expect([blocks(rect(16_000, 2300)), blocks(rect(16_001, 2300))]).toEqual([40, 0]);
+    expect([blocks(rect(16_000, 2300), 'MFCG'), blocks(rect(16_001, 2300), 'MFCG')]).toEqual([40, 40]);
+  });
+
+  it('along the face\'s own smallest box, whatever its turn', () => {
+    // 16 000 x 2 300 and 16 005 x 2 300 on the axes of a 3:4:5 triangle; the box on the grid's axes is under 160 m both times.
+    const turned = (w: number): ReturnType<typeof rect> => ({ rings: [ring([[0, 0], [(w * 4) / 5, (w * 3) / 5], [(w * 4) / 5 - 1380, (w * 3) / 5 + 1840], [-1380, 1840]])] });
+    expect([blocks(turned(16_000)), blocks(turned(16_005))]).toEqual([40, 0]);
+  });
+
+  it('takes no draw and moves none: a face over the length has the stop draw it had, and then the draws of any cut', () => {
+    for (let seed = 1; seed <= 10; seed += 1) {
+      const [at, over] = [planCut(rect(16_000, 2300), CTX, streamsFor(seed)), planCut(rect(16_001, 2300), CTX, streamsFor(seed))];
+      if (!at.ok || !over.ok) throw new Error('no plan');
+      expect(over.value.stop).toEqual(at.value.stop);
+      expect(over.value.minorCm).toBeLessThan(over.value.stop.tauCm);
+      expect(at.value.draws.map((d) => d.concern)).toEqual(['cut.stop']);
+      expect(over.value.draws.map((d) => d.concern).filter((c) => c !== 'cut.arc')).toEqual(['cut.stop', 'cut.t', 'cut.t']);
     }
   });
 });

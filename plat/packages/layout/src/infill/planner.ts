@@ -4,7 +4,9 @@
 // the width, continuation and recursion (steps 8–11) are M0-b-03's, which inserts what this plans.
 //
 //   1  stop test      obb(F); τ = e_lo · (e_hi / e_lo)^g by dmath.pow, g = bell4 on cut.stop (four uniforms, keyed by
-//                     the face's lineage, attempt 0, never retried); the face is a block when its minor extent < τ.
+//                     the face's lineage, attempt 0, never retried); the face is a block when its minor extent < τ and
+//                     its major extent ≤ cut.stop.longM (an option: off under a parity preset). A block's depth decides
+//                     whether its frontage rows fit; its length says how far one must walk round it.
 //                     The slope term turns the working major axis toward the contour (a switch: off without a slope,
 //                     under a parity preset, or at a slope ≤ 5 %); a ladder attempt k turns it by k × 36° (step 8 (a)).
 //   2  position       f = (c + b) / 2, b = mean3 on cut.t; on a holed face f = m + (1 − 2m) · b, m = min(0.45, e_lo / L).
@@ -186,6 +188,8 @@ export interface CutCells {
   readonly laneWidthCm: readonly [number, number];
   readonly ladderTurnCdeg: number;
   readonly maxFrames: number;
+  /** The longest a finished block may be along its box (`stop.longM`); Infinity when its option is switched off (a parity preset, §7.6). */
+  readonly longCm: number;
   /** The slope term's cells, or null when its option is switched off (a parity preset, §7.6). */
   readonly slope: { readonly threshold: number; readonly weightMax: number; readonly scale: number } | null;
 }
@@ -247,6 +251,7 @@ export function cutCells(table: Table = loadTable('cut'), preset?: PresetId): Cu
     laneWidthCm: [lane[0] * M_TO_CM, lane[1] * M_TO_CM],
     ladderTurnCdeg: num(table, 'ladder', 'turnCdeg', preset),
     maxFrames: num(table, 'ladder', 'maxFrames', preset),
+    longCm: optionOff(table, 'stop', 'longM', preset) ? Infinity : num(table, 'stop', 'longM', preset) * M_TO_CM,
     slope: slopeOff
       ? null
       : { threshold: num(table, 'slope', 'thresholdSlope', preset), weightMax: num(table, 'slope', 'weightMax', preset), scale },
@@ -1332,7 +1337,7 @@ export function planCut(face: KerbFace, ctx: PlanContext, streams: PlanStreams):
     stop = { uniforms: d.uniforms, g: d.g, tauCm: stopThreshold(eLo, eHi, d.g), draw: d.draw };
   }
   const base = { stop, minorCm, attempt };
-  if (minorCm < stop.tauCm) return ok({ kind: 'block', ...base, draws: draws.used });
+  if (minorCm < stop.tauCm && box.value.majorCm <= cells.longCm) return ok({ kind: 'block', ...base, draws: draws.used });
 
   const frame = frameOf(rings[0], box.value, attempt * cells.ladderTurnCdeg, ctx.slope, cells.slope);
   const sides = sidesOf(rings, cells.turnTolCdeg, ctx.cornerScaleCm ?? cornerScale(face), cells.tangentWindowCm);

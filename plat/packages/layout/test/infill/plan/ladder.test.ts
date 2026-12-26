@@ -14,7 +14,7 @@ import type { SpineRule } from '../../../src/infill/plan/refused.js';
 import type { Town } from '../../../src/infill/plan/town.js';
 import { starFixture } from '../fabric/star.js';
 import { ARENA, fixture, GROUND, needleWedge, P, runFixture, twoDistricts, type Fixture, type FixtureWay } from '../fabric/support.js';
-import { BANDS, drawing, exactEdge, lanePoints, PART_CM2, planOf } from './support.js';
+import { BANDS, drawing, exactEdge, joined, lanePoints, PART_CM2, planOf, ringArea } from './support.js';
 
 const SQUARE = 16_000;
 const ringOf = (points: readonly (readonly [number, number])[], widthCm = 600): FixtureWay => ({ id: 'way:ring', cls: 'secondary', widthCm, points: points.map(([x, y]) => P(x, y)), closed: true });
@@ -270,12 +270,9 @@ describe('the keys of the cutting tree (Q241)', () => {
 // ---- the parts of a face (line 6) ------------------------------------------------------------------------------------------------------
 
 describe('a face whose road edge stands in several parts (Q220)', () => {
-  const ALL = { byTree: true, allLand: true, settled: true };
-  /** Two fields joined by a passage 5 m wide between streets of 6 m: `a` × `b` on the left, `c` × `d` on the right (cm). */
-  const joined = (a: number, b: number, c: number, d: number): Fixture =>
-    fixture(60_000, [ringOf([[0, 0], [a, 0], [a, 900], [a + 800, 900], [a + 800, 0], [a + 800 + c, 0], [a + 800 + c, d], [a + 800, d], [a + 800, 1400], [a, 1400], [a, b], [0, b]])], [{ seeds: [P(1000, 1000)], prosperity: 0.3, density: 0.5 }]);
-  /** Twice the area of a ring by its corners. */
-  const areaOf = (r: readonly LatticePoint[]): number => Math.abs(r.reduce((s, q, i) => s + q.x * r[(i + 1) % r.length].y - r[(i + 1) % r.length].x * q.y, 0)) / 2;
+  /** Every part of a face in its turn: with `everyPart`, as S8 has it, a block of its own; without it an entry of its block. */
+  const LISTED = { byTree: true, allLand: true, settled: true };
+  const ALL = { ...LISTED, everyPart: true };
   /** All land recorded, each piece once: a block's own and its further parts. */
   const pieces = (p: DistrictPlan): { block: Id; kind: string; seed: LatticePoint; kerb: readonly LatticePoint[] }[] =>
     p.blockFaces.flatMap((b) => [{ block: b.block, kind: 'block', seed: b.seeds[0], kerb: b.kerb }, ...b.land.map((x) => ({ block: b.block, kind: x.kind as string, seed: x.seed, kerb: x.kerb }))]);
@@ -297,17 +294,22 @@ describe('a face whose road edge stands in several parts (Q220)', () => {
     const today = planOf(f, { byTree: true }, REAR);
     // The strip is the larger part of a child: today it is the block, and what is left of the field there is lost.
     expect(pieces(today).length).toBeLessThan(pieces(p).length);
-    expect(p.counts.further).toEqual({ stopped: 1, cut: 0, under: 0, blocks: 1 });
-    const land = pieces(p).filter((x) => x.kind === 'further');
-    expect(land.map((x) => areaOf(x.kerb) >= PART_CM2)).toEqual([true]);
+    expect(p.counts.further).toEqual({ stopped: 1, cut: 0, under: 0, blocks: 0 });
+    expect(pieces(p).every((x) => x.kind === 'block' && inside(x.kerb, x.seed))).toBe(true);
+    // Without `everyPart` the same pieces, that one in its block's list.
+    const listed = planOf(f, LISTED, REAR);
+    expect(listed.counts.further).toEqual({ stopped: 1, cut: 0, under: 0, blocks: 1 });
+    expect(pieces(listed).map((x) => x.kerb)).toEqual(pieces(p).map((x) => x.kerb));
+    const land = pieces(listed).filter((x) => x.kind === 'further');
+    expect(land.map((x) => ringArea(x.kerb) >= PART_CM2)).toEqual([true]);
     expect(land.every((x) => inside(x.kerb, x.seed))).toBe(true);
   });
 
   it('the largest stops: it is the block, whole and recorded once; the other is cut under the key of the face at index 7, and its pieces are blocks', { timeout: 300_000 }, () => {
-    const f = joined(20_000, 2300, 5600, 5600);
+    const f = joined(15_000, 2300, 5500, 5500);
     const p = planOf(f, ALL, REAR);
     const K = keyed(cellKey(f), 0);
-    const [strip, field] = [P(10_000, 1150), P(23_600, 2800)];
+    const [strip, field] = [P(7500, 1150), P(18_550, 2750)];
     expect(p.report.faces.slice(0, 2).map((x) => [x.face, x.outcome])).toEqual([[addressOf('face', K, GROUND), 'block'], [addressOf('face', keyed(K, 7), GROUND), 'cut']]);
     expect(p.lanes[0].id).toBe(addressOf('way', keyed(keyed(K, 7), 0), GROUND));
     expect(p.blockFaces[0].block).toBe(addressOf('block', K, GROUND));
@@ -327,31 +329,27 @@ describe('a face whose road edge stands in several parts (Q220)', () => {
     }
   });
 
-  it('a part under the bound is counted and not recorded; one that stops is an entry of its block, without an interior of its own', { timeout: 300_000 }, () => {
-    const small = planOf(joined(20_000, 2300, 2400, 2400), ALL, REAR);
+  it('without `everyPart`: a part under the bound is counted and not recorded; one that stops is an entry of its block, without an interior of its own', { timeout: 300_000 }, () => {
+    const small = planOf(joined(15_000, 2300, 2400, 2400), LISTED, REAR);
     expect(small.counts.further).toEqual({ stopped: 0, cut: 0, under: 1, blocks: 0 });
     expect(pieces(small)).toHaveLength(1);
     // 35 m: larger than the bound and, at this seed, under the depth drawn for its stop.
-    const f = joined(20_000, 2300, 3100, 3100);
-    const p = planOf(f, ALL, { tables: { interior: drawing('backLane') } });
+    const f = joined(15_000, 2300, 3100, 3100);
+    const p = planOf(f, LISTED, { tables: { interior: drawing('backLane') } });
     expect(p.counts.further).toMatchObject({ stopped: 1, blocks: 1 });
     expect(p.report.blocks).toBe(1);
     const further = pieces(p).filter((x) => x.kind === 'further');
     expect(further).toHaveLength(1);
-    expect(inside(further[0].kerb, P(22_300, 1550))).toBe(true);
+    expect(inside(further[0].kerb, P(17_300, 1550))).toBe(true);
     // Its turn draws a stop of its own and no interior: no spine lies in it.
     expect(p.report.stops.map((s) => s.outcome)).toEqual(['block', 'block']);
     expect(p.report.stops[1].lineage).toEqual(keyed(keyed(cellKey(f), 0), 7));
     expect(p.report.rungs.filter((r) => r.rung === 'deep')).toHaveLength(1);
-    expect(p.lanes.every((l) => l.on.cut.vertices.every((v) => p.town.net.x[v] <= 20_000))).toBe(true);
+    expect(p.lanes.every((l) => l.on.cut.vertices.every((v) => p.town.net.x[v] <= 15_000))).toBe(true);
     // Three parts on one face, one above the bound and one below it.
-    const three = fixture(60_000, [ringOf([
-      [0, 0], [20_000, 0], [20_000, 900], [20_800, 900], [20_800, 0], [23_900, 0], [23_900, 3100], [20_800, 3100], [20_800, 1400], [20_000, 1400], [20_000, 2300],
-      [0, 2300], [0, 1400], [-800, 1400], [-800, 2400], [-3200, 2400], [-3200, 0], [-800, 0], [-800, 900], [0, 900],
-    ])], [{ seeds: [P(1000, 1000)], prosperity: 0.3, density: 0.5 }]);
-    const q = planOf(three, ALL, REAR);
+    const q = planOf(joined(15_000, 2300, 3100, 3100, 2400), LISTED, REAR);
     expect(q.counts.further).toEqual({ stopped: 1, cut: 0, under: 1, blocks: 1 });
-    expect(heldOnce(q, [P(10_000, 1150), P(22_300, 1550), P(-2000, 1200)])).toEqual([1, 1, 0]);
+    expect(heldOnce(q, [P(7500, 1150), P(17_300, 1550), P(-2000, 1200)])).toEqual([1, 1, 0]);
   });
 
   it('every face is written down as it ended: its block, a spine\'s two halves theirs, or no land of its own; once unless a further part was cut (round S12, line 2)', { timeout: 300_000 }, () => {
@@ -360,7 +358,12 @@ describe('a face whose road edge stands in several parts (Q220)', () => {
       p.blockFaces.flatMap((b, i) => [...b.seeds, ...b.land.map((x) => x.seed)].map((q): [number, number] => [faceWith(p.town, PARTS, q, -1), i]));
     const once = (p: DistrictPlan): void => {
       expect(p.ended.map((x) => x.face).sort((a, b) => a - b)).toEqual([...p.town.net.faces.keys()]);
-      for (const [face, block] of holders(p)) expect(p.ended).toContainEqual({ face, block });
+      // A face with a further part holds that part's block too, and is written down as the block it was planned on.
+      const held = holders(p);
+      for (const { face, block } of p.ended) if (block >= 0) expect(held).toContainEqual([face, block]);
+      for (const [face] of held) expect(p.ended.find((x) => x.face === face)?.block).toBeGreaterThanOrEqual(0);
+      const beside = new Set(held.filter(([face, block]) => !p.ended.some((x) => x.face === face && x.block === block)).map(([, block]) => block));
+      expect(beside.size).toBe(p.counts.further.stopped);
     };
     // Back lanes: each half of a split block is that block.
     const g = twoDistricts();
@@ -371,18 +374,18 @@ describe('a face whose road edge stands in several parts (Q220)', () => {
     expect(lanes.ended.filter((x) => x.block === split)).toHaveLength(2);
     // A further part that goes with a child, and one that stops: each face once.
     once(planOf(joined(15_000, 2300, 5600, 5600), ALL, REAR));
-    const stops = planOf(joined(20_000, 2300, 3100, 3100), ALL, { tables: { interior: drawing('backLane') } });
+    const stops = planOf(joined(15_000, 2300, 3100, 3100), ALL, { tables: { interior: drawing('backLane') } });
     expect(stops.counts.further).toMatchObject({ stopped: 1, cut: 0 });
     once(stops);
     // The strip stops and the field beside it is cut: the face ends as the strip's, and is taken up again.
-    const cut = planOf(joined(20_000, 2300, 5600, 5600), ALL, REAR);
+    const cut = planOf(joined(15_000, 2300, 5500, 5500), ALL, REAR);
     expect(cut.counts.further.cut).toBe(1);
     expect(cut.ended[0]).toEqual({ face: 0, block: 0 });
     expect(new Set(cut.ended.map((x) => x.face))).toEqual(new Set(cut.town.net.faces.keys()));
     expect(cut.ended.filter((x) => x.face === 0).length).toBeGreaterThan(1);
     expect(faceUnanswered(cut)).toBeNull();
     // A child face of that cut whose land is all recorded has none of its own.
-    const wide = planOf(joined(20_000, 2300, 9000, 9000), ALL, REAR);
+    const wide = planOf(joined(15_000, 2300, 3600, 3600, undefined, 3), ALL, REAR);
     expect(wide.ended.filter((x) => x.block === -1).length).toBeGreaterThan(0);
     expect(faceUnanswered(wide)).toBeNull();
   });
@@ -397,15 +400,16 @@ describe('a face whose road edge stands in several parts (Q220)', () => {
 
     // In the ladder: the road edge of the face is handed in, its largest part reaching below the other one, so that a cut
     // of that one runs across it to the street.
-    const f = fixture(60_000, [ringOf([[0, 0], [50_000, 0], [50_000, 10_000], [0, 10_000]], 2400)], [{ seeds: [P(5000, 2000)], prosperity: 0.3, density: 0.5 }]);
-    const block = [P(300, 100), P(49_700, 100), P(49_700, 1800), P(300, 1800)];
-    const other = [P(300, 1900), P(9000, 1900), P(9000, 9700), P(300, 9700)];
+    const f = fixture(60_000, [ringOf([[0, 0], [16_000, 0], [16_000, 7000], [0, 7000]], 2400)], [{ seeds: [P(5000, 2000)], prosperity: 0.3, density: 0.5 }]);
+    const block = [P(300, 100), P(15_700, 100), P(15_700, 1800), P(300, 1800)];
+    const other = [P(300, 1900), P(4700, 1900), P(4700, 6900), P(300, 6900)];
     const edges: PlanParts = { ...PARTS, exactRegionOfRecord: (r) => (r.rings[0].length === 4 ? ok([block, other]) : PARTS.exactRegionOfRecord(r)) };
     const p = planOf(f, ALL, REAR, 0, edges);
     expect(p.report.stops.map((x) => x.outcome)).toEqual(['block', 'cut']);
     expect(p.report.rungs.filter((r) => r.why === 'part').length).toBeGreaterThan(0);
     expect(p.lanes).toEqual([]);
-    expect(p.blockFaces.map((x) => [x.kerb, x.land.map((y) => y.kerb)])).toEqual([[block, [other]]]);
+    expect(p.blockFaces.map((x) => [x.kerb, x.land])).toEqual([[block, []], [other, []]]);
+    expect(planOf(f, LISTED, REAR, 0, edges).blockFaces.map((x) => [x.kerb, x.land.map((y) => y.kerb)])).toEqual([[block, [other]]]);
   });
 });
 

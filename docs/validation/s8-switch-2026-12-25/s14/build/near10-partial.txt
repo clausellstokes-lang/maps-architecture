@@ -1,0 +1,71 @@
+near.sh at PLAT_FUZZ_RUNS=10, PLAT_FUZZ_SEED=20261226; stopped by the pause after 10 chunks (07:51 to 07:55Z, 2026-12-26)
+chunk-000.json passed 53 failed 0
+   packages/layout/test/fields/blur.test.ts passed 
+   packages/layout/test/fields/city.test.ts passed 
+   packages/layout/test/fields/cuts.test.ts passed 
+   packages/layout/test/fields/edt.test.ts passed 
+   packages/layout/test/fields/pass1.test.ts passed 
+   packages/layout/test/fields/relief.test.ts passed 
+chunk-001.json passed 57 failed 0
+   packages/layout/test/fields/sources.test.ts passed 
+   packages/layout/test/fields/work.test.ts passed 
+   packages/layout/test/infill/bands/blockDepthRange.test.ts passed 
+   packages/layout/test/infill/bands/granularityBands.test.ts passed 
+   packages/layout/test/infill/bands/properties.test.ts passed 
+   packages/layout/test/infill/bands/shipped.test.ts passed 
+chunk-002.json passed 32 failed 0
+   packages/layout/test/infill/fabric/batchDoor.test.ts passed 
+   packages/layout/test/infill/fabric/cells.test.ts passed 
+   packages/layout/test/infill/fabric/continuation.test.ts passed 
+   packages/layout/test/infill/fabric/deep.test.ts passed 
+   packages/layout/test/infill/fabric/fwork.test.ts passed 
+   packages/layout/test/infill/fabric/holedStars.test.ts passed 
+chunk-003.json passed 64 failed 0
+   packages/layout/test/infill/fabric/holes.test.ts passed 
+   packages/layout/test/infill/fabric/ladder.test.ts passed 
+   packages/layout/test/infill/fabric/live-subset.test.ts passed 
+   packages/layout/test/infill/fabric/mint.test.ts passed 
+   packages/layout/test/infill/fabric/needle.test.ts passed 
+   packages/layout/test/infill/fabric/partSeeds.test.ts passed 
+chunk-004.json passed 65 failed 0
+   packages/layout/test/infill/fabric/portals.test.ts passed 
+   packages/layout/test/infill/fabric/registry.test.ts passed 
+   packages/layout/test/infill/fabric/seamPortalsRow.test.ts passed 
+   packages/layout/test/infill/fabric/seedless.test.ts passed 
+   packages/layout/test/infill/fabric/seeds.test.ts passed 
+   packages/layout/test/infill/fabric/sharedVertex.test.ts passed 
+chunk-005.json passed 54 failed 0
+   packages/layout/test/infill/fabric/splitSeeds.test.ts passed 
+   packages/layout/test/infill/fabric/stage.test.ts passed 
+   packages/layout/test/infill/fabric/strips.test.ts passed 
+   packages/layout/test/infill/fabric/width.test.ts passed 
+   packages/layout/test/infill/plan/commit.test.ts passed 
+   packages/layout/test/infill/plan/fabric.test.ts passed 
+chunk-006.json passed 62 failed 1
+   packages/layout/test/infill/plan/ground.test.ts passed 
+   packages/layout/test/infill/plan/groups.test.ts passed 
+   packages/layout/test/infill/plan/judge.test.ts failed ["each judgement is its original to the bit the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test"]
+   packages/layout/test/infill/plan/ladder.test.ts passed 
+   packages/layout/test/infill/plan/long.test.ts passed 
+   packages/layout/test/infill/plan/refused.test.ts passed 
+chunk-007.json passed 74 failed 0
+   packages/layout/test/infill/plan/remnants.test.ts passed 
+   packages/layout/test/infill/plan/sweep.test.ts passed 
+   packages/layout/test/infill/plan/town.test.ts passed 
+   packages/layout/test/infill/plan/write.test.ts passed 
+   packages/layout/test/infill/planner/corner.test.ts passed 
+   packages/layout/test/infill/planner/determinism.test.ts passed 
+chunk-008.json passed 70 failed 0
+   packages/layout/test/infill/planner/ends.test.ts passed 
+   packages/layout/test/infill/planner/faceset.test.ts passed 
+   packages/layout/test/infill/planner/fillet.test.ts passed 
+   packages/layout/test/infill/planner/frame.test.ts passed 
+   packages/layout/test/infill/planner/holed.test.ts passed 
+   packages/layout/test/infill/planner/sides.test.ts passed 
+chunk-009.json passed 55 failed 0
+   packages/layout/test/infill/planner/start.test.ts passed 
+   packages/layout/test/infill/planner/tau.test.ts passed 
+   packages/layout/test/pipeline/base/door.test.ts passed 
+   packages/layout/test/pipeline/base/guard.test.ts passed 
+   packages/layout/test/pipeline/base/handed.test.ts passed 
+   packages/layout/test/pipeline/base/order.test.ts passed 

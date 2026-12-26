@@ -2,7 +2,7 @@
 // every block it committed has an OBB minor extent below the τ drawn for the face it came from, and every face the
 // ladder cut had one at or above its τ — replayed from the cut.stop draws (the face's stream key and its four uniforms
 // in the report) — on the M0 (b) synthetic face set (M0-k-01's generators: curved, round-joined, triangular, C-shaped and
-// holed faces) in the PR tier; rungs (b)–(d) run only on faces whose τ test passed. With F-CUT's per-face counts on the
+// holed faces) in the PR tier; rungs (b)–(d) run only on faces the stop test sent to the ladder. With F-CUT's per-face counts on the
 // same faces: the ladder ends in ≤ 6 kernel calls and the face count never decreases.
 import fc from 'fast-check';
 import { CONCERNS, createRng, entityKey, obb, STAGES, type LatticePoint } from '@plat/kernel';
@@ -89,8 +89,8 @@ describe('T34-1’s commit clause on the M0 (b) face set', () => {
           }
           blocks += 1;
         }
-        // Rungs (b)–(d) only on faces whose τ test passed.
-        for (const ru of rep.rungs) if (ru.rung === 'b' || ru.rung === 'c' || ru.rung === 'd') expect(byFace.get(ru.face)?.outcome).toBe('cut');
+        // Rungs (b)–(d) only on faces the stop test sent to the ladder: those at or above τ, and those only too long (Q390).
+        for (const ru of rep.rungs) if (ru.rung === 'b' || ru.rung === 'c' || ru.rung === 'd') expect(['cut', 'long']).toContain(byFace.get(ru.face)?.outcome);
         // F-CUT on these faces: ≤ 6 kernel calls per face's ladder; the face count never decreases.
         for (const fl of rep.faces) {
           expect(fl.kernelCalls).toBeLessThanOrEqual(6);

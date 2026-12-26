@@ -113,7 +113,7 @@ describe('rung (c) ends square on a boundary with no spine, so a concave face is
 });
 
 describe('the squared ends are rung (c)’s second pass above the substitution bound only (queue row Q65)', () => {
-  it('a face within (d)’s bound (x05/curved #47): (c)’s straight foot refused, the court of (d) as before, no squared end tried', { timeout: 300_000 }, () => {
+  it('a face within (d)’s bound (x05/curved #47): (c)’s straight foot refused, no squared end of the slide tried; the sweep cuts it in two blocks', { timeout: 300_000 }, () => {
     const s = seedFamily('x05/curved', 47);
     const [face] = fc.sample(arb.faceSet('curved', { scale: 'block' }), { seed: s | 0, numRuns: 1 });
     const c = districtCase(face.polygon, s >>> 0);
@@ -121,8 +121,12 @@ describe('the squared ends are rung (c)’s second pass above the substitution b
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     const rep = r.value.infill.report.districts[0];
-    expect(rep.faces.map((f) => f.outcome)).toEqual(['court']);
-    expect(rep.rungs.filter((x) => x.rung === 'c').map((x) => x.why)).toEqual(['kerb-arrival']);
-    expect(rep.rungs.at(-1)).toMatchObject({ rung: 'd', outcome: 'block' });
+    // One foot of the slide, and what follows it is the sweep (M0-b-03, round S14), whose cuts have a place: a court before it.
+    const tried = rep.rungs.filter((x) => x.rung === 'c');
+    expect(tried.filter((x) => x.place === undefined).map((x) => x.why)).toEqual(['kerb-arrival']);
+    expect(tried.at(-1)).toMatchObject({ outcome: 'cut' });
+    expect(tried.at(-1)?.place).toBeGreaterThan(0);
+    expect(rep.faces.map((f) => f.outcome)).toEqual(['cut', 'block', 'block']);
+    expect(rep.residueAreaCm2).toBe(0);
   });
 });

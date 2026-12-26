@@ -4,7 +4,8 @@
   "section": "§4.6",
   "rows": {
     "stop": {
-      "uniforms": {"value": 4, "unit": "count", "provenance": "ref:NG 1.2.2 per-face stop threshold (code), P1", "calibratable": false}
+      "uniforms": {"value": 4, "unit": "count", "provenance": "ref:NG 1.2.2 per-face stop threshold (code), P1", "calibratable": false},
+      "longM": {"value": 160, "unit": "m", "provenance": "own", "calibratable": false, "extension": {"over": "both", "mode": "option"}}
     },
     "t": {
       "uniforms": {"value": 3, "unit": "count", "provenance": "ref:NG 1.2.2 centroid-and-bell position (code), P2", "calibratable": false},

@@ -1,0 +1,25 @@
+// replay.mts <cap> <base jsonl or -> <out jsonl> : S8 alone on a captured input
+import { decodeArena, createKernel, stageText, STAGES } from '@plat/kernel'; import v8 from 'node:v8'; import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { runS8 } from '../../packages/layout/src/infill/stage.ts'; import { loadTable } from '@plat/tables';
+const KEY = { layer: 'ground', part: 0 } as const;
+const [cap, baseF, out] = process.argv.slice(2);
+for (const kv of (process.env.P ?? '').split(',')) { const [k, v] = kv.split('='); if (v !== undefined) (globalThis as any)['__' + k] = Number(v); }
+const c: any = v8.deserialize(readFileSync(cap));
+const p0: any = decodeArena(c.chunks.map((x: any) => ({ ref: [...x.ref], bytes: new Uint8Array(x.bytes) })), KEY, { index: { gridCellCm: 5000 } });
+if (!p0.ok) throw new Error(p0.detail); const p = p0.value;
+const ORD = ['S1', 'S3', 'S4', 'S5', 'S6', 'S8'];
+const kernel = createKernel(new Map([[p.key, p]]) as any, { env: { rankOf: (s: any) => ORD.indexOf(stageText(s)) } as any });
+const reg = loadTable('regimes'); const N = Number(process.env.REP ?? 1);
+const input: any = { ...c.rest, kernel, districts: c.districts.map((d: any) => { const { regimeName, ...o } = d; return { ...o, regime: reg.row(regimeName) }; }) };
+const bs = baseF !== '-' && existsSync(baseF) ? JSON.parse(readFileSync(baseF, 'utf8').split('\n')[0]) : {};
+const warn: any = {}; const t = performance.now(); const u = process.cpuUsage();
+const r: any = runS8(input, { report: { warning: (k: string, n = 1) => { warn[k] = (warn[k] ?? 0) + n; }, invariant: () => {} } } as any);
+const ms = performance.now() - t; const cpu = process.cpuUsage(u);
+if (!r.ok) { writeFileSync(out, JSON.stringify({ ...bs, s8: undefined, fail: r.code + ' ' + r.detail }) + '\n'); console.log('FAIL', r.code, r.detail); process.exit(0); }
+const q: any = p; const xy = (v: number) => [q.vertices.x[v], q.vertices.y[v]];
+const lineOf = (w: any) => { const z: any = kernel.resolve(w.spine, KEY); const h: number[] = (z.view === 'edges' ? z.runs : []).flat(); if (!h.length) return []; const vs = h.map((x) => q.halfEdges.origin[x]); vs.push(q.halfEdges.origin[h[h.length - 1] ^ 1]); return vs.map(xy); };
+const ends = (() => { let dead = 0; for (const j of r.value.infill.junctions) if (j.kind === 'end') dead += 1; return dead; })();
+const inf = r.value.infill;
+const s8 = { ms: Math.round(ms), cpu: Math.round((cpu.user + cpu.system) / 1000), warn, dead: ends, lanes: r.value.lanes.map(lineOf), lcls: r.value.lanes.map((w: any) => w.class), refused: inf.report.refused, vsrc: inf.report.districts.flatMap((d: any) => d.rungs.filter((x: any) => x.rung === 'commit').map((x: any) => x.why)), blocks: inf.blockFaces.map((b: any, i: number) => ({ id: b.block, how: b.how, int: r.value.blocks[i]?.interior, parts: b.seeds.length, seeds: b.seeds.map((z: any) => [z.x, z.y]), ...(b.land?.length ? { land: b.land.map((l: any) => ({ kind: l.kind, kerb: l.kerb.map((z: any) => [z.x, z.y]) })) } : {}), kerb: b.kerb.map((z: any) => [z.x, z.y]), face: b.stop?.face, minor: b.stop?.minorCm, tau: b.stop?.tauCm, more: (b.land ?? []).filter((x: any) => x.kind === 'further').map((x: any) => x.kerb.map((z: any) => [z.x, z.y])) })), dis: inf.report.districts.map((d: any) => ({ id: d.district, blocks: d.blocks, res: d.residueAreaCm2, built: d.builtAreaCm2, eLo: d.stops[0]?.eLoCm, eHi: d.stops[0]?.eHiCm, cut: d.workCut.length, work: d.work, limits: d.limits, warn: d.warnings, rem: d.remnants, rungs: d.rungs })) };
+writeFileSync(out, JSON.stringify({ ...bs, s8, failures: bs.failures ?? 0 }) + '\n');
+console.log(cap.split('/').pop(), 'ms', s8.ms, 'cpu', s8.cpu, 'blocks', s8.blocks.length, 'lanes', s8.lanes.length, 'dead', ends, 'refused', s8.refused.length, 'cutwork', s8.dis.reduce((a: number, d: any) => a + d.cut, 0), JSON.stringify(warn));
