@@ -3,11 +3,11 @@
 // stages are tested under a hand-built StageContext, never through @plat/layout's runner), the river tests' shared
 // trace inputs, and the readers and bars the tests use. The oracles stay the tests' own: `reachOf` states §3.2 (9)'s
 // reach, `D8_STEPS` the D8 table `drainPath` follows — never the package's `arenaReach` or `D8_DX`/`D8_DY`.
-import { createRng, entityKey, seedKey, STAGES, type Frame, type Hash128 } from '@plat/kernel';
-import type { HydroGrid, StageContext, Terrain, WaterBody } from '@plat/model';
+import { createRng, entityKey, seedKey, STAGES, streamFromKey, type Frame, type Hash128 } from '@plat/kernel';
+import type { Cm, HydroGrid, StageContext, Terrain, WaterBody } from '@plat/model';
 import { rungProfile, tableView, type BaseRung, type TableView } from '@plat/tables';
 import { expect } from 'vitest';
-import { flatTerrain, GROUND_KEY, hydroGridOver, siteFrame, terrainParams, TOWN_ROOT, type SiteEnv } from '../../src/terrain/index.js';
+import { buildTerrain, flatTerrain, GROUND_KEY, hydroGridOver, siteFrame, terrainParams, TOWN_ROOT, type SiteEnv, type SiteRequest } from '../../src/terrain/index.js';
 import {
   fieldOf,
   hydroParams,
@@ -104,6 +104,20 @@ export function terrainFrom(size: RiverBlueprint['size'], heightM: (x: number, y
     }
   }
   return t;
+}
+
+/** The 60 m relief fixture: S0's rolling class (amplitude 60 m). */
+export const RELIEF_60: SiteRequest = { relief: 'rolling' };
+/** The 3 000 m relief fixture: a hill-acropolis site, a 3 000 m hill under the town's centre on hilly ground. */
+export const RELIEF_3000: SiteRequest = { relief: 'hilly', primitives: [{ kind: 'hill', at: { x: 0 as Cm, y: 0 as Cm }, radiusM: 1200, heightM: 3000 }] };
+
+/** The terrain S1 (1) builds for `request` over the default frame at `rung`, its draws from `key`. */
+export function terrainOf(rung: BaseRung, request: SiteRequest, key: number): Terrain {
+  const f = siteFrame({}, rungProfile(rung), TABLES);
+  if (!f.ok) throw new Error(f.detail);
+  const r = buildTerrain({ id: 'terrain:relief', key: GROUND_KEY, frame: f.value, params: terrainParams(TABLES, rung), epoch: 0 }, request, streamFromKey([key, 0, 0, 0]));
+  if (!r.ok) throw new Error(r.detail);
+  return r.value;
 }
 
 /** A copy of a terrain's raster (to compare before and after a carve). */

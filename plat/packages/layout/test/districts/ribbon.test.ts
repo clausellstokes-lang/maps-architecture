@@ -92,6 +92,13 @@ describe('LINE 1: the perimeter round a ribbon is the ribbon’s own edge', () =
     expect(ring([sq[0], [12_000, 3000], [3000, 6000], ...sq])).toBe('E_INVARIANT');
   });
 
+  it('with no offset too the ring is clipped to the frame', () => {
+    const k = madeTown({ strips: [] }).k;
+    const frame = [P(0, 0), P(10_000, 0), P(10_000, 10_000), P(0, 10_000)];
+    const r = settlementPerimeterRung([P(2000, 2000), P(14_000, 2000), P(14_000, 8000), P(2000, 8000)], k, { offsetCm: 0, frame });
+    expect(r.ok && r.value).toEqual({ ring: [P(2000, 2000), P(10_000, 2000), P(10_000, 8000), P(2000, 8000)], rung: 'none' });
+  });
+
   it('the same boundary round no ribbon keeps the cell’s 50 m, whatever walls stand; `ribbon` false and an empty `loose` are nothing', () => {
     const t = made({ ...THREE, plain: true });
     for (const q of t.out.perimeter) expect(Math.abs(ringDist(t.boundary, q) - 5000)).toBeLessThanOrEqual(5);
@@ -198,6 +205,8 @@ describe('LINE 1: the perimeter round a ribbon is the ribbon’s own edge', () =
 });
 
 describe('LINE 2: the law counts the land inside the last wall', () => {
+  /** Nine gates along the lower wall. */
+  const NINE_GATES: readonly SeedFeature[] = Array.from({ length: 9 }, (_, i) => ({ id: `gate:${String(i)}`, kind: 'gate', anchor: { kind: 'point', at: P(i * 10_000 + 10_000, 0), touching: true, within: [P(0, 0), P(100_000, 0), P(100_000, 100_000), P(0, 100_000)], outside: [] } }));
   it('three strips: three districts beside N_d, N_d inside; the law, the band and every seed read off the 100 ha the wall holds', () => {
     const t = made(THREE);
     const s = sides(t);
@@ -228,6 +237,15 @@ describe('LINE 2: the law counts the land inside the last wall', () => {
     }
   });
 
+  it('beside a suburb of 90 ha a corner of 5 ha inside the wall, main roads round it, has a seed of its own: its floor is the law’s inside', () => {
+    const corner = { pts: [[0, 200], [250, 200], [250, 0]], class: 'primary' } as const;
+    const t = made({ strips: [{ side: 'E', at: 50, along: 900, out: 1000 }], lines: [...(lanes(900, 1000) ?? []), corner] });
+    // 4.55 ha is the floor of the 100 ha inside, 6.33 ha that of all the land.
+    expect([countLaw(100).bandHa[0] < 5, countLaw(190).bandHa[0] > 5]).toEqual([true, true]);
+    const own = t.out.grow.grown.filter((d) => { const c = centre(t, d.seed.face); return c.x < 25_000 && c.y < 20_000; });
+    expect(own.map((d) => d.seed.kind)).toEqual(['remainder']);
+  });
+
   it('of two walls the last one is read; the land between them is counted', () => {
     const t = made({ ...THREE, innerWall: true });
     expect([t.out.report.landHa, t.out.report.apart.length]).toEqual([100, 3]);
@@ -256,10 +274,15 @@ describe('LINE 2: the law counts the land inside the last wall', () => {
   });
 
   it('the wards’ limit is a third of the law’s number inside the wall, however much land lies outside', () => {
-    const gates: SeedFeature[] = Array.from({ length: 9 }, (_, i) => ({ id: `gate:${String(i)}`, kind: 'gate', anchor: { kind: 'point', at: P(i * 10_000 + 10_000, 0), touching: true, within: [P(0, 0), P(100_000, 0), P(100_000, 100_000), P(0, 100_000)], outside: [] } }));
-    const t = made({ strips: [{ side: 'E', at: 50, along: 900, out: 1000 }], lines: lanes(900, 1000) }, { features: gates });
+    const t = made({ strips: [{ side: 'E', at: 50, along: 900, out: 1000 }], lines: lanes(900, 1000) }, { features: NINE_GATES });
     expect(t.out.grow.grown.filter((d) => d.seed.kind === 'gate').length).toBe(3);
     expect(countLaw(190).n).toBeGreaterThanOrEqual(15);
+  });
+
+  it('what the wards’ limit drops and what stands outside the wall are named in the features’ order', () => {
+    const outside: SeedFeature = { id: 'bridge:0/end:0', kind: 'bridgehead', anchor: { kind: 'point', at: P(102_000, 25_000) } };
+    const t = made({ strips: [{ side: 'E', at: 50, along: 900, out: 1000 }], lines: lanes(900, 1000) }, { features: [...NINE_GATES, outside] });
+    expect(t.out.report.seedsDropped).toEqual([...[3, 4, 5, 6, 7, 8].map((i) => `gate:${String(i)}`), 'bridge:0/end:0']);
   });
 
   it('a row of plots 20 m deep behind the wall’s strip stands as a district of its own', () => {
@@ -326,6 +349,11 @@ describe('the districts beside N_d in the grower', () => {
     // the count step leaves them too, in a town whose last stage is no ribbon
     const open: Partial<GrowOptions> = { bandCm2: [0, 9 * HA] };
     expect(pairs(row([600, 100, 110], 0, 1, { ...open, alone: (i) => i > 0 }).r)).toEqual([]);
+    // each of the two alone, the wide one not: neither goes into it, nor does either take the other in
+    const { g } = row([600, 100, 110], 0, 1, open);
+    const two = new Set([65_000, 75_500].map((x) => g.faces.findIndex((f) => Math.abs(f.centroid.x - x) < 1)));
+    expect(two.has(-1)).toBe(false);
+    expect(pairs(row([600, 100, 110], 0, 1, { ...open, alone: (i) => two.has(i) }).r)).toEqual([]);
     expect(pairs(row([600, 100, 110], 0, 1, open).r)).toEqual([[1, 2]]);
   });
 });

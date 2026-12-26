@@ -46,6 +46,15 @@ export const CORE_SHARE = 0.25;
 export const ESTUARY_LENGTH_M = 400;
 export const ESTUARY_FACTOR = 2.5;
 
+/**
+ * The easing of a growth in the river's width (hardening round S6, Q281; refines C-0173 (7)): going upstream each bank
+ * gives up at most this share of the course gone, so a width that would step up at one vertex, where a larger arm of the
+ * ground's flow drains into the river's cell, grows over a stretch instead. An eighth: a doubling takes eight of the
+ * smaller half-widths, long enough that no bank shows a shoulder and short enough that a river keeps its law's width all
+ * but beside a growth. The easing works on full widths (two banks), which give up twice this share.
+ */
+export const BANK_EASE_SHARE = 0.125;
+
 /** One rung's hydrology and river cells (terrain.json) in the units the code reads. */
 export interface HydroParams {
   rung: BaseRung;
