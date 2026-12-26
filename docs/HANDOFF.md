@@ -20,6 +20,8 @@
 | HE | session_01FE9mEwpXMNsvKC6xBwG2ff | `wip/child-c04s20` | M0-c-04 S20, the joining round (five lines): its own fresh reader and binding, build, closing check (fable, NEXT 22) |
 | HF | session_01FE9mEuQ8bu2WbWzjbu7Scs | `wip/child-c04s14-check` | M0-c-04 S14's closing check (later walls that stop at a river), CHECKONLY, fable; base 74df7c3ae; NEXT 21; L-1560, C-0940 |
 | HG | session_01FE9mEuwz25npvW3HMtyd6T | `wip/child-c04s17` | M0-c-04 S17 (Q369 with Q361, Q300): roads side by side become one, every gate finds a way; trial on wip/s17-trial-base, then waits for the build's base; NEXT 24; L-1600, C-0960, notes from N-220 |
+| HH | session_01FE9mEskMTowCdM8EnHJjPK | `wip/child-a06s15` | M0-a-06 S15 (Q303, Q373), then M0-a-07 S6 (Q311, Q348): class 2, on my branch at 822fe7276; trial, own binding, build, fable check; NEXT 16 and 7; L-1640, C-0980 |
+| HI | session_01FE9mEwcTaTpfouAXSbmWCH | `wip/child-c03s8` | M0-c-03 S8 (Q301, Q308, Q324, Q347, Q362, N-s11-7): class 2, on J3 @ 1caf2109d; trial, own binding, build, fable check; NEXT 10; L-1680, C-1000 |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 

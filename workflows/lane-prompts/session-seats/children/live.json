@@ -949,6 +949,30 @@
     "build/M0-c-04-fix-s17",
     "check/M0-c-04-close-s17"
    ]
+  },
+  {
+   "letter": "HH",
+   "session": "session_01FE9mEskMTowCdM8EnHJjPK",
+   "branch": "wip/child-a06s15",
+   "created": "2026-12-26T01:41:34Z",
+   "round": "M0-a-06 S15 (Q303, Q373), then M0-a-07 S6 (Q311, Q348): class 2, on my branch at 822fe7276; trial, own binding, build, fable check; NEXT 16 and 7; L-1640, C-0980",
+   "lanes": [
+    "build/M0-a-06-fix-s15",
+    "check/M0-a-06-close-s15",
+    "build/M0-a-07-fix-s6",
+    "check/M0-a-07-close-s6"
+   ]
+  },
+  {
+   "letter": "HI",
+   "session": "session_01FE9mEwcTaTpfouAXSbmWCH",
+   "branch": "wip/child-c03s8",
+   "created": "2026-12-26T01:41:37Z",
+   "round": "M0-c-03 S8 (Q301, Q308, Q324, Q347, Q362, N-s11-7): class 2, on J3 @ 1caf2109d; trial, own binding, build, fable check; NEXT 10; L-1680, C-1000",
+   "lanes": [
+    "build/M0-c-03-fix-s8",
+    "check/M0-c-03-close-s8"
+   ]
   }
  ],
  "runs": [
