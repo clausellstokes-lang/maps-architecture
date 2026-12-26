@@ -1,0 +1,9 @@
+// made squares between two uneven rivers: is a crossing left long after an edge without a course was laid with its long crossings squared?
+import { layCourse } from '../../packages/layout/src/enceinte/course.ts'; import { DEG, made, point, slant, west } from '../../packages/layout/test/enceinte/courses.ts';
+const [from, to] = process.argv.slice(2).map(Number); let n7 = 0, no = 0, ok = 0;
+for (let seed = from; seed < to; seed++) { let s = seed * 7919 | 0; const R = () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const river = (x0: number, y0: number): any[] => { const w = 14 + 60 * R(), deg = 4 + 40 * R(), am = 25 * R(), la = 80 + 250 * R(), ph = 6.28 * R(), wa = 0.7 * R(), lb = 40 + 160 * R(); const c = Math.sin(deg * DEG), z = Math.cos(deg * DEG); const bank = (side: number) => Array.from({ length: 121 }, (_, i) => -1500 + 25 * i).map((t) => { const o = am * Math.sin((t / la) * 6.28 + ph); const h = (w / 2) * (1 + wa * Math.sin((t / lb) * 6.28)); return point(100 * (x0 + t * c + (o + side * h) * z), 100 * (y0 + t * z - (o + side * h) * c)); }); return [...bank(1), ...bank(-1).reverse()]; };
+  const h = 380 + 60 * R(); const waters = [{ body: 'w', ring: river(h + 20 * (R() - 0.5), 300 * (R() - 0.5)) }, { body: 'v', ring: river(-h + 20 * (R() - 0.5), 300 * (R() - 0.5)) }];
+  (globalThis as any).__R7 = undefined; let c: any; try { c = layCourse(made(h, 150, [slant(h, 200 * (R() - 0.5) + 150, 0), slant(h, -200, 20 * R())], { waters } as any)); } catch (e) { continue; }
+  if (c.why) no++; else ok++; const r7 = (globalThis as any).__R7; if (r7) { n7++; if (r7.some((q: any) => q[1] > 0 || q[2] > q[0])) console.log('HIT', seed, JSON.stringify(r7), JSON.stringify(c.held ?? c.why)); } }
+console.log(from, to, 'laid', ok, 'no course', no, 'second way', n7);

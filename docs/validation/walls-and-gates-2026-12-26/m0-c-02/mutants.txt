@@ -1,0 +1,55 @@
+First pass, on the sites of probes/pins.mts:
+none | green
+7 ha made 0.7 | green
+depth not asked | green
+the tenth left out | RED: wind 20
+older wall not asked | RED: coarse 20
+the river's width not granted | RED: coarse 20
+a point jumps the river | RED: wind 35, wind 60, wind 150, coarse 20
+the bank not in shores | RED: wind 35, wind 60, wind 150, coarse 20
+all or nothing | green
+the largest first | green
+a touch taken | RED: relief-60 1
+touch depth 0 | RED: relief-60 1
+only 0.5 | green
+only 0.67 | RED: ring 80, river-9-30x6-c1, river-21-30x6-c1, river-35-30x6-c1, river-43-30x6-c1, river-46-30x6-c1, relief-3000-20-c2
+0.67 first | RED: ring 80
+angle not asked | RED: river-43-30x6-c1, river-46-30x6-c1, relief-3000-37-c1
+end not asked | RED: river-21-30x6-c1, river-32-30x6-c1, river-35-30x6-c1
+passing not asked | green
+second laying whatever | green
+always closer | RED: ring 600
+frame asked | RED: border 6, border 25
+no rounding granted | RED: border 6, border 25
+no spare | RED: apart 0, apart 3, apart 5
+spare on both | RED: apart 0, apart 3, apart 5
+
+Second pass, with the sites of probes/pins2.mts:
+none | green
+7 ha made 0.7 | green
+depth not asked | RED: far 900 845 3000
+all or nothing | RED: far 600 600 700
+the largest first | green
+only 0.5 | RED: relief-3000-24-c2
+passing not asked | green
+second laying whatever | RED: relief-3000-24-c2
+
+By hand, on squares of 1 200 m (river 20 m wide, middle at x0 + am sin(2 pi y / la)), probes/w8.mts: 7 ha made 0.7 leaves two crossings on (500, 180, 900), none without it: RED; the largest first leaves the crossings at y 600.0 and 344.5 m on (600, 200, 700) for -355.5 and -4.5: RED.
+Still green: passing not asked.
+
+LINE 7 (two gates' distance, streets cut), probes/mut7.py on probes/sites7.mts and ten stored inputs; run on the form before the 60 cm of the graze:
+60 m made 20 | RED: two roads 40 m apart, two roads 56 m apart, two roads 64 m apart
+100 m in place of 60 | RED: two roads 55 -55, two roads -55 55, two roads 90 m apart, relief-3000-34-c1.json
+siting's own distance not granted | RED: two roads 40 m apart, two roads 56 m apart
+the earlier gives way | RED: two roads 55 -55, two roads -55 55, two roads 40 m apart, two roads 56 m apart, two roads 64 m apart, two roads 90 m apart, relief-3000-34-c1.json
+the earlier never | RED: two roads 40 m apart, two roads 56 m apart, two roads 64 m apart
+both at once | RED: two roads 55 -55, two roads -55 55, two roads 90 m apart, relief-3000-34-c1.json
+a cut street not asked | RED: street 4 m inside, street 6 m inside, street 8 m inside, relief-3000-10-c1.json, relief-3000-28-c2.json, relief-3000-37-c1.json, river-48-30x6-c1.json, river-64-30x6-c1.json
+the outer part asked too | RED: relief-3000-34-c1.json
+the edge's own crossing not excused | green
+more gates left allowed | RED: river-48-30x6-c1.json
+the own spacing alone | RED: river-48-30x6-c1.json, river-64-30x6-c1.json
+the first laying whatever | RED: two roads 40 m apart, two roads 56 m apart, two roads 64 m apart, river-64-30x6-c1.json
+one side of the gate alone | RED: two roads 55 -55, two roads -55 55, two roads 40 m apart, two roads 56 m apart, two roads 64 m apart, street 4 m inside, street 6 m inside, street 8 m inside, relief-3000-34-c1.json, relief-3000-10-c1.json, relief-3000-28-c2.json, relief-3000-37-c1.json, river-48-30x6-c1.json, river-64-30x6-c1.json
+the graze asked too | RED: relief-3000 37 first wall (moves 8.25 m)
+The green one was also tried on a made street that siting's edge crosses twice: green, for nothing holds there and the answer stands.

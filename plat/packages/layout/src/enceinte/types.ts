@@ -91,7 +91,7 @@ export interface CourseReport {
   readonly laid: boolean;
   /** Why it was not: the course's own word, the street or gate it lost, or the refusal's code and text. Null where laid. */
   readonly why: string | null;
-  /** The gates and crossings the course left as they were, or that turn outward (`layCourse`); empty where it gave no line. */
+  /** The gates and crossings the course left as they were, that turn outward, or whose fault no laying cured (`layCourse`); empty where it gave no line. */
   readonly held: readonly CourseHeld[];
   /** Places where a street crosses the course's line off every gate. */
   readonly furtherCrossings: number;

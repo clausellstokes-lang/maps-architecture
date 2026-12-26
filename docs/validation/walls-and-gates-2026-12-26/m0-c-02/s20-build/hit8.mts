@@ -1,0 +1,14 @@
+// LINE 8: slant.test.ts's winding river in the east, a river of uneven width (its own waves a bank, wider and narrower than the trial's) across the west side: is a crossing left long after the second way?
+import { layCourse } from '../../packages/layout/src/enceinte/course.ts'; import { crossWater, isLong } from '../../packages/layout/src/enceinte/water.ts'; import { DEG, made, point, slant, west } from '../../packages/layout/test/enceinte/courses.ts';
+const [from, to] = process.argv.slice(2).map(Number); let pre = 0, n7 = 0, no = 0, ok = 0, hits = 0; const t0 = Date.now();
+const c = Math.sin(-4 * DEG), z = Math.cos(-4 * DEG);
+const eb = (side: number) => Array.from({ length: 121 }, (_, i) => -1500 + 25 * i).map((t) => { const off = 35 * Math.sin((2 * Math.PI * t) / 500 + 120 * DEG) + side * 25; return point(100 * (385 + t * c + off * z), 100 * (t * z - off * c)); }); const E = [...eb(1), ...eb(-1).reverse()];
+for (let seed = from; seed < to; seed++) { let s = seed * 104729 | 0; const R = () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const w = 14 + 70 * R(), deg = 5 + 80 * R(), y0 = -300 + 500 * R(); const W = Array.from({ length: 6 }, R); const am = 0.95 * R(), len = 500 + 2000 * R();
+  const dx = Math.sin(deg * DEG), dy = Math.cos(deg * DEG); const N = 160; const bank = (side: number, a: number, l: number, ph: number) => Array.from({ length: N + 1 }, (_, i) => len / 2 - (len * i) / N).map((t) => { const o = side * (w / 2) * (1 + am * a * Math.sin((t / (15 + 200 * l)) * 6.28 + 6.28 * ph)); return point(100 * (-400 + t * dx + o * dy), 100 * (y0 + t * dy - o * dx)); });
+  const ring = [...bank(1, W[0], W[1], W[2]), ...bank(-1, W[3], W[4], W[5]).reverse()];
+  const st = R() < 0.5 ? [slant(400, 250, 0), west(400)] : [slant(400, 250, 0)];
+  const V: any = [{ body: 'v', ring }]; const alone: any = made(400, 150, st, { waters: V }); let f: any, a: any; try { f = crossWater(alone.edge, new Set(), V, alone.near, { ring: alone.edge, bandCm: 4000 }).crossings; if (f.length === 0 || f.some((x: any) => isLong(V, x))) continue; a = layCourse(alone); } catch { continue; } if (a.why || a.counts.layings.length <= 2) continue; pre++;
+  (globalThis as any).__R7 = undefined; let q: any; try { q = layCourse(made(400, 150, st, { waters: [{ body: 'w', ring: E }, { body: 'v', ring }] } as any)); } catch { continue; }
+  if (q.why) no++; else ok++; const r7 = (globalThis as any).__R7; if (r7) { n7++; if (r7.some((x: any) => x[1] > 0 || x[2] > x[0])) { hits++; console.log('HIT', seed, JSON.stringify({ w, deg, y0, W, am, len, st: st.length }), JSON.stringify(r7), JSON.stringify(q.held ?? q.why), q.crossings?.length); } } }
+console.log(from, to, 'laid', ok, 'no course', no, 'slid to long', pre, 'second way', n7, 'hits', hits, (Date.now() - t0) / 1000);

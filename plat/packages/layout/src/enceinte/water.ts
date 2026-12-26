@@ -48,7 +48,7 @@
 import { dmath, LATTICE, orient2d, type Kernel, type LatticePoint, type PlatKey, type Polygon } from '@plat/kernel';
 import { generatedLifecycle, type Id, type Lifecycle, type WaterSet } from '@plat/model';
 import { GROUND_KEY } from '@plat/site';
-import { area2, bandLimit, ccw, crossParams, d2, dist, distToRing, inside, lat, loopOf, openRing, pointOn, roundOf, sideDeparture, sideHolds, thereAndBack, TOUCH_CM } from './plane.js';
+import { area2, bandLimit, ccw, crossParams, d2, dist, distToRing, footOn, inside, lat, loopOf, openRing, pointOn, roundOf, sideDeparture, sideHolds, thereAndBack, TOUCH_CM } from './plane.js';
 import { quot } from '../siting/geom.js';
 import type { WaterGate, XY } from './types.js';
 import { WET_TOL_CM, wetSides, type WetSides } from './wet.js';
@@ -1035,6 +1035,93 @@ function keptOf(keep: ReadonlySet<string>, before: readonly WaterCrossing[], aft
     kept.add(m === undefined ? q : keyOf(m));
   }
   return kept;
+}
+
+/**
+ * The least land beyond a river that the wall goes over it for (J896, J898): so much (cm²), some of it so far from the river (cm). Our own numbers, both; so is the
+ * tenth: on a small frame siting gives a town of 6 ha both banks, and there a tenth of the walled land is enough.
+ */
+const FAR_LAND_CM2 = 7e8;
+const FAR_DEEP_CM = 10_000;
+const FAR_SHARE = 0.1;
+
+/** The boundary with its crossings, as `crossWater` gives them. */
+type Crossed = Pick<ReturnType<typeof crossWater>, 'ring' | 'crossings' | 'shores'>;
+
+/** A piece of land beyond a river that the boundary takes between crossing `from` and the next: its area (cm²), the way along the plaza's bank in its place, and the ring without it. */
+export interface FarPiece {
+  readonly from: number;
+  readonly cm2: number;
+  /** The longer of its two crossings (cm). */
+  readonly overCm: number;
+  /** The walk on the town's own bank, from the first crossing's entry to the second's exit. */
+  readonly bank: readonly LatticePoint[];
+  readonly ring: LatticePoint[];
+}
+
+/** Where p stands on the ring: its side and the share of it. */
+function sideOn(ring: readonly LatticePoint[], p: XY): { j: number; u: number; d2: number } {
+  let best = { j: 0, u: 0, d2: Infinity };
+  ring.forEach((a, j) => {
+    const f = footOn(p, a, ring[j + 1 === ring.length ? 0 : j + 1]);
+    if (f.d2 < best.d2) best = { j, u: f.t, d2: f.d2 };
+  });
+  return best;
+}
+
+/**
+ * The pieces of far bank too small for a wall (J898): between two crossings of one water face that follow each other the boundary goes over
+ * and comes back, and what it takes there is under `FAR_LAND_CM2` or nowhere `FAR_DEEP_CM` from the water, and under `FAR_SHARE` of the walled
+ * land. The least first. The land that holds `home` is never such a piece.
+ */
+export function smallPieces({ ring, crossings }: Crossed, waters: readonly WaterRing[], home: XY | null): FarPiece[] {
+  const n = crossings.length;
+  const whole = Math.abs(area2(ring)) * 0.5;
+  const out: FarPiece[] = [];
+  for (let i = 0; i < n && n >= 2; i += 1) {
+    const a = crossings[i];
+    const b = crossings[i + 1 === n ? 0 : i + 1];
+    const face = faceOf(waters, a);
+    if (a.body !== b.body || faceOf(waters, b) !== face || !a.chord || !b.chord) continue;
+    const [i0, i1] = [bankAt(ring, a.exit, a.entry, 1), bankAt(ring, b.entry, b.exit, -1)];
+    if (i0 < 0 || i1 < 0) continue;
+    const run = (from: number, to: number): LatticePoint[] => {
+      const pts = [ring[from]];
+      for (let k = from; k !== to; ) {
+        k = k + 1 === ring.length ? 0 : k + 1;
+        pts.push(ring[k]);
+      }
+      return pts;
+    };
+    const arc = (p: XY, q: XY): LatticePoint[] => {
+      const [s, t] = [sideOn(face.ring, p), sideOn(face.ring, q)];
+      return shoreArc(face.ring, s.j, s.u, t.j, t.u).vertices;
+    };
+    const piece = run(i0, i1);
+    const land = ccwLand([...piece, ...arc(b.entry, a.exit)]);
+    if (land === null || (home !== null && inside(land, home))) continue;
+    const cm2 = Math.abs(area2(land)) * 0.5;
+    const deep = (): boolean => piece.some((p, k) => k > 0 && sideDeparture(piece[k - 1], p, face.ring) >= FAR_DEEP_CM);
+    if (cm2 >= FAR_SHARE * whole || (cm2 >= FAR_LAND_CM2 && deep())) continue;
+    const bank = [a.entry, ...arc(a.entry, b.exit), b.exit].filter((p, k, l) => k === 0 || p.x !== l[k - 1].x || p.y !== l[k - 1].y);
+    // The rest of the ring runs from the second crossing's exit round to the first one's entry.
+    const next = i1 + 1 === ring.length ? 0 : i1 + 1;
+    const last = i0 === 0 ? ring.length - 1 : i0 - 1;
+    const rest = run(next, last);
+    out.push({ from: i, cm2, overCm: Math.max(dist(a.entry, a.exit), dist(b.entry, b.exit)), bank, ring: [...rest, ...bank.slice(1, -1)] });
+  }
+  return out.sort((p, q) => p.cm2 - q.cm2 || p.from - q.from);
+}
+
+/** The ring where it runs counter-clockwise, land inside it; null where it does not: a bay of the wall, no land beyond the river. */
+function ccwLand(ring: readonly LatticePoint[]): readonly LatticePoint[] | null {
+  return area2(ring) > 0 ? ring : null;
+}
+
+/** The boundary kept on the town's own bank in place of `piece`. */
+export function withoutPiece(made: Crossed, piece: FarPiece): Crossed {
+  const n = made.crossings.length;
+  return { ring: piece.ring, crossings: made.crossings.filter((_, i) => i !== piece.from && i !== (piece.from + 1) % n), shores: [...made.shores, [...piece.bank]] };
 }
 
 /** The water gate record of crossing `i` (C-0087): kind `water`, way null, its banks the two `gate_end` vertices. */

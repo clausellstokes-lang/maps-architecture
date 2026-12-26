@@ -1,0 +1,23 @@
+// Small river 4008: S3 refuses it. Which form, on which walls, bounded or not?
+import { appendFileSync, writeFileSync } from 'node:fs';
+import { it, vi } from 'vitest';
+import { FLAT_BLUEPRINT, RIVER_BLUEPRINT, run, createRegistry, registerBase, baseArena, s3Slice, type BaseBlueprint, type S3Slice, type Site } from '../../src/index.js';
+import { derived } from '../siting/support.js';
+void FLAT_BLUEPRINT; void run; void createRegistry; void registerBase; void baseArena;
+const plant = { off: false, why: '' };
+vi.mock('../../src/enceinte/course.js', async (o) => { const real = await o<typeof import('../../src/enceinte/course.js')>(); return { ...real, layCourse: (i: Parameters<typeof real.layCourse>[0]) => { const c = plant.off ? { why: 'few points' as const } : real.layCourse(i); plant.why = 'why' in c ? c.why : `line of ${String(c.line.length)}`; return c; } }; });
+const SMALL_RIVER: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 30 }, walledHa: 6 };
+const O = '/home/user/maps-scratch/batch/river-4008.txt';
+it('4008', { timeout: 600_000 }, () => {
+  writeFileSync(O, '');
+  for (const [name, bp] of [['drawn', SMALL_RIVER], ['before', { ...SMALL_RIVER, rings: { walls: 2, growth: 1.6 } } as BaseBlueprint]] as const) for (const off of [false, true]) {
+    plant.off = off; plant.why = '';
+    const registry = createRegistry(); registerBase(registry);
+    const product = registry.products.get('base'); if (product === undefined) throw new Error('x');
+    const out = run(registry, { ...bp, seed: 4008 as never }, { kind: 'all' }, { arenas: () => [baseArena(bp)] });
+    let site: Site | undefined;
+    const d = derived(bp, 4008, { site: (s) => { site = s; return s; } });
+    const s: S3Slice = s3Slice(site as unknown as Site);
+    appendFileSync(O, JSON.stringify({ name, course: off ? 'off' : plant.why, walls: s.site.land.stagesHa, bugs: out.report.bugs.map((b) => `${b.stage} ${b.cls} ${JSON.stringify(b).slice(0, 900)}`), d: d.bugs, gates: s.gates.map((g) => [g.ordinal, g.at]), n: s.n, plaza: s.plaza.ring, river: s.report.river, water: s.site.water.faces.map((f) => f.length), outline: s.levelSet.outline.length }) + '\n');
+  }
+});

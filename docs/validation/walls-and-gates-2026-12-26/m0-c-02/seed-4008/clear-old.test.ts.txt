@@ -1,0 +1,19 @@
+// The old towns of clear.test.ts, on the walls of before (two, grown 1.6 times) and on their own.
+import { appendFileSync, writeFileSync } from 'node:fs';
+import { it } from 'vitest';
+import { keepsClear } from '../../src/siting/levelset.js';
+import { insideRing, levelSet, RIVER_BLUEPRINT, s3Slice, selectNodes, type BaseBlueprint, type S3Slice } from '../../src/index.js';
+import { derived, smallSite, solvedField } from '../siting/support.js';
+const OUT = '/home/user/maps-scratch/batch/clear-old.tsv';
+const SMALL_RIVER: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 30 }, walledHa: 6 };
+const say = (n: string, walls: string, s: S3Slice): void => {
+  const own = levelSet(solvedField(s), s.threshold.t); const ring = s.plaza.ring;
+  const near = selectNodes(solvedField(s), -1, [ring]).selected;
+  appendFileSync(OUT, [n, walls, s.site.land.stagesHa[0].toFixed(2), [...near].filter((v, i) => v === 1 && own.selected[i] !== 1).length, own.contour.filter((p) => insideRing(ring, p, true)).length, own.outline.filter((p) => insideRing(ring, p, true)).length, keepsClear(own.outline, [ring]), s.bank === null ? 'free' : 'bank'].join('\t') + '\n');
+};
+it('old', { timeout: 600_000 }, () => {
+  writeFileSync(OUT, 'town\twalls\tfirst wall ha\tT lacks\tcontour in plaza\toutline in plaza\toutline clear\tbank\n');
+  const old = { walls: 2, growth: 1.6 } as const;
+  for (const seed of [81, 118, 19818, 324, 1484, 1603, 1635, 1785, 1902, 2126, 2402, 2466, 2689, 2931]) for (const rings of [old, undefined]) say(`flat ${String(seed)}`, rings ? 'before' : 'drawn', s3Slice(smallSite(seed, { frameAreaHa: 30, walledHa: 6, ...(rings ? { rings } : {}) })));
+  for (const seed of [1918289972, 1220771869, 2973157694]) for (const rings of [old, undefined]) { const d = derived(rings ? ({ ...SMALL_RIVER, rings } as BaseBlueprint) : SMALL_RIVER, seed); if (d.slice) say(`river ${String(seed)}`, rings ? 'before' : 'drawn', d.slice); }
+});

@@ -1,0 +1,19 @@
+// moved.mts <kind> <seed> <river width m> <pick 0..> [x,y] : S1 to S5 with the town's centre moved to a place near its river; prints refusals and each wall's course
+import { RIVER_BLUEPRINT, createRegistry, registerBase, run, baseArena, commitS3Slice, s3Slice, tablesWith, riverOf, baseSite, waterPlanOf } from './movedlib.ts';
+import { stageText } from '@plat/kernel'; import { writeFileSync } from 'node:fs';
+import { RELIEF_60, riverOn } from '../src/site/fixtures.ts'; import { distToRing, inside } from '../../packages/layout/src/enceinte/plane.ts';
+const [kind, seedT, widthT, pickT, at] = process.argv.slice(2); const seed = Number(seedT), width = Number(widthT), pick = Number(pickT);
+const bp: any = kind === 'river' ? RIVER_BLUEPRINT : riverOn(RELIEF_60); const tables = riverOf(width); const registry = createRegistry(); registerBase(registry); const product: any = registry.products.get('base');
+let centre: any = null; const log: string[] = [];
+const ok = (v: any): any => ({ ok: true, value: v, warnings: [] });
+const stages = product.stages.map((s: any) => { const id = stageText(s.id); if (id === 'S6' || id === 'S8') return { ...s, inputsOf: () => null };
+  const f = id !== 'S3' ? s.run : (input: any, ctx: any) => { const plan: any = waterPlanOf(ctx.kernel, input.water); if (!plan.ok) return plan; const site: any = baseSite(input.bp, input.terrain, plan.value, ctx); const fr = site.frameRing; const H = Math.max(...fr.map((q: any) => q.x)); const rings = plan.value.rivers?.map((r: any) => r.ring) ?? []; const wr = rings.length ? rings : [((ctx.kernel.view({ layer: 'ground', part: 0 }, 0) as any), [])]; let h = (seed * 7919 + pick * 104729) | 0; const rnd = () => { h = (h + 0x6d2b79f5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    if (at) { const [x, y] = at.split(',').map(Number); centre = { x, y }; } else { const all = (globalThis as any).__WR = faces(ctx, input.water); for (let t = 0; t < 4000 && !centre; t++) { const c = { x: Math.round((rnd() * 2 - 1) * H * 0.7), y: Math.round((rnd() * 2 - 1) * H * 0.7) }; const d = Math.min(...all.map((r: any) => distToRing(c, r))); if (Math.max(Math.abs(c.x), Math.abs(c.y)) > 0.3 * H && d > 6000 && d < 25000 && !all.some((r: any) => inside(r, c))) centre = c; } }
+    if (!centre) return { ok: false, code: 'E_INVARIANT', detail: 'no centre' };
+    const c: any = commitS3Slice(s3Slice({ ...site, centre }), ctx.kernel, { outerRing: 'present', water: input.water }); if (!c.ok) return c; const { slice, plaza, enceinte, gates } = c.value; return ok({ s3: { site: slice.site }, 's3.slice': slice, 's3.commit': c.value, reservations: [plaza], enceintes: [enceinte], gates: [...gates] }); };
+  return { ...s, run: (i: any, ctx: any) => { const o = f(i, ctx); if (!o.ok) log.push(`${id} ${o.code} ${String(o.detail).slice(0, 260)}`); return o; } }; });
+function faces(ctx: any, water: any): any[] { const out: any[] = []; for (const b of water.bodies) { const r = ctx.kernel.resolve(b.face, { layer: 'ground', part: 0 }); if (r.view === 'faces') for (const f of r.faces) out.push(ctx.kernel.view({ layer: 'ground', part: 0 }, 0).rings(f)[0]); } return out; }
+product.stages.splice(0, product.stages.length, ...stages);
+let out: any; try { out = run(registry, { ...bp, seed } as any, { kind: 'all' } as any, { arenas: () => [baseArena(bp, tables)], tables } as any); } catch (e) { log.push('THROWN ' + String((e as Error).stack).slice(0, 400)); }
+const g: any = out?.model?.data.get('s5.growth'); const c1: any = out?.model?.data.get('s3.commit');
+console.log(kind, seed, width, pick, JSON.stringify(centre), 'walls', JSON.stringify([c1?.traced?.report?.course, ...(g?.stages ?? []).slice(1).map((s: any) => s.trace?.traced?.report?.course)].map((q: any) => q && (q.laid ? 'laid' : q.why))), log.join(' | '));

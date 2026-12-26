@@ -1,0 +1,8 @@
+flat {'towns': 20, 'walls': 33}
+relief-3000 {'towns': 40, 'walls': 70, 'trace': 1, 'held:gate:missed': 3, 'further': 5, 'held:gate:outward': 2, 'loose': 1}
+relief-60 {'towns': 60, 'walls': 100, 'held:gate:outward': 6}
+relief-60c {'towns': 60, 'walls': 100, 'held:gate:outward': 4}
+river-30x6 {'towns': 62, 'walls': 104, 'held:gate:outward': 66, 'held:gate:missed': 9, 'held:water:outward': 8}
+river {'towns': 100, 'walls': 168, 'held:gate:outward': 4}
+('LOOSE', 'relief-3000-8', 1, [2233, -10987, -53755], 'longest side', 7618)
+('TRACE', 'relief-3000-12', 2, 'the street of gate 6 (way:1) does not cross the line at its own gate')

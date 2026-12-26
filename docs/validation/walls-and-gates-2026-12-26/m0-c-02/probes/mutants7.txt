@@ -1,0 +1,13 @@
+60 m made 20 | RED: two roads 40 m apart, two roads 56 m apart, two roads 64 m apart
+100 m in place of 60 | RED: two roads 55 -55, two roads -55 55, two roads 90 m apart, relief-3000-34-c1.json
+siting's own distance not granted | RED: two roads 40 m apart, two roads 56 m apart
+the earlier gives way | RED: two roads 55 -55, two roads -55 55, two roads 40 m apart, two roads 56 m apart, two roads 64 m apart, two roads 90 m apart, relief-3000-34-c1.json
+the earlier never | RED: two roads 40 m apart, two roads 56 m apart, two roads 64 m apart
+both at once | RED: two roads 55 -55, two roads -55 55, two roads 90 m apart, relief-3000-34-c1.json
+a cut street not asked | RED: street 4 m inside, street 6 m inside, street 8 m inside, relief-3000-10-c1.json, relief-3000-28-c2.json, relief-3000-37-c1.json, river-48-30x6-c1.json, river-64-30x6-c1.json
+the outer part asked too | RED: relief-3000-34-c1.json
+the edge's own crossing not excused | green
+more gates left allowed | RED: river-48-30x6-c1.json
+the own spacing alone | RED: river-48-30x6-c1.json, river-64-30x6-c1.json
+the first laying whatever | RED: two roads 40 m apart, two roads 56 m apart, two roads 64 m apart, river-64-30x6-c1.json
+one side of the gate alone | RED: two roads 55 -55, two roads -55 55, two roads 40 m apart, two roads 56 m apart, two roads 64 m apart, street 4 m inside, street 6 m inside, street 8 m inside, relief-3000-34-c1.json, relief-3000-10-c1.json, relief-3000-28-c2.json, relief-3000-37-c1.json, river-48-30x6-c1.json, river-64-30x6-c1.json

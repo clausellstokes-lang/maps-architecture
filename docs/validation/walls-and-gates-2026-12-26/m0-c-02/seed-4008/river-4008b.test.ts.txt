@@ -1,0 +1,19 @@
+// Small river 4008: the words of the refusal and the line's defect.
+import { writeFileSync } from 'node:fs';
+import { it, vi } from 'vitest';
+import { insideRing, RIVER_BLUEPRINT, type BaseBlueprint, type S3Slice } from '../../src/index.js';
+import { keepsClear } from '../../src/siting/levelset.js';
+import { ringDist } from '../enceinte/support.js';
+import { derived } from '../siting/support.js';
+const got: unknown[] = [];
+const seen: S3Slice[] = [];
+vi.mock('../../src/enceinte/commit.js', async (o) => { const real = await o<typeof import('../../src/enceinte/commit.js')>(); return { ...real, commitS3Slice: (...a: Parameters<typeof real.commitS3Slice>) => { seen.push(a[0]); const r = real.commitS3Slice(...a); got.push(r.ok ? 'ok' : `${r.code} ${r.detail}`); return r; } }; });
+vi.mock('../../src/enceinte/course.js', async (o) => { const real = await o<typeof import('../../src/enceinte/course.js')>(); return { ...real, layCourse: (i: Parameters<typeof real.layCourse>[0]) => { const c = real.layCourse(i); got.push('why' in c ? c.why : { line: c.line, gates: c.gates }); return c; } }; });
+vi.mock('../../src/enceinte/trace.js', async (o) => { const real = await o<typeof import('../../src/enceinte/trace.js')>(); return { ...real, traceBase: (...a: Parameters<typeof real.traceBase>) => { const r = real.traceBase(...a); got.push(r.ok ? 'trace ok' : `trace: ${r.code} ${r.detail}`); return r; } }; });
+const bp: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 30 }, walledHa: 6 };
+it('4008', { timeout: 600_000 }, () => {
+  derived(bp, 4008);
+  const s = seen[0];
+  const { plaza: { ring }, levelSet: l } = s;
+  writeFileSync('/home/user/maps-scratch/batch/river-4008b.txt', [...got, { gates: s.gates, unserved: s.report.unserved, rungs: s.report.gateRungs, report: s.report.river, plaza: ring },  { outline: l.outline, clear: keepsClear(l.outline, [ring]), dist: ring.map((q) => [q, ringDist(q, l.outline).toFixed(0), insideRing(l.outline, q)]), river: Math.min(...s.site.water.faces.flatMap((f) => l.outline.map((p) => ringDist(p, f)))), t1: s.threshold.landCm2 / 1e8, land: l.landCm2 / 1e8 }].map((x) => JSON.stringify(x)).join('\n') + '\n');
+});

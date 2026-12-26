@@ -1,0 +1,40 @@
+// The ponds of shore.test.ts: what the commit does with the gate's point, on its course and on the trace alone.
+import { appendFileSync, writeFileSync } from 'node:fs';
+import { it, vi } from 'vitest';
+import { commitOuterRing, commitS3Slice, insideRing, s3Slice, type Gate, type S3Slice, type Site } from '../../src/index.js';
+import { handBuildWater, kernelFor, ringDist, verticesWith } from '../enceinte/support.js';
+import { EVEN, P, smallSite as onLand } from '../siting/support.js';
+const plant = { off: false };
+vi.mock('../../src/enceinte/course.js', async (o) => { const real = await o<typeof import('../../src/enceinte/course.js')>(); return { ...real, layCourse: (i: Parameters<typeof real.layCourse>[0]) => (plant.off ? { why: 'few points' } : real.layCourse(i)) }; });
+type Ring = ReturnType<typeof P>[];
+const beside = (s: S3Slice, g: Gate, along: number, left: number): ReturnType<typeof P> => {
+  const [u, v] = g.edge.map((i) => s.lattice.points[i]); const l = Math.hypot(v.x - u.x, v.y - u.y); const [ex, ey] = [(v.x - u.x) / l, (v.y - u.y) / l];
+  return P(Math.round(g.at.x + along * ex - left * ey), Math.round(g.at.y + along * ey + left * ex)); };
+const pondBeside = (s: S3Slice, g: Gate, from: number, to: number, off: number): Ring => { const tip = Math.sign(off) * (Math.abs(off) + (to - from) * 0.4); const r = [beside(s, g, from, off), beside(s, g, to, off), beside(s, g, (from + to) / 2, tip)]; return off > 0 ? r : r.reverse(); };
+const small = (seed: number, faces: Ring[] = []): Site => onLand(seed, { tables: EVEN, water: { faces, decks: [] } });
+const O = '/home/user/maps-scratch/batch/pond-probe.tsv';
+const say = (...a: unknown[]): void => appendFileSync(O, a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join('\t') + '\n');
+const go = (name: string, dry: S3Slice, seed: number, ponds: Ring[]): void => {
+  const s = s3Slice(small(seed, ponds));
+  say(name, 'dry gates', dry.gates.map((g) => [g.ordinal, g.at]), 'wet', s.gates.map((g) => [g.ordinal, g.at, Math.min(...ponds.map((p) => ringDist(g.at, p))).toFixed(1)]), 'bank', s.bank === null, s.report.river ?? '');
+  for (const off of [true, false]) {
+    plant.off = off;
+    const { plat, k } = kernelFor(s.site); commitOuterRing(s.site, k);
+    const sets = ponds.map((f, i) => handBuildWater(k, f, `pond:${String(i + 1)}`));
+    const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodies: sets.flatMap((w) => w.bodies), bridges: [] } });
+    if (!r.ok) { say('  ', off ? 'trace' : 'course', r.code, r.detail); continue; }
+    say('  ', off ? 'trace' : 'course', r.value.traced.report.course, r.value.slice.gates.map((g) => [g.ordinal, verticesWith(plat, 'gate', `gate:${String(g.ordinal)}`), g.at, Math.min(...ponds.map((p) => ringDist(g.at, p))).toFixed(1), ponds.some((p) => insideRing(p, g.at, true))]));
+  }
+};
+it('ponds', { timeout: 600_000 }, () => {
+  writeFileSync(O, '');
+  const dry = s3Slice(small(16));
+  for (const [o, side] of [[0, 1], [1, 1], [2, 1], [1, -1]] as const) {
+    const g = dry.gates.find((q) => q.ordinal === o); if (g === undefined) { say('no gate', o); continue; }
+    const pond = [beside(dry, g, side * -500, 20), beside(dry, g, side * 300, 24), beside(dry, g, side * 500, 800), beside(dry, g, side * -400, 700)];
+    if (side === -1) pond.reverse();
+    go(`16 gate ${String(o)} side ${String(side)}`, dry, 16, [pond]);
+  }
+  const d = s3Slice(small(100));
+  go('100 all', d, 100, d.gates.map((g) => pondBeside(d, g, -500, 300, 20)));
+});

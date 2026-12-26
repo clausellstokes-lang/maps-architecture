@@ -1,0 +1,21 @@
+flat {'towns': 4, 'walls': 7, 'laid courses nudged': 7}
+relief-3000 {'towns': 23, 'walls': 40, 'further': 6, 'held:gate:far': 1, 'loose': 2, 'laid courses nudged': 40, 'trace': 1, 'held:gate:missed': 3, 'held:gate:outward': 2}
+relief-60 {'towns': 18, 'walls': 29, 'laid courses nudged': 29, 'nudge>1m': 1, 'held:gate:outward': 6}
+relief-60c {'towns': 16, 'walls': 27, 'held:gate:outward': 5, 'laid courses nudged': 28, 'nudge>5m': 1, 'nudge>1m': 3}
+river-30x6 {'towns': 26, 'walls': 50, 'laid courses nudged': 50, 'held:gate:outward': 51, 'held:water:outward': 2, 'nudge>5m': 5, 'nudge>1m': 3, 'held:gate:missed': 1}
+river {'towns': 12, 'walls': 20, 'held:gate:outward': 2, 'laid courses nudged': 20, 'nudge>5m': 1, 'nudge>1m': 2}
+('HELD', 'relief-3000-10', 1, {'at': 'gate', 'index': 4, 'why': 'far', 'turnCdeg': 2801})
+('HELD', 'relief-3000-12', 2, {'at': 'gate', 'index': 1, 'why': 'missed', 'turnCdeg': 2205})
+('HELD', 'relief-3000-12', 2, {'at': 'gate', 'index': 2, 'why': 'missed', 'turnCdeg': 2722})
+('HELD', 'relief-3000-37', 1, {'at': 'gate', 'index': 0, 'why': 'missed', 'turnCdeg': 1896})
+('HELD', 'river-46-30x6', 1, {'at': 'gate', 'index': 0, 'why': 'missed', 'turnCdeg': 6536})
+('LOOSE', 'relief-3000-10', 1, [1560, 8503, -75369], 'longest side', 7671)
+('LOOSE', 'relief-3000-8', 1, [2233, -10987, -53755], 'longest side', 7618)
+('NUDGE', 'relief-60c-1', [[6, 19, 20], [631, 6, 71]])
+('NUDGE', 'river-22-30x6', [[4, 1, 3279]])
+('NUDGE', 'river-23', [[5, 4, 35], [175, 21, 569]])
+('NUDGE', 'river-28-30x6', [[3475, 2, 3262], [1, 1, 17]])
+('NUDGE', 'river-43-30x6', [[2756, 924, 15], [2, 2, 1]])
+('NUDGE', 'river-46-30x6', [[2447, 2448, 2448], [2, 1, 2]])
+('NUDGE', 'river-6-30x6', [[6, 3202, 1], [2, 2, 3]])
+('TRACE', 'relief-3000-12', 2, 'the street of gate 6 (way:1) does not cross the line at its own gate')

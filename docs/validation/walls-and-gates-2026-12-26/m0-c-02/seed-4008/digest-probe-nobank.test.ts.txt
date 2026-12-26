@@ -1,0 +1,34 @@
+// Which of the recorded digests of shore.test.ts come back with the walls of before the switch of the rings (C-0770)?
+import { appendFileSync, writeFileSync } from 'node:fs';
+import { it, vi } from 'vitest';
+import { s3Slice, type Site, type SliceOptions } from '../../src/index.js';
+import { digestOf, P, smallSite as onLand } from '../siting/support.js';
+vi.mock('../../src/siting/bank.js', async (o) => ({ ...(await o<object>()), bankOf: () => ({ bank: null, later: null }) }));
+const river = (x0: number, width: number, deckY: number): Site['water'] => ({
+  faces: [[P(x0, -100_000), P(x0 + width, -100_000), P(x0 + width, 100_000), P(x0, 100_000)]],
+  decks: [{ id: 'bridge:0', a: P(x0, deckY), b: P(x0 + width, deckY) }],
+});
+const SMALL = { frameAreaHa: 30, walledHa: 6 };
+type F = Parameters<typeof onLand>[1];
+const R: { name: string; seed: number; f?: F; opts?: SliceOptions; digest: string }[] = [
+  ...([[1, 'b2cd2ddc70d495bc'], [2, '78dfdef8920b9122'], [3, '97686d730e85bdc0'], [7, '6d6cd00cbdede741'], [11, 'b631cdad7bd24b9a'], [13, 'a651ffe8689fda76']] as const).map(([seed, digest]) => ({ name: `small site ${String(seed)}`, seed, digest })),
+  { name: 'the capped site 4', seed: 4, f: { frameAreaHa: 100, walledHa: 220 }, opts: { requestedN: 3 }, digest: '0b28ded31dfdef20' },
+  ...([[81, '60379ac109874ee3'], [136, 'f0f7327047a72a89'], [1229, '5a349590a8550041'], [1484, '101c99c36e4dc1ec'], [1902, 'e981a536badba6d8'], [2402, '9be2a93cc15f7f0a'], [2466, '7dc82fe27869d207'], [2643, 'e3632e56582c3810'], [3529, '31a1a4ebde776efd'], [3716, 'e029ace8ee9b5fd7'], [19818, 'f2aa4347ddf84dbc']] as const).map(([seed, digest]) => ({ name: `small flat frame ${String(seed)}`, seed, f: SMALL, digest })),
+  { name: 'river site 3', seed: 3, f: { water: river(20_000, 2_000, 10_000) }, opts: { requestedN: 6 }, digest: 'a6eb73c62ed0a599' },
+  { name: 'river site 4', seed: 4, f: { water: river(25_000, 4_000, 5_000) }, opts: { requestedN: 3 }, digest: '5dc5b9edadfae135' },
+  { name: 'river site 21, deck at 0', seed: 21, f: { water: river(10_000, 4_000, 0) }, opts: { requestedN: 3 }, digest: '641b4f0c009f5ccb' },
+  { name: 'river site 21, deck at 200 m', seed: 21, f: { water: river(10_000, 4_000, 20_000) }, opts: { requestedN: 3 }, digest: '371b3d1b5b5a7202' },
+  { name: 'river site 25', seed: 25, f: { water: river(20_000, 4_000, 0) }, opts: { requestedN: 3 }, digest: 'a6d4d03056e902d5' },
+];
+it('digests', { timeout: 600_000 }, () => {
+  const out = '/home/user/maps-scratch/batch/digest-probe-nobank.tsv';
+  writeFileSync(out, 'site\trecorded\twith the walls of before (2 walls, growth 1.6, 0.12 outside)\tsame?\tnow\twalls now (ha)\tgates before\tgates now\tn before/now\tland t1 before/now ha\tbank now\n');
+  for (const { name, seed, f, opts, digest } of R) {
+    const a = s3Slice(onLand(seed, { ...f, rings: { walls: 2, growth: 1.6 } }), opts);
+    const site = onLand(seed, f);
+    const b = s3Slice(site, opts);
+    const g = (s: typeof a): string => s.gates.map((q) => `${String(q.ordinal)}:(${(q.at.x / 100).toFixed(1)},${(q.at.y / 100).toFixed(1)})`).join(' ');
+    const da = digestOf(a);
+    appendFileSync(out, [name, digest, da, da === digest, digestOf(b), site.land.stagesHa.map((h) => h.toFixed(2)).join('+'), g(a), g(b), `${String(a.n)}/${String(b.n)}`, `${(a.threshold.landCm2 / 1e8).toFixed(2)}/${(b.threshold.landCm2 / 1e8).toFixed(2)}`, b.bank === null ? 'none' : JSON.stringify(b.report.river).slice(0, 160)].join('\t') + '\n');
+  }
+});

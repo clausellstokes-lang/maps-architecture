@@ -1,0 +1,73 @@
+// Seeds of the small site that show what shore.test.ts asks: (A) the four ponds whose corner stands beside a gate, (C) the
+// ponds of `keepsSides`. Env FROM TO OUT, OLD=1 for the walls of before (two, grown 1.6 times).
+import { appendFileSync } from 'node:fs';
+import { it, vi } from 'vitest';
+import type { LatticePoint } from '@plat/kernel';
+import { commitOuterRing, commitS3Slice, insideRing, ringIsSimple, s3Slice, type Gate, type S3Slice, type Site } from '../../src/index.js';
+import { handBuildWater, kernelFor, ringDist, verticesWith } from '../enceinte/support.js';
+import { EVEN, P, smallSite as onLand } from '../siting/support.js';
+const plant = { off: false };
+vi.mock('../../src/enceinte/course.js', async (o) => { const real = await o<typeof import('../../src/enceinte/course.js')>(); return { ...real, layCourse: (i: Parameters<typeof real.layCourse>[0]) => (plant.off ? { why: 'few points' } : real.layCourse(i)) }; });
+// NOBANK=1: no water bounds the town, as before C-0800.
+vi.mock('../../src/siting/bank.js', async (o) => { const real = await o<typeof import('../../src/siting/bank.js')>(); return { ...real, bankOf: (...a: Parameters<typeof real.bankOf>) => (process.env.NOBANK === '1' ? { bank: null, later: null } : real.bankOf(...a)) }; });
+type Ring = LatticePoint[];
+const { FROM, TO, OUT } = process.env as Record<string, string>;
+const beside = (s: S3Slice, g: Gate, along: number, left: number): LatticePoint => {
+  const [u, v] = g.edge.map((i) => s.lattice.points[i]); const l = Math.hypot(v.x - u.x, v.y - u.y); const [ex, ey] = [(v.x - u.x) / l, (v.y - u.y) / l];
+  return P(Math.round(g.at.x + along * ex - left * ey), Math.round(g.at.y + along * ey + left * ex)); };
+const pondBeside = (s: S3Slice, g: Gate, from: number, to: number, off: number): Ring => { const tip = Math.sign(off) * (Math.abs(off) + (to - from) * 0.4); const r = [beside(s, g, from, off), beside(s, g, to, off), beside(s, g, (from + to) / 2, tip)]; return off > 0 ? r : r.reverse(); };
+const small = (seed: number, faces: Ring[] = []): Site => onLand(seed, { tables: EVEN, water: { faces, decks: [] }, ...(process.env.OLD === '1' ? { rings: { walls: 2, growth: 1.6 } } : {}) });
+const isClear = (p: LatticePoint, faces: readonly Ring[]): boolean => faces.every((f) => ringDist(p, f) > 27 && !insideRing(f, p, true));
+const swapped = (o: readonly LatticePoint[], a: LatticePoint, b: LatticePoint): LatticePoint[] => o.map((q) => (q.x === a.x && q.y === a.y ? b : q));
+const holdsAt = (s: S3Slice, g: Gate, p: LatticePoint): boolean => { const o = swapped(s.levelSet.outline, g.at, p); return ringIsSimple(o) && s.levelSet.contourEdges.every(([u, v]) => insideRing(o, s.lattice.points[u]) && !insideRing(o, s.lattice.points[v], true)); };
+function nearest(dry: S3Slice, g: Gate, faces: readonly Ring[], holds: (p: LatticePoint) => boolean = () => true): { cm: number; at: LatticePoint[] } {
+  const [a, b] = g.edge.map((i) => Math.hypot(g.at.x - dry.lattice.points[i].x, g.at.y - dry.lattice.points[i].y));
+  for (let cm = 1; cm < Math.max(a, b); cm += 1) { const at = [...(cm < a ? [beside(dry, g, -cm, 0)] : []), ...(cm < b ? [beside(dry, g, cm, 0)] : [])].filter((p) => isClear(p, faces) && holds(p)); if (at.length > 0) return { cm, at }; }
+  return { cm: -1, at: [] };
+}
+const J = (x: unknown): string => JSON.stringify(x);
+/** '' where the slice moved the one gate to a point of `want` and is else the dry one, and both forms of the wall commit; else what fails. */
+function fails(dry: S3Slice, seed: number, g: Gate, pond: Ring, want: LatticePoint[]): string {
+  const s = s3Slice(small(seed, [pond]));
+  const h = s.gates.find((q) => q.ordinal === g.ordinal);
+  if (h === undefined || !want.some((p) => J(p) === J(h.at))) return `gate at ${J(h?.at)}, bounded by ${J(s.bank?.rivers.length ?? 0)}: ${J(s.report.river?.rivers)}`;
+  if (J(s.routes) !== J(dry.routes) || J([...s.field.T]) !== J([...dry.field.T]) || J(s.levelSet.contour) !== J(dry.levelSet.contour) || J(s.levelSet.outline) !== J(swapped(dry.levelSet.outline, g.at, h.at))) return 'the slice moved';
+  for (const off of [true, false]) {
+    plant.off = off;
+    const { plat, k } = kernelFor(s.site); commitOuterRing(s.site, k);
+    const w = handBuildWater(k, pond, 'pond:1');
+    const r = commitS3Slice(s, k, { outerRing: 'present', water: w });
+    if (!r.ok) return `${off ? 'trace' : 'course'} ${r.code} ${r.detail.slice(0, 60)}`;
+    if (!off && r.value.traced.report.course?.laid !== true) return `course not laid: ${String(r.value.traced.report.course?.why)}`;
+    for (const q of (off ? s : r.value.slice).gates) if (J(verticesWith(plat, 'gate', `gate:${String(q.ordinal)}`)) !== J([q.at]) || !isClear(q.at, [pond])) return `${off ? 'trace' : 'course'} gate ${String(q.ordinal)} elsewhere`;
+  }
+  return '';
+}
+it('search', { timeout: 7_200_000 }, () => {
+  for (let seed = Number(FROM); seed <= Number(TO); seed += 1) {
+    const dry = s3Slice(small(seed));
+    const say = (...a: unknown[]): void => appendFileSync(OUT, [seed, dry.site.land.stagesHa[0], dry.gates.length, ...a].join('\t') + '\n');
+    for (const g of dry.gates) {
+      for (const side of [1, -1]) {
+        const pond = [beside(dry, g, side * -500, 20), beside(dry, g, side * 300, 24), beside(dry, g, side * 500, 800), beside(dry, g, side * -400, 700)];
+        if (side === -1) pond.reverse();
+        const want = nearest(dry, g, [pond]);
+        const u = dry.lattice.points[g.edge[0]];
+        const sign = want.at.length === 0 ? 0 : Math.sign(Math.hypot(want.at[0].x - u.x, want.at[0].y - u.y) - Math.hypot(g.at.x - u.x, g.at.y - u.y));
+        say('A', g.ordinal, side, want.at.length !== 1 || sign !== side ? 'no lone point that way' : fails(dry, seed, g, pond, want.at) || 'HOLDS');
+      }
+      const v = dry.lattice.points[g.edge[1]];
+      const c1 = pondBeside(dry, g, -300, 600, 20);
+      const keep = (p: LatticePoint): boolean => holdsAt(dry, g, p);
+      const [f1, w1] = [nearest(dry, g, [c1]), nearest(dry, g, [c1], keep)];
+      if (f1.at.length === 1 && !keep(f1.at[0])) say('C1', g.ordinal, f1.cm, w1.cm, w1.cm > 0 ? fails(dry, seed, g, c1, w1.at) || 'HOLDS' : 'none holds');
+      const c2 = pondBeside(dry, g, -300, Math.floor(Math.hypot(g.at.x - v.x, g.at.y - v.y)) - 17, 20);
+      const [f2, w2] = [nearest(dry, g, [c2]), nearest(dry, g, [c2], keep)];
+      if (f2.at.length === 1 && w2.at.length === 0) {
+        const s = s3Slice(small(seed, [c2]));
+        const h = s.gates.find((q) => q.ordinal === g.ordinal);
+        say('C2', g.ordinal, f2.cm, w2.cm, h !== undefined && s.gates.length === dry.gates.length && J(h.edge) !== J(g.edge) && s.gates.every((q) => isClear(q.at, [c2])) ? 'HOLDS' : `gates ${String(s.gates.length)}`);
+      }
+    }
+  }
+});

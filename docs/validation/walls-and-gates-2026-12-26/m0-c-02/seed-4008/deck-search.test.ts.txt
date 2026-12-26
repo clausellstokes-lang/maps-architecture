@@ -1,0 +1,32 @@
+// Small sites whose river (a band 40 m wide, x0 to x0 + 40 m) does not bound the town, a gate of theirs on a deck edge, its point
+// dry and 20 cm short of the west bank. Env: SEEDS (from:to), XS and YS (cm lists), N, OUT.
+import { appendFileSync } from 'node:fs';
+import { it } from 'vitest';
+import { insideRing, s3Slice, type S3Slice, type Site } from '../../src/index.js';
+import { crossingPoint } from '../../src/siting/levelset.js';
+import { EVEN, P, smallSite as onLand } from '../siting/support.js';
+const { SEEDS, XS, YS, N, OUT, W } = process.env as Record<string, string>;
+const wide = Number(W ?? 4000);
+const bandOf = (x0: number): ReturnType<typeof P>[] => [P(x0, -100_000), P(x0 + wide, -100_000), P(x0 + wide, 100_000), P(x0, 100_000)];
+const site = (seed: number, x0: number, y: number): Site => onLand(seed, { tables: EVEN, water: { faces: [bandOf(x0)], decks: [{ id: 'bridge:0', a: P(x0, y), b: P(x0 + wide, y) }] } });
+const [a, b] = SEEDS.split(':').map(Number);
+const cross = (s: S3Slice, i: number): { x: number; y: number } => crossingPoint(s.lattice.points, s.gates[i].edge[0], s.gates[i].edge[1], s.levelSet.rounded);
+it('search', { timeout: 7_200_000 }, () => {
+  for (let seed = a; seed <= b; seed += 1) for (const y of YS.split(',').map(Number)) for (const x of XS.split(',').map(Number)) {
+    let x0 = x;
+    for (let round = 0; round < 6; round += 1) {
+      const s = s3Slice(site(seed, x0, y), { requestedN: Number(N) });
+      const band = bandOf(x0);
+      const wetEnd = (k: number): boolean => insideRing(band, s.lattice.points[k], true);
+      const i = s.gates.findIndex((g) => (wetEnd(g.edge[0]) || wetEnd(g.edge[1])));
+      if (i === -1) { if (round > 0) appendFileSync(OUT, [seed, y, x0, 'lost', s.bank === null ? 'free' : 'bank'].join('\t') + '\n'); break; }
+      const c = cross(s, i);
+      const dry = !insideRing(band, c as never, true);
+      const west = c.x < x0 + wide / 2;
+      const next = west ? c.x + 20 : c.x - 20 - wide;
+      appendFileSync(OUT, [seed, y, x0, s.gates[i].ordinal, JSON.stringify(c), JSON.stringify(s.gates[i].at), dry ? 'dry' : 'wet', s.bank === null ? 'free' : 'bank', JSON.stringify(s.report.river?.rivers), s.site.land.stagesHa[0], next === x0 ? 'FIXED' : `to ${String(next)}`, `${wetEnd(s.gates[i].edge[0]) ? 'w' : 'd'}${wetEnd(s.gates[i].edge[1]) ? 'w' : 'd'}`].join('\t') + '\n');
+      if (next === x0 || !west) break;
+      x0 = next;
+    }
+  }
+});
