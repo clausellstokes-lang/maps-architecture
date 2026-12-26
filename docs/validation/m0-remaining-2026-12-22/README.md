@@ -1,5 +1,7 @@
 # What is left of M0, and who carries it (2026-12-22, ledger row J839)
 
+> **Since 2026-12-26 (J922) the finish line rules: `leftovers.md` beside this file says which rounds stay; what is on its list (among them M0-x-04 S5, both speed batches' rest and batches 4 and 5 of section 2) is not bound.**
+
 Made by two readers and one refuter over every open row of docs/M0-FIX-QUEUE.md (178 parts read, 185 after the refuter),
 the ledger's open points, the bound entries, the drafts and the children's branches. `map.json` holds every part with its
 owed work, its carrier, the carrier's state and the words that prove it. **Read this file before every binding: section 2

@@ -34,7 +34,7 @@ find /home/user/maps-scratch/waves/build-e04s10/near10 /home/user/maps-scratch/w
 Start the two loops (the snapshot: `while true; do WIP_BRANCH=<your branch> bash tools/wip_snapshot.sh; sleep 600; done`; the runs: `tools/session/push_runs.sh <name>`), both detached. Then the Workflow tool,
 scriptPath `/home/user/maps-architecture/workflows/34-session-fix.js`, args:
 ```
-{"id":"M0-e-04","briefs":"/home/user/maps-architecture/docs/validation/neighborhoods-2026-12-26/s10-state/prompts-e-04s10.json","maxRounds":3,"from":10,"next":11,
+{"id":"M0-e-04","briefs":"/home/user/maps-architecture/docs/validation/neighborhoods-2026-12-26/s10-state/prompts-e-04s10.json","maxRounds":2,"from":10,"next":11,
  "seats":{"build":{"model":"opus","effort":"high"},"fix":{"model":"opus","effort":"high"},"check":{"model":"fable","effort":"high"},"recheck":{"model":"opus","effort":"medium"}}}
 ```
 The build seat reads its CHECKPOINT lines in docs/lane-events.log and goes on: the rest of near10 (`W/build-e04s10/chain.sh`), growth and infill (`chain2.sh`, `pool.sh`), the drafts laid, the records, LANDED.

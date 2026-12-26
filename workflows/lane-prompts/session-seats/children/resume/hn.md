@@ -46,9 +46,9 @@ F11 = R/docs/validation/side-streets-2026-12-26, F12 = R/docs/validation/coarse-
 5. Render: folder /home/user/maps-scratch/session-fix with F12/launch/{specs.json,render.mjs,args.base.json,args.pre.json} as pattern, specs.json taken anew from $R/workflows/lane-prompts/session-fix-cloud/ after step 4, its "args" =
    the fitted args (`python3 $R/tools/machine_args.py args.pre.json --out args.fitted.json`), its "workflow" = $R/workflows/23-build-m0-waves.js; `node render.mjs specs.json briefs`. Lane keys must read
    build/M0-c-05-fix-s12 and check/M0-c-05-close-s12. The check's brief must name S11's lines too (F11/round-c05-s11.json): put it into `checkExtra`.
-6. `Workflow({scriptPath: "/home/user/maps-architecture/workflows/34-session-fix.js", args: {"id": "M0-c-05", "briefs": "/home/user/maps-scratch/session-fix/briefs/prompts-c-05s12.json", "maxRounds": 3, "from": 12, "next": 13,
+6. `Workflow({scriptPath: "/home/user/maps-architecture/workflows/34-session-fix.js", args: {"id": "M0-c-05", "briefs": "/home/user/maps-scratch/session-fix/briefs/prompts-c-05s12.json", "maxRounds": 2, "from": 12, "next": 13,
    "seats": {"build": {"model": "opus", "effort": "high"}, "fix": {"model": "opus", "effort": "high"}, "check": {"model": "fable", "effort": "high"}, "recheck": {"model": "opus", "effort": "medium"}}}})`
-   (build, then the one check over both legs). Watch the landing with the pattern `build/M0-c-05-fix-s12 (LANDED|BLOCKED)`, send the parent the hash, snapshot loop by F12/launch/snap_loop.sh, hand-back by launch-fresh.md step 7.
+   (build, then the one check over both legs). Watch the landing with the pattern `build/M0-c-05-fix-s12 (LANDED|BLOCKED)`, send the parent the hash, snapshot loop as point 3 of your prompt says, to wip/child-c05s11-b (do NOT start F12/launch/snap_loop.sh: it pushes over the old branch, the only copy of the paused work), hand-back by launch-fresh.md step 7.
 
 ## Known reds (base alike)
 S11's build: NEAR 303 green, 22 red (20 the base's, 2 testkit ones since taken); at 10 runs 1015 green, 69 red (67 the base's). Lists: F11/reds-*.txt. s5cd on an earlier form of S12's prototype: 24 red before, 25 after (locator.test.ts).

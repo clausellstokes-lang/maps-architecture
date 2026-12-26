@@ -8,7 +8,8 @@ The managing seat keeps workflows/lane-prompts/session-seats/children/live.json 
    "children": [{"letter": "CW", "session": "session_…", "branch": "wip/child-a06s8e", "created": "2026-11-09T20:40:04Z",
                  "lanes": ["build/M0-a-06-fix-s8", "check/M0-a-06-close-s8"]}]}
 A child is watched from its creation until the managing seat has landed (or re-launched) its round: an entry whose "state"
-starts with "landed" or "done" is skipped. An entry's own "silent_minutes" replaces the table's (a spec child that measures
+starts with "landed" or "done" is skipped, and so is one with `paused` (stopped at the pause of 2026-12-26 and not started again
+yet; tools/session/seat/started.py takes the key out). An entry's own "silent_minutes" replaces the table's (a spec child that measures
 for hours before its first draft).
 
 For each child the script fetches its branch and reads (a) the newest snapshot commit's time and (b) the newest line of
@@ -68,7 +69,7 @@ def main():
         table = json.loads(out)
     silent = int(table.get('silent_minutes', 90)) * 60
     terminal = int(table.get('terminal_minutes', 45)) * 60
-    kids = [k for k in table.get('children', []) if not str(k.get('state', '')).startswith(('landed', 'done', 'rests'))]
+    kids = [k for k in table.get('children', []) if not str(k.get('state', '')).startswith(('landed', 'done', 'rests')) and not k.get('paused')]
     alerts = []
     stamp = time.strftime('%Y-%m-%d %H:%MZ', time.gmtime(now))
     for k in kids:

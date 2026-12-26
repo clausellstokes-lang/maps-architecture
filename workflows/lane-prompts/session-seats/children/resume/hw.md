@@ -27,8 +27,10 @@ Order: `../launches/hw.md` with `../launch-spec.md`. Branch: wip/child-c03s13. F
 - The step G as ordered: build opus, check fable, NEXT 14 (15 is S15), ledger rows L-2240 on, choices C-1280 on; it runs when BOUND comes with the full hash.
 
 ## The next step
-Setup as tools/session/child-recipe.md steps 2 and 3 (Node 24.12.0, `pip install shapely matplotlib pillow`). Then, R = /home/user/maps-architecture, M = /home/user/maps-scratch, T = $R/tools/session/towns, S = $M/waves:
+Setup as tools/session/child-recipe.md steps 2 and 3 (Node 24.12.0, `pip install shapely matplotlib pillow`). Then, R = /home/user/maps-architecture, M = /home/user/maps-scratch, T = $R/tools/session/towns, S = $M/waves, F = $R/docs/validation/road-ends-2026-12-26:
 ```
+git -C $R fetch origin +refs/heads/wip/child-c03s13:refs/remotes/origin/wip/child-c03s13 +refs/heads/wip/chain-base-1:refs/remotes/origin/wip/chain-base-1 claude/youthful-rubin-nvkvm0
+git -C $R checkout -q -B main origin/wip/child-c03s13        # F, the patch and the raw lines stand on this branch alone
 mkdir -p $S; for n in cb cr; do git -C $R worktree add --detach $M/wt-$n bd6f6f764ac725f692a22eecea6288acb45c53a8; (cd $M/wt-$n/plat && corepack pnpm install --frozen-lockfile; mkdir -p bench/fr; cp $T/town.mts $R/tools/session/seat/cmp.ts bench/fr/); done
 git -C $M/wt-cr apply $F/prototype-chain-base.patch; tar xJf $F/raw/chain-base-147-towns.tar.xz -C $S      # F absolute; gives $S/cb
 echo 'flat 3' > $S/one.txt; bash $T/lay.sh $M/wt-cr $S/ct 1 $S/one.txt                                       # one town first
@@ -36,7 +38,7 @@ bash $T/lay.sh $M/wt-cr $S/ct 3 $F/towns102.txt; cp $F/cmpshort.py $F/strips.py 
 python3 $S/cmpshort.py $S/ct-compare.md; cd $S && python3 strips.py cb ct; then the same with towns198.txt on both trees (about 25 min a tree of 300)
 ```
 Then: near tests of both trees by `$R/tools/session/near.sh <plat> <out> 3 <files>` over packages/layout/test/{backbone,enceinte,growth/s5ab}, never on a tree that is being edited; figures-s13.json, `python3 $F/make-s13.py`; the refuter (step E); the pictures from the new count; the report to the managing seat. After BOUND, step G by `../launch-fresh.md`:
-`Workflow({scriptPath: "/home/user/maps-architecture/workflows/34-session-fix.js", args: {"id": "M0-c-03", "briefs": "<absolute path of prompts-c-03s13.json>", "maxRounds": 3, "from": 13, "next": 14, "seats": {"build": {"model": "opus", "effort": "high"}, "fix": {"model": "opus", "effort": "high"}, "check": {"model": "fable", "effort": "high"}, "recheck": {"model": "opus", "effort": "medium"}}}})`
+`Workflow({scriptPath: "/home/user/maps-architecture/workflows/34-session-fix.js", args: {"id": "M0-c-03", "briefs": "<absolute path of prompts-c-03s13.json>", "maxRounds": 2, "from": 13, "next": 14, "seats": {"build": {"model": "opus", "effort": "high"}, "fix": {"model": "opus", "effort": "high"}, "check": {"model": "fable", "effort": "high"}, "recheck": {"model": "opus", "effort": "medium"}}}})`
 
 ## Known leftovers of the third form, by cause
 Zigzag gates: 50 of 82 on the 3 000 m hills (often a fork about 75 m on), 24 in the frame of 30 ha (square and wall 30 m apart). Bridges: relief-60c 1 (gate 20 m from the bank, 54 degrees), river 11 (two roads part at the deck), river 59 (by the map's edge), river 9 30x6. For another round: S15.

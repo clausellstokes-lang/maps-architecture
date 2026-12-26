@@ -28,7 +28,7 @@ claude/youthful-rubin-nvkvm0. Never merge the snapshot commit; it is a whole wor
 Five lines in specs.json, rounds, id M0-c-04 from 25; source E/../after-s16/round-c04-s25.json (composed with compose_entry.py):
 A the four towns of S16's check and flat 8 (first the shared stretch HELD, then back to the first edge); the check's missing test;
 C S20's three tests; D checks-mend.diff and the floor of 0.1 ha; E the counts of both rounds.
-FOR THE MANAGING SESSION TO RULE before S25 starts (found by S23's build, in no line yet):
+RULED at the pause (J922; point 2 of your prompt; laid into the texts by patch-specs.py, step 3 below). As S23's build put them:
 1. LINE 3 can give far too much land outside the census: flat fixture, forced to two walls, 220 of 900 ha seed 1: 1.107; 90 ha seed 1:
    1.325; 60 ha: 1.073; relief-60 13 with its own growth 1.074. In two of them the later wall takes more than the whole town was to have.
    Proposed: into line A: the first edge is weighed also where two lines stand on a larger one, and no asking goes past the town's land.
@@ -44,11 +44,12 @@ FOR THE MANAGING SESSION TO RULE before S25 starts (found by S23's build, in no 
    Old scratch, only where a probe asks for it: `mkdir -p W && for t in E/run/*.tgz; do tar -xzf $t -C W; done`, with
    W=/home/user/maps-scratch/waves/build-M0-c-04-fix-s23; copy E/run/probe and E/run/chain there too. The mirrors are gone.
 2. S23: nothing to build. Take the plat/ paths of its LANDED line in docs/lane-events.log for the joins.
-3. S25: render as child-recipe.md step 4 (specs.json with that one round, args fitted to the machine), brief prompts-c-04s25.json, keys
+3. S25: first lay the rulings of the pause into the bound texts: `python3 /home/user/maps-scratch/resume/patch-specs.py HS` (the three points above are ruled: S25's opening, LINES A and D,
+   and the floor in S23's LINE 5; it prints 4 places). Then render as child-recipe.md step 4 (specs.json with that one round, args fitted to the machine), brief prompts-c-04s25.json, keys
    build/M0-c-04-fix-s25 and check/M0-c-04-close-s25; then
-   `Workflow({scriptPath: "/home/user/maps-architecture/workflows/34-session-fix.js", args: {"id": "M0-c-04", "briefs": "<abs path of prompts-c-04s25.json>", "buildOnly": true, "maxRounds": 3, "from": 25, "next": 26, "seats": SEATS}})`
+   `Workflow({scriptPath: "/home/user/maps-architecture/workflows/34-session-fix.js", args: {"id": "M0-c-04", "briefs": "<abs path of prompts-c-04s25.json>", "buildOnly": true, "maxRounds": 2, "from": 25, "next": 26, "seats": SEATS}})`
    SEATS = {"build": {"model": "opus", "effort": "high"}, "fix": {"model": "opus", "effort": "high"}, "check": {"model": "fable", "effort": "high"}, "recheck": {"model": "opus", "effort": "medium"}}
-4. The check over both: the same args without buildOnly, the round's entry with "fromDisk": true and the lines of S23 and S25 together.
+4. The check over both: the same args without buildOnly, the round's entry with "fromDisk": true and the lines of S23 and S25 together, as patch-specs.py left them (0.5 ha, not 0.1).
 
 ## Not to be repeated
 - test/{growth,pipeline,enceinte} at PLAT_FUZZ_RUNS=10, seed 779804154, on S23's tree at 0.5 ha: 1 263 pass, 59 red (E/run/three.tgz); 39

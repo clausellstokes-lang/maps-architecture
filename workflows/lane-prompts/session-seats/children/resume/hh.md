@@ -42,7 +42,7 @@ Mutants: 72, 65 dead; alive 64, 68, 83, 84, 87, 88, 91 (no input found, notes). 
    (recipe step 4) and append the texts that follow "THE MANAGING SEAT'S RULINGS OF 2026-12-26" in E's copy.
 5. Both loops (tools/wip_snapshot.sh every 10 min with WIP_BRANCH=<the new branch>; tools/session/push_runs.sh). Lane keys: build/M0-a-06-fix-s15, check/M0-a-06-close-s15.
    Workflow({scriptPath: "/home/user/maps-architecture/workflows/34-session-fix.js", args: {"id": "M0-a-06", "briefs":
-   "/home/user/maps-scratch/briefs/prompts-a-06s15.json", "maxRounds": 3, "from": 15, "next": 16, "seats": {"build": {"model": "opus", "effort": "high"},
+   "/home/user/maps-scratch/briefs/prompts-a-06s15.json", "maxRounds": 2, "from": 15, "next": 16, "seats": {"build": {"model": "opus", "effort": "high"},
    "fix": {"model": "opus", "effort": "high"}, "check": {"model": "fable", "effort": "high"}, "recheck": {"model": "opus", "effort": "medium"}}}})
    The build seat goes on at HANDOFF-2 "LEFT, in order"; its chain is `bash $W/build-M0-a-06-fix-s15-2/chain.sh` (resumable, about 130 min on 4 cores).
 6. At the end: hand-back with the full hash. The LANDED line names the M0-a-14 loan; the parent re-lands the records of M0-a-13 (warp.ts, its test) and M0-a-14.

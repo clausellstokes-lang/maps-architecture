@@ -4,7 +4,7 @@ How the seat's work is done, command by command, as it stands on 2026-12-26. Rea
 
 ## 1. Before you launch, bind or land: what comes first
 
-Class 1 before 2 before 3 (`docs/validation/m0-remaining-2026-12-22/weights-2026-12-23.md`; every new queue row names its class and why). `docs/validation/m0-remaining-2026-12-22/README.md` section 2 says what each coming order must hold beside its own text. An order's evidence is held against the lists of what must not be said.
+THE FINISH LINE FIRST (J922): `docs/validation/m0-remaining-2026-12-22/leftovers.md` says which rounds stay and what is on the list; nothing on the list is bound, and a new find of class 2 or 3 is a queue row with the words ON THE LIST. Within that, class 1 before 2 before 3 (`docs/validation/m0-remaining-2026-12-22/weights-2026-12-23.md`; every new queue row names its class and why). `docs/validation/m0-remaining-2026-12-22/README.md` section 2 says what each coming order must hold beside its own text. An order's evidence is held against the lists of what must not be said.
 
 ## 2. A round, from the order to the hand-back
 
@@ -20,11 +20,11 @@ Class 1 before 2 before 3 (`docs/validation/m0-remaining-2026-12-22/weights-2026
 4. **While it runs** you read messages with `ReadNotifications` at least every ten tool calls. A question is answered with a ruling, never with "as you like". You never message a workflow's seat; a changed order goes to the child's session, which stops its workflow and starts again.
 5. **The hand-back** names its commit. `git fetch origin '+refs/heads/wip/*:refs/remotes/origin/wip/*'` (snapshots rewrite the branches; a commit that is gone is still fetched by its full hash) and pin it at once: `git push origin <hash>:refs/heads/wip/<child>-done`. Read the verdict file yourself.
    `python3 tools/session/roundcount.py` counts the finished rounds by one rule; its figure is the one the owner is told.
-   A check that fails on a missing test alone: you lay the test (section 5). A failing line of source is always mended by a further round.
+   A check that fails on a missing test alone: you lay the test (section 5). A failing line of SOURCE is mended by a further round where it is of class 1, or where a bound line came out wrong as written: one try more (`"maxRounds": 2`), then it goes on the list. Any other find of a check goes on the list at once.
 
 ## 3. Go on from a branch (a child that is gone)
 
-`python3 again.py <letter> <your session id>` writes the whole `create_session` input for a child of the table (`<letter>-again.json`): its first order (the child's `launch` in live.json), its branch, its base, where it stood, its numbers. Read it, call `create_session` with its fields, then change `session`, `branch` (`<old>-b`) and `created` in the child's entry of live.json by hand and run both table scripts.
+`python3 again.py <letter> <your session id>` writes the whole `create_session` input for a child of the table (`<letter>-again.json`): its first order (the child's `launch` in live.json), its branch, its base, where it stood, its numbers. Read it, call `create_session` with its fields, then `python3 started.py <letter> <its session id>`: it sets `session`, `branch` (`<old>-b`) and `created` in live.json, takes `paused` out and runs both table scripts. Commit and push.
 
 **Where the child left a page of its own** (`workflows/lane-prompts/session-seats/children/resume/<letter>.md`, all children of the pause of 2026-12-26), the new session reads that page first: it names what is done, what need not be run again, its own set-up and the next step; the table's last column holds what was ruled after the page was written and rules over it. `takeresume.sh <letter>=<branch without wip/>` files a page from a child's branch. How a pause is ordered: one message to each child (stop at the next safe point, start nothing new, write the page with done / half done / next step / not to be repeated, save the runs, push, stop the loops, report hash and one sentence, a time limit), then the books.
 

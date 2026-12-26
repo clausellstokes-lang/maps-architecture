@@ -22,6 +22,8 @@ M0 builds: the town's limit, one bank, the quay strip, the reduced count, the br
 
 **M1-net-03, the item that gives growth its bridge proposals.** A road of a later stage may not cross a bounding river inside a walled stage; its proposals start outside the last wall.
 
+**Small towns (Q315, counted 2026-12-26 on `wip/whole-ahead-5`).** Not about walls, filed here with the other notes for M1. On a map of 900 ha with 58 ha walled every one of 24 flat and 8 river towns has side streets inside its walls, but unevenly: 11 of the 24 have none from the first stage, 8 have 14 to 22. With 30 ha walled 11 of 24 flat and 3 of 8 river towns have none at all inside the walls; before M0-c-01 S9's new edge 16 of 24 had one or two in the first stage. Cause not looked into: the reach of the street step against a small edge is the first thing to read, when M1 sets its small town.
+
 **M2b.**
 - A walled part on the far bank, in about one river town in four (19 of 73). It needs land for a stage on two banks (a second nucleus at the bridge's far end is the nearest thing the design has), a second ring, and end towers with a chain or a fortified bridge between the two.
 - The old river wall taken down and replaced by one farther out (Mirecourt, Ulm): the older wall's later life, M4 and M6.

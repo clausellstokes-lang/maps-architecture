@@ -9,18 +9,18 @@ It replaces "Then keep going for perfection" (J870) and "no finish line is drawn
 * **Finished as well: what is built already** and lacks only its last runs or its closing check, whatever its class. It stands in the trees; taking it out would cost more than checking it.
 * **Everything else goes on the list below.** No new round is opened for it, no child is started for it. A line that a running round has already built stays in; a line that turns out to be wrong as written gets ONE try more and then goes on the list.
 * **A closing check that finds a new fault** opens a further round only for class 1. A missing test is laid by the seat or noted; a class 2 find is a row of the queue with the words ON THE LIST (J922).
-* **The last check:** 300 whole towns S1 to S8 on the tree that holds every piece, with the fault sheet (`tools/session/towns/`), on seeds no round was tuned on; the 300 towns of `towns300.txt` beside them only where a figure jumps. A fault seen there on ordinary towns is repaired, and the towns that repair moves are read again; there is no second check of 300. The rest goes on the list, M0 goes on to its final runs and its record.
+* **The last check:** 300 whole towns S1 to S8 on the tree that holds every piece, with the fault sheet (`tools/session/towns/`), on seeds no round was tuned on (`towns-last.txt` there: the families of `towns300.txt` in the same shares, seeds from 5001 on; one of each family laid on `wip/whole-ahead-5` on 26 December, all with a map); the 300 towns of `towns300.txt` beside them only where a figure jumps. A fault seen there on ordinary towns is repaired, and the towns that repair moves are read again; there is no second check of 300. The rest goes on the list, M0 goes on to its final runs and its record.
 
 ## 2. The rounds that stay
 
 | round | why it stays | what is left of it |
 |---|---|---|
-| M0-a-05 S22 | an area can come out wrong (Q346); main waits for it | the check's last steps, landing, gate main9 |
+| M0-a-05 S22 | an area can come out wrong (Q346); main waits for it | two missing tests, which the seat lays itself, landing, gate main9 |
 | M0-a-05 S24 | half built; later phases lay thousands of lines a town | the rest of the build, check |
 | M0-a-06 S15 | built | last runs, check |
 | M0-a-09 S23 | built | its gates (80 of 93 parts), check |
 | M0-a-09 S28 with M0-a-08 S9 | the plots of the next phase stand on the blocks that S9 commits (Q335, Q336, Q353, Q251, Q282) | binding, build, one check |
-| M0-b-03 S13, S14 | the block cutter's switch; the longest blocks (class 1) | S13: the check's end; S14: tests, timing, records, check |
+| M0-b-03 S13, S14 | the block cutter's switch; the longest blocks (class 1) | S13: the check's end; S14: tests, timing, records, check (its LINE 4 is Q405) |
 | M0-c-01 S21 | the market square in the river, no road over the river (class 1) | six folders, notes, record, check |
 | M0-c-01 S25 | **cut down:** LINE 3 (every bridge place can be used: 451 places without a way to 23 of 2 267; it moves towns, so now or never for nothing) and LINE 4 (a far bank without a road); its two other lines go on the list | text, build, check |
 | M0-c-02 S20 | two towns without a map before, a street cut off from its gate | the rest of the build, check of its own (S22 goes on the list) |
@@ -40,25 +40,29 @@ It replaces "Then keep going for perfection" (J870) and "no finish line is drawn
 Each entry can still be repaired later; those marked *same map* at any time, for no town moves. The full text of a row stands in `docs/M0-FIX-QUEUE.md`.
 
 **Rounds that are written or tried, and wait**
-* M0-c-02 S22 and batch s5-speed-2 (*same map*): the later wall's strips in a third of their time (Q356: 6.1 of 9.2 s of the wall step in towns with two walls), rows 1 to 5 of `docs/validation/s5-s4-speed-2026-12-22/batch-5.md`; the prototype of rows 3 and 4 (M0-c-04 S31) on `wip/child-c04s8`. FIRST ON THE LIST.
+* M0-c-02 S22 and batch s5-speed-2 (*same map*): the later wall's strips in a third of their time (Q356: 6.1 of 9.2 s of the wall step in towns with two walls), rows 1 to 5 of `docs/validation/s5-s4-speed-2026-12-22/batch-5.md`; the prototype of rows 3 and 4 (M0-c-04 S31) on `wip/child-c04s8`. FIRST ON THE LIST. With it goes what is left of Q129 (S5 is far above its first time budget): speed alone, the same map; a whole city takes 21 s in the middle and 60 s at the most in the container, S5 8 s of it.
 * M0-e-03 S9: side rivers that lose water or keep too long a course (Q408); text bound and prototype on `wip/child-e03s6`. The mouths that name another body or none in `flowTo` (309 and 257 of about 1 400) are a note there.
 * M0-e-02 S8: points in a side river's bank (Q411); text final on `wip/child-e02s7`.
-* M0-c-03 S15: two main roads that part at under 30 degrees (Q404: 23 forks in 20 of 300 towns).
+* M0-c-03 S15 (named, no text yet): two main roads that part at under 30 degrees (Q404: 23 forks in 20 of 300 towns).
 * M0-c-01 S25's LINES 1 and 2: roads that wind on very steep ground (Q401), two first streets nearer than their separation (Q382, 38 of 40 such towns on the 3 000 m hills); the very large city on very steep ground with one gate (Q415) belongs to the next phase's sizes.
 * M0-a-07 S6: a cut across a corner's tip (Q311), a record that is no single chain (Q348).
 * M0-a-06's next round: Q331, Q304, Q383, for the milestone that lets a town be edited. M0-a-05 S24's own two lines for M0-a-06 go with S24.
 * M0-x-04 S5, batches 4 and 5, the class 3 debts of block C: `README.md` section 2 of this folder.
 
-**Rows without a round:** Q269 (a handle kept over a refused batch reads as current; no caller does it), Q290, Q291 where S13 leaves something, Q299, Q312, Q319, Q322, Q323, Q330, Q357, Q395 with the three made areas 36470, 44897 and 96864, Q396, Q405, Q409, Q410, Q414, land outside that no road reaches between 0.1 and 0.5 ha (741 pieces, 109 ha, 202 towns), rivers of 270 to 300 m without a bridge's reach (Q375 where S8 leaves it), the kernel's lawful refusals of the census (made to succeed at M4).
+**Rows without a round:** Q269 (a handle kept over a refused batch reads as current; no caller does it), Q290, Q291 where S13 and S14 leave something, Q299 (class 2 since J923: three towns are left of it, all on steep or `coarse` ground), Q312, Q319, Q322, Q323, Q330, Q357, Q395 with the three made areas 36470, 44897 and 96864, Q396, Q409, Q410, Q414, of Q389 the pieces of land outside that no road reaches between 0.1 and 0.5 ha (741 pieces, 109 ha, in 167 of 202 towns: 1 500 m2 on average, a hollow at a wall or a bank, hardly seen on a map, and nearly every town would move for them), rivers of 270 to 300 m without a bridge's reach (Q375 where S8 leaves it), the kernel's lawful refusals of the census (made to succeed at M4).
 
 **Accepted as they are, no fault:** Q384 (by a bounding river the later wall's edge lies at most 4.6 m deep in the water), Q402 (houses close against a wall that two stages share), Q403 (b).
 
-**Every open row on the list, by number:** Q141, Q142, Q147, Q170 to Q172, Q192, Q193, Q196, Q207, Q208, Q221, Q225, Q237, Q238, Q245 (its pin alone), Q269, Q273, Q285, Q292, Q299, Q304, Q311, Q312, Q319, Q322, Q323, Q330, Q331, Q338, Q348, Q356, Q357, Q359, Q361, Q382, Q383, Q395, Q396, Q401, Q404, Q405, Q408 to Q412, Q414, Q415. The rows DEFERRED TO M1 (Q154 to Q169) stay deferred. Q224, Q252, Q253 and Q256 are choices rows or runs the record of M0 needs: they are done with it. Q296 goes with the renewed sample towns.
+**Every open row on the list, by number:** Q141, Q142, Q147, Q170 to Q172, Q192, Q193, Q196, Q207, Q208, Q225, Q237, Q238, Q245 (its pin alone), Q269, Q273, Q285, Q292, Q299, Q304, Q311, Q312, Q315, Q319, Q322, Q323, Q330, Q331, Q338, Q344, Q348, Q356, Q357, Q359, Q361, Q382, Q383, Q395, Q396, Q401, Q404, Q408 to Q412, Q414, Q415. The rows DEFERRED TO M1 (Q154 to Q169) stay deferred. Q224, Q252, Q253 and Q256 are choices rows or runs the record of M0 needs: they are done with it. Q296 goes with the renewed sample towns. Q129 goes with Q356.
 **Repaired on the integration tree, closed when the one change lands:** Q217, Q239, Q244, Q246, Q248, Q260, Q261, Q265, Q287, Q288, Q293, Q307, Q314, Q316 to Q318, Q321, Q325, Q339, Q342, Q343, Q345, Q349, Q352, Q355, Q364, Q367, Q368.
 
-**An open row that this file does not name** is carried by a round of section 2 (its last STATE says by which), or stands CARRIED TO M1, or closes with the batch at the end of the phase (older rows, under Q136). Q344 (main roads near a wall's foot) and Q354 (three small faults of new gates) are read once more on the last tree; what is left then goes on the list.
+**An open row that this file does not name** is carried by a round of section 2 (its last STATE says by which), or stands CARRIED TO M1, or closes with the batch at the end of the phase (older rows, under Q136). Q354 (three small faults of new gates) is read once more on the last tree; what is left then goes on the list.
 
-**To be looked at in the last check, not before:** Q315 (a small town of 30 ha grows almost no side street: small towns are the next phase's most common map, so if it still stands there it is class 1), Q221 (one river town in nine without a middle line of its water: names of rivers and lakes stand on it in a later phase).
+**Weighed again on 26 December, with figures (J923):**
+* Q344, a main road at the foot of a wall: class 2. On `wip/whole-ahead-5` 14 of 260 ordinary towns (the 40 on the 3 000 m hills left out) have a stretch of more than 150 m within 45 m of a wall, 7 have one of more than 300 m, the longest 615 m (relief-60 15). Such a road is lawful and nothing unheard of. THE BAR: more than 26 of 260 ordinary towns with a stretch of 150 m in the last check (its measure 7g) makes it class 1 again, and a round is opened.
+* Q315, a small town that grows almost no side street: class 2. On `wip/whole-ahead-5`, 900 ha of map: with 58 ha walled, the size of the next phase's small town, none of 24 flat and of 8 river towns is without one inside its walls (flat: 11 have none in the first stage, 8 have 14 to 22); with 30 ha walled, the test size, 11 of 24 flat and 3 of 8 river towns have none. No town is refused. The figures go to M1 with its first small town (`docs/validation/walls-at-rivers-2026-12-25/for-m1.md`).
+* Q338, a second wall without room on a map its town fills: every frame the row names has a whole map there: flat 15 and 23 on 240 ha two walls, river 1, 6 and 8 on 240 ha two, river 10 on 240 and on 300 ha one wall (its second is refused by name, the town stands). A city's own map is 2 500 ha. So the rule "no map at all" does not hold for it.
+* Q221 is no leftover: closed by M0-a-11 S9 (J873).
 
 ## 4. Small debts of tests, tools and records (class 3) that no round carries
 
@@ -73,4 +77,4 @@ Done in passing where a round touches the file, or with the record of M0; none o
 
 ## 5. How the count reads it
 
-`python3 tools/session/roundcount.py` prints the leftovers by themselves (`ON_LIST` in the script); they are in no total.
+`python3 tools/session/roundcount.py` prints the leftovers by themselves (`ON_LIST` in the script); they are in no total. At the pause: 257 done, 17 bound and not done, 12 to bind, 286 together, 29 left; 10 on the list.

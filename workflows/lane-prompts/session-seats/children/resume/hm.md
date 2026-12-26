@@ -25,15 +25,15 @@ Stopped in its last step. Nothing seen so far is a failing line. Figures: `docs/
 3. `bash /home/user/maps-architecture/docs/validation/rivers-2026-12-26/saved/restore-check-s6.sh` (evidence back, two mirrors made).
 4. Render the brief: recipe step 4 with scratch `/home/user/maps-scratch/waves`, S = `/home/user/maps-scratch/session-fix`, and `"fromDisk": true` on the round M0-e-03 S6 in S/specs.json (not in the repository's file). It must carry build/M0-e-03-fix-s6 and check/M0-e-03-close-s6.
 5. Workflow, scriptPath `/home/user/maps-architecture/workflows/34-session-fix.js`, args:
-   `{"id": "M0-e-03", "briefs": "/home/user/maps-scratch/session-fix/briefs/prompts-e-03s6.json", "maxRounds": 3, "from": 6, "next": 8, "seats": {"build": {"model": "opus", "effort": "high"}, "fix": {"model": "opus", "effort": "high"}, "check": {"model": "fable", "effort": "high"}, "recheck": {"model": "opus", "effort": "medium"}}}`
+   `{"id": "M0-e-03", "briefs": "/home/user/maps-scratch/session-fix/briefs/prompts-e-03s6.json", "maxRounds": 2, "from": 6, "next": 8, "seats": {"build": {"model": "opus", "effort": "high"}, "fix": {"model": "opus", "effort": "high"}, "check": {"model": "fable", "effort": "high"}, "recheck": {"model": "opus", "effort": "medium"}}}`
    The check seat reads its CHECKPOINT lines, then starts the chain as plan.md says ("If chain.done is absent"); finished parts are skipped, the rivers go on by id. About 40 minutes on three processes.
 6. Two loops, detached: `WIP_BRANCH=<your branch> bash tools/wip_snapshot.sh` every 10 minutes; `tools/session/push_runs.sh <name>`.
 A further round of S6 takes the number 8. If S6 needs one, S9's text is read against it again before S9 is built.
 
-## AFTER S6 HAS PASSED: S9
+## S9: ON THE LIST since the pause (J922), not started. Kept for the day it is taken up:
 1. The tree as S6's check leaves it. Render again WITHOUT fromDisk; the brief is `prompts-e-03s9.json`, lanes build/M0-e-03-fix-s9 and check/M0-e-03-close-s9.
 2. The same workflow, args:
-   `{"id": "M0-e-03", "briefs": "/home/user/maps-scratch/session-fix/briefs/prompts-e-03s9.json", "maxRounds": 3, "from": 9, "next": 10, "seats": {"build": {"model": "opus", "effort": "high"}, "fix": {"model": "opus", "effort": "high"}, "check": {"model": "opus", "effort": "high"}, "recheck": {"model": "opus", "effort": "medium"}}}`
+   `{"id": "M0-e-03", "briefs": "/home/user/maps-scratch/session-fix/briefs/prompts-e-03s9.json", "maxRounds": 2, "from": 9, "next": 10, "seats": {"build": {"model": "opus", "effort": "high"}, "fix": {"model": "opus", "effort": "high"}, "check": {"model": "opus", "effort": "high"}, "recheck": {"model": "opus", "effort": "medium"}}}`
 3. Start of the build: `s9/prototype.patch` applies to S6's tree (`git apply --check`). It is a proposal; where it differs from the lines, the lines hold.
 Its figures: 4 512 made runs, `refused` 27 -> 21, no standing body lost, unnamed losses over 4 % 27 -> 0, 149 runs move; site/test/water 221 of 221; 32 of 32 mutants dead. After its last edits NOT run again: near, lint, scan, the 260 census rivers.
 Raw rows and scripts: saved/trial-s9.tar.xz (unpack in /home/user/maps-scratch/waves; its build.mjs is saved/s9-build.mjs; build.mjs reads a worktree /home/user/maps-scratch/s9-wt), saved/trial-s6.tar.xz (S6's trial and the builder's census).

@@ -1,6 +1,6 @@
 # HX, paused 2026-12-26 about 08:00Z; goes on in a fresh session
 
-Work: M0-e-02 S7 (the river's line, Q400), then S8 (the same easing for side rivers and rivers cut short), ONE closing check over both.
+Work: M0-e-02 S7 (the river's line, Q400) WITH ITS OWN closing check. S8 (the same easing for side rivers and rivers cut short) is ON THE LIST since the pause (J922) and is not built; what this page says of S8 is kept for the day it is.
 Branch wip/child-e02s7 (this commit: a whole tree on the base wip/wall-joined-3 @ 74d1cbdc4ca5b90e1c4cd25bdf758da1ca64fcd8). Folders: V7 = docs/validation/river-line-2026-12-26/, V8 = docs/validation/river-line-s8-2026-12-26/. W = /home/user/maps-scratch/waves/build-M0-e-02-s7 (gone with the container; its small files and gzipped rows are V7/build-s7/).
 
 ## Done
@@ -19,7 +19,7 @@ NOT DONE: whole towns S1 to S6 (before: 92 of 92; after: 53 of 92, V7/build-s7/c
 
 ## Rulings of the managing session that stand in no other file
 1. S8's side-river line needs no second look by the managing session: build it on S7's landed tree. If something reaches beyond the one easing function, stop and ask.
-2. ONE closing check over both legs. So S7 runs buildOnly, and S8's workflow carries the check.
+2. (Until the pause: one closing check over both legs. Since J922 S7 has its own check and S8 is not built.)
 3. When S7's build has landed, send its full hash, with S8's text's hash. Tell then that S8's reader found 16 cut rivers on the ridge fixture (seeds 3 to 12) that keep a point, because an eased course would touch itself (V8/review.md, 3).
 4. packages/site/src/water is another child's (M0-e-03 S9). Red digests in layout's tests, moved by moved rivers: listed by kind, none renewed outside the item.
 5. Seats: build opus/high, closing check fable/high, maxRounds 3; further rounds of both from 9.
@@ -31,7 +31,7 @@ R=/home/user/maps-architecture; git -C $R fetch origin wip/child-e02s7
 git -C $R checkout -q -B main 74d1cbdc4ca5b90e1c4cd25bdf758da1ca64fcd8 || git -C $R fetch origin wip/wall-joined-3   # then again
 git -C $R checkout FETCH_HEAD -- . ; git -C $R reset -q
 ```
-(FETCH_HEAD must be wip/child-e02s7's: fetch it last.) Then steps 2 and 3 of tools/session/child-recipe.md (Node 24.12.0, the frozen install). `python3 -m pip install shapely` for the measures. Briefs, on the new machine:
+(FETCH_HEAD must be wip/child-e02s7's: fetch it last.) Then, before any brief is rendered: `python3 /home/user/maps-scratch/resume/patch-specs.py HX` (S7's text says there that its check is one with S8's; it prints 1 place). Then steps 2 and 3 of tools/session/child-recipe.md (Node 24.12.0, the frozen install). `python3 -m pip install shapely` for the measures. Briefs, on the new machine:
 ```
 S=/home/user/maps-scratch/session-fix; mkdir -p $S /home/user/maps-scratch/waves; cp $R/workflows/lane-prompts/session-fix-cloud/render.mjs $S/
 python3 $R/tools/machine_args.py $R/docs/validation/river-line-2026-12-26/build-s7/args.pre.json --out $S/args.fitted.json
@@ -40,8 +40,8 @@ node $S/render.mjs $S/specs.json $S/briefs
 ```
 Restore the seat's evidence before the launch: `mkdir -p $W && cp -r $R/docs/validation/river-line-2026-12-26/build-s7/. $W/ && gunzip -k $W/census/*.gz` (one file a side in place of three; its mirrors mB and mP are not kept: mB is the base's plat/).
 S7, by the Workflow tool, scriptPath $R/workflows/34-session-fix.js; the CONTINUE RULE holds, for the lane has CHECKPOINT lines:
-`{"id":"M0-e-02","briefs":"/home/user/maps-scratch/session-fix/briefs/prompts-e-02s7.json","buildOnly":true,"maxRounds":3,"from":7,"next":9,"seats":{"build":{"model":"opus","effort":"high"},"fix":{"model":"opus","effort":"high"},"check":{"model":"fable","effort":"high"},"recheck":{"model":"opus","effort":"medium"}}}`
-S8 when S7 has its LANDED line and landed:verify prints ok: the same with `prompts-e-02s8.json`, `"from":8`, without `"buildOnly"`. Its check reads S7's entry too (the clause says so).
+`{"id":"M0-e-02","briefs":"/home/user/maps-scratch/session-fix/briefs/prompts-e-02s7.json","maxRounds":2,"from":7,"next":9,"seats":{"build":{"model":"opus","effort":"high"},"fix":{"model":"opus","effort":"high"},"check":{"model":"fable","effort":"high"},"recheck":{"model":"opus","effort":"medium"}}}`
+S8 is not run (ON THE LIST): of the two rounds in the command above only S7's brief is used.
 Two loops from the first minute: tools/wip_snapshot.sh with WIP_BRANCH set to the branch the managing session names, every 15 minutes, and tools/session/push_runs.sh.
 
 ## A fresh seat need not repeat

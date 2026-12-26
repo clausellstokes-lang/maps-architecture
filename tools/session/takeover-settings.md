@@ -25,9 +25,9 @@ placeholders to fill:
     mkdir -p /home/user/maps-scratch        # survives a container restart, not a new session
 
 `tools/session/land_child.py` needs the install (it re-lands and verifies records) and a busy list:
-`/home/user/maps-scratch/busy.txt`, ONE line, the items in flight joined by commas — its content at the stop is the
-last line of docs/HANDOFF.md's STOPPED block. Start by fast-forwarding MYBRANCH to the design branch
-(`git fetch origin claude/great-galileo-b4mzbq && git merge --ff-only origin/claude/great-galileo-b4mzbq`).
+`/home/user/maps-scratch/busy.txt`, ONE line, the items in flight joined by commas. It comes with the copy of
+`tools/session/seat/` (docs/TAKEOVER.md section 2, step 4); the list in docs/HANDOFF.md's STOPPED block is that of
+November, do not take it. Nothing is merged at the start: the working line holds the design branch.
 Containers on this platform restart every two to eight hours: every process dies, files under /home/user stay.
 Run long work in children, never in your own container (J799).
 

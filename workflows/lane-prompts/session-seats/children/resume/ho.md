@@ -21,7 +21,7 @@ None of this needs to be run again unless a source in siting/ changes.
     git -C $R checkout -q -B main eb6b5101b8344358af6841219415a3b21c9278ca && git -C $R checkout origin/wip/child-c01s21 -- . && git -C $R reset -q
     mkdir -p /home/user/maps-scratch/waves && tar -xzf $R/docs/validation/walls-and-gates-2026-12-26/m0-c-01/build-s21/evidence.tgz -C /home/user/maps-scratch/waves
 Then recipe steps 2 to 4 (Node 24.12.0, install, build, render; ID M0-c-01, TAG s21; landed:verify may name the round's own changed files). The two lane keys must read build/M0-c-01-fix-s21 and check/M0-c-01-close-s21. Both loops (snapshots to a branch the managing session names, push_runs.sh). Then
-    Workflow({scriptPath: "/home/user/maps-architecture/workflows/34-session-fix.js", args: {"id": "M0-c-01", "briefs": "<rendered>/prompts-c-01s21.json", "maxRounds": 3, "from": 21, "next": 22, "seats": <SEATS of launch-fresh.md, CHECKER as in launches/ho.md>}})
+    Workflow({scriptPath: "/home/user/maps-architecture/workflows/34-session-fix.js", args: {"id": "M0-c-01", "briefs": "<rendered>/prompts-c-01s21.json", "maxRounds": 2, "from": 21, "next": 22, "seats": <SEATS of launch-fresh.md, CHECKER as in launches/ho.md>}})
 The build seat goes on from its CHECKPOINT lines in docs/lane-events.log (CONTINUE RULE); its mirrors `base` and `new` are gone and are made again if a mutant or a comparison needs them. Send the full hash the minute the build lands: the round is joined behind M0-c-04 S17 and M0-c-02 S20 (relief-3000 34 needs S20's LINE 7).
 
 ## Rulings of the managing session that stand in no other file

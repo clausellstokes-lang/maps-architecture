@@ -37,7 +37,7 @@ With the six applied in a mirror lint was 0.
 - insertChain's seam to M0-a-05 (placement falls back 11.6 m along an edge without a word; main 13 no 8297 finds no route) becomes a row of the queue.
 
 ## THE NEXT STEP, S23
-Node 24.12.0 first (recipe step 2). R=/home/user/maps-architecture on this branch's tree; the plat/ changes are COMMITTED in the last commit, so for the seats nothing is to be restored.
+Node 24.12.0 first (recipe step 2). R=/home/user/maps-architecture on this branch's tree (`git -C $R fetch origin wip/child-a09s23 && git -C $R checkout -q -B main FETCH_HEAD`); the plat/ changes are COMMITTED in the last commit, so for the seats nothing is to be restored.
 1. `mkdir -p /home/user/maps-scratch/waves && tar -xJf $R/docs/validation/spec-a09-s23-2026-12-26/paused/scratch-s23.tar.xz -C /home/user/maps-scratch/waves`
    (scratch-draft.tar.xz, the draft's probes and raw rows, the same way when S28 is built). Then `cd /home/user/maps-scratch/waves/s23/gates && rm install.rc build.rc lint.rc near-bfuzz*.log chain.pid`.
 2. The base copy, for judging a red: `mkdir -p /home/user/maps-scratch/waves/s23/base && git -C $R archive a97cd8a534986fd7911019a7ebda0d60693e5923 plat | tar -x -C /home/user/maps-scratch/waves/s23/base`; install and build
@@ -46,7 +46,7 @@ Node 24.12.0 first (recipe step 2). R=/home/user/maps-architecture on this branc
 4. The brief, rendered again: recipe step 4 with S=/home/user/maps-scratch/session-fix and scratch=/home/user/maps-scratch/waves, keeping of specs.json's rounds only id M0-a-09, round S23; it gives
    $S/briefs/prompts-a-09s23.json with the lanes build/M0-a-09-fix-s23 and check/M0-a-09-close-s23 (the one used: F/paused/prompts-a-09s23.json, for comparison).
 5. Workflow tool, scriptPath $R/workflows/34-session-fix.js, args:
-   {"id":"M0-a-09","briefs":"/home/user/maps-scratch/session-fix/briefs/prompts-a-09s23.json","maxRounds":3,"from":23,"next":26,"seats":{"build":{"model":"opus","effort":"high"},"fix":{"model":"opus","effort":"high"},"check":{"model":"fable","effort":"high"},"recheck":{"model":"opus","effort":"medium"}}}
+   {"id":"M0-a-09","briefs":"/home/user/maps-scratch/session-fix/briefs/prompts-a-09s23.json","maxRounds":2,"from":23,"next":26,"seats":{"build":{"model":"opus","effort":"high"},"fix":{"model":"opus","effort":"high"},"check":{"model":"fable","effort":"high"},"recheck":{"model":"opus","effort":"medium"}}}
    The build seat finds its CHECKPOINT lines and the hand-off, restarts the chain (parts with a .rc are skipped; about 75 minutes were left on 4 cores), fills rows 283 and 284, makes its records, writes LANDED; the check follows.
 6. Backups and hand-back: recipe steps 6 and 7, with the new session's own branch. The verdict comes to plat/docs/build/checks/M0-a-09-s23.md.
 

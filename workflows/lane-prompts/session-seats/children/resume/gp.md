@@ -39,7 +39,7 @@ Setup as children/launch-fresh.md steps 2-3 (Node 24.12.0, install, build), with
     bash $W/gp-saved/put-names-back.sh        # seeds, file lists and scan logs, whose names push_runs.sh does not take
 
 The brief: launch-fresh.md step 4 on THIS branch's specs.json, and on the round M0-b-03 / S13 set the keys fromDisk, buildExtra and
-checkExtra from children/resume/gp-addendum.json before render.mjs runs (without them the ledger ids, the pin of X6 and the state of
+checkExtra from /home/user/maps-scratch/resume/gp-addendum.json (the managing branch's copy: since the pause it holds point (J), three rulings that this branch's copy lacks) before render.mjs runs (without them the ledger ids, the pin of X6 and the state of
 the paused check are missing). Echo the lane keys: build/M0-b-03-fix-s13 and check/M0-b-03-close-s13. Copy the queue the addendum names:
 
     cp $W/gp-saved/briefs/M0-FIX-QUEUE.e9ba64de.md /home/user/maps-scratch/
@@ -50,7 +50,7 @@ Run what is left of others10 first, as a tracked background task (the finished s
 
 Then Workflow, scriptPath $R/workflows/34-session-fix.js, args (briefs = the rendered file's absolute path):
 
-    {"id": "M0-b-03", "briefs": "<.../prompts-b-03s13.json>", "maxRounds": 3, "from": 13, "next": 17,
+    {"id": "M0-b-03", "briefs": "<.../prompts-b-03s13.json>", "maxRounds": 2, "from": 13, "next": 17,
      "seats": {"build": {"model": "sonnet", "effort": "low"}, "fix": {"model": "opus", "effort": "high"},
                "check": {"model": "fable", "effort": "high"}, "recheck": {"model": "opus", "effort": "medium"}}}
 

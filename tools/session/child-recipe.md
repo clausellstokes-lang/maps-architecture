@@ -78,7 +78,7 @@ stands). The parent's session id is in the prompt; the child reports to it by me
    replays that round's own LANDED check line under the RESUME RULE and pushes the workflow into one more no-op round.
    Before launching, echo the two lane keys computed from FROM and confirm they are the ones the parent named.
    Launch with the Workflow tool (ultracode): scriptPath /home/user/maps-architecture/workflows/34-session-fix.js,
-   args {"id": ID, "briefs": "<absolute path of the brief>", "maxRounds": 3, "from": FROM, "lane": LANE (omit the key
+   args {"id": ID, "briefs": "<absolute path of the brief>", "maxRounds": 2 (J922: one further round, no more), "from": FROM, "lane": LANE (omit the key
    for the default session lanes), "seats": SEATS}. Exactly these seats. It runs in the background.
 6. Backups: right after the launch start a bounded loop as a background Bash (run_in_background, timeout 7200000):
    `for i in $(seq 1 12); do WIP_BRANCH=NEW bash /home/user/maps-architecture/tools/wip_snapshot.sh; sleep 600; done`.

@@ -36,7 +36,7 @@ two cases (N-220); roads along the map's edge are M0-c-03 S12's and M0-c-04 S8's
 runs, E17/edge-runs.txt). Bars: one town or a tenth of the metres over is a note; a refused town, a gate or a road lost is not.
 
 ## THE NEXT STEP
-0. A fresh checkout of `wip/child-c04s17` (or the managing seat's joined tree, if the round is in it by then) IS the finished build:
+0. A fresh checkout of `wip/child-c04s17` IS the finished build (`git fetch origin wip/child-c04s17 && git checkout -q -B main FETCH_HEAD`; not `wip/chain-base-1`, whose joins are provisional):
    a CHECKONLY round (children/launch-fresh.md), FROMDISK = yes.
 1. `corepack pnpm install --frozen-lockfile && corepack pnpm build` in plat/. `corepack pnpm landed:verify -- flow-7 --item M0-c-04`
    may name files of M0-c-04 S20 and M0-c-02 S18 on this base (their sources without their records): noted, not cured.
@@ -44,7 +44,7 @@ runs, E17/edge-runs.txt). Bars: one town or a tenth of the metres over is a note
    with "fromDisk": true), append E17/check-additions.txt to the string under "check" of prompts-c-04s17.json, lane keys
    build/M0-c-04-fix-s17 and check/M0-c-04-close-s17, then
    Workflow({scriptPath: "/home/user/maps-architecture/workflows/34-session-fix.js", args: {"id": "M0-c-04",
-   "briefs": "<absolute path>/prompts-c-04s17.json", "maxRounds": 3, "from": 17, "next": 24, "seats": {
+   "briefs": "<absolute path>/prompts-c-04s17.json", "maxRounds": 2, "from": 17, "next": 24, "seats": {
    "build": {"model": "opus", "effort": "high"}, "fix": {"model": "opus", "effort": "high"},
    "check": {"model": "fable", "effort": "high"}, "recheck": {"model": "opus", "effort": "medium"}}}})
    Verdict file: plat/docs/build/checks/M0-c-04-s17.md. A further round only where a line fails in the source.

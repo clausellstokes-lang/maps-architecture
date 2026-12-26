@@ -688,12 +688,12 @@
    "created": "2026-12-25T10:02Z",
    "round": "M0-b-03 S13 (the block cutter's switch) built (ec282daf6); its closing check without a verdict",
    "lanes": [
-    "build/M0-b-03-fix-s12",
-    "check/M0-b-03-close-s12"
+    "build/M0-b-03-fix-s13",
+    "check/M0-b-03-close-s13"
    ],
    "base": "30a9fa0433003593aefe5653adaa7223f3ee3cef (M0-s-02 S2 with its PASS)",
    "ids": "NEXT 17; the check from L-1303, C-0782 on",
-   "again": "PAUSED @ ca44a14ab; resume/gp.md. M0-b-03 S13: its check lacks 37 of 69 foreign jobs at 10 runs and the verdict. RULED: LINE 7's 5 % (5.59 on this tree) is read on M0-b-03 S14's tree, whose order brings it to 3.3 %: no failing line here; mutants C13 and E10 alive are missing tests, noted, laid with S14; the piece 155.5 cm off its finished face (relief-60 4) is named with its block and goes to M0-a-09 S28, whose bar is 73.5 cm.",
+   "again": "PAUSED @ ca44a14ab; resume/gp.md. M0-b-03 S13: its check lacks 37 of 69 foreign jobs at 10 runs and the verdict. RULED: LINE 7's 5 % (5.59 on this tree) is read on M0-b-03 S14's tree, whose order brings it to 3.3 %: no failing line here; mutants C13 and E10 alive are missing tests, noted, laid with S14; the piece 155.5 cm off its finished face (relief-60 4) is named with its block and goes to M0-a-09 S28, whose bar is 73.5 cm. The seats read this as point (J) of the addendum: take gp-addendum.json from /home/user/maps-scratch/resume, not from the old branch.",
    "class": 1,
    "plain": "the faster block cutter becomes the town's cutter",
    "launch": "workflows/lane-prompts/session-seats/children/launches/gp-s13.md",
@@ -760,11 +760,12 @@
    ],
    "base": "247536de28c70c35e939abe61aabef669c09c98b (S21, landed)",
    "ids": "NEXT 27 (25 stays free); L-1244, C-0713 on",
-   "again": "PAUSED @ ab5370f0e; resume/gn.md. M0-a-05 S22: its closing check has ended: FAIL on two MISSING TESTS, no line of source wrong (`nothingFiner` of LINE 2; the order of the tie's keys of LINE 5; everything else held). RULED (J922): the seat lays the two tests itself, on the landed commit, before the push (HANDBOOK section 2 (5)); no round s27 and no new session is needed. The exact cases: resume/gn-failing-lines-s22.json; the pattern of such a seam is row L-1018 (session/shape-pins-1), the new one is session/shape-pins-2, row L-1019. First the landing: `bash landgo.sh child-a05s21 247536de28c70c35e939abe61aabef669c09c98b M0-a-05 s22 M0-a-05,build-M0-a-05-notes,check-M0-a-05-s22` (the notes record owns four paths: look into the standing one). It cures Q346, for which the design branch and main wait. The build as it landed on its branch is pinned as wip/child-a05s22-build @ 34a921dd7 (wip/child-a05s21-build is S21's).",
+   "again": "PAUSED @ ab5370f0e; resume/gn.md. M0-a-05 S22: its closing check has ended: FAIL on two MISSING TESTS, no line of source wrong (`nothingFiner` of LINE 2; the order of the tie's keys of LINE 5; everything else held). RULED (J922): the seat lays the two tests itself, on the landed commit, before the push (HANDBOOK section 2 (5)); no round s27 and no new session is needed. The exact cases: resume/gn-failing-lines-s22.json; the pattern of such a seam is row L-1018 (session/shape-pins-1), the new one is session/shape-pins-2, row L-1019. First the landing: `bash landgo.sh child-a05s21 247536de28c70c35e939abe61aabef669c09c98b M0-a-05 s22 M0-a-05,build-M0-a-05-notes,check-M0-a-05-s22` (the notes record owns four paths: look into the standing one). It cures Q346, for which the design branch and main wait. The build as it landed on its branch is pinned as wip/child-a05s22-build @ 34a921dd7 (wip/child-a05s21-build @ 9a167e5d1 is an EARLIER snapshot of S21 and never the base; the base 247536de is wip/child-a05s21-leg1).",
    "class": 1,
    "plain": "the kernel's insertion: a chain's end beside its corner, a refused chain that leaves traces",
    "launch": "tools/session/seat/gn-create.json",
-   "paused": "ab5370f0e"
+   "paused": "ab5370f0e",
+   "nosession": "M0-a-05 S22 is built and checked; the managing seat lays its two missing tests and lands it (docs/TAKEOVER.md section 7 (1))"
   },
   {
    "letter": "GV",
@@ -1007,7 +1008,7 @@
    ],
    "base": "260b53dd8926b94230e71494ab5ae3fd2fda1691 (wip/j3-ahead)",
    "ids": "NEXT 24; L-1600, C-0960 on; notes N-220 on",
-   "again": "PAUSED @ 159470424; resume/hg.md. M0-c-04 S17: left: the closing check and beside it the scan tests at 1 000, growth/s5ab at full strength, the 168 towns once more on the final source (owed: the builder's figures were taken a few lines earlier). Its source equals the one in wip/chain-base-1 to the byte.",
+   "again": "PAUSED @ 159470424; resume/hg.md. M0-c-04 S17: left: the closing check and beside it the scan tests at 1 000, growth/s5ab at full strength, the 168 towns once more on the final source (owed: the builder's figures were taken a few lines earlier). Its source equals the one in wip/chain-base-1 to the byte. The check runs on the tree of wip/child-c04s17 @ 159470424, not on a joined tree.",
    "class": 1,
    "plain": "main roads side by side become one; every gate finds its way",
    "launch": "tools/session/seat/hg-create.json",
@@ -1021,9 +1022,7 @@
    "round": "M0-a-06 S15 built on its final source, last runs and check left",
    "lanes": [
     "build/M0-a-06-fix-s15",
-    "check/M0-a-06-close-s15",
-    "build/M0-a-07-fix-s6",
-    "check/M0-a-07-close-s6"
+    "check/M0-a-06-close-s15"
    ],
    "base": "822fe7276e3c89adc5c83ecde7674b57c923cce4 (the working line)",
    "ids": "S15: NEXT 16; S6: NEXT 7; L-1640, C-0980 on",
@@ -1151,7 +1150,7 @@
    ],
    "base": "eb6b5101b8344358af6841219415a3b21c9278ca (wip/wall-joined-3)",
    "ids": "NEXT 22 for S21, 26 for S25; L-1880, C-1100 on; S25 L-1890, C-1108 on",
-   "again": "PAUSED @ 8d8765b3a; resume/ho.md. M0-c-01 S21: left: 20 of 37 parts of the six folders, notes, record, LANDED, check. JUDGED: its red in enceinte/bend.test.ts (river 2, 900 ha, 45 walled) is a lawful move: laid and drawn on the newest tree (wip/kernel-ahead-1) the town is whole, no fault; the second wall is an added part in the north-west with two main gates and shares the first wall's line; S21's notes list it, the new value is the seat's at the join. S25 IS CUT DOWN (J922): LINE 3 (every deck: allthread.ts, one line in slice.ts, counted) and LINE 4 (far banks without a road, with the seven runs of M0-c-05 S12); LINES 1 and 2 and Q415 are on the list. The seat reads S25's text before it is bound. S21 is joined only behind M0-c-02 S20.",
+   "again": "PAUSED @ 8d8765b3a; resume/ho.md. M0-c-01 S21: left: 20 of 37 parts of the six folders, notes, record, LANDED, check. JUDGED: its red in enceinte/bend.test.ts (river 2, 900 ha, 45 walled) is a lawful move: laid and drawn on the newest tree (wip/kernel-ahead-1) the town is whole, no fault; the second wall is an added part in the north-west with two main gates and shares the first wall's line; S21's notes list it, the new value is the seat's at the join. S25 IS CUT DOWN (J922): LINE 3 (every deck: allthread.ts, one line in slice.ts, counted) and LINE 4 (far banks without a road, with the seven runs of M0-c-05 S12); LINES 1 and 2 and Q415 are on the list. The seat reads S25's text before it is bound. S21 is joined only behind M0-c-02 S20. The seven runs of LINE 4 (resume/hn.md): river 2 with area=400, river 47 with both rings, relief60 23 with coarse=1, relief60 38 with both rings, relief-60 38.",
    "class": 1,
    "plain": "the market square on dry ground, a road over every bounding river, gates",
    "launch": "workflows/lane-prompts/session-seats/children/launches/ho.md",
@@ -1186,7 +1185,7 @@
    ],
    "base": "2be3e1e61; its towns on 260b53dd8 (wip/j3-ahead)",
    "ids": "",
-   "again": "PAUSED @ d65576913; resume/hq.md. First the three-way comparison with the rows of wip/run-whole-5 @ f5d7bf0cc (wip/whole-ahead-5). Then THE LAST CHECK (J922), when the seat names the tree: 300 towns S1 to S8 on seeds no round was tuned on. Its seven questions are ruled: 1 yes (M0-c-03 S13); 2 yes, the length, in rows and groups too (M0-b-03 S14); 3 a street or back lane within 200 m serves a part, 13n's rest is no fault; 4 no line (Q402); 5 yes, top and floor together (Q388); 6 no, a cart road may wind (Q401, on the list); 7 wanted (J865). Classes by the finish line.",
+   "again": "PAUSED @ d65576913; resume/hq.md. First the three-way comparison with the rows of wip/run-whole-5 @ f5d7bf0cc (wip/whole-ahead-5). Then THE LAST CHECK (J922), when the seat names the tree: 300 towns S1 to S8 on seeds no round was tuned on: tools/session/towns/towns-last.txt. Its seven questions are ruled: 1 yes (M0-c-03 S13); 2 yes, the length, in rows and groups too (M0-b-03 S14); 3 a street or back lane within 200 m serves a part, 13n's rest is no fault; 4 no line (Q402); 5 yes, top and floor together (Q388); 6 no, a cart road may wind (Q401, on the list); 7 wanted (J865). Classes by the finish line.",
    "class": 1,
    "plain": "what is still wrong on 300 whole towns, with fresh eyes",
    "launch": "workflows/lane-prompts/session-seats/children/launches/hq.md",
@@ -1223,7 +1222,7 @@
    ],
    "base": "ec282daf6b7fb3b042a51cb602062e4981f9ab55 (wip/child-b03s13, S13 as built)",
    "ids": "NEXT 18; L-2120, C-1220 on",
-   "again": "PAUSED @ 2be2498ca; resume/ht.md. M0-b-03 S14: sources, pins, 56 mutants and forty towns done; left: the rest of the near tests, the seconds, notes, records, LANDED, check. RULED: the 8 s are read one town at a time on an idle machine; a town above is named, the round does not wait for it; the five lanes of flat 9 and relief-60 4 are explained in the notes. S13's two missing tests (C13, E10) come with it.",
+   "again": "PAUSED @ 2be2498ca; resume/ht.md. M0-b-03 S14: sources, pins, 56 mutants and forty towns done; left: the rest of the near tests, the seconds, notes, records, LANDED, check. RULED: the 8 s are read one town at a time on an idle machine; a town above is named, the round does not wait for it; the five lanes of flat 9 and relief-60 4 are explained in the notes. S13's two missing tests (C13, E10) come with it. Their texts: `git show origin/wip/child-b03s13-runs:check-M0-b-03/s13/notes-draft.md`, rows S13-c1 and S13-c2; put them into S14's entry before the brief is rendered.",
    "class": 1,
    "plain": "the block cutter: no block longer than 160 m, no large piece left whole",
    "launch": "workflows/lane-prompts/session-seats/children/launches/ht.md",
@@ -1237,11 +1236,13 @@
    "round": "M0-c-04 S23 landed on its branch (be20ca903, pinned wip/child-c04s23-build), unchecked; S25 bound, not started; one check over both",
    "lanes": [
     "build/M0-c-04-fix-s23",
-    "check/M0-c-04-close-s23"
+    "check/M0-c-04-close-s23",
+    "build/M0-c-04-fix-s25",
+    "check/M0-c-04-close-s25"
    ],
    "base": "eb6b5101b8344358af6841219415a3b21c9278ca (wip/wall-joined-3, with S20)",
    "ids": "NEXT 26; L-2080, C-1200 on",
-   "again": "PAUSED @ be20ca903; resume/hs.md. M0-c-04 S25 builds on its own branch's tree. RULED on its three points: (1) LINE A takes in the land: the first edge is weighed also where two lines stand on a larger one, and no asking goes past the town's land; (2) base-water-gate-mend.diff (pipeline/base.ts) with bend.test.ts's new values is the seat's seam at S23's join; (3) the floor stays at 0.5 ha: LINE D is checks-mend.diff alone, 0.1 ha is on the list. S23's source equals the one in wip/chain-base-1 to the byte.",
+   "again": "PAUSED @ be20ca903; resume/hs.md. M0-c-04 S25 builds on its own branch's tree. RULED on its three points: (1) LINE A takes in the land: the first edge is weighed also where two lines stand on a larger one, and no asking goes past the town's land; (2) base-water-gate-mend.diff (pipeline/base.ts) with bend.test.ts's new values is the seat's seam at S23's join; (3) the floor stays at 0.5 ha: LINE D is checks-mend.diff alone, 0.1 ha is on the list. S23's source equals the one in wip/chain-base-1 to the byte. FIRST, before a brief is rendered: `python3 /home/user/maps-scratch/resume/patch-specs.py HS` lays (1) and (3) into the bound texts (S25's opening, LINES A and D; the floor of 0.5 ha in S23's LINE 5, which the one check reads).",
    "class": 1,
    "plain": "two walls that come close become one line; no houses where no road goes",
    "launch": "workflows/lane-prompts/session-seats/children/launches/hs.md",
@@ -1315,7 +1316,7 @@
    ],
    "base": "74d1cbdc4ca5b90e1c4cd25bdf758da1ca64fcd8 (wip/wall-joined-3)",
    "ids": "NEXT 9; L-2280, C-1300 on",
-   "again": "PAUSED @ ef189a06e; resume/hx.md. M0-e-02 S7: FIRST the three type errors (`rung`); then 39 of 92 whole towns, near, gates, notes, rows, record. RULED: S8 is ON THE LIST (J922), so S7 runs WITH its own closing check (no buildOnly).",
+   "again": "PAUSED @ ef189a06e; resume/hx.md. M0-e-02 S7: FIRST the three type errors (`rung`); then 39 of 92 whole towns, near, gates, notes, rows, record. RULED: S8 is ON THE LIST (J922), so S7 runs WITH its own closing check (no buildOnly). Before the brief is rendered: `python3 /home/user/maps-scratch/resume/patch-specs.py HX` (S7's text still says that its check is one with S8's); then render and run S7 alone.",
    "class": 1,
    "plain": "river banks that come to a point, rivers that widen at a step",
    "launch": "workflows/lane-prompts/session-seats/children/launches/hx.md",
@@ -1369,25 +1370,25 @@
    "name": "fusion-001",
    "session": "session_01FE9mEvMsxFqjqCR3KXY1ha",
    "what": "fusion bench, CITY, seeds 1-60",
-   "state": "done 18:47Z: 120 towns, 0 bugs, 0 refusals; 9 blocks beyond the bound (fixtures); archived"
+   "state": "waits for the one change; then a fresh run child of tools/session/gates/run-child.md does it (the old session, archived 16:30Z, belongs to the earlier seat)"
   },
   {
    "name": "fusion-061",
    "session": "session_01FE9mEw2NU28BK8XPvxtey1",
    "what": "fusion bench, CITY, seeds 61-120",
-   "state": "done 18:28Z: 120 towns, 0 bugs, 0 refused faces, 0 refused kerb reads"
+   "state": "waits for the one change; then a fresh run child of tools/session/gates/run-child.md does it (the old session, archived 16:30Z, belongs to the earlier seat)"
   },
   {
    "name": "fusion-121",
    "session": "session_01FE9mEsbvDV4f3TcktTCrf6",
    "what": "fusion bench, CITY, seeds 121-180",
-   "state": "archived 16:30Z: unarchive and message when a place is free"
+   "state": "waits for the one change; then a fresh run child of tools/session/gates/run-child.md does it (the old session, archived 16:30Z, belongs to the earlier seat)"
   },
   {
    "name": "fusion-181",
    "session": "session_01FE9mEttA4RgUS7GobDpvMh",
    "what": "fusion bench, CITY, seeds 181-240",
-   "state": "archived 16:30Z: unarchive and message when a place is free"
+   "state": "waits for the one change; then a fresh run child of tools/session/gates/run-child.md does it (the old session, archived 16:30Z, belongs to the earlier seat)"
   },
   {
    "name": "edge-00",

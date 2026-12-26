@@ -5,6 +5,7 @@ Lay the towns, then print the table. Python needs shapely.
 | command | does |
 |---|---|
 | `lay.sh <worktree> <raw folder> <processes> <list> [six or full]` | lays a list of towns (`towns300.txt`: S1 to S6; `towns40.txt` with `full`: to S8), one JSON line a town; resumable |
+| `towns-last.txt` | the 300 towns of THE LAST CHECK of M0 (ledger row J922): the families of `towns300.txt` in the same shares and order, seeds from 5001 on, on which no round was tuned; `--compare` pairs by town, so the two tables are read side by side, family by family |
 | `python3 sheet.py <raw folder> <out folder> [--jobs N]` | measures each town, writes one small row a town, prints the table as markdown (300 towns to S8: about a minute with four free cores) |
 | `python3 sheet.py --compare <out folder A> <out folder B>` | two runs side by side, paired by town: totals, the towns that gained a fault and those that lost it |
 | `python3 sheet.py --town <name> <out folder>` | every hit of one town, with its place in metres from the market |

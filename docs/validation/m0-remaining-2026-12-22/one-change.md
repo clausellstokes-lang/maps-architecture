@@ -18,7 +18,7 @@ The list the managing seat works off when the integration tree (`wip/wall-joined
 | walls and gates | on the integration tree | never without M0-c-04 S9; S14 never without S16; C-0567's cites become C-0610's landed number |
 | M0-s-02 S2 | 30a9fa0433003593aefe5653adaa7223f3ee3cef | record build-M0-s-02-notes landed again |
 | M0-b-03 S13 | wip/child-b03s13 | three-way in layout/src/pipeline/base.ts, testkit/test/edge/repins.test.ts, testkit/src/ladders, kernel/src/{arr,faces}/index.ts, kernel/API.md; deletes M0-b-02 S4's frozen planner `bench/test/bentcut/planner-old/`; the hand pin of Q278; the antenna fixture picked again; a sweep that skips rings of fewer than six corners (notes row 249) ruled there |
-| batch s5-speed-2 | `docs/validation/s5-s4-speed-2026-12-22/batch-5.md` | five rows, same map to the byte; last of all |
+| batch s5-speed-2 | `docs/validation/s5-s4-speed-2026-12-22/batch-5.md` | ON THE LIST (J922): no piece of the one change; same map to the byte, so it can follow at any time |
 
 **Named tests that a join moves (looked at, lawful; they go with the join or to the last batch of renewed towns):** with L-1221 (M0-c-05 S11) four: river 17 of growth/s5cd/joined.test.ts, seed 12 of growth/s5cd/rim.test.ts, plain 6 and the sum of testkit's growth-s5cd/intermediates.test.ts; with M0-c-04 S23 enceinte/bend.test.ts (river seed 2, 900 ha, 45 ha walled), together with the one-line mend of `outlineOfTown` in pipeline/base.ts (`docs/validation/walls-at-rivers-2026-12-25/s23/run/` on `wip/child-c04s23`), and once more with M0-c-01 S21, where that town's second wall has two main gates and no water gate (laid and drawn on the newest tree: a whole town); with M0-c-02 S20 the digests of far-bank-towns.test.ts for relief-60 12 and river 31.
 

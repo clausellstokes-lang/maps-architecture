@@ -43,13 +43,14 @@ setsid nohup bash $C/chain2.sh > $C/chain2.log 2>&1 < /dev/null &
 The runner passes over a mutant that has its `.rc`, so it goes on at M116 (one that is killed takes about a minute, one that lives about eight, up to three at a time). `chain2.done` must not exist before.
 `base/plat` is needed only to run a red again on the base: `plat/` of the base commit, installed.
 
-Then the brief and the workflow, with `"fromDisk": true` set on the round M0-c-03 / S8 in `specs.json` (recipe):
+Then the brief and the workflow:
 ```
 bash $R/docs/validation/first-streets-2026-12-26/check/render_c03s8.sh
 ```
-It must print the lanes `build/M0-c-03-fix-s8` and `check/M0-c-03-close-s8`. Workflow `/home/user/maps-architecture/workflows/34-session-fix.js`, args:
+It must print the lanes `build/M0-c-03-fix-s8` and `check/M0-c-03-close-s8`. The script lays the repository's specs.json over the scratch copy, so the flag is set AFTER it: put `"fromDisk": true` on the round M0-c-03 / S8 in
+`/home/user/maps-scratch/session-fix/specs.json`, then run the script's own last line once more (`node $S/render.mjs $S/specs.json $S/briefs`, S = that folder); the build text must begin with RESUME FROM DISK. Workflow `/home/user/maps-architecture/workflows/34-session-fix.js`, args:
 ```
-{"id":"M0-c-03","briefs":"/home/user/maps-scratch/session-fix/briefs/prompts-c-03s8.json","maxRounds":3,"from":8,"next":10,
+{"id":"M0-c-03","briefs":"/home/user/maps-scratch/session-fix/briefs/prompts-c-03s8.json","maxRounds":2,"from":8,"next":10,
  "seats":{"build":{"model":"opus","effort":"high"},"fix":{"model":"opus","effort":"high"},"check":{"model":"fable","effort":"high"},"recheck":{"model":"opus","effort":"medium"}}}
 ```
 The build seat returns from disk; the check seat goes on from its last CHECKPOINT line and `plan.md`, steps 1 to 8: read `mut/results.tsv`, judge every LIVES row, fill each PENDING in `plat/docs/build/checks/M0-c-03-s8.md`, append `notes-draft.md` to `M0-c-03-notes.md`, ledger row L-1681, scan, the two `landed` records.

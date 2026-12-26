@@ -34,7 +34,7 @@ python3 -c "import json;S='$S/';d=json.load(open(S+'specs.json'));d['args']=S+'a
 ```
 Then the Workflow tool, scriptPath `/home/user/maps-architecture/workflows/34-session-fix.js`, args:
 ```
-{"id": "M0-a-05", "briefs": "/home/user/maps-scratch/session-fix/briefs/prompts-a-05s24.json", "maxRounds": 3, "from": 24, "next": 28,
+{"id": "M0-a-05", "briefs": "/home/user/maps-scratch/session-fix/briefs/prompts-a-05s24.json", "maxRounds": 2, "from": 24, "next": 28,
  "seats": {"build": {"model": "opus", "effort": "high"}, "fix": {"model": "opus", "effort": "high"}, "check": {"model": "fable", "effort": "high"}, "recheck": {"model": "opus", "effort": "medium"}}}
 ```
 A new build seat goes on from the lane lines (the CONTINUE RULE); what lay in the old scratch folder is gone. Right after the launch start, detached: a loop of `WIP_BRANCH=wip/child-a05s24 bash $R/tools/wip_snapshot.sh`
