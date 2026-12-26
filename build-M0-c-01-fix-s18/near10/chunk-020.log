@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-01-fix-s18/near/plat
+
+ ❯ |layout| test/siting/radius.test.ts (11 tests | 2 failed) 3444ms
+   ✓ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     ✓ a pick at 30, 45 and 60 degrees ends within 3 degrees of its own bearing, by the least-cost way to that rim node 103ms
+     ✓ two picks 20 degrees apart end 20 degrees apart 7ms
+     ✓ a ridge across the radius: a metre at most 2.5 times as dear is climbed, a dearer one keeps the cheapest way out 131ms
+     ✓ under 500 m of open ground a direction means nothing: a pick 400 m from the frame's side leaves by that side 16ms
+     ✓ the radius is seen from the nucleus the caller names, in the deck rule too 13ms
+     ✓ a slice whose nucleus stands off the frame's centre sends its roads along that nucleus's radii 96ms
+     ✓ a requested bearing is served as before: no radius 1ms
+     ✓ every search is charged; the one along the radius, cut at the limit, leaves the first course and refuses nothing 54ms
+     ✓ flat CITY 1 to 10: at most 12 of 70 outer courses within 5 degrees of one of the four axes (an even spread has 7.8) 3013ms
+   ❯ a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) (2)
+     × its one target is the rim node it had, by the least-cost way outside the stage 4ms
+     × where no way leads there it goes to the nearest of all rim nodes 1ms
+ ❯ |layout| test/siting/picks.test.ts (15 tests | 6 failed) 2757ms
+   ❯ nested picks (§4.2 S3 (4)) (11)
+     ✓ a smaller N is a prefix of a larger one on the same contour and stream 43ms
+     × holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 854ms
+     ✓ picks lie on the pick contour (inside ends of its crossed edges), distinct, with their ordinals in order 2ms
+     ✓ spreads the picks: every later pick takes (near) the largest angular gap left, the jitter at most 900 cdeg 4ms
+     × draws 360 uniforms a pick, one per whole degree of bearing, however many candidates there are 1ms
+     × a candidate takes the number of its own degree: the first pick stands in the degree with the greatest number, the lowest node there 44ms
+     ✓ bearingDraws: one number a degree, the first draw north, whole centidegrees up to 35 999 0ms
+     × a candidate added beside a pick already taken, which its gap keeps from ever winning, changes no pick 59ms
+     ✓ a requested bearing pulls its pick toward it 1ms
+     ✓ never a node inside the plaza, though the contour runs past its side: every pick is reached and every gate placed (C-0604) 1053ms
+     ✓ N = 0 picks nothing; a non-integer N is refused 1ms
+   ❯ §4.2 S3 (7)'s deck rule excludes a straddling deck edge in both directions (C-0397) (2)
+     ✓ a pick reached only across a deck that enters the selection from outside is unserved, never routed across it 255ms
+     × a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only 162ms
+   ❯ picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) (2)
+     ✓ seed 21, river at x 80–120 m, deck at y 200 m: no pick or gate on water, every route served, N gates 144ms
+     × seed 3, river at x 200–240 m, deck at y 0 m: no pick or gate on water, every route served, N gates 130ms

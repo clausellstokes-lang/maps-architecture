@@ -1,0 +1,85 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/bank.test.ts (35 tests | 1 failed) 95981ms
+   ✓ which rivers bound a town (LINE 2) (8)
+     ✓ a river as wide as the limit bounds, one a centimetre under it does not 1359ms
+     ✓ it is as wide as the deck the town reaches first, and that one width holds for all of it 1938ms
+     ✓ one no deck leads over is wider than any limit 409ms
+     ✓ the plaza's own bank: no node beyond, though an edge spans a river of 18 m from dry node to dry node; the nodes beyond a brook are its own 974ms
+     ✓ 38 m between plaza and bank for the quay and the wall: at 37 m the river is crossed, at 39 m it bounds 1180ms
+     ✓ one the last wall does not come to bounds nothing: the town as with no limit at all, its road over that river too 1021ms
+     ✓ a stage 1 without a wall, and a town without water, are bounded by none; the last walled stage is counted by the regimes 444ms
+     ✓ each distance to a bank is exact up to 300 m and Infinity beyond, and read again for the nodes that have moved 29ms
+   ✓ a narrower river bounds a stage that would take no real piece beyond it (LINE 2) (4)
+     ✓ a river of 20 m under a limit of 40: crossed where the town holds land beyond, bounding where under 7 ha are left 797ms
+     ✓ or where all of it lies within 100 m of the river, however long it is 578ms
+     ✓ river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the river bounds, S3 lays the town, and its wall does not meet the river 14412ms
+     ✓ relief-60 CITY 20 with a limit of 40: it bounds the first wall alone, behind 30 m of quay, and the later one takes a real piece beyond 7084ms
+   ✓ a walled stage grows on its own bank behind a strip of quay (LINE 3) (12)
+     ✓ a river of 60 m, and one of 18 m a lattice edge spans: the line runs along the bank at 30 m, straight 1241ms
+     ✓ two walls: 185 m where town is to stand between them, 30 m where not, or where the plaza leaves no room for it, which the report says 1637ms
+     ✓ at a limit above its width the town is the one with no such rule 235ms
+     ✓ a hairpin of the river that reaches into the town: its water between the town's two banks is not taken 273ms
+     ✓ with the centre 80 m from the bank the plaza stands inside and clear, the line nearer the bank before it alone, and never past it 363ms
+     ✓ a brook beyond the river is never reached, though the pick contour is not rounded 368ms
+     ✓ no closed node is chosen, whatever reached it: not by a ring the stage keeps clear that stands on the quay 266ms
+     ✓ in the rounding a closed node keeps its plain land share, held or not, though a brook runs near it 446ms
+     ✓ a pond the town grows all round is the one closed ground it encloses 233ms
+     ✓ the slice hands on T over every deck as its own field, and the walled one with its level set, both on the lattice the roads lie on 1068ms
+     ✓ the room of a node: its distance less the quay on its own bank, less than none in the river and beyond, all it wants in a brook 797ms
+     ✓ flat CITY 1, 3, 7 and river CITY 1 to 5 and 8, relief-60 CITY 38 whose plaza stands 20 cm from the river: no river bounds, the slice as recorded 30633ms
+   ❯ the gates by the river and the bridge's (LINE 4) (10)
+     ✓ fewer gates where a tenth of the edge runs along the water: of those above two a quarter less; a requested number stands 1061ms
+     ✓ gate 0 is the bridge's, on decks of 40 and 60 m: its road runs over the deck, every other keeps to its own bank and off the quay 1097ms
+     ✓ a deck whose far bank ends at a second water 40 m on is passed over for the next; where none is in reach there is no bridge's gate 997ms
+     × no land pick within 100 m of the river's line where another place is left; in a town all of whose edge lies so near they are made there 578ms
+     ✓ the picks count from the bridge's and draw what they draw without it 339ms
+     ✓ the nodes about a deck that no approach may pass are kept off from the start: two towns whose first wall stands far from the river have their bridge so 856ms
+     ✓ with picks given no bridge is asked for 516ms
+     ✓ river CITY 190 with a limit of 15, its first wall far from the river: gate 0 leads over the bridge the last wall comes to 5957ms
+     ✓ river CITY 151: a deck whose dry node on the far bank lies round a corner of the shore is no bridge for the gate, for S4 would give the road up as wet 4349ms
+     ✓ river CITY 25 at 60 m and 20 at 45 m with their centres near the bank: one gate on the quay, the bridge's, and S4 lays the road over it 11229ms
+   ✓ the wall's course is told of the rivers that bound the town (LINE 6) (1)
+     ✓ 15 m from the bank for the last wall and for one whose line the next shares; 180 m where town stands between them 1199ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > no land pick within 100 m of the river's line where another place is left; in a town all of whose edge lies so near they are made there
+AssertionError: expected [] to deeply equal [ 7858, 7859, 7860, 7980, 7981, …(6) ]
+
+- Expected
++ Received
+
+- [
+-   7858,
+-   7859,
+-   7860,
+-   7980,
+-   7981,
+-   8579,
+-   8580,
+-   8697,
+-   8698,
+-   8699,
+-   8819,
+- ]
++ []
+
+ ❯ test/siting/bank.test.ts:494:50
+    492|     const rooms = pickCandidates(tiny.pickSet).map((v) => (tiny.pickSe…
+    493|     expect(Math.max(...rooms)).toBeLessThan(10_000);
+    494|     expect(pickCandidates(tiny.pickSet, 10_000)).toEqual(pickCandidate…
+       |                                                  ^
+    495|     expect(tiny.picks.length).toBeGreaterThan(1);
+    496|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 34 passed (35)
+   Start at  22:55:55
+   Duration  99.42s (tests 97%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/mut/4c.json

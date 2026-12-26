@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m3
+
+ ❯ |layout| test/siting/wide.test.ts (12 tests | 1 failed | 10 skipped) 66110ms
+   ↓ the long steps of a lattice (C-0604) (3)
+     ↓ one between every two neighbouring directions whose four short edges are open and take no deck, at the cost of its own straight segment
+     ↓ of two middle nodes as cheap the one in the lower of its three upward directions is taken, both ways
+     ↓ a factor on the short steps holds for a long one: the mean of the two it is written as, closed when a node beside it is
+   ↓ a course at 30 degrees to an axis is straight (C-0604) (3)
+     ↓ without jitter: within 1 m of its line over 1 km, by the least-cost search and by the one with a price on its turns
+     ↓ on the fixture's lattice, whose nodes are moved by up to 5 m: within 10 m of its line over 1 km, by the least-cost search and by the one with a price on its turns
+     ↓ the deck rule's re-solve keeps the six directions: no middle node in its course
+   ❯ the lattice the roads lie on (C-0604) (6)
+     ↓ a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small
+     ↓ a triangle that would fold or fall under 50 square metres keeps the node, one that would not lets it move
+     × a middle node stays where an open edge would then meet water off a deck, or a reservation (Q349); a closed one does not hold it, nor a deck's own 75ms
+     ✓ no open edge of a slice's lattice meets water off a deck, or the plaza: river CITY 11, 18, 25 and 59, relief-60 CITY 9, 11, 15, 34, 64 and 88, small river towns 66033ms
+     ↓ flat CITY 1 to 20: the slice's lattice sound, no two roads across one another but at a node, the axes no longer seen
+     ↓ river CITY 1 to 20: the same lattice and no road across another
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > the lattice the roads lie on (C-0604) > a middle node stays where an open edge would then meet water off a deck, or a reservation (Q349); a closed one does not hold it, nor a deck's own
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/siting/wide.test.ts:330:90
+    328|     const weights = L0.graph.weights.slice();
+    329|     for (const e of [edgeBetween(L0, v, behind), edgeBetween(L0, behin…
+    330|     for (const l of [wet, kept]) expect(moved({ ...l, graph: { ...l.gr…
+       |                                                                                          ^
+    331|     // A deck along it: the edge would be the deck's.
+    332|     const over: Lattice = { ...wet, costs: { ...wet.costs, water: { fa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 10 skipped (12)
+   Start at  22:46:14
+   Duration  69.46s (tests 95%, transform 4%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/mut/7b.json

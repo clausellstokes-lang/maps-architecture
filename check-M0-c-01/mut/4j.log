@@ -1,0 +1,236 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/bank.test.ts (35 tests | 5 failed) 80853ms
+   ✓ which rivers bound a town (LINE 2) (8)
+     ✓ a river as wide as the limit bounds, one a centimetre under it does not 1477ms
+     ✓ it is as wide as the deck the town reaches first, and that one width holds for all of it 1868ms
+     ✓ one no deck leads over is wider than any limit 385ms
+     ✓ the plaza's own bank: no node beyond, though an edge spans a river of 18 m from dry node to dry node; the nodes beyond a brook are its own 1053ms
+     ✓ 38 m between plaza and bank for the quay and the wall: at 37 m the river is crossed, at 39 m it bounds 1302ms
+     ✓ one the last wall does not come to bounds nothing: the town as with no limit at all, its road over that river too 1310ms
+     ✓ a stage 1 without a wall, and a town without water, are bounded by none; the last walled stage is counted by the regimes 470ms
+     ✓ each distance to a bank is exact up to 300 m and Infinity beyond, and read again for the nodes that have moved 45ms
+   ❯ a narrower river bounds a stage that would take no real piece beyond it (LINE 2) (4)
+     ✓ a river of 20 m under a limit of 40: crossed where the town holds land beyond, bounding where under 7 ha are left 901ms
+     ✓ or where all of it lies within 100 m of the river, however long it is 468ms
+     × river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the river bounds, S3 lays the town, and its wall does not meet the river 4983ms
+     ✓ relief-60 CITY 20 with a limit of 40: it bounds the first wall alone, behind 30 m of quay, and the later one takes a real piece beyond 7887ms
+   ✓ a walled stage grows on its own bank behind a strip of quay (LINE 3) (12)
+     ✓ a river of 60 m, and one of 18 m a lattice edge spans: the line runs along the bank at 30 m, straight 1260ms
+     ✓ two walls: 185 m where town is to stand between them, 30 m where not, or where the plaza leaves no room for it, which the report says 1684ms
+     ✓ at a limit above its width the town is the one with no such rule 305ms
+     ✓ a hairpin of the river that reaches into the town: its water between the town's two banks is not taken 280ms
+     ✓ with the centre 80 m from the bank the plaza stands inside and clear, the line nearer the bank before it alone, and never past it 367ms
+     ✓ a brook beyond the river is never reached, though the pick contour is not rounded 269ms
+     ✓ no closed node is chosen, whatever reached it: not by a ring the stage keeps clear that stands on the quay 233ms
+     ✓ in the rounding a closed node keeps its plain land share, held or not, though a brook runs near it 405ms
+     ✓ a pond the town grows all round is the one closed ground it encloses 218ms
+     ✓ the slice hands on T over every deck as its own field, and the walled one with its level set, both on the lattice the roads lie on 1137ms
+     ✓ the room of a node: its distance less the quay on its own bank, less than none in the river and beyond, all it wants in a brook 697ms
+     ✓ flat CITY 1, 3, 7 and river CITY 1 to 5 and 8, relief-60 CITY 38 whose plaza stands 20 cm from the river: no river bounds, the slice as recorded 31522ms
+   ❯ the gates by the river and the bridge's (LINE 4) (10)
+     ✓ fewer gates where a tenth of the edge runs along the water: of those above two a quarter less; a requested number stands 980ms
+     × gate 0 is the bridge's, on decks of 40 and 60 m: its road runs over the deck, every other keeps to its own bank and off the quay 975ms
+     × a deck whose far bank ends at a second water 40 m on is passed over for the next; where none is in reach there is no bridge's gate 319ms
+     ✓ no land pick within 100 m of the river's line where another place is left; in a town all of whose edge lies so near they are made there 548ms
+     ✓ the picks count from the bridge's and draw what they draw without it 375ms
+     ✓ the nodes about a deck that no approach may pass are kept off from the start: two towns whose first wall stands far from the river have their bridge so 788ms
+     ✓ with picks given no bridge is asked for 590ms
+     × river CITY 190 with a limit of 15, its first wall far from the river: gate 0 leads over the bridge the last wall comes to 4776ms
+     ✓ river CITY 151: a deck whose dry node on the far bank lies round a corner of the shore is no bridge for the gate, for S4 would give the road up as wet 4642ms
+     × river CITY 25 at 60 m and 20 at 45 m with their centres near the bank: one gate on the quay, the bridge's, and S4 lays the road over it 5114ms
+   ✓ the wall's course is told of the rivers that bound the town (LINE 6) (1)
+     ✓ 15 m from the bank for the last wall and for one whose line the next shares; 180 m where town stands between them 1207ms
+ ✓ |layout| test/backbone/bridge.test.ts (8 tests) 49896ms
+   ✓ a gate on the quay and its bridge (c-01 S18; Q339) (8)
+     ✓ seed 1, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up 3121ms
+     ✓ seed 5, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up 1816ms
+     ✓ seed 1, a deck of 110 m: the outward way holds the span, the bridge is built, no part is given up 1958ms
+     ✓ seed 5, a deck of 110 m: the outward way holds the span, the bridge is built, no part is given up 1723ms
+     ✓ the approach is that of the whole road: a part that begins a node before the deck is refused alone, and taken with the road that leads to it 1587ms
+     ✓ a road that comes to the deck along the quay, at a right angle to it, is refused with the whole road too 1581ms
+     ✓ river CITY 1 to 10 in M0's own place: every part of every road is committed, as before this reading 34272ms
+     ✓ a gate the wall's course has slid onto the lattice edge the deck begins on: the road goes from the gate to the deck's end and over 3832ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a narrower river bounds a stage that would take no real piece beyond it (LINE 2) > river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the river bounds, S3 lays the town, and its wall does not meet the river
+AssertionError: expected [ 23495, 23695, 23696, 23697, …(155) ] to deeply equal [ 23495, 23695, 23696, 23697, …(155) ]
+
+- Expected
++ Received
+
+@@ -19,11 +19,11 @@
+    24708,
+    24709,
+    24710,
+    24911,
+    24912,
+-   24913,
++   25113,
+    25114,
+    25115,
+    25315,
+    25514,
+    25715,
+
+ ❯ landAndBridge test/siting/bank.test.ts:430:21
+    428|     const r = s.routes.find((q) => q.ordinal === 0) as S3Slice['routes…
+    429|     // Its course is the one found whole: not laid again, not joined.
+    430|     expect(r.nodes).toEqual(s.solvedRoutes.find((q) => q.ordinal === 0…
+       |                     ^
+    431|     const cs = crossingsOf(rg, r.nodes).filter((c) => c.deck.id === s.…
+    432|     expect(cs).toHaveLength(1);
+ ❯ test/siting/bank.test.ts:190:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > gate 0 is the bridge's, on decks of 40 and 60 m: its road runs over the deck, every other keeps to its own bank and off the quay
+AssertionError: expected [ 8461, 8341, 8342, 8223, 8224, …(57) ] to deeply equal [ 8461, 8341, 8342, 8343, 8224, …(57) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    8461,
+    8341,
+    8342,
+-   8343,
++   8223,
+    8224,
+    8225,
+    8345,
+    8346,
+    8347,
+
+ ❯ landAndBridge test/siting/bank.test.ts:430:21
+    428|     const r = s.routes.find((q) => q.ordinal === 0) as S3Slice['routes…
+    429|     // Its course is the one found whole: not laid again, not joined.
+    430|     expect(r.nodes).toEqual(s.solvedRoutes.find((q) => q.ordinal === 0…
+       |                     ^
+    431|     const cs = crossingsOf(rg, r.nodes).filter((c) => c.deck.id === s.…
+    432|     expect(cs).toHaveLength(1);
+ ❯ test/siting/bank.test.ts:461:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > a deck whose far bank ends at a second water 40 m on is passed over for the next; where none is in reach there is no bridge's gate
+AssertionError: expected [ 8577, 8697, 8818, 8938, 9057, …(99) ] to deeply equal [ 8577, 8697, 8818, 8938, 9058, …(97) ]
+
+- Expected
++ Received
+
+@@ -1,19 +1,21 @@
+  [
+    8577,
+    8697,
+    8818,
+    8938,
+-   9058,
+-   9179,
+-   9299,
+-   9420,
+-   9540,
+-   9661,
+-   9781,
+-   9902,
+-   10023,
++   9057,
++   9178,
++   9298,
++   9419,
++   9539,
++   9660,
++   9779,
++   9900,
++   10021,
++   10022,
++   10143,
+    10144,
+    10024,
+    10025,
+    10026,
+    10027,
+
+ ❯ landAndBridge test/siting/bank.test.ts:430:21
+    428|     const r = s.routes.find((q) => q.ordinal === 0) as S3Slice['routes…
+    429|     // Its course is the one found whole: not laid again, not joined.
+    430|     expect(r.nodes).toEqual(s.solvedRoutes.find((q) => q.ordinal === 0…
+       |                     ^
+    431|     const cs = crossingsOf(rg, r.nodes).filter((c) => c.deck.id === s.…
+    432|     expect(cs).toHaveLength(1);
+ ❯ test/siting/bank.test.ts:470:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > river CITY 190 with a limit of 15, its first wall far from the river: gate 0 leads over the bridge the last wall comes to
+AssertionError: expected [ 22701, 22501, 22302, 22101, …(124) ] to deeply equal [ 22701, 22501, 22302, 22101, …(124) ]
+
+- Expected
++ Received
+
+@@ -15,11 +15,11 @@
+    20102,
+    19901,
+    19700,
+    19499,
+    19299,
+-   19098,
++   19099,
+    18899,
+    18698,
+    18497,
+    18297,
+    18098,
+
+ ❯ landAndBridge test/siting/bank.test.ts:430:21
+    428|     const r = s.routes.find((q) => q.ordinal === 0) as S3Slice['routes…
+    429|     // Its course is the one found whole: not laid again, not joined.
+    430|     expect(r.nodes).toEqual(s.solvedRoutes.find((q) => q.ordinal === 0…
+       |                     ^
+    431|     const cs = crossingsOf(rg, r.nodes).filter((c) => c.deck.id === s.…
+    432|     expect(cs).toHaveLength(1);
+ ❯ test/siting/bank.test.ts:538:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > river CITY 25 at 60 m and 20 at 45 m with their centres near the bank: one gate on the quay, the bridge's, and S4 lays the road over it
+AssertionError: expected [ 27236, 27237, 27437, 27438, …(212) ] to deeply equal [ 27236, 27037, 27038, 27238, …(213) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,9 @@
+  [
+    27236,
+-   27037,
+-   27038,
+-   27238,
++   27237,
++   27437,
+    27438,
+    27239,
+    27240,
+    27241,
+    27242,
+
+ ❯ landAndBridge test/siting/bank.test.ts:430:21
+    428|     const r = s.routes.find((q) => q.ordinal === 0) as S3Slice['routes…
+    429|     // Its course is the one found whole: not laid again, not joined.
+    430|     expect(r.nodes).toEqual(s.solvedRoutes.find((q) => q.ordinal === 0…
+       |                     ^
+    431|     const cs = crossingsOf(rg, r.nodes).filter((c) => c.deck.id === s.…
+    432|     expect(cs).toHaveLength(1);
+ ❯ test/siting/bank.test.ts:565:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 38 passed (43)
+   Start at  22:56:02
+   Duration  134.54s (tests 97%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/mut/4j.json

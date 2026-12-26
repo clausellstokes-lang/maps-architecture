@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s20/mut/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2010534531 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2010534531 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/bank.test.ts (38 tests | 2 failed | 25 skipped) 30916ms
+   ❯ the gates by the river and the bridge's (LINE 4) (13)
+     × so too at a deck that runs along no axis, whichever of its ends the plan names first 652ms
+     × river CITY 25 at 60 m and 20 at 45 m with their centres near the bank: one gate on the quay, the bridge's, and S4 lays the road over it 6416ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > so too at a deck that runs along no axis, whichever of its ends the plan names first
+AssertionError: expected 'none' to be 'bridge:0' // Object.is equality
+
+Expected: "bridge:0"
+Received: "none"
+
+ ❯ test/siting/bank.test.ts:489:47
+    487|       for (const [a, b] of [[near, far], [far, near]]) {
+    488|         const s = s3Slice(made({ seed, faces, decks: [deck(0, a, b)] }…
+    489|         expect(s.report.river?.gates?.bridge).toBe('bridge:0');
+       |                                               ^
+    490|         expect(besideItsDeck(s)).toBeLessThan(1_000);
+    491|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > river CITY 25 at 60 m and 20 at 45 m with their centres near the bank: one gate on the quay, the bridge's, and S4 lays the road over it
+AssertionError: expected 'none' to be 'bridge:16' // Object.is equality
+
+Expected: "bridge:16"
+Received: "none"
+
+ ❯ test/siting/bank.test.ts:603:45
+    601|       expect(bugs).toEqual([]);
+    602|       const s = slice as S3Slice;
+    603|       expect(s.report.river?.gates?.bridge).toBe(bridge);
+       |                                             ^
+    604|       landAndBridge(s);
+    605|       const front = s.levelSet.contour.filter((_, i) => (s.levelSet.fi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed | 25 skipped (38)
+   Start at  23:17:42
+   Duration  34.10s (tests 91%, transform 7%, import 2%)
+

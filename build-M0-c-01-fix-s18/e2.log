@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/enceinte/water.test.ts (17 tests | 1 failed) 9718ms
+   ❯ the water gate on a synthetic river (C-0087) (7)
+     × seed 5: the trace crosses the water only at its water gates, each once, the wall's edge between the banks lying across the water 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/water.test.ts > the water gate on a synthetic river (C-0087) > seed 5: the trace crosses the water only at its water gates, each once, the wall's edge between the banks lying across the water
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/enceinte/water.test.ts:92:23
+     90|       for (const e of across) {
+     91|         const gates = e.rows.filter((r) => r.role === 'wall_gate');
+     92|         expect(gates).toHaveLength(1);
+       |                       ^
+     93|       }
+     94|       for (const g of c.commit.waterGates) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 43 passed (44)
+   Start at  21:15:27
+   Duration  67.18s (tests 93%, transform 5%, import 2%)
+

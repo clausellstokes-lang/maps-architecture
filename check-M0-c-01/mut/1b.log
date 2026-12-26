@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/rings.test.ts (11 tests | 1 failed) 4996ms
+   ✓ the walls of a town by the option (3)
+     ✓ without it the walls are drawn; two walls and a growth of 1.6 give the split of the CITY row 537ms
+     ✓ one wall: the core is all the walled land and the ribbon follows it 8ms
+     ✓ the walled stages hold the walled land and all of them the whole, whatever the growth; a growth of 1 or less is refused 180ms
+   ❯ the walls drawn by the town's key (8)
+     ✓ one wall in one town of three, and the growth even over two to five 68ms
+     ✓ holds the first towns: the order of the two uniforms and the row they are read by 0ms
+     ✓ the share outside the last wall: even over its range, the walls where they were, the walled land untouched 73ms
+     ✓ is the town's own whatever its size and its frame, and the run's as the bare fixture's 3198ms
+     × the limit from which a river stops the walls, and whether town stands between two walls there: a fourth and a fifth number (Q339) 52ms
+     ✓ the older three numbers are those of the towns before it, to the last bit 2ms
+     ✓ walls given by hand keep the town's own limit and its own draw for the town between, but where they name them 872ms
+     ✓ a rung whose row has no draw refuses it 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/rings.test.ts > the walls drawn by the town's key > the limit from which a river stops the walls, and whether town stands between two walls there: a fourth and a fifth number (Q339)
+AssertionError: expected 0.116 to be greater than 0.29
+ ❯ test/siting/rings.test.ts:120:21
+    118|     }
+    119|     // A third of the towns by the law lie under 15 + 25 / 9 m.
+    120|     expect(low / N).toBeGreaterThan(0.29);
+       |                     ^
+    121|     expect(low / N).toBeLessThan(0.37);
+    122|     expect(between / N).toBeGreaterThan(0.29);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  22:34:40
+   Duration  8.17s (tests 62%, transform 32%, import 6%)
+
+  Transform  |layout| transforming modules took 2.55s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/mut/1b.json

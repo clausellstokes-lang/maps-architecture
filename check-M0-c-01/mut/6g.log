@@ -1,0 +1,381 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m3
+
+ ❯ |layout| test/enceinte/course.test.ts (62 tests | 1 failed | 58 skipped) 12552ms
+   ↓ the shape on hand rings (18)
+     ↓ P1: on level ground the points keep their places on the edge, and no side is over 77 m
+     ↓ P1b: a steady slope moves the wall uphill, by at most 17 m at 30 %
+     ↓ P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn
+     ↓ P3: a gate on a tip of 25 degrees slides along its street to the straight side
+     ↓ P4: a slanting river is crossed by the shortest chord the slides allow
+     ↓ a wide river: the ends slide only as far as the whole chord keeps the band
+     ↓ a crossing whose neighbours are drawn inward has them pushed out until it turns by at most 10 degrees
+     ↓ P14: every point keeps the clearance inside the map's border
+     ↓ a slid crossing keeps the clearance too: a river that narrows outward
+     ↓ P12: a gate with a river's bank inside its arm turns outward, and is told with its angle
+     ↓ P5: between a crossing and a gate 28 m from it stands no point
+     ↓ a street that ends just outside the edge draws its side out to it
+     ↓ P11: two streets that change places between the edge and the side: the gates stand in the side's order
+     ↓ two ways that cross a side less than a metre apart are one crossing: the side is not moved for them (N-109)
+     ↓ a point the ground draws inward stops 2 m short of the core (N-111)
+     ↓ gates at one place, alone on the ring, leave the whole ring to its points
+     ↓ a ring of four points keeps its places: a pair of corners is read once
+     ↓ a pond across the edge is passed on dry land
+   ↓ the stored CITY edges (22)
+     ↓ P6: flat-1-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-3000-7-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-3000-8-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-1-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-5-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-42-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-156-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-coarse-197-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-coarse-242-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: river-9-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P7, P9, P12, P14: flat-1-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-3000-7-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-3000-8-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-1-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-5-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-coarse-242-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: river-9-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P15: a gate whose street meets its side far along the wall stands there, on its street
+     ↓ P8: the input is unchanged, two calls and the edge the other way round give the same bytes
+   ↓ P10: why there is no course, and what is left as it was (16)
+     ↓ few points: a ring of 20 m radius with two gates, and an edge that is no ring
+     ↓ turned inside out: a ring of 40 m radius with two gates
+     ↓ a street in a crossing
+     ↓ touches itself: two rounds joined by a neck 6 m wide
+     ↓ over the core: a core that reaches farther across the edge than the wall can go round it
+     ↓ a river that ends 16 m outside the edge, where the map ends, is passed round its end
+     ↓ over water: a pond lies across the edge, and a gate in it stays where it was
+     ↓ out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid
+     ↓ a gate whose street misses its side keeps its place, and the reason is given
+     ↓ no gate stands within 54 cm of water
+     ↓ a side stands half a metre clear of water
+     ↓ a gate whose street meets its side more than 120 m away keeps its place, told once with its turn
+     ↓ a gate whose street cuts its side beyond the band keeps its place, and the reason is given
+     ↓ a crossing whose cheapest chord cannot be cleared takes the next
+     ↓ the second laying is not kept where its list of reasons is the longer
+     ↓ a crossing no pair of ends clears stays as it was found, and the reason is given
+   ❯ a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) (4)
+     ✓ an edge 30 m behind a waving bank: 15 m at the least, on level ground and on ground that rises 10 m to the bank; without it 3 m and none 2121ms
+     ✓ an edge that stands nearer than asked: the wall keeps what the edge keeps, less half a metre, and a course is given 1417ms
+     × a finger of the edge narrower than two sides falls out at its neck, every gate on the line; with a gate at its tip there is no course 2128ms
+     ✓ told of none, the course is that without the word 6883ms
+   ↓ P13: heightAt (2)
+     ↓ has one slope on both sides of a line through cells' centres where the ground's slope changes
+     ↓ gives a plane its own height in metres, each cell's value at its centre, and stays finite off the grid
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) > a finger of the edge narrower than two sides falls out at its neck, every gate on the line; with a gate at its tip there is no course
+AssertionError: expected { line: [ …(60) ], …(5) } to deeply equal { why: 'touches itself' }
+
+- Expected
++ Received
+
+  {
+-   "why": "touches itself",
++   "counts": {
++     "layings": [
++       {
++         "newtonSteps": 1,
++         "pass": 0,
++         "unslid": [],
++       },
++       {
++         "newtonSteps": 2,
++         "pass": 1,
++         "unslid": [],
++       },
++     ],
++   },
++   "crossings": [],
++   "gates": [
++     {
++       "x": 4197,
++       "y": 59185,
++     },
++     {
++       "x": -57364,
++       "y": -15162,
++     },
++     {
++       "x": 72000,
++       "y": 0,
++     },
++   ],
++   "held": [
++     {
++       "at": "gate",
++       "index": 2,
++       "turnCdeg": 12797,
++       "why": "missed",
++     },
++   ],
++   "line": [
++     {
++       "x": 63332,
++       "y": 3245,
++     },
++     {
++       "x": 58846,
++       "y": 8096,
++     },
++     {
++       "x": 56729,
++       "y": 14424,
++     },
++     {
++       "x": 55148,
++       "y": 20837,
++     },
++     {
++       "x": 52971,
++       "y": 27140,
++     },
++     {
++       "x": 49893,
++       "y": 33099,
++     },
++     {
++       "x": 45982,
++       "y": 38572,
++     },
++     {
++       "x": 41393,
++       "y": 43503,
++     },
++     {
++       "x": 36259,
++       "y": 47865,
++     },
++     {
++       "x": 30673,
++       "y": 51631,
++     },
++     {
++       "x": 24700,
++       "y": 54751,
++     },
++     {
++       "x": 18399,
++       "y": 57134,
++     },
++     {
++       "x": 11844,
++       "y": 58640,
++     },
++     {
++       "x": 4197,
++       "y": 59185,
++     },
++     {
++       "x": -3431,
++       "y": 59728,
++     },
++     {
++       "x": -9975,
++       "y": 59191,
++     },
++     {
++       "x": -16398,
++       "y": 57783,
++     },
++     {
++       "x": -22611,
++       "y": 55625,
++     },
++     {
++       "x": -28544,
++       "y": 52795,
++     },
++     {
++       "x": -34136,
++       "y": 49342,
++     },
++     {
++       "x": -39321,
++       "y": 45307,
++     },
++     {
++       "x": -44038,
++       "y": 40734,
++     },
++     {
++       "x": -48229,
++       "y": 35675,
++     },
++     {
++       "x": -51844,
++       "y": 30189,
++     },
++     {
++       "x": -54842,
++       "y": 24342,
++     },
++     {
++       "x": -57190,
++       "y": 18204,
++     },
++     {
++       "x": -58861,
++       "y": 11847,
++     },
++     {
++       "x": -59823,
++       "y": 5341,
++     },
++     {
++       "x": -60012,
++       "y": -1232,
++     },
++     {
++       "x": -59322,
++       "y": -7761,
++     },
++     {
++       "x": -57364,
++       "y": -15162,
++     },
++     {
++       "x": -55406,
++       "y": -22566,
++     },
++     {
++       "x": -52698,
++       "y": -28734,
++     },
++     {
++       "x": -49172,
++       "y": -34486,
++     },
++     {
++       "x": -44978,
++       "y": -39772,
++     },
++     {
++       "x": -40216,
++       "y": -44549,
++     },
++     {
++       "x": -34955,
++       "y": -48766,
++     },
++     {
++       "x": -29260,
++       "y": -52373,
++     },
++     {
++       "x": -23199,
++       "y": -55324,
++     },
++     {
++       "x": -16846,
++       "y": -57579,
++     },
++     {
++       "x": -10280,
++       "y": -59106,
++     },
++     {
++       "x": -3585,
++       "y": -59886,
++     },
++     {
++       "x": 3156,
++       "y": -59910,
++     },
++     {
++       "x": 9858,
++       "y": -59178,
++     },
++     {
++       "x": 16435,
++       "y": -57700,
++     },
++     {
++       "x": 22805,
++       "y": -55494,
++     },
++     {
++       "x": 28890,
++       "y": -52591,
++     },
++     {
++       "x": 34614,
++       "y": -49027,
++     },
++     {
++       "x": 39899,
++       "y": -44838,
++     },
++     {
++       "x": 44656,
++       "y": -40060,
++     },
++     {
++       "x": 48783,
++       "y": -34736,
++     },
++     {
++       "x": 52175,
++       "y": -28935,
++     },
++     {
++       "x": 54813,
++       "y": -22783,
++     },
++     {
++       "x": 56941,
++       "y": -16466,
++     },
++     {
++       "x": 59339,
++       "y": -10130,
++     },
++     {
++       "x": 63670,
++       "y": -3824,
++     },
++     {
++       "x": 67835,
++       "y": -1912,
++     },
++     {
++       "x": 72000,
++       "y": 0,
++     },
++     {
++       "x": 70500,
++       "y": 0,
++     },
++     {
++       "x": 65515,
++       "y": 3435,
++     },
++   ],
++   "shores": [],
+  }
+
+ ❯ test/enceinte/course.test.ts:596:81
+    594|     expect(laid(input(farther, [a, b], { apart: elsewhere })).line.len…
+    595|     const atTip = [...input(farther, [a, b]).streets, { at: P(72_000, …
+    596|     expect(layCourse(input(farther, [], { streets: atTip, apart: elsew…
+       |                                                                                 ^
+    597|   });
+    598|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed | 58 skipped (62)
+   Start at  22:52:57
+   Duration  15.71s (tests 81%, transform 16%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/mut/6g.json

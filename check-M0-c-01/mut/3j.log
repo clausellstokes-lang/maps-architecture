@@ -1,0 +1,107 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/bank.test.ts (35 tests | 1 failed) 95063ms
+   ✓ which rivers bound a town (LINE 2) (8)
+     ✓ a river as wide as the limit bounds, one a centimetre under it does not 1421ms
+     ✓ it is as wide as the deck the town reaches first, and that one width holds for all of it 1911ms
+     ✓ one no deck leads over is wider than any limit 366ms
+     ✓ the plaza's own bank: no node beyond, though an edge spans a river of 18 m from dry node to dry node; the nodes beyond a brook are its own 1103ms
+     ✓ 38 m between plaza and bank for the quay and the wall: at 37 m the river is crossed, at 39 m it bounds 1265ms
+     ✓ one the last wall does not come to bounds nothing: the town as with no limit at all, its road over that river too 981ms
+     ✓ a stage 1 without a wall, and a town without water, are bounded by none; the last walled stage is counted by the regimes 475ms
+     ✓ each distance to a bank is exact up to 300 m and Infinity beyond, and read again for the nodes that have moved 49ms
+   ✓ a narrower river bounds a stage that would take no real piece beyond it (LINE 2) (4)
+     ✓ a river of 20 m under a limit of 40: crossed where the town holds land beyond, bounding where under 7 ha are left 778ms
+     ✓ or where all of it lies within 100 m of the river, however long it is 445ms
+     ✓ river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the river bounds, S3 lays the town, and its wall does not meet the river 15486ms
+     ✓ relief-60 CITY 20 with a limit of 40: it bounds the first wall alone, behind 30 m of quay, and the later one takes a real piece beyond 7100ms
+   ❯ a walled stage grows on its own bank behind a strip of quay (LINE 3) (12)
+     ✓ a river of 60 m, and one of 18 m a lattice edge spans: the line runs along the bank at 30 m, straight 1370ms
+     ✓ two walls: 185 m where town is to stand between them, 30 m where not, or where the plaza leaves no room for it, which the report says 2117ms
+     ✓ at a limit above its width the town is the one with no such rule 344ms
+     ✓ a hairpin of the river that reaches into the town: its water between the town's two banks is not taken 304ms
+     ✓ with the centre 80 m from the bank the plaza stands inside and clear, the line nearer the bank before it alone, and never past it 345ms
+     ✓ a brook beyond the river is never reached, though the pick contour is not rounded 394ms
+     ✓ no closed node is chosen, whatever reached it: not by a ring the stage keeps clear that stands on the quay 261ms
+     ✓ in the rounding a closed node keeps its plain land share, held or not, though a brook runs near it 497ms
+     ✓ a pond the town grows all round is the one closed ground it encloses 225ms
+     × the slice hands on T over every deck as its own field, and the walled one with its level set, both on the lattice the roads lie on 969ms
+     ✓ the room of a node: its distance less the quay on its own bank, less than none in the river and beyond, all it wants in a brook 738ms
+     ✓ flat CITY 1, 3, 7 and river CITY 1 to 5 and 8, relief-60 CITY 38 whose plaza stands 20 cm from the river: no river bounds, the slice as recorded 27398ms
+   ✓ the gates by the river and the bridge's (LINE 4) (10)
+     ✓ fewer gates where a tenth of the edge runs along the water: of those above two a quarter less; a requested number stands 863ms
+     ✓ gate 0 is the bridge's, on decks of 40 and 60 m: its road runs over the deck, every other keeps to its own bank and off the quay 1374ms
+     ✓ a deck whose far bank ends at a second water 40 m on is passed over for the next; where none is in reach there is no bridge's gate 807ms
+     ✓ no land pick within 100 m of the river's line where another place is left; in a town all of whose edge lies so near they are made there 615ms
+     ✓ the picks count from the bridge's and draw what they draw without it 244ms
+     ✓ the nodes about a deck that no approach may pass are kept off from the start: two towns whose first wall stands far from the river have their bridge so 704ms
+     ✓ with picks given no bridge is asked for 601ms
+     ✓ river CITY 190 with a limit of 15, its first wall far from the river: gate 0 leads over the bridge the last wall comes to 5710ms
+     ✓ river CITY 151: a deck whose dry node on the far bank lies round a corner of the shore is no bridge for the gate, for S4 would give the road up as wet 4817ms
+     ✓ river CITY 25 at 60 m and 20 at 45 m with their centres near the bank: one gate on the quay, the bridge's, and S4 lays the road over it 11834ms
+   ✓ the wall's course is told of the rivers that bound the town (LINE 6) (1)
+     ✓ 15 m from the bank for the last wall and for one whose line the next shares; 180 m where town stands between them 1138ms
+ ❯ |layout| test/siting/wide.test.ts (12 tests | 2 failed) 163095ms
+   ✓ the long steps of a lattice (C-0604) (3)
+     ✓ one between every two neighbouring directions whose four short edges are open and take no deck, at the cost of its own straight segment 614ms
+     ✓ of two middle nodes as cheap the one in the lower of its three upward directions is taken, both ways 16ms
+     ✓ a factor on the short steps holds for a long one: the mean of the two it is written as, closed when a node beside it is 95ms
+   ❯ a course at 30 degrees to an axis is straight (C-0604) (3)
+     ✓ without jitter: within 1 m of its line over 1 km, by the least-cost search and by the one with a price on its turns 134ms
+     ✓ on the fixture's lattice, whose nodes are moved by up to 5 m: within 10 m of its line over 1 km, by the least-cost search and by the one with a price on its turns 65ms
+     × the deck rule's re-solve keeps the six directions: no middle node in its course 271ms
+   ❯ the lattice the roads lie on (C-0604) (6)
+     × a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small 1572ms
+     ✓ a triangle that would fold or fall under 50 square metres keeps the node, one that would not lets it move 11ms
+     ✓ a middle node stays where an open edge would then meet water off a deck, or a reservation (Q349); a closed one does not hold it, nor a deck's own 12ms
+     ✓ no open edge of a slice's lattice meets water off a deck, or the plaza: river CITY 11, 18, 25 and 59, relief-60 CITY 9, 11, 15, 34, 64 and 88, small river towns 65314ms
+     ✓ flat CITY 1 to 20: the slice's lattice sound, no two roads across one another but at a node, the axes no longer seen 26981ms
+     ✓ river CITY 1 to 20: the same lattice and no road across another 68005ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a walled stage grows on its own bank behind a strip of quay (LINE 3) > the slice hands on T over every deck as its own field, and the walled one with its level set, both on the lattice the roads lie on
+Error: node 5093: Infinity for 29856 cm
+ ❯ test/siting/bank.test.ts:355:65
+    353|     s.lattice.points.forEach((p, i) => {
+    354|       const cm = Math.min(Math.abs(p.x - 15_000), Math.abs(p.x - 21_00…
+    355|       if (bank.off[i] !== (cm <= 30_000 ? cm : Infinity)) throw new Er…
+       |                                                                 ^
+    356|       if (p.x !== before[i].x && cm <= 30_000) moved += 1;
+    357|     });
+ ❯ test/siting/bank.test.ts:353:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > a course at 30 degrees to an axis is straight (C-0604) > the deck rule's re-solve keeps the six directions: no middle node in its course
+AssertionError: expected 5 to be greater than 5
+ ❯ test/siting/wide.test.ts:151:46
+    149|     const off = resolveOffDecks(L, pick, new Uint8Array(L.points.lengt…
+    150|     expect(off.routes[0].middles).toEqual([]);
+    151|     expect(s.solvedRoutes[0].middles.length).toBeGreaterThan(5);
+       |                                              ^
+    152|   });
+    153| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > the lattice the roads lie on (C-0604) > a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small
+AssertionError: expected 1 to be less than or equal to 0.69
+ ❯ test/siting/wide.test.ts:265:20
+    263|       });
+    264|       // Only a triangle keeps one that may move: a few in a hundred a…
+    265|       expect(stay).toBeLessThanOrEqual(0.03 * may.size);
+       |                    ^
+    266|       // The line was read before: the slice's own is the level set of…
+    267|       const set = levelSet(solvedField(s), s.threshold.t, { keepClear:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 44 passed (47)
+   Start at  22:50:04
+   Duration  261.98s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/mut/3j.json

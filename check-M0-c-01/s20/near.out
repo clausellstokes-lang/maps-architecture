@@ -1,0 +1,32 @@
+near rc=1: 14 of 14 files, 198 tests passed, 31 failed, seed 1069642844, strength full
+  red: packages/layout/test/backbone/frame.test.ts > S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) 3535584350: gate:0/out's site given up with no other site in the band — re-solved round it, served dry to the frame
+  red: packages/layout/test/backbone/frame.test.ts > S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) 3207739920: gate:1/out's site given up, the band's other site unusable, no path — unserved by rule, and S4's report lists it
+  red: packages/layout/test/backbone/frame.test.ts > S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) 3418200249: gate:0/out spans bridge:1 on the deck's wet edges only — 11 points, the span after the third
+  red: packages/layout/test/backbone/frame.test.ts > S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) 3418200249: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*)
+  red: packages/layout/test/backbone/frame.test.ts > the run's gate records where the first wall crosses the river (c-03 S6; Q275) 6: every gate the wall names has its record after S4, its two water gates as S3 wrote them
+  red: packages/layout/test/siting/course.test.ts > a street on a made slope (C-0603) 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not
+  red: packages/layout/test/siting/course.test.ts > a street on a made slope (C-0603) 60 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not
+  red: packages/layout/test/siting/course.test.ts > a street on a made slope (C-0603) on ground of 100 and 200 % the legs part too
+  red: packages/layout/test/siting/course.test.ts > a street on a made slope (C-0603) on tilted CITY ground, a road re-routed outside among them, the same holds
+  red: packages/layout/test/siting/course.test.ts > a course keeps off the boundary (C-0604) flat CITY 2, 6, 13, 32 and 33: beyond the fifth node from its gate no course has a node beside the boundary, though one of each town had as solved
+  red: packages/layout/test/siting/course.test.ts > a course keeps off the boundary (C-0604) flat CITY 50 and 53: the street inside is not made straight along the wall
+  red: packages/layout/test/siting/course.test.ts > streets that meet, part and meet again are counted (C-0603) the slice reports them, of its routes as laid: whole routes, one that meets another inside and again in the land among them
+  red: packages/layout/test/siting/course.test.ts > the courses as recorded (round S11) the cone at 30 %, seed 2
+  red: packages/layout/test/siting/course.test.ts > the courses as recorded (round S11) the cone at 30 %, seed 7
+  red: packages/layout/test/siting/course.test.ts > the courses as recorded (round S11) the cone at 60 %, seed 6
+  red: packages/layout/test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3
+  red: packages/layout/test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) draws 360 uniforms a pick, one per whole degree of bearing, however many candidates there are
+  red: packages/layout/test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) a candidate takes the number of its own degree: the first pick stands in the degree with the greatest number, the lowest node there
+  red: packages/layout/test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) a candidate added beside a pick already taken, which its gap keeps from ever winning, changes no pick
+  red: packages/layout/test/siting/picks.test.ts > §4.2 S3 (7)'s deck rule excludes a straddling deck edge in both directions (C-0397) a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only
+  red: packages/layout/test/siting/picks.test.ts > picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) seed 3, river at x 200–240 m, deck at y 0 m: no pick or gate on water, every route served, N gates
+  red: packages/layout/test/siting/span-water.test.ts > an unwalled stage takes the water between its own banks and no other (C-0602) a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside
+  red: packages/layout/test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) a river, seed 1 at CITY: the same
+  red: packages/layout/test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) a river, seed 9 at CITY: the same
+  red: packages/layout/test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) a river, seed 23 at CITY: the same
+  red: packages/layout/test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) rolling ground with a river, seed 1 at CITY: the same
+  red: packages/layout/test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) rolling ground with a river, seed 2 at CITY: the same
+  red: packages/layout/test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) rolling ground with a river, seed 12 at CITY: the same
+  red: packages/layout/test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) the pockets it counts are the rounding's own, on a town where the set before it has another number of them
+  red: packages/layout/test/siting/wide.test.ts > a course at 30 degrees to an axis is straight (C-0604) the deck rule's re-solve keeps the six directions: no middle node in its course
+  red: packages/layout/test/siting/wide.test.ts > the lattice the roads lie on (C-0604) a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small

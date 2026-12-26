@@ -1,0 +1,292 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (62 tests | 1 failed | 58 skipped) 4949ms
+   ❯ a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) (4)
+     × a finger of the edge narrower than two sides falls out at its neck, every gate on the line; with a gate at its tip there is no course 1357ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) > a finger of the edge narrower than two sides falls out at its neck, every gate on the line; with a gate at its tip there is no course
+AssertionError: expected { line: [ …(56) ], …(5) } to deeply equal { why: 'touches itself' }
+
+- Expected
++ Received
+
+  {
+-   "why": "touches itself",
++   "counts": {
++     "layings": [
++       {
++         "newtonSteps": 4,
++         "pass": 0,
++         "unslid": [],
++       },
++       {
++         "newtonSteps": 4,
++         "pass": 1,
++         "unslid": [],
++       },
++     ],
++   },
++   "crossings": [],
++   "gates": [
++     {
++       "x": 4197,
++       "y": 59185,
++     },
++     {
++       "x": -57365,
++       "y": -15162,
++     },
++   ],
++   "held": [],
++   "line": [
++     {
++       "x": 59385,
++       "y": -414,
++     },
++     {
++       "x": 56742,
++       "y": 6742,
++     },
++     {
++       "x": 56344,
++       "y": 13320,
++     },
++     {
++       "x": 55528,
++       "y": 20022,
++     },
++     {
++       "x": 53535,
++       "y": 26525,
++     },
++     {
++       "x": 50417,
++       "y": 32597,
++     },
++     {
++       "x": 46425,
++       "y": 38152,
++     },
++     {
++       "x": 41770,
++       "y": 43165,
++     },
++     {
++       "x": 36578,
++       "y": 47616,
++     },
++     {
++       "x": 30928,
++       "y": 51467,
++     },
++     {
++       "x": 24881,
++       "y": 54661,
++     },
++     {
++       "x": 18494,
++       "y": 57100,
++     },
++     {
++       "x": 11844,
++       "y": 58639,
++     },
++     {
++       "x": 4197,
++       "y": 59185,
++     },
++     {
++       "x": -3431,
++       "y": 59730,
++     },
++     {
++       "x": -9975,
++       "y": 59193,
++     },
++     {
++       "x": -16398,
++       "y": 57783,
++     },
++     {
++       "x": -22611,
++       "y": 55625,
++     },
++     {
++       "x": -28545,
++       "y": 52794,
++     },
++     {
++       "x": -34136,
++       "y": 49341,
++     },
++     {
++       "x": -39321,
++       "y": 45306,
++     },
++     {
++       "x": -44038,
++       "y": 40734,
++     },
++     {
++       "x": -48229,
++       "y": 35675,
++     },
++     {
++       "x": -51844,
++       "y": 30189,
++     },
++     {
++       "x": -54842,
++       "y": 24342,
++     },
++     {
++       "x": -57190,
++       "y": 18204,
++     },
++     {
++       "x": -58862,
++       "y": 11846,
++     },
++     {
++       "x": -59824,
++       "y": 5340,
++     },
++     {
++       "x": -60013,
++       "y": -1233,
++     },
++     {
++       "x": -59323,
++       "y": -7762,
++     },
++     {
++       "x": -57365,
++       "y": -15162,
++     },
++     {
++       "x": -55406,
++       "y": -22567,
++     },
++     {
++       "x": -52654,
++       "y": -28814,
++     },
++     {
++       "x": -49066,
++       "y": -34635,
++     },
++     {
++       "x": -44796,
++       "y": -39976,
++     },
++     {
++       "x": -39944,
++       "y": -44790,
++     },
++     {
++       "x": -34584,
++       "y": -49028,
++     },
++     {
++       "x": -28783,
++       "y": -52637,
++     },
++     {
++       "x": -22612,
++       "y": -55568,
++     },
++     {
++       "x": -16148,
++       "y": -57779,
++     },
++     {
++       "x": -9474,
++       "y": -59240,
++     },
++     {
++       "x": -2678,
++       "y": -59934,
++     },
++     {
++       "x": 4153,
++       "y": -59850,
++     },
++     {
++       "x": 10930,
++       "y": -58988,
++     },
++     {
++       "x": 17565,
++       "y": -57362,
++     },
++     {
++       "x": 23974,
++       "y": -54995,
++     },
++     {
++       "x": 30075,
++       "y": -51920,
++     },
++     {
++       "x": 35794,
++       "y": -48179,
++     },
++     {
++       "x": 41059,
++       "y": -43819,
++     },
++     {
++       "x": 45788,
++       "y": -38878,
++     },
++     {
++       "x": 49857,
++       "y": -33384,
++     },
++     {
++       "x": 53088,
++       "y": -27375,
++     },
++     {
++       "x": 55289,
++       "y": -20948,
++     },
++     {
++       "x": 56483,
++       "y": -14316,
++     },
++     {
++       "x": 57405,
++       "y": -7754,
++     },
++     {
++       "x": 60191,
++       "y": -1355,
++     },
++   ],
++   "shores": [],
+  }
+
+ ❯ test/enceinte/course.test.ts:580:44
+    578|     expect(laid(input(short, [a, b], { apart: elsewhere }))).toEqual(l…
+    579|     const long = fingered(9_000, 1_500);
+    580|     expect(layCourse(input(long, [a, b]))).toEqual({ why: 'touches its…
+       |                                            ^
+    581|     const c = laid(input(long, [a, b], { apart: elsewhere }));
+    582|     expect(Math.max(...c.line.map((p) => p.x))).toBeLessThan(60_500);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 58 skipped (62)
+   Start at  21:51:36
+   Duration  11.65s (transform 49%, tests 43%, import 6%, setup 1%)
+
+  Transform  |layout| transforming modules took 5.65s · 49% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

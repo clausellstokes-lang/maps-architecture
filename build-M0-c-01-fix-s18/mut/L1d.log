@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/rings.test.ts (11 tests | 1 failed) 4827ms
+   ❯ the walls drawn by the town's key (8)
+     × the limit from which a river stops the walls, and whether town stands between two walls there: a fourth and a fifth number (Q339) 98ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/rings.test.ts > the walls drawn by the town's key > the limit from which a river stops the walls, and whether town stands between two walls there: a fourth and a fifth number (Q339)
+AssertionError: expected { walls: 2, …(4) } to deeply equal { walls: 2, …(4) }
+
+- Expected
++ Received
+
+  {
+    "between": false,
+    "growth": 2.0784506797790527,
+    "outside": 0.32361278533935545,
+-   "riverLimitM": 24.60422127360836,
++   "riverLimitM": 18.242059448290835,
+    "walls": 2,
+  }
+
+ ❯ test/siting/rings.test.ts:129:51
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (11)
+   Start at  21:27:15
+   Duration  9.33s (tests 53%, transform 41%, import 6%)
+
+  Transform  |layout| transforming modules took 3.70s · 41% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

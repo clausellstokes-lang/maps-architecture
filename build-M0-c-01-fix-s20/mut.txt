@@ -1,0 +1,44 @@
+sign rc 1
+      Tests  3 failed | 10 passed | 25 skipped (38)
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > of the front nodes the one nearest the point 30 m before the deck is tried first: the pick stands within 10 m of the deck's line, not a row to the side
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > so too at a deck that runs along no axis, whichever of its ends the plan names first
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > the way over the river takes the deck it is looked for at, though a second one lies 25 m beside it: the pick stays at the first deck's line
+AssertionError: expected 2320 to be less than 1000
+AssertionError: expected 2488.004152754387 to be less than 1000
+AssertionError: expected 2607 to be less than 1000
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+sign restored
+ends rc 1
+      Tests  3 failed | 10 passed | 25 skipped (38)
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > of the front nodes the one nearest the point 30 m before the deck is tried first: the pick stands within 10 m of the deck's line, not a row to the side
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > so too at a deck that runs along no axis, whichever of its ends the plan names first
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > the way over the river takes the deck it is looked for at, though a second one lies 25 m beside it: the pick stays at the first deck's line
+AssertionError: expected 2320 to be less than 1000
+AssertionError: expected 2488.004152754387 to be less than 1000
+AssertionError: expected 2607 to be less than 1000
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ends restored
+ends-sign rc 1
+      Tests  3 failed | 10 passed | 25 skipped (38)
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > of the front nodes the one nearest the point 30 m before the deck is tried first: the pick stands within 10 m of the deck's line, not a row to the side
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > so too at a deck that runs along no axis, whichever of its ends the plan names first
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > the way over the river takes the deck it is looked for at, though a second one lies 25 m beside it: the pick stays at the first deck's line
+AssertionError: expected 2320 to be less than 1000
+AssertionError: expected 2488.004152754387 to be less than 1000
+AssertionError: expected 2607 to be less than 1000
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ends-sign restored
+L4p rc 1
+      Tests  1 failed | 12 passed | 25 skipped (38)
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > the way over the river takes the deck it is looked for at, though a second one lies 25 m beside it: the pick stays at the first deck's line
+AssertionError: expected 2034 to be less than 1000
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+L4p restored
+x-first rc 1
+      Tests  2 failed | 11 passed | 25 skipped (38)
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > river CITY 25 at 60 m and 20 at 45 m with their centres near the bank: one gate on the quay, the bridge's, and S4 lays the road over it
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > so too at a deck that runs along no axis, whichever of its ends the plan names first
+AssertionError: expected 'none' to be 'bridge:0' // Object.is equality
+AssertionError: expected 'none' to be 'bridge:16' // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+x-first restored

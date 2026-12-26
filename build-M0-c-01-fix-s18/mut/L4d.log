@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 78498ms
+   ❯ the gates by the river and the bridge's (LINE 4) (8)
+     × fewer gates where a tenth of the edge runs along the water: of those above two a quarter less; a requested number stands 995ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > fewer gates where a tenth of the edge runs along the water: of those above two a quarter less; a requested number stands
+AssertionError: expected [ 4, 4, 'bridge:0' ] to deeply equal [ 5, 5, 'bridge:0' ]
+
+- Expected
++ Received
+
+  [
+-   5,
+-   5,
++   4,
++   4,
+    "bridge:0",
+  ]
+
+ ❯ test/siting/bank.test.ts:408:78
+    406|     expect(two.gates).toHaveLength(4);
+    407|     const asked = s3Slice(made({ growth: 2.5, ha: 220 }), { requestedN…
+    408|     expect([asked.n, asked.gates.length, asked.report.river?.gates?.br…
+       |                                                                              ^
+    409|     for (const t of [s, two, asked]) landAndBridge(t);
+    410|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (31)
+   Start at  21:37:23
+   Duration  82.38s (tests 95%, transform 4%, import 1%)
+

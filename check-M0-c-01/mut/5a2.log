@@ -1,0 +1,68 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m3
+
+ ❯ |layout| test/backbone/bridge.test.ts (8 tests | 4 failed) 49726ms
+   ❯ a gate on the quay and its bridge (c-01 S18; Q339) (8)
+     × seed 1, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up 2826ms
+     × seed 5, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up 1534ms
+     × seed 1, a deck of 110 m: the outward way holds the span, the bridge is built, no part is given up 2132ms
+     × seed 5, a deck of 110 m: the outward way holds the span, the bridge is built, no part is given up 1684ms
+     ✓ the approach is that of the whole road: a part that begins a node before the deck is refused alone, and taken with the road that leads to it 1355ms
+     ✓ a road that comes to the deck along the quay, at a right angle to it, is refused with the whole road too 1268ms
+     ✓ river CITY 1 to 10 in M0's own place: every part of every road is committed, as before this reading 33468ms
+     ✓ a gate the wall's course has slid onto the lattice edge the deck begins on: the road goes from the gate to the deck's end and over 5454ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/bridge.test.ts > a gate on the quay and its bridge (c-01 S18; Q339) > seed 1, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up
+ FAIL  |layout| test/backbone/bridge.test.ts > a gate on the quay and its bridge (c-01 S18; Q339) > seed 5, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up
+ FAIL  |layout| test/backbone/bridge.test.ts > a gate on the quay and its bridge (c-01 S18; Q339) > seed 1, a deck of 110 m: the outward way holds the span, the bridge is built, no part is given up
+ FAIL  |layout| test/backbone/bridge.test.ts > a gate on the quay and its bridge (c-01 S18; Q339) > seed 5, a deck of 110 m: the outward way holds the span, the bridge is built, no part is given up
+AssertionError: expected [ { route: 'gate:0/out', …(5) }, …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "from": "bridge:0",
++     "held": false,
++     "route": "gate:0/out",
++     "rung": "another_site",
++     "to": null,
++     "why": "no other site in the band",
++   },
++   {
++     "held": false,
++     "route": "gate:0/out",
++     "rung": "extra_bridge",
++     "why": "notBuilt(M1)",
++   },
++   {
++     "from": "bridge:0",
++     "held": true,
++     "route": "gate:0/out",
++     "rung": "another_site",
++     "target": "bank",
++     "to": null,
++   },
++ ]
+
+ ❯ test/backbone/bridge.test.ts:31:31
+     29|       expect((gate?.at.x ?? 0) > 11_000 && (gate?.at.x ?? 0) < 14_000)…
+     30|       expect(s4.report.unserved).toEqual([]);
+     31|       expect(s4.report.rungs).toEqual([]);
+       |                               ^
+     32|       const out = s4.routes.find((r) => r.id === 'gate:0/out');
+     33|       expect(out?.spans.map((x) => x.bridge)).toEqual(['bridge:0']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  22:55:51
+   Duration  52.87s (tests 94%, transform 5%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/mut/5a2.json

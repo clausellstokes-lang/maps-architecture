@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 3933ms
+   ❯ which rivers bound a town (LINE 2) (8)
+     × the plaza's own bank: no node beyond, though an edge spans a river of 18 m from dry node to dry node; the nodes beyond a brook are its own 524ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > which rivers bound a town (LINE 2) > the plaza's own bank: no node beyond, though an edge spans a river of 18 m from dry node to dry node; the nodes beyond a brook are its own
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/siting/bank.test.ts:96:59
+     94|     let jumps = 0;
+     95|     for (let u = 0; u < l.points.length; u += 1) {
+     96|       expect(bank.own[u] === 1 && l.points[u].x > 15_000).toBe(false);
+       |                                                           ^
+     97|       for (let e = l.graph.offsets[u]; e < l.graph.offsets[u + 1]; e +…
+     98|         const v = l.graph.targets[e];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (31)
+   Start at  21:27:32
+   Duration  8.22s (tests 49%, transform 43%, import 8%)
+
+  Transform  |layout| transforming modules took 3.49s · 43% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

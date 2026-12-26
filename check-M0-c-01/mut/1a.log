@@ -1,0 +1,68 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/rings.test.ts (11 tests | 2 failed) 5243ms
+   ✓ the walls of a town by the option (3)
+     ✓ without it the walls are drawn; two walls and a growth of 1.6 give the split of the CITY row 458ms
+     ✓ one wall: the core is all the walled land and the ribbon follows it 7ms
+     ✓ the walled stages hold the walled land and all of them the whole, whatever the growth; a growth of 1 or less is refused 144ms
+   ❯ the walls drawn by the town's key (8)
+     ✓ one wall in one town of three, and the growth even over two to five 63ms
+     ✓ holds the first towns: the order of the two uniforms and the row they are read by 0ms
+     ✓ the share outside the last wall: even over its range, the walls where they were, the walled land untouched 61ms
+     ✓ is the town's own whatever its size and its frame, and the run's as the bare fixture's 3290ms
+     × the limit from which a river stops the walls, and whether town stands between two walls there: a fourth and a fifth number (Q339) 45ms
+     × the older three numbers are those of the towns before it, to the last bit 2ms
+     ✓ walls given by hand keep the town's own limit and its own draw for the town between, but where they name them 1167ms
+     ✓ a rung whose row has no draw refuses it 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/rings.test.ts > the walls drawn by the town's key > the limit from which a river stops the walls, and whether town stands between two walls there: a fourth and a fifth number (Q339)
+AssertionError: expected { walls: 2, …(4) } to deeply equal { walls: 2, …(4) }
+
+- Expected
++ Received
+
+  {
+    "between": false,
+    "growth": 2.0784506797790527,
+-   "outside": 0.32361278533935545,
+-   "riverLimitM": 24.60422127360836,
++   "outside": 0.37396271228790284,
++   "riverLimitM": 18.386776353386267,
+    "walls": 2,
+  }
+
+ ❯ test/siting/rings.test.ts:129:51
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/rings.test.ts > the walls drawn by the town's key > the older three numbers are those of the towns before it, to the last bit
+AssertionError: expected 'c9b4196fdeca6c9b' to be '60afd903a6173823' // Object.is equality
+
+Expected: "60afd903a6173823"
+Received: "c9b4196fdeca6c9b"
+
+ ❯ test/siting/rings.test.ts:139:47
+    137|       digest.update(JSON.stringify(older));
+    138|     }
+    139|     expect(digest.digest('hex').slice(0, 16)).toBe('60afd903a6173823');
+       |                                               ^
+    140|   });
+    141|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Start at  22:34:31
+   Duration  8.61s (tests 62%, transform 32%, import 5%)
+
+  Transform  |layout| transforming modules took 2.67s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/mut/1a.json

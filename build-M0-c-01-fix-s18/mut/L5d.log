@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/m2/plat
+
+ ❯ |layout| test/backbone/bridge.test.ts (8 tests | 1 failed) 79415ms
+   ❯ a gate on the quay and its bridge (c-01 S18; Q339) (8)
+     × a gate the wall's course has slid onto the lattice edge the deck begins on: the road goes from the gate to the deck's end and over 6554ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/bridge.test.ts > a gate on the quay and its bridge (c-01 S18; Q339) > a gate the wall's course has slid onto the lattice edge the deck begins on: the road goes from the gate to the deck's end and over
+AssertionError: expected [ 'gate:0/out' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "gate:0/out",
++ ]
+
+ ❯ test/backbone/bridge.test.ts:102:32
+    100|     const [over] = crossingsOf(routeGraph(slice.lattice), road?.nodes …
+    101|     expect(over.before).toBe(gate?.routeIndex);
+    102|     expect(s4.report.unserved).toEqual([]);
+       |                                ^
+    103|     const out = s4.routes.find((r) => r.id === 'gate:0/out');
+    104|     expect(out?.spans).toEqual([{ at: 1, bridge: over.deck.id }]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  21:49:50
+   Duration  85.22s (tests 93%, transform 6%, import 1%)
+

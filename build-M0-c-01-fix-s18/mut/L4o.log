@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/m2/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 103476ms
+   ❯ the gates by the river and the bridge's (LINE 4) (8)
+     × with picks given no bridge is asked for 1178ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > with picks given no bridge is asked for
+AssertionError: expected 'bridge:0' to be 'none' // Object.is equality
+
+Expected: "none"
+Received: "bridge:0"
+
+ ❯ test/siting/bank.test.ts:479:47
+    477|     const s = s3Slice(made());
+    478|     const given = s3Slice(made(), { picks: s.picks.slice(1) });
+    479|     expect(given.report.river?.gates?.bridge).toBe('none');
+       |                                               ^
+    480|     expect(given.gates.map((g) => g.ordinal)).toEqual([1, 2, 3, 4]);
+    481|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 passed (31)
+   Start at  21:46:10
+   Duration  108.11s (tests 96%, transform 3%, import 1%)
+

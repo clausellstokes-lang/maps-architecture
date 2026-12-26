@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (62 tests | 1 failed | 58 skipped) 5619ms
+   ❯ a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) (4)
+     × a finger of the edge narrower than two sides falls out at its neck, every gate on the line; with a gate at its tip there is no course 1639ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) > a finger of the edge narrower than two sides falls out at its neck, every gate on the line; with a gate at its tip there is no course
+Error: course.test: no course: turned inside out
+ ❯ laid test/enceinte/courses.ts:72:25
+     70| export function laid(c: CourseInput): Course {
+     71|   const r = layCourse(c);
+     72|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     73|   return r;
+     74| }
+ ❯ test/enceinte/course.test.ts:592:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 58 skipped (62)
+   Start at  21:57:53
+   Duration  9.78s (tests 59%, transform 34%, import 7%)
+
+  Transform  |layout| transforming modules took 3.23s · 34% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

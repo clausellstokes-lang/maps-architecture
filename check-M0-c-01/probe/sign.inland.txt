@@ -1,0 +1,28 @@
+made w40 seed 1: bridge:0 pick 8343 9913,-420 off the deck line (m) 4.2 gate 12000,-101 route cost 185073
+made w60 seed 1: bridge:0 pick 8343 9913,-420 off the deck line (m) 4.2 gate 12000,-101 route cost 185073
+made w40 seed 2: bridge:0 pick 8338 10327,175 off the deck line (m) 1.8 gate 12000,-290 route cost 179357
+made w60 seed 2: bridge:0 pick 8338 10327,175 off the deck line (m) 1.8 gate 12000,-290 route cost 181584
+made w40 seed 3: bridge:0 pick 8227 11361,-1928 off the deck line (m) 19.3 gate 12000,-1013 route cost 343032
+made w60 seed 3: bridge:0 pick 8227 11361,-1928 off the deck line (m) 19.3 gate 12000,-1930 route cost 337662
+made w40 seed 4: bridge:0 pick 8345 10285,241 off the deck line (m) 2.4 gate 11839,49 route cost 173813
+made w60 seed 4: bridge:0 pick 8345 10285,241 off the deck line (m) 2.4 gate 11839,49 route cost 173359
+made w40 seed 5: bridge:0 pick 8343 10133,-469 off the deck line (m) 4.7 gate 12000,-82 route cost 148245
+made w60 seed 5: bridge:0 pick 8343 10133,-469 off the deck line (m) 4.7 gate 12000,-82 route cost 148245
+made w40 seed 6: bridge:0 pick 8341 10210,439 off the deck line (m) 4.4 gate 12000,223 route cost 280383
+made w60 seed 6: bridge:0 pick 8341 10210,439 off the deck line (m) 4.4 gate 12000,223 route cost 279585
+made w40 seed 7: bridge:0 pick 8349 10125,14 off the deck line (m) 0.1 gate 12000,178 route cost 135710
+made w60 seed 7: bridge:0 pick 8349 10125,14 off the deck line (m) 0.1 gate 12000,178 route cost 135710
+made w40 seed 8: none
+made w60 seed 8: none
+made w40 seed 9: bridge:0 pick 8467 11032,1727 off the deck line (m) 17.3 gate 11942,31 route cost 196683
+made w60 seed 9: bridge:0 pick 8467 11032,1727 off the deck line (m) 17.3 gate 11942,31 route cost 211255
+made w40 seed 10: none
+made w60 seed 10: bridge:0 pick 8340 9731,118 off the deck line (m) 1.2 gate 12000,-366 route cost 205053
+made w40 seed 11: none
+made w60 seed 11: none
+made w40 seed 12: bridge:0 pick 8465 11670,1994 off the deck line (m) 19.9 gate 12000,1528 route cost 234621
+made w60 seed 12: bridge:0 pick 8465 11670,1994 off the deck line (m) 19.9 gate 12000,1528 route cost 234621
+{"fix":"river","seed":207} bridge:15 pick 28081 -41297,54366 off the deck line (m) 159.6 gate -45117,55887 route cost 314319
+{"fix":"relief","seed":31,"centre":[60,300],"widthM":45} bridge:16 pick 28490 -8417,58728 off the deck line (m) 9.0 gate -9830,58493 route cost 299666
+{"fix":"relief","seed":33,"centre":[60,300],"widthM":45} bridge:19 pick 27880 -69631,51833 off the deck line (m) 9.1 gate -68060,51693 route cost 508194
+{"fix":"relief","seed":34,"centre":[60,300],"widthM":45} bridge:11 pick 18074 -93704,-54288 off the deck line (m) 2.4 gate -93744,-54369 route cost 532738

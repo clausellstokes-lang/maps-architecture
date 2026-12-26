@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m5
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -533171873 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-533171873 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/bank.test.ts (38 tests | 1 failed | 25 skipped) 30815ms
+   ❯ the gates by the river and the bridge's (LINE 4) (13)
+     × the way over the river takes the deck it is looked for at, though a second one lies 25 m beside it: the pick stays at the first deck's line 274ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > the way over the river takes the deck it is looked for at, though a second one lies 25 m beside it: the pick stays at the first deck's line
+AssertionError: expected 2034 to be less than 1000
+ ❯ test/siting/bank.test.ts:500:32
+    498|       const s = s3Slice(made({ seed, decks: [deck(0, P(15_000, 0), P(2…
+    499|       expect(s.report.river?.gates?.bridge).toBe('bridge:0');
+    500|       expect(besideItsDeck(s)).toBeLessThan(1_000);
+       |                                ^
+    501|     }
+    502|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed | 25 skipped (38)
+   Start at  00:04:19
+   Duration  34.28s (tests 90%, transform 8%, import 1%)
+

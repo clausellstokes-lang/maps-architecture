@@ -1,0 +1,502 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/siting/course.test.ts (25 tests | 10 failed) 11520ms
+   ❯ a street on a made slope (C-0603) (10)
+     × 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not 553ms
+     × 60 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not 578ms
+     × on ground of 100 and 200 % the legs part too 295ms
+     × on tilted CITY ground, a road re-routed outside among them, the same holds 472ms
+   ❯ a course keeps off the boundary (C-0604) (3)
+     × flat CITY 2, 6, 13, 32 and 33: beyond the fifth node from its gate no course has a node beside the boundary, though one of each town had as solved 646ms
+     × flat CITY 50 and 53: the street inside is not made straight along the wall 1277ms
+   ❯ streets that meet, part and meet again are counted (C-0603) (2)
+     × the slice reports them, of its routes as laid: whole routes, one that meets another inside and again in the land among them 1ms
+   ❯ the courses as recorded (round S11) (3)
+     × the cone at 30 %, seed 2 4ms
+     × the cone at 30 %, seed 7 156ms
+     × the cone at 60 %, seed 6 227ms
+ ❯ |layout| test/siting/span-water.test.ts (9 tests | 2 failed) 3272ms
+   ❯ an unwalled stage takes the water between its own banks and no other (C-0602) (9)
+     × a river 100 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 443ms
+     × a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 336ms
+ ❯ |layout| test/siting/picks.test.ts (15 tests | 6 failed) 2066ms
+   ❯ nested picks (§4.2 S3 (4)) (11)
+     × holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 692ms
+     × draws 360 uniforms a pick, one per whole degree of bearing, however many candidates there are 1ms
+     × a candidate takes the number of its own degree: the first pick stands in the degree with the greatest number, the lowest node there 19ms
+     × a candidate added beside a pick already taken, which its gap keeps from ever winning, changes no pick 37ms
+   ❯ §4.2 S3 (7)'s deck rule excludes a straddling deck edge in both directions (C-0397) (2)
+     × a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only 147ms
+   ❯ picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) (2)
+     × seed 3, river at x 200–240 m, deck at y 0 m: no pick or gate on water, every route served, N gates 111ms
+ ❯ |layout| test/backbone/bridge.test.ts (6 tests | 6 failed) 13511ms
+   ❯ a gate on the quay and its bridge (c-01 S18; Q339) (6)
+     × seed 1, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up 2678ms
+     × seed 5, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up 2064ms
+     × seed 1, a deck of 110 m: the outward way holds the span, the bridge is built, no part is given up 2100ms
+     × seed 5, a deck of 110 m: the outward way holds the span, the bridge is built, no part is given up 2262ms
+     × the approach is that of the whole road: a part that begins a node before the deck is refused alone, and taken with the road that leads to it 2257ms
+     × a road that comes to the deck along the quay, at a right angle to it, is refused with the whole road too 2149ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/bridge.test.ts > a gate on the quay and its bridge (c-01 S18; Q339) > seed 1, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up
+ FAIL  |layout| test/backbone/bridge.test.ts > a gate on the quay and its bridge (c-01 S18; Q339) > seed 5, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up
+ FAIL  |layout| test/backbone/bridge.test.ts > a gate on the quay and its bridge (c-01 S18; Q339) > seed 1, a deck of 110 m: the outward way holds the span, the bridge is built, no part is given up
+ FAIL  |layout| test/backbone/bridge.test.ts > a gate on the quay and its bridge (c-01 S18; Q339) > seed 5, a deck of 110 m: the outward way holds the span, the bridge is built, no part is given up
+AssertionError: expected 'none' to be 'bridge:0' // Object.is equality
+
+Expected: "bridge:0"
+Received: "none"
+
+ ❯ test/backbone/bridge.test.ts:24:49
+     22|       const { run } = onQuay(seed, w);
+     23|       const { slice, s4 } = run;
+     24|       expect(slice.report.river?.gates?.bridge).toBe('bridge:0');
+       |                                                 ^
+     25|       const gate = slice.gates.find((g) => g.ordinal === 0);
+     26|       expect(gate).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
+
+ FAIL  |layout| test/backbone/bridge.test.ts > a gate on the quay and its bridge (c-01 S18; Q339) > the approach is that of the whole road: a part that begins a node before the deck is refused alone, and taken with the road that leads to it
+TypeError: Cannot read properties of undefined (reading 'before')
+ ❯ approachUsable src/backbone/route.ts:229:18
+    227|   const pts = rg.lattice.points;
+    228|   const back: LatticePoint[] = [];
+    229|   for (let k = c.before; k >= 0; k -= 1) back.push(pts[nodes[k]]);
+       |                  ^
+    230|   const ahead: LatticePoint[] = [];
+    231|   for (let k = c.after; k < nodes.length; k += 1) ahead.push(pts[nodes…
+ ❯ test/backbone/bridge.test.ts:54:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
+
+ FAIL  |layout| test/backbone/bridge.test.ts > a gate on the quay and its bridge (c-01 S18; Q339) > a road that comes to the deck along the quay, at a right angle to it, is refused with the whole road too
+TypeError: Cannot read properties of undefined (reading 'before')
+ ❯ test/backbone/bridge.test.ts:69:23
+     67|     // 300 m up the quay from the dry node before the deck, node by no…
+     68|     const lead: number[] = [];
+     69|     let v = road[over.before];
+       |                       ^
+     70|     for (let k = 0; k < 12; k += 1) {
+     71|       const next = [0, 1, 2, 3, 4, 5].map((d) => lattice.adjacency[6 *…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/24]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not
+AssertionError: expected 27 to be greater than 30
+ ❯ test/siting/course.test.ts:159:46
+    157|         s.routes.forEach((r, i) => {
+    158|           const was = s.solvedRoutes[i].nodes;
+    159|           expect(bends(l, was).backs.length).toBeGreaterThan(30);
+       |                                              ^
+    160|           expect(bends(l, r.nodes).backs.length).toBeLessThanOrEqual(2…
+    161|         });
+ ❯ test/siting/course.test.ts:157:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/24]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > 60 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not
+AssertionError: expected [ +0, +0, 5161 ] to deeply equal [ +0, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+    0,
+    0,
+-   0,
++   5161,
+  ]
+
+ ❯ test/siting/course.test.ts:154:33
+    152|         lawful(s);
+    153|         expect(Math.max(...s.solvedRoutes.map((r) => bends(l, r.nodes)…
+    154|         expect(s.report.nearCm).toEqual(s.gates.map(() => 0));
+       |                                 ^
+    155|         // Longer legs, not a street straight up the hill: the town's …
+    156|         if (grade === 0.3) expect(Math.max(...s.routes.map((r) => stee…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/24]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > on ground of 100 and 200 % the legs part too
+AssertionError: expected [ 129056, 85467 ] to deeply equal [ +0, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   0,
+-   0,
+-   0,
++   129056,
++   85467,
+  ]
+
+ ❯ test/siting/course.test.ts:185:31
+    183|       const s = on(grade, seed);
+    184|       lawful(s);
+    185|       expect(s.report.nearCm).toEqual([0, 0, 0]);
+       |                               ^
+    186|     }
+    187|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/24]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > on tilted CITY ground, a road re-routed outside among them, the same holds
+AssertionError: expected [] to deeply equal [ 'reroute' ]
+
+- Expected
++ Received
+
+- [
+-   "reroute",
+- ]
++ []
+
+ ❯ test/siting/course.test.ts:259:51
+    257|   it('on tilted CITY ground, a road re-routed outside among them, the …
+    258|     const s = s3Slice(tilted(flatFixture(9, { tables: EVEN }), 0.2, 0.…
+    259|     expect(s.report.gateRungs.map((r) => r.rung)).toEqual(['reroute']);
+       |                                                   ^
+    260|     expect(s.routes.filter((r, i) => r.nodes.join() !== s.solvedRoutes…
+    261|     lawful(s);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/24]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a course keeps off the boundary (C-0604) > flat CITY 2, 6, 13, 32 and 33: beyond the fifth node from its gate no course has a node beside the boundary, though one of each town had as solved
+AssertionError: expected 0 to be greater than 2
+ ❯ test/siting/course.test.ts:329:82
+    327|       const s = s3Slice(flatFixture(seed));
+    328|       const far = (nodes: readonly number[], at: number): number => [.…
+    329|       expect(s.solvedRoutes.reduce((a, r) => a + far(r.nodes, leaves(s…
+       |                                                                                  ^
+    330|       s.gates.forEach((g, i) => expect(far(s.routes[i].nodes, g.routeI…
+    331|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/24]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a course keeps off the boundary (C-0604) > flat CITY 50 and 53: the street inside is not made straight along the wall
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/siting/course.test.ts:348:69
+    346|       const [u, v] = [nodes[g.routeIndex], nodes[g.routeIndex - 1]];
+    347|       // Straight on from the gate the next node would stand beside th…
+    348|       expect(beside(s, s.lattice.adjacency[6 * u + ((d + 3) % 6)])).to…
+       |                                                                     ^
+    349|       expect(beside(s, v)).toBe(false);
+    350|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/24]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > streets that meet, part and meet again are counted (C-0603) > the slice reports them, of its routes as laid: whole routes, one that meets another inside and again in the land among them
+AssertionError: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ test/siting/course.test.ts:489:32
+    487|     const s = on(0.3, 3);
+    488|     expect(s.report.meetAgain).toBe(meetAgain(s.routes));
+    489|     expect(s.report.meetAgain).toBe(3);
+       |                                ^
+    490|     expect(s3Slice(smallSite(1, { tables: EVEN })).report.meetAgain).t…
+    491|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/24]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the courses as recorded (round S11) > the cone at 30 %, seed 2
+AssertionError: expected '942ffb861477a69a' to be 'b97d73e814379b79' // Object.is equality
+
+Expected: "b97d73e814379b79"
+Received: "942ffb861477a69a"
+
+ ❯ test/siting/course.test.ts:498:41
+    496|   for (const [grade, seed, digest] of [[0.3, 2, 'b97d73e814379b79'], […
+    497|     it(`the cone at ${String(grade * 100)} %, seed ${String(seed)}`, (…
+    498|       expect(digestOf(on(grade, seed))).toBe(digest);
+       |                                         ^
+    499|     });
+    500|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/24]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the courses as recorded (round S11) > the cone at 30 %, seed 7
+AssertionError: expected 'd8007f27e7dc9428' to be 'c26681de23437517' // Object.is equality
+
+Expected: "c26681de23437517"
+Received: "d8007f27e7dc9428"
+
+ ❯ test/siting/course.test.ts:498:41
+    496|   for (const [grade, seed, digest] of [[0.3, 2, 'b97d73e814379b79'], […
+    497|     it(`the cone at ${String(grade * 100)} %, seed ${String(seed)}`, (…
+    498|       expect(digestOf(on(grade, seed))).toBe(digest);
+       |                                         ^
+    499|     });
+    500|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/24]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the courses as recorded (round S11) > the cone at 60 %, seed 6
+AssertionError: expected '62db440e3c99c7f2' to be 'dad8020af1ef4b3f' // Object.is equality
+
+Expected: "dad8020af1ef4b3f"
+Received: "62db440e3c99c7f2"
+
+ ❯ test/siting/course.test.ts:498:41
+    496|   for (const [grade, seed, digest] of [[0.3, 2, 'b97d73e814379b79'], […
+    497|     it(`the cone at ${String(grade * 100)} %, seed ${String(seed)}`, (…
+    498|       expect(digestOf(on(grade, seed))).toBe(digest);
+       |                                         ^
+    499|     });
+    500|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/24]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+@@ -7,13 +7,13 @@
+      "forced": false,
+      "node": 18887,
+      "ordinal": 0,
+      "ranked": [
+        18887,
+-       18888,
+        19717,
+        17897,
++       26728,
+      ],
+    },
+    {
+      "at": {
+        "x": 53380,
+
+ ❯ test/siting/picks.test.ts:64:33
+     62|     const s = sliceOf(1);
+     63|     const three = gatePicks(s.pickSet, 3, s.site.stream(CONCERNS['gate…
+     64|     expect(s.picks.slice(0, 3)).toEqual(three);
+       |                                 ^
+     65|   });
+     66|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/24]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > draws 360 uniforms a pick, one per whole degree of bearing, however many candidates there are
+AssertionError: expected 11 to be less than 11
+ ❯ test/siting/picks.test.ts:99:40
+     97|   it('draws 360 uniforms a pick, one per whole degree of bearing, howe…
+     98|     const few: LevelSet = { ...CONTOUR, contourEdges: CONTOUR.contourE…
+     99|     expect(pickCandidates(few).length).toBeLessThan(pickCandidates(CON…
+       |                                        ^
+    100|     for (const contour of [CONTOUR, few]) {
+    101|       const s1 = streamFromKey([5, 6, 7, 8]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/24]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > a candidate takes the number of its own degree: the first pick stands in the degree with the greatest number, the lowest node there
+AssertionError: expected 41 to be greater than 60
+ ❯ test/siting/picks.test.ts:125:26
+    123|       degrees.add(degreeOf(p.node));
+    124|     }
+    125|     expect(degrees.size).toBeGreaterThan(60);
+       |                          ^
+    126|   });
+    127|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/24]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > a candidate added beside a pick already taken, which its gap keeps from ever winning, changes no pick
+AssertionError: expected 12 to be greater than 20
+ ❯ test/siting/picks.test.ts:153:19
+    151|       expect(again.map((p) => p.node)).toEqual(picks.map((p) => p.node…
+    152|     }
+    153|     expect(tried).toBeGreaterThan(20);
+       |                   ^
+    154|   });
+    155|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/24]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > §4.2 S3 (7)'s deck rule excludes a straddling deck edge in both directions (C-0397) > a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only
+AssertionError: expected [ { ordinal: +0, …(8) }, …(2) ] to deeply equal [ { ordinal: +0, …(8) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -3,28 +3,20 @@
+      "attach": {
+        "x": 3565,
+        "y": 1845,
+      },
+      "attachIndex": 2,
+-     "bearingCdeg": 7189,
+-     "charged": 1203,
+-     "cost": 107786.99206269199,
++     "bearingCdeg": 8714,
++     "charged": 956,
++     "cost": 101410.8785440887,
+      "middles": [
+        3877,
+        3881,
+-       3970,
+-       4053,
+-       4215,
+-       4219,
+-       4381,
+-       4384,
+-       4544,
+-       4546,
+-       4628,
+-       4790,
+-       4872,
+-       4874,
++       3968,
++       3981,
++       3985,
++       4068,
+      ],
+      "nodes": [
+        3797,
+        3877,
+        3878,
+@@ -36,43 +28,39 @@
+        3964,
+        3965,
+        3966,
+        3967,
+        3968,
+-       3969,
+-       3970,
+-       4051,
+-       4052,
+-       4053,
+-       4134,
+-       4135,
+-       4215,
+-       4216,
+-       4217,
+-       4218,
+-       4219,
+-       4299,
+-       4300,
+-       4301,
+-       4381,
+-       4382,
+-       4383,
+-       4384,
+-       4464,
+-       4544,
+-       4545,
+-       4546,
+-       4627,
+-       4628,
+-       4708,
+-       4709,
+-       4790,
+-       4791,
+-       4872,
+-       4873,
+-       4874,
+-       4954,
++       3888,
++       3889,
++       3890,
++       3891,
++       3892,
++       3893,
++       3894,
++       3895,
++       3896,
++       3897,
++       3898,
++       3899,
++       3900,
++       3981,
++       3982,
++       3983,
++       3984,
++       3985,
++       4066,
++       4067,
++       4068,
++       4149,
++       4150,
++       4151,
++       4152,
++       4153,
++       4154,
++       4155,
++       4156,
+      ],
+      "ordinal": 0,
+      "pickAt": 8,
+    },
+    {
+
+ ❯ test/siting/picks.test.ts:218:28
+    216|     const L = unlaid(s);
+    217|     const solved = gateRoutes(plazaTree(L), s.picks, { nodeLimit: s.re…
+    218|     expect(s.solvedRoutes).toEqual(solved);
+       |                            ^
+    219|     const g = s.gates.find((q) => q.ordinal === 1);
+    220|     expect(g?.at).toEqual(P(24_203, 6_546));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/24]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) > seed 3, river at x 200–240 m, deck at y 0 m: no pick or gate on water, every route served, N gates
+AssertionError: expected 0 to be greater than 0
+ ❯ test/siting/picks.test.ts:252:27
+    250|       let wetSelected = 0;
+    251|       for (let i = 0; i < L.points.length; i += 1) if (L.water[i] === …
+    252|       expect(wetSelected).toBeGreaterThan(0);
+       |                           ^
+    253|       expect(contour.contourEdges.some(([u]) => L.water[u] === 1)).toB…
+    254|       // The candidates are exactly the land inside ends of the contou…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/24]⎯
+
+ FAIL  |layout| test/siting/span-water.test.ts > an unwalled stage takes the water between its own banks and no other (C-0602) > a river 100 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside
+AssertionError: expected 179 to be greater than 179
+ ❯ test/siting/span-water.test.ts:74:49
+     72|       expect(wetNodes(L, set.selected)).toEqual(want);
+     73|       expect(wet.length).toBeGreaterThan(spanned.length);
+     74|       if (width > 6_000) expect(spanned.length).toBeGreaterThan(want.l…
+       |                                                 ^
+     75|       expect(wetIn(L, set.selected)).toBeGreaterThan(20);
+     76|       expect(wetIn(L, set.selected)).toBeLessThan(wetIn(L, plain.selec…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/24]⎯
+
+ FAIL  |layout| test/siting/span-water.test.ts > an unwalled stage takes the water between its own banks and no other (C-0602) > a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside
+AssertionError: expected 230 to be greater than 230
+ ❯ test/siting/span-water.test.ts:74:49
+     72|       expect(wetNodes(L, set.selected)).toEqual(want);
+     73|       expect(wet.length).toBeGreaterThan(spanned.length);
+     74|       if (width > 6_000) expect(spanned.length).toBeGreaterThan(want.l…
+       |                                                 ^
+     75|       expect(wetIn(L, set.selected)).toBeGreaterThan(20);
+     76|       expect(wetIn(L, set.selected)).toBeLessThan(wetIn(L, plain.selec…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/24]⎯
+
+
+ Test Files  4 failed | 1 passed (5)
+      Tests  24 failed | 61 passed (85)
+   Start at  20:46:35
+   Duration  80.14s (tests 94%, transform 4%, import 2%)
+

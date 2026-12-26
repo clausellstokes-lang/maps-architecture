@@ -1,0 +1,230 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/course.test.ts (62 tests) 209915ms
+   ✓ the shape on hand rings (18)
+     ✓ P1: on level ground the points keep their places on the edge, and no side is over 77 m 959ms
+     ✓ P1b: a steady slope moves the wall uphill, by at most 17 m at 30 % 955ms
+     ✓ P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn 2976ms
+     ✓ P3: a gate on a tip of 25 degrees slides along its street to the straight side 1162ms
+     ✓ P4: a slanting river is crossed by the shortest chord the slides allow 642ms
+     ✓ a wide river: the ends slide only as far as the whole chord keeps the band 1520ms
+     ✓ a slid crossing keeps the clearance too: a river that narrows outward 1333ms
+     ✓ P12: a gate with a river's bank inside its arm turns outward, and is told with its angle 592ms
+     ✓ P5: between a crossing and a gate 28 m from it stands no point 509ms
+     ✓ a street that ends just outside the edge draws its side out to it 423ms
+     ✓ P11: two streets that change places between the edge and the side: the gates stand in the side's order 324ms
+     ✓ two ways that cross a side less than a metre apart are one crossing: the side is not moved for them (N-109) 452ms
+     ✓ a point the ground draws inward stops 2 m short of the core (N-111) 12149ms
+     ✓ gates at one place, alone on the ring, leave the whole ring to its points 396ms
+     ✓ a pond across the edge is passed on dry land 399ms
+   ✓ the stored CITY edges (22)
+     ✓ P6: flat-1-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 7133ms
+     ✓ P6: relief-3000-7-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 4366ms
+     ✓ P6: relief-3000-8-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 8880ms
+     ✓ P6: relief-60-1-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 17923ms
+     ✓ P6: relief-60-5-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 15302ms
+     ✓ P6: relief-60-42-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 26229ms
+     ✓ P6: relief-60-156-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 19449ms
+     ✓ P6: relief-60-coarse-197-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 8044ms
+     ✓ P6: relief-60-coarse-242-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 32939ms
+     ✓ P6: river-9-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 11190ms
+     ✓ P7, P9, P12, P14: flat-1-wall1: in few steps, every outward turn told, no end beside a corner of its shore 932ms
+     ✓ P7, P9, P12, P14: relief-3000-7-wall1: in few steps, every outward turn told, no end beside a corner of its shore 376ms
+     ✓ P7, P9, P12, P14: relief-3000-8-wall1: in few steps, every outward turn told, no end beside a corner of its shore 707ms
+     ✓ P7, P9, P12, P14: relief-60-1-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1624ms
+     ✓ P7, P9, P12, P14: relief-60-5-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1694ms
+     ✓ P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore 2691ms
+     ✓ P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1808ms
+     ✓ P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore 761ms
+     ✓ P7, P9, P12, P14: relief-60-coarse-242-wall1: in few steps, every outward turn told, no end beside a corner of its shore 2994ms
+     ✓ P7, P9, P12, P14: river-9-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1068ms
+     ✓ P15: a gate whose street meets its side far along the wall stands there, on its street 683ms
+     ✓ P8: the input is unchanged, two calls and the edge the other way round give the same bytes 1322ms
+   ✓ P10: why there is no course, and what is left as it was (16)
+     ✓ over the core: a core that reaches farther across the edge than the wall can go round it 552ms
+     ✓ over water: a pond lies across the edge, and a gate in it stays where it was 469ms
+     ✓ no gate stands within 54 cm of water 823ms
+     ✓ a side stands half a metre clear of water 586ms
+     ✓ a gate whose street cuts its side beyond the band keeps its place, and the reason is given 325ms
+     ✓ a crossing whose cheapest chord cannot be cleared takes the next 877ms
+     ✓ a crossing no pair of ends clears stays as it was found, and the reason is given 402ms
+   ✓ a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) (4)
+     ✓ an edge 30 m behind a waving bank: 15 m at the least, on level ground and on ground that rises 10 m to the bank; without it 3 m and none 1779ms
+     ✓ an edge that stands nearer than asked: the wall keeps what the edge keeps, less half a metre, and a course is given 1099ms
+     ✓ a finger of the edge narrower than two sides falls out at its neck, every gate on the line; with a gate at its tip there is no course 2098ms
+     ✓ told of none, the course is that without the word 6496ms
+ ✓ |layout| test/enceinte/bend.test.ts (14 tests) 31389ms
+   ✓ a crossing whose chord would leave the water is routed along its banks within the band (Q40 (1); C-0324 (1)) (9)
+     ✓ crossWater with the band: the oblique crossing walks the shore to the inner corner and crosses there as one clear chord; without the band it is left as before 396ms
+     ✓ crossWater: a pair whose chord leaves the band is no route (the inner corner's chord 18.6 m from the boundary under a 15 m band, its walk 11.7 m) 319ms
+     ✓ crossWater: a chord through a thin land needle between its nine samples is not clear — another pair is taken, its chord crossing no shore 391ms
+     ✓ through the strategy: the L-bend commits, each water gate one wall_gate edge across the water joining its two gate_end vertices on the shores, no other wall edge over water 564ms
+     ✓ a routed chord settles as every chord does (Y12): a way's vertex in the water 10 cm off it, no shore's, leaves it not clear — refused before the batch, named, nothing written 408ms
+   ✓ the base RIVER fixture from the north at seed 5, 900 ha, 30 ha walled (KI-10; Q46; C-0292 (2)) (1)
+     ✓ runBase commits every stage with no bug; no setback vertex of either enceinte lies in the water 13554ms
+   ✓ the base RIVER fixture at seed 2, 900 ha, 45 ha walled (Q40; the replay of M0-x-02 s2 finding (b)) (1)
+     ✓ runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 and gate:w3, each one chord from shore to shore, and S6 and S8 run 15007ms
+ ✓ |layout| test/backbone/water.test.ts (7 tests) 2871ms
+   ✓ a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2) (2)
+     ✓ seed 1: the through-road ends at its last dry lattice node, its frame end; no way meets the river 808ms
+     ✓ seed 2: the through-road ends at its last dry lattice node, its frame end; no way meets the river 706ms
+   ✓ F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3) (1)
+     ✓ seed 2: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path 709ms
+   ✓ a gate route that revisits a node reaches the commit as a simple path (C-0250; integration g12 B-3, B-4) (2)
+     ✓ seed 1: a spur on the inward part is cut and S4 commits every way as one open path 628ms
+ ❯ |layout| test/backbone/frame.test.ts (7 tests | 5 failed) 1467ms
+   ❯ S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) (6)
+     × 3535584350: gate:0/out's site given up with no other site in the band — re-solved round it, served dry to the frame 438ms
+     ✓ 1192931101: no deck beyond the frame in the graph; the ladder never fires and every part is laid with no span 204ms
+     × 3207739920: gate:1/out's site given up, the band's other site unusable, no path — unserved by rule, and S4's report lists it 181ms
+     × 3418200249: gate:0/out spans bridge:1 on the deck's wet edges only — 11 points, the span after the third 183ms
+     ✓ 100: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*) 166ms
+     × 3418200249: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*) 159ms
+   ❯ the run's gate records where the first wall crosses the river (c-03 S6; Q275) (1)
+     × 6: every gate the wall names has its record after S4, its two water gates as S3 wrote them 136ms
+ ✓ |layout| test/backbone/bridge.test.ts (8 tests) 41192ms
+   ✓ a gate on the quay and its bridge (c-01 S18; Q339) (8)
+     ✓ seed 1, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up 2202ms
+     ✓ seed 5, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up 1352ms
+     ✓ seed 1, a deck of 110 m: the outward way holds the span, the bridge is built, no part is given up 1901ms
+     ✓ seed 5, a deck of 110 m: the outward way holds the span, the bridge is built, no part is given up 1371ms
+     ✓ the approach is that of the whole road: a part that begins a node before the deck is refused alone, and taken with the road that leads to it 1297ms
+     ✓ a road that comes to the deck along the quay, at a right angle to it, is refused with the whole road too 1204ms
+     ✓ river CITY 1 to 10 in M0's own place: every part of every road is committed, as before this reading 27629ms
+     ✓ a gate the wall's course has slid onto the lattice edge the deck begins on: the road goes from the gate to the deck's end and over 4234ms
+ ✓ |layout| test/growth/s5ab/stage1.test.ts (3 tests) 17012ms
+   ✓ S5a, k = 1 (3)
+     ✓ commits S3's trace byte for byte: every level digest equal to commitS3Slice's arena 4627ms
+     ✓ with a river band given: the same arena, the same water gates and strips, the same warnings 11451ms
+     ✓ S5 starts from stage 1 as S3 and S4 left it: S3's boundary, field and trace, S4's network, no S5b 932ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/frame.test.ts > S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) > 3535584350: gate:0/out's site given up with no other site in the band — re-solved round it, served dry to the frame
+AssertionError: expected [] to deeply equal [ { route: 'gate:0/out', …(4) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "from": "bridge:2",
+-     "held": true,
+-     "route": "gate:0/out",
+-     "rung": "another_site",
+-     "to": null,
+-   },
+- ]
++ []
+
+ ❯ test/backbone/frame.test.ts:65:29
+     63|     // The precondition: S4's graph holds only decks inside the frame,…
+     64|     for (const d of slice.lattice.costs.water.decks) expect(insideRing…
+     65|     expect(s4.report.rungs).toEqual([{ route: 'gate:0/out', rung: 'ano…
+       |                             ^
+     66|     expect(s4.report.unserved).toEqual([]);
+     67|     // Roads leaving the walled stage = N: an inward and an outward pa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/backbone/frame.test.ts > S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) > 3207739920: gate:1/out's site given up, the band's other site unusable, no path — unserved by rule, and S4's report lists it
+AssertionError: expected [] to deeply equal [ { route: 'gate:1/out', …(5) }, …(2) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "from": "bridge:1",
+-     "held": false,
+-     "route": "gate:1/out",
+-     "rung": "another_site",
+-     "to": null,
+-     "why": "no usable site in the band",
+-   },
+-   {
+-     "held": false,
+-     "route": "gate:1/out",
+-     "rung": "extra_bridge",
+-     "why": "notBuilt(M1)",
+-   },
+-   {
+-     "held": true,
+-     "route": "gate:1/out",
+-     "rung": "unserved",
+-     "why": "no path",
+-   },
+- ]
++ []
+
+ ❯ test/backbone/frame.test.ts:98:29
+     96|     expect(slice.gates).toHaveLength(2);
+     97|     // The ladder's three rungs, in order, each labelled: the band was…
+     98|     expect(s4.report.rungs).toEqual([
+       |                             ^
+     99|       { route: 'gate:1/out', rung: 'another_site', from: 'bridge:1', t…
+    100|       { route: 'gate:1/out', rung: 'extra_bridge', held: false, why: '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/backbone/frame.test.ts > S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) > 3418200249: gate:0/out spans bridge:1 on the deck's wet edges only — 11 points, the span after the third
+AssertionError: expected [ { …(3) }, { …(2) }, …(10) ] to have a length of 11 but got 12
+
+- Expected
++ Received
+
+- 11
++ 12
+
+ ❯ test/backbone/frame.test.ts:117:25
+    115|     expect(s4.report.unserved).toEqual([]);
+    116|     const out = s4.routes.find((r) => r.id === 'gate:0/out');
+    117|     expect(out?.points).toHaveLength(11);
+       |                         ^
+    118|     expect(out?.spans).toEqual([{ at: 3, bridge: 'bridge:1' }]);
+    119|     expect(out?.points.at(-1)?.pin).toBe('frame');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/backbone/frame.test.ts > S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) > 3418200249: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*)
+AssertionError: expected 0 to be greater than 0
+ ❯ test/backbone/frame.test.ts:143:28
+    141|       const { s4, water } = throughS4(seed);
+    142|       const spans = s4.graph.chains.filter((c) => c.span !== null);
+    143|       expect(spans.length).toBeGreaterThan(0);
+       |                            ^
+    144|       for (const c of spans) {
+    145|         const sp = s4.spines[c.index];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/backbone/frame.test.ts > the run's gate records where the first wall crosses the river (c-03 S6; Q275) > 6: every gate the wall names has its record after S4, its two water gates as S3 wrote them
+AssertionError: expected [] to deeply equal [ 'gate:w0', 'gate:w1' ]
+
+- Expected
++ Received
+
+- [
+-   "gate:w0",
+-   "gate:w1",
+- ]
++ []
+
+ ❯ test/backbone/frame.test.ts:174:48
+    172|   it('6: every gate the wall names has its record after S4, its two wa…
+    173|     const { commit, enceintes, gates } = throughS4(6);
+    174|     expect(commit.waterGates.map((g) => g.id)).toEqual(['gate:w0', 'ga…
+       |                                                ^
+    175|     expect(enceintes.map((e) => e.id)).toEqual([commit.enceinte.id]);
+    176|     expect(gates.map((g) => g.id)).toEqual(enceintes[0].gates);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  5 failed | 96 passed (101)
+   Start at  22:27:34
+   Duration  310.39s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/near/chunk-000.json

@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 1009ms
+   ❯ which rivers bound a town (LINE 2) (8)
+     × a river as wide as the limit bounds, one a centimetre under it does not 996ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > which rivers bound a town (LINE 2) > a river as wide as the limit bounds, one a centimetre under it does not
+AssertionError: expected undefined to deeply equal [ [ +0, 3000 ] ]
+
+- Expected:
+[
+  [
+    0,
+    3000,
+  ],
+]
+
++ Received:
+undefined
+
+ ❯ test/siting/bank.test.ts:72:97
+     70| describe('which rivers bound a town (LINE 2)', () => {
+     71|   it('a river as wide as the limit bounds, one a centimetre under it d…
+     72|     expect(banksOf(made({ w: 3_000, limit: 30 })).bank?.rivers.map((r)…
+       |                                                                                                 ^
+     73|     expect(banksOf(made({ w: 3_000, limit: 30.01 }))).toMatchObject({ …
+     74|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (31)
+   Start at  21:27:25
+   Duration  6.16s (transform 72%, tests 17%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.28s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

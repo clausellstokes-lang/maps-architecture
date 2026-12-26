@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/m2/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 41667ms
+   ❯ a walled stage grows on its own bank behind a strip of quay (LINE 3) (10)
+     × a brook beyond the river is never reached, though the pick contour is not rounded 314ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a walled stage grows on its own bank behind a strip of quay (LINE 3) > a brook beyond the river is never reached, though the pick contour is not rounded
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ test/siting/bank.test.ts:284:29
+    282|     expect(s.report.river?.rivers.map((r) => r.role)).toEqual(['wide',…
+    283|     onItsBank(s);
+    284|     expect(s.pickSet.rings).toBe(1);
+       |                             ^
+    285|     expect(s.pickSet.selected.some((v, i) => v === 1 && s.lattice.poin…
+    286|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (31)
+   Start at  21:32:49
+   Duration  45.86s (tests 91%, transform 7%, import 1%)
+

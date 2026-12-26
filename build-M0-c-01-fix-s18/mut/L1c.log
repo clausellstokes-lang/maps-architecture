@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/m2/plat
+
+ ❯ |layout| test/siting/rings.test.ts (11 tests | 1 failed) 877ms
+   ❯ the walls drawn by the town's key (8)
+     × is the town's own whatever its size and its frame, and the run's as the bare fixture's 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/rings.test.ts > the walls drawn by the town's key > is the town's own whatever its size and its frame, and the run's as the bare fixture's
+AssertionError: expected { walledHa: 220, …(4) } to deeply equal { walledHa: 220, …(4) }
+
+- Expected
++ Received
+
+@@ -3,11 +3,11 @@
+    "regimes": [
+      "dense_core",
+      "walled_rings",
+      "ribbon",
+    ],
+-   "riverLimitM": 40,
++   "riverLimitM": 24.60422127360836,
+    "stagesHa": [
+      105.848073,
+      114.151927,
+      105.257479,
+    ],
+
+ ❯ test/siting/rings.test.ts:93:156
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (11)
+   Start at  21:27:15
+   Duration  5.30s (transform 72%, tests 17%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.65s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

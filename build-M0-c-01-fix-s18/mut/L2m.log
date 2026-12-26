@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/bank.test.ts (35 tests | 1 failed) 10272ms
+   ❯ which rivers bound a town (LINE 2) (8)
+     × each distance to a bank is exact up to 300 m and Infinity beyond, and read again for the nodes that have moved 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > which rivers bound a town (LINE 2) > each distance to a bank is exact up to 300 m and Infinity beyond, and read again for the nodes that have moved
+AssertionError: expected 2314.268336575835 to be 1037.9244370560539 // Object.is equality
+
+- Expected
++ Received
+
+- 1037.9244370560539
++ 2314.268336575835
+
+ ❯ test/siting/bank.test.ts:154:45
+    152|     const exact = (p: XY): number => Math.sqrt(Math.min(...bent.map((a…
+    153|     const off = offOf(points, bent);
+    154|     points.forEach((p, i) => expect(off[i]).toBe(exact(p) <= 30_000 ? …
+       |                                             ^
+    155|     expect(off.filter((v) => v === Infinity).length).toBeGreaterThan(5…
+    156|     const moved = points.map((p, i) => (i % 9 === 0 ? P(p.x + 900, p.y…
+ ❯ test/siting/bank.test.ts:154:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (35)
+   Start at  22:00:01
+   Duration  16.77s (tests 63%, transform 32%, import 4%, setup 1%)
+
+  Transform  |layout| transforming modules took 5.32s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

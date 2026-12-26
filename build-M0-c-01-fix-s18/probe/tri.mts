@@ -1,0 +1,4 @@
+import { L, Sup } from './made.mts'; const { P, EVEN, smallSite, tablesWith } = Sup; const La: any = await import('/home/user/maps-architecture/plat/packages/layout/src/siting/lattice.ts');
+const REG = tablesWith({ 'lattice/route/jitterM': 0 }, EVEN); const site = smallSite(2, { frameAreaHa: 100, tables: REG }); const l = L.buildLattice(site, L.siteCosts(site));
+const near = l.points.reduce((b: number, p: any, i: number) => (Math.hypot(p.x, p.y) < Math.hypot(l.points[b].x, l.points[b].y) ? i : b), 0); const v = l.long.middle[6 * near]; const z = l.long.to[6 * near];
+const mid = { x: (l.points[near].x + l.points[z].x) / 2, y: (l.points[near].y + l.points[z].y) / 2 }; console.log('u', l.points[near], 'v', l.points[v], 'z', l.points[z], 'mid', mid); for (let d = 0; d < 6; d += 1) console.log(d, l.adjacency[6 * v + d], l.points[l.adjacency[6 * v + d]]);

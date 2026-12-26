@@ -1,0 +1,444 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/bank.test.ts (35 tests | 15 failed) 67639ms
+   ✓ which rivers bound a town (LINE 2) (8)
+     ✓ a river as wide as the limit bounds, one a centimetre under it does not 1525ms
+     ✓ it is as wide as the deck the town reaches first, and that one width holds for all of it 1847ms
+     ✓ one no deck leads over is wider than any limit 404ms
+     ✓ the plaza's own bank: no node beyond, though an edge spans a river of 18 m from dry node to dry node; the nodes beyond a brook are its own 1049ms
+     ✓ 38 m between plaza and bank for the quay and the wall: at 37 m the river is crossed, at 39 m it bounds 1327ms
+     ✓ one the last wall does not come to bounds nothing: the town as with no limit at all, its road over that river too 1001ms
+     ✓ a stage 1 without a wall, and a town without water, are bounded by none; the last walled stage is counted by the regimes 457ms
+     ✓ each distance to a bank is exact up to 300 m and Infinity beyond, and read again for the nodes that have moved 34ms
+   ❯ a narrower river bounds a stage that would take no real piece beyond it (LINE 2) (4)
+     ✓ a river of 20 m under a limit of 40: crossed where the town holds land beyond, bounding where under 7 ha are left 782ms
+     ✓ or where all of it lies within 100 m of the river, however long it is 458ms
+     × river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the river bounds, S3 lays the town, and its wall does not meet the river 4777ms
+     × relief-60 CITY 20 with a limit of 40: it bounds the first wall alone, behind 30 m of quay, and the later one takes a real piece beyond 5584ms
+   ❯ a walled stage grows on its own bank behind a strip of quay (LINE 3) (12)
+     × a river of 60 m, and one of 18 m a lattice edge spans: the line runs along the bank at 30 m, straight 334ms
+     × two walls: 185 m where town is to stand between them, 30 m where not, or where the plaza leaves no room for it, which the report says 907ms
+     ✓ at a limit above its width the town is the one with no such rule 255ms
+     × a hairpin of the river that reaches into the town: its water between the town's two banks is not taken 276ms
+     × with the centre 80 m from the bank the plaza stands inside and clear, the line nearer the bank before it alone, and never past it 327ms
+     ✓ a brook beyond the river is never reached, though the pick contour is not rounded 357ms
+     × no closed node is chosen, whatever reached it: not by a ring the stage keeps clear that stands on the quay 296ms
+     × in the rounding a closed node keeps its plain land share, held or not, though a brook runs near it 382ms
+     ✓ a pond the town grows all round is the one closed ground it encloses 237ms
+     × the slice hands on T over every deck as its own field, and the walled one with its level set, both on the lattice the roads lie on 940ms
+     ✓ the room of a node: its distance less the quay on its own bank, less than none in the river and beyond, all it wants in a brook 692ms
+     ✓ flat CITY 1, 3, 7 and river CITY 1 to 5 and 8, relief-60 CITY 38 whose plaza stands 20 cm from the river: no river bounds, the slice as recorded 24891ms
+   ❯ the gates by the river and the bridge's (LINE 4) (10)
+     × fewer gates where a tenth of the edge runs along the water: of those above two a quarter less; a requested number stands 774ms
+     × gate 0 is the bridge's, on decks of 40 and 60 m: its road runs over the deck, every other keeps to its own bank and off the quay 288ms
+     × a deck whose far bank ends at a second water 40 m on is passed over for the next; where none is in reach there is no bridge's gate 380ms
+     ✓ no land pick within 100 m of the river's line where another place is left; in a town all of whose edge lies so near they are made there 517ms
+     ✓ the picks count from the bridge's and draw what they draw without it 245ms
+     × the nodes about a deck that no approach may pass are kept off from the start: two towns whose first wall stands far from the river have their bridge so 290ms
+     ✓ with picks given no bridge is asked for 609ms
+     × river CITY 190 with a limit of 15, its first wall far from the river: gate 0 leads over the bridge the last wall comes to 4635ms
+     ✓ river CITY 151: a deck whose dry node on the far bank lies round a corner of the shore is no bridge for the gate, for S4 would give the road up as wet 4844ms
+     × river CITY 25 at 60 m and 20 at 45 m with their centres near the bank: one gate on the quay, the bridge's, and S4 lays the road over it 4747ms
+   ✓ the wall's course is told of the rivers that bound the town (LINE 6) (1)
+     ✓ 15 m from the bank for the last wall and for one whose line the next shares; 180 m where town stands between them 1159ms
+ ❯ |layout| test/siting/wide.test.ts (12 tests | 3 failed) 127081ms
+   ✓ the long steps of a lattice (C-0604) (3)
+     ✓ one between every two neighbouring directions whose four short edges are open and take no deck, at the cost of its own straight segment 790ms
+     ✓ of two middle nodes as cheap the one in the lower of its three upward directions is taken, both ways 25ms
+     ✓ a factor on the short steps holds for a long one: the mean of the two it is written as, closed when a node beside it is 117ms
+   ❯ a course at 30 degrees to an axis is straight (C-0604) (3)
+     ✓ without jitter: within 1 m of its line over 1 km, by the least-cost search and by the one with a price on its turns 178ms
+     ✓ on the fixture's lattice, whose nodes are moved by up to 5 m: within 10 m of its line over 1 km, by the least-cost search and by the one with a price on its turns 103ms
+     × the deck rule's re-solve keeps the six directions: no middle node in its course 470ms
+   ❯ the lattice the roads lie on (C-0604) (6)
+     × a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small 1850ms
+     ✓ a triangle that would fold or fall under 50 square metres keeps the node, one that would not lets it move 29ms
+     ✓ a middle node stays where an open edge would then meet water off a deck, or a reservation (Q349); a closed one does not hold it, nor a deck's own 16ms
+     ✓ no open edge of a slice's lattice meets water off a deck, or the plaza: river CITY 11, 18, 25 and 59, relief-60 CITY 9, 11, 15, 34, 64 and 88, small river towns 69695ms
+     ✓ flat CITY 1 to 20: the slice's lattice sound, no two roads across one another but at a node, the axes no longer seen 24784ms
+     × river CITY 1 to 20: the same lattice and no road across another 29015ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a narrower river bounds a stage that would take no real piece beyond it (LINE 2) > river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the river bounds, S3 lays the town, and its wall does not meet the river
+TypeError: Cannot read properties of undefined (reading '22693')
+ ❯ test/siting/bank.test.ts:420:35
+    418|     else {
+    419|       expect(over).toBe(0);
+    420|       expect(r.nodes.every((v) => room[v] > 0)).toBe(true);
+       |                                   ^
+    421|     }
+    422|   }
+ ❯ landAndBridge test/siting/bank.test.ts:420:22
+ ❯ test/siting/bank.test.ts:190:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a narrower river bounds a stage that would take no real piece beyond it (LINE 2) > relief-60 CITY 20 with a limit of 40: it bounds the first wall alone, behind 30 m of quay, and the later one takes a real piece beyond
+TypeError: Cannot read properties of undefined (reading '19115')
+ ❯ test/siting/bank.test.ts:65:46
+     63| function quayOf(s: S3Slice): number[] {
+     64|   const room = s.levelSet.field.lattice.room as Float64Array;
+     65|   return s.levelSet.contour.filter((_, i) => room[s.levelSet.contourEd…
+       |                                              ^
+     66| }
+     67| const median = (v: readonly number[]): number => v[Math.floor(v.length…
+ ❯ quayOf test/siting/bank.test.ts:65:29
+ ❯ test/siting/bank.test.ts:205:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a walled stage grows on its own bank behind a strip of quay (LINE 3) > a river of 60 m, and one of 18 m a lattice edge spans: the line runs along the bank at 30 m, straight
+TypeError: Cannot read properties of undefined (reading '4128')
+ ❯ test/siting/bank.test.ts:65:46
+     63| function quayOf(s: S3Slice): number[] {
+     64|   const room = s.levelSet.field.lattice.room as Float64Array;
+     65|   return s.levelSet.contour.filter((_, i) => room[s.levelSet.contourEd…
+       |                                              ^
+     66| }
+     67| const median = (v: readonly number[]): number => v[Math.floor(v.length…
+ ❯ quayOf test/siting/bank.test.ts:65:29
+ ❯ test/siting/bank.test.ts:232:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a walled stage grows on its own bank behind a strip of quay (LINE 3) > two walls: 185 m where town is to stand between them, 30 m where not, or where the plaza leaves no room for it, which the report says
+TypeError: Cannot read properties of undefined (reading '4251')
+ ❯ test/siting/bank.test.ts:65:46
+     63| function quayOf(s: S3Slice): number[] {
+     64|   const room = s.levelSet.field.lattice.room as Float64Array;
+     65|   return s.levelSet.contour.filter((_, i) => room[s.levelSet.contourEd…
+       |                                              ^
+     66| }
+     67| const median = (v: readonly number[]): number => v[Math.floor(v.length…
+ ❯ quayOf test/siting/bank.test.ts:65:29
+ ❯ test/siting/bank.test.ts:244:60
+ ❯ test/siting/bank.test.ts:244:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a walled stage grows on its own bank behind a strip of quay (LINE 3) > a hairpin of the river that reaches into the town: its water between the town's two banks is not taken
+TypeError: Cannot read properties of undefined (reading '4840')
+ ❯ test/siting/bank.test.ts:65:46
+     63| function quayOf(s: S3Slice): number[] {
+     64|   const room = s.levelSet.field.lattice.room as Float64Array;
+     65|   return s.levelSet.contour.filter((_, i) => room[s.levelSet.contourEd…
+       |                                              ^
+     66| }
+     67| const median = (v: readonly number[]): number => v[Math.floor(v.length…
+ ❯ quayOf test/siting/bank.test.ts:65:29
+ ❯ test/siting/bank.test.ts:275:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a walled stage grows on its own bank behind a strip of quay (LINE 3) > with the centre 80 m from the bank the plaza stands inside and clear, the line nearer the bank before it alone, and never past it
+TypeError: Cannot read properties of undefined (reading '4252')
+ ❯ test/siting/bank.test.ts:65:46
+     63| function quayOf(s: S3Slice): number[] {
+     64|   const room = s.levelSet.field.lattice.room as Float64Array;
+     65|   return s.levelSet.contour.filter((_, i) => room[s.levelSet.contourEd…
+       |                                              ^
+     66| }
+     67| const median = (v: readonly number[]): number => v[Math.floor(v.length…
+ ❯ quayOf test/siting/bank.test.ts:65:29
+ ❯ test/siting/bank.test.ts:284:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a walled stage grows on its own bank behind a strip of quay (LINE 3) > no closed node is chosen, whatever reached it: not by a ring the stage keeps clear that stands on the quay
+TypeError: Cannot read properties of undefined (reading '4129')
+ ❯ test/siting/bank.test.ts:301:44
+    299|     const room = field.lattice.room as Float64Array;
+    300|     const about = selectNodes(s.field, t, [ring]).selected;
+    301|     expect(about.some((v, i) => v === 1 && room[i] <= 0)).toBe(true);
+       |                                            ^
+    302|     const { selected, filled } = selectNodes(field, t, [ring]);
+    303|     expect(filled).toBe(0);
+ ❯ test/siting/bank.test.ts:301:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a walled stage grows on its own bank behind a strip of quay (LINE 3) > in the rounding a closed node keeps its plain land share, held or not, though a brook runs near it
+AssertionError: expected 0 to be greater than 20
+ ❯ test/siting/bank.test.ts:323:18
+    321|       if (all[i] < v) less += 1;
+    322|     });
+    323|     expect(less).toBeGreaterThan(20);
+       |                  ^
+    324|   });
+    325|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a walled stage grows on its own bank behind a strip of quay (LINE 3) > the slice hands on T over every deck as its own field, and the walled one with its level set, both on the lattice the roads lie on
+AssertionError: expected Float64Array[ 2336.4683146878892, …(97648.31542198894) ] to be Float64Array[ 2336.4683146878892, …(97648.31542198894) ] // Object.is equality
+
+- Expected
++ Received
+
+@@ -48835,26 +48835,26 @@
+    2892.7021746796554,
+    3972.7243274876328,
+    2772.681081121023,
+    1823.6388122815138,
+    Infinity,
+-   Infinity,
++   2724.0643236385476,
+    Infinity,
+    Infinity,
+    Infinity,
+    Infinity,
+    Infinity,
++   2139.0513122349357,
+    Infinity,
+    Infinity,
+-   Infinity,
++   2724.0643236385476,
+    Infinity,
+    Infinity,
+-   Infinity,
+    2554.5258760664374,
+    2020.0469701436566,
+    Infinity,
+-   Infinity,
++   2139.0513122349357,
+    Infinity,
+    3664.4307727009223,
+    2723.0760504092013,
+    2601.045397785019,
+    4093.937638528148,
+@@ -49549,32 +49549,32 @@
+    2141.3445528651173,
+    3489.098956209392,
+    1851.6200508493644,
+    3082.4701019677796,
+    3972.7243274876328,
+-   Infinity,
++   2456.847906120397,
+    Infinity,
+    2416.615865725088,
+    1443.2766442855584,
+    2892.7021746796554,
+-   Infinity,
+-   Infinity,
+    Infinity,
+-   Infinity,
++   2798.305609030849,
+    Infinity,
+    Infinity,
+-   Infinity,
++   2456.847906120397,
+    Infinity,
+    Infinity,
++   1849.2867239142006,
+    Infinity,
+    Infinity,
++   2798.305609030849,
+    Infinity,
+    Infinity,
+    2406.02708556578,
+    1508.310666197052,
+    Infinity,
+-   Infinity,
++   1849.2867239142006,
+    2020.0469701436566,
+    4093.937638528148,
+    2320.4406339478865,
+    1410.5615101374524,
+    2455.9914373697493,
+@@ -50260,32 +50260,32 @@
+    3068.124683482535,
+    3746.938989774615,
+    1587.332550417383,
+    3068.3219239306322,
+    3489.098956209392,
++   2129.869547039691,
+    Infinity,
+-   Infinity,
+    4428.880473375672,
+    2469.3683859049643,
+    2141.3445528651173,
+    2416.615865725088,
++   1592.4637411439867,
+    Infinity,
+    Infinity,
++   2129.869547039691,
+    Infinity,
+    Infinity,
++   1554.0212377631728,
+    Infinity,
+    Infinity,
+-   Infinity,
+-   Infinity,
+-   Infinity,
+-   Infinity,
++   1592.4637411439867,
+    Infinity,
+    Infinity,
+    Infinity,
+    Infinity,
+    Infinity,
+-   Infinity,
++   1554.0212377631728,
+    Infinity,
+    Infinity,
+    2090.788706830563,
+    2652.1954349324815,
+    4158.13816752811,
+
+ ❯ test/siting/bank.test.ts:344:34
+    342|     expect([walled.points, walled.length, walled.adjacency]).toEqual([…
+    343|     expect(walled.points).toBe(s.lattice.points);
+    344|     expect(walled.graph.weights).toBe(bank.shut);
+       |                                  ^
+    345|     const again = fieldT(unlaid(s), s.solvedRoutes, s.field.a);
+    346|     expect(s.field.T).toEqual(again.T);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > fewer gates where a tenth of the edge runs along the water: of those above two a quarter less; a requested number stands
+TypeError: Cannot read properties of undefined (reading '8577')
+ ❯ test/siting/bank.test.ts:420:35
+    418|     else {
+    419|       expect(over).toBe(0);
+    420|       expect(r.nodes.every((v) => room[v] > 0)).toBe(true);
+       |                                   ^
+    421|     }
+    422|   }
+ ❯ landAndBridge test/siting/bank.test.ts:420:22
+ ❯ test/siting/bank.test.ts:449:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/18]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > gate 0 is the bridge's, on decks of 40 and 60 m: its road runs over the deck, every other keeps to its own bank and off the quay
+TypeError: Cannot read properties of undefined (reading '8577')
+ ❯ test/siting/bank.test.ts:420:35
+    418|     else {
+    419|       expect(over).toBe(0);
+    420|       expect(r.nodes.every((v) => room[v] > 0)).toBe(true);
+       |                                   ^
+    421|     }
+    422|   }
+ ❯ landAndBridge test/siting/bank.test.ts:420:22
+ ❯ test/siting/bank.test.ts:461:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/18]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > a deck whose far bank ends at a second water 40 m on is passed over for the next; where none is in reach there is no bridge's gate
+TypeError: Cannot read properties of undefined (reading '8098')
+ ❯ test/siting/bank.test.ts:420:35
+    418|     else {
+    419|       expect(over).toBe(0);
+    420|       expect(r.nodes.every((v) => room[v] > 0)).toBe(true);
+       |                                   ^
+    421|     }
+    422|   }
+ ❯ landAndBridge test/siting/bank.test.ts:420:22
+ ❯ test/siting/bank.test.ts:470:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/18]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > the nodes about a deck that no approach may pass are kept off from the start: two towns whose first wall stands far from the river have their bridge so
+TypeError: Cannot read properties of undefined (reading '8456')
+ ❯ test/siting/bank.test.ts:420:35
+    418|     else {
+    419|       expect(over).toBe(0);
+    420|       expect(r.nodes.every((v) => room[v] > 0)).toBe(true);
+       |                                   ^
+    421|     }
+    422|   }
+ ❯ landAndBridge test/siting/bank.test.ts:420:22
+ ❯ test/siting/bank.test.ts:520:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/18]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > river CITY 190 with a limit of 15, its first wall far from the river: gate 0 leads over the bridge the last wall comes to
+TypeError: Cannot read properties of undefined (reading '23502')
+ ❯ test/siting/bank.test.ts:420:35
+    418|     else {
+    419|       expect(over).toBe(0);
+    420|       expect(r.nodes.every((v) => room[v] > 0)).toBe(true);
+       |                                   ^
+    421|     }
+    422|   }
+ ❯ landAndBridge test/siting/bank.test.ts:420:22
+ ❯ test/siting/bank.test.ts:538:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/18]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > river CITY 25 at 60 m and 20 at 45 m with their centres near the bank: one gate on the quay, the bridge's, and S4 lays the road over it
+TypeError: Cannot read properties of undefined (reading '27632')
+ ❯ test/siting/bank.test.ts:420:35
+    418|     else {
+    419|       expect(over).toBe(0);
+    420|       expect(r.nodes.every((v) => room[v] > 0)).toBe(true);
+       |                                   ^
+    421|     }
+    422|   }
+ ❯ landAndBridge test/siting/bank.test.ts:420:22
+ ❯ test/siting/bank.test.ts:565:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/18]⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > a course at 30 degrees to an axis is straight (C-0604) > the deck rule's re-solve keeps the six directions: no middle node in its course
+AssertionError: expected 5 to be greater than 5
+ ❯ test/siting/wide.test.ts:151:46
+    149|     const off = resolveOffDecks(L, pick, new Uint8Array(L.points.lengt…
+    150|     expect(off.routes[0].middles).toEqual([]);
+    151|     expect(s.solvedRoutes[0].middles.length).toBeGreaterThan(5);
+       |                                              ^
+    152|   });
+    153| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/18]⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > the lattice the roads lie on (C-0604) > a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small
+AssertionError: expected 1 to be less than or equal to 0.69
+ ❯ test/siting/wide.test.ts:265:20
+    263|       });
+    264|       // Only a triangle keeps one that may move: a few in a hundred a…
+    265|       expect(stay).toBeLessThanOrEqual(0.03 * may.size);
+       |                    ^
+    266|       // The line was read before: the slice's own is the level set of…
+    267|       const set = levelSet(solvedField(s), s.threshold.t, { keepClear:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/18]⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > the lattice the roads lie on (C-0604) > river CITY 1 to 20: the same lattice and no road across another
+AssertionError: expected { spacingCm: 2500, …(19) } to be { spacingCm: 2500, …(18) } // Object.is equality
+
+- Expected
++ Received
+
+@@ -277165,10 +277165,11 @@
+    "minCostPerCm": 0.3782086409618417,
+    "points": [Array],
+    "reservedNodes": [Array],
+    "rim": [Uint8Array],
+    "rimInsetCm": 2998,
++   "room": [Float64Array],
+    "slope": [Float64Array],
+    "slot": [Int32Array],
+    "spacingCm": 2500,
+    "water": [Uint8Array],
+  }
+
+ ❯ sound test/siting/wide.test.ts:208:35
+    206|   expect([own.points, own.length]).toEqual([L.points, L.length]);
+    207|   expect(own.points).toBe(L.points);
+    208|   expect(s.pickSet.field.lattice).toBe(own);
+       |                                   ^
+    209|   s.picks.forEach((p) => expect(p.at).toEqual(L.points[p.node]));
+    210|   let least = Infinity;
+ ❯ test/siting/wide.test.ts:389:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/18]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  18 failed | 29 passed (47)
+   Start at  22:41:37
+   Duration  199.35s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/mut/3d.json

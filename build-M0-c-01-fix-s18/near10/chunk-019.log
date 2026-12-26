@@ -1,0 +1,11 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-01-fix-s18/near/plat
+
+ ✓ |layout| test/siting/join.test.ts (17 tests) 30301ms
+   ✓ in the land: two roads that come together are one from there to the frame (5)
+     ✓ a pair with water between the two is not joined, a deck over it or not 491ms
+   ✓ the courses of whole towns (C-0604) (4)
+     ✓ flat CITY 1 to 10 and small sites: no two streets meet, part and meet again, inside or outside; the middle nodes go with the joined way 10942ms
+     ✓ relief-3000 at CITY, seed 1: no such pair inside 5713ms
+     ✓ relief-3000 at CITY, seed 2: no such pair inside 8122ms
+     ✓ relief-3000 at CITY, seed 3: no such pair inside 4903ms

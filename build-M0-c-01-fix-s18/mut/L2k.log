@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/m2/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 42147ms
+   ❯ a walled stage grows on its own bank behind a strip of quay (LINE 3) (10)
+     × the room of a node: its distance less the quay on its own bank, less than none in the river and beyond, all it wants in a brook 848ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a walled stage grows on its own bank behind a strip of quay (LINE 3) > the room of a node: its distance less the quay on its own bank, less than none in the river and beyond, all it wants in a brook
+AssertionError: expected 10687 to be 26187 // Object.is equality
+
+- Expected
++ Received
+
+- 26187
++ 10687
+
+ ❯ test/siting/bank.test.ts:346:59
+    344|     const alone = walledView(l, { ...bank, rivers: bank.rivers.map((r)…
+    345|     l.points.forEach((_, i) => {
+    346|       if (bank.off[i] < Infinity) expect(alone.room?.[i]).toBe(room[i]…
+       |                                                           ^
+    347|     });
+    348|   });
+ ❯ test/siting/bank.test.ts:345:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 20 passed (31)
+   Start at  21:28:29
+   Duration  45.99s (tests 92%, transform 6%, import 2%)
+

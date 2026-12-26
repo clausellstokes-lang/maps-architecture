@@ -1,0 +1,434 @@
+[
+[
+"1a",
+"fixtures/flat.ts",
+"the fourth number drawn before the third",
+2,
+11,
+"the walls drawn by the town's key the limit from which a river stops the walls, and whether town stands between two walls there: a fourth and a fifth number (Q339)"
+],
+[
+"1b",
+"fixtures/flat.ts",
+"u for u squared",
+1,
+11,
+"the walls drawn by the town's key the limit from which a river stops the walls, and whether town stands between two walls there: a fourth and a fifth number (Q339)"
+],
+[
+"1c",
+"fixtures/flat.ts",
+"the limit drawn only where the rings are",
+2,
+11,
+"the walls drawn by the town's key is the town's own whatever its size and its frame, and the run's as the bare fixture's"
+],
+[
+"1e",
+"fixtures/flat.ts",
+"v drawn before u: the limit moves with v",
+1,
+11,
+"the walls drawn by the town's key the limit from which a river stops the walls, and whether town stands between two walls there: a fourth and a fifth number (Q339)"
+],
+[
+"2a",
+"siting/bank.ts",
+"the narrowest deck's width for the river's",
+2,
+35,
+"which rivers bound a town (LINE 2) it is as wide as the deck the town reaches first, and that one width holds for all of it"
+],
+[
+"2b",
+"siting/bank.ts",
+"the limit read as 'more than'",
+2,
+35,
+"which rivers bound a town (LINE 2) a river as wide as the limit bounds, one a centimetre under it does not"
+],
+[
+"2c",
+"siting/bank.ts",
+"'wet' asked of the nodes",
+6,
+35,
+"which rivers bound a town (LINE 2) the plaza's own bank: no node beyond, though an edge spans a river of 18 m from dry node to dry node; the nodes beyond a brook are its own"
+],
+[
+"2d",
+"siting/bank.ts",
+"a face with no deck taken for a brook",
+3,
+35,
+"which rivers bound a town (LINE 2) one no deck leads over is wider than any limit"
+],
+[
+"2e",
+"siting/bank.ts",
+"the plaza's room not asked",
+2,
+35,
+"which rivers bound a town (LINE 2) 38 m between plaza and bank for the quay and the wall: at 37 m the river is crossed, at 39 m it bounds"
+],
+[
+"2f",
+"siting/bank.ts",
+"the reach not asked",
+3,
+35,
+"which rivers bound a town (LINE 2) one the last wall does not come to bounds nothing: the town as with no limit at all, its road over that river too"
+],
+[
+"2g",
+"siting/bank.ts",
+"the hectares asked and not the depth",
+1,
+35,
+"a narrower river bounds a stage that would take no real piece beyond it (LINE 2) or where all of it lies within 100 m of the river, however long it is"
+],
+[
+"2i",
+"siting/bank.ts",
+"a river that bounds the first wall alone is not in the first stage's bank",
+1,
+35,
+"a narrower river bounds a stage that would take no real piece beyond it (LINE 2) relief-60 CITY 20 with a limit of 40: it bounds the first wall alone, behind 30 m of quay, and the later one takes a real piece beyond"
+],
+[
+"2j",
+"siting/bank.ts",
+"one wide river out of reach takes the one in reach with it",
+3,
+35,
+"which rivers bound a town (LINE 2) one the last wall does not come to bounds nothing: the town as with no limit at all, its road over that river too"
+],
+[
+"2k",
+"siting/bank.ts",
+"9 ha for 7",
+0,
+35,
+"ALIVE"
+],
+[
+"3a",
+"siting/bank.ts",
+"closed ground left as land the rounding counts as not chosen",
+3,
+35,
+"a walled stage grows on its own bank behind a strip of quay (LINE 3) the room of a node: its distance less the quay on its own bank, less than none in the river and beyond, all it wants in a brook"
+],
+[
+"3b",
+"siting/rounded.ts",
+"the water of the hairpin spanned",
+0,
+35,
+"ALIVE"
+],
+[
+"3c",
+"siting/rounded.ts",
+"the crossing at the share alone",
+7,
+35,
+"a narrower river bounds a stage that would take no real piece beyond it (LINE 2) relief-60 CITY 20 with a limit of 40: it bounds the first wall alone, behind 30 m of quay, and the later one takes a real piece beyond"
+],
+[
+"3d",
+"siting/slice.ts",
+"the open field handed to the level set at the end",
+16,
+47,
+"a narrower river bounds a stage that would take no real piece beyond it (LINE 2) river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the river bounds, S3 lays the town, and its wall does not meet the river"
+],
+[
+"3e",
+"siting/bank.ts",
+"the plaza's nodes closed",
+1,
+35,
+"a walled stage grows on its own bank behind a strip of quay (LINE 3) with the centre 80 m from the bank the plaza stands inside and clear, the line nearer the bank before it alone, and never past it"
+],
+[
+"3f",
+"siting/rounded.ts",
+"keep holds a closed node",
+0,
+35,
+"ALIVE"
+],
+[
+"3g",
+"siting/levelset.ts",
+"choose leaves a closed node selected",
+1,
+35,
+"a walled stage grows on its own bank behind a strip of quay (LINE 3) no closed node is chosen, whatever reached it: not by a ring the stage keeps clear that stands on the quay"
+],
+[
+"3h",
+"siting/bank.ts",
+"between kept where the plaza stands too near",
+1,
+35,
+"a walled stage grows on its own bank behind a strip of quay (LINE 3) two walls: 185 m where town is to stand between them, 30 m where not, or where the plaza leaves no room for it, which the report says"
+],
+[
+"3j",
+"siting/bank.ts",
+"bank.off not read again on the moved lattice",
+1,
+47,
+"a walled stage grows on its own bank behind a strip of quay (LINE 3) the slice hands on T over every deck as its own field, and the walled one with its level set, both on the lattice the roads lie on"
+],
+[
+"3k",
+"siting/levelset.ts",
+"the spread over water passes a closed node",
+1,
+35,
+"a walled stage grows on its own bank behind a strip of quay (LINE 3) a brook beyond the river is never reached, though the pick contour is not rounded"
+],
+[
+"4a",
+"siting/gates.ts",
+"the front's nodes left to the picks",
+1,
+35,
+"the gates by the river and the bridge's (LINE 4) no land pick within 100 m of the river's line where another place is left; in a town all of whose edge lies so near they are made there"
+],
+[
+"4b",
+"siting/gates.ts",
+"the corner's 100 m left out",
+5,
+35,
+"the gates by the river and the bridge's (LINE 4) fewer gates where a tenth of the edge runs along the water: of those above two a quarter less; a requested number stands"
+],
+[
+"4c",
+"siting/gates.ts",
+"the corner kept where nothing else is left",
+1,
+35,
+"the gates by the river and the bridge's (LINE 4) no land pick within 100 m of the river's line where another place is left; in a town all of whose edge lies so near they are made there"
+],
+[
+"4d",
+"siting/slice.ts",
+"the reduction applied to a requested N",
+1,
+35,
+"the gates by the river and the bridge's (LINE 4) fewer gates where a tenth of the edge runs along the water: of those above two a quarter less; a requested number stands"
+],
+[
+"4e",
+"siting/slice.ts",
+"the bridge counted beside N",
+4,
+35,
+"the gates by the river and the bridge's (LINE 4) fewer gates where a tenth of the edge runs along the water: of those above two a quarter less; a requested number stands"
+],
+[
+"4f",
+"siting/slice.ts",
+"the land roads on the open lattice",
+5,
+35,
+"a narrower river bounds a stage that would take no real piece beyond it (LINE 2) river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the river bounds, S3 lays the town, and its wall does not meet the river"
+],
+[
+"4g",
+"siting/bank.ts",
+"the reach asked of the far end",
+7,
+35,
+"the gates by the river and the bridge's (LINE 4) fewer gates where a tenth of the edge runs along the water: of those above two a quarter less; a requested number stands"
+],
+[
+"4h",
+"siting/slice.ts",
+"the first wall's front alone",
+2,
+35,
+"the gates by the river and the bridge's (LINE 4) the nodes about a deck that no approach may pass are kept off from the start: two towns whose first wall stands far from the river have their bridge so"
+],
+[
+"4i",
+"siting/bank.ts",
+"the approach not asked",
+3,
+43,
+"a narrower river bounds a stage that would take no real piece beyond it (LINE 2) river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the river bounds, S3 lays the town, and its wall does not meet the river"
+],
+[
+"4j",
+"siting/slice.ts",
+"the bridge's course laid again by layCourses",
+5,
+43,
+"a narrower river bounds a stage that would take no real piece beyond it (LINE 2) river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the river bounds, S3 lays the town, and its wall does not meet the river"
+],
+[
+"4k",
+"siting/slice.ts",
+"a land road joined to the bridge's road beyond its gate",
+1,
+52,
+"a narrower river bounds a stage that would take no real piece beyond it (LINE 2) river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the river bounds, S3 lays the town, and its wall does not meet the river"
+],
+[
+"4l",
+"siting/bank.ts",
+"front nodes ranked to the point quay inland of the near end",
+0,
+43,
+"ALIVE"
+],
+[
+"4o",
+"siting/bank.ts",
+"the long steps at a closed node left open to the land roads",
+4,
+35,
+"a narrower river bounds a stage that would take no real piece beyond it (LINE 2) river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the river bounds, S3 lays the town, and its wall does not meet the river"
+],
+[
+"4r",
+"siting/slice.ts",
+"the land picks do not see the bridge's pick as one already made",
+2,
+35,
+"the gates by the river and the bridge's (LINE 4) the picks count from the bridge's and draw what they draw without it"
+],
+[
+"5a",
+"backbone/stage.ts",
+"no lead handed to the outward course",
+4,
+8,
+"a gate on the quay and its bridge (c-01 S18; Q339) seed 1, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up"
+],
+[
+"5a2",
+"backbone/stage.ts",
+"the lead without the gate's own nodes",
+4,
+8,
+"a gate on the quay and its bridge (c-01 S18; Q339) seed 1, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up"
+],
+[
+"5b",
+"backbone/route.ts",
+"the crossing's index not moved",
+5,
+8,
+"a gate on the quay and its bridge (c-01 S18; Q339) seed 1, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up"
+],
+[
+"5c",
+"backbone/stage.ts",
+"the held stretch not cut at the bank",
+2,
+8,
+"a gate on the quay and its bridge (c-01 S18; Q339) seed 1, a deck of 110 m: the outward way holds the span, the bridge is built, no part is given up"
+],
+[
+"6a",
+"enceinte/course.ts",
+"the finger's longer way dropped",
+1,
+4,
+"a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) a finger of the edge narrower than two sides falls out at its neck, every gate on the line; with a gate at its tip there is no course"
+],
+[
+"6b",
+"enceinte/course.ts",
+"the law asked in the pull alone",
+1,
+4,
+"a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) an edge that stands nearer than asked: the wall keeps what the edge keeps, less half a metre, and a course is given"
+],
+[
+"6c",
+"enceinte/course.ts",
+"asked at the wall's points and not of its sides",
+2,
+4,
+"a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) an edge 30 m behind a waving bank: 15 m at the least, on level ground and on ground that rises 10 m to the bank; without it 3 m and none"
+],
+[
+"6d",
+"enceinte/course.ts",
+"the edge's own distance not read",
+1,
+4,
+"a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) an edge that stands nearer than asked: the wall keeps what the edge keeps, less half a metre, and a course is given"
+],
+[
+"6e",
+"enceinte/commit.ts",
+"commit hands the outer strip always",
+1,
+40,
+"the wall's course is told of the rivers that bound the town (LINE 6) 15 m from the bank for the last wall and for one whose line the next shares; 180 m where town stands between them"
+],
+[
+"6g",
+"enceinte/course.ts",
+"a finger with a gate on it falls out",
+1,
+4,
+"a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) a finger of the edge narrower than two sides falls out at its neck, every gate on the line; with a gate at its tip there is no course"
+],
+[
+"7a",
+"siting/wide.ts",
+"the water alone asked, not the reservation",
+1,
+2,
+"the lattice the roads lie on (C-0604) a middle node stays where an open edge would then meet water off a deck, or a reservation (Q349); a closed one does not hold it, nor a deck's own"
+],
+[
+"7b",
+"siting/wide.ts",
+"every edge asked, the closed ones too",
+1,
+2,
+"the lattice the roads lie on (C-0604) a middle node stays where an open edge would then meet water off a deck, or a reservation (Q349); a closed one does not hold it, nor a deck's own"
+],
+[
+"7c",
+"siting/wide.ts",
+"the neighbour's place before the move read",
+1,
+2,
+"the lattice the roads lie on (C-0604) a middle node stays where an open edge would then meet water off a deck, or a reservation (Q349); a closed one does not hold it, nor a deck's own"
+],
+[
+"4p",
+"siting/bank.ts",
+"the river crossed beside any deck (the builder's L4p)",
+0,
+43,
+"ALIVE"
+],
+[
+"3b2",
+"siting/rounded.ts",
+"a closed node valued as water is: the lesser of the two shares, or spanned",
+1,
+35,
+"a walled stage grows on its own bank behind a strip of quay (LINE 3) in the rounding a closed node keeps its plain land share, held or not, though a brook runs near it"
+],
+[
+"3b3",
+"siting/rounded.ts",
+"closed nodes joined by the rounding",
+8,
+35,
+"a narrower river bounds a stage that would take no real piece beyond it (LINE 2) relief-60 CITY 20 with a limit of 40: it bounds the first wall alone, behind 30 m of quay, and the later one takes a real piece beyond"
+]
+]

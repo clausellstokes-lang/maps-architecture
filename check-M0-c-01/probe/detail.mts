@@ -1,0 +1,10 @@
+const ROOT = process.env.ROOT as string; const R = `${ROOT}/packages/layout/`;
+const L: any = await import(R + 'src/index.ts'); const Sup: any = await import(R + 'test/siting/support.ts'); const P = Sup.P; const H = 152_000;
+const [dy, seed] = [Number(process.argv[2]), Number(process.argv[3])];
+const ds = [[15_000, 0, 21_000, 0], [15_000, dy, 21_000, dy]];
+const site = L.flatFixture(seed, { frameAreaHa: 900, walledHa: 100, rings: { walls: 1, riverLimitM: 20, between: false }, water: { faces: [[P(15_000, -H), P(21_000, -H), P(21_000, H), P(15_000, H)]], decks: ds.map((d, i) => ({ id: `bridge:${i}`, a: P(d[0], d[1]), b: P(d[2], d[3]) })) } });
+const s = L.s3Slice(site); const l = s.lattice; const r0 = s.routes.find((r: any) => r.ordinal === 0);
+console.log(s.report.river.gates, 'spacing', l.spacingCm, 'pick', JSON.stringify(s.picks[0].at), 'pickAt', r0.pickAt);
+const pts = r0.nodes.map((v: number) => l.points[v]);
+const i0 = pts.findIndex((p: any) => p.x > 11_000);
+console.log(pts.slice(Math.max(0, i0 - 2), i0 + 14).map((p: any, k: number) => `${p.x},${p.y}${l.water[r0.nodes[Math.max(0, i0 - 2) + k]] ? 'w' : ''}`).join('  '));

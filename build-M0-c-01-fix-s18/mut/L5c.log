@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/backbone/bridge.test.ts (8 tests | 1 failed) 12362ms
+   ❯ a gate on the quay and its bridge (c-01 S18; Q339) (8)
+     × seed 1, a deck of 110 m: the outward way holds the span, the bridge is built, no part is given up 3980ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/bridge.test.ts > a gate on the quay and its bridge (c-01 S18; Q339) > seed 1, a deck of 110 m: the outward way holds the span, the bridge is built, no part is given up
+AssertionError: expected [ 'gate:0/out' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "gate:0/out",
++ ]
+
+ ❯ test/backbone/bridge.test.ts:30:34
+     28|       expect(gate).toBeDefined();
+     29|       expect((gate?.at.x ?? 0) > 11_000 && (gate?.at.x ?? 0) < 14_000)…
+     30|       expect(s4.report.unserved).toEqual([]);
+       |                                  ^
+     31|       expect(s4.report.rungs).toEqual([]);
+     32|       const out = s4.routes.find((r) => r.id === 'gate:0/out');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (8)
+   Start at  21:49:48
+   Duration  19.81s (tests 63%, transform 32%, import 4%)
+
+  Transform  |layout| transforming modules took 6.30s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,201 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/siting/wide.test.ts (12 tests | 2 failed) 146380ms
+   ✓ the long steps of a lattice (C-0604) (3)
+     ✓ one between every two neighbouring directions whose four short edges are open and take no deck, at the cost of its own straight segment 527ms
+     ✓ of two middle nodes as cheap the one in the lower of its three upward directions is taken, both ways 21ms
+     ✓ a factor on the short steps holds for a long one: the mean of the two it is written as, closed when a node beside it is 99ms
+   ❯ a course at 30 degrees to an axis is straight (C-0604) (3)
+     ✓ without jitter: within 1 m of its line over 1 km, by the least-cost search and by the one with a price on its turns 115ms
+     ✓ on the fixture's lattice, whose nodes are moved by up to 5 m: within 10 m of its line over 1 km, by the least-cost search and by the one with a price on its turns 62ms
+     × the deck rule's re-solve keeps the six directions: no middle node in its course 295ms
+   ❯ the lattice the roads lie on (C-0604) (6)
+     × a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small 1401ms
+     ✓ a triangle that would fold or fall under 50 square metres keeps the node, one that would not lets it move 15ms
+     ✓ a middle node stays where an open edge would then meet water off a deck, or a reservation (Q349); a closed one does not hold it, nor a deck's own 7ms
+     ✓ no open edge of a slice's lattice meets water off a deck, or the plaza: river CITY 11, 18, 25 and 59, relief-60 CITY 9, 11, 15, 34, 64 and 88, small river towns 53948ms
+     ✓ flat CITY 1 to 20: the slice's lattice sound, no two roads across one another but at a node, the axes no longer seen 23662ms
+     ✓ river CITY 1 to 20: the same lattice and no road across another 66222ms
+ ❯ |layout| test/siting/stage-edge.test.ts (13 tests | 7 failed) 34121ms
+   ❯ a walled stage 1 stands on its rounded edge (C-0602) (13)
+     ✓ flat, seed 1: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 744ms
+     ✓ flat, seed 7: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 510ms
+     ✓ flat, seed 20251005: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 514ms
+     × a river, seed 1 at CITY: the same 3641ms
+     × a river, seed 9 at CITY: the same 4129ms
+     × a river, seed 23 at CITY: the same 3591ms
+     × rolling ground with a river, seed 1 at CITY: the same 11223ms
+     × rolling ground with a river, seed 2 at CITY: the same 2820ms
+     × rolling ground with a river, seed 12 at CITY: the same 6271ms
+     ✓ the reach is the table's: 150 m as shipped, and another where a view gives another 263ms
+     × the pockets it counts are the rounding's own, on a town where the set before it has another number of them 166ms
+     ✓ an unwalled stage 1 is not rounded: its edge is T's own, the crossings the edges' midpoints 102ms
+     ✓ the pick contour is not rounded: it is the terrain's own, with no road in it 143ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > a river, seed 1 at CITY: the same
+AssertionError: expected 27 to be 26 // Object.is equality
+
+- Expected
++ Received
+
+- 26
++ 27
+
+ ❯ expectLandAndGates test/siting/stage-edge.test.ts:30:62
+     28|   for (const g of s.gates) {
+     29|     const r = s.routes.find((q) => q.ordinal === g.ordinal);
+     30|     expect(r?.nodes.findIndex((v) => set.selected[v] === 0)).toBe(g.ro…
+       |                                                              ^
+     31|     expect(r?.nodes.slice(g.routeIndex, g.routeIndex + 2)).toEqual(g.e…
+     32|     expect(g.at).toEqual(crossingPoint(lattice.points, g.edge[0], g.ed…
+ ❯ test/siting/stage-edge.test.ts:61:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > a river, seed 9 at CITY: the same
+AssertionError: expected { x: 4886, y: -43271 } to deeply equal { x: 6065, y: -45284 }
+
+- Expected
++ Received
+
+  {
+-   "x": 6065,
+-   "y": -45284,
++   "x": 4886,
++   "y": -43271,
+  }
+
+ ❯ expectLandAndGates test/siting/stage-edge.test.ts:32:18
+     30|     expect(r?.nodes.findIndex((v) => set.selected[v] === 0)).toBe(g.ro…
+     31|     expect(r?.nodes.slice(g.routeIndex, g.routeIndex + 2)).toEqual(g.e…
+     32|     expect(g.at).toEqual(crossingPoint(lattice.points, g.edge[0], g.ed…
+       |                  ^
+     33|     expect(set.contourEdges[vertexIndex(set.contour, g.at)]).toEqual(g…
+     34|     expect(vertexIndex(set.outline, g.at)).toBeGreaterThanOrEqual(0);
+ ❯ test/siting/stage-edge.test.ts:61:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > a river, seed 23 at CITY: the same
+AssertionError: expected 71.25692413205297 to be less than or equal to 60
+ ❯ expectRound test/siting/stage-edge.test.ts:16:33
+     14|   expect(set.rings).toBe(1);
+     15|   expect(ringIsSimple(set.outline)).toBe(true);
+     16|   expect(sharpest(set.outline)).toBeLessThanOrEqual(60);
+       |                                 ^
+     17|   expect(keepsClear(set.outline, [s.plaza.ring])).toBe(true);
+     18|   for (const q of s.plaza.ring) expect(insideRing(set.outline, q)).toB…
+ ❯ test/siting/stage-edge.test.ts:60:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > rolling ground with a river, seed 1 at CITY: the same
+AssertionError: expected { x: 13405, y: -32855 } to deeply equal { x: 13931, y: -33633 }
+
+- Expected
++ Received
+
+  {
+-   "x": 13931,
+-   "y": -33633,
++   "x": 13405,
++   "y": -32855,
+  }
+
+ ❯ expectLandAndGates test/siting/stage-edge.test.ts:32:18
+     30|     expect(r?.nodes.findIndex((v) => set.selected[v] === 0)).toBe(g.ro…
+     31|     expect(r?.nodes.slice(g.routeIndex, g.routeIndex + 2)).toEqual(g.e…
+     32|     expect(g.at).toEqual(crossingPoint(lattice.points, g.edge[0], g.ed…
+       |                  ^
+     33|     expect(set.contourEdges[vertexIndex(set.contour, g.at)]).toEqual(g…
+     34|     expect(vertexIndex(set.outline, g.at)).toBeGreaterThanOrEqual(0);
+ ❯ test/siting/stage-edge.test.ts:61:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > rolling ground with a river, seed 2 at CITY: the same
+AssertionError: expected 38 to be 37 // Object.is equality
+
+- Expected
++ Received
+
+- 37
++ 38
+
+ ❯ expectLandAndGates test/siting/stage-edge.test.ts:30:62
+     28|   for (const g of s.gates) {
+     29|     const r = s.routes.find((q) => q.ordinal === g.ordinal);
+     30|     expect(r?.nodes.findIndex((v) => set.selected[v] === 0)).toBe(g.ro…
+       |                                                              ^
+     31|     expect(r?.nodes.slice(g.routeIndex, g.routeIndex + 2)).toEqual(g.e…
+     32|     expect(g.at).toEqual(crossingPoint(lattice.points, g.edge[0], g.ed…
+ ❯ test/siting/stage-edge.test.ts:61:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > rolling ground with a river, seed 12 at CITY: the same
+AssertionError: expected 93.88647249376254 to be less than or equal to 60
+ ❯ expectRound test/siting/stage-edge.test.ts:16:33
+     14|   expect(set.rings).toBe(1);
+     15|   expect(ringIsSimple(set.outline)).toBe(true);
+     16|   expect(sharpest(set.outline)).toBeLessThanOrEqual(60);
+       |                                 ^
+     17|   expect(keepsClear(set.outline, [s.plaza.ring])).toBe(true);
+     18|   for (const q of s.plaza.ring) expect(insideRing(set.outline, q)).toB…
+ ❯ test/siting/stage-edge.test.ts:60:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > the pockets it counts are the rounding's own, on a town where the set before it has another number of them
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/siting/stage-edge.test.ts:87:31
+     85|     const lake = [P(15_000, -10_000), P(35_000, -10_000), P(35_000, 10…
+     86|     const s = s3Slice(smallSite(5, { frameAreaHa: 900, walledHa: 100, …
+     87|     expect(s.levelSet.filled).toBe(1);
+       |                               ^
+     88|     expect(selectNodes(solvedField(s), s.threshold.t, [s.plaza.ring]).…
+     89|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > a course at 30 degrees to an axis is straight (C-0604) > the deck rule's re-solve keeps the six directions: no middle node in its course
+AssertionError: expected 5 to be greater than 5
+ ❯ test/siting/wide.test.ts:151:46
+    149|     const off = resolveOffDecks(L, pick, new Uint8Array(L.points.lengt…
+    150|     expect(off.routes[0].middles).toEqual([]);
+    151|     expect(s.solvedRoutes[0].middles.length).toBeGreaterThan(5);
+       |                                              ^
+    152|   });
+    153| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > the lattice the roads lie on (C-0604) > a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small
+AssertionError: expected 1 to be less than or equal to 0.69
+ ❯ test/siting/wide.test.ts:265:20
+    263|       });
+    264|       // Only a triangle keeps one that may move: a few in a hundred a…
+    265|       expect(stay).toBeLessThanOrEqual(0.03 * may.size);
+       |                    ^
+    266|       // The line was read before: the slice's own is the level set of…
+    267|       const set = levelSet(solvedField(s), s.threshold.t, { keepClear:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  9 failed | 16 passed (25)
+   Start at  00:07:30
+   Duration  183.94s (tests 98%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/s20/near/chunk-002.json

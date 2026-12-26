@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 5741ms
+   ❯ which rivers bound a town (LINE 2) (8)
+     × 38 m between plaza and bank for the quay and the wall: at 37 m the river is crossed, at 39 m it bounds 980ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > which rivers bound a town (LINE 2) > 38 m between plaza and bank for the quay and the wall: at 37 m the river is crossed, at 39 m it bounds
+AssertionError: expected [ 'wide' ] to deeply equal [ 'near' ]
+
+- Expected
++ Received
+
+  [
+-   "near",
++   "wide",
+  ]
+
+ ❯ test/siting/bank.test.ts:117:46
+    115|   it('38 m between plaza and bank for the quay and the wall: at 37 m t…
+    116|     const east = Math.max(...s3Slice(made({ limit: 100 })).plaza.ring.…
+    117|     expect(roles(made({ x: east + 3_700 }))).toEqual(['near']);
+       |                                              ^
+    118|     expect(s3Slice(made({ x: east + 3_700 })).bank).toBeNull();
+    119|     expect(roles(made({ x: east + 3_900 }))).toEqual(['wide']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (31)
+   Start at  21:27:51
+   Duration  9.82s (tests 60%, transform 34%, import 6%)
+
+  Transform  |layout| transforming modules took 3.27s · 34% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
