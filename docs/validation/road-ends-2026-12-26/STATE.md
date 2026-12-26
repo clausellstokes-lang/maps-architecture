@@ -7,4 +7,5 @@
 - Then the turn into a deck was counted when a passage picks its direction: river 62 and relief-60 15 are straight.
 - Third count, 300 towns (`compare-third-count.md`): gates 82, hooks 30 of 1 104 ends, bridges 4 of 67 towns, road on the wall 22; with S17 and S12 laid, 102 towns (`compare-with-s17-s12.md`): 510 -> 33, 133 -> 14, 10 -> 1.
 - Found by looking: a main road inside a wall's strips (`strips.py`), which no row of the sheet counts. Base 36 towns, third form 43. Cause of the new ones: S4 solved a course again and dropped the whole passage. Cured in the fourth form: the straight piece always stands, the bend alone is found anew.
-- Running: the fourth count on the 300 (`prototype.patch` as it stands), then the near tests on trial and base.
+- The base to build on is wip/chain-base-1 @ bd6f6f76 (the managing seat, 2026-12-26 07:40Z). `prototype-chain-base.patch` is the fourth form on that tree and now the one that counts; the later walls' half is a file of its own, `growth/doorway.ts`, called in six lines of `mainRoads.ts`. The fourth count on the old base was stopped for it.
+- Running: base and trial on that tree, first 102 towns, then 300; after that the near tests of both.
