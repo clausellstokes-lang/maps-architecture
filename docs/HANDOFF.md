@@ -28,6 +28,8 @@
 | HS | session_01FE9mEwUFi1DhE5zqKdteTj | `wip/child-c04s23` | M0-c-04 S23 (walls that come close share one line; ground outside the last wall that no road reaches) |
 | HU | session_01FE9mEtRFJJBnJwNrxD4MdJ | `wip/child-a09s23` | M0-a-09 S23 with M0-a-08 S9 (the kernel's joining of shapes, its last round): draft, second reader, then built when the seat sends BOUND |
 | HV | session_01FE9mEsYGCJhRiZJ9o8yPx6 | `wip/child-c04s8` | M0-c-04 S8 (main roads along the map's edge, Q392; what is left of the last stage: Q302, Q375, Q381, Q384, Q394, Q135): trial, text, second reader, then built when the seat sends BOUND with the tree that holds S17 and S23 |
+| HW | session_01FE9mEtqvs6aWNtmitdjsBL | `wip/child-c03s13` | M0-c-03 S13 (the main road at its gate, its bridge and the square: Q397, Q404): trial, text, second reader, then built when the seat sends BOUND |
+| HX | session_01FE9mEvDe6sDvJCBaPUWmrK | `wip/child-e02s7` | M0-e-02 S7 (the river's line: Q400): trial, text, second reader, then built when the seat sends BOUND |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 

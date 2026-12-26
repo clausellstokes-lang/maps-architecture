@@ -1175,7 +1175,8 @@
    "again": "launches/hq.md; docs/validation/whole-towns-2026-12-26/brief.md",
    "class": 1,
    "plain": "what is still wrong on 300 whole towns, with fresh eyes",
-   "launch": "workflows/lane-prompts/session-seats/children/launches/hq.md"
+   "launch": "workflows/lane-prompts/session-seats/children/launches/hq.md",
+   "state": "handed back 05:37Z: 300 whole towns, every one with a map (docs/validation/whole-towns-2026-12-26/, tools/session/towns/); waits for the hash of the tree with S17, S23, S9+S10, S21, S20, S12, S14, S8 and S13 for the repeat of the same 300 towns"
   },
   {
    "letter": "HR",
@@ -1223,7 +1224,7 @@
    ],
    "base": "eb6b5101b (wip/wall-joined-3, with S20)",
    "ids": "NEXT 25; L-2080, C-1200 on",
-   "again": "launches/hs.md; the entry (five lines) stands in specs.json, `from` 23; evidence docs/validation/walls-at-rivers-2026-12-25/s23/",
+   "again": "M0-c-04 S23, five lines, STEP 0 confirmed 05:41Z (40df5876c on its branch), building; ground outside that no road reaches: none over 0.1 ha left; NEXT 25",
    "class": 1,
    "plain": "two walls that come close become one line; no houses where no road goes",
    "launch": "workflows/lane-prompts/session-seats/children/launches/hs.md"
@@ -1261,6 +1262,40 @@
    "class": 1,
    "plain": "main roads that run along the edge of the map, and what is left of the last ring of growth",
    "launch": "workflows/lane-prompts/session-seats/children/launches/hv.md"
+  },
+  {
+   "letter": "HW",
+   "session": "session_01FE9mEtqvs6aWNtmitdjsBL",
+   "branch": "wip/child-c03s13",
+   "created": "2026-12-26T05:48Z",
+   "round": "M0-c-03 S13 (the main road at its gate, its bridge and the square: Q397, Q404): trial, text, second reader, then built when the seat sends BOUND",
+   "lanes": [
+    "build/M0-c-03-fix-s13",
+    "check/M0-c-03-close-s13"
+   ],
+   "base": "trial on wip/road-ends-base @ 73647546b",
+   "ids": "NEXT 14; L-2240, C-1280 on",
+   "again": "launches/hw.md (launch-spec.md); folder docs/validation/road-ends-2026-12-26/ on its branch",
+   "class": 1,
+   "plain": "main roads that zigzag at a gate, bend at a bridge or hook at the market square",
+   "launch": "workflows/lane-prompts/session-seats/children/launches/hw.md"
+  },
+  {
+   "letter": "HX",
+   "session": "session_01FE9mEvDe6sDvJCBaPUWmrK",
+   "branch": "wip/child-e02s7",
+   "created": "2026-12-26T05:48Z",
+   "round": "M0-e-02 S7 (the river's line: Q400): trial, text, second reader, then built when the seat sends BOUND",
+   "lanes": [
+    "build/M0-e-02-fix-s7",
+    "check/M0-e-02-close-s7"
+   ],
+   "base": "trial on wip/road-ends-base @ 73647546b with the patch of M0-e-03 S6",
+   "ids": "NEXT 8; L-2280, C-1300 on",
+   "again": "launches/hx.md (launch-spec.md); folder docs/validation/river-line-2026-12-26/ on its branch",
+   "class": 1,
+   "plain": "river banks that come to a point, rivers that widen at a step",
+   "launch": "workflows/lane-prompts/session-seats/children/launches/hx.md"
   }
  ],
  "runs": [
