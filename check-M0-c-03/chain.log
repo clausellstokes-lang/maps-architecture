@@ -1,0 +1,21 @@
+2026-12-26 05:25:13 own probes
+2026-12-26 05:25:26 count tree tree-main at 3 processes
+2026-12-26 05:32:59 count tree-main: 520 of 520 towns
+2026-12-26 05:33:00 count tree tree-more at 3 processes
+2026-12-26 05:37:37 count tree-more: 760 of 760 towns
+2026-12-26 05:37:38 count base base-main at 3 processes
+2026-12-26 05:44:51 count base-main: 520 of 520 towns
+2026-12-26 05:44:52 count base base-more at 3 processes
+2026-12-26 05:49:07 count base-more: 760 of 760 towns
+2026-12-26 05:49:07 made tree
+2026-12-26 05:49:17 made base
+2026-12-26 05:49:26 mutants
+2026-12-26 05:56:17 NEAR tree
+2026-12-26 06:00:52 NEAR base
+2026-12-26 06:04:55 neighbours tree
+2026-12-26 06:56:32 neighbours: the reds that are not on the list, on the base
+2026-12-26 07:32:29 count tree s5-tree at 3 processes
+2026-12-26 07:36:10 count s5-tree: 216 of 216 towns
+2026-12-26 07:36:11 count base s5-base at 3 processes
+2026-12-26 07:39:49 count s5-base: 216 of 216 towns
+2026-12-26 07:39:49 chain done

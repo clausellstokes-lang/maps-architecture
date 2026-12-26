@@ -1,0 +1,60 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5cd/legality.test.ts (49 tests) 67ms
+ ✓ |layout| test/growth/s5cd/growth.test.ts (22 tests) 5562ms
+   ✓ S5c on a walled hand case (9)
+     ✓ every junction it made has its arms ≥ 30° apart (the 30° rule) 337ms
+     ✓ both sides of the arterial grow streets: the seeds alternate sides along it (C-0254 (3)), walled and ribbon 389ms
+     ✓ at growthArea’s own spacing — seeds half a seed spacing apart, the sides alternating — every seed’s street grows, on both sides (C-0260 (1)) 1582ms
+     ✓ walled, at growthArea’s spacing and at 0.9 of it, no street leaving the arterial dead-ends after one or two steps: every later step reads the far side of the way its street left (C-0263 (1)) 734ms
+     ✓ on a bent arterial at growthArea’s spacing — 8° (walled) and 6° (ribbon) per seed spacing, short segments — every seed’s street grows, on its own side (C-0262 (1)) 1793ms
+ ❯ |layout| test/growth/s5cd/prune.test.ts (6 tests | 2 failed) 30212ms
+   ❯ the prune and trim on the CITY town (frame 900 ha) (5)
+     ✓ seed 1: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 7781ms
+     × seed 2: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 7812ms
+     × seed 3: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 7443ms
+     ✓ over the three seeds the trim and the prune both ran 0ms
+     ✓ an arterial handed to the trim as a provisional street is never trimmed 7168ms
+   ✓ a junction the prune re-arms keeps its arms in key order (1)
+     ✓ a short dangling secondary pruned from a junction of three arms leaves its two others sorted by compareKeys (`way:10` before `way:7`) 4ms
+ ✓ |layout| test/growth/s5cd/ends.test.ts (16 tests) 222ms
+ ✓ |layout| test/growth/s5cd/locator.test.ts (8 tests) 39609ms
+   ✓ faceLocator equals pointLocate on the CITY fixture (2)
+     ✓ for every cell and its three neighbour points 36313ms
+     ✓ every vertex of level 1 or coarser lies on an edge of level 1 or coarser 3068ms
+ ✓ |layout| test/growth/s5cd/heading.test.ts (9 tests) 84ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/prune.test.ts > the prune and trim on the CITY town (frame 900 ha) > seed 2: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries
+AssertionError: expected 30192.26915950505 to be less than 2
+ ❯ test/growth/s5cd/prune.test.ts:101:21
+     99|           let d = Infinity;
+    100|           for (let i = 0; i < outline.length; i += 1) d = Math.min(d, …
+    101|           expect(d).toBeLessThan(2);
+       |                     ^
+    102|           for (const q of st.points.slice(0, -1)) expect(insideRing(ou…
+    103|           const line = wayLines(state.kernel, [t.way], GROUND)[0];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/growth/s5cd/prune.test.ts > the prune and trim on the CITY town (frame 900 ha) > seed 3: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries
+AssertionError: expected 24011.349691343883 to be less than 2
+ ❯ test/growth/s5cd/prune.test.ts:101:21
+     99|           let d = Infinity;
+    100|           for (let i = 0; i < outline.length; i += 1) d = Math.min(d, …
+    101|           expect(d).toBeLessThan(2);
+       |                     ^
+    102|           for (const q of st.points.slice(0, -1)) expect(insideRing(ou…
+    103|           const line = wayLines(state.kernel, [t.way], GROUND)[0];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 108 passed (110)
+   Start at  04:09:14
+   Duration  82.88s (tests 92%, transform 4%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-03-s8/neigh/chunk-014.json

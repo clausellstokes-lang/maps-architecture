@@ -1,0 +1,558 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/mut/m0
+
+ ✓ |layout| test/backbone/simple.test.ts (1 test) 5814ms
+   ✓ no committed S4 way meets itself except at its ends (c-03 S5) (1)
+     ✓ at any seed of the small sites and frames; and S4 refuses none of them for a way that branches 5812ms
+ ❯ |layout| test/backbone/outward.test.ts (26 tests | 5 failed) 100641ms
+   ✓ a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) (9)
+     ✓ frameEnds: the frame point takes the node's place under 1 m, stands beyond it from 1 m on; a node past the line goes to its foot; one on the line stays 3ms
+     ✓ a made route: 63 cm inside and 9 cm beyond it ends on the line, with no point more; 2 m inside it gets the extra point; on the line it is unchanged 3409ms
+     ✓ across water it ends at its node, 63 cm short of the line as 2 m short of it (C-0250) 3042ms
+     ✓ straight on across water, dry to the nearest side: it ends at that side (LINE 4) 1201ms
+     ✓ dry straight on, across water to the nearest side: it ends at the point straight on, as with no water (LINE 4) 1192ms
+     ✓ a road out given up for water has no row in the record `outward`; the other gates keep theirs 1176ms
+     ✓ flat CITY 1: each road out reaches the map border 2841ms
+     ✓ flat CITY 2: each road out reaches the map border 3070ms
+     ✓ flat CITY 3: each road out reaches the map border 2136ms
+   ❯ a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) (8)
+     ✓ own end on this bank, round the river: the new course ends there 933ms
+     ✓ own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so 848ms
+     ✓ water before the frame at that rim node: the nearest one with dry ground there, and the road ends on the edge (LINE 4) 834ms
+     × a route kept as given is unchanged, and the record holds its own nodes for it, the last inside the edge first 799ms
+     × to that rim node the course stays dry, though a bridge it could use would shorten it 907ms
+     × no ground way to the frame at all: any rim node is a target, as it was before, and the rung says so; the search cut at route.nodes stops the ladder 694ms
+     ✓ rimByGround: the lower index on a tie, the start itself where it is the only one, -1 where the ground reaches none 40ms
+     × river CITY 9: no outward course ends within 5 degrees of west; the one solved again goes down along the river 4915ms
+   ❯ a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) (9)
+     ✓ frameEnds: straight on where that is at most two lattice steps away, then the foot on the nearest side; an edge nearly along the frame gives the foot alone 0ms
+     ✓ toEdge: a course ends at its first rim node, or where a run of more than eight nodes beside the edge begins 1ms
+     ✓ rimByGround: a node with dry ground before the frame goes before a nearer one without; of equals the nearest, then the lower index 45ms
+     ✓ a cut that would fall in the middle of a bridge moves on to its far bank 769ms
+     ✓ flat CITY 61: no last piece of a road out is longer than 60 m (4 097 m on the way of gate:1 before) 3217ms
+     × river CITY 10: every road out ends on the map border, one of them straight on where the nearest side is across water 3631ms
+     ✓ flat CITY 1 to 5: every road out ends on the map border, or where every way to it is water; some course is cut at the edge 13976ms
+     ✓ river CITY 1 to 5: every road out ends on the map border, or where every way to it is water; some course is cut at the edge 20012ms
+     ✓ relief-60 CITY 1 to 5: every road out ends on the map border, or where every way to it is water; some course is cut at the edge 30943ms
+ ❯ |layout| test/backbone/backbone.test.ts (34 tests | 2 failed) 23956ms
+   ✓ §13.2's measure walks each way in its own order (the hardening note 8) (1)
+     ✓ a run is summed along the way, whatever order the arena lists its edges in 3ms
+   ❯ S4 on the CITY flat fixture (§4.3; §16 M0 (c)) (33)
+     ✓ seed 1: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 3304ms
+     ✓ seed 1: no way crosses a wall strip's setback line — each keeps to its gate's corridor (C-0226 (10), C-0236 (5)) 24ms
+     ✓ seed 1: through-roads run to the frame's edge with their bearings (§4.3 *Result*) 7ms
+     ✓ seed 1: §13.2 — no two spines run closer than their class separation for more than one step length 1854ms
+     ✓ seed 1: smoothed once and inserted once — no braided near-duplicates (W_STRETCH_SHARED = 0, one way row per edge) 33ms
+     × seed 1: junctions — none closer than 8 m unmerged, every crossing angle at least 30° (§4.3 *Junction rules*) 22ms
+     ✓ seed 1: width_knot rows at every class change and nowhere else; the widths are ways.widths cells (§4.3, §2.2 rule 5) 17ms
+     ✓ seed 1: the Way and Junction records (§2.4) — spines resolve, ends name their entities, destination order 12ms
+     ✓ seed 2: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 3355ms
+     ✓ seed 2: no way crosses a wall strip's setback line — each keeps to its gate's corridor (C-0226 (10), C-0236 (5)) 25ms
+     ✓ seed 2: through-roads run to the frame's edge with their bearings (§4.3 *Result*) 7ms
+     ✓ seed 2: §13.2 — no two spines run closer than their class separation for more than one step length 3160ms
+     ✓ seed 2: smoothed once and inserted once — no braided near-duplicates (W_STRETCH_SHARED = 0, one way row per edge) 37ms
+     ✓ seed 2: junctions — none closer than 8 m unmerged, every crossing angle at least 30° (§4.3 *Junction rules*) 18ms
+     ✓ seed 2: width_knot rows at every class change and nowhere else; the widths are ways.widths cells (§4.3, §2.2 rule 5) 19ms
+     ✓ seed 2: the Way and Junction records (§2.4) — spines resolve, ends name their entities, destination order 15ms
+     ✓ seed 3: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 2174ms
+     ✓ seed 3: no way crosses a wall strip's setback line — each keeps to its gate's corridor (C-0226 (10), C-0236 (5)) 12ms
+     ✓ seed 3: through-roads run to the frame's edge with their bearings (§4.3 *Result*) 3ms
+     ✓ seed 3: §13.2 — no two spines run closer than their class separation for more than one step length 611ms
+     ✓ seed 3: smoothed once and inserted once — no braided near-duplicates (W_STRETCH_SHARED = 0, one way row per edge) 18ms
+     ✓ seed 3: junctions — none closer than 8 m unmerged, every crossing angle at least 30° (§4.3 *Junction rules*) 4ms
+     ✓ seed 3: width_knot rows at every class change and nowhere else; the widths are ways.widths cells (§4.3, §2.2 rule 5) 6ms
+     ✓ seed 3: the Way and Junction records (§2.4) — spines resolve, ends name their entities, destination order 7ms
+     ✓ seed 5: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 3179ms
+     ✓ seed 5: no way crosses a wall strip's setback line — each keeps to its gate's corridor (C-0226 (10), C-0236 (5)) 21ms
+     ✓ seed 5: through-roads run to the frame's edge with their bearings (§4.3 *Result*) 6ms
+     × seed 5: §13.2 — no two spines run closer than their class separation for more than one step length 2886ms
+     ✓ seed 5: smoothed once and inserted once — no braided near-duplicates (W_STRETCH_SHARED = 0, one way row per edge) 33ms
+     ✓ seed 5: junctions — none closer than 8 m unmerged, every crossing angle at least 30° (§4.3 *Junction rules*) 12ms
+     ✓ seed 5: width_knot rows at every class change and nowhere else; the widths are ways.widths cells (§4.3, §2.2 rule 5) 19ms
+     ✓ seed 5: the Way and Junction records (§2.4) — spines resolve, ends name their entities, destination order 15ms
+     ✓ is deterministic: a second run of a seed commits the same spines and records 3035ms
+ ❯ |layout| test/backbone/frame.test.ts (7 tests | 5 failed) 1984ms
+   ❯ S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) (6)
+     × 3535584350: gate:0/out's site given up with no other site in the band — re-solved round it, served dry to the frame 566ms
+     ✓ 1192931101: no deck beyond the frame in the graph; the ladder never fires and every part is laid with no span 237ms
+     × 3207739920: gate:1/out's site given up, the band's other site unusable, no path — unserved by rule, and S4's report lists it 229ms
+     × 3418200249: gate:0/out spans bridge:1 on the deck's wet edges only — 11 points, the span after the third 308ms
+     ✓ 100: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*) 226ms
+     × 3418200249: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*) 226ms
+   ❯ the run's gate records where the first wall crosses the river (c-03 S6; Q275) (1)
+     × 6: every gate the wall names has its record after S4, its two water gates as S3 wrote them 189ms
+ ❯ |layout| test/backbone/spines.test.ts (12 tests | 12 failed) 2181ms
+   ❯ the attach end: a spur past the attach point is cut (Q52 A on the small flat frame) (4)
+     × 4078456246: S4 commits, every way one simple path, the spur's node not on the committed course 357ms
+     × 1104735897: S4 commits, every way one simple path, the spur's node not on the committed course 165ms
+     × 2787492733: S4 commits, every way one simple path, the spur's node not on the committed course 144ms
+     × 1625622056: S4 commits, every way one simple path, the spur's node not on the committed course 140ms
+   ❯ the gate end: a corridor node beyond the committed wall is dropped (Q52 A on EP-20's frame) (3)
+     × 1334794515: S4 commits, every way one simple path, each inward part's points inside the wall 146ms
+     × 3068986432: S4 commits, every way one simple path, each inward part's points inside the wall 168ms
+     × 3296267945: S4 commits, every way one simple path, each inward part's points inside the wall 140ms
+   ❯ the gate end's hold never lays a way along the wall uncounted (c-03 S4; C-0236 (9)) (5)
+     × small river 9: the join along the spike is refused, the part kept as given — no way on the wall, the part counted 242ms
+     × small river 1192931101: a join crossing the wall elsewhere is refused, the part kept as given and counted 189ms
+     × EP-20 3068986432: the outward way the insertion lays along the wall is read from the arena and counted 154ms
+     × small river 238: a way laid along the wall against its direction is counted from the arena 134ms
+     × EP-20 121: a way laid along the wall against its direction is counted from the arena 199ms
+ ✓ |layout| test/backbone/bridge.test.ts (8 tests) 51063ms
+   ✓ a gate on the quay and its bridge (c-01 S18; Q339) (8)
+     ✓ seed 1, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up 2254ms
+     ✓ seed 5, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up 2222ms
+     ✓ seed 1, a deck of 110 m: the outward way holds the span, the bridge is built, no part is given up 1771ms
+     ✓ seed 5, a deck of 110 m: the outward way holds the span, the bridge is built, no part is given up 2040ms
+     ✓ the approach is that of the whole road: a part that begins a node before the deck is refused alone, and taken with the road that leads to it 2228ms
+     ✓ a road that comes to the deck along the quay, at a right angle to it, is refused with the whole road too 2036ms
+     ✓ river CITY 1 to 10 in M0's own place: every part of every road is committed, as before this reading 33764ms
+     ✓ a gate the wall's course has slid onto the lattice edge the deck begins on: the road goes from the gate to the deck's end and over 4743ms
+ ✓ |layout| test/backbone/meet.test.ts (25 tests) 26450ms
+   ✓ two streets that meet off the lattice share a point (row Q301) (11)
+     ✓ three streets, two of them with a common point: it gives way in both or in neither, in every order of the three 521ms
+   ✓ such a street is committed (row Q324) (2)
+     ✓ 1 200 made streets: no other is refused than the ones named; every way is one open path between its ends, and the held point is on the street 7616ms
+   ✓ a road's end at the map's edge (rows Q347, Q362) (9)
+     ✓ relief-3000 at the test size 61: a street of gate:0 runs through gate:2, and no street ends beside another 3328ms
+     ✓ relief-3000 at the test size 64: a street of gate:2 runs through gate:0, and no street ends beside another 4587ms
+     ✓ relief-3000 at the test size 81: a street of gate:0 runs through gate:2, and no street ends beside another 3026ms
+     ✓ relief-3000 at the test size 89: a street of gate:1 runs through gate:2, and no street ends beside another 2043ms
+     ✓ river at the test size { size: [Object], site: [Object], …(3) } 30: the road of gate:2/out ends on the frame 2037ms
+     ✓ river CITY { size: [Object], site: [Object], …(1) } 21: the road of gate:4/out ends on the frame 2885ms
+ ✓ |layout| test/backbone/stage.test.ts (12 tests) 4653ms
+   ✓ S4 as a Stage (§4.1, §14) (3)
+     ✓ commits one declared L1 batch of insertChain ops, independent: handed in reverse they make the same arena 2112ms
+   ✓ S4's gate list (§2.7; c-03 S6, Q275) (1)
+     ✓ hands on every gate of S3's commit: the main ones with their way and junction, then the others as S3 wrote them, in its order 829ms
+   ✓ the base NetworkStrategy, its S4 part (§4.12) (1)
+     ✓ grows stage 1 as runS4 does; refuses a later stage (S5b, M0-c-04) and a run without the slice 961ms
+   ✓ routesFromSlice's off-gate count (C-0236 (9)) (1)
+     ✓ counts each outward part that meets the wall off its gate, and each inward one 739ms
+ ✓ |layout| test/backbone/water.test.ts (7 tests) 3659ms
+   ✓ a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2) (2)
+     ✓ seed 1: the through-road ends at its last dry lattice node, its frame end; no way meets the river 1037ms
+     ✓ seed 2: the through-road ends at its last dry lattice node, its frame end; no way meets the river 901ms
+   ✓ F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3) (1)
+     ✓ seed 2: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path 889ms
+   ✓ a gate route that revisits a node reaches the commit as a simple path (C-0250; integration g12 B-3, B-4) (2)
+     ✓ seed 1: a spur on the inward part is cut and S4 commits every way as one open path 805ms
+ ✓ |layout| test/backbone/span.test.ts (4 tests) 3086ms
+   ✓ a route through a crossing site lays the span and the Bridge becomes built (C-0076) (4)
+     ✓ seed 1: the span through the two deck_end vertices, the Bridge built, the far site still a site 1186ms
+     ✓ seed 2: the span through the two deck_end vertices, the Bridge built, the far site still a site 1015ms
+     ✓ seed 3: the span through the two deck_end vertices, the Bridge built, the far site still a site 702ms
+ ✓ |layout| test/backbone/commit.test.ts (25 tests) 1486ms
+   ✓ commitRoutes' validation and fallback (C-0236 (12)) (3)
+     ✓ counts only the shares between ways: a street laid along the plaza's side next to its attach point is no braid (smallSite 5; c-03 S3) 1118ms
+ ✓ |layout| test/backbone/route.test.ts (18 tests) 1098ms
+ ✓ |layout| test/backbone/graph.test.ts (32 tests) 81ms
+ ✓ |layout| test/backbone/junctions.test.ts (5 tests) 12ms
+ ✓ |layout| test/backbone/classify.test.ts (6 tests) 10ms
+ ✓ |layout| test/backbone/smooth.test.ts (5 tests) 11ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/backbone.test.ts > S4 on the CITY flat fixture (§4.3; §16 M0 (c)) > seed 1: junctions — none closer than 8 m unmerged, every crossing angle at least 30° (§4.3 *Junction rules*)
+AssertionError: expected { T: 2 } to deeply equal { T: 2, Y: 1 }
+
+- Expected
++ Received
+
+  {
+    "T": 2,
+-   "Y": 1,
+  }
+
+ ❯ test/backbone/backbone.test.ts:320:37
+    318|       }
+    319|       // Seed 1 has both kinds (two T, one Y), so the rule is held bot…
+    320|       if (seed === 1) expect(kinds).toEqual({ T: 2, Y: 1 });
+       |                                     ^
+    321|       // The no-through-line case is met, so the guard (Y below 150°, …
+    322|       if (NO_THROUGH_SEEDS.has(seed)) expect(noThrough, 'three-arm jun…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
+
+ FAIL  |layout| test/backbone/backbone.test.ts > S4 on the CITY flat fixture (§4.3; §16 M0 (c)) > seed 5: §13.2 — no two spines run closer than their class separation for more than one step length
+AssertionError: expected 2765.5686687273383 to be less than or equal to 2500
+ ❯ test/backbone/backbone.test.ts:245:57
+    243|       const cls = new Map(run.s4.network.ways.map((w) => [w.id, w.clas…
+    244|       const sep = (a: string, b: string): number => Math.max(WAYS.num(…
+    245|       expect(worstParallelRun(wayEdges(run.plat), sep)).toBeLessThanOr…
+       |                                                         ^
+    246|     });
+    247|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
+
+ FAIL  |layout| test/backbone/frame.test.ts > S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) > 3535584350: gate:0/out's site given up with no other site in the band — re-solved round it, served dry to the frame
+AssertionError: expected [] to deeply equal [ { route: 'gate:0/out', …(4) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "from": "bridge:2",
+-     "held": true,
+-     "route": "gate:0/out",
+-     "rung": "another_site",
+-     "to": null,
+-   },
+- ]
++ []
+
+ ❯ test/backbone/frame.test.ts:65:29
+     63|     // The precondition: S4's graph holds only decks inside the frame,…
+     64|     for (const d of slice.lattice.costs.water.decks) expect(insideRing…
+     65|     expect(s4.report.rungs).toEqual([{ route: 'gate:0/out', rung: 'ano…
+       |                             ^
+     66|     expect(s4.report.unserved).toEqual([]);
+     67|     // Roads leaving the walled stage = N: an inward and an outward pa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/24]⎯
+
+ FAIL  |layout| test/backbone/frame.test.ts > S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) > 3207739920: gate:1/out's site given up, the band's other site unusable, no path — unserved by rule, and S4's report lists it
+AssertionError: expected [] to deeply equal [ { route: 'gate:1/out', …(5) }, …(2) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "from": "bridge:1",
+-     "held": false,
+-     "route": "gate:1/out",
+-     "rung": "another_site",
+-     "to": null,
+-     "why": "no usable site in the band",
+-   },
+-   {
+-     "held": false,
+-     "route": "gate:1/out",
+-     "rung": "extra_bridge",
+-     "why": "notBuilt(M1)",
+-   },
+-   {
+-     "held": true,
+-     "route": "gate:1/out",
+-     "rung": "unserved",
+-     "why": "no path",
+-   },
+- ]
++ []
+
+ ❯ test/backbone/frame.test.ts:98:29
+     96|     expect(slice.gates).toHaveLength(2);
+     97|     // The ladder's three rungs, in order, each labelled: the band was…
+     98|     expect(s4.report.rungs).toEqual([
+       |                             ^
+     99|       { route: 'gate:1/out', rung: 'another_site', from: 'bridge:1', t…
+    100|       { route: 'gate:1/out', rung: 'extra_bridge', held: false, why: '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/24]⎯
+
+ FAIL  |layout| test/backbone/frame.test.ts > S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) > 3418200249: gate:0/out spans bridge:1 on the deck's wet edges only — 11 points, the span after the third
+AssertionError: expected [ { …(3) }, { …(2) }, …(10) ] to have a length of 11 but got 12
+
+- Expected
++ Received
+
+- 11
++ 12
+
+ ❯ test/backbone/frame.test.ts:117:25
+    115|     expect(s4.report.unserved).toEqual([]);
+    116|     const out = s4.routes.find((r) => r.id === 'gate:0/out');
+    117|     expect(out?.points).toHaveLength(11);
+       |                         ^
+    118|     expect(out?.spans).toEqual([{ at: 3, bridge: 'bridge:1' }]);
+    119|     expect(out?.points.at(-1)?.pin).toBe('frame');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/24]⎯
+
+ FAIL  |layout| test/backbone/frame.test.ts > S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) > 3418200249: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*)
+AssertionError: expected 0 to be greater than 0
+ ❯ test/backbone/frame.test.ts:143:28
+    141|       const { s4, water } = throughS4(seed);
+    142|       const spans = s4.graph.chains.filter((c) => c.span !== null);
+    143|       expect(spans.length).toBeGreaterThan(0);
+       |                            ^
+    144|       for (const c of spans) {
+    145|         const sp = s4.spines[c.index];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/24]⎯
+
+ FAIL  |layout| test/backbone/frame.test.ts > the run's gate records where the first wall crosses the river (c-03 S6; Q275) > 6: every gate the wall names has its record after S4, its two water gates as S3 wrote them
+AssertionError: expected [] to deeply equal [ 'gate:w0', 'gate:w1' ]
+
+- Expected
++ Received
+
+- [
+-   "gate:w0",
+-   "gate:w1",
+- ]
++ []
+
+ ❯ test/backbone/frame.test.ts:174:48
+    172|   it('6: every gate the wall names has its record after S4, its two wa…
+    173|     const { commit, enceintes, gates } = throughS4(6);
+    174|     expect(commit.waterGates.map((g) => g.id)).toEqual(['gate:w0', 'ga…
+       |                                                ^
+    175|     expect(enceintes.map((e) => e.id)).toEqual([commit.enceinte.id]);
+    176|     expect(gates.map((g) => g.id)).toEqual(enceintes[0].gates);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/24]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > a route kept as given is unchanged, and the record holds its own nodes for it, the last inside the edge first
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/backbone/outward.test.ts:272:62
+    270|       expect(row?.nodes).toEqual(nodes.slice(g.routeIndex));
+    271|       expect(r.slice.levelSet.selected[row?.nodes[0] ?? -1]).toBe(1);
+    272|       expect(r.slice.levelSet.selected[row?.nodes[1] ?? -1]).toBe(0);
+       |                                                              ^
+    273|     }
+    274|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/24]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > to that rim node the course stays dry, though a bridge it could use would shorten it
+AssertionError: expected [ [ 'bridge:1', false ] ] to deeply equal [ [ 'bridge:1', true ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "bridge:1",
+-     true,
++     false,
+    ],
+  ]
+
+ ❯ test/backbone/outward.test.ts:319:147
+    317|     if (!dryWay.ok || !wetWay.ok) throw new Error('the case has no suc…
+    318|     expect(wetWay.cost).toBeLessThan(dryWay.cost);
+    319|     expect(crossingsOf(rg, wetWay.nodes).map((q) => [q.deck.id, approa…
+       |                                                                                                                                                   ^
+    320|   });
+    321|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/24]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > no ground way to the frame at all: any rim node is a target, as it was before, and the rung says so; the search cut at route.nodes stops the ladder
+AssertionError: expected [ { route: 'gate:1/out', …(5) }, …(2) ] to deeply equal [ { route: 'gate:1/out', …(5) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -12,13 +12,11 @@
+      "route": "gate:1/out",
+      "rung": "extra_bridge",
+      "why": "notBuilt(M1)",
+    },
+    {
+-     "from": "bridge:0",
+      "held": true,
+      "route": "gate:1/out",
+-     "rung": "another_site",
+-     "target": "rim",
+-     "to": "bridge:1",
++     "rung": "unserved",
++     "why": "no path",
+    },
+  ]
+
+ ❯ test/backbone/outward.test.ts:331:51
+    329|     const { points, rim } = made.lattice;
+    330|     const r = routesFromSlice(made, commit, rg);
+    331|     expect(r.rungs.filter((x) => x.route === id)).toEqual([
+       |                                                   ^
+    332|       { route: id, rung: 'another_site', from: SLANT.id, to: null, hel…
+    333|       { route: id, rung: 'extra_bridge', held: false, why: 'notBuilt(M…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/24]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > river CITY 9: no outward course ends within 5 degrees of west; the one solved again goes down along the river
+AssertionError: expected 0 to be greater than 0
+ ❯ test/backbone/outward.test.ts:391:26
+    389|     rowsAreRoads('river 9', s4);
+    390|     const again = s4.report.rungs.filter((x) => x.held);
+    391|     expect(again.length).toBeGreaterThan(0);
+       |                          ^
+    392|     for (const x of again) expect(x.target).toBe('bank');
+    393|     for (const q of s4.routes.filter((x) => x.part === 'outward')) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/24]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > river CITY 10: every road out ends on the map border, one of them straight on where the nearest side is across water
+AssertionError: expected 0 to be greater than 0
+ ❯ test/backbone/outward.test.ts:570:18
+    568|       if (places.length === 2 && key(places[0].at) === key(end) && !we…
+    569|     }
+    570|     expect(live).toBeGreaterThan(0);
+       |                  ^
+    571|   });
+    572|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/24]⎯
+
+ FAIL  |layout| test/backbone/spines.test.ts > the attach end: a spur past the attach point is cut (Q52 A on the small flat frame) > 4078456246: S4 commits, every way one simple path, the spur's node not on the committed course
+ FAIL  |layout| test/backbone/spines.test.ts > the attach end: a spur past the attach point is cut (Q52 A on the small flat frame) > 1104735897: S4 commits, every way one simple path, the spur's node not on the committed course
+ FAIL  |layout| test/backbone/spines.test.ts > the attach end: a spur past the attach point is cut (Q52 A on the small flat frame) > 2787492733: S4 commits, every way one simple path, the spur's node not on the committed course
+ FAIL  |layout| test/backbone/spines.test.ts > the attach end: a spur past the attach point is cut (Q52 A on the small flat frame) > 1625622056: S4 commits, every way one simple path, the spur's node not on the committed course
+AssertionError: a spur at an attach point: expected 0 to be greater than 0
+ ❯ test/backbone/spines.test.ts:87:57
+     85|       // whose next edge passes the attach point within attractCm — th…
+     86|       const spurs = t.s4.routes.filter((r) => r.part === 'inward' && r…
+     87|       expect(spurs.length, 'a spur at an attach point').toBeGreaterTha…
+       |                                                         ^
+     88|       for (const r of spurs) {
+     89|         const g = t.s4.graph.routes.find((x) => x.id === r.id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/24]⎯
+
+ FAIL  |layout| test/backbone/spines.test.ts > the gate end: a corridor node beyond the committed wall is dropped (Q52 A on EP-20's frame) > 1334794515: S4 commits, every way one simple path, each inward part's points inside the wall
+ FAIL  |layout| test/backbone/spines.test.ts > the gate end: a corridor node beyond the committed wall is dropped (Q52 A on EP-20's frame) > 3068986432: S4 commits, every way one simple path, each inward part's points inside the wall
+ FAIL  |layout| test/backbone/spines.test.ts > the gate end: a corridor node beyond the committed wall is dropped (Q52 A on EP-20's frame) > 3296267945: S4 commits, every way one simple path, each inward part's points inside the wall
+AssertionError: a corridor node beyond the wall: expected 0 to be greater than 0
+ ❯ test/backbone/spines.test.ts:112:64
+    110|         if (!insideRing(wall, p)) beyond.push(p);
+    111|       }
+    112|       expect(beyond.length, 'a corridor node beyond the wall').toBeGre…
+       |                                                                ^
+    113|       // Committed: no inward part holds such a node, and every inward…
+    114|       for (const r of t.s4.routes.filter((x) => x.part === 'inward')) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/24]⎯
+
+ FAIL  |layout| test/backbone/spines.test.ts > the gate end's hold never lays a way along the wall uncounted (c-03 S4; C-0236 (9)) > small river 9: the join along the spike is refused, the part kept as given — no way on the wall, the part counted
+AssertionError: expected [ '2266,3956', '2306,4223', …(1) ] to deeply equal [ '9693,-175', '12749,386', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "9693,-175",
+-   "12749,386",
+-   "13861,2083",
+-   "15278,2087",
++   "2266,3956",
++   "2306,4223",
++   "3319,6237",
+  ]
+
+ ❯ test/backbone/spines.test.ts:170:45
+    168|     expect([...alongWall(t)]).toEqual([]);
+    169|     // As given: the nodes beyond the wall next to the gate are kept, …
+    170|     expect(route(t, 'gate:1/in').slice(-4)).toEqual(['9693,-175', '127…
+       |                                             ^
+    171|     expect([...offGateParts(t)]).toEqual(['gate:1/in']);
+    172|     expect(t.s4.report.offGate).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/24]⎯
+
+ FAIL  |layout| test/backbone/spines.test.ts > the gate end's hold never lays a way along the wall uncounted (c-03 S4; C-0236 (9)) > small river 1192931101: a join crossing the wall elsewhere is refused, the part kept as given and counted
+AssertionError: expected [ '2210,-4428', '2875,-4179', …(1) ] to deeply equal [ '-7669,4665', '-9873,4587', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "-7669,4665",
+-   "-9873,4587",
+-   "-11202,6534",
+-   "-12082,7651",
++   "2210,-4428",
++   "2875,-4179",
++   "3850,-5935",
+  ]
+
+ ❯ test/backbone/spines.test.ts:180:45
+    178|     simpleWays(t);
+    179|     expect([...alongWall(t)]).toEqual([]);
+    180|     expect(route(t, 'gate:0/in').slice(-4)).toEqual(['-7669,4665', '-9…
+       |                                             ^
+    181|     expect([...offGateParts(t)]).toEqual(['gate:0/in']);
+    182|     expect(t.s4.report.offGate).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/24]⎯
+
+ FAIL  |layout| test/backbone/spines.test.ts > the gate end's hold never lays a way along the wall uncounted (c-03 S4; C-0236 (9)) > EP-20 3068986432: the outward way the insertion lays along the wall is read from the arena and counted
+AssertionError: expected [] to deeply equal [ 'gate:0/out' ]
+
+- Expected
++ Received
+
+- [
+-   "gate:0/out",
+- ]
++ []
+
+ ❯ test/backbone/spines.test.ts:189:31
+    187|     expect(t.bugs).toEqual([]);
+    188|     simpleWays(t);
+    189|     expect([...alongWall(t)]).toEqual(['gate:0/out']);
+       |                               ^
+    190|     expect(t.s4.report.offGate).toBe(offGateParts(t).size);
+    191|     expect(t.s4.report.offGate).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/24]⎯
+
+ FAIL  |layout| test/backbone/spines.test.ts > the gate end's hold never lays a way along the wall uncounted (c-03 S4; C-0236 (9)) > small river 238: a way laid along the wall against its direction is counted from the arena
+AssertionError: expected [] to deeply equal [ 'gate:0/in' ]
+
+- Expected
++ Received
+
+- [
+-   "gate:0/in",
+- ]
++ []
+
+ ❯ test/backbone/spines.test.ts:208:33
+    206|       expect(t.bugs).toEqual([]);
+    207|       simpleWays(t);
+    208|       expect([...alongWall(t)]).toEqual([id]);
+       |                                 ^
+    209|       // Against its direction: every edge a way shares with the wall …
+    210|       const own = new Set(halfEdges(t, t.commit.enceinte.trace));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/24]⎯
+
+ FAIL  |layout| test/backbone/spines.test.ts > the gate end's hold never lays a way along the wall uncounted (c-03 S4; C-0236 (9)) > EP-20 121: a way laid along the wall against its direction is counted from the arena
+AssertionError: expected [] to deeply equal [ 'gate:5/in' ]
+
+- Expected
++ Received
+
+- [
+-   "gate:5/in",
+- ]
++ []
+
+ ❯ test/backbone/spines.test.ts:208:33
+    206|       expect(t.bugs).toEqual([]);
+    207|       simpleWays(t);
+    208|       expect([...alongWall(t)]).toEqual([id]);
+       |                                 ^
+    209|       // Against its direction: every edge a way shares with the wall …
+    210|       const own = new Set(halfEdges(t, t.commit.enceinte.trace));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/24]⎯
+
+
+ Test Files  4 failed | 12 passed (16)
+      Tests  24 failed | 203 passed (227)
+   Start at  05:51:43
+   Duration  239.30s (tests 95%, import 3%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-03/mut/base-s3.json

@@ -1,0 +1,6 @@
+base 6000 refused 463 threw 0 second batch 0 held point off the street 1076 road off the street 412
+proto 6000 refused 153 threw 0 second batch 0 held point off the street 758 road off the street 259
+base commits, proto refuses [(85, True, True, "S4: the spines' batch was refused (E_INVARIANT: (way, way:0)")]
+proto commits, base refuses 311
+both commit, course differs 927
+still refused by Counter({(True, True): 141, (True, False): 12})

@@ -1,0 +1,23 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/mut/m0
+
+ ✓ |layout| test/backbone/meet.test.ts (25 tests) 26676ms
+   ✓ two streets that meet off the lattice share a point (row Q301) (11)
+     ✓ three streets, two of them with a common point: it gives way in both or in neither, in every order of the three 464ms
+   ✓ such a street is committed (row Q324) (2)
+     ✓ 1 200 made streets: no other is refused than the ones named; every way is one open path between its ends, and the held point is on the street 7812ms
+   ✓ a road's end at the map's edge (rows Q347, Q362) (9)
+     ✓ relief-3000 at the test size 61: a street of gate:0 runs through gate:2, and no street ends beside another 3472ms
+     ✓ relief-3000 at the test size 64: a street of gate:2 runs through gate:0, and no street ends beside another 4640ms
+     ✓ relief-3000 at the test size 81: a street of gate:0 runs through gate:2, and no street ends beside another 3010ms
+     ✓ relief-3000 at the test size 89: a street of gate:1 runs through gate:2, and no street ends beside another 1970ms
+     ✓ river at the test size { size: [Object], site: [Object], …(3) } 30: the road of gate:2/out ends on the frame 2043ms
+     ✓ river CITY { size: [Object], site: [Object], …(1) } 21: the road of gate:4/out ends on the frame 2893ms
+ ✓ |layout| test/backbone/graph.test.ts (32 tests) 163ms
+
+ Test Files  2 passed (2)
+      Tests  57 passed (57)
+   Start at  05:49:26
+   Duration  30.31s (tests 89%, transform 8%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-03/mut/base-s1.json

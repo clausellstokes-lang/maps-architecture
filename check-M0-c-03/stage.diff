@@ -1,0 +1,145 @@
+--- base/plat/packages/layout/src/backbone/stage.ts	2026-12-26 01:43:29.279699563 +0000
++++ tree/plat/packages/layout/src/backbone/stage.ts	2026-12-26 03:42:39.221950397 +0000
+@@ -11,7 +11,8 @@
+ //   its foot there; where the edge lies farther along that last edge than two lattice steps, the road turns to the side
+ //   nearest to it (`frameEnds`, c-03 S7);
+ // * a road that has come to the map's edge leaves the map there: its course is cut at its first rim node, or where a
+-//   long run beside the edge begins (`toEdge`, c-03 S7);
++//   long run beside the edge begins (`toEdge`, c-03 S7); where water lies before the edge there, at the first of its next few nodes
++//   beside the edge that has a dry way to it (c-03 S8);
+ // * the route's lattice nodes within `WAY_SPAN_NODES` of its gate edge are held (the way's corridor the strips stop
+ //   at, C-0226 (10)), so smoothing never carries the way across a strip line;
+ //   An outward corridor ends at the latest at the bank before the road's first bridge beyond the gate, and the approach to a bridge is
+@@ -21,8 +22,8 @@
+ //   reaches first first; the deck end `a` is ('deck_end', bridge, 0) and `b` is 1; an approach that cannot meet the
+ //   class radius takes F-ROUTE's ladder (./route.ts) on the stretch beyond the gate's corridor, inside the walled stage
+ //   for the inward part and outside it for the outward part; an outward part solved again keeps its own end at the frame,
+-//   else ends at the rim node nearest to it that the ground alone reaches (one with dry ground before the edge first),
+-//   else at any (`outwardCourse`, c-03 S7);
++//   else ends at the rim node nearest to it that the ground alone reaches (one that the road need not go round the town to first,
++//   c-03 S8; then one with dry ground before the edge), else at any (`outwardCourse`, c-03 S7);
+ // * each gate part keeps to its side of the committed wall at its gate (c-03 S3; Q52 A): a corridor node next to the
+ //   gate that the trace left beyond the wall is dropped, the gate joined to the node before it where that segment
+ //   meets the wall at the gate only and keeps `attractCm` clear of it beyond the gate (c-03 S4: §3.6's insertion would
+@@ -39,13 +40,13 @@
+ //   `junctions`, `bridges`, `gates` (M0-x-04's registration table wires them);
+ // * the base NetworkStrategy's `grow` is S4's part at stage 1 with no existing network; S5b's (k ≥ 2) is M0-c-04's and
+ //   is refused here.
+-import { err, ok, STAGES, type ChainRef, type Kernel, type KernelResult, type LatticePoint, type StageId } from '@plat/kernel';
++import { dijkstraTree, err, ok, STAGES, type ChainRef, type Kernel, type KernelResult, type LatticePoint, type StageId } from '@plat/kernel';
+ import type { Cdeg, Destination, Enceinte, Gate, Id, Rung, Scope, Stage, StageContext, Terrain, WaterSet, WorkLimitLaw } from '@plat/model';
+ import { terrainSampler } from '@plat/site';
+ import { loadWorkLimits, workLimitOf } from '@plat/tables';
+ import type { S3Commit } from '../enceinte/commit.js';
+ import { WAY_SPAN_NODES } from '../enceinte/commit.js';
+-import { TOUCH_CM, unitOf } from '../enceinte/plane.js';
++import { d2, TOUCH_CM, unitOf } from '../enceinte/plane.js';
+ import { toFrame } from '../enceinte/strips.js';
+ import type { EnceinteEnv } from '../enceinte/types.js';
+ import { bearingCdeg, distToSegment2, insideRing, segmentMeetsRing, segmentsMeet } from '../siting/geom.js';
+@@ -247,6 +248,8 @@
+  * A road that has come to the map's edge leaves the map there (c-03 S7): an outer course up to its first rim node; or, where its
+  * end runs beside the frame for more than `BESIDE_NODES` nodes, up to the first of them. Else a road whose own end lies
+  * farther along the border would run to it along the border. The first `keep` nodes, the gate's held corridor, always stay.
++ * Where water lies before the frame at that node, the road goes on to the first of its next `BESIDE_NODES` nodes that stands beside
++ * the frame with a dry way to it (`frameEnds`; c-03 S8); where there is none, it is cut at that node all the same.
+  */
+ export function toEdge(nodes: readonly number[], lattice: Lattice, keep: number): number[] {
+   const { points, rim, frame: f, spacingCm } = lattice;
+@@ -255,7 +258,16 @@
+   while (run > 0 && beside(nodes[run - 1])) run -= 1;
+   const first = nodes.findIndex((n) => rim[n] === 1);
+   const at = nodes.length - run > BESIDE_NODES ? Math.min(run, first === -1 ? run : first) : first;
+-  return at === -1 ? [...nodes] : nodes.slice(0, Math.max(at + 1, keep));
++  if (at === -1) return [...nodes];
++  const cut = Math.max(at, keep - 1);
++  const ring = [{ x: f.minX, y: f.minY }, { x: f.maxX, y: f.minY }, { x: f.maxX, y: f.maxY }, { x: f.minX, y: f.maxY }] as LatticePoint[];
++  const dry = (i: number): boolean => {
++    const last = points[nodes[i]];
++    const ends = frameEnds(points[nodes[Math.max(0, i - 1)]], last, ring, spacingCm);
++    return ends.length === 0 || ends.some((e) => !lattice.costs.water.faces.some((r) => segmentMeetsRing(r, last, e.at)));
++  };
++  for (let i = cut; i < nodes.length && i <= cut + BESIDE_NODES; i += 1) if ((i === cut || beside(nodes[i])) && dry(i)) return nodes.slice(0, i + 1);
++  return nodes.slice(0, cut + 1);
+ }
+ 
+ /** Farther than this many lattice steps along its last edge a road does not run on to the frame: it turns to the side nearest to it. */
+@@ -284,39 +296,33 @@
+   return ends.map((at) => ({ at, beyond: Math.abs(at.x - last.x) >= FRAME_REACH_CM || Math.abs(at.y - last.y) >= FRAME_REACH_CM }));
+ }
+ 
++/** A way over the ground longer than this many times the straight line to where it ends goes round (see `rimByGround`). */
++const ROUND_WAY = 2;
++
+ /**
+  * The rim node nearest to the node `end` among those that the ground alone reaches from `from` (c-03 S7): over open edges
+- * inside `mask`, none of them along a deck. A node from which the last metres to the frame are `dry` goes before one from
+- * which they are water, where the road would end short of the map's edge. On a tie the lower index; −1 where it reaches none.
++ * inside `mask`, none of them along a deck. A node whose shortest way over that ground is at most `ROUND_WAY` times the straight
++ * line from `from` goes before one that the road would go round the town to reach (c-03 S8); of two alike in that, a node from
++ * which the last metres to the frame are `dry` goes before one from which they are water, where the road would end short of the
++ * map's edge. On a tie the lower index; −1 where it reaches none.
+  */
+ export function rimByGround(rg: RouteGraph, from: number, end: number, mask: Uint8Array, dry: (node: number) => boolean = () => true): number {
+-  const { graph: g, points, rim } = rg.lattice;
++  const { graph: g, points, rim, length } = rg.lattice;
+   if (mask[from] !== 1) return -1;
+-  const seen = new Uint8Array(g.n);
+-  seen[from] = 1;
+-  const queue = [from];
++  const weights = new Float64Array(g.weights.length).fill(Infinity);
++  for (let u = 0; u < g.n; u += 1) {
++    if (mask[u] !== 1) continue;
++    for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) if (mask[g.targets[e]] === 1 && g.weights[e] < Infinity && rg.deckOf[e] === -1) weights[e] = length[e];
++  }
++  const way = dijkstraTree({ n: g.n, offsets: g.offsets, targets: g.targets, weights }, from).dist;
+   let best = -1;
+-  let bd = Infinity;
+-  let bestDry = false;
+-  for (let q = 0; q < queue.length; q += 1) {
+-    const u = queue[q];
+-    if (rim[u] === 1) {
+-      const onLand = dry(u);
+-      const dx = points[u].x - points[end].x;
+-      const dy = points[u].y - points[end].y;
+-      const d = dx * dx + dy * dy;
+-      if (onLand === bestDry ? d < bd || (d === bd && u < best) : onLand) {
+-        bd = d;
+-        best = u;
+-        bestDry = onLand;
+-      }
+-    }
+-    for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) {
+-      const v = g.targets[e];
+-      if (seen[v] === 1 || mask[v] !== 1 || !(g.weights[e] < Infinity) || rg.deckOf[e] !== -1) continue;
+-      seen[v] = 1;
+-      queue.push(v);
+-    }
++  let rank = 0;
++  for (let u = 0; u < g.n; u += 1) {
++    if (rim[u] !== 1 || !(way[u] < Infinity)) continue;
++    const r = (way[u] <= ROUND_WAY * Math.sqrt(d2(points[from], points[u])) ? 2 : 0) + (dry(u) ? 1 : 0);
++    if (best !== -1 && (r < rank || (r === rank && d2(points[u], points[end]) >= d2(points[best], points[end])))) continue;
++    best = u;
++    rank = r;
+   }
+   return best;
+ }
+@@ -474,11 +480,12 @@
+ 
+   /**
+    * An outward part beyond its gate's corridor (c-03 S7): the stretch as given, or solved again to its OWN last node. Where no
+-   * rung serves that, to the rim node nearest to it that the ground alone reaches, one with dry ground before the frame
+-   * first, over no deck: a road whose end lies across a river with no usable bridge goes down along the river. Where that fails too, to any rim node. The rungs of the
+-   * target that served it are recorded, with that target, after those on the way to its own end; where none does, the
+-   * latter alone, `unserved` their last. A search cut at route.nodes ends the ladder (C-0085). `lead`: the road's nodes before the
+-   * stretch, from the plaza through the gate, over which each approach to a bridge is read back.
++   * rung serves that, to the rim node nearest to it that the ground alone reaches, over no deck: one that the road need not
++   * go round the town to and one with dry ground before the frame first (`rimByGround`). So a road whose end lies across a
++   * river with no usable bridge goes down along the river. Where that fails too, to any rim node. The rungs of the target that
++   * served it are recorded, with that target, after those on the way to its own end; where none does, the latter alone,
++   * `unserved` their last. A search cut at route.nodes ends the ladder (C-0085). `lead`: the road's nodes before the stretch,
++   * from the plaza through the gate, over which each approach to a bridge is read back.
+    */
+   function outwardCourse(given: number[], mask: Uint8Array, name: string, lead: readonly number[]): Laddered | null {
+     const from = given[0];

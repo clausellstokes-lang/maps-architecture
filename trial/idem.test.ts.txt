@@ -1,0 +1,23 @@
+import { test } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import { joinMeetings } from '../../src/backbone/graph.js';
+test('idem', () => {
+  let s = 12345; const rnd = (n: number): number => { s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff; return (s >>> 8) % n; };
+  for (const mode of ['shared', 'near']) {
+    let bad = 0, joined = 0; const hist: number[] = []; const ex: string[] = [];
+    for (let t = 0; t < 40000; t += 1) {
+      const N = { x: 0, y: 0 };
+      const rs = [0, 1, 2].map((k) => {
+        const mid = mode === 'shared' && k !== 1 ? N : { x: rnd(51) - 25, y: rnd(51) - 25 };
+        const pts = [{ x: rnd(8000) - 4000, y: -3000 - rnd(3000) }, mid, { x: rnd(8000) - 4000, y: 3000 + rnd(3000) }];
+        return { id: `r${k}`, order: k, part: 'inward', class: 'arterial', points: pts.map((at) => ({ at })), spans: [] } as never;
+      });
+      let a: typeof rs = rs; let n = 0; let b = joinMeetings(a) as typeof rs;
+      while (n < 12 && b.some((r, i) => r !== a[i])) { a = b; b = joinMeetings(a) as typeof rs; n += 1; }
+      hist[n] = (hist[n] ?? 0) + 1;
+      if (a.some((r, i) => r !== rs[i])) joined += 1;
+      if (b.some((r, i) => r !== a[i])) { bad += 1; if (ex.length < 2) ex.push(JSON.stringify([rs, a, b].map((x) => x.map((r) => (r as { points: { at: { x: number; y: number } }[] }).points.map((p) => [p.at.x, p.at.y]))))); }
+    }
+    appendFileSync('/home/user/maps-scratch/waves/trial/idem.txt', "\n" + [mode, 'joined', joined, 'passes', JSON.stringify(hist), 'not settled', bad, ex.join("\n")].join(" ") + "\n");
+  }
+});

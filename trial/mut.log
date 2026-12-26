@@ -1,0 +1,34 @@
+M1 routes not joined dies
+M2 pins not read, crossings alone dies
+M3 reach 27 NOT FOUND
+M4 a held point never gives way dies
+M5 a pin gives way dies
+M6 the pin not copied dies
+M7 spans read dies
+M8 the spans places not moved dies
+M9 a shared end ends the reading LIVES
+M10 one meeting a pair LIVES
+M11 the loop whole or not at all dies
+M12 free not asked in the loop dies
+M13 only the point before dies
+M14 only the point after dies
+M15 an end may go LIVES
+M16 the way round not asked dies
+M17 dry before the way round dies
+M18 the cut does not go on dies
+M19 the cut goes on for one node dies
+M20 where none is dry the whole course dies
+M21 not only beside the frame dies
+M22 the end that lies farther first LIVES
+M23 others ignored by the spur cut LIVES
+M24 no point goes at the spur cut LIVES
+K1 step 1 at 26 cm dies
+K2 no point laid on a vertex of its own course dies
+K3 the last point laid like any other dies
+K4 the first vertex within reach, not the nearest dies
+K5 of two as near the upper dies
+K6 between two chains of one way 26 cm dies
+K7 one order of the two alone dies
+K8 the vertices the later lies on not counted dies
+K9 the reach asked of every two chains dies
+M25 the rounding down dies

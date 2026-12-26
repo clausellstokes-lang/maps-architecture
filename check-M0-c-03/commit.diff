@@ -1,0 +1,74 @@
+--- base/plat/packages/layout/src/backbone/commit.ts	2026-12-26 01:43:29.279699563 +0000
++++ tree/plat/packages/layout/src/backbone/commit.ts	2026-12-26 02:56:10.698502236 +0000
+@@ -25,7 +25,10 @@
+ //   committed — S4's routes reach here dry (./stage.ts), so the refusal is a fail-safe, not a path;
+ // * each route part reaches the graph without a spur (c-03 S3; Q52 A): a point whose neighbour lies within `attractCm`
+ //   of its segment to the other neighbour is dropped, so §3.6's attraction never folds a way onto itself; and without a
+-//   crossing of its own course (c-03 S5), which the graph's folds and merges then never make;
++//   crossing of its own course (c-03 S5), which the graph's folds and merges then never make; a loop that holds a held point is
++//   cut round that point where no other part comes to the points that go (c-03 S8);
++// * the folded parts are given a common point wherever two of them meet (`joinMeetings`, c-03 S8), before each of the two graphs:
++//   inside an arena every crossing is a junction (§3.4);
+ // * the junction kinds are read from the courses committed: after a fallback to the lattice courses, from those; the
+ //   report's `stretchShared` counts the way edges two or more ways share (c-03 S3).
+ import { compareKeys, err, kernelOp, ok, STAGES, type Kernel, type KernelOp, type KernelResult, type LatticePoint, type PlatKey, type Polygon, type StageId } from '@plat/kernel';
+@@ -35,7 +38,7 @@
+ import { generated } from '../enceinte/water.js';
+ import { distToSegment, insideRing, segmentsMeet } from '../siting/geom.js';
+ import { classGeometryCm, classify, classRank } from './classify.js';
+-import { arterialGraph, chainPoints, coursesMeet, crossingOf, foldParallel, pointKey, withoutCrossings } from './graph.js';
++import { arterialGraph, chainPoints, coursesMeet, crossingOf, foldParallel, joinMeetings, pointKey, withoutCrossings } from './graph.js';
+ import { angleBetweenCdeg, armsAt, junctionRules, THROUGH_MIN_CDEG } from './junctions.js';
+ import { finishChain, simplifyChain, type Simplified } from './smooth.js';
+ import type { ArterialGraph, Chain, ChainClass, JunctionRule, Network, RouteClass, RoutePoint, S4Report, S4Result, S4Route } from './types.js';
+@@ -281,9 +284,11 @@
+  * spur's sliver, or the part as given (its segment from the attach point, or its stub to the frame, laid off the
+  * lattice) — it is cut there under the same guard (`withoutCrossings`, c-03 S5), and so where two points of it, not next to
+  * each other, stand within √2 · `attractCm`: a junction between the two would make them points of two chains (c-03 S6).
+- * Where that cannot be, and where there is neither spur nor crossing, the part is returned as it is.
++ * Only where no reading can cut the loops whole are they cut round their held points, where none of `others`, the places of the
++ * other parts' points, is among those that go (c-03 S8). Where that cannot be, and where there is neither spur nor crossing, the
++ * part is returned as it is.
+  */
+-function withoutSpurs(r: S4Route, avoid: readonly Seg[]): S4Route {
++function withoutSpurs(r: S4Route, avoid: readonly Seg[], others: ReadonlySet<string>): S4Route {
+   const pts = r.points;
+   const keep = pts.map(() => true);
+   for (let guard = 0; guard < pts.length; guard += 1) {
+@@ -305,7 +310,10 @@
+   const clear = (a: RoutePoint, b: RoutePoint): boolean => !avoid.some((side) => meetsOff(a.at, b.at, side, [a.at, b.at]));
+   // Another street may end at or cross any point of it, so each is read as the end of a chain (c-03 S6) — but where that asks
+   // for a cut the guard forbids, the part is cut as one chain would need it.
+-  const points = withoutCrossings(left, clear, [], new Set(left)) ?? withoutCrossings(left, clear);
++  const ends = new Set(left);
++  // Only where neither reading can cut the loops whole do both cut round a held point (c-03 S8).
++  const free = (p: RoutePoint): boolean => !others.has(pointKey(p.at));
++  const points = withoutCrossings(left, clear, [], ends) ?? withoutCrossings(left, clear) ?? withoutCrossings(left, clear, [], ends, free) ?? withoutCrossings(left, clear, [], undefined, free);
+   if (points === null || points.length === pts.length) return r;
+   return { ...r, points, spans: r.spans.map((s) => ({ at: points.indexOf(pts[s.at]), bridge: s.bridge })) };
+ }
+@@ -321,11 +329,13 @@
+   const ways = tables.table('ways');
+   const mergeCm = ways.num('graph', 'junctionMergeM') * 100;
+   const avoid: Seg[] = [...(opts.plaza === undefined ? [] : ringSegs(opts.plaza)), ...(opts.wall === undefined ? [] : ringSegs(opts.wall)), ...(opts.water ?? []).flatMap((r) => ringSegs(r))];
+-  const sorted = routes.slice().sort((a, b) => a.order - b.order || (a.part === b.part ? 0 : a.part === 'inward' ? -1 : 1)).map((r) => withoutSpurs(r, avoid));
++  const given = routes.slice().sort((a, b) => a.order - b.order || (a.part === b.part ? 0 : a.part === 'inward' ? -1 : 1));
++  const placesBut = (r: S4Route): Set<string> => new Set(given.filter((o) => o !== r).flatMap((o) => o.points.map((p) => pointKey(p.at))));
++  const sorted = given.map((r) => withoutSpurs(r, avoid, placesBut(r)));
+   // The fold reads each part's class; a part whose chains the betweenness promotes is folded again at the class it
+   // took (C-0236 (16)): two passes.
+   let folded = foldParallel(sorted, (r) => classGeometryCm(tables, r.class).separationCm, opts.spacingCm, avoid);
+-  let g = arterialGraph(folded.routes, mergeCm, avoid);
++  let g = arterialGraph(joinMeetings(folded.routes), mergeCm, avoid);
+   let classes = classify(g, { tables, rung: opts.rung });
+   const taken = new Map<string, RouteClass>();
+   g.chains.forEach((ch) => {
+@@ -337,7 +347,7 @@
+   });
+   if (taken.size > 0) {
+     folded = foldParallel(sorted, (r) => classGeometryCm(tables, taken.get(r.id) ?? r.class).separationCm, opts.spacingCm, avoid);
+-    g = arterialGraph(folded.routes, mergeCm, avoid);
++    g = arterialGraph(joinMeetings(folded.routes), mergeCm, avoid);
+     classes = classify(g, { tables, rung: opts.rung });
+   }
+   const radius = (c: RouteClass): number => classGeometryCm(tables, c).minRadiusCm;

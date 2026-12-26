@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/districts/stage.test.ts (29 tests) 6465ms
+   ✓ containment 100 % by construction (§4.5; §5.3) (2)
+     ✓ every land point inside the perimeter lies on a district’s face, every point outside on the hinterland’s 2094ms
+   ✓ the edge test and the patch test (§4.5) (4)
+     ✓ every patch the grower held passed the patch test: area within the band’s top, compactness ≥ 0.5, no hole 566ms
+   ✓ F-WORK (C-0085), the edges of the input, determinism, the Stage (5)
+     ✓ a low grower.turns limit ends the grower by the leftover rule with work_cut; containment still 100 % 733ms
+   ✓ S6’s hand-over, read from its output (N-c1b-3, N-c1c-1, note 4) (4)
+     ✓ the arena key defaults to the ground arena: S6 with `key` omitted equals the keyed run, by runS6 and by the Stage 440ms
+     ✓ each district’s family reaches the quarter tree: one family for every kind gives the tree of no family penalty, not the shipped one 405ms
+   ✓ an outside region cut off from the frame is the hinterland’s (C-0245 (2); note 9) (1)
+     ✓ a primary ring road between the perimeter and the frame: every face it encloses outside the perimeter takes the hinterland’s id 399ms
+ ✓ |layout| test/districts/ribbon.test.ts (21 tests) 3276ms
+   ✓ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (8)
+     ✓ the boundary itself, its collinear vertices merged, clipped to the frame, with no overlay and no offset 382ms
+     ✓ the same boundary round no ribbon keeps the cell’s 50 m, whatever walls stand; `ribbon` false and an empty `loose` are nothing 515ms
+   ✓ LINE 2: the law counts the land inside the last wall (7)
+     ✓ a suburb of 30 ha or of 90 in faces of 1 ha takes none of the seeds and ends in districts of the band’s top and floor at most 374ms
+ ✓ |layout| test/districts/walls.test.ts (4 tests) 54029ms
+   ✓ gate wards on two enceintes (C-0257; the g13 integration check’s B-1) (4)
+     ✓ every gate ward sits within reach of its gate, on land met through compartments below the floor, behind its own wall and outside every inner enceinte; a gate with no free seat there, or beyond the limit, is dropped and reported 35874ms
+     ✓ two runs of one seed on two enceintes are identical (districts, typing, the report) 17915ms
+ ✓ |layout| test/enceinte/bandslack.test.ts (8 tests) 18717ms
+   ✓ the band under the insertion (C-0567) (4)
+     ✓ a way 20 cm beyond a side 39.9 m from its boundary: refused with the tag, committed with the slack, no side past the band 3480ms
+     ✓ the slack is the line's alone, the proof holds the whole band: a way moves the slack's own line past the smaller band and it commits 5346ms
+   ✓ stage 1's second try (`traceWithStrips`; C-0567) (4)
+     ✓ the round town with the way beside its wall commits, in two batches: the trace refused, then the trace again with its strips 4000ms
+     ✓ without the way: one batch, the line that of the trace alone 4063ms
+     ✓ the second try refused too: the first refusal is the answer 1713ms
+ ✓ |layout| test/districts/seeds.test.ts (4 tests) 122ms
+ ✓ |layout| test/districts/typing.test.ts (9 tests) 13ms
+
+ Test Files  6 passed (6)
+      Tests  75 passed (75)
+   Start at  03:38:55
+   Duration  92.19s (tests 90%, import 5%, transform 4%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-03-s8/neigh/chunk-002.json

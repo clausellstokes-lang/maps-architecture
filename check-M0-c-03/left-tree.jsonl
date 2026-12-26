@@ -1,0 +1,61 @@
+{"ok":true,"uns":0,"chains":4,"kinds":"Y","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":4,"kinds":"X","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":4,"kinds":"X","twoWaysOffANode":0,"edgesCross":0}
+{"ok":false,"why":"S4: the spines' batch was refused (E_INVARIANT: (way, way:0) branches: a linear role forms simple chains or rings (§3.10 role consistency));"}
+{"ok":true,"uns":0,"chains":3,"kinds":"","twoWaysOffANode":0,"edgesCross":0}
+{"ok":false,"why":"S4: the spines' batch was refused (E_INVARIANT: (way, way:0) branches: a linear role forms simple chains or rings (§3.10 role consistency));"}
+{"ok":true,"uns":0,"chains":6,"kinds":"XX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":false,"why":"S4: the spines' batch was refused (E_INVARIANT: (way, way:1) branches: a linear role forms simple chains or rings (§3.10 role consistency));"}
+{"ok":true,"uns":0,"chains":4,"kinds":"X","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":2,"chains":4,"kinds":"X","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":5,"kinds":"X","twoWaysOffANode":0,"edgesCross":0}
+{"ok":false,"why":"S4: the spines' batch was refused (E_INVARIANT: (way, way:0) branches: a linear role forms simple chains or rings (§3.10 role consistency));"}
+{"ok":true,"uns":0,"chains":4,"kinds":"X","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":5,"kinds":"YY","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":6,"kinds":"XX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":9,"kinds":"XXX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":7,"kinds":"XX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":4,"kinds":"Y","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":3,"kinds":"","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":4,"kinds":"X","twoWaysOffANode":0,"edgesCross":0}
+{"ok":false,"why":"S4: the spines' batch was refused (E_INVARIANT: (way, way:0) branches: a linear role forms simple chains or rings (§3.10 role consistency));"}
+{"ok":true,"uns":0,"chains":7,"kinds":"XX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":false,"why":"S4: the spines' batch was refused (E_INVARIANT: (way, way:2) branches: a linear role forms simple chains or rings (§3.10 role consistency));"}
+{"ok":true,"uns":0,"chains":9,"kinds":"XXX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":16,"kinds":"XXXXXY","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":11,"kinds":"XXXX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":5,"kinds":"X","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":4,"kinds":"","twoWaysOffANode":0,"edgesCross":0}
+{"ok":false,"why":"S4: the spines' batch was refused (E_INVARIANT: (way, way:0) branches: a linear role forms simple chains or rings (§3.10 role consistency));"}
+{"ok":true,"uns":0,"chains":8,"kinds":"XX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":12,"kinds":"XXXX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":10,"kinds":"XXX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":10,"kinds":"XXX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":6,"kinds":"X","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":12,"kinds":"XXXX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":5,"kinds":"","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":6,"kinds":"X","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":8,"kinds":"X","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":10,"kinds":"XXX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":2,"chains":10,"kinds":"XX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":2,"chains":5,"kinds":"","twoWaysOffANode":1,"edgesCross":0}
+{"ok":true,"uns":0,"chains":7,"kinds":"XX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":1,"chains":6,"kinds":"X","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":13,"kinds":"XXXX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":5,"kinds":"","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":7,"kinds":"XY","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":6,"kinds":"X","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":8,"kinds":"XY","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":13,"kinds":"XXXXY","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":8,"kinds":"XY","twoWaysOffANode":0,"edgesCross":0}
+{"ok":false,"why":"S4: the spines' batch was refused (E_INVARIANT: (way, way:2) branches: a linear role forms simple chains or rings (§3.10 role consistency));"}
+{"ok":false,"why":"S4: the spines' batch was refused (E_INVARIANT: (way, way:0) branches: a linear role forms simple chains or rings (§3.10 role consistency));"}
+{"ok":true,"uns":0,"chains":7,"kinds":"XX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":false,"why":"S4: the spines' batch was refused (E_INVARIANT: (way, way:0) branches: a linear role forms simple chains or rings (§3.10 role consistency));"}
+{"ok":true,"uns":0,"chains":13,"kinds":"XXXXX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":10,"kinds":"XX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":8,"kinds":"XX","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":5,"kinds":"X","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":6,"kinds":"X","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":11,"kinds":"XXXY","twoWaysOffANode":0,"edgesCross":0}
+{"ok":true,"uns":0,"chains":4,"kinds":"","twoWaysOffANode":0,"edgesCross":0}

@@ -1,0 +1,320 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/tree/plat
+
+ ❯ |layout| test/siting/gates.test.ts (25 tests | 1 failed) 10275ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (13)
+     ✓ seed 1: N gates, each on the level set where its route first leaves the stage, none shared 772ms
+     ✓ seed 1: on T's own set, not rounded, a gate is the midpoint of its route's first edge out of {T ≤ t₁} 382ms
+     ✓ seed 1: roads leaving the walled stage = N — each route leaves the selection once and never re-enters 0ms
+     ✓ seed 7: N gates, each on the level set where its route first leaves the stage, none shared 551ms
+     ✓ seed 7: on T's own set, not rounded, a gate is the midpoint of its route's first edge out of {T ≤ t₁} 328ms
+     ✓ seed 7: roads leaving the walled stage = N — each route leaves the selection once and never re-enters 0ms
+     ✓ seed 20251005: N gates, each on the level set where its route first leaves the stage, none shared 591ms
+     ✓ seed 20251005: on T's own set, not rounded, a gate is the midpoint of its route's first edge out of {T ≤ t₁} 409ms
+     ✓ seed 20251005: roads leaving the walled stage = N — each route leaves the selection once and never re-enters 0ms
+     ✓ takes the first exit when a route leaves, re-enters and leaves again 1ms
+     ✓ a requested bearing routes the pick to the frame at that bearing (§4.2 S3 (4), (5)) 90ms
+     ✓ a requested bearing is measured from the pick: the route ends at the frame on the pick's ray, not the centre's 110ms
+     ✓ gatesOnBoundary refuses a level set at another t, and gives null for a route that never leaves 1ms
+   ❯ gate routes (§4.2 S3 (5)) (10)
+     ✓ seed 1: each route starts at a plaza attach point (a plaza vertex) and its attach node 0ms
+     ✓ seed 1: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps 2043ms
+     ✓ seed 7: each route starts at a plaza attach point (a plaza vertex) and its attach node 0ms
+     ✓ seed 7: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps 1436ms
+     ✓ seed 20251005: each route starts at a plaza attach point (a plaza vertex) and its attach node 1ms
+     ✓ seed 20251005: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps 1427ms
+     ✓ a spur at the pick (C-0249) (2)
+       ✓ a pick whose least-cost way to its rim node doubles back is routed through the pick as a simple path 326ms
+       ✓ a pick whose only way out is back along its tree path takes the unserved rung (detect and refuse) 37ms
+     ✓ charges route.nodes: the tree's settled nodes plus each A*'s labelled nodes, under the law's limit 486ms
+     × F-WORK (C-0085): a route whose search reaches route.nodes' limit takes F-ROUTE's unserved rung, reported work_cut with the count 609ms
+   ✓ destinations and gate sites (§4.2 S3 (13), C-0032) (2)
+     ✓ types the plaza attach points and each gate with its bearing 1ms
+     ✓ is deterministic: the same seed gives the same slice, byte for byte 662ms
+ ❯ |layout| test/siting/fwall.test.ts (13 tests | 2 failed) 2649ms
+   ❯ F-WALL's gate rungs (C-0085) (13)
+     ✓ the plain fixture reaches no gate rung 2ms
+     ✓ two routes at one point: the later pick is re-drawn from its next candidate, and both then stand as gates 192ms
+     ✓ with the distance of two gates set to 0, two routes at one point still coincide: the bound itself is inside the rule 164ms
+     ✓ a pick whose 3 re-draws all coincide is dropped and reported; main gates fall below N 120ms
+     ✓ a re-draw takes the first candidate well apart from the other gates, wherever it stands in the list 64ms
+     ✓ well apart is half the even spacing of the gates asked, 180 degrees ÷ n, from every gate that stands 200ms
+     ✓ every place is offered once: the far fourth first, then the second and the third in rank order, then the drop 408ms
+     ✓ GATE_REDRAWS itself caps the re-draws: a pick ranking more coinciding candidates is dropped after 3 113ms
+     ✓ a pick with fewer ranked candidates than the cap is dropped once they run out 85ms
+     ✓ the earlier pick keeps its gate: only the later is re-drawn (the third coinciding with the first) 66ms
+     × a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 376ms
+     × a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to its own end (N-c1c-3) 633ms
+     ✓ a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 218ms
+ ❯ |layout| test/siting/decks.test.ts (9 tests | 9 failed) 6619ms
+   ❯ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (8)
+     × the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 662ms
+     × the small river frame at seed 27 (M0-c-03 N-c1c-3) 388ms
+     × the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 2019ms
+     × the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) 224ms
+     × the small river frame at seed 765046355 (Q52 D) 301ms
+     × the small river frame at seed 914597522 (Q52 D) 339ms
+     × the small river frame at seed 3484178840 (Q52 D) 156ms
+     × the 900 ha river frame at seed 290: gate 1 stands in the river as (5) solves its route 2288ms
+   ❯ F-WALL's re-draw of a route the deck rule re-solved: the re-draw replaces the route T reads (C-0397 (1); C-0201 (6)) (1)
+     × smallSite(3), river at x 200–240 m, deck at y 0, four picks given: one deck re-solve of gate 3, one re-draw, T the field of the standing routes, no second re-draw 240ms
+ ✓ |layout| test/siting/geom.test.ts (4 tests) 345ms
+ ✓ |layout| test/siting/fixture.test.ts (11 tests) 1094ms
+   ✓ the land law (§4.2 S3 (4)) (4)
+     ✓ takes stage 1's land: 7 gates at 137.5 ha, and the slice draws as many as its own land asks 992ms
+ ✓ |layout| test/siting/field.test.ts (8 tests) 467ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C)
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/siting/decks.test.ts:62:34
+     60|       const L = unlaid(slice);
+     61|       expect(L.costs.water.faces.length).toBeGreaterThan(0);
+     62|       expect(slice.gates.length).toBe(slice.n);
+       |                                  ^
+     63|       for (const g of slice.gates) {
+     64|         const [u, v] = g.edge;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 27 (M0-c-03 N-c1c-3)
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,17 +1,24 @@
+  [
+    [
+      294,
+      295,
+-     296,
+-     297,
+-     298,
+-     299,
+-     300,
+-     301,
+-     302,
+-     303,
++     273,
++     251,
++     252,
++     253,
++     232,
++     210,
++     189,
++     168,
++     146,
++     125,
++     103,
++     82,
++     59,
++     37,
++     15,
+    ],
+    [
+      314,
+      313,
+      312,
+
+ ❯ test/siting/decks.test.ts:74:54
+     72|       expect(slice.gates.filter((g, i) => g.edge.join() !== edges[i]?.…
+     73|       // T is the field of the routes as (5) solved them, the re-solve…
+     74|       expect(slice.solvedRoutes.map((r) => r.nodes)).toEqual(solved.ma…
+       |                                                      ^
+     75|       expect(Buffer.from(slice.field.T.buffer).equals(Buffer.from(fiel…
+     76|       expect(digestOf(slice)).toBe(digest);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2)
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 765046355 (Q52 D)
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 914597522 (Q52 D)
+AssertionError: expected [ +0, 1 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   0,
++   1,
++ ]
+
+ ❯ test/siting/decks.test.ts:72:102
+     70|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     71|       const edges = gatesOnBoundary(solved, slice.threshold.t, slice.l…
+     72|       expect(slice.gates.filter((g, i) => g.edge.join() !== edges[i]?.…
+       |                                                                                                      ^
+     73|       // T is the field of the routes as (5) solved them, the re-solve…
+     74|       expect(slice.solvedRoutes.map((r) => r.nodes)).toEqual(solved.ma…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water)
+AssertionError: expected 'f0025e8a4314ef32' to be '05cfb37dc0756b84' // Object.is equality
+
+Expected: "05cfb37dc0756b84"
+Received: "f0025e8a4314ef32"
+
+ ❯ test/siting/decks.test.ts:76:31
+     74|       expect(slice.solvedRoutes.map((r) => r.nodes)).toEqual(solved.ma…
+     75|       expect(Buffer.from(slice.field.T.buffer).equals(Buffer.from(fiel…
+     76|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     77|     });
+     78|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 3484178840 (Q52 D)
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -3,16 +3,18 @@
+      293,
+      292,
+      313,
+      312,
+      334,
+-     333,
+-     332,
+-     331,
+-     308,
+-     307,
+-     306,
++     355,
++     354,
++     375,
++     396,
++     417,
++     416,
++     394,
++     393,
+    ],
+    [
+      230,
+      252,
+      253,
+
+ ❯ test/siting/decks.test.ts:74:54
+     72|       expect(slice.gates.filter((g, i) => g.edge.join() !== edges[i]?.…
+     73|       // T is the field of the routes as (5) solved them, the re-solve…
+     74|       expect(slice.solvedRoutes.map((r) => r.nodes)).toEqual(solved.ma…
+       |                                                      ^
+     75|       expect(Buffer.from(slice.field.T.buffer).equals(Buffer.from(fiel…
+     76|       expect(digestOf(slice)).toBe(digest);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the 900 ha river frame at seed 290: gate 1 stands in the river as (5) solves its route
+AssertionError: expected [] to deeply equal [ 1 ]
+
+- Expected
++ Received
+
+- [
+-   1,
+- ]
++ []
+
+ ❯ test/siting/decks.test.ts:70:143
+     68|       // Does the rule act here? (5)'s own routes, solved again, again…
+     69|       const solved = gateRoutes(plazaTree(L), slice.picks, { nodeLimit…
+     70|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+       |                                                                                                                                               ^
+     71|       const edges = gatesOnBoundary(solved, slice.threshold.t, slice.l…
+     72|       expect(slice.gates.filter((g, i) => g.edge.join() !== edges[i]?.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > F-WALL's re-draw of a route the deck rule re-solved: the re-draw replaces the route T reads (C-0397 (1); C-0201 (6)) > smallSite(3), river at x 200–240 m, deck at y 0, four picks given: one deck re-solve of gate 3, one re-draw, T the field of the standing routes, no second re-draw
+AssertionError: expected 4718.137874204186 to be greater than 10000
+ ❯ test/siting/decks.test.ts:111:76
+    109|     const set1 = levelSet(f1, t1, { keepClear: [s.plaza.ring], round: …
+    110|     const g1 = gatesOnBoundary(first, t1, set1);
+    111|     g1.forEach((g, i) => g1.slice(0, i).forEach((h) => expect(apart(g,…
+       |                                                                            ^
+    112|     const g3 = g1[3];
+    113|     expect(g3 !== null && inWater(L, g3.at)).toBe(true);
+ ❯ test/siting/decks.test.ts:111:41
+ ❯ test/siting/decks.test.ts:111:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6))
+AssertionError: expected [] to deeply equal [ 3 ]
+
+- Expected
++ Received
+
+- [
+-   3,
+- ]
++ []
+
+ ❯ test/siting/fwall.test.ts:181:38
+    179|     const s = s3Slice(onPlane(7));
+    180|     const re = s.report.gateRungs.filter((r) => r.rung === 'reroute');
+    181|     expect(re.map((r) => r.ordinal)).toEqual([3]);
+       |                                      ^
+    182|     for (const r of re) {
+    183|       expect(r.to).not.toBe(-1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to its own end (N-c1c-3)
+AssertionError: expected 0 to be greater than 0
+ ❯ test/siting/fwall.test.ts:217:29
+    215|       const blocked = twelve(L, off(new Set([...sel.keys()].filter((v)…
+    216|       const rerouted = new Set(s.report.gateRungs.filter((r) => r.rung…
+    217|       expect(rerouted.size).toBeGreaterThan(0);
+       |                             ^
+    218|       for (const ordinal of rerouted) {
+    219|         const r = s.solvedRoutes.find((q) => q.ordinal === ordinal) as…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  |layout| test/siting/gates.test.ts > gate routes (§4.2 S3 (5)) > F-WORK (C-0085): a route whose search reaches route.nodes' limit takes F-ROUTE's unserved rung, reported work_cut with the count
+AssertionError: expected [ { ordinal: 3, …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "code": "work_cut",
++     "count": 22567,
++     "limit": 22567,
++     "ordinal": 3,
++   },
++ ]
+
+ ❯ test/siting/gates.test.ts:348:73
+    346|       }),
+    347|     );
+    348|     expect(gateRoutes(tree, s.picks, { nodeLimit: most + 1 }).unserved…
+       |                                                                         ^
+    349|     expect(gateRoutes(tree, s.picks, { nodeLimit: most }).unserved.len…
+    350|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  12 failed | 58 passed (70)
+   Start at  06:42:34
+   Duration  30.21s (tests 73%, import 16%, transform 10%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-03/neigh-tree/chunk-019.json

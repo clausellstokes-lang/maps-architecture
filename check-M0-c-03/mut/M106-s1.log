@@ -1,0 +1,137 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/mut/m1
+
+ ❯ |layout| test/backbone/meet.test.ts (25 tests | 3 failed) 34699ms
+   ❯ two streets that meet off the lattice share a point (row Q301) (11)
+     × a crossing becomes a point of both, in whole cm; a route that meets no other is the one given 13ms
+     × a crossing that the rounding brings within 26 cm of an end takes the place of that end, in both streets 2ms
+     ✓ three streets, two of them with a common point: it gives way in both or in neither, in every order of the three 606ms
+     ✓ a place that gave way is never laid again, by a crossing that falls there either: so the reading ends 1ms
+     × a pin within 26 cm of the other street is a point of it; at 27 it is not 1ms
+     ✓ of two ends within 26 cm of the common point the nearer gives it its place 1ms
+     ✓ a common point that one of its streets holds stays in all of them; the nearest end may not be laid, so the next is, and the street beside takes it 1ms
+     ✓ a point within 26 cm of the common one gives it its place, a held one to a pin alone; two pins stay (relief-3000 at the test size, 89) 0ms
+     ✓ two streets that leave a point together and run on over each other share the nearer end; the span of a deck is passed over 2ms
+     ✓ committed: one junction of the kind X with four arms, both streets smoothed; at 20 degrees the arms are turned to 30 77ms
+     ✓ committed in the second pass too: two gates share the run out of the plaza, which is promoted, and two roads out cross 26ms
+   ✓ a loop that holds a held point is cut round it (row Q324) (2)
+     ✓ the points of the loop that may go do, and the held one stays 0ms
+     ✓ a street that turns back at the held point over the one before it, or the one after it, loses that one 6ms
+   ✓ the new joins round a held point keep clear (row Q324) (1)
+     ✓ round the held point both joins; past a neighbour that goes the one, and then the other neighbour is tried 0ms
+   ✓ such a street is committed (row Q324) (2)
+     ✓ its held point on the way; with a road that ends on the point that would have to go it stays refused 30ms
+     ✓ 1 200 made streets: no other is refused than the ones named; every way is one open path between its ends, and the held point is on the street 8469ms
+   ✓ a road's end at the map's edge (rows Q347, Q362) (9)
+     ✓ rimByGround: a rim node the road would go round to reach comes after one at most twice the straight line away 94ms
+     ✓ toEdge: cut at a rim node with water before the frame the road goes on to the next of its nodes beside the frame that is dry, at most eight on 6ms
+     ✓ relief-3000 at the test size 61: a street of gate:0 runs through gate:2, and no street ends beside another 4671ms
+     ✓ relief-3000 at the test size 64: a street of gate:2 runs through gate:0, and no street ends beside another 5995ms
+     ✓ relief-3000 at the test size 81: a street of gate:0 runs through gate:2, and no street ends beside another 4127ms
+     ✓ relief-3000 at the test size 89: a street of gate:1 runs through gate:2, and no street ends beside another 3539ms
+     ✓ small river 58: the road of gate 0 leaves by the west side and does not go round the town (1 161 m for 184) 379ms
+     ✓ river at the test size { size: [Object], site: [Object], …(3) } 30: the road of gate:2/out ends on the frame 2656ms
+     ✓ river CITY { size: [Object], site: [Object], …(1) } 21: the road of gate:4/out ends on the frame 3987ms
+ ✓ |layout| test/backbone/graph.test.ts (32 tests) 187ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/meet.test.ts > two streets that meet off the lattice share a point (row Q301) > a crossing becomes a point of both, in whole cm; a route that meets no other is the one given
+AssertionError: expected { id: 'gate:0/out', order: +0, …(6) } to be { id: 'gate:0/out', order: +0, …(6) } // Object.is equality
+
+- Expected
++ Received
+
+@@ -14,10 +14,22 @@
+          "y": 0,
+        },
+      },
+      {
+        "at": {
++         "x": 0,
++         "y": 27,
++       },
++     },
++     {
++       "at": {
++         "x": 10000,
++         "y": 27,
++       },
++     },
++     {
++       "at": {
+          "x": 10000,
+          "y": 0,
+        },
+      },
+    ],
+
+ ❯ test/backbone/meet.test.ts:49:20
+     47|     const apart = [route('gate:0/out', 0, [pt(0, 0), pt(10_000, 0)]), …
+     48|     const out = joinMeetings(apart);
+     49|     expect(out[0]).toBe(apart[0]);
+       |                    ^
+     50|     expect(out[1]).toBe(apart[1]);
+     51|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/backbone/meet.test.ts > two streets that meet off the lattice share a point (row Q301) > a crossing that the rounding brings within 26 cm of an end takes the place of that end, in both streets
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "-5067,-1320",
+-     "-15,-55",
++     "-22,-30",
+      "4203,1001",
+    ],
+    [
+-     "-15,-55",
++     "-22,-30",
+      "1036,-3875",
+    ],
+  ]
+
+ ❯ test/backbone/meet.test.ts:55:53
+     53|     // (-22, -30) stands 26.04 cm off the first street, and the crossi…
+     54|     const p = [pt(-5067, -1320), pt(4203, 1001)];
+     55|     expect(two(p, [pt(-22, -30), pt(1036, -3875)])).toEqual([['-5067,-…
+       |                                                     ^
+     56|     expect(two([pt(-22, -30), pt(1036, -3875)], p)).toEqual([['-15,-55…
+     57|     // A pin or a held point there stays, and nothing is laid in eithe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/backbone/meet.test.ts > two streets that meet off the lattice share a point (row Q301) > a pin within 26 cm of the other street is a point of it; at 27 it is not
+AssertionError: expected [ '-2000,0', '0,27', '2000,0' ] to deeply equal [ '-2000,0', '2000,0' ]
+
+- Expected
++ Received
+
+  [
+    "-2000,0",
++   "0,27",
+    "2000,0",
+  ]
+
+ ❯ test/backbone/meet.test.ts:87:68
+     85|     const line = [pt(-2000, 0), pt(2000, 0)];
+     86|     expect(two(line, [pt(0, 26, gate('gate:1')), pt(0, 5000)])[0]).toE…
+     87|     expect(two(line, [pt(0, 27, gate('gate:1')), pt(0, 5000)])[0]).toE…
+       |                                                                    ^
+     88|     const [p] = joinMeetings([route('gate:0/out', 0, line), route('gat…
+     89|     expect(p.points[1]).toEqual(pt(0, 13, gate('gate:1')));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 54 passed (57)
+   Start at  07:42:00
+   Duration  39.37s (tests 89%, transform 8%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-03/mut/M106-s1.json

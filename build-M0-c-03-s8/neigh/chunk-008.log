@@ -1,0 +1,144 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/clusters.test.ts (25 tests) 3523ms
+   ✓ on a round town with four gate roads (10)
+     ✓ 60 ha asked, every side with land: four clusters, each clear of the town, the roads and one another 458ms
+     ✓ how many are asked, and how many of them are large by rule: past 108 ha one, past 162 two, of the kinds on a road 588ms
+   ✓ the ground and the lanes (4)
+     ✓ a river along one side: no cluster stands on it, nor has its lane over it 741ms
+     ✓ a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too 411ms
+ ✓ |layout| test/growth/s5ab/growth.test.ts (13 tests) 127138ms
+   ✓ S5a / S5b on the CITY fixture (7)
+     ✓ every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T) 42654ms
+     ✓ the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled 15789ms
+     ✓ T is one field: stage 1 stands on S3's, stage 2 reads it as made anew of S4's roads, S5b re-settles that one, never a new one; the ribbon's own is another 13844ms
+     ✓ pins the junction each S5b road leaves on seed 2 16495ms
+     ✓ each S5b road's op carries its way's lineage key (§6.3) 4729ms
+     ✓ is deterministic: the same seed grows the same stages, roads, gates and walls 8944ms
+   ✓ the steps and the Stage declarations (3)
+     ✓ s5bStage(k) then s5aStage(k) are runS5ab's steps: declared, S5, the town root's growth.mainroad and growth.weight streams 4348ms
+     ✓ a wall across every course: every destination unserved invalid, its faults named, no road committed 4610ms
+     ✓ a stage capped with nothing to add folds into the last stage with land, its quota with it 4413ms
+   ✓ S5a / S5b on the frames whose stages take the other branches (3)
+     ✓ N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 4887ms
+     ✓ a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2) 4420ms
+     ✓ a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (a made case) 1987ms
+ ✓ |layout| test/growth/s5ab/guards.test.ts (16 tests) 15ms
+ ✓ |layout| test/growth/s5ab/given-lanes.test.ts (5 tests) 438ms
+ ✓ |layout| test/growth/s5ab/field-anew.test.ts (2 tests) 13392ms
+   ✓ the field T as S5 begins (2)
+     ✓ a road beyond its gate laid elsewhere: the second stage's edge bulges along the new course, and not along the old 10972ms
+     ✓ no course laid again: S3's own field to the last bit, with a pull and without 2418ms
+ ❯ |layout| test/growth/s5ab/held-coarse.test.ts (16 tests | 4 failed) 396413ms
+   ❯ towns whose second wall was refused for its edge commit S5 (C-0475 (2); N-92) (16)
+     ✓ relief-60 coarse seed 88: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 21132ms
+     × relief-60 coarse seed 178: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 23384ms
+     ✓ relief-60 coarse seed 188: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 21666ms
+     × relief-60 coarse seed 196: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 20695ms
+     × relief-60 coarse seed 197: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 28899ms
+     ✓ relief-60 coarse seed 1: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 31633ms
+     × relief-60 coarse seed 239: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 24959ms
+     ✓ relief-60 default seed 1: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 32080ms
+     ✓ relief-60 default seed 11: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 20935ms
+     ✓ relief-60 default seed 12: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 22495ms
+     ✓ relief-60 default seed 15: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 27852ms
+     ✓ relief-60 default seed 23: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 19396ms
+     ✓ relief-60 default seed 42: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 23706ms
+     ✓ relief-60 default seed 44: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 33513ms
+     ✓ relief-60 default seed 47: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 20541ms
+     ✓ river default seed 239: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 23518ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/held-coarse.test.ts > towns whose second wall was refused for its edge commit S5 (C-0475 (2); N-92) > relief-60 coarse seed 178: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course
+AssertionError: expected { laid: false, …(3) } to match object { laid: true, why: null }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "laid": true,
+-   "why": null,
++   "laid": false,
++   "why": "E_INVARIANT water: the committed wall edge -4458,48571 → -4493,48487 lies over water or a reservation and carries no wall_gate (§4.4 *Water and the waterfront*; N-54 (1))",
+  }
+
+ ❯ test/growth/s5ab/held-coarse.test.ts:34:27
+     32|       const course = d.growth.stages[1].trace?.traced.report.course;
+     33|       if (config === 'coarse' && seed === 197) expect(course?.why).toM…
+     34|       else expect(course).toMatchObject({ laid: true, why: null });
+       |                           ^
+     35|     });
+     36|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/held-coarse.test.ts > towns whose second wall was refused for its edge commit S5 (C-0475 (2); N-92) > relief-60 coarse seed 196: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course
+AssertionError: expected { laid: false, …(3) } to match object { laid: true, why: null }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "laid": true,
+-   "why": null,
++   "laid": false,
++   "why": "the street of gate 10 (way:1) does not cross the line at its own gate",
+  }
+
+ ❯ test/growth/s5ab/held-coarse.test.ts:34:27
+     32|       const course = d.growth.stages[1].trace?.traced.report.course;
+     33|       if (config === 'coarse' && seed === 197) expect(course?.why).toM…
+     34|       else expect(course).toMatchObject({ laid: true, why: null });
+       |                           ^
+     35|     });
+     36|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/held-coarse.test.ts > towns whose second wall was refused for its edge commit S5 (C-0475 (2); N-92) > relief-60 coarse seed 197: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course
+TypeError: .toMatch() expects to receive a string, but got object
+ ❯ test/growth/s5ab/held-coarse.test.ts:33:68
+     31|       expect(roundBreaks(d.growth)).toEqual([]);
+     32|       const course = d.growth.stages[1].trace?.traced.report.course;
+     33|       if (config === 'coarse' && seed === 197) expect(course?.why).toM…
+       |                                                                    ^
+     34|       else expect(course).toMatchObject({ laid: true, why: null });
+     35|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/held-coarse.test.ts > towns whose second wall was refused for its edge commit S5 (C-0475 (2); N-92) > relief-60 coarse seed 239: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course
+AssertionError: expected { laid: false, …(3) } to match object { laid: true, why: null }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "laid": true,
+-   "why": null,
++   "laid": false,
++   "why": "E_INVARIANT water: the committed wall edge -12215,-10503 → -12127,-10444 lies over water or a reservation and carries no wall_gate (§4.4 *Water and the waterfront*; N-54 (1))",
+  }
+
+ ❯ test/growth/s5ab/held-coarse.test.ts:34:27
+     32|       const course = d.growth.stages[1].trace?.traced.report.course;
+     33|       if (config === 'coarse' && seed === 197) expect(course?.why).toM…
+     34|       else expect(course).toMatchObject({ laid: true, why: null });
+       |                           ^
+     35|     });
+     36|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  4 failed | 73 passed (77)
+   Start at  03:44:25
+   Duration  548.50s (tests 99%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-03-s8/neigh/chunk-008.json

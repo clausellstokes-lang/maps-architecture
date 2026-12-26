@@ -1,0 +1,1 @@
+{"id": "M115", "line": 1, "file": "graph.ts", "what": "two segments with a shared end passed over", "killed": true, "stage": "s1", "by": ["test/backbone/meet.test.ts > two streets that meet off the lattice share a point (row Q301) two streets that leave a point together and run on over each other share the nearer end; the span of a deck is passed over"], "rc": [1], "n": 1}

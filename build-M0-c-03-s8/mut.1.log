@@ -1,0 +1,30 @@
+A2 crossings alone, no ends | red 1 | 
+A4 reach 27, the three together | red 1 | 
+A6 a pin gives way | red 1 | 
+A8 a span of a deck read | red 1 | 
+A10 two with a shared end passed over | red 1 | 
+A12 the pairs read once | red 1 | 
+A14 a place that gave way laid again | red 1 | 
+A16 a place laid twice | red 1 | 
+A18 joined before the second graph alone | red 1 | 
+A20 asked of the one route alone whether a point may give way | LIVES 0 | 
+A22 the next end not tried | LIVES 0 | 
+A24 the hold copied | LIVES 0 | 
+X1 the boxes of two chains without reach | red 1 | 
+B2 no point on a vertex of its own course | red 1 | 
+B4 the first vertex within reach | red 1 | 
+B6 between two chains of one way 26 cm | red 1 | 
+B8 the vertices it lies on not counted | red 1 | 
+C1 the loop whole or not at all | red 1 | 
+C3 free always yes at the spur cut | red 1 | 
+C5 only the point before | red 1 | 
+C7 an end may go | red 1 | 
+C9 the joins round a held point not asked for clear | red 1 | 
+C11 a kept neighbour may go | LIVES 0 | 
+D1 the way round not asked | red 1 | 
+D3 the way counted in edges | red 1 | 
+D5 the factor at 8 | red 1 | 
+E1 the cut does not move | red 1 | 
+E3 no bound | red 1 | 
+E5 nodes far from the frame read | red 1 | 
+E7 the first keep nodes cut | red 1 | 
