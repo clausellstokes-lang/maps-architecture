@@ -1,0 +1,99 @@
+diff --git a/plat/packages/layout/src/growth/legality.ts b/plat/packages/layout/src/growth/legality.ts
+index 50bc87e4..df276a74 100644
+--- a/plat/packages/layout/src/growth/legality.ts
++++ b/plat/packages/layout/src/growth/legality.ts
+@@ -637,6 +637,14 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
+   let provisional = false;
+   let metFeature = -1;
+   let via: Accepted['via'] = null;
++  // What moves the step's end off its own line is read from its last crossing on, as if the step began there.
++  let legs: readonly (readonly [XY, XY])[] | null = null;
++  const lastLeg = (): { c: StepCandidate; L: number; maxTurn: number } => {
++    if (crossings.length === 0) return { c, L, maxTurn };
++    const from = crossings[crossings.length - 1].at;
++    const left = Math.max(0, L - Math.sqrt((from.x - at.x) * (from.x - at.x) + (from.y - at.y) * (from.y - at.y)));
++    return { c: { ...c, at: from }, L: left, maxTurn: quot(left, r.minRadiusCm(c.class), 'length', 'curvature limit') };
++  };
+   for (const hit of hits) {
+     const f = F[hit.i];
+     const pt = { x: at.x + hit.t * seg.x, y: at.y + hit.t * seg.y };
+@@ -686,11 +694,13 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
+     metFeature = hit.i;
+     if (!biased) {
+       // §4.3's Y → T: the meeting bent square within the class's curvature limit.
+-      const sq = squareFoot(f, at, dir, L, L, maxTurn, r.legalAngle, ctx.index, skipOf);
+-      if (sq !== null && !blocked(ctx.index, c, sq.at, sq.i)) {
++      const g = lastLeg();
++      const sq = squareFoot(f, g.c.at, dir, g.L, g.L, g.maxTurn, r.legalAngle, ctx.index, (x) => ignored(x, g.c));
++      if (sq !== null && !blocked(ctx.index, g.c, sq.at, sq.i)) {
+         to = sq.at;
+         metFeature = sq.i;
+-        h = dmath.atan2(sq.at.y - at.y, sq.at.x - at.x);
++        h = dmath.atan2(sq.at.y - g.c.at.y, sq.at.x - g.c.at.x);
++        if (g.c !== c) legs = [[at, g.c.at]];
+       }
+     }
+     break;
+@@ -707,41 +717,44 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
+   }
+   // A near miss: a way within the snap reach of the end is joined at its foot (no crossing on the way there).
+   if (ends === null) {
+-    const reach = r.snapShare * L;
++    const g = lastLeg();
++    const start = g.c.at;
++    const reach = r.snapShare * g.L;
+     let best = -1;
+     let bestD2 = reach * reach;
+     let bestAt: XY = q;
+     for (const i of ctx.index.near(q.x - reach, q.y - reach, q.x + reach, q.y + reach)) {
+       const f = F[i];
+-      if (f.kind !== 'way' || f.street === c.street || ignored(f, c) || crossings.some((x) => x.way === f.way)) continue;
++      if (f.kind !== 'way' || f.street === c.street || ignored(f, g.c) || crossings.some((x) => x.way === f.way)) continue;
+       const foot = footOn(q, f.a, f.b);
+       if (!(foot.d2 < bestD2)) continue;
+       // Ahead of the step's start (no hook back).
+-      if ((foot.at.x - at.x) * dir.x + (foot.at.y - at.y) * dir.y <= 0) continue;
++      if ((foot.at.x - start.x) * dir.x + (foot.at.y - start.y) * dir.y <= 0) continue;
+       best = i;
+       bestD2 = foot.d2;
+       bestAt = foot.at;
+     }
+     if (best >= 0) {
+       const f = F[best];
+-      const sq = squareFoot(f, at, dir, L, L + reach, maxTurn, r.legalAngle, ctx.index, skipOf);
++      const sq = squareFoot(f, start, dir, g.L, g.L + reach, g.maxTurn, r.legalAngle, ctx.index, (x) => ignored(x, g.c));
+       if (sq !== null) {
+         bestAt = sq.at;
+         best = sq.i;
+       }
+-      const v = sub(bestAt, at);
++      const v = sub(bestAt, start);
+       const vv = v.x * v.x + v.y * v.y;
+-      if (vv >= 1 && lineAngle(v, sub(f.b, f.a)) >= r.legalAngle && armsSquare(ctx.index, bestAt, v, r.legalAngle, (g) => ignored(g, c)) && !blocked(ctx.index, c, bestAt, best)) {
++      if (vv >= 1 && lineAngle(v, sub(f.b, f.a)) >= r.legalAngle && armsSquare(ctx.index, bestAt, v, r.legalAngle, (x) => ignored(x, g.c)) && !blocked(ctx.index, g.c, bestAt, best)) {
+         ends = 'T';
+         via = 'nearMiss';
+         meets = f.way ?? null;
+         to = bestAt;
+         h = dmath.atan2(v.y, v.x);
+         metFeature = best;
++        if (g.c !== c) legs = [[at, start]];
+       }
+     }
+   }
+-  const toL = metFeature >= 0 && ends !== 'boundary' ? nearSide(at, to, F[metFeature]) : lat(to);
++  const toL = metFeature >= 0 && ends !== 'boundary' ? nearSide(legs === null ? at : legs[0][1], to, F[metFeature]) : lat(to);
+   const step = sub(toL, at);
+   if (step.x * step.x + step.y * step.y < 1) return reject('short', deflected, null);
+ 
+@@ -764,8 +777,8 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
+     if (f.kind === 'way' && f.way !== undefined && (f.way === meets || crossings.some((x) => x.way === f.way))) continue;
+     if (f.kind === 'band' && met !== null && met.kind === 'band' && footOn(toL, f.a, f.b).d2 < 1) continue;
+     if (snapped !== null && footOn(snapped.at, f.a, f.b).d2 < 1) continue;
+-    if (lineAngle(step, sub(f.b, f.a)) >= r.legalAngle) continue;
+-    if (segSegD2(at, toL, f.a, f.b) < D * D) return reject('parallel', deflected, f);
++    const path = legs === null ? [[at, toL] as const] : [...legs, [legs[0][1], toL] as const];
++    if (path.some(([p, q]) => lineAngle(sub(q, p), sub(f.b, f.a)) < r.legalAngle && segSegD2(p, q, f.a, f.b) < D * D)) return reject('parallel', deflected, f);
+   }
+   return {
+     v: { verdict: 'accept', to: toL, heading: h, ends, meets, crossings, deflected, biased, via, provisional },
