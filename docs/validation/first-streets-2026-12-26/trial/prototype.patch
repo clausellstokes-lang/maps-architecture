@@ -1,0 +1,806 @@
+diff --git a/plat/packages/layout/src/backbone/commit.ts b/plat/packages/layout/src/backbone/commit.ts
+index 623340c0..d1147e85 100644
+--- a/plat/packages/layout/src/backbone/commit.ts
++++ b/plat/packages/layout/src/backbone/commit.ts
+@@ -35,7 +35,7 @@ import { TOUCH_CM } from '../enceinte/plane.js';
+ import { generated } from '../enceinte/water.js';
+ import { distToSegment, insideRing, segmentsMeet } from '../siting/geom.js';
+ import { classGeometryCm, classify, classRank } from './classify.js';
+-import { arterialGraph, chainPoints, coursesMeet, crossingOf, foldParallel, pointKey, withoutCrossings } from './graph.js';
++import { arterialGraph, chainPoints, coursesMeet, crossingOf, foldParallel, joinMeetings, pointKey, withoutCrossings } from './graph.js';
+ import { angleBetweenCdeg, armsAt, junctionRules, THROUGH_MIN_CDEG } from './junctions.js';
+ import { finishChain, simplifyChain, type Simplified } from './smooth.js';
+ import type { ArterialGraph, Chain, ChainClass, JunctionRule, Network, RouteClass, RoutePoint, S4Report, S4Result, S4Route } from './types.js';
+@@ -281,9 +281,11 @@ function junctionKind(g: ArterialGraph, polys: readonly Simplified[], v: number,
+  * spur's sliver, or the part as given (its segment from the attach point, or its stub to the frame, laid off the
+  * lattice) — it is cut there under the same guard (`withoutCrossings`, c-03 S5), and so where two points of it, not next to
+  * each other, stand within √2 · `attractCm`: a junction between the two would make them points of two chains (c-03 S6).
+- * Where that cannot be, and where there is neither spur nor crossing, the part is returned as it is.
++ * A held point that the street turns back at over an unpinned neighbour stays, and the neighbour goes, unless a point of `others`,
++ * the other parts, stands there (c-03 S8). Where that cannot be, and where there is neither spur nor crossing, the part is returned
++ * as it is.
+  */
+-function withoutSpurs(r: S4Route, avoid: readonly Seg[]): S4Route {
++function withoutSpurs(r: S4Route, avoid: readonly Seg[], others: ReadonlySet<string> = new Set()): S4Route {
+   const pts = r.points;
+   const keep = pts.map(() => true);
+   for (let guard = 0; guard < pts.length; guard += 1) {
+@@ -305,7 +307,10 @@ function withoutSpurs(r: S4Route, avoid: readonly Seg[]): S4Route {
+   const clear = (a: RoutePoint, b: RoutePoint): boolean => !avoid.some((side) => meetsOff(a.at, b.at, side, [a.at, b.at]));
+   // Another street may end at or cross any point of it, so each is read as the end of a chain (c-03 S6) — but where that asks
+   // for a cut the guard forbids, the part is cut as one chain would need it.
+-  const points = withoutCrossings(left, clear, [], new Set(left)) ?? withoutCrossings(left, clear);
++  const free = (p: RoutePoint): boolean => !others.has(pointKey(p.at));
++  const whole = new Set(left);
++  // Only where neither reading can cut the loops whole do both cut round a held point (c-03 S8).
++  const points = withoutCrossings(left, clear, [], whole) ?? withoutCrossings(left, clear) ?? withoutCrossings(left, clear, [], whole, free) ?? withoutCrossings(left, clear, [], undefined, free);
+   if (points === null || points.length === pts.length) return r;
+   return { ...r, points, spans: r.spans.map((s) => ({ at: points.indexOf(pts[s.at]), bridge: s.bridge })) };
+ }
+@@ -321,11 +326,11 @@ export function commitRoutes(routes: readonly S4Route[], k: Kernel, opts: Commit
+   const ways = tables.table('ways');
+   const mergeCm = ways.num('graph', 'junctionMergeM') * 100;
+   const avoid: Seg[] = [...(opts.plaza === undefined ? [] : ringSegs(opts.plaza)), ...(opts.wall === undefined ? [] : ringSegs(opts.wall)), ...(opts.water ?? []).flatMap((r) => ringSegs(r))];
+-  const sorted = routes.slice().sort((a, b) => a.order - b.order || (a.part === b.part ? 0 : a.part === 'inward' ? -1 : 1)).map((r) => withoutSpurs(r, avoid));
++  const sorted = routes.slice().sort((a, b) => a.order - b.order || (a.part === b.part ? 0 : a.part === 'inward' ? -1 : 1)).map((r, _i, all) => withoutSpurs(r, avoid, new Set(all.filter((o) => o !== r).flatMap((o) => o.points.map((p) => pointKey(p.at))))));
+   // The fold reads each part's class; a part whose chains the betweenness promotes is folded again at the class it
+   // took (C-0236 (16)): two passes.
+   let folded = foldParallel(sorted, (r) => classGeometryCm(tables, r.class).separationCm, opts.spacingCm, avoid);
+-  let g = arterialGraph(folded.routes, mergeCm, avoid);
++  let g = arterialGraph(joinMeetings(folded.routes), mergeCm, avoid);
+   let classes = classify(g, { tables, rung: opts.rung });
+   const taken = new Map<string, RouteClass>();
+   g.chains.forEach((ch) => {
+@@ -337,7 +342,7 @@ export function commitRoutes(routes: readonly S4Route[], k: Kernel, opts: Commit
+   });
+   if (taken.size > 0) {
+     folded = foldParallel(sorted, (r) => classGeometryCm(tables, taken.get(r.id) ?? r.class).separationCm, opts.spacingCm, avoid);
+-    g = arterialGraph(folded.routes, mergeCm, avoid);
++    g = arterialGraph(joinMeetings(folded.routes), mergeCm, avoid);
+     classes = classify(g, { tables, rung: opts.rung });
+   }
+   const radius = (c: RouteClass): number => classGeometryCm(tables, c).minRadiusCm;
+diff --git a/plat/packages/layout/src/backbone/graph.ts b/plat/packages/layout/src/backbone/graph.ts
+index 6ea9d27e..fc7c021c 100644
+--- a/plat/packages/layout/src/backbone/graph.ts
++++ b/plat/packages/layout/src/backbone/graph.ts
+@@ -18,8 +18,8 @@
+ //   (`withoutCrossings`, c-03 S5: the loop goes, unless it holds a pin or a held point or the new join meets what it may
+ //   not); where that cannot be, the fold is not taken, the merge not made and its pair reported kept apart — so every
+ //   route part that comes in as a simple path leaves as one, and no loop that is cut held a pin or a held point.
+-import type { LatticePoint } from '@plat/kernel';
+-import { d2, footOn, segD2, TOUCH_CM } from '../enceinte/plane.js';
++import { LATTICE, type LatticePoint } from '@plat/kernel';
++import { crossParams, d2, footOn, segD2, TOUCH_CM } from '../enceinte/plane.js';
+ import { distToSegment, segmentsMeet } from '../siting/geom.js';
+ import type { ArterialGraph, Chain, GraphEdge, GraphNode, JunctionKeptApart, JunctionMerge, RoutePoint, S4Route } from './types.js';
+ 
+@@ -215,22 +215,44 @@ function samePoint(p: LatticePoint, q: LatticePoint): boolean {
+ }
+ 
+ const TOUCH2 = TOUCH_CM * TOUCH_CM;
++const MIN2 = LATTICE.minEdgeCm * LATTICE.minEdgeCm;
++
++/** The nearest of `vertices` whose distance squared from p is at most `reach2` (ties the lower, then the leftmost), or null. */
++function nearestOf(vertices: readonly LatticePoint[], p: LatticePoint, reach2: number): LatticePoint | null {
++  let best: LatticePoint | null = null;
++  for (const v of vertices) if (d2(v, p) <= reach2 && (best === null || (d2(v, p) - d2(best, p) || lowerLeft(v, best)) < 0)) best = v;
++  return best;
++}
++
++/** A point of a course as laid: its index in the course and the vertex it becomes. */
++interface Laid {
++  readonly i: number;
++  readonly at: LatticePoint;
++}
+ 
+ /**
+- * The points of a course that the insertion keeps (§3.6 step 1), by index: a point within `attractCm` of the last one kept
+- * is that point — or takes its place where it is pinned to the insertion (`fixed`; the course's two ends always are) and
+- * the one before it is not.
++ * A course as §3.6's insertion lays it. Step 1 drops a point nearer than `minEdge` to the last one kept — or that one, where
++ * the point is pinned to the insertion (`fixed`; the course's two ends always are) and that one is not. Step 2 lands each on
++ * the nearest vertex: of `onto`, a chain of the same way laid before it, within √2 · `attractCm`, else of its own within
++ * `attractCm`; where that is the vertex before it, the two are one. The last point stays beside its own vertices: which of
++ * the two moves hangs on what stands there already.
+  */
+-function laidPoints(course: readonly LatticePoint[], fixed: (i: number) => boolean = () => false): number[] {
++function laidCourse(course: readonly LatticePoint[], fixed: (i: number) => boolean = () => false, onto: readonly LatticePoint[] = []): Laid[] {
+   const pinned = (i: number): boolean => i === 0 || i === course.length - 1 || fixed(i);
+-  const laid: number[] = [];
++  const kept: number[] = [];
+   course.forEach((p, i) => {
+-    while (laid.length > 0 && d2(course[laid[laid.length - 1]], p) <= TOUCH2) {
+-      if (!pinned(i) || pinned(laid[laid.length - 1])) return;
+-      laid.pop();
++    while (kept.length > 0 && d2(course[kept[kept.length - 1]], p) < MIN2) {
++      if (!pinned(i) || pinned(kept[kept.length - 1])) return;
++      kept.pop();
+     }
+-    laid.push(i);
++    kept.push(i);
+   });
++  const laid: Laid[] = [];
++  for (const i of kept) {
++    const p = course[i];
++    const v = nearestOf(onto, p, 2 * TOUCH2) ?? (i === course.length - 1 ? null : nearestOf(laid.map((o) => o.at), p, TOUCH2));
++    if (v === null || laid.length === 0 || !samePoint(v, laid[laid.length - 1].at)) laid.push({ i, at: v ?? p });
++  }
+   return laid;
+ }
+ 
+@@ -247,56 +269,51 @@ function passNear(a: LatticePoint, b: LatticePoint, c: LatticePoint, d: LatticeP
+  * Where a course meets itself (c-03 S5): its segments i < j (from points i and j) that come within `attractCm` of each
+  * other — the first j that meets an earlier one and the last such i, so the loop between them holds no other — or null.
+  * Neighbours meet only where they run back over each other from the point between them. The course is read as §3.6's
+- * insertion lays it (`laidPoints`). A pair for which `skip` holds is passed over. A point for which `joint` holds is one
++ * insertion lays it (`laidCourse`). A pair for which `skip` holds is passed over. A point for which `joint` holds is one
+  * where another street will end: the course is laid as two chains there, and the later one lands on the earlier one's
+  * points within √2 · `attractCm` — so a point of the course that near it, but the next one, meets it.
+  */
+ export function crossingOf(course: readonly LatticePoint[], skip: (i: number, j: number) => boolean = () => false, fixed?: (i: number) => boolean, joint: (i: number) => boolean = () => false): readonly [number, number] | null {
+-  const laid = laidPoints(course, fixed);
++  const laid = laidCourse(course, fixed);
+   for (let n = 1; n + 1 < laid.length; n += 1) {
+-    const c = course[laid[n]];
+-    const d = course[laid[n + 1]];
++    const [c, d] = [laid[n].at, laid[n + 1].at];
+     for (let m = n - 1; m >= 0; m -= 1) {
+-      const a = course[laid[m]];
+-      const b = course[laid[m + 1]];
++      const [a, b] = [laid[m].at, laid[m + 1].at];
+       const s = m === n - 1 ? b : m === 0 && n + 2 === laid.length && samePoint(a, d) ? a : null;
+-      if (passNear(a, b, c, d, s) && !skip(laid[m + 1] - 1, laid[n + 1] - 1)) return [laid[m + 1] - 1, laid[n + 1] - 1];
++      if (passNear(a, b, c, d, s) && !skip(laid[m + 1].i - 1, laid[n + 1].i - 1)) return [laid[m + 1].i - 1, laid[n + 1].i - 1];
+     }
+   }
+   for (let n = 2; n < laid.length; n += 1) {
+-    for (let m = n - 2; m >= 0; m -= 1) if ((joint(laid[m]) || joint(laid[n])) && d2(course[laid[m]], course[laid[n]]) <= 2 * TOUCH2) return [laid[m + 1] - 1, laid[n] - 1];
++    for (let m = n - 2; m >= 0; m -= 1) if ((joint(laid[m].i) || joint(laid[n].i)) && d2(laid[m].at, laid[n].at) <= 2 * TOUCH2) return [laid[m + 1].i - 1, laid[n].i - 1];
+   }
+   return null;
+ }
+ 
+ /**
+- * Do two courses meet anywhere but at an end they share (c-03 S6)? Each is read as the insertion lays it (`laidPoints`), a
+- * segment of the one against a segment of the other as `crossingOf` reads two of one course. Two courses of ONE street
+- * (`street`) meet too where a point of the one stands within √2 · `attractCm` of a point of the other, unless both are
+- * laid into the end they share: §3.6's insertion lands the later one's points on the street's own vertices that near.
++ * Do two courses meet anywhere but at an end they share (c-03 S6)? Each is read as the insertion lays it (`laidCourse`), a
++ * segment of the one against a segment of the other as `crossingOf` reads two of one course. Two chains of ONE way
++ * (`street`) are read with the later one laid on the vertices of the earlier, either one first; they meet too where it lies
++ * on more of them than the ends they share.
+  */
+ export function coursesMeet(p: readonly LatticePoint[], q: readonly LatticePoint[], street = false): boolean {
+-  const lp = laidPoints(p);
+-  const lq = laidPoints(q);
+   const ends = [p[0], p[p.length - 1]].filter((e) => samePoint(e, q[0]) || samePoint(e, q[q.length - 1]));
+-  for (let m = 0; m + 1 < lp.length; m += 1) {
+-    const [a, b] = [p[lp[m]], p[lp[m + 1]]];
+-    for (let n = 0; n + 1 < lq.length; n += 1) {
+-      const [c, d] = [q[lq[n]], q[lq[n + 1]]];
+-      const joint = ends.find((e) => (samePoint(a, e) || samePoint(b, e)) && (samePoint(c, e) || samePoint(d, e))) ?? null;
+-      if (passNear(a, b, c, d, joint)) return true;
++  const meet = (x: readonly Laid[], y: readonly Laid[]): boolean => {
++    for (let m = 0; m + 1 < x.length; m += 1) {
++      const [a, b] = [x[m].at, x[m + 1].at];
++      for (let n = 0; n + 1 < y.length; n += 1) {
++        const [c, d] = [y[n].at, y[n + 1].at];
++        const joint = ends.find((e) => (samePoint(a, e) || samePoint(b, e)) && (samePoint(c, e) || samePoint(d, e))) ?? null;
++        if (passNear(a, b, c, d, joint)) return true;
++      }
+     }
+-  }
+-  if (!street) return false;
+-  // The points that the insertion lays into the shared end `e`, counted from it: 0 for a course that does not end there.
+-  const into = (x: readonly LatticePoint[], l: readonly number[], e: LatticePoint): readonly [number, number] => {
+-    let [k, h] = [0, l.length];
+-    if (samePoint(x[0], e)) while (k < l.length && d2(x[l[k]], e) <= 2 * TOUCH2) k += 1;
+-    if (samePoint(x[x.length - 1], e)) while (h > 0 && d2(x[l[h - 1]], e) <= 2 * TOUCH2) h -= 1;
+-    return [k, h];
++    return false;
+   };
+-  const at = ends.map((e) => [into(p, lp, e), into(q, lq, e)] as const);
+-  return lp.some((m, i) => lq.some((n, j) => d2(p[m], q[n]) <= 2 * TOUCH2 && !at.some(([[k, h], [k2, h2]]) => (i < k || i >= h) && (j < k2 || j >= h2))));
++  if (!street) return meet(laidCourse(p), laidCourse(q));
++  return ([[p, q], [q, p]] as const).some(([first, later]) => {
++    const was = laidCourse(first);
++    const on = laidCourse(later, undefined, was.map((o) => o.at));
++    return on.filter((v) => was.some((o) => samePoint(o.at, v.at))).length > ends.length || meet(was, on);
++  });
+ }
+ 
+ /**
+@@ -307,9 +324,12 @@ export function coursesMeet(p: readonly LatticePoint[], q: readonly LatticePoint
+  * stays (c-03 S6: `withoutSpurs` reads the whole part). `joints` are the points where the change ends a chain of the
+  * street — the junction a merge moves it to, the two ends of the stretch a fold lays it along: a point of the street
+  * within √2 · `attractCm` of one meets it (`crossingOf`). A course with none is returned as it is; the points kept are
+- * the ones given.
++ * the ones given. Where the loop holds a pin or a held point (c-03 S8), its other points go and the street runs through those
++ * that stay, in their order, if every new join is `clear`; where the loop is one such point alone, and the street turns back at
++ * it over the point before it or the point after it, that neighbour goes (`turnedOver`). `free` says which points may go in
++ * these two ways (no other street comes to them; default none), so without it such a loop stays as it did: null.
+  */
+-export function withoutCrossings(points: readonly RoutePoint[], clear: (a: RoutePoint, b: RoutePoint) => boolean, given: readonly RoutePoint[] = [], joints: ReadonlySet<RoutePoint> = new Set()): readonly RoutePoint[] | null {
++export function withoutCrossings(points: readonly RoutePoint[], clear: (a: RoutePoint, b: RoutePoint) => boolean, given: readonly RoutePoint[] = [], joints: ReadonlySet<RoutePoint> = new Set(), free: (p: RoutePoint) => boolean = () => false): readonly RoutePoint[] | null {
+   const next = new Map(given.map((p, i) => [p, given[i + 1]]));
+   let out = points;
+   for (;;) {
+@@ -318,9 +338,38 @@ export function withoutCrossings(points: readonly RoutePoint[], clear: (a: Route
+     const at = crossingOf(now.map((p) => p.at), (i, j) => own(i) && own(j), (i) => isKept(now[i]), (i) => joints.has(now[i]));
+     if (at === null) return out;
+     const [i, j] = at;
+-    if (out.slice(i + 1, j + 1).some(isKept) || !clear(out[i], out[j + 1])) return null;
+-    out = [...out.slice(0, i + 1), ...out.slice(j + 1)];
++    const loop = out.slice(i + 1, j + 1);
++    if (!loop.some(isKept) && clear(out[i], out[j + 1])) {
++      out = [...out.slice(0, i + 1), ...out.slice(j + 1)];
++      continue;
++    }
++    // The loop holds a point no cut may take (c-03 S8): the others of it go and the street runs through those that stay.
++    const stay = loop.filter((p) => isKept(p) || !free(p));
++    const through = [out[i], ...stay, out[j + 1]];
++    if (stay.length < loop.length && loop.some(isKept) && through.every((p, m) => m === 0 || clear(through[m - 1], p))) {
++      out = [...out.slice(0, i), ...through, ...out.slice(j + 2)];
++      continue;
++    }
++    const b = loop.length === 1 && isKept(loop[0]) ? turnedOver(out, j, clear, free) : -1;
++    if (b === -1) return null;
++    out = out.filter((_p, m) => m !== b);
++  }
++}
++
++/**
++ * The neighbour of a course's point `j` that goes where the course turns back at `j` over it (c-03 S8): the one before `j` where
++ * the segment from `j` on passes it within `attractCm`, else the one after `j` where the segment into `j` does. Never an end of the
++ * course, a pinned or a held point, or one that is not `free`; and the join past it is `clear`. −1 where neither may go.
++ */
++function turnedOver(points: readonly RoutePoint[], j: number, clear: (a: RoutePoint, b: RoutePoint) => boolean, free: (p: RoutePoint) => boolean): number {
++  for (const [b, far] of [
++    [j - 1, j + 1],
++    [j + 1, j - 1],
++  ] as const) {
++    if (b < 1 || b + 1 >= points.length || isKept(points[b]) || !free(points[b])) continue;
++    if (footOn(points[b].at, points[j].at, points[far].at).d2 <= TOUCH2 && clear(points[b - 1], points[b + 1])) return b;
+   }
++  return -1;
+ }
+ 
+ /**
+@@ -436,6 +485,96 @@ export function arterialGraph(routes: readonly S4Route[], mergeCm: number, avoid
+   }
+ }
+ 
++/** A point of one route put into another: its place and its pin (a hold stays with the street that has it). */
++function pointOf(p: RoutePoint): RoutePoint {
++  return { at: p.at, ...(p.pin === undefined ? {} : { pin: p.pin }), ...(p.pinId === undefined ? {} : { pinId: p.pinId }), ...(p.pinOrdinal === undefined ? {} : { pinOrdinal: p.pinOrdinal }) };
++}
++
++/**
++ * The routes with `p` on the segment of route `k` from its point `i` (c-03 S8): in the place of an end of the segment within
++ * `attractCm` of it (the nearer; as near, the first) — in EVERY route that holds a point at that end's place, for it is one node of
++ * them all —, else between the two in route `k` alone. Null where one of those points is pinned, or held and `p` is no pin, where a
++ * route that would take `p` has a point at that place already (no street comes to a place twice), and where `p` stands at a place
++ * that gave way before (`gone`).
++ */
++function withPoint(routes: readonly S4Route[], k: number, i: number, p: RoutePoint, gone: ReadonlySet<string>): { readonly routes: S4Route[]; readonly gone?: string } | null {
++  const has = (r: S4Route, q: LatticePoint): boolean => r.points.some((x) => samePoint(x.at, q));
++  if (gone.has(pointKey(p.at)) || has(routes[k], p.at)) return null;
++  const [u, v] = [routes[k].points[i], routes[k].points[i + 1]];
++  const [a, b] = [d2(u.at, p.at), d2(v.at, p.at)];
++  if (Math.min(a, b) > TOUCH2) {
++    return { routes: routes.map((r, m) => (m !== k ? r : { ...r, points: [...r.points.slice(0, i + 1), pointOf(p), ...r.points.slice(i + 1)], spans: r.spans.map((s) => (s.at > i ? { ...s, at: s.at + 1 } : s)) })) };
++  }
++  const was = (a <= b ? u : v).at;
++  const holders = routes.filter((r) => has(r, was));
++  if (holders.some((r) => has(r, p.at) || r.points.some((x) => samePoint(x.at, was) && (x.pin !== undefined || (x.held === true && p.pin === undefined))))) return null;
++  return { routes: routes.map((r) => (holders.includes(r) ? { ...r, points: r.points.map((x) => (samePoint(x.at, was) ? pointOf(p) : x)) } : r)), gone: pointKey(was) };
++}
++
++/**
++ * The routes with one more common point of the routes `k` and `h`, where a segment of the one meets a segment of the other
++ * (c-03 S8): segments that come within `attractCm` of each other, where §3.6's insertion would lay the one through the other, and
++ * that share no end — or share one and run on over each other from it. The point is the end of either that lies nearest the
++ * other's segment, within `attractCm` (as near: the lower, then the leftmost), else where the two cross, in whole cm. A deck's span
++ * is passed over. Null where no two segments ask for a point that can be laid.
++ */
++function meetingOf(routes: readonly S4Route[], k: number, h: number, gone: Set<string>): S4Route[] | null {
++  const [p, q] = [routes[k], routes[h]];
++  const spanOf = (r: S4Route, i: number): boolean => r.spans.some((s) => s.at === i);
++  for (let i = 0; i + 1 < p.points.length; i += 1) {
++    const [a, b] = [p.points[i], p.points[i + 1]];
++    for (let j = 0; j + 1 < q.points.length; j += 1) {
++      const [c, d] = [q.points[j], q.points[j + 1]];
++      if (Math.max(a.at.x, b.at.x) + TOUCH_CM < Math.min(c.at.x, d.at.x) || Math.max(c.at.x, d.at.x) + TOUCH_CM < Math.min(a.at.x, b.at.x) || Math.max(a.at.y, b.at.y) + TOUCH_CM < Math.min(c.at.y, d.at.y) || Math.max(c.at.y, d.at.y) + TOUCH_CM < Math.min(a.at.y, b.at.y)) continue;
++      if (spanOf(p, i) || spanOf(q, j) || segD2(a.at, b.at, c.at, d.at) > TOUCH2) continue;
++      const shared = [a, b].some((x) => samePoint(x.at, c.at) || samePoint(x.at, d.at));
++      const ends = [
++        ...[a, b].filter((x) => !samePoint(x.at, c.at) && !samePoint(x.at, d.at)).map((x) => ({ x, r: h, i: j, d2: footOn(x.at, c.at, d.at).d2 })),
++        ...[c, d].filter((x) => !samePoint(x.at, a.at) && !samePoint(x.at, b.at)).map((x) => ({ x, r: k, i, d2: footOn(x.at, a.at, b.at).d2 })),
++      ]
++        .filter((e) => e.d2 <= TOUCH2)
++        .sort((e, f) => e.d2 - f.d2 || lowerLeft(e.x.at, f.x.at));
++      for (const e of ends) {
++        const laid = withPoint(routes, e.r, e.i, e.x, gone);
++        if (laid === null) continue;
++        if (laid.gone !== undefined) gone.add(laid.gone);
++        return laid.routes;
++      }
++      const x = shared || ends.length > 0 ? null : crossParams(a.at, b.at, c.at, d.at);
++      if (x === null) continue;
++      // No end of either stands within reach of the other's segment, so the crossing goes between the two ends of both.
++      const at: RoutePoint = { at: { x: Math.round(a.at.x + x.t * (b.at.x - a.at.x)), y: Math.round(a.at.y + x.t * (b.at.y - a.at.y)) } as LatticePoint };
++      const one = withPoint(routes, k, i, at, gone);
++      const both = one === null || one.gone !== undefined ? null : withPoint(one.routes, h, j, at, gone);
++      if (both !== null && both.gone === undefined) return both.routes;
++    }
++  }
++  return null;
++}
++
++/**
++ * The routes with a common point wherever two of them meet (c-03 S8; §3.4: inside an arena every crossing is a junction): the
++ * stretches laid off the lattice, to the frame and to a gate, and the joins of a fold are read against every other route, so that
++ * the graph has a node there like any other. The pairs are read again until a whole reading lays nothing; a place that gave way
++ * never comes back, so that ends. A route that meets no other so is returned as it is.
++ */
++export function joinMeetings(routes: readonly S4Route[]): S4Route[] {
++  let out = routes.slice();
++  const gone = new Set<string>();
++  for (let again = true; again; ) {
++    again = false;
++    for (let i = 0; i < out.length; i += 1) {
++      for (let j = i + 1; j < out.length; j += 1) {
++        for (let m = meetingOf(out, i, j, gone); m !== null; m = meetingOf(out, i, j, gone)) {
++          out = m;
++          again = true;
++        }
++      }
++    }
++  }
++  return out;
++}
++
+ /** One fold of a parallel run (C-0236 (16)): the route, the earlier route it now follows, the points replaced. */
+ export interface ParallelFold {
+   readonly route: string;
+diff --git a/plat/packages/layout/src/backbone/stage.ts b/plat/packages/layout/src/backbone/stage.ts
+index ea19c7c0..e76346cd 100644
+--- a/plat/packages/layout/src/backbone/stage.ts
++++ b/plat/packages/layout/src/backbone/stage.ts
+@@ -39,13 +39,13 @@
+ //   `junctions`, `bridges`, `gates` (M0-x-04's registration table wires them);
+ // * the base NetworkStrategy's `grow` is S4's part at stage 1 with no existing network; S5b's (k ≥ 2) is M0-c-04's and
+ //   is refused here.
+-import { err, ok, STAGES, type ChainRef, type Kernel, type KernelResult, type LatticePoint, type StageId } from '@plat/kernel';
++import { dijkstraTree, err, ok, STAGES, type ChainRef, type Kernel, type KernelResult, type LatticePoint, type StageId } from '@plat/kernel';
+ import type { Cdeg, Destination, Enceinte, Gate, Id, Rung, Scope, Stage, StageContext, Terrain, WaterSet, WorkLimitLaw } from '@plat/model';
+ import { terrainSampler } from '@plat/site';
+ import { loadWorkLimits, workLimitOf } from '@plat/tables';
+ import type { S3Commit } from '../enceinte/commit.js';
+ import { WAY_SPAN_NODES } from '../enceinte/commit.js';
+-import { TOUCH_CM, unitOf } from '../enceinte/plane.js';
++import { d2, TOUCH_CM, unitOf } from '../enceinte/plane.js';
+ import { toFrame } from '../enceinte/strips.js';
+ import type { EnceinteEnv } from '../enceinte/types.js';
+ import { bearingCdeg, distToSegment2, insideRing, segmentMeetsRing, segmentsMeet } from '../siting/geom.js';
+@@ -247,6 +247,8 @@ const BESIDE_NODES = 8;
+  * A road that has come to the map's edge leaves the map there (c-03 S7): an outer course up to its first rim node; or, where its
+  * end runs beside the frame for more than `BESIDE_NODES` nodes, up to the first of them. Else a road whose own end lies
+  * farther along the border would run to it along the border. The first `keep` nodes, the gate's held corridor, always stay.
++ * Where water lies before the frame at that node, the road goes on to the first of its next `BESIDE_NODES` nodes that stands beside
++ * the frame with a dry way to it (`frameEnds`; c-03 S8); where there is none, it is cut at that node all the same.
+  */
+ export function toEdge(nodes: readonly number[], lattice: Lattice, keep: number): number[] {
+   const { points, rim, frame: f, spacingCm } = lattice;
+@@ -255,7 +257,16 @@ export function toEdge(nodes: readonly number[], lattice: Lattice, keep: number)
+   while (run > 0 && beside(nodes[run - 1])) run -= 1;
+   const first = nodes.findIndex((n) => rim[n] === 1);
+   const at = nodes.length - run > BESIDE_NODES ? Math.min(run, first === -1 ? run : first) : first;
+-  return at === -1 ? [...nodes] : nodes.slice(0, Math.max(at + 1, keep));
++  if (at === -1) return [...nodes];
++  const cut = Math.max(at, keep - 1);
++  const ring = [{ x: f.minX, y: f.minY }, { x: f.maxX, y: f.minY }, { x: f.maxX, y: f.maxY }, { x: f.minX, y: f.maxY }] as LatticePoint[];
++  const dry = (i: number): boolean => {
++    const last = points[nodes[i]];
++    const ends = frameEnds(points[nodes[Math.max(0, i - 1)]], last, ring, spacingCm);
++    return ends.length === 0 || ends.some((e) => !lattice.costs.water.faces.some((r) => segmentMeetsRing(r, last, e.at)));
++  };
++  for (let i = cut; i < nodes.length && i <= cut + BESIDE_NODES; i += 1) if ((i === cut || beside(nodes[i])) && dry(i)) return nodes.slice(0, i + 1);
++  return nodes.slice(0, cut + 1);
+ }
+ 
+ /** Farther than this many lattice steps along its last edge a road does not run on to the frame: it turns to the side nearest to it. */
+@@ -284,39 +295,33 @@ export function frameEnds(prev: LatticePoint, last: LatticePoint, frame: readonl
+   return ends.map((at) => ({ at, beyond: Math.abs(at.x - last.x) >= FRAME_REACH_CM || Math.abs(at.y - last.y) >= FRAME_REACH_CM }));
+ }
+ 
++/** A way over the ground longer than this many times the straight line to where it ends goes round (see `rimByGround`). */
++const ROUND_WAY = 2;
++
+ /**
+  * The rim node nearest to the node `end` among those that the ground alone reaches from `from` (c-03 S7): over open edges
+- * inside `mask`, none of them along a deck. A node from which the last metres to the frame are `dry` goes before one from
+- * which they are water, where the road would end short of the map's edge. On a tie the lower index; −1 where it reaches none.
++ * inside `mask`, none of them along a deck. A node whose shortest way over that ground is at most `ROUND_WAY` times the straight
++ * line from `from` goes before one that the road would go round the town to reach (c-03 S8); of two alike in that, a node from
++ * which the last metres to the frame are `dry` goes before one from which they are water, where the road would end short of the
++ * map's edge. On a tie the lower index; −1 where it reaches none.
+  */
+ export function rimByGround(rg: RouteGraph, from: number, end: number, mask: Uint8Array, dry: (node: number) => boolean = () => true): number {
+-  const { graph: g, points, rim } = rg.lattice;
++  const { graph: g, points, rim, length } = rg.lattice;
+   if (mask[from] !== 1) return -1;
+-  const seen = new Uint8Array(g.n);
+-  seen[from] = 1;
+-  const queue = [from];
++  const weights = new Float64Array(g.weights.length).fill(Infinity);
++  for (let u = 0; u < g.n; u += 1) {
++    if (mask[u] !== 1) continue;
++    for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) if (mask[g.targets[e]] === 1 && g.weights[e] < Infinity && rg.deckOf[e] === -1) weights[e] = length[e];
++  }
++  const way = dijkstraTree({ n: g.n, offsets: g.offsets, targets: g.targets, weights }, from).dist;
+   let best = -1;
+-  let bd = Infinity;
+-  let bestDry = false;
+-  for (let q = 0; q < queue.length; q += 1) {
+-    const u = queue[q];
+-    if (rim[u] === 1) {
+-      const onLand = dry(u);
+-      const dx = points[u].x - points[end].x;
+-      const dy = points[u].y - points[end].y;
+-      const d = dx * dx + dy * dy;
+-      if (onLand === bestDry ? d < bd || (d === bd && u < best) : onLand) {
+-        bd = d;
+-        best = u;
+-        bestDry = onLand;
+-      }
+-    }
+-    for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) {
+-      const v = g.targets[e];
+-      if (seen[v] === 1 || mask[v] !== 1 || !(g.weights[e] < Infinity) || rg.deckOf[e] !== -1) continue;
+-      seen[v] = 1;
+-      queue.push(v);
+-    }
++  let rank = 0;
++  for (let u = 0; u < g.n; u += 1) {
++    if (rim[u] !== 1 || !(way[u] < Infinity)) continue;
++    const r = (way[u] <= ROUND_WAY * Math.sqrt(d2(points[from], points[u])) ? 2 : 0) + (dry(u) ? 1 : 0);
++    if (best !== -1 && (r < rank || (r === rank && d2(points[u], points[end]) >= d2(points[best], points[end])))) continue;
++    best = u;
++    rank = r;
+   }
+   return best;
+ }
+diff --git a/plat/packages/layout/test/backbone/commit.test.ts b/plat/packages/layout/test/backbone/commit.test.ts
+index df6ebc1e..1422fca5 100644
+--- a/plat/packages/layout/test/backbone/commit.test.ts
++++ b/plat/packages/layout/test/backbone/commit.test.ts
+@@ -50,18 +50,19 @@ describe("commitRoutes' validation and fallback (C-0236 (12))", () => {
+       order: 0,
+       part: 'inward',
+       class: 'primary',
+-      points: [{ at: P(0, 0), pin: 'attach', pinId: 'plaza:0' }, ...[2500, 5000, 7500, 10000, 12500, 15000, 17500].map((x) => ({ at: P(x, 0) })), { at: P(20000, 0), pin: 'gate', pinId: 'gate:0' }],
++      points: [{ at: P(0, 0), pin: 'attach', pinId: 'plaza:0' }, ...[2500, 5000, 7500, 10000, 12500, 15000, 17500].map((x) => ({ at: P(x, 0), held: true })), { at: P(20000, 0), pin: 'gate', pinId: 'gate:0' }],
+       spans: [],
+       from: { kind: 'plaza', id: 'plaza:0' },
+       to: { kind: 'gate', id: 'gate:0' },
+     };
+-    // 20 cm off the first route from x = 50 m to 150 m, joined at its two ends by diagonals.
++    // 20 cm off the first route from x = 50 m to 150 m, joined at its two ends by diagonals. The points of both are held, so neither
++    // gives way to the other's and the graph does not join them (c-03 S8).
+     const outward: S4Route = {
+       id: 'b',
+       order: 1,
+       part: 'outward',
+       class: 'through',
+-      points: [{ at: P(2500, 6000), pin: 'gate', pinId: 'gate:1' }, ...[5000, 7500, 10000, 12500, 15000].map((x) => ({ at: P(x, 20) })), { at: P(17500, 6000), pin: 'frame' }],
++      points: [{ at: P(2500, 6000), pin: 'gate', pinId: 'gate:1' }, ...[5000, 7500, 10000, 12500, 15000].map((x) => ({ at: P(x, 20), held: true })), { at: P(17500, 6000), pin: 'frame' }],
+       spans: [],
+       from: { kind: 'gate', id: 'gate:1' },
+       to: { kind: 'bearing', bearingCdeg: 0 as Cdeg },
+@@ -246,10 +247,10 @@ describe("a route part's spur is cut before the graph: the way stays one simple
+     for (const x of c.value.spines) expect(selfContacts(x)).toEqual([]);
+     return c.value.graph.routes[0].points.map((p) => key(p.at));
+   };
+-  it("a shortcut that crosses the part's own course is cut there; the part is kept as given where the loop holds a held point", { timeout: 60_000 }, () => {
++  it("a shortcut that crosses the part's own course is cut there; where the loop holds a held point the street runs through that one alone", { timeout: 60_000 }, () => {
+     expect(selfContacts(poked().points.map((p) => p.at))).toEqual([]);
+     expect(graphOf(poked())).toEqual(['0,10000', '0,20', '5000,6', '4000,5000', '4000,10000']);
+-    expect(graphOf(poked({ held: true }))).toEqual(poked().points.map((p) => key(p.at)));
++    expect(graphOf(poked({ held: true }))).toEqual(['0,10000', '0,20', '15000,5000', '4000,5000', '4000,10000']);
+   });
+   it("the cut's new join keeps off the plaza too: across it the part stays as given, beside it the cut is made (c-03 S6; N-s5c-1)", { timeout: 60_000 }, () => {
+     // At x = 2 400 – 2 600 the shortcut (0, 20) → (15 000, 0) runs at y 17, the new join (0, 20) → (5 000, 6) at 13.
+@@ -457,7 +458,8 @@ describe('a town whose street would pass itself within attractCm is committed (c
+     it('of another street, though the boxes of the two stand apart', { timeout: 60_000 }, () => {
+       const straight = part('gate:a', 0, [pt(0, 0, attach), pt(10000, 0), pt(20000, 0, { pin: 'gate', pinId: 'gate:a' })]);
+       const below = (y: number): S4Route => part('gate:b', 1, [pt(4000, -9000, attach), pt(5000, y, { held: true }), pt(6000, -9000, { pin: 'gate', pinId: 'gate:b' })]);
+-      expect(run(straight, below(-26))).toEqual({ batches: 1, unsmoothed: 2 });
++      // Within 26 cm on the courses as they come the two share the point (c-03 S8).
++      expect(run(straight, below(-26))).toEqual({ batches: 1, unsmoothed: 0 });
+       expect(run(straight, below(-27))).toEqual({ batches: 1, unsmoothed: 0 });
+     });
+   });
+diff --git a/plat/packages/layout/test/backbone/graph.test.ts b/plat/packages/layout/test/backbone/graph.test.ts
+index b0013c07..4a0a08ea 100644
+--- a/plat/packages/layout/test/backbone/graph.test.ts
++++ b/plat/packages/layout/test/backbone/graph.test.ts
+@@ -306,6 +306,15 @@ describe('where a course crosses itself, and the cut there (c-03 S5)', () => {
+     expect(at([[0, 0], [1000, 0], [1020, 0], [1020, 1000]])).toBeNull();
+     expect(at([[0, 0], [0, 20], [1000, 20], [1000, -500], [200, -20], [200, -500]])).toEqual([1, 3]);
+     expect(at([[0, 20], [1000, 20], [1000, -500], [200, -20], [200, -500]])).toBeNull();
++    // §3.6 step 1 drops a point nearer than 25 cm to the last one kept, step 2 lands one on the nearest point laid within 26 cm:
++    // (1010, 15), 25 cm on, is (1000, 0) again; (1011, 15), 24.2 cm on, is gone.
++    expect(at([[0, 0], [1000, 0], [1030, 0], [1010, 15], [1010, 1000]])).toEqual([1, 2]);
++    expect(at([[0, 0], [1000, 0], [1030, 0], [1011, 15], [1011, 1000]])).toBeNull();
++    // So two points 26 cm apart are one, and the segments beside them neighbours. Only the last point stays: another street may
++    // have laid it before, here 26 cm off the first segment.
++    expect(at([[0, 0], [1000, 0], [1026, 0], [2000, 500]])).toBeNull();
++    expect(at([[0, 0], [1000, 0], [1026, 0]])).toBeNull();
++    expect(at([[0, 0], [1000, 0], [1000, 500], [500, 51], [500, 26]])).toEqual([0, 3]);
+     // The loop ends at the last point of a short stretch.
+     expect(at([[0, 0], [1000, 0], [1000, 500], [500, 500], [500, 480], [500, -500]])).toEqual([0, 4]);
+     // The insertion keeps a pinned point and drops the one before it: the course's end, and a held point.
+@@ -348,11 +357,28 @@ describe('where a course crosses itself, and the cut there (c-03 S5)', () => {
+     const line: XY[] = [[-1000, 0], [0, 0], [1000, 0]];
+     expect(meet(line, [[0, -1000], [0, 0], [0, 1000]])).toEqual([true]);
+     expect(meet(line, [[0, 0], [0, 1000]])).toEqual([true]);
+-    // Two chains of one street: a point of the one within √2 · 26 cm of a point of the other, but not one laid into the end they share.
++    // Two chains of one street: the later is laid on the points of the earlier, from √2 · 26 cm.
+     expect(meet(line, [[0, 36], [0, 1000]])).toEqual([false]);
+     expect(meet(line, [[0, 36], [0, 1000]], true)).toEqual([true]);
+     expect(meet(line, [[0, 37], [0, 1000]], true)).toEqual([false]);
++    // Near the end they share a point is laid into it, the other end too: 30 cm off it, and 37.
+     expect(meet(p, [[1000, 0], [1000, 30], [1000, 1000]], true)).toEqual([false]);
++    expect(meet(p, [[1000, 0], [2000, 0], [2000, 1000], [1000, 30]], true)).toEqual([true]);
++    expect(meet(p, [[1000, 0], [2000, 0], [2000, 1000], [1000, 37]], true)).toEqual([false]);
++    // But (31, 19) is laid on (0, 36), which is nearer; (31, 17) into the end. And from the end, where (36, 0) is laid, the
++    // next segment runs past (0, 36): at 20.6 cm, and at 29.3.
++    const up: XY[] = [[-1000, 1000], [0, 36], [0, 0]];
++    expect(meet(up, [[0, 0], [31, 19], [1000, 19]])).toEqual([false]);
++    expect(meet(up, [[0, 0], [31, 19], [1000, 19]], true)).toEqual([true]);
++    expect(meet(up, [[0, 0], [31, 17], [1000, 17]], true)).toEqual([false]);
++    expect(meet(up, [[0, 0], [36, 0], [700, 1000]])).toEqual([false]);
++    expect(meet(up, [[0, 0], [36, 0], [700, 1000]], true)).toEqual([true]);
++    expect(meet(up, [[0, 0], [36, 0], [1400, 1000]], true)).toEqual([false]);
++    // As near to both: the lower takes it, then the leftmost.
++    expect(meet([[-1000, 1000], [0, 34], [0, 0]], [[0, 0], [32, 17], [1000, 17]], true)).toEqual([false]);
++    expect(meet([[-1000, -1000], [0, -34], [0, 0]], [[0, 0], [32, -17], [1000, -17]], true)).toEqual([true]);
++    expect(meet([[1000, -1000], [34, 0], [0, 0]], [[0, 0], [17, 32], [17, 1000]], true)).toEqual([false]);
++    expect(meet([[-1000, -1000], [-34, 0], [0, 0]], [[0, 0], [-17, 32], [-17, 1000]], true)).toEqual([true]);
+   });
+ 
+   it('cuts the loop between them, keeps the points given, and returns a course with no crossing as it is', () => {
+diff --git a/plat/packages/layout/test/backbone/meet.test.ts b/plat/packages/layout/test/backbone/meet.test.ts
+new file mode 100644
+index 00000000..2bc6c082
+--- /dev/null
++++ b/plat/packages/layout/test/backbone/meet.test.ts
+@@ -0,0 +1,201 @@
++// M0-c-03 S8 (trial): streets that meet off the lattice share a junction (row Q301); a loop with a held point is cut round it (Q324); a road that must
++// leave by a point of its own does not go round the town (Q347); a road cut at the map's edge is cut on dry ground (Q362).
++import { describe, expect, it } from 'vitest';
++import type { LatticePoint } from '@plat/kernel';
++import type { Cdeg } from '@plat/model';
++import { tableView } from '@plat/tables';
++import { baseArena, buildLattice, commitOuterRing, commitRoutes, createRegistry, registerBase, RIVER_BLUEPRINT, routeGraph, run, siteCosts, WAY_SPAN_NODES, type BaseBlueprint, type Lattice, type RoutePoint, type S3Slice, type S4Output, type S4Route } from '../../src/index.js';
++import { joinMeetings, withoutCrossings } from '../../src/backbone/graph.js';
++import { rimByGround, toEdge } from '../../src/backbone/stage.js';
++import { kernelFor, key, LEVEL, P, smallSite, wayEdges } from './support.js';
++
++type Extra = Omit<RoutePoint, 'at'>;
++const pt = (x: number, y: number, e: Extra = {}): RoutePoint => ({ at: P(x, y), ...e });
++const route = (id: string, order: number, points: RoutePoint[], more: Partial<S4Route> = {}): S4Route => ({ id, order, part: 'outward', class: 'through', points, spans: [], from: { kind: 'gate', id: id.split('/')[0] }, to: { kind: 'bearing', bearingCdeg: 0 as Cdeg }, ...more });
++const at = (r: S4Route): string[] => r.points.map((p) => key(p.at));
++const gate = (id: string): Extra => ({ pin: 'gate', pinId: id });
++
++describe('two streets that meet off the lattice share a point (row Q301)', () => {
++  const two = (p: RoutePoint[], q: RoutePoint[]): string[][] => joinMeetings([route('gate:0/out', 0, p), route('gate:1/out', 1, q)]).map(at);
++  it('a crossing becomes a point of both, in whole cm; a route that meets no other is the one given', () => {
++    expect(two([pt(0, 0), pt(10_000, 0)], [pt(5000, -5000), pt(5000, 4000)])).toEqual([['0,0', '5000,0', '10000,0'], ['5000,-5000', '5000,0', '5000,4000']]);
++    expect(two([pt(0, 0), pt(10_000, 3333)], [pt(5000, -5000), pt(4000, 5000)])).toEqual([['0,0', '4355,1451', '10000,3333'], ['5000,-5000', '4355,1451', '4000,5000']]);
++    // Two that cross twice.
++    expect(two([pt(0, 0), pt(20_000, 0)], [pt(5000, -5000), pt(5000, 5000), pt(15_000, 5000), pt(15_000, -5000)])).toEqual([['0,0', '5000,0', '15000,0', '20000,0'], ['5000,-5000', '5000,0', '5000,5000', '15000,5000', '15000,0', '15000,-5000']]);
++    // No street comes to a place twice: it crosses the other at (5000, 0) on its way there and on its way back.
++    expect(two([pt(0, 0), pt(10_000, 0)], [pt(5000, -5000), pt(5000, 5000), pt(5001, -5000)])[1]).toEqual(['5000,-5000', '5000,0', '5000,5000', '5001,-5000']);
++    const apart = [route('gate:0/out', 0, [pt(0, 0), pt(10_000, 0)]), route('gate:1/out', 1, [pt(0, 27), pt(10_000, 27)])];
++    const out = joinMeetings(apart);
++    expect(out[0]).toBe(apart[0]);
++    expect(out[1]).toBe(apart[1]);
++  });
++  it('three streets, two of them with a common point: it gives way in both or in neither', () => {
++    const three = joinMeetings([route('gate:0/out', 0, [pt(3015, -3231), pt(-17, -9), pt(-3992, 4581)]), route('gate:1/out', 1, [pt(-901, -3592), pt(0, 0), pt(248, 3289)]), route('gate:2/out', 2, [pt(1892, -5031), pt(0, 0), pt(2476, 3898)])]).map(at);
++    expect(three[0].filter((p) => three[1].includes(p) && three[2].includes(p))).toHaveLength(1);
++  });
++  it('a pin within 26 cm of the other street is a point of it; at 27 it is not', () => {
++    const line = [pt(-2000, 0), pt(2000, 0)];
++    expect(two(line, [pt(0, 26, gate('gate:1')), pt(0, 5000)])[0]).toEqual(['-2000,0', '0,26', '2000,0']);
++    expect(two(line, [pt(0, 27, gate('gate:1')), pt(0, 5000)])[0]).toEqual(['-2000,0', '2000,0']);
++    const [p] = joinMeetings([route('gate:0/out', 0, line), route('gate:1/out', 1, [pt(0, 13, gate('gate:1')), pt(0, 5000)])]);
++    expect(p.points[1]).toEqual(pt(0, 13, gate('gate:1')));
++  });
++  it("a point within 26 cm of the common one gives it its place, a held one to a pin alone; two pins stay (relief-3000 at the test size, 89)", () => {
++    const by = (e: Extra, f: Extra): string[] => two([pt(2477, -21903), pt(1420, -23570, e), pt(-1283, -23404)], [pt(1425, -23562, f), pt(4131, -23687)])[0];
++    expect(by({ held: true }, gate('gate:2'))).toEqual(['2477,-21903', '1425,-23562', '-1283,-23404']);
++    expect(by(gate('gate:3'), gate('gate:2'))).toEqual(['2477,-21903', '1420,-23570', '-1283,-23404']);
++  });
++  it('two streets that leave a point together and run on over each other share the nearer end; the span of a deck is passed over', () => {
++    expect(two([pt(0, 0), pt(10_000, 0)], [pt(0, 0), pt(5000, 20), pt(5000, 9000)])[0]).toEqual(['0,0', '5000,20', '10000,0']);
++    expect(two([pt(0, 0), pt(10_000, 0)], [pt(0, 0), pt(5000, 20)])[0]).toEqual(['0,0', '5000,20', '10000,0']);
++    expect(two([pt(0, 0), pt(10_000, 0)], [pt(0, 0), pt(5000, 200), pt(5000, 9000)])[0]).toEqual(['0,0', '10000,0']);
++    const deck = route('gate:0/out', 0, [pt(0, 0, { pin: 'deck_end', pinId: 'bridge:0' }), pt(10_000, 0, { pin: 'deck_end', pinId: 'bridge:0', pinOrdinal: 1 }), pt(20_000, 0)], { spans: [{ at: 0, bridge: 'bridge:0' }] });
++    const cross = joinMeetings([deck, route('gate:1/out', 1, [pt(5000, -5000), pt(5000, 5000), pt(15_000, 5000), pt(15_000, -5000)])]);
++    expect(cross.map(at)).toEqual([['0,0', '10000,0', '15000,0', '20000,0'], ['5000,-5000', '5000,5000', '15000,5000', '15000,0', '15000,-5000']]);
++    // A point laid before a span moves its place on.
++    const late = joinMeetings([route('gate:0/out', 0, [pt(-20_000, 0), ...deck.points], { spans: [{ at: 1, bridge: 'bridge:0' }] }), route('gate:1/out', 1, [pt(-5000, -5000), pt(-5000, 5000)])]);
++    expect(late[0].spans).toEqual([{ at: 2, bridge: 'bridge:0' }]);
++  });
++  it('committed: one junction of the kind X with four arms, both streets smoothed; at 20 degrees the arms are turned to 30', { timeout: 60_000 }, () => {
++    const lay = (y: number): { kinds: string[]; least: number; unsmoothed: number } => {
++      const { plat, k } = kernelFor(smallSite(1));
++      commitOuterRing(smallSite(1), k);
++      const p = [pt(-30_000, 0, gate('gate:0')), pt(-20_000, 3000), pt(-10_000, 0), pt(20_000, 0, { pin: 'frame' })];
++      const q = [pt(-5000, -y, gate('gate:1')), pt(15_000, y), pt(17_500, y + 6000), pt(17_500, y + 12_000, { pin: 'frame' })];
++      const r = commitRoutes([route('gate:0/out', 0, p), route('gate:1/out', 1, q)], k, { tables: tableView(), rung: 'CITY', spacingCm: 2500 });
++      if (!r.ok) throw new Error(r.detail);
++      const arms = new Map<string, number[]>();
++      for (const [, es] of wayEdges(plat)) for (const [a, b] of es) for (const [u, v] of [[a, b], [b, a]] as const) arms.set(key(u), [...(arms.get(key(u)) ?? []), Math.atan2(v.y - u.y, v.x - u.x) * (180 / Math.PI)]);
++      const four = [...arms.values()].filter((x) => x.length > 2);
++      expect(four).toHaveLength(1);
++      const s = four[0].slice().sort((a, b) => a - b);
++      return { kinds: r.value.network.junctions.map((j) => j.kind).filter((x) => x !== 'gate' && x !== 'end'), least: Math.min(...s.map((x, i) => (i + 1 < s.length ? s[i + 1] : s[0] + 360) - x)), unsmoothed: r.value.report.unsmoothed };
++    };
++    const wide = lay(8000);
++    expect(wide).toMatchObject({ kinds: ['X'], unsmoothed: 0 });
++    const flat = lay(3640);
++    expect(flat.kinds).toEqual(['X']);
++    expect(flat.least).toBeGreaterThanOrEqual(29.5);
++  });
++});
++
++describe('a loop that holds a held point is cut round it (row Q324)', () => {
++  const HELD: Extra = { held: true };
++  const cut = (points: RoutePoint[], free = true): string[] | null => withoutCrossings(points, () => true, [], new Set(points), () => free)?.map((p) => key(p.at)) ?? null;
++  it('the points of the loop that may go do, and the held one stays', () => {
++    const s = [pt(0, 0, { pin: 'attach' }), pt(2500, 0), pt(5000, 0), pt(2500, -43, HELD), pt(20_000, 2500, gate('gate:0'))];
++    expect(cut(s)).toEqual(['0,0', '2500,0', '2500,-43', '20000,2500']);
++    expect(cut(s, false)).toBeNull();
++  });
++  it('a street that turns back at the held point over the one before it, or the one after it, loses that one', () => {
++    expect(cut([pt(-2500, -2500, { pin: 'attach' }), pt(0, 0), pt(30, 0, HELD), pt(-5000, 100, gate('gate:0'))])).toEqual(['-2500,-2500', '30,0', '-5000,100']);
++    expect(cut([pt(-7500, 2500, { pin: 'attach' }), pt(-5000, 0), pt(30, 0, HELD), pt(0, 0), pt(0, 5000, gate('gate:0'))])).toEqual(['-7500,2500', '-5000,0', '30,0', '0,5000']);
++    // The point it turns back over is the street's own end: no cut.
++    expect(cut([pt(0, 0, { pin: 'attach' }), pt(30, 0, HELD), pt(-5000, 100, gate('gate:0'))])).toBeNull();
++    // Pinned or not (a road that ends on another street).
++    expect(cut([pt(0, 0), pt(30, 0, HELD), pt(-5000, 100)])).toBeNull();
++  });
++});
++
++describe('the new joins round a held point keep clear (row Q324)', () => {
++  const run = (points: RoutePoint[], no: readonly [string, string]): string[] | null => withoutCrossings(points, (a, b) => !(key(a.at) === no[0] && key(b.at) === no[1]), [], new Set(points), () => true)?.map((p) => key(p.at)) ?? null;
++  it('round the held point both joins; past a neighbour that goes the one, and then the other neighbour is tried', () => {
++    const s = [pt(0, 0, { pin: 'attach' }), pt(2500, 0), pt(5000, 0), pt(2500, -43, { held: true }), pt(20_000, 2500, gate('gate:0'))];
++    expect(run(s, ['2500,0', '2500,-43'])).toBeNull();
++    const back = [pt(-2500, -2500, { pin: 'attach' }), pt(0, 0), pt(30, 0, { held: true }), pt(-5000, 100, gate('gate:0'))];
++    expect(run(back, ['-2500,-2500', '30,0'])).toBeNull();
++    expect(run(back, ['5000,0', '30,0'])).toEqual(['-2500,-2500', '30,0', '-5000,100']);
++  });
++});
++
++describe('such a street is committed (row Q324)', () => {
++  const HELD: Extra = { held: true };
++  const lay = (...routes: S4Route[]): { ok: boolean; why: string; on: Set<string> } => {
++    const { plat, k } = kernelFor(smallSite(1));
++    commitOuterRing(smallSite(1), k);
++    const r = commitRoutes(routes, k, { tables: tableView(), rung: 'CITY', spacingCm: 2500 });
++    return { ok: r.ok, why: r.ok ? '' : r.detail, on: new Set([...wayEdges(plat).values()].flat(2).map(key)) };
++  };
++  const street = (points: RoutePoint[]): S4Route => route('gate:0/in', 0, points, { part: 'inward', class: 'primary', from: { kind: 'plaza', id: 'plaza:0' }, to: { kind: 'gate', id: 'gate:0' } });
++  const s = street([pt(0, 0, { pin: 'attach', pinId: 'plaza:0' }), pt(2500, 0), pt(5000, 0), pt(2500, -43, HELD), pt(20_000, 2500, gate('gate:0'))]);
++  it('its held point on the way; with a road that ends on the point that would have to go it stays refused', { timeout: 60_000 }, () => {
++    const one = lay(s);
++    expect(one.why).toBe('');
++    expect(one.on.has('2500,-43')).toBe(true);
++    expect(one.on.has('5000,0')).toBe(false);
++    const two = lay(s, route('gate:1/in', 1, [pt(5000, 20_000, gate('gate:1')), pt(5000, 10_000), pt(5000, 0)], { part: 'inward', class: 'primary' }));
++    expect(two.why).toMatch(/branches/);
++  });
++});
++
++describe("a road's end at the map's edge (rows Q347, Q362)", () => {
++  it('rimByGround: a rim node the road would go round to reach comes after one at most twice the straight line away', () => {
++    const lattice = buildLattice(smallSite(2, undefined, LEVEL), siteCosts(smallSite(2, undefined, LEVEL)));
++    const rg = routeGraph(lattice);
++    const { points, rim, frame, spacingCm } = lattice;
++    const near = (x: number, y: number, ok: (i: number) => boolean): number => [...points.keys()].filter(ok).reduce((a, b) => (Math.hypot(points[b].x - x, points[b].y - y) < Math.hypot(points[a].x - x, points[a].y - y) ? b : a));
++    // A water 100 m wide along the x axis, from 200 m west of the middle to the east side: the road stands just south of it near the west end's far side.
++    const open = Uint8Array.from(points, (p) => (p.x > -20_000 && Math.abs(p.y) < 5000 ? 0 : 1));
++    const from = near(60_000, -5000 - spacingCm, (i) => open[i] === 1);
++    const end = near(frame.maxX, 5000, (i) => rim[i] === 1 && open[i] === 1 && points[i].y > 0);
++    const got = points[rimByGround(rg, from, end, open)];
++    expect(got.x).toBeGreaterThan(frame.maxX - 2 * spacingCm);
++    expect(got.y).toBeLessThan(0);
++    // The lost end alone dry, round the town: the wet node near by all the same.
++    expect(points[rimByGround(rg, from, end, open, (i) => i === end)]).toEqual(got);
++    // With the way open the node itself.
++    expect(rimByGround(rg, from, end, new Uint8Array(points.length).fill(1))).toBe(end);
++  });
++
++  it('toEdge: cut at a rim node with water before the frame the road goes on to the next of its nodes beside the frame that is dry, at most eight on', () => {
++    const cutOf = (wet: number, on: number, turn = 97_500, keep = WAY_SPAN_NODES): number => {
++      const pts: LatticePoint[] = [...Array.from({ length: 21 }, (_v, i) => P(97_500 - (20 - i) * 2500, 30_000)), ...Array.from({ length: on }, (_v, i) => P(turn, 30_000 + (i + 1) * 2500))];
++      const pool = [P(98_000, 25_000), P(99_500, 25_000), P(99_500, 30_000 + wet * 2500 - 1250), P(98_000, 30_000 + wet * 2500 - 1250)];
++      const lattice = { points: pts, rim: Uint8Array.from(pts, (_p, i) => (i >= 20 ? 1 : 0)), frame: { minX: 0, minY: 0, maxX: 100_000, maxY: 100_000 }, spacingCm: 2500, costs: { water: { faces: [pool] } } } as unknown as Lattice;
++      return toEdge(pts.map((_p, i) => i), lattice, keep).length;
++    };
++    expect(cutOf(0, 5)).toBe(21);
++    expect(cutOf(1, 5)).toBe(22);
++    expect(cutOf(5, 5)).toBe(26);
++    // The road ends before it is dry: where today's cut stands.
++    expect(cutOf(6, 5)).toBe(21);
++    // Dry, but three steps from the frame.
++    expect(cutOf(1, 5, 92_500)).toBe(21);
++    // The eighth node on is taken, the ninth is not. (Water 2 m wide beside a run of more than eight nodes: the cut stands where that run begins, at the 20th.)
++    expect(cutOf(7, 12)).toBe(28);
++    expect(cutOf(8, 12)).toBe(20);
++    // Straight on along its last edge it comes to the frame on dry ground, though its foot there is wet: no node more.
++    const slant = [...Array.from({ length: 21 }, (_v, i) => P(97_500 - (20 - i) * 2500, 30_000 - (20 - i) * 2500)), P(97_500, 32_500), P(97_500, 35_000)];
++    const low = { points: slant, rim: Uint8Array.from(slant, (_p, i) => (i >= 20 ? 1 : 0)), frame: { minX: 0, minY: -100_000, maxX: 100_000, maxY: 100_000 }, spacingCm: 2500, costs: { water: { faces: [[P(98_000, 25_000), P(99_500, 25_000), P(99_500, 30_400), P(98_000, 30_400)]] } } } as unknown as Lattice;
++    expect(toEdge(slant.map((_p, i) => i), low, WAY_SPAN_NODES)).toHaveLength(21);
++    // The gate's corridor stays whole.
++    expect(cutOf(1, 5, 97_500, 24)).toBe(24);
++  });
++
++  const s4Of = (bp: BaseBlueprint, seed: number): { s4: S4Output; slice: S3Slice } => {
++    const registry = createRegistry();
++    registerBase(registry);
++    const stages = registry.products.get('base')?.stages ?? [];
++    stages.forEach((s, i) => { if (!['ways', 's4'].includes(s.outputs[0]) && i > 2) stages[i] = { ...s, inputsOf: () => null }; });
++    const { model } = run(registry, { ...bp, seed } as never, { kind: 'all' }, { arenas: () => [baseArena(bp)] });
++    return { s4: model.data.get('s4' as never) as S4Output, slice: model.data.get('s3.slice' as never) as S3Slice };
++  };
++  const SMALL: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { rung: 'CITY', aspect: 1, areaHa: 30 }, walledHa: 6 };
++  const TEST: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 30, rings: { walls: 2, growth: 1.6 } };
++
++  it('small river 58: the road of gate 0 leaves by the west side and does not go round the town (1 161 m for 184)', { timeout: 60_000 }, () => {
++    const { s4 } = s4Of(SMALL, 58);
++    const r = s4.routes.find((x) => x.id === 'gate:0/out');
++    const p = r?.points.map((x) => x.at) ?? [];
++    let l = 0;
++    for (let i = 0; i + 1 < p.length; i += 1) l += Math.hypot(p[i + 1].x - p[i].x, p[i + 1].y - p[i].y);
++    expect(p[p.length - 1].x).toBe(-27_386);
++    expect(l).toBeLessThan(2 * Math.hypot(p[p.length - 1].x - p[0].x, p[p.length - 1].y - p[0].y));
++  });
++  it.each([['river at the test size', TEST, 30, 'gate:2/out'], ['river CITY', RIVER_BLUEPRINT, 21, 'gate:4/out']] as const)('%s %s %i: the road of %s ends on the frame', { timeout: 60_000 }, (_n, bp, seed, id) => {
++    const { s4, slice } = s4Of(bp, seed);
++    const e = s4.routes.find((x) => x.id === id)?.points.at(-1)?.at ?? P(0, 0);
++    const f = slice.lattice.frame;
++    expect([e.x - f.minX, f.maxX - e.x, e.y - f.minY, f.maxY - e.y]).toContain(0);
++  });
++});
+diff --git a/plat/packages/layout/test/backbone/outward.test.ts b/plat/packages/layout/test/backbone/outward.test.ts
+index f6e9ddb0..ba4538bd 100644
+--- a/plat/packages/layout/test/backbone/outward.test.ts
++++ b/plat/packages/layout/test/backbone/outward.test.ts
+@@ -420,7 +420,7 @@ describe('a road that has come to the map edge leaves the map there (c-03 S7, LI
+ 
+   /** A course on a made lattice (frame 1 000 m square, step 25 m): its points, the indices of its rim nodes, and what `toEdge` leaves of it. */
+   const cutOf = (points: LatticePoint[], rims: (i: number) => boolean, keep = WAY_SPAN_NODES): number => {
+-    const lattice = { points, rim: Uint8Array.from(points, (_p, i) => (rims(i) ? 1 : 0)), frame: { minX: 0, minY: 0, maxX: 100_000, maxY: 100_000 }, spacingCm: STEP } as unknown as Lattice;
++    const lattice = { points, rim: Uint8Array.from(points, (_p, i) => (rims(i) ? 1 : 0)), frame: { minX: 0, minY: 0, maxX: 100_000, maxY: 100_000 }, spacingCm: STEP, costs: { water: { faces: [] } } } as unknown as Lattice;
+     const nodes = points.map((_p, i) => i);
+     const left = toEdge(nodes, lattice, keep);
+     expect(left).toEqual(nodes.slice(0, left.length));
+@@ -497,9 +497,9 @@ describe('a road that has come to the map edge leaves the map there (c-03 S7, LI
+     expect(span.after - span.before).toBeGreaterThan(1);
+     const made: S3Slice = { ...s, routes: s.routes.map((q) => (q.ordinal === g.ordinal ? { ...q, nodes: [...nodes.slice(0, at), ...own.nodes] } : q)) };
+     const course = [...nodes.slice(g.routeIndex + 1, at), ...own.nodes];
+-    // The cut alone would stand over the water.
++    // `toEdge` itself passes the wet node on the bridge (c-03 S8).
+     const cut = toEdge(course, s.lattice, WAY_SPAN_NODES);
+-    expect(points[cut[cut.length - 1]].x).toBeLessThan(X1);
++    expect(points[cut[cut.length - 1]].x).toBeGreaterThan(X1);
+     const r = routesFromSlice(made, c.value, rg);
+     const id = `gate:${String(g.ordinal)}/out`;
+     expect(r.unserved).toEqual([]);
