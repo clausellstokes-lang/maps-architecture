@@ -1,0 +1,3 @@
+--- a/plat/docs/build/M0-work.json  (item M0-b-03, the last line of its tests; NOT applied: another item's line)
+-    … and F-WORK in plat/packages/layout/test/infill/fabric/ (the layout, the kernel, the model and the tables only)"
++    … and F-WORK in plat/packages/layout/test/infill/fabric/ (the layout, the kernel, the model and the tables only); the plan-first cut's runs in plat/bench/test/plan-first/"

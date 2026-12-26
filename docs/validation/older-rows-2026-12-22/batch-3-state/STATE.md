@@ -9,3 +9,5 @@
 - Seed 40507 of derived.test.ts, red once in the stopped check 2: the head's declared red Q295 (M0-a-09 S23 is its fix), not this batch's.
 - reports.json, option-a.diff, hist-1000003.txt, yprobe.txt, check-2-seed40507.log.gz: the first round (2026-12-23). progress/: copies of this round's reports and logs.
 - To go on: workflows/lane-prompts/session-seats/children/launch-batch.md; build seat, then ONE check (opus), then the hand-back.
+
+**FINISHED 2026-12-26: check 1 PASS (reports-round-2.json); only the hand-back and the landing remain. For the landing: m0-b-03-tests.diff, a note that cures a red of the base in tools/scaffold/m0-work.test.mjs.**
