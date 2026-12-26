@@ -17,7 +17,6 @@
 | HG | session_01FE9mEuwz25npvW3HMtyd6T | `wip/child-c04s17` | M0-c-04 S17 (Q369 with Q361, Q300): roads side by side become one, every gate finds a way; trial on wip/s17-trial-base, then waits for the build's base; NEXT 24; L-1600, C-0960, notes from N-220 |
 | HH | session_01FE9mEskMTowCdM8EnHJjPK | `wip/child-a06s15` | M0-a-06 S15 (Q303, Q373), then M0-a-07 S6 (Q311, Q348): class 2, on my branch at 822fe7276; trial, own binding, build, fable check; NEXT 16 and 7; L-1640, C-0980 |
 | HI | session_01FE9mEwcTaTpfouAXSbmWCH | `wip/child-c03s8` | M0-c-03 S8 (Q301, Q308, Q324, Q347, Q362, N-s11-7): class 2, on J3 @ 1caf2109d; trial, own binding, build, fable check; NEXT 10; L-1680, C-1000 |
-| HK | session_01FE9mEtkdNT9pQ8tyR56vEz | `wip/child-named-towns-1` | batch session/named-towns-1 (shore, clear) on bd8386643 |
 | HL | session_01FE9mEweb4Q7ZpeAJxKDm2t | `wip/child-named-towns-2` | batch session/named-towns-2 (courses, decks, edges, picks) on bd8386643 |
 | HM | session_01FE9mExBccsxDawDT1x1Xvw | `wip/child-e03s6` | M0-e-03 S6 (rivers), trial first, on bd8386643 |
 | HN | session_01FE9mEwEYDEbjQkYi2cyUUs | `wip/child-c05s11` | M0-c-05 S11 (side streets) and S12 (faces no street divides, Q391), one closing check over both, on bd8386643 |
@@ -28,6 +27,7 @@
 | HT | session_01FE9mEtneuPTVMrSPULWAt5 | `wip/child-b03s14` | M0-b-03 S14 (no block longer than 160 m, pieces no cut takes, blocks without a street), trial first on wip/whole-ahead |
 | HS | session_01FE9mEwUFi1DhE5zqKdteTj | `wip/child-c04s23` | M0-c-04 S23 (walls that come close share one line; ground outside the last wall that no road reaches) |
 | HU | session_01FE9mEtRFJJBnJwNrxD4MdJ | `wip/child-a09s23` | M0-a-09 S23 with M0-a-08 S9 (the kernel's joining of shapes, its last round): draft, second reader, then built when the seat sends BOUND |
+| HV | session_01FE9mEsYGCJhRiZJ9o8yPx6 | `wip/child-c04s8` | M0-c-04 S8 (main roads along the map's edge, Q392; what is left of the last stage: Q302, Q375, Q381, Q384, Q394, Q135): trial, text, second reader, then built when the seat sends BOUND with the tree that holds S17 and S23 |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 

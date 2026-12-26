@@ -22,6 +22,10 @@ The list the managing seat works off when the integration tree (`wip/wall-joined
 
 Roots and goldens are written once, on the last tree. `ENGINE_VERSION` rises once.
 
+**The merge with the working line, tried on paper on 2026-12-26 (`git merge-tree`, eb6b5101b with 847523fdf):** nine files conflict and none of them is source: docs/ARCHITECTURE-FULL.md (made anew by `tools/bundle_architecture.py`), CLEAN-ROOM.md and choices.md (both sides stay), five landed records (made anew), testkit's `denylist-allow.json` (both sides, one by one). The working line is merged into the integration tree once M0-a-05 S22 stands on it, so that the last trees are tested with the kernel they land with.
+
+**Owed at the landing beside the table:** a choices row for the switch to drawn rings (Q293; so far only C-0770 and the row L-0994 name it; found by the batch named-towns-1).
+
 ## 3. The design's sentences
 
 `docs/validation/spec-river-towns-2026-12-23/design-sentences.json` (28), E/README.md section 6 there (the ribbon), L/README.md and P/README.md (rows, loose groups); `docs/validation/walls-at-rivers-2026-12-25/design-sentences.json` on `wip/child-river-walls` (rivers, the shared line); M0-c-04's notes N-142 (what S14 changes in §4.2 S3 (4), (6), §4.4 S5a, S5b, *Between stages*); §13.5: rounded corners compared at 0.464 ± 0.05, T share and dead ends reported at M0; §4.5 and §13.2, `M0.md` §1 (e) and three places of M0-work.json: the gate wards' bar is read inside the last wall; the town's outline is the union of the last edge and the last wall's land; no road past a wall's foot except about its gate; the near miss is read from the last crossing (M0-c-05 S10); a river is crossed by the short way, at most one and a half times its width (M0-c-02 S18); S5b, lines 6843 and 6847: a later main road runs to the frame "or, where it has no way there of its own or would run side by side with a standing main road, to a junction on that road". Laid with `tools/session/apply_fragments.py`, then `tools/bundle_architecture.py`.

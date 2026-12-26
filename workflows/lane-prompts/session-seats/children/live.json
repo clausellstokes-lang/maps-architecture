@@ -1073,7 +1073,8 @@
    "again": "launches/hk.md; docs/validation/named-towns-2026-12-26/",
    "class": 3,
    "plain": "recorded towns of the first wall, batch 1",
-   "launch": "workflows/lane-prompts/session-seats/children/launches/hk.md"
+   "launch": "workflows/lane-prompts/session-seats/children/launches/hk.md",
+   "state": "done 05:25Z: batch session/named-towns-1 PASS @ 768b6c539 (pinned wip/child-named-towns-1-done); joined by the managing seat; may be archived"
   },
   {
    "letter": "HL",
@@ -1103,7 +1104,7 @@
    ],
    "base": "bd8386643 (wip/wall-joined-3)",
    "ids": "NEXT 8; L-1800, C-1060 on",
-   "again": "M0-e-03 S6, six lines, bound (d5a118fe2 and later on its branch); LINE 5 changed at 05:22Z: a body whose mouth is lost is left out whole; build started again then; NEXT 8",
+   "again": "M0-e-03 S6, six lines, bound and building since 05:31Z (901c1e2d6 on its branch): a body cut into parts is kept only where its last own water ends at another water or at the map's edge (41 of 47); NEXT 8",
    "class": 2,
    "plain": "what is left of the rivers",
    "launch": "workflows/lane-prompts/session-seats/children/launches/hm.md"
@@ -1243,6 +1244,23 @@
    "class": 2,
    "plain": "the last repairs of how the core joins shapes, written first and read by a second reader",
    "launch": "workflows/lane-prompts/session-seats/children/launches/hu.md"
+  },
+  {
+   "letter": "HV",
+   "session": "session_01FE9mEsYGCJhRiZJ9o8yPx6",
+   "branch": "wip/child-c04s8",
+   "created": "2026-12-26T05:33Z",
+   "round": "M0-c-04 S8 (main roads along the map's edge, Q392; what is left of the last stage: Q302, Q375, Q381, Q384, Q394, Q135): trial, text, second reader, then built when the seat sends BOUND with the tree that holds S17 and S23",
+   "lanes": [
+    "build/M0-c-04-fix-s8",
+    "check/M0-c-04-close-s8"
+   ],
+   "base": "trial on 260b53dd8 with the source of M0-c-04 S17 on top",
+   "ids": "NEXT 28; L-2200, C-1260 on",
+   "again": "launches/hv.md (launch-spec.md); folder docs/validation/last-stage-2026-12-26/ on its branch",
+   "class": 1,
+   "plain": "main roads that run along the edge of the map, and what is left of the last ring of growth",
+   "launch": "workflows/lane-prompts/session-seats/children/launches/hv.md"
   }
  ],
  "runs": [
