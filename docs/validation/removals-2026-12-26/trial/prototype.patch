@@ -1,0 +1,1473 @@
+diff --git a/plat/packages/kernel/src/invariants/batch.ts b/plat/packages/kernel/src/invariants/batch.ts
+index e29865f0..56ef17bf 100644
+--- a/plat/packages/kernel/src/invariants/batch.ts
++++ b/plat/packages/kernel/src/invariants/batch.ts
+@@ -373,9 +373,14 @@ function nesting(p: Plat, T: BatchTouched): InvariantResult {
+ }
+ 
+ /**
+- * The placement bound: each vertex the batch placed, re-seated or slid (the context's `placed`, the record's `moved`
+- * and the finer vertices on a run a moved vertex lies on) that lies on a coarser edge stands within 0.71 cm of that
+- * edge's route at the edge's own level — the segment between the run's two nearest vertices of that level around it.
++ * The placement bound. Within 0.71 cm of its route: each vertex the batch placed, re-seated or slid (the context's
++ * `placed`, the record's `moved`) and each finer vertex on a run a moved vertex ENDS — that run's route moved, so what
++ * stands on it was seated again; a moved vertex that stands inside a run leaves the run's route, and the others on it, as
++ * they were. Within 1.42 cm: each vertex split restoration made finer in this batch (§2.2 rule 3 (c): the record's
++ * `demoted` vertices that stand on a coarser edge) and that the batch did not seat — two roundings, the point's own and
++ * its route's. The route is read at the edge's own level: the segment between the run's two nearest vertices of that
++ * level around it. What an earlier batch restored or placed is no subject: later changes of its route may leave it
++ * farther off (§3.6).
+  */
+ function placementBound(p: Plat, r: CommitRecord, ctx: BatchContext): InvariantResult {
+   const m = new Meter();
+@@ -385,20 +390,20 @@ function placementBound(p: Plat, r: CommitRecord, ctx: BatchContext): InvariantR
+     const X = p.vertices.x;
+     const Y = p.vertices.y;
+     let subjects = 0;
+-    // The placed and moved vertices, and every finer vertex on a run a moved vertex ends or lies on: a move re-places
+-    // the route of each run through a moved vertex, so the finer vertices standing on it are re-checked (§3.6).
+     const along: VertexId[] = [];
+     for (const v of r.moved) {
+       if (!isVertexLive(p, v)) continue;
+       for (const h of outgoing(p, v)) {
+         const run = routeRun(p, h);
++        if (L[v] > run.level) continue; // v stands inside the run: its route did not move
+         for (const g of run.halfEdges) {
+           const w = H.origin[g];
+           if (L[w] > run.level) along.push(w);
+         }
+       }
+     }
+-    for (const v of [...new Set([...(ctx.placed ?? []), ...r.moved, ...along])]) {
++    const seated = new Set([...(ctx.placed ?? []), ...r.moved, ...along]);
++    for (const v of new Set([...seated, ...r.demoted.vertices])) {
+       if (!isVertexLive(p, v)) continue;
+       const coarser = outgoing(p, v).filter((h) => H.level[h >> 1] < L[v]);
+       if (coarser.length === 0) continue;
+@@ -417,8 +422,8 @@ function placementBound(p: Plat, r: CommitRecord, ctx: BatchContext): InvariantR
+         out.push(`the vertex ${at(p, v)} lies on no L${run.level} route between two vertices of that level`);
+         continue;
+       }
+-      if (compareDist2(X[v], Y[v], X[a], Y[a], X[b], Y[b], PLACEMENT_NUM, PLACEMENT_DEN) > 0) {
+-        out.push(`the vertex ${at(p, v)} stands more than 0.71 cm from its L${run.level} route ${at(p, a)}–${at(p, b)}`);
++      if (compareDist2(X[v], Y[v], X[a], Y[a], X[b], Y[b], (seated.has(v) ? 1 : 4) * PLACEMENT_NUM, PLACEMENT_DEN) > 0) {
++        out.push(`the ${seated.has(v) ? '' : 'restored '}vertex ${at(p, v)} stands more than ${seated.has(v) ? '0.71' : '1.42'} cm from its L${run.level} route ${at(p, a)}–${at(p, b)}`);
+       }
+     }
+     return subjects;
+diff --git a/plat/packages/kernel/src/tx/relevel.ts b/plat/packages/kernel/src/tx/relevel.ts
+index 432e775f..37bc8a46 100644
+--- a/plat/packages/kernel/src/tx/relevel.ts
++++ b/plat/packages/kernel/src/tx/relevel.ts
+@@ -192,7 +192,7 @@ function lowestHalf(p: Plat, cycle: readonly HalfEdgeId[]): HalfEdgeId {
+ }
+ 
+ /** The far end of h in the level-l view: along its run, past every vertex finer than l, to the first of level l or coarser. */
+-function viewEnd(p: Plat, h: HalfEdgeId, l: number): VertexId {
++export function viewEnd(p: Plat, h: HalfEdgeId, l: number): VertexId {
+   const T = p.halfEdges;
+   let g = h;
+   for (let guard = 0; ; guard++) {
+@@ -225,7 +225,7 @@ function onRun(p: Plat, v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId): boolean {
+ }
+ 
+ /** Is v within `times` hot pixels of the segment a–b, its projection on it? Exact: integer orientation and dot products. */
+-function nearSegment(p: Plat, v: VertexId, a: VertexId, b: VertexId, times: 1 | 2 = 1): boolean {
++export function nearSegment(p: Plat, v: VertexId, a: VertexId, b: VertexId, times: 1 | 2 = 1): boolean {
+   const X = p.vertices.x;
+   const Y = p.vertices.y;
+   if (a === b) return false;
+diff --git a/plat/packages/kernel/src/tx/seats.ts b/plat/packages/kernel/src/tx/seats.ts
+new file mode 100644
+index 00000000..79d96f98
+--- /dev/null
++++ b/plat/packages/kernel/src/tx/seats.ts
+@@ -0,0 +1,696 @@
++// §3.10's clearance row at the commit, and what a removal does with a stranger the row finds (§3.6; M0-a-06 round S15).
++//
++// A removal straightens an edge by up to two hot pixels, or takes away the chain that alone joined a vertex to an edge
++// beside it. A vertex of ANOTHER level can then stand within `minEdge` of that edge. The coarser of the two stays as it
++// is — a level's content never depends on whether a finer one is there (§3.3) — and the finer one goes where §3.6 would
++// have laid it beside the coarser: a finer vertex onto the edge's end, where its foot lies within `attractCm` of one,
++// else onto the edge at a placement point of its foot (step 2); a finer edge through the coarser vertex (step 3). Two of
++// one level: the row refuses, as it does for any batch.
++//
++// Q303's half: a vertex that split restoration makes finer can be left more than two hot pixels off its route by the
++// neighbours that leave with it; it is seated again on it.
++//
++// `seatFiner` runs once, at the commit, when every op has been applied and before the expectations and rows are read, so it
++// reads what the ops left and not their order. To seat: make a vertex where the seat is on the edge (`applySplitPlan`), lay
++// a short edge between the vertex that goes and the one that stays, walk again the faces this divides (`rewalk`), finest
++// level first, and draw the short edge together to a point (`fuse`). A seat is planned whole before it is written: nothing
++// lies between the two, and nothing it moves comes within `minEdge` of anything else. The finer vertices on the edges it
++// moves are seated on them again after it (`follow`), or the seat is undone.
++import {
++  addRoleRow,
++  compareVertices,
++  dest,
++  faceHoles,
++  faceKey,
++  faceWalk,
++  freeEdgePair,
++  freeFace,
++  freeVertex,
++  idOf,
++  isFaceLive,
++  isHalfEdgeLive,
++  isVertexLive,
++  outgoing,
++  removeRoleRow,
++  roleIdOf,
++  roleInfo,
++  rowsOn,
++  setFaceHoles,
++  VERTEX_PINNED,
++  VERTEX_SPLIT,
++  type FaceId,
++  type HalfEdgeId,
++  type Plat,
++  type VertexId,
++} from '../arena/index.js';
++import { homeOf, indexAdd, indexChange, indexDelete, ITEM_EDGE, ITEM_FACE, ITEM_VERTEX, query, routeHandlePair, routeRun, type ItemRef } from '../index/index.js';
++import { opSave, rollback } from '../faces/common.js';
++import { addWarning, applySplitPlan, chainJournal, INSERT_PLACEMENT_CANDIDATES, rewalk, type InsertTx } from '../insert/index.js';
++import { HOT_PIXEL_SQ, nearestLatticePoint, placementCandidates } from '../insert/placement.js';
++import { linkEdge } from '../insert/snapRound.js';
++import { WALK_REACH_CM } from '../insert/rewalk.js';
++import { carriesRow, footOnSegment } from '../insert/splitThrough.js';
++import { segmentCloserThan, segmentsMeet } from '../num/exact.js';
++import { err, LATTICE, orient2d } from '../num/index.js';
++import type { Cm, Level } from '../types/index.js';
++import { setFacesOuter, setHalfEdgesNext, setHalfEdgesOrigin, setHalfEdgesPrev, setVerticesFlags, setVerticesOut, setVerticesX, setVerticesY } from '../arena/write.js';
++import { nearSegment, recordLeftOf, viewEnd } from './relevel.js';
++import { chargeTx, check, noteRow, type OpenTx } from './state.js';
++
++const LV: readonly Level[] = [0, 1, 2, 3, 4];
++const MIN = LATTICE.minEdgeCm;
++const ATTRACT = LATTICE.attractCm;
++/** §3.6's bound on how far an incoming vertex moves: √2 · `attractCm`, squared. */
++const REACH_SQ = 2 * ATTRACT * ATTRACT;
++
++/** One breach of the clearance row: the vertex, and the edge it stands within `minEdge` of, by the half-edge the row's text names it by. */
++export interface Breach {
++  readonly v: VertexId;
++  readonly h: HalfEdgeId;
++  /** Found from the vertex (the vertex was touched), or from the edge. */
++  readonly from: 'vertex' | 'edge';
++}
++
++const ringOf = (p: Plat, v: VertexId): Set<VertexId> => new Set(outgoing(p, v).map((h) => p.halfEdges.origin[h ^ 1]));
++
++/**
++ * The breaches among what the batch's removals and moves touched: a removal ends one-rings — a vertex beside an edge it
++ * was joined to through a deleted edge is no longer exempt — and a dissolution straightens a run by up to two hot pixels,
++ * so every vertex they touched stands at least `minEdge` from every edge outside its one-ring, and every edge they changed
++ * from every vertex outside its ends' one-rings (C-0185 (4)). The insertion keeps the row for what it writes (M0-a-05).
++ */
++export function clearanceBreaches(t: OpenTx): Breach[] {
++  const p = t.plat;
++  const X = p.vertices.x;
++  const Y = p.vertices.y;
++  const O = p.halfEdges.origin;
++  const out: Breach[] = [];
++  const vs = [...new Set([...t.log.vertices, ...t.log.demotedVertices])].filter((v) => isVertexLive(p, v));
++  for (const v of vs) {
++    const nv = ringOf(p, v);
++    const box = { minX: X[v] - MIN, minY: Y[v] - MIN, maxX: X[v] + MIN, maxY: Y[v] + MIN };
++    for (const h of query(p, t.key, 4, box, { edges: true }).edges) {
++      const a = O[h];
++      const b = O[h ^ 1];
++      if (a === v || b === v || nv.has(a) || nv.has(b)) continue;
++      if (segmentCloserThan(X[v], Y[v], X[a], Y[a], X[b], Y[b], MIN)) out.push({ v, h, from: 'vertex' });
++    }
++  }
++  for (const e of [...new Set(t.log.pairs)]) {
++    if (!isHalfEdgeLive(p, 2 * e)) continue;
++    const a = O[2 * e];
++    const b = O[2 * e + 1];
++    const na = ringOf(p, a);
++    const nb = ringOf(p, b);
++    const box = { minX: Math.min(X[a], X[b]) - MIN, minY: Math.min(Y[a], Y[b]) - MIN, maxX: Math.max(X[a], X[b]) + MIN, maxY: Math.max(Y[a], Y[b]) + MIN };
++    for (const v of query(p, t.key, 4, box, { vertices: true }).vertices) {
++      if (v === a || v === b || na.has(v) || nb.has(v)) continue;
++      if (segmentCloserThan(X[v], Y[v], X[a], Y[a], X[b], Y[b], MIN)) out.push({ v, h: 2 * e, from: 'edge' });
++    }
++  }
++  return out;
++}
++
++// ---- what a level sees ------------------------------------------------------------------------------------------------
++//
++// A seat of a level-l vertex or edge is chosen in the level-l view: what is finer decides nothing of where it goes, so a
++// level's content is the same whether or not a finer one is there (§3.3). Only then is the arena as it stands asked
++// whether the seat can be written.
++
++/** The far ends of v's edges in the level-l view. */
++const around = (p: Plat, v: VertexId, l: Level): Set<VertexId> => new Set(outgoing(p, v).filter((h) => p.halfEdges.level[h >> 1] <= l).map((h) => viewEnd(p, h, l)));
++
++/** A breach in a level's view: the vertex, and the piece of a route it stands within `minEdge` of, by the half-edge leaving `a` toward `b`. */
++interface ViewBreach {
++  readonly v: VertexId;
++  readonly h: HalfEdgeId;
++  readonly a: VertexId;
++  readonly b: VertexId;
++}
++
++/**
++ * The breaches of the level-l view whose finer party is of level l, among what the batch touched: a vertex restored to a
++ * finer level straightens its route in the view although its edges stay as they are. By the vertex's lattice position (y,
++ * then x), then the piece's ends'.
++ */
++function viewBreaches(t: OpenTx, l: Level): ViewBreach[] {
++  const p = t.plat;
++  const { x: X, y: Y, level: L } = p.vertices;
++  const O = p.halfEdges.origin;
++  const found = new Map<string, ViewBreach>();
++  const ask = (v: VertexId, h: HalfEdgeId): void => {
++    const [a, b] = [O[h], viewEnd(p, h, l)];
++    if (Math.max(L[v], p.halfEdges.level[h >> 1]) !== l || L[v] === p.halfEdges.level[h >> 1] || v === a || v === b) return;
++    if (!segmentCloserThan(X[v], Y[v], X[a], Y[a], X[b], Y[b], MIN)) return;
++    const nv = around(p, v, l);
++    if (nv.has(a) || nv.has(b)) return;
++    found.set(`${v}:${Math.min(a, b)}:${Math.max(a, b)}`, compareVertices(p, a, b) <= 0 ? { v, h, a, b } : { v, h: back(p, h, l), a: b, b: a });
++  };
++  const vs = [...new Set([...t.log.vertices, ...t.log.demotedVertices])].filter((v) => isVertexLive(p, v));
++  const hs = new Set<HalfEdgeId>();
++  const piece = (h: HalfEdgeId): void => {
++    if (p.halfEdges.level[h >> 1] <= l) hs.add(back(p, h ^ 1, l));
++  };
++  for (const e of t.log.pairs) if (isHalfEdgeLive(p, 2 * e)) piece(2 * e);
++  for (const v of vs) {
++    for (const h of outgoing(p, v)) if (L[v] > l) piece(h);
++    if (L[v] > l) continue;
++    for (const h of query(p, t.key, l, { minX: X[v] - MIN, minY: Y[v] - MIN, maxX: X[v] + MIN, maxY: Y[v] + MIN }, { edges: true }).edges) ask(v, h);
++  }
++  for (const h of hs) {
++    const [a, b] = [O[h], viewEnd(p, h, l)];
++    const box = { minX: Math.min(X[a], X[b]) - MIN, minY: Math.min(Y[a], Y[b]) - MIN, maxX: Math.max(X[a], X[b]) + MIN, maxY: Math.max(Y[a], Y[b]) + MIN };
++    for (const v of query(p, t.key, l, box, { vertices: true }).vertices) ask(v, h);
++  }
++  return [...found.values()].sort((x, y) => compareVertices(p, x.v, y.v) || compareVertices(p, x.a, y.a) || compareVertices(p, x.b, y.b));
++}
++
++/** The half-edge after h along its level-l piece: h's far end stands inside the piece, on two edges of the view. */
++function onward(p: Plat, h: HalfEdgeId, l: Level): HalfEdgeId {
++  const on = outgoing(p, dest(p, h)).find((k) => k !== (h ^ 1) && p.halfEdges.level[k >> 1] <= l);
++  check(on !== undefined, 'a vertex inside a piece of a route has two edges of the view');
++  return on;
++}
++
++/** The half-edge that leaves the far end of h's level-l piece toward h's origin. */
++function back(p: Plat, h: HalfEdgeId, l: Level): HalfEdgeId {
++  const end = viewEnd(p, h, l);
++  let g = h;
++  while (dest(p, g) !== end) g = onward(p, g, l);
++  return g ^ 1;
++}
++
++// ---- where a stranger goes ----------------------------------------------------------------------------------------------
++
++/** A planned seat: `gone` goes to the vertex `keep`, or (`split`) to a new vertex at (x, y) on the edge of `split`. */
++interface Seat {
++  readonly gone: VertexId | null;
++  readonly keep: VertexId | null;
++  readonly split: HalfEdgeId;
++  /** Where the new vertex is made on `split`. */
++  readonly x: number;
++  readonly y: number;
++}
++
++/** The squared distance of two points, exact on lattice points. */
++const dist2 = (ax: number, ay: number, bx: number, by: number): number => (ax - bx) * (ax - bx) + (ay - by) * (ay - by);
++
++/** Does v stand inside a run coarser than itself (a Steiner vertex)? Then it is that run's, and stays on it. */
++const inCoarserRun = (p: Plat, v: VertexId): boolean => outgoing(p, v).some((h) => p.halfEdges.level[h >> 1] < p.vertices.level[v]);
++
++/**
++ * May the edges to the vertices `to` leave the point `from` for (x, y), read in the level-l view? Yes where (1) every new
++ * edge spans `minEdge`; (2) no vertex lies in a triangle an edge sweeps and nothing crosses the way `from` – (x, y), so the
++ * arrangement keeps its order; (3) every new edge and the point itself keep `minEdge` from every vertex and edge outside
++ * their one-rings as they will be (`ring`: the point's). `skip`: the vertices that move or meet at (x, y); a – b: the edge
++ * the seat is on.
++ */
++function fits(t: OpenTx, l: Level, from: { x: number; y: number }, to: ReadonlySet<VertexId>, x: number, y: number, ring: ReadonlySet<VertexId>, skip: ReadonlySet<VertexId>, a: VertexId, b: VertexId): boolean {
++  const p = t.plat;
++  const { x: X, y: Y } = p.vertices;
++  const O = p.halfEdges.origin;
++  let [minX, minY, maxX, maxY] = [Math.min(from.x, x), Math.min(from.y, y), Math.max(from.x, x), Math.max(from.y, y)];
++  for (const u of to) {
++    if (dist2(X[u], Y[u], x, y) < MIN * MIN) return false;
++    [minX, minY, maxX, maxY] = [Math.min(minX, X[u]), Math.min(minY, Y[u]), Math.max(maxX, X[u]), Math.max(maxY, Y[u])];
++  }
++  const near = query(p, t.key, l, { minX: minX - MIN, minY: minY - MIN, maxX: maxX + MIN, maxY: maxY + MIN }, { vertices: true, edges: true });
++  const inside = (w: VertexId, u: VertexId): boolean => {
++    const s1 = orient2d(from.x, from.y, x, y, X[w], Y[w]);
++    const s2 = orient2d(x, y, X[u], Y[u], X[w], Y[w]);
++    const s3 = orient2d(X[u], Y[u], from.x, from.y, X[w], Y[w]);
++    return (s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0);
++  };
++  for (const w of near.vertices) {
++    if (skip.has(w)) continue;
++    for (const u of to) {
++      if (w === u) continue;
++      if (inside(w, u)) return false;
++      if (!ring.has(w) && !around(p, u, l).has(w) && segmentCloserThan(X[w], Y[w], x, y, X[u], Y[u], MIN)) return false;
++    }
++  }
++  for (const h of near.edges) {
++    const [c, d] = [O[h], viewEnd(p, h, l)];
++    if ((c === a && d === b) || (c === b && d === a) || skip.has(c) || skip.has(d)) continue;
++    if (segmentsMeet(from.x, from.y, x, y, X[c], Y[c], X[d], Y[d])) return false;
++    if (!ring.has(c) && !ring.has(d) && segmentCloserThan(x, y, X[c], Y[c], X[d], Y[d], MIN)) return false;
++  }
++  return true;
++}
++
++/** Do the two parts of the edge a – b, split at (x, y), span `minEdge` and keep clear of every vertex the whole edge kept clear of (level-l view)? */
++function splits(t: OpenTx, l: Level, a: VertexId, b: VertexId, x: number, y: number, ring: ReadonlySet<VertexId>): boolean {
++  const p = t.plat;
++  const { x: X, y: Y } = p.vertices;
++  if ([a, b].some((u) => dist2(X[u], Y[u], x, y) < MIN * MIN)) return false;
++  const box = { minX: Math.min(X[a], X[b]) - MIN, minY: Math.min(Y[a], Y[b]) - MIN, maxX: Math.max(X[a], X[b]) + MIN, maxY: Math.max(Y[a], Y[b]) + MIN };
++  return !query(p, t.key, l, box, { vertices: true }).vertices.some((w) => !ring.has(w) && !segmentCloserThan(X[w], Y[w], X[a], Y[a], X[b], Y[b], MIN)
++    && [a, b].some((u) => !around(p, u, l).has(w) && segmentCloserThan(X[w], Y[w], X[u], Y[u], x, y, MIN)));
++}
++
++/** The half-edge at v of level l or coarser whose left holds the direction (dx, dy): the first clockwise from it; −1 where v has none. */
++function towards(p: Plat, v: VertexId, dx: number, dy: number, l: number): HalfEdgeId {
++  const { x: X, y: Y } = p.vertices;
++  // Clockwise from (dx, dy): the half turn on its right first, each half in turn by the sign of the cross product.
++  const half = (x: number, y: number): number => {
++    const c = orient2d(0, 0, dx, dy, x, y);
++    return c < 0 || (c === 0 && dx * x + dy * y > 0) ? 0 : 1;
++  };
++  let best = -1;
++  let [bx, by] = [0, 0];
++  for (const h of outgoing(p, v)) {
++    if (p.halfEdges.level[h >> 1] > l) continue;
++    const [x, y] = [X[dest(p, h)] - X[v], Y[dest(p, h)] - Y[v]];
++    if (best === -1 || half(x, y) < half(bx, by) || (half(x, y) === half(bx, by) && orient2d(0, 0, bx, by, x, y) > 0)) [best, bx, by] = [h, x, y];
++  }
++  return best;
++}
++
++/** The placement rule's points for `foot` on the route a – b that pass its test (i), each charged; ends when the batch's work limit does. */
++function* pointsOn(t: OpenTx, foot: { x: number; y: number }, a: VertexId, b: VertexId): Generator<{ x: number; y: number }> {
++  const { x: X, y: Y } = t.plat.vertices;
++  const l2 = dist2(X[a], Y[a], X[b], Y[b]);
++  for (const c of placementCandidates(foot, { a: { x: X[a], y: Y[a] }, b: { x: X[b], y: Y[b] } }, ATTRACT)) {
++    if (!chargeTx(t, INSERT_PLACEMENT_CANDIDATES, 1)) return;
++    const o = orient2d(X[a], Y[a], X[b], Y[b], c.x, c.y);
++    if (o * o <= HOT_PIXEL_SQ * l2) yield { x: c.x, y: c.y };
++  }
++}
++
++/** Do two sets of half-edges carry one edge role's key both (rows of level l or coarser)? A chain never meets itself through a seat. */
++function shareKey(p: Plat, a: readonly HalfEdgeId[], b: readonly HalfEdgeId[], l: Level): boolean {
++  const R = p.roles;
++  const keys = (hs: readonly HalfEdgeId[]): Set<string> => new Set(hs.flatMap((h) => rowsOn(p, 'edge', h).filter((r) => R.level[r] <= l).map((r) => `${R.kind[r]}/${R.entity[r]}/${R.ordinal[r]}`)));
++  const kb = keys(b);
++  return [...keys(a)].some((k) => kb.has(k));
++}
++
++/** The seat of the vertex `gone` onto the standing vertex `keep`, an end of the edge a – b or the vertex beside it: null where it does not fit in the level-l view, `blocked` where only what is finer is in its way. */
++function ontoVertex(t: OpenTx, l: Level, gone: VertexId, keep: VertexId, a: VertexId, b: VertexId): Seat | 'blocked' | null {
++  const p = t.plat;
++  const { x: X, y: Y, level: L } = p.vertices;
++  if (L[gone] < t.level || L[keep] > L[gone] || inCoarserRun(p, gone) || dist2(X[gone], Y[gone], X[keep], Y[keep]) > REACH_SQ) return null;
++  const at = (m: Level): boolean => {
++    const to = around(p, gone, m);
++    const on = around(p, keep, m);
++    if ([...to].some((u) => u === keep || on.has(u)) || shareKey(p, outgoing(p, gone), outgoing(p, keep), m)) return false;
++    return fits(t, m, { x: X[gone], y: Y[gone] }, to, X[keep], Y[keep], new Set([...to, ...on, keep, gone]), new Set([gone, keep]), a, b);
++  };
++  if (!at(l)) return null;
++  if (!at(4)) return 'blocked';
++  return { gone, keep, split: -1, x: X[keep], y: Y[keep] };
++}
++
++/** The sub-edge of the piece from h to b that the point (x, y), its foot on it, falls on, by the half-edge toward b. */
++function subEdge(p: Plat, h: HalfEdgeId, a: VertexId, b: VertexId, l: Level, x: number, y: number): HalfEdgeId {
++  const { x: X, y: Y } = p.vertices;
++  const [dx, dy] = [X[b] - X[a], Y[b] - Y[a]];
++  const s = (x - X[a]) * dx + (y - Y[a]) * dy;
++  let g = h;
++  while (dest(p, g) !== b && (X[dest(p, g)] - X[a]) * dx + (Y[dest(p, g)] - Y[a]) * dy <= s) {
++    g = onward(p, g, l);
++  }
++  return g;
++}
++
++/** The first seat §3.6 gives a breach of the level-l view: null where none fits in that view, `blocked` where only what is finer is in its way. Reads only. */
++function seatOf(t: OpenTx, { v, h, a, b }: ViewBreach, l: Level): Seat | 'blocked' | null {
++  const p = t.plat;
++  const { x: X, y: Y, level: L } = p.vertices;
++  const O = p.halfEdges.origin;
++  const finerEdge = L[v] < p.halfEdges.level[h >> 1];
++  if (l < t.level) return null;
++  const foot = footOnSegment(X[a], Y[a], X[b], Y[b], X[v], Y[v]);
++  const [da, db] = [dist2(X[a], Y[a], foot.x, foot.y), dist2(X[b], Y[b], foot.x, foot.y)];
++  const end = da <= db ? a : b; // a is the lower of the two
++  const byEnd = Math.min(da, db) <= ATTRACT * ATTRACT;
++  if (finerEdge) {
++    // A finer edge beside a coarser vertex: its end onto the vertex where the vertex's foot lies by that end, else the
++    // edge itself through the vertex.
++    if (byEnd) return ontoVertex(t, l, end, v, a, b);
++    const at = nearestLatticePoint(foot.x, foot.y);
++    if (at.x === X[v] && at.y === Y[v]) return null;
++    const g = subEdge(p, h, a, b, l, at.x, at.y);
++    const through = (m: Level, c: VertexId, d: VertexId): boolean => {
++      const on = around(p, v, m);
++      return !on.has(c) && !on.has(d) && !shareKey(p, [g], outgoing(p, v), m) && fits(t, m, at, new Set([c, d]), X[v], Y[v], new Set([...on, v, c, d]), new Set([v]), c, d);
++    };
++    if (!through(l, a, b)) return null;
++    if (!through(4, O[g], dest(p, g))) return 'blocked';
++    return { gone: null, keep: v, split: g, x: at.x, y: at.y };
++  }
++  if (inCoarserRun(p, v)) return null;
++  if (byEnd) {
++    const s = ontoVertex(t, l, v, end, a, b);
++    if (s !== null) return s;
++  }
++  // The placement rule's points on the edge's own-level route (§3.6 (i)), (ii) and (iii) read on what the seat leaves.
++  const run = routeRun(p, h).halfEdges;
++  const onto = (m: Level, c: VertexId, d: VertexId, g: HalfEdgeId, q: { x: number; y: number }): boolean => {
++    const to = around(p, v, m);
++    const ring = new Set([...to, v, c, d]);
++    return !to.has(c) && !to.has(d) && !shareKey(p, outgoing(p, v), [g], m) && splits(t, m, c, d, q.x, q.y, ring) && fits(t, m, { x: X[v], y: Y[v] }, to, q.x, q.y, ring, new Set([v]), c, d);
++  };
++  for (const q of pointsOn(t, foot, O[run[0]], dest(p, run[run.length - 1]))) {
++    if (!onto(l, a, b, h, q)) continue;
++    const g = subEdge(p, h, a, b, l, q.x, q.y);
++    if (!onto(4, O[g], dest(p, g), g, q)) return 'blocked';
++    return { gone: v, keep: null, split: g, x: q.x, y: q.y };
++  }
++  return null;
++}
++
++// ---- writing a seat -------------------------------------------------------------------------------------------------------
++
++/** The transaction as the insertion's writers read it at a finer level: the same arena, journal and work count. */
++function atLevel(t: OpenTx, level: Level): InsertTx {
++  return { plat: t.plat, key: t.key, level, workLimit: t.workLimit, work: t.work, warnings: t.warnings, journal: t.journal };
++}
++
++/** Walks again, at every finer level that holds the strip, the faces a new edge pair divides: the finest first, so no record straddles its parent's parts. */
++function walkAgain(t: OpenTx, h: HalfEdgeId, n: Level, holds: readonly Level[]): boolean {
++  const p = t.plat;
++  for (const l of holds) {
++    const shell = atLevel(t, l);
++    const r = rewalk(shell, { pairs: [h >> 1] });
++    const J = chainJournal(shell).faces;
++    for (let k = 0; k <= 4; k++) {
++      t.log.faces[k].created.push(...J[k].created);
++      t.log.faces[k].changed.push(...J[k].changed);
++    }
++    if (!r.ok) {
++      check(r.code === 'E_WORK_LIMIT', `a seat's faces are walked again: ${r.detail}`);
++      return false;
++    }
++    if (l === n) continue;
++    // A part left with no edge of its level and no child is its parent's own child and keeps no record (§2.2 rule 2).
++    const F = p.faces[l];
++    for (const f of [...J[l].created, ...J[l].changed]) {
++      if (!isFaceLive(p, l, f)) continue;
++      const rings = faceWalk(p, l, f);
++      if (rings.some((ring) => ring.some((g) => p.halfEdges.level[g >> 1] === l))) continue;
++      if (l < 4 && childOf(t, (l + 1) as Level, f, rings)) continue;
++      const k = faceKey(p, l, f);
++      const at = (v: VertexId): { x: Cm; y: Cm } => ({ x: p.vertices.x[v] as Cm, y: p.vertices.y[v] as Cm });
++      t.log.removedKeys.set(`${l}:${f}`, [at(k[0]), at(k[1])]);
++      if (F.owner[f] >= 0) t.log.owners.add(idOf(p, F.owner[f]));
++      const item: ItemRef = { kind: ITEM_FACE, level: l, slot: f };
++      const homeBefore = homeOf(p, item);
++      indexDelete(p, item);
++      t.journal.changed.push({ item, homeBefore, successor: null });
++      freeFace(p, l, f);
++      t.log.faces[l].removed.push(f);
++    }
++  }
++  return true;
++}
++
++function childOf(t: OpenTx, up: Level, f: FaceId, rings: readonly (readonly HalfEdgeId[])[]): boolean {
++  const p = t.plat;
++  const xs = rings.flat().map((g) => p.vertices.x[p.halfEdges.origin[g]]);
++  const ys = rings.flat().map((g) => p.vertices.y[p.halfEdges.origin[g]]);
++  const box = { minX: Math.min(...xs) - 1, minY: Math.min(...ys) - 1, maxX: Math.max(...xs) + 1, maxY: Math.max(...ys) + 1 };
++  return query(p, t.key, up, box, { faces: true }).faces.some((c) => p.faces[up].parent[c] === f);
++}
++
++/** Draws the edge of h: gone → keep together to a point at `keep`'s place: gone's other edges and rows are keep's, gone and the pair are freed. */
++function fuse(t: OpenTx, h: HalfEdgeId, faces: readonly { readonly level: Level; readonly f: FaceId }[]): void {
++  const p = t.plat;
++  const T = p.halfEdges;
++  const R = p.roles;
++  const k = h ^ 1;
++  const gone = T.origin[h];
++  const keep = T.origin[k];
++  const others = outgoing(p, gone).filter((g) => g !== h);
++  const [before, after, before2, after2] = [T.prev[h], T.next[h], T.prev[k], T.next[k]];
++  check(after !== k && after2 !== h, 'both ends of a seat meet another edge');
++  for (const { level, f } of faces) {
++    const F = p.faces[level];
++    // A record stores a half-edge of its level's walk: the next one of that level or coarser after the pair.
++    const swap = (g: HalfEdgeId): HalfEdgeId => {
++      let x = g;
++      for (let i = 0; x >> 1 === h >> 1 || T.level[x >> 1] > level; i++) {
++        check(i <= T.origin.length, 'a rotation at a seat does not close');
++        x = T.level[x >> 1] > level ? T.next[x ^ 1] : T.next[x];
++      }
++      return x;
++    };
++    setFacesOuter(p, level, f, swap(F.outer[f]));
++    const hs = faceHoles(p, level, f);
++    if (hs.includes(h) || hs.includes(k)) setFaceHoles(p, level, f, hs.map(swap));
++  }
++  setHalfEdgesNext(p, before, after);
++  setHalfEdgesPrev(p, after, before);
++  setHalfEdgesNext(p, before2, after2);
++  setHalfEdgesPrev(p, after2, before2);
++  for (const g of others) setHalfEdgesOrigin(p, g, keep);
++  if (p.vertices.out[keep] === k) setVerticesOut(p, keep, after);
++  freeEdgePair(p, h);
++  for (const r of rowsOn(p, 'vertex', gone)) {
++    const row = [R.kind[r], R.entity[r], R.level[r] as Level, R.ordinal[r]] as const;
++    noteRow(t, row[0], row[1], row[3]);
++    removeRoleRow(p, r);
++    if (!carriesRow(p, keep, row[0], row[1], row[3])) addRoleRow(p, keep, row[0], row[1], row[2], row[3]);
++  }
++  setVerticesFlags(p, keep, p.vertices.flags[keep] | (p.vertices.flags[gone] & VERTEX_PINNED));
++  setVerticesOut(p, gone, -1);
++  freeVertex(p, gone);
++}
++
++/** Gives v the `shape` row of every entity whose chain a seat led through it, where v is a split vertex (§2.2 rule 3: the chain bends there and split nothing). */
++function markOwn(t: OpenTx, v: VertexId, moved: readonly HalfEdgeId[]): void {
++  const p = t.plat;
++  const R = p.roles;
++  if ((p.vertices.flags[v] & VERTEX_SPLIT) === 0) return;
++  const shape = roleIdOf('shape');
++  const own = new Map<number, Level>();
++  for (const h of moved) for (const r of rowsOn(p, 'edge', h)) if (!roleInfo(R.kind[r]).indexed) own.set(R.entity[r], Math.max(R.level[r], own.get(R.entity[r]) ?? 0) as Level);
++  for (const [entity, level] of own) {
++    const on = outgoing(p, v).filter((h) => rowsOn(p, 'edge', h).some((r) => R.entity[r] === entity && R.level[r] <= level));
++    if (on.length < 2 || carriesRow(p, v, shape, entity, 0)) continue;
++    addRoleRow(p, v, shape, entity, level, 0);
++    noteRow(t, shape, entity, 0);
++  }
++}
++
++interface FaceItem {
++  readonly level: Level;
++  readonly f: FaceId;
++}
++
++/**
++ * Runs `write`, which moves the vertices `moved` or draws two of `vs` together, and writes the index items it changes
++ * (§3.3 "No item changes in place"): the moved vertices, the runs of the half-edges `moving`, and at every level of `vs` or
++ * finer the face records with one of `vs` on a ring, which `write` is handed.
++ */
++function rewrite(t: OpenTx, vs: readonly VertexId[], moving: readonly HalfEdgeId[], moved: readonly VertexId[], write: (faces: readonly FaceItem[]) => void): void {
++  const p = t.plat;
++  const { x: X, y: Y, level: L } = p.vertices;
++  const xs = vs.map((v) => X[v]);
++  const ys = vs.map((v) => Y[v]);
++  const box = { minX: Math.min(...xs) - WALK_REACH_CM, minY: Math.min(...ys) - WALK_REACH_CM, maxX: Math.max(...xs) + WALK_REACH_CM, maxY: Math.max(...ys) + WALK_REACH_CM };
++  const faces: (FaceItem & { readonly item: ItemRef; readonly home: number })[] = [];
++  for (const level of LV) {
++    if (level < Math.min(...vs.map((v) => L[v]))) continue;
++    for (const f of query(p, t.key, level, box, { faces: true }).faces) {
++      if (!faceWalk(p, level, f).some((ring) => ring.some((g) => vs.includes(p.halfEdges.origin[g])))) continue;
++      const item: ItemRef = { kind: ITEM_FACE, level, slot: f };
++      faces.push({ level, f, item, home: homeOf(p, item) });
++    }
++  }
++  const runs = new Map<number, { readonly g: HalfEdgeId; readonly item: ItemRef; readonly home: number }>();
++  for (const g of moving) {
++    const item: ItemRef = { kind: ITEM_EDGE, level: p.halfEdges.level[g >> 1] as Level, slot: routeHandlePair(p, g) };
++    if (!runs.has(item.slot)) runs.set(item.slot, { g, item, home: homeOf(p, item) });
++  }
++  const homes = moved.map((v) => homeOf(p, { kind: ITEM_VERTEX, level: L[v] as Level, slot: v }));
++  write(faces);
++  const change = (item: ItemRef, homeBefore: number): void => {
++    indexChange(p, item);
++    t.journal.changed.push({ item, homeBefore, successor: item });
++  };
++  moved.forEach((v, i) => change({ kind: ITEM_VERTEX, level: L[v] as Level, slot: v }, homes[i]));
++  // A run whose lower end changed has another handle: the old items out before the new ones go in.
++  const fresh: ItemRef[] = [];
++  for (const { g, item, home } of runs.values()) {
++    const slot = routeHandlePair(p, g);
++    if (slot === item.slot) {
++      change(item, home);
++      continue;
++    }
++    indexDelete(p, item);
++    t.journal.changed.push({ item, homeBefore: home, successor: null });
++    fresh.push({ ...item, slot });
++  }
++  for (const item of fresh) indexAdd(p, item);
++  for (const { level, f, item, home } of faces) {
++    change(item, home);
++    t.log.faces[level].changed.push(f);
++    if (p.faces[level].owner[f] >= 0) t.log.owners.add(idOf(p, p.faces[level].owner[f]));
++  }
++}
++
++/** Notes what a seat changed at v for the commit's rows and record. */
++function noteSeat(t: OpenTx, v: VertexId, moved: boolean): void {
++  const p = t.plat;
++  if (moved) t.log.moved.push(v);
++  t.log.vertices.push(v);
++  for (const g of outgoing(p, v)) {
++    t.log.pairs.push(g >> 1);
++    for (const r of rowsOn(p, 'edge', g)) noteRow(t, p.roles.kind[r], p.roles.entity[r], p.roles.ordinal[r]);
++  }
++}
++
++/** Writes a planned seat for a breach of the vertex v: the vertex that stays, or −1 when the batch's work limit is now exceeded. */
++function writeSeat(t: OpenTx, s: Seat, v: VertexId): VertexId {
++  const p = t.plat;
++  const onEdge = s.split >= 0;
++  // The level of the finer of the two: the short edge's, and the coarsest whose faces it divides.
++  const finer = s.gone ?? -1;
++  const n = (finer >= 0 ? Math.min(...outgoing(p, finer).map((h) => p.halfEdges.level[h >> 1])) : p.halfEdges.level[s.split >> 1]) as Level;
++  // The levels whose record holds the strip between the two, finest first.
++  const from = s.gone ?? v;
++  const [ox, oy] = [s.x - p.vertices.x[from], s.y - p.vertices.y[from]];
++  const holds = ([4, 3, 2, 1, 0] as const).filter((l) => {
++    if (l < n) return false;
++    const g = towards(p, from, ox, oy, l);
++    return g >= 0 && recordLeftOf(t, l, g) >= 0;
++  });
++  check(holds.includes(n), `the strip beside a stranger lies in an L${n} record`);
++  // The vertex on the edge.
++  let made: VertexId = -1;
++  if (onEdge) {
++    const level = (finer >= 0 ? p.vertices.level[finer] : p.halfEdges.level[s.split >> 1]) as Level;
++    const sub = routeRun(p, s.split).halfEdges.find((g) => g >> 1 === s.split >> 1) as HalfEdgeId;
++    made = applySplitPlan(atLevel(t, level), { kind: 'new', at: { x: s.x as Cm, y: s.y as Cm }, sub, row: null, warnings: [] });
++  }
++  // The one that goes and the one that stays: a vertex seated on an edge keeps its own slot, the new one is freed.
++  const [gone, keep] = finer >= 0 ? (onEdge ? [made, finer] : [finer, s.keep as VertexId]) : [made, s.keep as VertexId];
++  addWarning(t.warnings, 'W_ATTRACTED', { x: p.vertices.x[finer >= 0 ? finer : v] as Cm, y: p.vertices.y[finer >= 0 ? finer : v] as Cm });
++  const h = linkEdge(p, gone, keep, n);
++  if (!walkAgain(t, h, n, holds)) return -1;
++  const L = p.vertices.level;
++  const moving = (finer >= 0 && onEdge ? outgoing(p, keep) : outgoing(p, gone)).filter((g) => g >> 1 !== h >> 1);
++  rewrite(t, [gone, keep], moving, finer >= 0 && onEdge ? [keep] : [], (faces) => {
++    const goneItem: ItemRef = { kind: ITEM_VERTEX, level: L[gone] as Level, slot: gone };
++    const goneHome = homeOf(p, goneItem);
++    indexDelete(p, goneItem);
++    t.journal.changed.push({ item: goneItem, homeBefore: goneHome, successor: null });
++    if (finer >= 0 && onEdge) {
++      setVerticesX(p, keep, p.vertices.x[gone]);
++      setVerticesY(p, keep, p.vertices.y[gone]);
++      setVerticesFlags(p, keep, p.vertices.flags[keep] | p.vertices.flags[gone]);
++    }
++    fuse(t, h, faces);
++  });
++  markOwn(t, keep, moving);
++  noteSeat(t, keep, finer >= 0 && onEdge);
++  return keep;
++}
++
++/**
++ * Seats the vertex v, which stands inside a coarser run, again on that run's route: at the placement rule's first point for
++ * its foot that fits in the view of v's own level, its other edges with it, and what stands on those after it (`follow`).
++ * False where there is no such point or finer content is in the way of it; the batch is then to be put back.
++ */
++function reseat(t: OpenTx, v: VertexId): boolean {
++  const p = t.plat;
++  const { x: X, y: Y } = p.vertices;
++  const l = p.vertices.level[v] as Level;
++  const [a, b] = routeEnds(p, v);
++  const finer = outgoing(p, v).filter((h) => p.halfEdges.level[h >> 1] >= l);
++  const at = (m: Level, q: { x: number; y: number }): boolean => {
++    const to = around(p, v, m);
++    return fits(t, m, { x: X[v], y: Y[v] }, to, q.x, q.y, new Set([...to, v]), new Set([v]), a, b);
++  };
++  for (const q of pointsOn(t, footOnSegment(X[a], Y[a], X[b], Y[b], X[v], Y[v]), a, b)) {
++    if (!at(l, q)) continue;
++    if (!at(4, q)) return false;
++    rewrite(t, [v], finer, [v], () => {
++      setVerticesX(p, v, q.x);
++      setVerticesY(p, v, q.y);
++    });
++    noteSeat(t, v, true);
++    return follow(t, v);
++  }
++  return false;
++}
++
++/** The two ends of the route of the coarser run v stands inside. */
++function routeEnds(p: Plat, v: VertexId): [VertexId, VertexId] {
++  const h = outgoing(p, v).find((g) => p.halfEdges.level[g >> 1] < p.vertices.level[v]);
++  check(h !== undefined, 'a vertex seated again stands inside a coarser run');
++  const run = routeRun(p, h).halfEdges;
++  return [p.halfEdges.origin[run[0]], dest(p, run[run.length - 1])];
++}
++
++/**
++ * After v moved: every finer vertex inside a run that ends at v and now stands more than 0.71 cm off its route is seated
++ * on it again (§3.6 *Re-seats*), coarsest first, then by lattice position. False where one cannot be.
++ */
++function follow(t: OpenTx, v: VertexId): boolean {
++  const p = t.plat;
++  const on = new Set<VertexId>();
++  for (const h of outgoing(p, v)) {
++    const l = p.halfEdges.level[h >> 1] as Level;
++    if (p.vertices.level[v] > l) continue;
++    const end = viewEnd(p, h, l);
++    for (let g = h; dest(p, g) !== end; g = onward(p, g, l)) on.add(dest(p, g));
++  }
++  const order = [...on].sort((a, b) => p.vertices.level[a] - p.vertices.level[b] || compareVertices(p, a, b));
++  return order.every((w) => nearSegment(p, w, ...routeEnds(p, w)) || reseat(t, w));
++}
++
++/** Runs one seat whole or not at all: `write` false puts the batch back to where it stood. Returns whether it stands. */
++function whole(t: OpenTx, write: () => boolean): boolean {
++  const save = opSave(t);
++  const moved = t.log.moved.length;
++  if (write()) return true;
++  rollback(t, save, err('E_INVARIANT', 'a seat that does not fit'));
++  t.log.moved.length = moved;
++  return false;
++}
++
++/**
++ * Seats again every vertex the batch's split restorations made finer, now of level l, that stands more than two hot pixels
++ * (1.42 cm, two roundings: its own and its route's) off its route as the batch leaves it (§3.10's placement bound, Q303).
++ * Several neighbours that leave in one batch can take the route that far from it. By lattice position (y, then x). One
++ * that cannot be seated stays where it stands, and the suite's row names it.
++ */
++function seatRestored(t: OpenTx, l: Level): void {
++  const p = t.plat;
++  const vs = [...new Set(t.log.demotedVertices)].filter((v) => isVertexLive(p, v) && p.vertices.level[v] === l && inCoarserRun(p, v));
++  for (const v of vs.sort((a, b) => compareVertices(p, a, b))) if (!nearSegment(p, v, ...routeEnds(p, v), 2)) whole(t, () => reseat(t, v));
++}
++
++/**
++ * Seats the strangers whose finer party is of level l (see the module comment), one at a time, the first breach of the
++ * level-l view first; the breaches are read again after each, so a stranger another seat has freed stays where it is. A
++ * breach without a seat is left, and not asked again; the commit's clearance row refuses the batch where the arena breaks
++ * it.
++ */
++function seatStrangers(t: OpenTx, l: Level): void {
++  const passed = new Set<string>();
++  for (;;) {
++    const breach = viewBreaches(t, l).find(({ v, a, b }) => !passed.has(`${v}:${a}:${b}`));
++    if (breach === undefined) return;
++    const s = seatOf(t, breach, l);
++    const done = s !== null && s !== 'blocked' && whole(t, () => {
++      const keep = writeSeat(t, s, breach.v);
++      return keep >= 0 && follow(t, keep);
++    });
++    if (t.work.total > t.workLimit) return;
++    if (!done) passed.add(`${breach.v}:${breach.a}:${breach.b}`);
++  }
++}
++
++/** The commit's seats for finer content a removal left out of place (see the module comment): coarsest level first, at each the restored vertices, then the strangers. A batch that removed no edge and made no vertex finer (an insertion, a warp) has none. */
++export function seatFiner(t: OpenTx): void {
++  if (t.log.edgesRemoved === 0 && t.log.demotedVertices.length === 0) return;
++  for (const l of LV) {
++    if (l < t.level) continue;
++    seatRestored(t, l);
++    if (t.work.total <= t.workLimit) seatStrangers(t, l);
++    if (t.work.total > t.workLimit) return;
++  }
++}
+diff --git a/plat/packages/kernel/src/tx/tx.ts b/plat/packages/kernel/src/tx/tx.ts
+index 9cc52688..ab64dd0e 100644
+--- a/plat/packages/kernel/src/tx/tx.ts
++++ b/plat/packages/kernel/src/tx/tx.ts
+@@ -53,16 +53,17 @@ import {
+ } from '../arena/index.js';
+ import { dmath } from '../dmath/index.js';
+ import { obb } from '../geom/index.js';
+-import { beginIndexBatch, checkIndexBatch, endIndexBatch, faceRouteRings, indexOf, isItemLive, ITEM_FACE, query } from '../index/index.js';
++import { beginIndexBatch, checkIndexBatch, endIndexBatch, faceRouteRings, indexOf, isItemLive, ITEM_FACE } from '../index/index.js';
+ import { faceArea2 } from '../index/items.js';
+ import { chainJournal } from '../insert/index.js';
+-import { comparePoints, PI, segmentCloserThan } from '../num/exact.js';
++import { comparePoints, PI } from '../num/exact.js';
+ import { err, ok, type KernelError, type KernelResult } from '../num/index.js';
+ import type { Cm, Id, LatticePoint, Level, RoleKey, StageId } from '../types/index.js';
+ import { pairsOfKey } from './chains.js';
+ import { COL_ROLES_ENTITY, COL_ROLES_KIND, COL_ROLES_LEVEL, COL_ROLES_ORDINAL } from '../arena/write.js';
+ import { beforeView, endBatch, markBatch, observeCommit, undoBatch } from './frames.js';
+ import { settleUnflagged } from './relevel.js';
++import { clearanceBreaches, seatFiner } from './seats.js';
+ import { check, emptyLog, markOpen, notBuilt, noteRow, roleKeyText, type OpenTx } from './state.js';
+ import { OP_KINDS, type ClassFloor, type CommitRecord, type DirtySet, type KernelOp, type KernelTx, type LevelDirt, type Overlay, type TxEnv, type TxResult } from './types.js';
+ 
+@@ -509,44 +510,16 @@ function levelProblems(t: OpenTx): string[] {
+   return out;
+ }
+ 
+-/**
+- * §3.10's clearance row on what this item's writers changed: a removal ends one-rings — a vertex beside an edge it was
+- * joined to through a deleted edge is no longer exempt — and a dissolution straightens a run by up to the hot pixel, so
+- * every vertex they touched stands at least `minEdge` from every edge outside its one-ring, and every edge they changed
+- * from every vertex outside its ends' one-rings (C-0185 (4)). The insertion keeps the row for what it writes (M0-a-05).
+- */
++/** §3.10's clearance row on what this item's writers changed (`clearanceBreaches`), as texts. */
+ function clearanceProblems(t: OpenTx): string[] {
+   const p = t.plat;
+-  const X = p.vertices.x;
+-  const Y = p.vertices.y;
+-  const O = p.halfEdges.origin;
+-  const r = p.lattice.minEdgeCm;
+-  const ring = (v: VertexId): Set<VertexId> => new Set(outgoing(p, v).map((h) => O[h ^ 1]));
+-  const out: string[] = [];
+-  const vs = [...new Set([...t.log.vertices, ...t.log.demotedVertices])].filter((v) => isVertexLive(p, v));
+-  for (const v of vs) {
+-    const nv = ring(v);
+-    const box = { minX: X[v] - r, minY: Y[v] - r, maxX: X[v] + r, maxY: Y[v] + r };
+-    for (const h of query(p, t.key, 4, box, { edges: true }).edges) {
+-      const a = O[h];
+-      const b = O[h ^ 1];
+-      if (a === v || b === v || nv.has(a) || nv.has(b)) continue;
+-      if (segmentCloserThan(X[v], Y[v], X[a], Y[a], X[b], Y[b], r)) out.push(`clearance: the vertex (${X[v]}, ${Y[v]}) stands within minEdge of the edge (${X[a]}, ${Y[a]})–(${X[b]}, ${Y[b]}) (§3.10)`);
+-    }
+-  }
+-  for (const e of [...new Set(t.log.pairs)]) {
+-    if (!isHalfEdgeLive(p, 2 * e)) continue;
+-    const a = O[2 * e];
+-    const b = O[2 * e + 1];
+-    const na = ring(a);
+-    const nb = ring(b);
+-    const box = { minX: Math.min(X[a], X[b]) - r, minY: Math.min(Y[a], Y[b]) - r, maxX: Math.max(X[a], X[b]) + r, maxY: Math.max(Y[a], Y[b]) + r };
+-    for (const v of query(p, t.key, 4, box, { vertices: true }).vertices) {
+-      if (v === a || v === b || na.has(v) || nb.has(v)) continue;
+-      if (segmentCloserThan(X[v], Y[v], X[a], Y[a], X[b], Y[b], r)) out.push(`clearance: the edge (${X[a]}, ${Y[a]})–(${X[b]}, ${Y[b]}) stands within minEdge of the vertex (${X[v]}, ${Y[v]}) (§3.10)`);
+-    }
+-  }
+-  return out;
++  const at = (v: VertexId): string => `(${p.vertices.x[v]}, ${p.vertices.y[v]})`;
++  return clearanceBreaches(t).map(({ v, h, from }) => {
++    const edge = `${at(p.halfEdges.origin[h])}–${at(p.halfEdges.origin[h ^ 1])}`;
++    return from === 'vertex'
++      ? `clearance: the vertex ${at(v)} stands within minEdge of the edge ${edge} (§3.10)`
++      : `clearance: the edge ${edge} stands within minEdge of the vertex ${at(v)} (§3.10)`;
++  });
+ }
+ 
+ // ---- tx(tx, fn?) ------------------------------------------------------------------------------------------------------
+@@ -651,6 +624,8 @@ function run<T>(t: OpenTx, fn: ((overlay: Overlay) => KernelResult<T>) | undefin
+   }
+   t.op = 'commit';
+   if (overWork(t)) return reject(t, 'E_WORK_LIMIT', workDetail(t, 'the batch exceeded its work limit'));
++  seatFiner(t);
++  if (overWork(t)) return reject(t, 'E_WORK_LIMIT', workDetail(t, 'the batch exceeded its work limit'));
+   settleUnflagged(t);
+   sweepVertexRows(t);
+   if (!wroteAnything(t)) {
+diff --git a/plat/packages/kernel/src/warp/warp.ts b/plat/packages/kernel/src/warp/warp.ts
+index c1dfe5ce..a335a3e5 100644
+--- a/plat/packages/kernel/src/warp/warp.ts
++++ b/plat/packages/kernel/src/warp/warp.ts
+@@ -29,6 +29,7 @@ import {
+   faceWalk,
+   isVertexLive,
+   outgoing,
++  roleInfo,
+   rowsOn,
+   VERTEX_SPLIT,
+   type HalfEdgeId,
+@@ -283,14 +284,17 @@ function projected(view: StepView, pl: Plan, held: ReadonlySet<VertexId>, s: num
+ }
+ 
+ /**
+- * Are the two edges at a vertex one run continuing through it: of one level, with a row of that level in common? Whatever
+- * else rides along on either side, begins or ends at the vertex — the reading of §2.2 rule 3 (b) (relevel.ts; Q181, Q196).
++ * Are the edges g and h, both leaving u, a run that u split: of one level, with a row of that level in common whose entity
++ * has no `shape` row of that level or coarser at u? Whatever else rides along on either side, begins or ends at u — the
++ * reading of §2.2 rule 3 (b) (relevel.ts; Q181, Q196). An entity with its `shape` row at u has u for a point of its own:
++ * its chain bends there or was drawn through it, and was not split there (Q373 (c)).
+  */
+-function sameRun(p: Plat, g: HalfEdgeId, h: HalfEdgeId): boolean {
++function splitRun(p: Plat, u: VertexId, g: HalfEdgeId, h: HalfEdgeId): boolean {
+   const m = p.halfEdges.level[g >> 1];
+   if (p.halfEdges.level[h >> 1] !== m) return false;
+   const R = p.roles;
+-  const rows = (e: HalfEdgeId): string[] => rowsOn(p, 'edge', e).filter((r) => R.level[r] === m).map((r) => `${R.kind[r]}/${R.entity[r]}/${R.ordinal[r]}`);
++  const own = new Set(rowsOn(p, 'vertex', u).filter((r) => roleInfo(R.kind[r]).name === 'shape' && R.level[r] <= m).map((r) => R.entity[r]));
++  const rows = (e: HalfEdgeId): string[] => rowsOn(p, 'edge', e).filter((r) => R.level[r] === m && !own.has(R.entity[r])).map((r) => `${R.kind[r]}/${R.entity[r]}/${R.ordinal[r]}`);
+   const other = rows(h);
+   return rows(g).some((r) => other.includes(r));
+ }
+@@ -317,7 +321,7 @@ function unflaggedBy(p: Plat, movers: ReadonlySet<VertexId>): VertexId[] {
+           if (!movers.has(u) && lv[u] === m && (F[u] & VERTEX_SPLIT) !== 0) {
+             // u splits a run of its level that continues through it along g's edge.
+             const back = g ^ 1;
+-            const splits = outgoing(p, u).some((e) => e !== back && sameRun(p, e, back));
++            const splits = outgoing(p, u).some((e) => e !== back && splitRun(p, u, e, back));
+             if (splits) out.add(u);
+           }
+           break;
+diff --git a/plat/packages/kernel/test/invariants/fixtures.test.ts b/plat/packages/kernel/test/invariants/fixtures.test.ts
+index dcc73a24..c585d692 100644
+--- a/plat/packages/kernel/test/invariants/fixtures.test.ts
++++ b/plat/packages/kernel/test/invariants/fixtures.test.ts
+@@ -419,6 +419,34 @@ describe('placement-bound', () => {
+     p.vertices.x[end] = 2003;
+     fails(checkBatch(rec, p), 'placement-bound');
+   });
++  it('a finer vertex on the run a moved vertex stands inside is no subject: that run\'s route did not move', () => {
++    const { p, r } = base();
++    commit(p, 2, (o) => insertChain(o, [pt(1500, 500), pt(2000, 500)], [{ role: 'kerb', entity: 'kerb:s' }], 'mandatory'));
++    const rec: CommitRecord = { ...r, moved: [v(p, 2000, 500)] };
++    p.vertices.x[v(p, 2000, 1000)] = 2001;
++    expect(holds(checkBatch(rec, p), 'placement-bound').subjects).toBe(1);
++  });
++  it('a vertex the batch\'s restoration made finer: 1.42 cm holds, 1.43 fails; seated by the batch as well, it is read against 0.71', () => {
++    // The way (0, 0) – (3 600, 660), of slope 11 : 60 : 61; a point at cross product c from it stands c / 61 cm off.
++    const p = framed();
++    commit(p, 1, (o) => insertChain(o, [pt(200, 1000), pt(3800, 1660)], [{ role: 'way', entity: 'way:s' }], 'mandatory'));
++    const r = commit(p, 2, (o) => insertChain(o, [pt(1400, 3000), pt(1400, 1220)], [{ role: 'kerb', entity: 'kerb:s' }], 'mandatory')).record as CommitRecord;
++    const end = v(p, 1400, 1220);
++    const rec: CommitRecord = { ...r, demoted: { ...r.demoted, vertices: [end] } };
++    const read = (c: number, ctx?: BatchContext) => {
++      const [x, y] = [...Array(121).keys()].flatMap((dx) => [-2, -1, 0, 1, 2].map((dy) => [dx - 60, dy + Math.round((11 * (dx - 60)) / 60)])).find(([dx, dy]) => 60 * dy - 11 * dx === c) as number[];
++      p.vertices.x[end] = 1400 + x;
++      p.vertices.y[end] = 1220 + y;
++      return checkBatch(rec, p, ctx);
++    };
++    expect(holds(read(44), 'placement-bound').subjects).toBe(1); // 0.72 cm
++    holds(read(86), 'placement-bound'); // 1.41 cm
++    expect(fails(read(87), 'placement-bound').problems).toEqual([expect.stringMatching(/the restored vertex .* stands more than 1\.42 cm from its L1 route/)]); // 1.426 cm
++    fails(read(44, { placed: [end] }), 'placement-bound');
++    // A vertex an earlier batch restored is no subject of this one.
++    read(87);
++    expect(rowOf(checkBatch(r, p), 'placement-bound').subjects).toBe(0);
++  });
+   it('a warp\'s moved vertices are subjects without a context', () => {
+     const { p } = base();
+     const res = commit(p, 2, (o) => warp(o, drag(0, 40), 2, box(-10, 900, 900, 1100)), { rederivesFrom: 0 as StageId });
+diff --git a/plat/packages/kernel/test/tx/runs.test.ts b/plat/packages/kernel/test/tx/runs.test.ts
+index 85e667b8..ecb779c5 100644
+--- a/plat/packages/kernel/test/tx/runs.test.ts
++++ b/plat/packages/kernel/test/tx/runs.test.ts
+@@ -171,6 +171,15 @@ describe('LINE 1 (Q181): the flag stands while the run survives, whatever rides
+     expect(flagged(p, V)).toBe(false);
+   });
+ 
++  it('a row in common of another level than the two edges\' is none (N-s13c-1): the coarse run rekeyed at V under a finer rider, the flag goes', () => {
++    const p = fresh([LINE, 'W', 1], [LINE, 'k', 2], [[[2000, 1000], V], 'X', 1]);
++    const v = vertexAtPoint(p, 2000, 2000);
++    expect(rekey(p, 'W', 'W2', [V, [3800, 2000]], 1).unflagged).toEqual([v]);
++    expect(flagged(p, V)).toBe(false);
++    drop(p, 'X', 1);
++    expect(has(p, V)).toBe(true);
++  });
++
+   it('K3: a finer chain crossing a coarser one is as inserted alone once the coarser one goes', () => {
+     const p = fresh([[[2000, 1000], [2000, 3000]], 'B', 1], [LINE, 'A', 2]);
+     drop(p, 'B', 1);
+@@ -404,6 +413,15 @@ describe('LINE 2, the bound: a bend no writer marked stays where it is', () => {
+     kept(p, 'K');
+   });
+ 
++  it('J at the bound (N-s13c-2): a corner 1 cm off its neighbours\' segment is straightened, one 1.5 cm or 2 cm off it stays', () => {
++    for (const [far, stays] of [[2002, false], [2003, true], [2004, true]] as const) {
++      const p = fresh([LINE, 'A'], [[[2000, 1000], V], 'C'], [[V, [far, 3000]], 'K']);
++      rekey(p, 'C', 'K');
++      drop(p, 'A');
++      expect(has(p, V)).toBe(stays);
++    }
++  });
++
+   it('R: a corner cut there and joined again', () => {
+     const upper: Stretch = [V, [2700, 2700]];
+     const p = fresh([LINE, 'A'], [[[2000, 1000], ...upper], 'C']);
+@@ -468,11 +486,12 @@ describe('LINE 2, the guard: a stranger near the line behind a split that drifte
+     lay(p, [end, [Math.round(p.vertices.x[v] + nx * o + nx * 200), Math.round(p.vertices.y[v] + ny * o + ny * 200)]], 'n', level);
+     return p;
+   };
+-  /** Every road's removal: how each ended. */
++  /** Every road's removal: how each ended (`seated`: committed, a finer vertex moved onto A). */
+   const cleared = (p: Plat): string[] => roads.map((_, i) => {
+     const t = tx(p, spec(2, FROM), (o) => removeEdges(o, { role: ROLE, entity: `x:${i}` }));
+     good(p);
+-    return t.ok ? 'ok' : `${t.code} ${t.detail.replace(/-?\d+/g, '#')}`;
++    if (t.ok) return (t.value.record as CommitRecord).moved.length > 0 ? 'seated' : 'ok';
++    return `${t.code} ${t.detail.replace(/-?\d+/g, '#')}`;
+   });
+   const l2 = (p: Plat): unknown => (JSON.parse(snapshot(p).digests) as unknown[])[2];
+ 
+@@ -484,20 +503,18 @@ describe('LINE 2, the guard: a stranger near the line behind a split that drifte
+     });
+   }
+ 
+-  it('a stranger one level finer is never read: the L2 digest is the one without it, or the clearance row refuses the removal', () => {
++  it('a stranger one level finer is never read: every removal commits, the L2 digest is the one without it, and at stations 12 and 13 it is seated on A (round S15)', () => {
+     const bare = laid(0, null);
+     cleared(bare);
+-    const refused: number[] = [];
++    const onA: number[] = [];
+     for (let station = 0; station < 14; station++) {
+       const p = laid(station, 3);
+-      const codes = cleared(p).filter((c) => c !== 'ok');
+-      if (codes.length === 0) expect(l2(p), `station ${station}`).toEqual(l2(bare));
+-      else {
+-        expect(codes[0]).toMatch(/^E_INVARIANT clearance: /);
+-        refused.push(station);
+-      }
++      const ended = cleared(p);
++      expect(ended.filter((c) => c !== 'ok' && c !== 'seated'), `station ${station}`).toEqual([]);
++      expect(l2(p), `station ${station}`).toEqual(l2(bare));
++      if (ended.includes('seated')) onA.push(station);
+     }
+-    expect(refused).toEqual([12, 13]);
++    expect(onA).toEqual([12, 13]);
+   });
+ });
+ 
+diff --git a/plat/packages/kernel/test/tx/seats.test.ts b/plat/packages/kernel/test/tx/seats.test.ts
+new file mode 100644
+index 00000000..36e92b3d
+--- /dev/null
++++ b/plat/packages/kernel/test/tx/seats.test.ts
+@@ -0,0 +1,344 @@
++// M0-a-06, hardening round S15 (queue rows Q303, Q373 (a)): where a removal leaves finer content out of place, and the
++// seat it is given at the commit (tx/seats.ts).
++//
++//   Q373 (a) — a removal straightens an edge, or takes away the chain that alone joined a vertex to an edge beside it, and
++//              a vertex of another level stands within minEdge of that edge: the finer of the two goes where §3.6 would
++//              have laid it beside the coarser, and the removal commits;
++//   Q303     — a vertex that split restoration makes finer stands within 1.42 cm of its route in the batch that restores
++//              it, seated again where that batch took the route farther.
++//
++// A (0 or 200, 2 000) – (3 800 or 4 000, 2 000) is the coarse line; X leaves it at V and is removed. Every row is
++// `insertChain`'s own or the seat's. Coordinates are centimetres in the frame of 4 000.
++import { describe, expect, it } from 'vitest';
++import { idOf, outgoing, rowsOn, VERTEX_PINNED, VERTEX_SPLIT, VERTEX_STEINER, type Plat } from '../../src/arena/index.js';
++import { routeRun } from '../../src/index/index.js';
++import { insertChain } from '../../src/insert/index.js';
++import { checkCI, hardProblems, suiteEnv } from '../../src/invariants/index.js';
++import { attachLevelDigests, hasLevelDigests, levelDigest, recomputeLevelDigest, updateLevelDigests } from '../../src/digest/index.js';
++import { removeEdges, tx, type CommitRecord } from '../../src/tx/index.js';
++import type { Level } from '../../src/types/index.js';
++import { rng } from './fuzzgen.js';
++import { allProblems, bits, contentPrint, degreeAt, facesPerLevel, framed, pt, readable, spec, vertexAtPoint } from './support.js';
++
++type XY = readonly [number, number];
++type Chain = readonly [points: readonly XY[], entity: string, level: Level, closed?: boolean];
++
++const ROLE = 'invisible';
++const FROM = { rederivesFrom: 0 as never };
++
++/** Every batch runs with the invariant suite wired in, and the digests kept from commit to commit are the ones read afresh. */
++function batch(p: Plat, level: Level, fn: Parameters<typeof tx>[2]): { ok: boolean; detail: string; record: CommitRecord | null } {
++  if (!hasLevelDigests(p)) attachLevelDigests(p);
++  const r = tx(p, spec(level, FROM), fn, suiteEnv({ base: { onCommit: (q, dirty, record) => updateLevelDigests(q, dirty, record) } }));
++  for (const l of [0, 1, 2, 3, 4] as const) expect(levelDigest(p, l), `L${l}`).toEqual(recomputeLevelDigest(p, l));
++  return r.ok ? { ok: true, detail: '', record: r.value.record } : { ok: false, detail: r.detail, record: null };
++}
++
++function good(p: Plat): void {
++  expect(allProblems(p)).toEqual([]);
++  expect(hardProblems(checkCI(p))).toEqual([]);
++  readable(p);
++}
++
++function laid(chains: readonly Chain[]): Plat {
++  const p = framed();
++  for (const [points, entity, level, closed] of chains) {
++    expect(batch(p, level, (o) => insertChain(o, points.map(([x, y]) => pt(x, y)), [{ role: ROLE, entity }], 'mandatory', closed === true ? { closed } : {})), entity).toMatchObject({ ok: true });
++  }
++  good(p);
++  return p;
++}
++
++const remove = (p: Plat, level: Level, ...entities: string[]) => batch(p, level, (o) => {
++  let r = removeEdges(o, { role: ROLE, entity: entities[0] });
++  for (const entity of entities.slice(1)) if (r.ok) r = removeEdges(o, { role: ROLE, entity });
++  return r;
++});
++
++/** `gone` removed at L1: committed, sound, L1's digest as without the finer chains; then every chain left goes, the last laid first, and the frame alone stands. Returns the arena and record as the removal left them, read by `see`. */
++function seated<T>(chains: readonly Chain[], gone: readonly string[], see: (p: Plat, record: CommitRecord) => T): T {
++  const p = laid(chains);
++  const q = laid(chains.filter(([, , level]) => level === 1));
++  const r = remove(p, 1, ...gone);
++  expect(r).toMatchObject({ ok: true, detail: '' });
++  expect(remove(q, 1, ...gone).ok).toBe(true);
++  good(p);
++  expect(recomputeLevelDigest(p, 1)).toEqual(recomputeLevelDigest(q, 1));
++  const seen = see(p, r.record as CommitRecord);
++  for (const [, entity, level] of chains.filter(([, e]) => !gone.includes(e)).reverse()) {
++    expect(remove(p, level, entity), entity).toMatchObject({ ok: true });
++    good(p);
++  }
++  expect(contentPrint(p)).toBe(contentPrint(framed()));
++  return seen;
++}
++
++const flags = (p: Plat, [x, y]: XY): number => p.vertices.flags[vertexAtPoint(p, x, y)] & (VERTEX_SPLIT | VERTEX_STEINER);
++const shapes = (p: Plat, [x, y]: XY): string[] => rowsOn(p, 'vertex', vertexAtPoint(p, x, y)).map((r) => idOf(p, p.roles.entity[r])).sort();
++const movedTo = (p: Plat, r: CommitRecord): string[] => r.moved.map((v) => `${p.vertices.x[v]},${p.vertices.y[v]}`);
++
++const A: Chain = [[[200, 2000], [3800, 2000]], 'A', 1];
++const V: XY = [2000, 2000];
++/** X leaves A at 16.7°; P on it, 17 cm above A, is joined to A by X alone. */
++const X: Chain = [[V, [3000, 2300]], 'X', 1];
++const P: XY = [2058, 2017];
++const FOOT: XY = [2058, 2000];
++/** X at 40°; Q on it, 34 cm out, stands 22 cm above A. */
++const STEEP: Chain = [[V, [2766, 2643]], 'X', 1];
++const Q: XY = [2026, 2022];
++
++describe('Q373 (a): a finer vertex beside the edge a removal leaves goes onto it', () => {
++  it('a chain\'s end: onto the edge at its foot, a split Steiner vertex of it, moved and listed', () => {
++    seated([A, X, [[P, [1900, 2400]], 'f', 3]], ['X'], (p, r) => {
++      expect(movedTo(p, r)).toEqual(['2058,2000']);
++      expect(r.warnings).toEqual([{ code: 'W_ATTRACTED', count: 1, at: { x: 2058, y: 2017 } }]);
++      expect(flags(p, FOOT)).toBe(VERTEX_SPLIT | VERTEX_STEINER);
++      expect(p.vertices.level[vertexAtPoint(p, ...FOOT)]).toBe(3);
++      expect([degreeAt(p, ...FOOT), vertexAtPoint(p, ...P)]).toEqual([3, -1]);
++      expect(shapes(p, FOOT)).toEqual([]);
++    });
++  });
++
++  it('a point the chain passes: both its sides with it, and its `shape` row, so the point is the chain\'s own once A is gone', () => {
++    const f: Chain = [[[1900, 2400], P, [2300, 2400]], 'f', 3];
++    seated([A, X, f], ['X'], (p) => {
++      expect([degreeAt(p, ...FOOT), shapes(p, FOOT)]).toEqual([4, ['f']]);
++    });
++    const p = laid([A, X, f]);
++    expect(remove(p, 1, 'X').ok && remove(p, 1, 'A').ok).toBe(true);
++    good(p);
++    expect([degreeAt(p, ...FOOT), flags(p, FOOT) & VERTEX_SPLIT, shapes(p, FOOT)]).toEqual([2, 0, []]);
++  });
++
++  it('a closed chain: its face stays, the ground between it and the edge is one face still', () => {
++    seated([A, X, [[P, [2300, 2400], [1900, 2400]], 'f', 3, true]], ['X'], (p) => {
++      expect(facesPerLevel(p)).toEqual([1, 1, 1, 2, 0]);
++    });
++  });
++
++  it('a foot within attractCm of the edge\'s end: onto that end, with its rows and both its sides', () => {
++    for (const f of [[[Q, [1900, 2400]], 'f', 3], [[[1900, 2400], Q, [2300, 2400]], 'f', 3]] as const satisfies readonly Chain[]) {
++      seated([[[[200, 2000], [2045, 2000], [3800, 2000]], 'A', 1], STEEP, f], ['X'], (p, r) => {
++        expect(r.moved).toEqual([]);
++        expect([degreeAt(p, 2045, 2000), degreeAt(p, 2026, 2000), vertexAtPoint(p, ...Q)]).toEqual([f[0].length + 1, -1, -1]);
++      });
++    }
++  });
++
++  it('a feature\'s vertex: its row and its pin go with it, onto the edge and onto an end', () => {
++    for (const [line, x, at, to] of [[A, X, P, FOOT], [[[[200, 2000], [2045, 2000], [3800, 2000]], 'A', 1], STEEP, Q, [2045, 2000]]] as const satisfies readonly (readonly [Chain, Chain, XY, XY])[]) {
++      const p = laid([line, x]);
++      expect(batch(p, 3, (o) => insertChain(o, [pt(...at), pt(1900, 2400)], [{ role: ROLE, entity: 'f' }], 'mandatory', { knots: [{ index: 0, role: 'junction', entity: 'junction:1', ordinal: 0 }] })).ok).toBe(true);
++      p.vertices.flags[vertexAtPoint(p, ...at)] |= VERTEX_PINNED; // no writer of M0 pins a vertex
++      expect(remove(p, 1, 'X').ok).toBe(true);
++      good(p);
++      expect([shapes(p, to), p.vertices.flags[vertexAtPoint(p, ...to)] & VERTEX_PINNED]).toEqual([['junction:1'], VERTEX_PINNED]);
++    }
++  });
++
++  it('the faces the seat divides, and those of a third level in them: the parts keep their records, a part without an edge of its level has none', () => {
++    const f: Chain = [[[1500, 2000], [1500, 2400], [1900, 2400], P], 'f', 3];
++    expect(seated([A, X, f, [[[1700, 2000], [1700, 2400]], 'g', 4]], ['X'], (p) => facesPerLevel(p))).toEqual([1, 1, 1, 2, 2]);
++    expect(seated([A, X, [[P, [1900, 2400]], 'f', 3], [[[1500, 2000], [1500, 2400], [1900, 2400]], 'g', 4]], ['X'], (p) => facesPerLevel(p))).toEqual([1, 1, 1, 1, 2]);
++  });
++
++  it('a vertex a third level uses too: its chains go with it', () => {
++    seated([A, X, [[P, [1900, 2400]], 'f', 2], [[P, [2100, 2600]], 'h', 4]], ['X'], (p) => {
++      expect([degreeAt(p, ...FOOT), p.vertices.level[vertexAtPoint(p, ...FOOT)]]).toEqual([4, 2]);
++    });
++    // The third level's edges first in the rotation on either side of the strip: every record stores an edge of its own walk.
++    seated([A, X, [[P, [2000, 2500]], 'f', 2], [[P, [1500, 2250]], 'h', 4], [[P, [2700, 2700]], 'i', 4]], ['X'], (p) => {
++      expect(degreeAt(p, ...FOOT)).toBe(5);
++    });
++  });
++
++  it('a stranger on either side of one edge, of two levels: each at its own foot', () => {
++    seated([A, X, [[[2600, 2000], [1600, 1700]], 'Y', 1], [[P, [1900, 2400]], 'f', 3], [[[2542, 1983], [2700, 1600]], 'g', 4]], ['X', 'Y'], (p, r) => {
++      expect(movedTo(p, r)).toEqual(['2058,2000', '2542,2000']);
++    });
++  });
++
++  it('what stands on the moved edges is seated on them again, and the place is chosen without it', () => {
++    // g (L4) ends in the middle of f (L3): with it and without it f's end goes to the same foot, and g's end to f's new line.
++    for (const [far, tip, on] of [[[1200, 2900], [1700, 2900], [1629, 2458]], [[1200, 2250], [1700, 2900], [1629, 2134]]] as const satisfies readonly (readonly [XY, XY, XY])[]) {
++      const f: Chain = [[P, far], 'f', 3];
++      const without = seated([A, X, f], ['X'], (p, r) => [movedTo(p, r), recomputeLevelDigest(p, 3)]);
++      seated([A, X, f, [[tip, on], 'g', 4]], ['X'], (p, r) => {
++        expect(without).toEqual([['2058,2000'], recomputeLevelDigest(p, 3)]);
++        expect(movedTo(p, r).length).toBe(2);
++        expect(movedTo(p, r)[0]).toBe('2058,2000');
++      });
++    }
++  });
++
++  it('the order of the ops of one batch decides nothing', () => {
++    const chains: Chain[] = [A, X, [[[2600, 2000], [1600, 1700]], 'Y', 1], [[P, [1900, 2400]], 'f', 3], [[[2542, 1983], [2700, 1600]], 'g', 4]];
++    const [p, q] = [laid(chains), laid(chains)];
++    expect(remove(p, 1, 'X', 'Y').ok && remove(q, 1, 'Y', 'X').ok).toBe(true);
++    expect(contentPrint(p)).toBe(contentPrint(q));
++  });
++
++  it('a stranger that the view of its own level alone shows: a finer vertex keeps the bend in the edge, and the seat is the one without it', () => {
++    // The last road gone, t's end (L4) holds the junction 1 cm off A; in the L2 view A is straight and m's point stands within minEdge of it.
++    const chains: Chain[] = [[[[200, 2679], [3800, 3205]], 'A', 1], [[[2119, 50], [1980, 2939]], 'x:0', 1], [[[1549, 50], [1836, 2918]], 'x:2', 1], [[[1823, 3950], [1569, 2879]], 'x:3', 1],
++      [[[1551, 2474], [1833, 2892], [2241, 2710]], 'm:2', 2], [[[1266, 2958], [1573, 2905], [1872, 3346]], 'm:3', 2], [[[1993, 2952], [2087, 3105]], 't', 4]];
++    const [p, q] = [laid(chains), laid(chains.slice(0, -1))];
++    for (const x of ['x:3', 'x:2', 'x:0']) {
++      const [r, s] = [remove(p, 1, x), remove(q, 1, x)];
++      expect([r.ok, s.ok]).toEqual([true, true]);
++      const seats = movedTo(p, r.record as CommitRecord);
++      expect(seats).toEqual(movedTo(q, s.record as CommitRecord));
++      if (x === 'x:0') expect(seats).toEqual(['1829,2917']);
++      expect(recomputeLevelDigest(p, 2)).toEqual(recomputeLevelDigest(q, 2));
++    }
++    good(p);
++  });
++
++  it('a finer edge beside a coarser vertex: the edge goes through the vertex, which stays', () => {
++    // k (L3) leaves V at 70°; r (L2) meets X from its other face at W, where m (L2) rides on: X gone, W stands 17 cm from k.
++    const W: XY = [2031, 2026];
++    seated([[[[0, 2000], [4000, 2000]], 'A', 1], [[V, [4000, 3678]], 'X', 1], [[V, [2342, 2940]], 'k', 3], [[W, [3000, 2866]], 'm', 2]], ['X'], (p, r) => {
++      expect(r.moved).toEqual([]);
++      expect(outgoing(p, vertexAtPoint(p, ...W)).map((h) => p.halfEdges.level[h >> 1]).sort()).toEqual([2, 3, 3]);
++    });
++  });
++});
++
++describe('Q373 (a), drawn', () => {
++  /**
++   * A line with three roads that end on it at 25° to 60°, and at each junction a finer chain whose end, or a point it
++   * passes, stands on the road 27 to 50 cm out: up to 25 cm off the line, joined to it by the road alone.
++   */
++  const drawn = (seed: number): { chains: Chain[]; roads: string[] } => {
++    const r = rng(seed);
++    const int = (a: number, b: number): number => a + Math.floor(r() * (b - a + 1));
++    const [y0, y1] = [int(1200, 2800), int(1200, 2800)];
++    const chains: Chain[] = [[[[200, y0], [3800, y1]], 'A', 1]];
++    const roads: { at: XY; ux: number; uy: number; up: 1 | -1 }[] = [];
++    [int(500, 1200), int(1700, 2300), int(2800, 3500)].forEach((x, i) => {
++      const up = r() < 0.5 ? 1 : -1;
++      const steep = 0.55 + r();
++      const dx = (r() < 0.5 ? 1 : -1) * int(250, 400);
++      const at: XY = [x, Math.round(y0 + ((y1 - y0) * (x - 200)) / 3600)];
++      const far: XY = [x + dx, Math.round(at[1] + up * Math.abs(dx) * steep + ((y1 - y0) * dx) / 3600)];
++      const len = Math.hypot(far[0] - x, far[1] - at[1]);
++      roads.push({ at, ux: (far[0] - x) / len, uy: (far[1] - at[1]) / len, up });
++      chains.push([[far, at], `x:${i}`, 1]);
++    });
++    roads.forEach(({ at, ux, uy, up }, i) => {
++      const t = int(27, 50);
++      const on: XY = [Math.round(at[0] + ux * t), Math.round(at[1] + uy * t)];
++      const beyond = (k: number): XY => [on[0] + k, on[1] + up * int(300, 500)];
++      const level = int(2, 4) as Level;
++      const w = r();
++      chains.push([w < 0.4 ? [on, beyond(int(-250, 250))] : [beyond(-int(50, 250)), on, beyond(int(50, 250))], `f:${i}`, level]);
++      if (level < 4 && r() < 0.5) chains.push([[on, beyond(int(-250, 250))], `g:${i}`, int(level + 1, 4) as Level]);
++    });
++    return { chains, roads: ['x:0', 'x:1', 'x:2'].sort(() => r() - 0.5) };
++  };
++
++  it('60 arrangements, the roads one a batch or all in one: every removal commits with every row green, or the clearance row refuses it; L1 as without the finer chains; the line alone at the end', () => {
++    let [seats, refused] = [0, 0];
++    for (let s = 0; s < 60; s++) {
++      const { chains, roads } = drawn(15_000 + s);
++      const [p, q] = [framed(), framed()];
++      const stands: Chain[] = [];
++      for (const c of chains) for (const z of c[2] === 1 ? [p, q] : [p]) if (batch(z, c[2], (o) => insertChain(o, c[0].map(([x, y]) => pt(x, y)), [{ role: ROLE, entity: c[1] }], 'mandatory')).ok && z === p) stands.push(c);
++      let ok = true;
++      for (const xs of s % 3 === 0 ? [roads] : roads.map((x) => [x])) {
++        const r = remove(p, 1, ...xs);
++        if (!r.ok) {
++          expect(r.detail).toMatch(/^clearance: /);
++          refused++;
++          ok = false;
++          break;
++        }
++        remove(q, 1, ...xs);
++        seats += r.record?.warnings.find((w) => w.code === 'W_ATTRACTED')?.count ?? 0;
++        good(p);
++        expect(recomputeLevelDigest(p, 1), `${s}`).toEqual(recomputeLevelDigest(q, 1));
++      }
++      if (!ok) continue;
++      for (const [, entity, level] of stands.filter(([, e]) => /^[fg]/.test(e)).reverse()) expect(remove(p, level, entity)).toMatchObject({ ok: true });
++      expect(contentPrint(p), `${s}`).toBe(contentPrint(q));
++    }
++    expect([seats, refused]).toEqual([58, 0]);
++  });
++});
++
++describe('Q373 (a), what stays refused: by the clearance row, the arena as it was', () => {
++  const refused = (chains: readonly Chain[]): void => {
++    const p = laid(chains);
++    const before = bits(p);
++    const r = remove(p, 1, 'X');
++    expect(r.ok).toBe(false);
++    expect(r.detail).toMatch(/^clearance: the vertex \(\d+, \d+\) stands within minEdge of the edge /);
++    expect(bits(p)).toBe(before);
++  };
++
++  it('two of one level, both finer than the batch', () => {
++    refused([A, [[V, [2766, 2643]], 'X', 1], [[V, [2940, 2342]], 'k', 3], [[[2046, 2039], [1900, 2400]], 'f', 3]]);
++  });
++
++  it('a stranger whose edge, moved, would come within minEdge of another vertex: no route is sought round it', () => {
++    // w's end stands 19 cm off the line from f's foot to f's far end.
++    refused([A, X, [[P, [1000, 2300]], 'f', 3], [[[1700, 2000], [1700, 2082]], 'w', 3]]);
++  });
++
++  it('what stands on a moved edge has no place on its new line: the whole seat is undone', () => {
++    // g (L4) passes f's middle between two points 33 cm from it, below f: moved down to f's new line it would come within 25 cm of one of them.
++    refused([A, X, [[P, [1200, 2250]], 'f', 3], [[[1609, 2108], [1629, 2134], [1637, 2101]], 'g', 4]]);
++  });
++
++  it('a finer vertex on the edge within minEdge of the foot: the place is chosen without it, and no other is tried', () => {
++    // h (L4) holds the junction V on A; f's foot stands 23 cm from it. Without h the same removal seats f there.
++    const f: Chain = [[[2023, 2019], [1900, 2400]], 'f', 3];
++    seated([A, STEEP, f], ['X'], (p, r) => expect(movedTo(p, r)).toEqual(['2023,2000']));
++    refused([A, STEEP, f, [[V, [2000, 1500]], 'h', 4]]);
++  });
++
++  it('a chain that rides the edge and comes back beside it: it is led onto itself by no seat', () => {
++    refused([A, X, [[[200, 2000], [3800, 2000], [3700, 2600], P], 'f', 3]]);
++  });
++});
++
++describe('Q303: a restored vertex stands within two hot pixels of its route', () => {
++  /** Nine roads on A (seed 2, sequence 2 400 of the trial's recipe) and five finer chains at their junctions. */
++  const LINE: Chain = [[[200, 3121], [3800, 2611]], 'A', 1];
++  const ROADS = ([[[2653, 3950], [2625, 2777]], [[774, 3950], [761, 3042]], [[2675, 50], [2745, 2760]], [[2274, 50], [2277, 2827]], [[3521, 3950], [3557, 2645]], [[1874, 50], [1845, 2888]], [[1108, 50], [1181, 2982]], [[1601, 50], [1639, 2917]], [[1384, 3950], [1467, 2942]]] as const).map((c, i): Chain => [c, `x:${i}`, 1]);
++  const FINE = ([[[761, 3041], [656, 2813]], [[2745, 2760], [2898, 2866]], [[1845, 2887], [1891, 3010]], [[1639, 2916], [1836, 3111]], [[1467, 2940], [1482, 2738]]] as const).map((c, i): Chain => [c, `f:${i}`, 2]);
++  const ORDER = [7, 8, 0, 1, 6, 4, 5, 3, 2];
++  /** How far each finer vertex on A's run stands off it, squared, in hundredths. */
++  const off = (p: Plat): number[] => {
++    const h = outgoing(p, vertexAtPoint(p, 200, 3121))[0];
++    const { x, y } = p.vertices;
++    return routeRun(p, h).halfEdges.slice(1).map((g) => p.halfEdges.origin[g]).map((v) => {
++      const o = 3600 * (y[v] - 3121) + 510 * (x[v] - 200);
++      return Math.round((100 * o * o) / (3600 * 3600 + 510 * 510));
++    });
++  };
++
++  it('nine roads gone in one batch: the vertex 1.49 cm off is seated again within 0.71 cm, the others stay, and A is itself at the end', () => {
++    const p = laid([LINE, ...ROADS, ...FINE]);
++    expect(vertexAtPoint(p, 1467, 2940)).toBeGreaterThanOrEqual(0);
++    const r = remove(p, 1, ...ORDER.map((i) => `x:${i}`));
++    expect(r).toMatchObject({ ok: true });
++    good(p);
++    expect(r.record?.moved.length).toBe(1);
++    expect(off(p).filter((d) => d > 201)).toEqual([]);
++    expect(off(p).filter((d) => d > 50).length).toBeGreaterThan(0);
++    for (const [, e] of FINE) expect(remove(p, 2, e).ok).toBe(true);
++    expect(contentPrint(p)).toBe(contentPrint(laid([LINE])));
++  });
++
++  it('the same roads one a batch: a vertex restored earlier is left where a later removal of its level leaves the route (§3.6)', () => {
++    const p = laid([LINE, ...ROADS, ...FINE]);
++    for (const i of ORDER) {
++      const r = remove(p, 1, `x:${i}`);
++      expect(r).toMatchObject({ ok: true });
++      expect(r.record?.moved).toEqual([]);
++    }
++    expect(vertexAtPoint(p, 1467, 2940)).toBeGreaterThanOrEqual(0);
++    expect(Math.max(...off(p))).toBe(223);
++  });
++});
+diff --git a/plat/packages/kernel/test/tx/source.test.ts b/plat/packages/kernel/test/tx/source.test.ts
+index 38d22583..4d841a9c 100644
+--- a/plat/packages/kernel/test/tx/source.test.ts
++++ b/plat/packages/kernel/test/tx/source.test.ts
+@@ -14,7 +14,7 @@ const KEYS = /compareVertices|compareKeys|comparePoints|keyCmp|byKey|\bcmp\b|ran
+ describe('src/tx: every tie-break reads a canonical key, never a slot', () => {
+   const files = readdirSync(DIR).filter((f) => f.endsWith('.ts'));
+   it('the folder holds the item\'s modules', () => {
+-    expect(files.sort()).toEqual(['chains.ts', 'frames.ts', 'index.ts', 'ops.ts', 'profile.ts', 'relevel.ts', 'savepoint.ts', 'state.ts', 'tx.ts', 'types.ts', 'writers.ts']);
++    expect(files.sort()).toEqual(['chains.ts', 'frames.ts', 'index.ts', 'ops.ts', 'profile.ts', 'relevel.ts', 'savepoint.ts', 'seats.ts', 'state.ts', 'tx.ts', 'types.ts', 'writers.ts']);
+   });
+ 
+   for (const f of files) {
+diff --git a/plat/packages/kernel/test/warp/fixtures.test.ts b/plat/packages/kernel/test/warp/fixtures.test.ts
+index 59bf5b4d..2aca10ad 100644
+--- a/plat/packages/kernel/test/warp/fixtures.test.ts
++++ b/plat/packages/kernel/test/warp/fixtures.test.ts
+@@ -14,7 +14,7 @@
+ // (b′) step beside a chain that rides along the spine (Q196), the band on a vertical route (N-s3c-1) and the placement
+ // bound of a finer vertex that stands still while an end of its route is placed after it (Q263).
+ import { describe, expect, it } from 'vitest';
+-import { VERTEX_SPLIT, VERTEX_STEINER } from '../../src/arena/index.js';
++import { rowsOn, VERTEX_SPLIT, VERTEX_STEINER } from '../../src/arena/index.js';
+ import { pointLocate } from '../../src/index/index.js';
+ import { insertChain } from '../../src/insert/index.js';
+ import type { KernelResult } from '../../src/num/index.js';
+@@ -671,6 +671,68 @@ describe('§3.6 (b′) beside a chain that rides along the spine: a run is a row
+     healthy(p);
+   });
+ 
++  // The vertex's own bend (Q373 (c)): way:1 turns at the junction from the west into way:2's line and rides it north. The
++  // junction split way:2, which does not move; way:1 has its `shape` row there.
++  for (const three of [false, true]) {
++    it(`a chain that turns at the junction from one line into another (${three ? 'riding a chain that ends there' : 'alone'}): the other line keeps its flag, and is itself again`, () => {
++      const p = framed();
++      lay(p, [pt(2000, 0), pt(2000, 4000)], 'way:2');
++      if (three) lay(p, [pt(0, 2000), pt(1000, 2000), pt(2000, 2000)], 'way:4');
++      lay(p, [pt(0, 2000), pt(1000, 2000), pt(2000, 2000), pt(2000, 3000)], 'way:1');
++      const j = vertexAtPoint(p, 2000, 2000);
++      const w = warpBatch(p, 1, drag(0, 30), beside);
++      expect(report(w).report.moves.map((m) => `${m.kind} ${m.to.x},${m.to.y}`)).toEqual(['free 1000,2030']);
++      expect(report(w).report.unflagged).toEqual([]);
++      expect(p.vertices.flags[j] & VERTEX_SPLIT).toBe(VERTEX_SPLIT);
++      remove(p, 'way:1');
++      if (three) remove(p, 'way:4');
++      expect(vertexAtPoint(p, 2000, 2000)).toBe(-1);
++      expect(edgeRows(p, [2000, 0], [2000, 4000])).toEqual(['way/way:2']);
++      healthy(p);
++    });
++  }
++
++  it('beside such a bend a second chain that the junction did split: its flag goes, whatever way:1\'s row says', () => {
++    const p = framed();
++    lay(p, [pt(0, 2000), pt(1000, 2000), pt(4000, 2000)], 'way:3');
++    lay(p, [pt(2000, 0), pt(2000, 4000)], 'way:2');
++    lay(p, [pt(0, 2000), pt(1000, 2000), pt(2000, 2000), pt(2000, 3000)], 'way:1');
++    const j = vertexAtPoint(p, 2000, 2000);
++    expect(report(warpBatch(p, 1, drag(0, 30), beside)).report.unflagged).toEqual([j]);
++  });
++
++  it('a `shape` row finer than the run says nothing of it: way:1 was split there, its kerb has a point of its own', () => {
++    const p = framed();
++    lay(p, [pt(0, 2000), pt(1000, 2000), pt(4000, 2000)], 'way:1');
++    lay(p, [pt(2000, 0), pt(2000, 2000)], 'way:2');
++    commit(p, 2, (o) => insertChain(o, [pt(1000, 2000), pt(2000, 2000), pt(3000, 2000)], [{ role: 'kerb', entity: 'way:1' }], 'mandatory'));
++    const j = vertexAtPoint(p, 2000, 2000);
++    expect(rowsOn(p, 'vertex', j).map((r) => p.roles.level[r])).toEqual([2]);
++    expect(report(warpBatch(p, 1, drag(0, 30), beside)).report.unflagged).toEqual([j]);
++  });
++
++  it('two edges of two levels are no run, though a finer chain\'s row lies on both (N-s4c-1): the flag stays', () => {
++    const p = framed();
++    lay(p, [pt(2000, 0), pt(2000, 4000)], 'way:2');
++    lay(p, [pt(0, 2000), pt(1000, 2000), pt(2000, 2000)], 'way:1');
++    commit(p, 2, (o) => insertChain(o, [pt(1000, 2000), pt(3000, 2000)], [{ role: 'kerb', entity: 'lane:5' }], 'mandatory'));
++    const j = vertexAtPoint(p, 2000, 2000);
++    expect([edgeRows(p, [1000, 2000], [2000, 2000]), edgeRows(p, [2000, 2000], [3000, 2000])]).toEqual([['kerb/lane:5', 'way/way:1'], ['kerb/lane:5']]);
++    expect(report(warpBatch(p, 1, drag(0, 30), beside)).report.unflagged).toEqual([]);
++    expect(p.vertices.flags[j] & VERTEX_SPLIT).toBe(VERTEX_SPLIT);
++  });
++
++  it('two openings of one wall that meet at the junction are two rows (N-s4c-2): the flag stays', () => {
++    const p = framed();
++    lay(p, [pt(2000, 0), pt(2000, 4000)], 'way:2');
++    const opening = (pts: ReturnType<typeof pt>[], ordinal: number) => commit(p, 1, (o) => insertChain(o, pts, [{ role: 'gate_opening', entity: 'wall:1', ordinal }], 'mandatory'));
++    opening([pt(0, 2000), pt(1000, 2000), pt(2000, 2000)], 0);
++    opening([pt(2000, 2000), pt(4000, 2000)], 1);
++    const j = vertexAtPoint(p, 2000, 2000);
++    expect(report(warpBatch(p, 1, drag(0, 30), beside)).report.unflagged).toEqual([]);
++    expect(p.vertices.flags[j] & VERTEX_SPLIT).toBe(VERTEX_SPLIT);
++  });
++
+   // way:2 runs through (2 000, 2 000); way:1 ends there from the west, and what goes on to the east is no row of way:1's
+   // key: the vertex split way:2 alone, and a move beside it on the other line leaves its flag.
+   const east: [string, { role: 'way' | 'wall'; entity: string }, boolean][] = [

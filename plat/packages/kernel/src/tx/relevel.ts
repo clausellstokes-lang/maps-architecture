@@ -192,7 +192,7 @@ function lowestHalf(p: Plat, cycle: readonly HalfEdgeId[]): HalfEdgeId {
 }
 
 /** The far end of h in the level-l view: along its run, past every vertex finer than l, to the first of level l or coarser. */
-function viewEnd(p: Plat, h: HalfEdgeId, l: number): VertexId {
+export function viewEnd(p: Plat, h: HalfEdgeId, l: number): VertexId {
   const T = p.halfEdges;
   let g = h;
   for (let guard = 0; ; guard++) {
@@ -225,7 +225,7 @@ function onRun(p: Plat, v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId): boolean {
 }
 
 /** Is v within `times` hot pixels of the segment a–b, its projection on it? Exact: integer orientation and dot products. */
-function nearSegment(p: Plat, v: VertexId, a: VertexId, b: VertexId, times: 1 | 2 = 1): boolean {
+export function nearSegment(p: Plat, v: VertexId, a: VertexId, b: VertexId, times: 1 | 2 = 1): boolean {
   const X = p.vertices.x;
   const Y = p.vertices.y;
   if (a === b) return false;

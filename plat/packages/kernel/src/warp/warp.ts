@@ -29,6 +29,7 @@ import {
   faceWalk,
   isVertexLive,
   outgoing,
+  roleInfo,
   rowsOn,
   VERTEX_SPLIT,
   type HalfEdgeId,
@@ -283,14 +284,17 @@ function projected(view: StepView, pl: Plan, held: ReadonlySet<VertexId>, s: num
 }
 
 /**
- * Are the two edges at a vertex one run continuing through it: of one level, with a row of that level in common? Whatever
- * else rides along on either side, begins or ends at the vertex — the reading of §2.2 rule 3 (b) (relevel.ts; Q181, Q196).
+ * Are the edges g and h, both leaving u, a run that u split: of one level, with a row of that level in common whose entity
+ * has no `shape` row of that level or coarser at u? Whatever else rides along on either side, begins or ends at u — the
+ * reading of §2.2 rule 3 (b) (relevel.ts; Q181, Q196). An entity with its `shape` row at u has u for a point of its own:
+ * its chain bends there or was drawn through it, and was not split there (Q373 (c)).
  */
-function sameRun(p: Plat, g: HalfEdgeId, h: HalfEdgeId): boolean {
+function splitRun(p: Plat, u: VertexId, g: HalfEdgeId, h: HalfEdgeId): boolean {
   const m = p.halfEdges.level[g >> 1];
   if (p.halfEdges.level[h >> 1] !== m) return false;
   const R = p.roles;
-  const rows = (e: HalfEdgeId): string[] => rowsOn(p, 'edge', e).filter((r) => R.level[r] === m).map((r) => `${R.kind[r]}/${R.entity[r]}/${R.ordinal[r]}`);
+  const own = new Set(rowsOn(p, 'vertex', u).filter((r) => roleInfo(R.kind[r]).name === 'shape' && R.level[r] <= m).map((r) => R.entity[r]));
+  const rows = (e: HalfEdgeId): string[] => rowsOn(p, 'edge', e).filter((r) => R.level[r] === m && !own.has(R.entity[r])).map((r) => `${R.kind[r]}/${R.entity[r]}/${R.ordinal[r]}`);
   const other = rows(h);
   return rows(g).some((r) => other.includes(r));
 }
@@ -317,7 +321,7 @@ function unflaggedBy(p: Plat, movers: ReadonlySet<VertexId>): VertexId[] {
           if (!movers.has(u) && lv[u] === m && (F[u] & VERTEX_SPLIT) !== 0) {
             // u splits a run of its level that continues through it along g's edge.
             const back = g ^ 1;
-            const splits = outgoing(p, u).some((e) => e !== back && sameRun(p, e, back));
+            const splits = outgoing(p, u).some((e) => e !== back && splitRun(p, u, e, back));
             if (splits) out.add(u);
           }
           break;

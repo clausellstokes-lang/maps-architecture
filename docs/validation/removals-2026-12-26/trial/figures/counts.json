@@ -1,0 +1,397 @@
+{
+ "str base seed 1": {
+  "seqs": 1852,
+  "stood": 5176,
+  "removals": 8102,
+  "refusedSeq": 88,
+  "codes": {
+   "E_INVARIANT clearance: the edge (#, #)–(#, #) stands within minEdge of the vertex (#, #) (§#)": 5,
+   "finer: E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 11,
+   "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 83
+  },
+  "digest": 0,
+  "probs": {},
+  "maxStanding": 1.4584344681758405,
+  "moved": 0,
+  "endUnequal": 0,
+  "over142": 2,
+  "rows": {
+   "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 104
+  }
+ },
+ "str base seed 2": {
+  "seqs": 1841,
+  "stood": 5184,
+  "removals": 8074,
+  "refusedSeq": 74,
+  "codes": {
+   "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 72,
+   "finer: E_INVARIANT clearance: the edge (#, #)–(#, #) stands within minEdge of the vertex (#, #) (§#)": 2,
+   "finer: E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 12,
+   "E_INVARIANT clearance: the edge (#, #)–(#, #) stands within minEdge of the vertex (#, #) (§#)": 2
+  },
+  "digest": 0,
+  "probs": {},
+  "maxStanding": 1.485170758042072,
+  "moved": 0,
+  "endUnequal": 0,
+  "parties": {
+   "vertex finer, on a coarser run": 68,
+   "one level": 4,
+   "vertex finer": 2
+  },
+  "over142": 1,
+  "rows": {
+   "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 90
+  }
+ },
+ "str base seed 3": {
+  "seqs": 1841,
+  "stood": 5261,
+  "removals": 8127,
+  "refusedSeq": 79,
+  "codes": {
+   "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 77,
+   "finer: E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 18,
+   "finer: E_INVARIANT clearance: the edge (#, #)–(#, #) stands within minEdge of the vertex (#, #) (§#)": 3,
+   "E_INVARIANT clearance: the edge (#, #)–(#, #) stands within minEdge of the vertex (#, #) (§#)": 2
+  },
+  "digest": 0,
+  "probs": {},
+  "maxStanding": 1.3660415438775226,
+  "moved": 0,
+  "endUnequal": 0,
+  "parties": {
+   "vertex finer, on a coarser run": 75,
+   "vertex finer": 2,
+   "one level": 2
+  },
+  "rows": {
+   "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 103
+  }
+ },
+ "str tree seed 1": {
+  "seqs": 1852,
+  "stood": 5176,
+  "removals": 8268,
+  "refusedSeq": 2,
+  "codes": {
+   "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 2
+  },
+  "digest": 0,
+  "probs": {},
+  "maxStanding": 1.4584344681758405,
+  "moved": 86,
+  "endUnequal": 0,
+  "seatSeq": 85,
+  "parties": {
+   "vertex finer, on a coarser run": 1,
+   "one level": 1
+  },
+  "over142": 2,
+  "rows": {
+   "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 3
+  }
+ },
+ "str tree seed 2": {
+  "seqs": 1841,
+  "stood": 5184,
+  "removals": 8201,
+  "refusedSeq": 4,
+  "codes": {
+   "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 4
+  },
+  "digest": 0,
+  "probs": {},
+  "maxStanding": 1.485170758042072,
+  "moved": 67,
+  "endUnequal": 0,
+  "seatSeq": 64,
+  "over142": 1,
+  "rows": {
+   "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 4
+  }
+ },
+ "str tree seed 3": {
+  "seqs": 1841,
+  "stood": 5261,
+  "removals": 8260,
+  "refusedSeq": 3,
+  "codes": {
+   "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 3
+  },
+  "digest": 0,
+  "probs": {},
+  "maxStanding": 1.3660415438775226,
+  "moved": 77,
+  "endUnequal": 0,
+  "seatSeq": 74,
+  "parties": {
+   "one level": 2,
+   "vertex finer, on a coarser run": 1
+  },
+  "rows": {
+   "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 4
+  }
+ },
+ "net base seed 3": {
+  "seqs": 2500,
+  "fine": 9485,
+  "batches": 2488,
+  "refused": 41,
+  "codes": {
+   "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 41,
+   "without finer refused": 12
+  },
+  "orders": 4341,
+  "orderDiffers": 92,
+  "bitsAfterRefusal": 0,
+  "digest": 0,
+  "over142": 0,
+  "probs": {},
+  "seats": 0,
+  "seatMoved": 0,
+  "rows": {
+   "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 155,
+   "index-freshness: an L# batch wrote the L# index (insert of face # (L#)) outside its promotions and demotions": 5
+  }
+ },
+ "net base seed 4": {
+  "seqs": 2500,
+  "fine": 9445,
+  "batches": 2495,
+  "refused": 50,
+  "codes": {
+   "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 50,
+   "without finer refused": 5
+  },
+  "orders": 4233,
+  "orderDiffers": 70,
+  "bitsAfterRefusal": 0,
+  "digest": 0,
+  "over142": 0,
+  "probs": {},
+  "seats": 0,
+  "seatMoved": 0,
+  "parties": {
+   "one level": 4,
+   "vertex finer, on a coarser run": 45,
+   "edge finer, on a coarser run": 1
+  },
+  "rows": {
+   "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 166,
+   "index-freshness: an L# batch wrote the L# index (insert of face # (L#)) outside its promotions and demotions": 5
+  }
+ },
+ "net tree seed 3": {
+  "seqs": 2500,
+  "fine": 9485,
+  "batches": 2488,
+  "refused": 8,
+  "codes": {
+   "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 8,
+   "without finer refused": 12
+  },
+  "orders": 4341,
+  "orderDiffers": 92,
+  "bitsAfterRefusal": 0,
+  "digest": 0,
+  "over142": 0,
+  "probs": {},
+  "seats": 26,
+  "seatMoved": 0,
+  "parties": {
+   "vertex finer, on a coarser run": 1,
+   "one level": 6,
+   "edge finer, on a coarser run": 1
+  },
+  "rows": {
+   "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 45,
+   "index-freshness: an L# batch wrote the L# index (insert of face # (L#)) outside its promotions and demotions": 5
+  }
+ },
+ "net tree seed 4": {
+  "seqs": 2500,
+  "fine": 9445,
+  "batches": 2495,
+  "refused": 6,
+  "codes": {
+   "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 6,
+   "without finer refused": 5
+  },
+  "orders": 4233,
+  "orderDiffers": 73,
+  "bitsAfterRefusal": 0,
+  "digest": 0,
+  "over142": 0,
+  "probs": {},
+  "seats": 33,
+  "seatMoved": 0,
+  "parties": {
+   "one level": 4,
+   "edge finer, on a coarser run": 1,
+   "vertex finer, on a coarser run": 1
+  },
+  "rows": {
+   "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 27,
+   "index-freshness: an L# batch wrote the L# index (insert of face # (L#)) outside its promotions and demotions": 5
+  }
+ },
+ "mid base seed 2": {
+  "seqs": 1423,
+  "removals": 5439,
+  "seated": 0,
+  "refusedWith": 106,
+  "refusedWithout": 63,
+  "midDiffers": 0,
+  "coarseDiffers": 0,
+  "probs": {},
+  "rows": {
+   "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 173
+  }
+ },
+ "mid tree seed 2": {
+  "seqs": 1423,
+  "removals": 5603,
+  "seated": 65,
+  "refusedWith": 15,
+  "refusedWithout": 2,
+  "midDiffers": 9,
+  "coarseDiffers": 0,
+  "probs": {},
+  "parties": {
+   "vertex finer, on a coarser run": 11,
+   "one level": 4
+  },
+  "rows": {
+   "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 17
+  }
+ },
+ "rest3 base seed 1 one": {
+  "seqs": 4000,
+  "batches": 23999,
+  "refused": {},
+  "restored": 10665,
+  "r071": 87,
+  "r142": 0,
+  "worst": 1.143909840221993,
+  "later": 44630,
+  "l071": 762,
+  "l142": 0,
+  "worstLater": 1.3862279906855837,
+  "digest": 0,
+  "probs": {},
+  "unequal": 0,
+  "rows": {}
+ },
+ "rest3 base seed 2 many": {
+  "seqs": 4000,
+  "batches": 11130,
+  "refused": {},
+  "restored": 10645,
+  "r071": 94,
+  "r142": 0,
+  "worst": 1.185834750697988,
+  "later": 24210,
+  "l071": 621,
+  "l142": 6,
+  "worstLater": 1.4934217066978615,
+  "digest": 0,
+  "probs": {},
+  "unequal": 1,
+  "rows": {}
+ },
+ "rest3 base seed 11 all": {
+  "seqs": 2500,
+  "batches": 2500,
+  "refused": {},
+  "restored": 7919,
+  "r071": 255,
+  "r142": 0,
+  "worst": 1.4094051677474568,
+  "later": 11332,
+  "l071": 561,
+  "l142": 0,
+  "worstLater": 1.4094051677474568,
+  "digest": 0,
+  "probs": {},
+  "unequal": 0,
+  "rows": {}
+ },
+ "rest3 base seed 12 all": {
+  "seqs": 2500,
+  "batches": 2500,
+  "refused": {
+   "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#)": 1
+  },
+  "restored": 8102,
+  "r071": 264,
+  "r142": 0,
+  "worst": 1.1940056468751055,
+  "later": 11823,
+  "l071": 535,
+  "l142": 0,
+  "worstLater": 1.1940056468751055,
+  "digest": 0,
+  "probs": {},
+  "unequal": 0,
+  "rows": {
+   "clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #)": 1
+  }
+ },
+ "rest3 base seed 13 all": {
+  "seqs": 2500,
+  "batches": 2500,
+  "refused": {},
+  "restored": 8033,
+  "r071": 209,
+  "r142": 0,
+  "worst": 1.3718123191539342,
+  "later": 11630,
+  "l071": 476,
+  "l142": 0,
+  "worstLater": 1.3718123191539342,
+  "digest": 0,
+  "probs": {},
+  "unequal": 0,
+  "rows": {}
+ },
+ "rest3 base seed 21 one": {
+  "seqs": 4000,
+  "batches": 24035,
+  "refused": {},
+  "restored": 10663,
+  "r071": 81,
+  "r142": 0,
+  "worst": 1.1835073056969743,
+  "later": 43402,
+  "l071": 721,
+  "l142": 0,
+  "worstLater": 1.332415705414497,
+  "digest": 0,
+  "probs": {},
+  "unequal": 0,
+  "again": 8,
+  "worstAgain": 1.332415705414497,
+  "rows": {}
+ },
+ "rest3 base seed 22 one": {
+  "seqs": 4000,
+  "batches": 23756,
+  "refused": {},
+  "restored": 10585,
+  "r071": 99,
+  "r142": 0,
+  "worst": 1.1482833084988382,
+  "later": 42953,
+  "l071": 859,
+  "l142": 0,
+  "worstLater": 1.3491391324337065,
+  "digest": 0,
+  "probs": {},
+  "unequal": 0,
+  "again": 10,
+  "worstAgain": 1.3491391324337065,
+  "rows": {}
+ }
+}

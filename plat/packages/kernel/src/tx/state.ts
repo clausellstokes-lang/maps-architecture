@@ -35,7 +35,7 @@ export interface TxLog {
   /** Vertices and edge pairs this item's writers touched: level consistency is checked on them at commit. */
   readonly vertices: VertexId[];
   readonly pairs: number[];
-  /** Vertices a warp or smoothing step moved (§3.3's `moved`; journalled by M0-a-13's commit, C-0197). */
+  /** Vertices a warp or smoothing step moved (journalled by M0-a-13's commit, C-0197) and the finer ones a removal seated (seats.ts): §3.3's `moved`. */
   readonly moved: VertexId[];
 }
 

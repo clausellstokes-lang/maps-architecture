@@ -1,0 +1,30 @@
+--- a/plat/packages/kernel/test/insert/step3-5/ownPoint.fuzz.test.ts
++++ b/plat/packages/kernel/test/insert/step3-5/ownPoint.fuzz.test.ts
+@@ -14,7 +14,7 @@
+ // its own (N-s11-5; M0-a-06's round S13). One key at two levels is no case of the kernel (Q232 (b)) and is drawn nowhere.
+ import fc from 'fast-check';
+ import { describe, expect, it } from 'vitest';
+-import { setOwner, clearFiner, removeEdges, retypeEdges, tx } from '../../../src/tx/index.js';
++import { setOwner, clearFiner, removeEdges, retypeEdges, tx, type CommitRecord } from '../../../src/tx/index.js';
+ import { insertChain, type ChainInsert } from '../../../src/insert/insertChain.js';
+ import { checkCI, hardProblems } from '../../../src/invariants/index.js';
+ import { decodeArena, encodeArena } from '../../../src/io/index.js';
+@@ -43,6 +43,9 @@
+ const fresh = { rederivesFrom: 0 as never };
+ type Result = KernelResult<unknown>;
+ 
++/** Did the commit of a step other than an insertion seat a finer chain's point elsewhere (one W_ATTRACTED a seat)? */
++const seated = (r: Result & { ok: true }): boolean => ((r.value as { readonly record?: CommitRecord | null } | null)?.record?.warnings ?? []).some((w) => w.code === 'W_ATTRACTED');
++
+ /** Carries one step out in a batch of its own; the sequence and the oracles' ledger follow a commit. */
+ function run(p: Plat, s: OwnStep, seq: OwnSequence): Result {
+   const chain = 'entity' in s ? seq.chains.find((c) => c.entity === s.entity) : undefined;
+@@ -136,6 +139,8 @@
+             continue;
+           }
+           add(kinds, s.what);
++          // A removal can seat a chain's own point on the edge it leaves, with its row (M0-a-06's round S15, C-0741): its place is another.
++          if (s.op !== 'insert' && seated(r)) restarted(p);
+           expect(allProblems(p), text).toEqual([]);
+           expect(shapeProblems(p), text).toEqual([]);
+           const back = decodeArena(encodeArena(p), p.key);

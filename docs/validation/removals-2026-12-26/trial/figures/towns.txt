@@ -1,0 +1,9 @@
+town | first root moved | roots equal | records, report, arena equal | verts | flagged | S8 s base / tree | all stages s base / tree
+fusion-3 | none | 6 of 6 | True True True | 16838 | 2733 2733 | 77.5 / 79.9 | 84.9 / 90.9 |   None
+integrated-4 | none | 6 of 6 | True True True | 17221 | 2688 2688 | 82.5 / 72.4 | 96.3 / 84.8 |   None
+river-5 | none | 6 of 6 | True True True | 18614 | 2754 2754 | 119.7 / 80.0 | 175.7 / 134.2 |   None
+relief-60-2 | none | 6 of 6 | True True True | 18409 | 2717 2717 | 80.7 / 95.1 | 143.8 / 149.7 |   None
+integrated-1 | none | 6 of 6 | True True True | 17039 | 2692 2692 | 74.4 / 84.2 | 80.1 / 91.9 |   None
+relief-60-1 | none | 6 of 6 | True True True | 22691 | 2977 2977 | 89.3 / 104.0 | 256.4 / 258.7 |   None
+river-2 | none | 6 of 6 | True True True | 17697 | 2703 2703 | 126.9 / 90.3 | 194.0 / 128.4 |   None
+relief-60-3 | none | 6 of 6 | True True True | 20179 | 2805 2805 | 157.7 / 83.9 | 256.5 / 150.9 |   None

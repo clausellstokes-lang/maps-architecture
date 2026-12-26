@@ -118,7 +118,11 @@ export interface CommitRecord {
   readonly steinerDissolved: number;
   /** The operations the batch charged (its work-limit total). */
   readonly work: number;
-  /** Vertices a warp or smoothing moved, Steiner re-seats and slides included, by lattice position (M0-a-13's commit journals them, C-0197). */
+  /**
+   * Vertices that changed their place, by lattice position: those a warp or smoothing moved, Steiner re-seats and slides
+   * included (M0-a-13's commit journals them, C-0197), and the finer vertices a removal seated (tx/seats.ts, §3.6). A
+   * vertex that a seat gave another's edges stands where it stood and is not listed.
+   */
   readonly moved: VertexId[];
   readonly promoted: VertexId[];
   readonly demoted: { readonly vertices: VertexId[]; readonly edges: HalfEdgeId[] };

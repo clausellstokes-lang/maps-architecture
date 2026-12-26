@@ -2089,3 +2089,157 @@ author's ledger row for the managing seat; N-s13c-7 is RELATED@1000's record. Sc
 | N-s13c-5 | **Clearance refusals of lawful removals met by this lane's probes, every one the base's as well** (OUR OWN INTERMEDIATE, verdict MAKE-IT-SUCCEED; the author's N-s13-2 and Q237's class): `moved2` seed 1, 8 of 19 243 removals, the same eight with the same text on both sides; `recipe` X arrangement 1835450333 (`arrange(1835450333, 3, 6, true)`: three roads from (1970, 3910), (1972, 3930), (2002, 3814)), removing x:3 in 40 of the 120 orders, `the vertex (1982, 3812) stands within minEdge of the edge (1972, 2583)–(1970, 3910)`, the same 40 on the base (`S/probe/out/replay-{tree,base}-1835450333.json`); `finer`, an L3 chain's end within 25 cm of the restored L2 edge: 12 twins of 2 994 on the tree, 12 on the base; three of the registered families' 11 323 refusals (a way's removal; the same three on both sides). No new refusal on the tree in any of them | the queue row of Q228's part 3 (strangers exempt only through the removed chain) | with that row |
 | N-s13c-6 | **Two disclosures in the author's ledger row L-1260, for the managing seat's word** (rule (8) of the round; no failing line): (a) `git diff --no-index --stat` of two folders outside the index, once, 'against the lane's rule that no seat runs git' — it reads nothing of the repository and no reference file: a working-rule slip, no clean-room breach; (b) files of `docs/validation/` beyond the entry's names, opened beside named ones (`q181-ruling-2026-11-12/patch.diff`, `line-fold.json`, lines of `ruling-draft.md`, `spec-a06-s11.json`, `review/review.md`, `probe/{city,city3,city5,cityf}.mjs`); the author states that none holds research, capture or reference data. This lane opened none of them and cannot confirm the statement | the managing seat reads the row (J825 (3), J871) | at the landing |
 | N-s13c-7 | **RELATED@1000 of the closing check** (`vitest related --run` over `src/tx/relevel.ts`: 574 files in 48 chunks, seed 7702513; `S/chain/relsum.py`): 574 of 574 files reported, 623 file runs, 9 289 passed, 20 failed, 15 skipped. 19 distinct red tests in 13 files, each file then alone on the tree's mirror and on the base's (`S/chain/redsum.py`): 18 red on both with the same message — Q152's six (`arr/bands/closing` ×2, `dryrun`, `hardening-s15`, `restage` ×2), `buffer.test.ts` (Q211), `layout … s5cd/trim.test.ts` ×2 (Q296), bench's summary canary (`relief-60 coarse seed 46`, the same two digests on both sides), AND EIGHT OF `arr/bands` THAT THE HEAD'S DECLARED LIST DOES NOT NAME: `derived.test.ts` 'Q191's fixed case: straight lanes at seed 279049297, 100 networks', `ladder.test.ts` ×3, `ladderfuzz.test.ts` ×2, `vertexcontact.test.ts` 'kerb(F) refuses with it …', `hardening.test.ts` '… refuses UNLAID_DEEP …' (the first seven are also the scan tests' seven; the author's N-s13-1); the nineteenth is N-s13c-4's. The summary canary stops at its first moved record, so it does not show whether a later river town's record moved with S13's declared shift (the flag kept at the shore's feet on the frame) | the eight to the head's declared list under M0-a-09's round S23; the summary re-run by the session after the merged round lands (J772 (7)) | the session's list |
+
+## Hardening round S15 — what a removal does to finer content beside it (lane `build/M0-a-06-fix-s15`, flow flow-7, 2026-12-26)
+
+Opened by the session as M0-a-06's hardening round S15 (J237 (2), J238, J567; queue rows Q303, Q373 (a), (c) and (d), Q228's part
+3). The choices row is C-0741. Write scope: the owns, and the four loans the entry names — `kernel/src/warp/warp.ts` (`sameRun` and
+its caller), `test/warp/fixtures.test.ts`, `kernel/src/invariants/batch.ts` (`placementBound`), `test/invariants/fixtures.test.ts`
+(its describe 'placement-bound'). Built from the trial's `prototype.patch`, read line by line; **six faults of the prototype were
+found and cured** (S15-1 to S15-5, S15-8): the pins and the families it was handed over with are green with all six in it. The first five were
+met by probes of this lane that lay finer content near corners, junctions and wedges (`lev.mts`, `wedge.mts`, `zz1`, `zz2`), the sixth by a pin the
+managing seat asked for.
+
+| line | outcome | where | pins |
+|---|---|---|---|
+| LINE 1, Q303: the row | **FIXED** | `invariants/batch.ts` `placementBound` | `invariants/fixtures.test.ts` 'a finer vertex on the run a moved vertex stands inside …', 'a vertex the batch's restoration made finer …' |
+| LINE 1: the seat | **FIXED** | `tx/seats.ts` `seatRestored`, `reseat` | `seats.test.ts`, describe 'Q303 …' (nine roads in one batch, and one a batch) |
+| LINE 2, Q373 (a), Q228's part 3 | **FIXED**; the refusals the entry lists stay | `tx/seats.ts`, called once in `tx.ts` `run`; `relevel.ts` exports `viewEnd` and `nearSegment`, nothing else of it changed | `seats.test.ts`, the three describes 'Q373 (a) …' (35 tests); `runs.test.ts` 'a stranger one level finer …', re-recorded (stations 12 and 13 commit) |
+| the two pins the managing seat asked for | **PINNED**; the second found S15-8 | — | `seatwork.test.ts` (new): the index queries of a batch that removed nothing; a seat that is undone |
+| LINE 3, Q373 (c) | **FIXED** | `warp.ts` `splitRun` (was `sameRun`) | `warp/fixtures.test.ts`: the bend (alone, and with way:4), the bend with way:3 through V, the finer `shape` row |
+| LINE 4, Q373 (d) | **PINNED**, tests alone | — | `runs.test.ts` 'a row in common of another level …' (N-s13c-1), 'J at the bound' (N-s13c-2); `warp/fixtures.test.ts` 'two edges of two levels …' (N-s4c-1), 'two openings of one wall …' (N-s4c-2) |
+| Q373 (b), ruled | no code | — | — |
+
+Q373 (b) (N-s13-5), as ruled: a split that has drifted more than 1.42 cm off the segment between its neighbours keeps its place and its
+flag, because a wider bound would straighten bends.
+
+### What the code does now
+
+At the commit, after every op and before the expectations and the rows, `seatFiner` goes through the levels from the batch's own to L4,
+in a batch that removed an edge or made a vertex finer. At each level: a vertex the batch restored that stands more than 1.42 cm off its
+route is put on it again; then each stranger of that level goes to the coarser party, one at a time, the breaches read again after each.
+The place is chosen in the level's own view, then the arena as it stands is asked whether it can be written; it is planned whole,
+written whole, and undone whole where what stands on the moved edges finds no place. `clearanceBreaches` holds the loops of the
+clearance row; the row's texts are `tx.ts`'s, letter for letter.
+
+### Findings of the round
+
+**S15-1 — a finer edge moved a coarser line (CONFIRMED; the prototype, and the entry's words).** 'The nearer end goes onto w, w of
+that end's level or coarser' lets the end be coarser than the edge itself. A bends at V, an L3 chain k leaves V, X joined V to W (L1),
+33 cm out: with X gone W stands 23 cm from k, its foot by V, and the prototype drew V, A's own corner, onto W. An L1 line moved 33 cm
+because an L3 chain stood there; without k it stays (`zz1.body.ts`: 414 of 3 000 drawn arrangements have the form). The rule the
+entry opens with says the coarser stays as it is, and §3.3 that a level never depends on a finer one. Now the end goes only where it is of
+the edge's own level; an end coarser than the edge stays and the edge goes through the vertex, as §3.6's step 3 would have laid it.
+Pin 'the vertex by an end of the finer edge that is coarser than it …'; mutant 60.
+
+**S15-2 — a seat onto an edge's end moved vertices of runs it had not touched (CONFIRMED).** After a seat the prototype seated again
+every finer vertex more than 0.71 cm off ANY run that ends at the vertex that stays. A vertex that earlier removals left 1 cm off A, which
+§3.6 allows, was moved for an L3 stranger at the other end of A's edge, so the L2 digest depended on it. Now the runs of the edges the seat moved alone
+are read. Pin 'a seat onto the edge's end seats again …'; mutant 61.
+
+**S15-3 — a split takes two vertices out of each other's one-ring (CONFIRMED: an arena committed with the clearance row broken).**
+Where a seat splits a – b, a is joined to b no more; if a stands within 25 cm of another edge at b, that edge is a breach from then on, and no
+row read a. `lev.mts` seed 4, sequence 1172. Now such an edge is not split, and the clearance row reads the vertices whose one-rings
+a seat changed. Pin 'an edge whose end another edge at its other end stands near …'; mutants 82, 85.
+
+**S15-4 — a finer face under the wrong part, or a throw (CONFIRMED: an arena committed with nesting broken; a commit that threw).**
+`rewalk`'s re-parenting asks ONE VERTEX of a ring that holds no coarser edge for the part it lies in; where a finer ring turns on the coarser
+chain that vertex can be the touching one, 0.7 cm off the straight route, and stands in the wrong part or in none (`the L4 face 0 lies in no part of the
+face it was nested in`). `lev.mts` seed 7, sequence 471, and seed 11, sequence 1397. `src/insert/` is not this round's: `seats.ts` takes such records
+out from under the divided face before each re-walk (`takeOut`) and puts each under the part that holds the middle of one of its edges after it
+(`putBack`). Pin 'a finer face that touches the moved chain at one vertex …', both cases; mutants 89 to 91. For M0-a-05: N-s15-1.
+
+**S15-5 — in a wedge of one degree the split point's own rounding crosses the next edge (CONFIRMED: an arena committed with two edges
+crossing).** `lev.mts` seed 10, sequence 2926: Y leaves A's junction at 1.1° and runs 0.6 cm above A below the stranger's foot; the first
+placement point for A's edge lay above Y too. Now the parts of a split edge meet no other edge and pass over no vertex
+(`bends`), and a stranger whose own edges cross the edge already has no seat. Pin 'beside an edge that leaves the same corner at one degree …'; mutant 86.
+
+**S15-6 — the two inputs the trial had not found.** (i) The swept triangle has a pin: a short chain n of the stranger's own vertex P, whose
+end lies between f's old line and its new one, joined to P and so exempt from every clearance; without the test the rotation at the new
+place is out of order (mutant 17). (ii) A place that is the stranger's own is reached through the public operations: an L1 warp may draw P to
+0.42 cm from A while X joins the two (and W to 0.01 cm from k); X gone, there is no seat and the row refuses, the arena bit for bit (mutants 62, 63).
+
+**S15-7 — what stays, declared by the entry.** Two of one level; a stranger inside a coarser run; one coarser than the batch; its own place; a
+place that what is finer, or another vertex, stands in the way of. And where the level's view alone has the breach and the seat cannot be
+written, the batch commits and that level differs from the arena without the finer content. THE CONSEQUENCE, not in the entry: the finer chain that kept
+such a stranger exempt can then not be removed BEFORE the stranger's own chain (its batch is finer than the stranger, the row refuses); in the other order both go.
+The pin 'a breach that the view of a level alone has …' holds both. The base has the same.
+
+**S15-8 — an undone seat left its neighbours in the batch's log (CONFIRMED; the arena was right).** The managing seat asked for the arena and the
+log digested before and after a seat that is written and undone. Vertices, half-edges, rows, faces, index and journals were equal bit for bit; `log.vertices`
+kept the vertices whose one-rings the undone seat had changed (S15-3's list), so the clearance row read vertices the batch had not touched. Now the list is cut
+back with the rest. Pin 'a seat that cannot be written whole', both cases; mutant 92.
+
+**THE MANAGING SEAT'S RULINGS (2026-12-26).** A seat asks no lock: the edit layer (M4) reads `moved` before it accepts an edit, and refuses or asks where a
+pinned vertex or one that carries a feature's row is in it. A seat keeps nothing under the kept-content row, and `moved` also comes from removals. The levels
+that still differ in `mid.mts` and the one batch whose op orders differ in a Steiner flag are queued as Q383.
+
+**The work of a batch that removed nothing.** `seatFiner` returns before it reads anything. Counted with one file on the base and on the tree: five
+insertions of L1 to L4 ask the index 22, 27, 28, 20 and 43 times and a warp 12 times, on both. The pin compares the counts with those of the same batches committed
+without `seatFiner`, so that a later change of the insertion does not turn it red; mutants 69, 93.
+
+### Measured, base → tree
+
+The first three families are the trial's (its base figures: `docs/validation/removals-2026-12-26/trial/figures/counts.json`), run again on the
+tree's source; `lev.mts` and `wedge.mts` are this lane's. A refusal ends its sequence. After every commit: the arena's oracles, the suite's
+CI rows, the index, save and load, and the digests kept from commit to commit against fresh ones.
+
+| family | base: refused | tree: refused | after the commits |
+|---|---|---|---|
+| `str.mts`, seeds 1 to 3, 5 534 sequences | 241 | 9, of them 7 with both parties of one level | 0 problems; the batch level's digest as without the finer chains |
+| `net.mts`, seeds 3 and 4, 4 983 batches | 91 | 14, of them 10 of one level | the same; an order of the ops that gives another arena: 165 of 8 574, base 162 (the trial's three are one sequence the base refuses) |
+| `mid.mts`, seed 2, 1 423 sequences | 106 | 15, of them 4 of one level | the same; 9 levels differ (S15-7) |
+| `lev.mts`, seeds 4 and 5: chains of L2 to L4 on roads, splits and corners; every level against the arena without what is finer | 965 of 13 038 removals | 58 of 13 731, of them 32 of one level | 0 problems; a level differs where a seat of its view was not written (about 8 in 1 000 removals), and in the few cases of N-s15-2 |
+| `wedge.mts`, seed 1: roads that leave one junction at 0.5 to 6 degrees | 497 of 2 845 (72 refused without the finer chains too) | 133 of 2 961 (71) | 0 problems |
+| **the registered families** (S9's six, 52 940 batches, `census.mts`) | 11 839 | every batch of the wide families equal, 11 627 of 52 000; in the ten regression sequences one refusal is gone | — |
+
+**The registered families' refusal census** (J264): fuzz default 59 / 336, along 104 / 384, wide default 3 478 / 16 800, along 4 575 /
+19 200, heavy 3 574 / 16 000, as on the base, line for line. Of the ten regression sequences nine are equal; in 5606 (lane-heavy, × 7 919) batch
+10, the removal of a way, was refused by the clearance row on the base and commits, one vertex seated. The batches after it are drawn from another
+arena and are others from there on: 18 of the other 19 insert a way into a finer face and are refused E_KEPT (kept content, the generator's
+draw; 10 on the base's own history), so the raw count of that sequence rises, 49 → 56 of 220, while the refusal of a LAWFUL input is one fewer. Two clearance
+refusals of removals stay in the families: default 173 @9 and lane-heavy 5413 @28, both two of ONE LEVEL (L1).
+
+**Verdicts (J290):** two of one level — LAWFUL or our own intermediate, MAKE-IT-SUCCEED in principle, no cure asked for by the entry (its
+count is above); a finer party with something in its way, or its own place — the same class, the clearance row's refusal, typed and
+visible, nothing written; a removal of a finer chain that alone keeps a coarser stranger exempt (S15-7) — the user has the other order.
+
+### Self-check (J183)
+
+One mirror, `/home/user/maps-scratch/waves/selfcheck-build-M0-a-06-fix-s15/plat` (a real copy, no link into the tree, `@plat/kernel` resolving inside);
+`/home/user/maps-scratch/waves/build-a06s15/mut.py`, each file restored after; the round's own test files at 100 runs, one exit file each in `…/mut/`.
+**72 mutants, 65 red**: every one the entry names, and those of S15-1 to S15-6. The base's sources under the round's tests: 30 red.
+
+| id | the fault | red |
+|---|---|---|
+| 01 – 16, 18, 20 – 29 | LINE 2's and LINE 1 (b)'s, as the trial laid them (no seat; no `shape` row; never onto an end; what stands on the edges left; the coarsest walked first; an empty part's record; a stored half-edge finer than its level; no edge through a vertex; the restored not seated; at one and at three hot pixels; rows, pin, flag, `moved`, the index; one seat a batch; the moved edges' clearance; a key meeting itself; test (i); what is finer not asked, or passed by; the view; the undoing; the parts' clearance; no warning; one level) | all |
+| 17 | the swept triangle not read | 'a vertex between a moved edge's old line and its new one …' |
+| 30 – 34, 80 | LINE 1 (a): the restored not read; at three; at one; the seated at two; the neighbours of a vertex inside a run; the placed at two | all, `invariants/fixtures.test.ts` |
+| 40 – 44 | LINE 3: the `shape` rows not read; any of them for every entity; a finer one counted. LINE 4: two levels; the ordinal | all, `warp/fixtures.test.ts` |
+| 50, 51 | LINE 4: a row of any level; three hot pixels | all, `runs.test.ts` |
+| 60 | an end coarser than the edge moved (S15-1) | 'the vertex by an end … coarser than it' |
+| 61 | every run of the vertex that stays (S15-2) | 'a seat onto the edge's end seats again …' |
+| 62, 63 | a place that is the stranger's own, vertex and edge | 'a place that is the stranger's own …' |
+| 65, 66 | an undone seat left in `moved`; a re-seat that does not ask what is finer | 'a breach that the view of a level alone has …'; 'what stands on a moved edge would come beside …' |
+| 67, 69, 79 | the finest level first; every batch asks; the levels below the batch's too | 'the coarser stranger first …'; 'a warp seats nothing …'; 'a stranger coarser than the batch …' and more |
+| 71 – 78 | the other end; two edges joining one pair, onto an end and onto the edge; a stranger inside a coarser run; `minEdge` of the moved edges and of the parts; the way crossed; the new point beside another edge | all |
+| 82, 85, 86 | the ends of a split edge that part (S15-3), with and without the row behind it; the parts across another edge (S15-5) | all |
+| 89, 90 | `rewalk` left to ask a vertex; a ring always under the divided face (S15-4) | 'a finer face that touches …'; 'a finer island inside the pocket …' |
+| 92 | an undone seat's neighbours left in the log (S15-8) | 'what stands on the moved edge would come beside …', 'what stands on the moved edge has no place …' (`seatwork.test.ts`) |
+| 93 | an insertion that reads the breaches and seats none | 'asks the index as often as without the seats …' |
+| 64 | a row the vertex already carries doubled | none: no input found. Both vertices would have to carry one key, which role consistency refuses for a feature and the chain-meets-itself test for all but two roles of one entity |
+| 68 | the strangers before the restored vertices | none: the order is the entry's; no input found where it shows |
+| 83, 87, 88 | the bend not asked for an edge led through a vertex; a vertex between the edge and its parts; a stranger whose own edges cross the edge | none in 3 000 sequences each of `wedge.mts` and `lev.mts`: guards of the planar order |
+| 84 | the clearance row not told whose one-rings changed | none, by design: a second net under 82, red with it (85) |
+| 91 | a ring put under another part not listed | none: in each case found the removal itself had changed that record's parent |
+
+### Findings (reported, not this round's)
+
+| id | finding | owner | when |
+|---|---|---|---|
+| N-s15-1 | `insert/rewalk.ts` `reparent` asks one VERTEX of a ring without a coarser edge for its part; a ring that touches a part's boundary at that vertex goes under the wrong part or throws (S15-4). No insertion was found to reach it: 3 000 drawn chains that divide such a face are each refused E_KEPT. The cure is the middle of an edge, as `seats.ts` `putBack` has it, which could then go | M0-a-05 | the hardening pass |
+| N-s15-2 | On the base and the tree alike a coarse level's digest can depend on a finer chain after a removal: `lev.mts` seed 4 #854 (an L1 split stays because the edge restored would join a pair of vertices that an L4 edge joins already) and seed 6 #794, #1373 (the flag and `shape` row of an L3 vertex an L4 chain passes). Valid arenas; 3 in the 27 365 removals of seeds 4 to 7 | M0-a-06 | the session's ruling, with N-s13-6 |
+| N-s15-3 | On the base and the tree alike, without the suite wired, a dissolution can commit an arena whose rotation is out of order: in a wedge of about 0.3 degrees the edge restored, straight over 1.4 cm, passes over the end of a road of its own level (`wedge.mts` seed 2 #119, seed 3 #157: 2 of 4 798 sequences). The suite's `simple-faces` row refuses the batch where it is wired | M0-a-06 (`relevel.ts` `mayLeave`) | the hardening pass |
+| N-s15-4 | A seat asks no lock and keeps no content. RULED on 2026-12-26 (above): nothing to build in the kernel | M4 | with the edit layer |
+| N-s15-5 | A place whose coarser parts come within `minEdge` of a vertex that already stood that near the whole edge is taken, as the entry orders ('it is seated in its turn'); where that vertex was exempt through the edge's end and is of the edge's own level nothing seats it, and the row refuses. PLAUSIBLE, by reading; a variant that passes such places by changed no outcome in 13 277 removals of four families | M0-a-06 | with two of one level |
+| N-s15-6 | **A test of M0-a-05's turns red with this round, and its cure is in that file.** `test/insert/step3-5/ownPoint.fuzz.test.ts` (round S21, LINE 4), at PLAT_FUZZ_SEED=20261226 with 1 000 runs after 936 sequences (draw 427811950): 'one shape row too many: own:1 at (1766, 2000) L2'. Green on the base, where that removal was refused and counted as 'clearance (Q237)'. THE ARENA IS RIGHT: own:1 (L2) bent at (1766, 1990) with its `shape` row; own:0 gone, that point stood 10 cm from the lane, and the seat put it on the lane at (1766, 2000) with its row, which it needs there. The test's ledger knows an own point by its place and no step but an insertion that moves one. Cure: after a commit that is no insertion and reports W_ATTRACTED, `restarted(p)`, as the file does after a warp — tried in the mirror alone: green at that seed with 1 000 runs and at full strength (10 000 sequences) at seeds 20261226, 1, 2 and 3, each with 13 or fewer removals refused for clearance. `test/insert/` is closed to this round | M0-a-05, or a loan of the file to this round | before the round's commit |
