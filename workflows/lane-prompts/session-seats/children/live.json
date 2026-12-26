@@ -880,7 +880,7 @@
    "session": "session_01FE9mEwfh3cGEy9BCizq1kV",
    "branch": "wip/child-e04s9",
    "created": "2026-12-26T03:20Z",
-   "round": "M0-e-04 S9 builds (34 mutants dead, long runs); S10 ruled 06:50Z with the scrap exception, builds after S9; one check over both",
+   "round": "M0-e-04 S9 in its long runs; S10 bound (two lines), builds after it; one check over both",
    "lanes": [
     "build/M0-e-04-fix-s9",
     "build/M0-e-04-fix-s10",
@@ -950,7 +950,7 @@
    "session": "session_01FE9mEuJaV6yPFQBKgALYAv",
    "branch": "wip/child-c02s18",
    "created": "2026-12-25T23:10Z",
-   "round": "M0-c-02 S18 (Q365: a wall crosses a river by the short way; with Q333, Q334, Q337): trial, text, build, closing check, next 19",
+   "round": "M0-c-02 S18: PASS (1bad5f038), joined with L-1222",
    "lanes": [
     "build/M0-c-02-fix-s18",
     "check/M0-c-02-close-s18"
@@ -960,7 +960,8 @@
    "again": "M0-c-02 S18 is built and joined; its closing check (fable, NEXT 19) runs since 03:40Z",
    "class": 1,
    "plain": "a wall crosses a river by the short way",
-   "launch": "tools/session/seat/hd-create.json"
+   "launch": "tools/session/seat/hd-create.json",
+   "state": "done"
   },
   {
    "letter": "HE",
@@ -995,7 +996,7 @@
    "session": "session_01FE9mEuwz25npvW3HMtyd6T",
    "branch": "wip/child-c04s17",
    "created": "2026-12-26T01:28:37Z",
-   "round": "M0-c-04 S17 (Q369 with Q361, Q300): roads side by side become one, every gate finds a way; trial on wip/s17-trial-base, then waits for the build's base; NEXT 24; L-1600, C-0960, notes from N-220",
+   "round": "M0-c-04 S17 written (e746ee673), its five folders at 10 run; the hash at the landing, then its check",
    "lanes": [
     "build/M0-c-04-fix-s17",
     "check/M0-c-04-close-s17"
@@ -1151,7 +1152,7 @@
    "session": "session_01FE9mEvcfwPNJgQpwtN6LuB",
    "branch": "wip/child-c02s20",
    "created": "2026-12-26T03:26Z",
-   "round": "M0-c-02 S20 (the wall's own line), trial on wip/j3-ahead, then waits for the build's base",
+   "round": "M0-c-02 S20 bound 07:21Z (eight lines), builds on eb6b5101b; then S22, the speed rows 1, 2, 5 with the same map; one check over both",
    "lanes": [
     "build/M0-c-02-fix-s20",
     "check/M0-c-02-close-s20"
@@ -1202,7 +1203,7 @@
    "session": "session_01FE9mEtneuPTVMrSPULWAt5",
    "branch": "wip/child-b03s14",
    "created": "2026-12-26T05:17Z",
-   "round": "M0-b-03 S14 (no block longer than 160 m, pieces no cut takes, blocks without a street), trial first on wip/whole-ahead",
+   "round": "M0-b-03 S14 bound 07:17Z (four lines; forty cities 5.51 to 3.26 %), builds on ec282daf6; land on 10 runs, the long runs beside the check",
    "lanes": [
     "build/M0-b-03-fix-s14",
     "check/M0-b-03-close-s14"
