@@ -1,0 +1,634 @@
+diff --git a/plat/packages/kernel/src/insert/insertChain.ts b/plat/packages/kernel/src/insert/insertChain.ts
+index fd313996f..1a977031c 100644
+--- a/plat/packages/kernel/src/insert/insertChain.ts
++++ b/plat/packages/kernel/src/insert/insertChain.ts
+@@ -66,7 +66,7 @@
+ //
+ // Readings: C-0177, C-0202, C-0209, C-0215, C-0217, C-0221, C-0302, C-0423.
+ // Rulings: N-37 – N-46, N-53, N-55, N-61 (checks/M0-spec-notes.md).
+-import {
++import { rowsOfKey,
+   addRole,
+   compareVertices,
+   handleOf,
+@@ -94,7 +94,7 @@ import { segmentCloserThan } from './placement.js';
+ import { decimate, segmentsMeet, type Knot } from './decimate.js';
+ import { carriesRow } from './splitThrough.js';
+ import { outsideDetail, rewalk, TX_FACES_WALKED } from './rewalk.js';
+-import { clearanceBreach, crowded, portSearch, OVER_LIMIT, recordHolding, RETRACE_DETAIL, routeAlongExisting, share, snapRound, writeEdge, writePorts, type ClearanceBreach, type Port } from './snapRound.js';
++import { clearanceBreach, crowded, portSearch, type PortSearch, OVER_LIMIT, recordHolding, RETRACE_DETAIL, routeAlongExisting, share, snapRound, writeEdge, writePorts, type ClearanceBreach, type Port } from './snapRound.js';
+ import {
+   applyLanding,
+   carriesOwnKey,
+@@ -1286,7 +1286,7 @@ function routed(ctx: ChainCtx, log: IndexLog, a: VertexId, b: VertexId): KernelR
+     const k = C.promoted.indexOf(v, p0);
+     return (i >= 0 && i < (m as Mark).vertices) || (k >= 0 && k < (m as Mark).promoted);
+   };
+-  ctx.path = { order: [], marks: new Map(), mark: () => markOf(ctx, log), back: (m) => rollback(ctx, log, m as Mark), placedBefore, end: b, cuts: 0, restart: null };
++  ctx.path = { order: [], marks: new Map(), mark: () => markOf(ctx, log), back: (m) => rollback(ctx, log, m as Mark), placedBefore, end: b, cuts: 0, tried: new Map(), restart: null };
+   ctx.provenance = new Map();
+   return snapRound(ctx, a, b);
+ }
+@@ -1615,6 +1615,24 @@ function writeShapeRows(ctx: ChainCtx, placed: readonly VertexId[]): void {
+   for (const [v, entity] of due) addRole(p, v, { role: SHAPE, entity }, n);
+ }
+ 
++/**
++ * A key stands at one level (§3.4; round S24, Q297): a chain whose key — role, entity, ordinal — already stands at another
++ * level than the batch's is unlawful input, refused by name before anything is read, charged or written. Its row would
++ * leave a coarser and a finer run of one key on one edge or end to end, which neither §3.10's level row, a rekey nor a
++ * removal can read. The key's rows are read by their chain, no index query. The first such row's text, or null.
++ */
++function secondLevel(p: Plat, roles: readonly RoleRow[], n: Level): string | null {
++  for (const r of roles) {
++    const h = handleOf(p, r.entity);
++    if (h < 0) continue;
++    for (const row of rowsOfKey(p, roleIdOf(r.role), h, r.ordinal ?? 0)) {
++      const m = p.roles.level[row];
++      if (m !== n) return `(${r.role}, ${r.entity}) stands at L${m}: an L${n} batch gives no key a second level (§3.4)`;
++    }
++  }
++  return null;
++}
++
+ /**
+  * §3.4's `insertChain(tx, points, roles, cls, opts)` (see the module comment). `roles` are the chain's edge rows, every
+  * new and shared edge gaining each at the batch's level; `opts.knots` its vertex rows.
+@@ -1632,6 +1650,8 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+     check(k.role !== SHAPE, 'a knot row is no shape row: the role is kernel-internal (§2.2 rule 3)');
+     check(k.entity !== undefined || roles.length > 0, 'a knot row without an entity takes the chain\'s own, which its first row names');
+   }
++  const two = secondLevel(p, roles, n);
++  if (two !== null) return err('E_LEVEL', two);
+   const d = decimate(tx, points, cls, opts);
+   if (!d.ok) return passOn(d);
+   const dec = d.value;
+@@ -1943,10 +1963,25 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+       const aFree = a >= 0 ? ok([]) : freeSpots(ctx, pa, raysFrom(pa), PORT_SPOTS, true);
+       const bFree = b >= 0 ? ok([]) : freeSpots(ctx, pb, raysFrom(pb), PORT_SPOTS, true);
+       if (!aFree.ok || !bFree.ok) return null;
+-      const search = portSearch(ctx, { pa, pb, a, b, aFree: aFree.value, bFree: bFree.value, ownPairs: priorPairs(ctx), ownVertices: priorPath(ctx, a, b) });
++      const ends = { pa, pb, a, b, aFree: aFree.value, bFree: bFree.value, ownPairs: priorPairs(ctx), ownVertices: priorPath(ctx, a, b) };
++      const search = portSearch(ctx, ends);
+       if (!search.ok || search.value === null) return null;
++      const plain = portPaths(from, a, b, pa, pb, search.value);
++      if (plain !== null) return plain;
++      if (ctx.fifth?.pairs !== true) return null;
++      // Then through each fan of the band (round S24).
++      for (const fan of search.value.fans()) {
++        const through = portSearch(ctx, { ...ends, fan });
++        if (!through.ok || through.value === null) return null;
++        const g = portPaths(from, a, b, pa, pb, through.value);
++        if (g !== null) return g;
++      }
++      return null;
++    };
++    /** The paths of one search written and judged in turn (`portRoute`): the first that stands, or null, everything back to `from`. */
++    const portPaths = (from: Mark, a: VertexId, b: VertexId, pa: LatticePoint, pb: LatticePoint, search: PortSearch): { a: VertexId; b: VertexId; landMark: Mark } | null => {
+       for (let tried = 0; tried < PORT_PATHS; tried++) {
+-        const path = search.value.next();
++        const path = search.next();
+         if (path === null) return null;
+         let landMark = from;
+         const w = writePorts(ctx, path, a, b, () => {
+@@ -1974,6 +2009,67 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+         const start = blame === null ? path.length - 1 : blame.port;
+         const port = [start, start - 1, start + 1, ...path.keys()].find(free);
+         if (port === undefined) return null;
++        search.giveUp(path[port], blame !== null && blame.host && port === blame.port);
++      }
++      rollback(ctx, log, from);
++      return null;
++    };
++    /**
++     * THE PAIR (round S24): two segments of the run, pa → [mid] → pb, routed together by the port route, everything undone
++     * back to `from` first; the middle point's landing is a port of both bands, chosen with the way on from it — a landing that
++     * keeps clearance only once the second segment leaves it for the right neighbour, or the one side of a fan the
++     * second segment can go on from. Written in two parts, each judged by the bound of its own segment, the whole by
++     * clearance. As `portRoute` else.
++     */
++    const pairRoute = (from: Mark, a: VertexId, aIdx: number, mIdx: number, b: VertexId, idx: number): { a: VertexId; m: VertexId; b: VertexId; midMark: Mark; landMark: Mark } | null => {
++      rollback(ctx, log, from);
++      const pa = dec.points[aIdx];
++      const pm = dec.points[mIdx];
++      const pb = dec.points[idx];
++      const aFree = a >= 0 ? ok([]) : freeSpots(ctx, pa, raysFrom(pa), PORT_SPOTS, true);
++      const bFree = b >= 0 ? ok([]) : freeSpots(ctx, pb, raysFrom(pb), PORT_SPOTS, true);
++      if (!aFree.ok || !bFree.ok) return null;
++      const search = portSearch(ctx, { pa, pb, a, b, aFree: aFree.value, bFree: bFree.value, mid: { at: pm, free: raysFrom(pm) }, ownPairs: priorPairs(ctx), ownVertices: priorPath(ctx, a, b) });
++      if (!search.ok || search.value === null) return null;
++      for (let tried = 0; tried < PORT_PATHS; tried++) {
++        const path = search.value.next();
++        if (path === null) return null;
++        const mAt = search.value.midAt();
++        let midMark = from;
++        const w1 = writePorts(ctx, path.slice(0, mAt + 1), a, -1, () => {
++          midMark = markOf(ctx, log);
++        });
++        let blame: { readonly port: number; readonly host: boolean } | null = null;
++        if (w1.ok) {
++          const inA = inFidelity(ctx, from, pa, pm);
++          const landMark = markOf(ctx, log);
++          const vm = w1.vertices[mAt];
++          const w2 = writePorts(ctx, path.slice(mAt), vm, b, () => {});
++          if (w2.ok) {
++            const vertices = [...w1.vertices, ...w2.vertices.slice(1)];
++            const [va, vb] = [vertices[0], vertices[vertices.length - 1]];
++            const breach = wholeBreach(ctx, from, [va, vm, vb]);
++            if (breach === null && inA && !outsideL0(ctx, from) && inFidelity(ctx, landMark, pm, pb)) {
++              if (a < 0) warnMoved(pa, path[0]);
++              warnMoved(pm, path[mAt]);
++              if (b < 0) warnMoved(pb, path[path.length - 1]);
++              if (ctx.fifth != null) ctx.fifth.viaPorts = true;
++              return { a: va, m: vm, b: vb, midMark, landMark };
++            }
++            blame = breach === null ? null : portBehind(path, vertices, breach);
++          } else {
++            if (w2.refusal.code === 'E_WORK_LIMIT') break;
++            blame = { port: mAt + w2.at, host: false };
++          }
++        } else {
++          if (w1.refusal.code === 'E_WORK_LIMIT') break;
++          blame = { port: w1.at, host: false };
++        }
++        rollback(ctx, log, from);
++        const free = (i: number): boolean => i >= 0 && i < path.length && !(i === 0 && a >= 0) && !(i === path.length - 1 && b >= 0);
++        const start = blame === null ? path.length - 1 : blame.port;
++        const port = [start, start - 1, start + 1, ...path.keys()].find(free);
++        if (port === undefined) return null;
+         search.value.giveUp(path[port], blame !== null && blame.host && port === blame.port);
+       }
+       rollback(ctx, log, from);
+@@ -2045,6 +2141,52 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+         prevMark = null;
+         return true;
+       };
++      /**
++       * The pair in the fifth pass's place of last resort (round S24): the segment into point `j` that nothing routes, with the
++       * segment after it (`from`, `end` as `byPorts` reads them), else with the one before it. Returns how many points
++       * the walk has moved on past `j` (1 or 0), or null when neither pair keeps a route.
++       */
++      const byPair = (j: number, from: Mark, end: VertexId): 0 | 1 | null => {
++        if (ctx.fifth?.pairs !== true) return null;
++        const after = j + 1 < k ? j + 1 : j + 1 === k && run.closed ? 0 : -1;
++        if (after >= 0 && end < 0) {
++          const joint = pprev < 0 && prevLand !== null;
++          const onPrev = vs.slice(0, j).filter((i) => landed[i] === prev);
++          const last = landed[vs[after]];
++          if (!(after === 0 && joint)) {
++            const g = pairRoute(joint ? (prevLand as Mark) : from, joint ? -1 : prev, prevIdx, vs[j], last, vs[after]);
++            if (g !== null) {
++              for (const i of onPrev) landed[i] = g.a;
++              landed[vs[j]] = g.m;
++              landed[vs[after]] = g.b;
++              pprev = g.m;
++              pprevIdx = vs[j];
++              prevLand = last < 0 ? g.landMark : null;
++              prevPicks = 0;
++              prev = g.b;
++              prevIdx = vs[after];
++              prevMark = null;
++              return 1;
++            }
++          }
++        }
++        if (pprev < 0 || prevLand === null) return null;
++        const b = j < k ? end : landed[vs[0]];
++        const idx = j < k ? vs[j] : vs[0];
++        const onPrev = vs.slice(0, j).filter((i) => landed[i] === prev);
++        const g = pairRoute(prevLand, pprev, pprevIdx, prevIdx, b, idx);
++        if (g === null) return null;
++        for (const i of onPrev) landed[i] = g.m;
++        landed[idx] = g.b;
++        pprev = g.m;
++        pprevIdx = prevIdx;
++        prevLand = b < 0 ? g.landMark : null;
++        prevPicks = 0;
++        prev = g.b;
++        prevIdx = idx;
++        prevMark = null;
++        return 0;
++      };
+       // The shortcut over clear ground: the first pass alone, no run of its own to follow, no finer record to walk.
+       const short = shortcut && ctx.chainPath === 'watch' && ctx.extended !== true && ctx.own == null && nothingFiner(p, n);
+       for (let j = 0; j < k; j++) {
+@@ -2080,7 +2222,12 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+           const joint = pprev < 0 && prevLand !== null;
+           if (byPorts(j, markOf(ctx, log), v) !== null) continue;
+           // The start landed again with the segment is undone with it: nothing stands to route on from.
+-          if (joint) return refuse({ code: 'E_INVARIANT', detail: 'insert: no port route from the run\'s first point' });
++          if (joint) {
++            const by = byPair(j, prevLand as Mark, v);
++            if (by === null) return refuse({ code: 'E_INVARIANT', detail: 'insert: no port route from the run\'s first point' });
++            j += by;
++            continue;
++          }
+         }
+         if (v < 0) {
+           const pt = dec.points[idx];
+@@ -2094,7 +2241,11 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+           ctx.chainEnd = false;
+           if (!l.ok) {
+             const g = ctx.fifth != null && prev >= 0 && l.code !== 'E_WORK_LIMIT' ? byPorts(j, before, -1) : null;
+-            if (g === null) return refuse(l);
++            if (g === null) {
++              const by = ctx.fifth != null && prev >= 0 && l.code !== 'E_WORK_LIMIT' ? byPair(j, before, -1) : null;
++              if (by === null) return refuse(l);
++              j += by;
++            }
+             continue;
+           }
+           v = l.value.vertex;
+@@ -2115,7 +2266,11 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+             const onPrev = vs.slice(0, j).filter((i) => landed[i] === prev);
+             const t = turns(joint ? (prevLand as Mark) : landMark, joint, joint ? prevPicks : 1, prevIdx, prev, idx, nextPt, picks);
+             if (t === null) {
+-              if (byPorts(j, landMark, -1) === null) return refuse(r);
++              if (byPorts(j, landMark, -1) === null) {
++                const by = byPair(j, landMark, -1);
++                if (by === null) return refuse(r);
++                j += by;
++              }
+               continue;
+             }
+             if (!t.ok) return refuse(t);
+@@ -2133,7 +2288,12 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+             const re = r.code !== 'E_INVARIANT' || !landedNow || (mark === null && prevMark === null) ? passOn<{ a: VertexId; b: VertexId }>(r) : reland(prev, prevIdx, prevMark, idx, mark, nextPt, r);
+             if (!re.ok) {
+               // The fifth pass's last reading (round S18, LINE 1): the port route of the segment it is refusing.
+-              if (ctx.fifth == null || re.code === 'E_WORK_LIMIT' || byPorts(j, landMark ?? segMark, landMark === null ? v : -1) === null) return refuse(re);
++              if (ctx.fifth == null || re.code === 'E_WORK_LIMIT') return refuse(re);
++              if (byPorts(j, landMark ?? segMark, landMark === null ? v : -1) === null) {
++                const by = byPair(j, landMark ?? segMark, landMark === null ? v : -1);
++                if (by === null) return refuse(re);
++                j += by;
++              }
+               continue;
+             }
+             v = re.value.b;
+@@ -2171,7 +2331,7 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+         const closeMark = markOf(ctx, log);
+         const r0 = routeSegment(ctx, log, prev, landed[vs[0]], dec.points[prevIdx], dec.points[vs[0]]);
+         const r = r0.ok || !boundRefusal(r0) || ctx.extended !== true ? r0 : splitRoute(prev, dec.points[prevIdx], landed[vs[0]], dec.points[vs[0]], SPLIT_DEPTH, r0);
+-        if (!r.ok && (ctx.fifth == null || r.code === 'E_WORK_LIMIT' || portRoute(closeMark, prev, prevIdx, landed[vs[0]], vs[0]) === null)) return refuse(r);
++        if (!r.ok && (ctx.fifth == null || r.code === 'E_WORK_LIMIT' || (portRoute(closeMark, prev, prevIdx, landed[vs[0]], vs[0]) === null && byPair(k, closeMark, landed[vs[0]]) === null))) return refuse(r);
+         if (ctx.chainPath === 'back' && retracedNow(ctx) && !closeMark.reentry) return SEAM;
+       }
+       // Read for the port route's rule below: is the run a simple path or ring?
+@@ -2241,7 +2401,7 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+     return ok({ placed }, ctx.warnings);
+   };
+   // One pass of the op from its start: step 1's merges go on with the chain (C-0170 (2)), then `run`.
+-  const attempt = (extended: boolean, strip: 0 | 1 | null = null, fifth = false, ports = false): KernelResult<ChainInsert> => {
++  const attempt = (extended: boolean, strip: 0 | 1 | null = null, fifth = false, ports = false, pairs = false): KernelResult<ChainInsert> => {
+     ctx.extended = extended;
+     // Every pass starts from §3.6's own readings (a throw caught below may have left a route's reading set).
+     ctx.strict = false;
+@@ -2256,7 +2416,7 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+     ctx.cutStretch = null;
+     ctx.strip = strip === null ? null : { variant: strip, a: null, b: null };
+     // The fifth pass's field (round S14): set by its attempt alone, reset by every other.
+-    ctx.fifth = fifth ? { a: null, b: null, ports, viaPorts: false, twisted: false } : null;
++    ctx.fifth = fifth ? { a: null, b: null, ports, pairs, viaPorts: false, twisted: false } : null;
+     ctx.endStretch = false;
+     ctx.fifthPick = null;
+     landed.fill(-1);
+@@ -2372,8 +2532,18 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+   if (!result.ok && boundRefusal(result) && !reentered(result)) {
+     ctx.chainPath = 'back';
+     ctx.endRules = true;
++    const meter = (globalThis as { __att?: unknown[] }).__att;
++    const w0 = tx.work.total;
++    const again = (r: KernelResult<ChainInsert>): boolean => !r.ok && (!reentered(r) || ctx.fifth?.viaPorts === true) && r.code !== 'E_WORK_LIMIT';
+     let fifth = attempt(true, null, true);
+-    if (!fifth.ok && (!reentered(fifth) || ctx.fifth?.viaPorts === true) && fifth.code !== 'E_WORK_LIMIT') fifth = attempt(true, null, true, true);
++    const w1 = tx.work.total;
++    const ok1 = fifth.ok;
++    if (again(fifth)) fifth = attempt(true, null, true, true);
++    const w2 = tx.work.total;
++    const ok2 = fifth.ok;
++    // The third attempt (round S24): the port route first as in the second, with the fan and the pair behind it.
++    if (again(fifth)) fifth = attempt(true, null, true, true, true);
++    meter?.push({ before: w0, first: w1 - w0, ok1, second: w2 - w1, ok2, third: tx.work.total - w2, ok3: fifth.ok, segs: dec.points.length });
+     ctx.fifth = null;
+     ctx.chainPath = null;
+     if (fifth.ok) result = fifth;
+diff --git a/plat/packages/kernel/src/insert/snapRound.ts b/plat/packages/kernel/src/insert/snapRound.ts
+index fdb699d4a..18d01b00a 100644
+--- a/plat/packages/kernel/src/insert/snapRound.ts
++++ b/plat/packages/kernel/src/insert/snapRound.ts
+@@ -618,7 +618,15 @@ function route(ctx: ChainCtx, a: VertexId, b: VertexId, pass: number, exclude: R
+     for (const v of cut) t.marks.delete(v);
+     t.back(t.marks.get(x));
+     t.cuts += 1;
+-    t.restart = { from: x, pass, exclude: withAll(exclude, ...cut.filter((v) => isVertexLive(p, v))) };
++    // The way on from x is a function of the arena at x's mark, what is excluded and what the reading knows of its vertices
++    // (`ctx.provenance`, which only grows); the pass is counted, never read: the same three a second time, the route goes round for ever, and is refused at
++    // once (round S24, Q328).
++    const without = withAll(exclude, ...cut.filter((v) => isVertexLive(p, v)));
++    const key = `${ctx.provenance?.size ?? 0}:${[...without].sort((u, w) => u - w).join(',')}`;
++    const tried = t.tried.get(mx) ?? new Set<string>();
++    if (tried.has(key)) return err('E_INVARIANT', `${RETRACE_DETAIL} for ever, at (${X[x]}, ${Y[x]})`);
++    t.tried.set(mx, tried.add(key));
++    t.restart = { from: x, pass, exclude: without };
+     return ok(null);
+   };
+   const path = routeBetween(p, a, b, n);
+@@ -1054,6 +1062,10 @@ export interface Port {
+ export interface PortSearch {
+   /** The next path, its ports from the start to the end; null when none is left, or a cap or the work limit is reached. */
+   readonly next: () => readonly Port[] | null;
++  /** The place in the last path of the middle point's landing (a pair of segments, `PortEnds.mid`), else −1. */
++  readonly midAt: () => number;
++  /** The fans (`PortEnds.fan`) of the band, nearest the input first, at most FANS. */
++  readonly fans: () => readonly (readonly Port[])[];
+   /** Gives up a port (never used again), or a host (never split again) — the one a refused path is charged to. */
+   readonly giveUp: (g: Port, host: boolean) => void;
+ }
+@@ -1066,6 +1078,10 @@ export interface PortEnds {
+   readonly b: VertexId;
+   readonly aFree: readonly LatticePoint[];
+   readonly bFree: readonly LatticePoint[];
++  /** THE PAIR (round S24): the input point between two segments pa → mid → pb routed together, and its free landings. */
++  readonly mid?: { readonly at: LatticePoint; readonly free: readonly LatticePoint[] };
++  /** THE FAN (round S24): three seats to pass through, their hosts split nowhere else. */
++  readonly fan?: readonly Port[];
+   readonly ownPairs: ReadonlySet<number>;
+   readonly ownVertices: ReadonlySet<VertexId>;
+ }
+@@ -1083,6 +1099,8 @@ export function crowded(taken: readonly { readonly x: number; readonly y: number
+   const apart = PORT_APART + off * PORT_WIDEN;
+   return taken.some((w) => (w.x - q.x) * (w.x - q.x) + (w.y - q.y) * (w.y - q.y) < apart * apart);
+ }
++/** The most fans of one segment the port route tries (round S24). */
++const FANS = 8;
+ /** The rings round an end's input point its landing is looked for in, in turn: the point itself, √2 · `attractCm`, the bound (squared). */
+ const PORT_RINGS: readonly number[] = [0, 2 * LATTICE.attractCm * LATTICE.attractCm, FIDELITY_SQ];
+ 
+@@ -1113,7 +1131,15 @@ export function portSearch(ctx: ChainCtx, ends: PortEnds): KernelResult<PortSear
+   const { pa, pb } = ends;
+   if (!charge(tx, INSERT_ATTRACT_QUERIES, 1)) return workLimitHit(INSERT_ATTRACT_QUERIES);
+   // Everything within `attractCm` of the band: what a port or an arc inside it is judged against.
+-  const near = query(p, tx.key, 4, segmentBox(pa.x, pa.y, pb.x, pb.y, Math.ceil(BOUND) + ATTRACT), { vertices: true, edges: true });
++  const pm = ends.mid?.at ?? null;
++  const [bx0, bx1] = [Math.min(pa.x, pb.x, pm?.x ?? pa.x), Math.max(pa.x, pb.x, pm?.x ?? pa.x)];
++  const [by0, by1] = [Math.min(pa.y, pb.y, pm?.y ?? pa.y), Math.max(pa.y, pb.y, pm?.y ?? pa.y)];
++  const near = query(p, tx.key, 4, segmentBox(bx0, by0, bx1, by1, Math.ceil(BOUND) + ATTRACT), { vertices: true, edges: true });
++  /** Which of the segments' bands hold the point: bit 0 the first's, bit 1 the second's (a single segment is both). */
++  const bandsOf = (x: number, y: number): number => (pm === null ? (inInputBound(pa, pb, x, y) ? 3 : 0) : (inInputBound(pa, pm, x, y) ? 1 : 0) | (inInputBound(pm, pb, x, y) ? 2 : 0));
++  const offInput = (x: number, y: number): number => (pm === null ? segmentDistance(x, y, pa.x, pa.y, pb.x, pb.y) : Math.min(segmentDistance(x, y, pa.x, pa.y, pm.x, pm.y), segmentDistance(x, y, pm.x, pm.y, pb.x, pb.y)));
++  const inputMeets = (s: VertexId, t: VertexId): boolean => (pm === null ? segmentsMeet(pa.x, pa.y, pb.x, pb.y, X[s], Y[s], X[t], Y[t])
++    : segmentsMeet(pa.x, pa.y, pm.x, pm.y, X[s], Y[s], X[t], Y[t]) || segmentsMeet(pm.x, pm.y, pb.x, pb.y, X[s], Y[s], X[t], Y[t]));
+   const verts = near.vertices;
+   const usable = new Set<VertexId>(verts.filter((v) => L[v] <= n || onRouteOfLevel(p, v, n)));
+   const edges = near.edges.map((h) => {
+@@ -1132,14 +1158,21 @@ export function portSearch(ctx: ChainCtx, ends: PortEnds): KernelResult<PortSear
+   };
+   const ports: Port[] = [];
+   const add = (g: Omit<Port, 'off'>): void => {
+-    ports.push({ ...g, off: segmentDistance(g.x, g.y, pa.x, pa.y, pb.x, pb.y) });
++    ports.push({ ...g, off: offInput(g.x, g.y) });
+   };
+   for (const v of verts) {
+-    if (v !== ends.a && v !== ends.b && (!usable.has(v) || ends.ownVertices.has(v) || !inInputBound(pa, pb, X[v], Y[v]))) continue;
++    if (v !== ends.a && v !== ends.b && (!usable.has(v) || ends.ownVertices.has(v) || bandsOf(X[v], Y[v]) === 0)) continue;
+     add({ x: X[v], y: Y[v], vertex: v, host: null, on: -1, needs: [] });
+   }
++  // Every seat of a host the input segment crosses, before the thinning (`fans` reads them).
++  const all = new Map<number, Omit<Port, 'off'>[]>();
+   for (let e = 0; e < edges.length; e++) {
+     const { h, s, t, level, own } = edges[e];
++    const forced = ends.fan?.find((g) => g.host !== null && ((g.host[0] === s && g.host[1] === t) || (g.host[0] === t && g.host[1] === s)));
++    if (forced !== undefined) {
++      add({ x: forced.x, y: forced.y, vertex: -1, host: [s, t], on: e, needs: [] });
++      continue;
++    }
+     if (level > n || own || splitEndsBreachClearance(p, s, t)) continue;
+     // The run's own-level route A – B, and the hot-pixel band's lattice points between s and t, along its major axis.
+     const run = routeRun(p, h).halfEdges;
+@@ -1155,15 +1188,15 @@ export function portSearch(ctx: ChainCtx, ends: PortEnds): KernelResult<PortSear
+     const half = ratio(HOT_PIXEL_CM * Math.sqrt(len2), Math.abs(shallow ? ux : uy), 'length');
+     check(slope.ok && half.ok, 'an edge spans at least minEdge');
+     const r = Math.ceil(BOUND);
+-    const lo = shallow ? Math.max(edges[e].x0, Math.min(pa.x, pb.x) - r) : Math.max(edges[e].y0, Math.min(pa.y, pb.y) - r);
+-    const hi = shallow ? Math.min(edges[e].x1, Math.max(pa.x, pb.x) + r) : Math.min(edges[e].y1, Math.max(pa.y, pb.y) + r);
++    const lo = shallow ? Math.max(edges[e].x0, bx0 - r) : Math.max(edges[e].y0, by0 - r);
++    const hi = shallow ? Math.min(edges[e].x1, bx1 + r) : Math.min(edges[e].y1, by1 + r);
+     const seats: Omit<Port, 'off'>[] = [];
+     for (let i = Math.ceil(lo); i <= Math.floor(hi); i++) {
+       const mid = (shallow ? ay : ax) + (i - (shallow ? ax : ay)) * slope.value;
+       for (let j = Math.ceil(mid - half.value); j <= Math.floor(mid + half.value); j++) {
+         const qx = (shallow ? i : j) + 0;
+         const qy = (shallow ? j : i) + 0;
+-        if (!inInputBound(pa, pb, qx, qy)) continue;
++        if (bandsOf(qx, qy) === 0) continue;
+         const tq = (qx - ax) * ux + (qy - ay) * uy;
+         if (tq <= Math.min(ts, tt) || tq >= Math.max(ts, tt)) continue;
+         const o = orient2d(ax, ay, ax + ux, ay + uy, qx, qy);
+@@ -1180,7 +1213,7 @@ export function portSearch(ctx: ChainCtx, ends: PortEnds): KernelResult<PortSear
+           if (k === e || f.x0 > qx + MIN_EDGE || f.x1 < qx - MIN_EDGE || f.y0 > qy + MIN_EDGE || f.y1 < qy - MIN_EDGE) continue;
+           if (!segmentCloserThan(qx, qy, X[f.s], Y[f.s], X[f.t], Y[f.t], MIN_EDGE)) continue;
+           if (f.s === s || f.s === t || f.t === s || f.t === t) {
+-            if (f.level <= n && segmentsMeet(pa.x, pa.y, pb.x, pb.y, X[f.s], Y[f.s], X[f.t], Y[f.t])) needs.push(k);
++            if (f.level <= n && inputMeets(f.s, f.t)) needs.push(k);
+           } else if (f.level > n) open = false;
+           else needs.push(k);
+           if (needs.length > 2) open = false;
+@@ -1189,8 +1222,9 @@ export function portSearch(ctx: ChainCtx, ends: PortEnds): KernelResult<PortSear
+         seats.push({ x: qx, y: qy, vertex: -1, host: [s, t], on: e, needs });
+       }
+     }
++    if (pm === null && inputMeets(s, t)) all.set(e, seats);
+     // Of the seats with the same needs, the nearest the input segment first and the rest thinned out away from it.
+-    const offOf = (q: { readonly x: number; readonly y: number }): number => segmentDistance(q.x, q.y, pa.x, pa.y, pb.x, pb.y);
++    const offOf = (q: { readonly x: number; readonly y: number }): number => offInput(q.x, q.y);
+     const order = seats.map((g) => ({ g, off: offOf(g) })).sort((u, w) => u.off - w.off || u.g.y - w.g.y || u.g.x - w.g.x);
+     const taken = new Map<string, Omit<Port, 'off'>[]>();
+     for (const { g, off } of order) {
+@@ -1204,8 +1238,24 @@ export function portSearch(ctx: ChainCtx, ends: PortEnds): KernelResult<PortSear
+   }
+   if (ends.a < 0) for (const q of ends.aFree) add({ x: q.x, y: q.y, vertex: -1, host: null, on: -1, needs: [] });
+   if (ends.b < 0) for (const q of ends.bFree) if (ends.a >= 0 || !ends.aFree.some((w) => w.x === q.x && w.y === q.y)) add({ x: q.x, y: q.y, vertex: -1, host: null, on: -1, needs: [] });
++  // The middle point's free landings: minEdge from every vertex, and from every edge but at most two, its `needs` — the way
++  // into it or on from it goes through an end of each.
++  const landings: { readonly x: number; readonly y: number; readonly needs: string }[] = [];
++  for (const q of ends.mid?.free ?? []) {
++    if (!charge(tx, INSERT_PLACEMENT_CANDIDATES, 1)) return workLimitHit(INSERT_PLACEMENT_CANDIDATES);
++    if (verts.some((v) => belowMinEdge(q.x, q.y, X[v], Y[v]))) continue;
++    const needs: number[] = [];
++    for (let k = 0; k < edges.length && needs.length < 3; k++) if (segmentCloserThan(q.x, q.y, X[edges[k].s], Y[edges[k].s], X[edges[k].t], Y[edges[k].t], MIN_EDGE)) needs.push(k);
++    if (needs.length > 2 || needs.some((k) => edges[k].level > n)) continue;
++    const key = needs.join(',');
++    if (crowded(landings.filter((w) => w.needs === key), q, Math.sqrt((q.x - (pm as LatticePoint).x) ** 2 + (q.y - (pm as LatticePoint).y) ** 2))) continue;
++    landings.push({ x: q.x, y: q.y, needs: key });
++    if (!ports.some((g) => g.host === null && g.x === q.x && g.y === q.y)) add({ x: q.x, y: q.y, vertex: -1, host: null, on: -1, needs });
++  }
+   if (ports.length > PORT_MAX) return ok(null);
++  // Two seats at one lattice point keep the order of their hosts, the query's: by the hosts' end coordinates (index/query.ts).
+   ports.sort((u, w) => u.off - w.off || u.y - w.y || u.x - w.x);
++  const bands = ports.map((g) => bandsOf(g.x, g.y) | (g.vertex >= 0 && g.vertex === ends.a ? 1 : 0) | (g.vertex >= 0 && g.vertex === ends.b ? 2 : 0));
+ 
+   const onEdge = (g: Port, k: number): boolean => g.on === k || (g.vertex >= 0 && (edges[k].s === g.vertex || edges[k].t === g.vertex));
+   /** The arc along an existing level-≤ n sub-edge both ports stand on, never the chain's own (null: they stand on no common edge). */
+@@ -1312,38 +1362,51 @@ export function portSearch(ctx: ChainCtx, ends: PortEnds): KernelResult<PortSear
+   };
+   const seatA = ends.a >= 0 ? null : seatOf(pa);
+   const seatB = ends.b >= 0 ? null : seatOf(pb);
++  const seatM = pm === null ? null : seatOf(pm);
++  let middle = -1;
+   const next = (): readonly Port[] | null => {
+-    const pairs = (ends.a >= 0 ? [-1] : seatA !== null ? [0] : PORT_RINGS).flatMap((ra) => (ends.b >= 0 ? [-1] : seatB !== null ? [0] : PORT_RINGS).map((rb) => [ra, rb] as const));
++    const ringsOf = (joined: boolean, seat: Port | null): readonly number[] => (joined ? [-1] : seat !== null ? [0] : PORT_RINGS);
++    // A pair's three landings widen their rings together, else every two rings are tried (the start's outermost).
++    const pairs: (readonly [number, number, number])[] = pm === null
++      ? ringsOf(ends.a >= 0, seatA).flatMap((ra) => ringsOf(ends.b >= 0, seatB).map((rb) => [ra, rb, -1] as const))
++      : PORT_RINGS.map((r) => [ends.a >= 0 ? -1 : r, ends.b >= 0 ? -1 : r, r] as const);
+     rings = pairs.length;
+     ring = 0;
+-    for (const [ra, rb] of pairs) {
++    for (const [ra, rb, rm] of pairs) {
+       ring += 1;
+       const isStart = (g: Port): boolean => (ra < 0 ? g.vertex === ends.a : seatA !== null ? g === seatA : d2(g, pa) <= ra && (ends.b < 0 || g.vertex !== ends.b));
+       const isEnd = (g: Port): boolean => (rb < 0 ? g.vertex === ends.b : seatB !== null ? g === seatB : d2(g, pb) <= rb && (ends.a < 0 || g.vertex !== ends.a));
+-      // A state is a port and which of its needs the port before it covers; each state is reached once.
+-      const from = new Int32Array(4 * N).fill(-2);
++      const isMid = (g: Port): boolean => pm !== null && (g.vertex < 0 || (g.vertex !== ends.a && g.vertex !== ends.b)) && (seatM !== null ? g === seatM : d2(g, pm) <= rm);
++      // A state is a port, which of its needs the port before it covers, and whether the middle point is landed (bit 2;
++      // a single segment's states all have it); each state is reached once.
++      const from = new Int32Array(8 * N).fill(-2);
+       const queue: number[] = [];
+       let target = false;
+       for (let i = 0; i < N; i++) {
+         if (lost[i] !== 0) continue;
+-        if (isStart(ports[i])) queue.push(4 * i);
++        if (isStart(ports[i])) queue.push(8 * i + (pm === null ? 4 : 0));
+         if (isEnd(ports[i])) target = true;
+       }
+       if (!target) continue;
+-      queue.sort((i, j) => d2(ports[i >> 2], pa) - d2(ports[j >> 2], pa) || i - j);
++      queue.sort((i, j) => d2(ports[i >> 3], pa) - d2(ports[j >> 3], pa) || i - j);
+       for (const q of queue) from[q] = -1;
+       for (let head = 0; head < queue.length; head++) {
+         const at = queue[head];
+-        const i = at >> 2;
++        const i = at >> 3;
+         const u = ports[i];
+-        const before = from[at] >= 0 ? ports[from[at] >> 2] : null;
++        const landed = at & 4;
++        // The state before that stands at another port (the middle point's landing is a state after its own port's).
++        let back = from[at];
++        if (back >= 0 && back >> 3 === i) back = from[back];
++        const before = back >= 0 ? ports[back >> 3] : null;
+         let best = -1;
+         for (let j = 0; j < N; j++) {
+           if (j === i || lost[j] !== 0) continue;
++          if ((bands[j] & (landed === 0 ? 1 : 2)) === 0) continue;
+           const w = ports[j];
+-          let mask = 0;
++          let mask = landed;
+           for (let k = 0; k < w.needs.length; k++) if (onEdge(u, w.needs[k])) mask |= 1 << k;
+-          const to = 4 * j + mask;
++          const to = 8 * j + mask;
+           if (from[to] !== -2) continue;
+           if (u.needs.some((k, b) => (at & (1 << b)) === 0 && !onEdge(w, k))) continue;
+           if (optional && before !== null && acute(before.x - u.x, before.y - u.y, w.x - u.x, w.y - u.y)) continue;
+@@ -1352,24 +1415,72 @@ export function portSearch(ctx: ChainCtx, ends: PortEnds): KernelResult<PortSear
+             continue;
+           }
+           let met = false;
+-          for (let q = from[at]; q >= 0 && !met; q = from[q]) met = q >> 2 === j;
++          for (let q = from[at]; q >= 0 && !met; q = from[q]) met = q >> 3 === j;
+           if (met) continue;
+           from[to] = at;
+-          if (isEnd(w) && mask === (1 << w.needs.length) - 1) {
+-            if (best < 0 || d2(w, pb) < d2(ports[best >> 2], pb)) best = to;
++          if (landed !== 0 && isEnd(w) && (mask & 3) === (1 << w.needs.length) - 1) {
++            if (best < 0 || d2(w, pb) < d2(ports[best >> 3], pb)) best = to;
+           }
+           queue.push(to);
++          if (landed === 0 && isMid(w) && from[to | 4] === -2) {
++            from[to | 4] = to;
++            queue.push(to | 4);
++          }
+         }
+         if (best >= 0) {
+           const path: Port[] = [];
+-          for (let q = best; q >= 0; q = from[q]) path.push(ports[q >> 2]);
++          middle = -1;
++          for (let q = best; q >= 0; q = from[q]) {
++            if (from[q] >= 0 && from[q] >> 3 === q >> 3) middle = path.length;
++            else path.push(ports[q >> 3]);
++          }
++          if (middle >= 0) middle = path.length - 1 - middle;
+           return path.reverse();
+         }
+       }
+     }
+     return null;
+   };
+-  return ok({ next, giveUp });
++  /**
++   * THE FAN (round S24): where the input segment crosses three hosts within 2 · `minEdge` of its length, one seat on each, a – b – c. The
++   * outer two are joined to b and not to one another, so each must clear the pieces of the other's host as split (but one whose
++   * end is its own host's); few pairs do, and the search, which reaches a seat once, by the first way to it, may never
++   * meet one. Every pair of the outer hosts' seats is read, and for each that stands the nearest seat between that joins both.
++   */
++  const fans = (): readonly (readonly Port[])[] => {
++    const len2 = (pb.x - pa.x) * (pb.x - pa.x) + (pb.y - pa.y) * (pb.y - pa.y);
++    const crossed = [...all].filter(([, l]) => l.length > 0).map(([e, l]) => {
++      const { s, t } = edges[e];
++      const [o1, o2] = [orient2d(pa.x, pa.y, pb.x, pb.y, X[s], Y[s]), orient2d(pa.x, pa.y, pb.x, pb.y, X[t], Y[t])];
++      const along = (v: VertexId): number => (X[v] - pa.x) * (pb.x - pa.x) + (Y[v] - pa.y) * (pb.y - pa.y);
++      const k = ratio(o1, o1 - o2, 'length');
++      return { e, at: k.ok ? along(s) + (along(t) - along(s)) * k.value : along(s), seats: l.map((g) => ({ ...g, off: offInput(g.x, g.y) })).sort((u, w) => u.off - w.off || u.y - w.y || u.x - w.x) };
++    });
++    crossed.sort((u, w) => u.at - w.at);
++    const clears = (q: Port, own: number, r: Port, host: number): boolean => [edges[host].s, edges[host].t].every((z) => z === edges[own].s || z === edges[own].t || !segmentCloserThan(q.x, q.y, r.x, r.y, X[z], Y[z], MIN_EDGE));
++    const out: Port[][] = [];
++    for (let i = 0; i + 2 < crossed.length && out.length < FANS; i++) {
++      const [A, B, C] = [crossed[i], crossed[i + 1], crossed[i + 2]];
++      if ((C.at - A.at) * (C.at - A.at) > 4 * MIN_EDGE_SQ * len2) continue;
++      const hosts = [A.e, B.e, C.e];
++      const fits = (g: Port): boolean => g.needs.every((k) => hosts.includes(k));
++      const [as, bs, cs] = [A.seats.filter(fits), B.seats.filter(fits), C.seats.filter(fits)];
++      const pairs: { readonly a: Port; readonly c: Port }[] = [];
++      for (const a of as) for (const c of cs) if (!belowMinEdge(a.x, a.y, c.x, c.y) && clears(a, A.e, c, C.e) && clears(c, C.e, a, A.e)) pairs.push({ a, c });
++      if (!charge(tx, INSERT_ATTRACT_QUERIES, pairs.length + 1)) {
++        over = true;
++        return [];
++      }
++      pairs.sort((u, w) => u.a.off + u.c.off - w.a.off - w.c.off || u.a.y - w.a.y || u.a.x - w.a.x || u.c.y - w.c.y || u.c.x - w.c.x);
++      for (const { a, c } of pairs) {
++        if (out.length >= FANS) break;
++        const b = bs.find((q) => !belowMinEdge(a.x, a.y, q.x, q.y) && !belowMinEdge(c.x, c.y, q.x, q.y) && openArc(a, q) && openArc(q, c));
++        if (b !== undefined) out.push([a, b, c]);
++      }
++    }
++    return out;
++  };
++  return ok({ next, giveUp, midAt: () => middle, fans });
+ }
+ 
+ /** A port path not written (its port and the refusal), or the two ends' vertices as written and every port's vertex. */
+diff --git a/plat/packages/kernel/src/insert/stretch.ts b/plat/packages/kernel/src/insert/stretch.ts
+index e7730431a..8f2d4e5ed 100644
+--- a/plat/packages/kernel/src/insert/stretch.ts
++++ b/plat/packages/kernel/src/insert/stretch.ts
+@@ -211,7 +211,7 @@ export interface ChainCtx {
+    * S18): the pass read a second time, every segment by the port route first; `viaPorts` that a segment of this pass stands by
+    * the port route, `twisted` that a run of it is no simple path or ring — together they end the pass (insertChain).
+    */
+-  fifth?: { a: LatticePoint | null; b: LatticePoint | null; readonly ports?: boolean; viaPorts?: boolean; twisted?: boolean } | null;
++  fifth?: { a: LatticePoint | null; b: LatticePoint | null; readonly ports?: boolean; readonly pairs?: boolean; viaPorts?: boolean; twisted?: boolean } | null;
+   /**
+    * Pass 5's reading r8 (round S14, LINE 3; J697: a re-reading of C-0177 (2) under §3.6 step 3's own sentence, which
+    * excludes no piece at an end): set by insertChain's `readings` for that reading alone, inside the fifth pass. Set, a
+@@ -311,6 +311,8 @@ export interface SegmentPath {
+   readonly end: VertexId;
+   /** How many cuts the route has made: a route call whose nested call cut stops there, returning to `snapRound`. */
+   cuts: number;
++  /** Per mark cut back to, the ways on tried from it (`cutTo`): the same way a second time never ends (round S24). */
++  readonly tried: Map<unknown, Set<string>>;
+   /**
+    * Set by a cut: where `snapRound` routes on from (the vertex the route went back to), with the pass and the vertices
+    * excluded from step 3; null otherwise.

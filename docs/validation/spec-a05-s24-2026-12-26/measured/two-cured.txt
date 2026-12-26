@@ -1,0 +1,13 @@
+N-s14c-2: coarser over its own finer run
+  L1 c: ok
+  L3 x: ok
+  L2 x: E_LEVEL (invisible, x) stands at L3: an L2 batch gives no key a second level (§3.4) (nothing written)
+finer beside its own coarser run, apart
+  L1 x: ok
+  L3 x: E_LEVEL (invisible, x) stands at L1: an L3 batch gives no key a second level (§3.4) (nothing written)
+the same level again
+  L2 x: ok
+  L2 x: ok
+another role of the entity at another level
+  L2 x: ok
+  L3 x: ok
