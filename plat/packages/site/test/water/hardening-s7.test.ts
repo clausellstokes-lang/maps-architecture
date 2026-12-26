@@ -13,8 +13,8 @@
 //   them with the water behind them.
 //
 // Each step has a pin on rings given by hand, which holds whatever engine makes the kernel's rings. The pins that go
-// through the kernel's own overlay (the jog slices, the omega courses, the grazing river taken slow) need the overlay to
-// leave what it leaves today; an exact engine under `slowRings` (M0-a-08) may make them idle.
+// through the kernel's own engine (the jog slices, the omega courses, the grazing river taken slow) read what that engine
+// leaves today: hardening round S6 (its LINE 6) re-recorded them after the kernel's one engine (C-0660).
 import { readFileSync } from 'node:fs';
 import { err, skeleton, type Kernel, type LatticePoint, type Ring } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
@@ -120,6 +120,8 @@ describe('LINE 2: a jog of the bank (Q248)', () => {
   const slices = fixture('jog-slices.json') as Record<string, { course: Pair[]; widths: number[] }>;
   const rings = fixture('jog-rings.json') as Record<string, { refused: Pair[]; dropped: Pair }>;
 
+  // re-recorded in round S6 on the kernel's one engine (C-0660): 980 keeps its jog; 411 had none left, and has one again at
+  // 3 263 cm of width for 3 286
   it.each(['980', '411'])('the slice of town %s, on the kernel\'s ring only: the body stands on the refused ring less the jog\'s one vertex, the mend reported after the fast ring\'s cause', (town) => {
     const p = polygonsOf(riverOn(slices[town].course, slices[town].widths), REACH_800, true);
     expect(p.dropped).toEqual([]);
@@ -201,7 +203,17 @@ describe('LINE 2: a neck of land under 60 cm (Q248)', () => {
 
   it('a mended river whose batch the kernel refuses is refused with the fast ring\'s cause alone: the mend\'s text never enters the stage\'s detail', () => {
     const planted = 'role consistency: (shore, water:river:0) branches (planted)';
-    const refuse = (k: Kernel): Kernel => ({ ...k, geom: { ...k.geom, insertChain: ((o, q, rows, cls, opts) => (rows.some((x) => x.role === 'shore') ? err('E_INVARIANT', planted) : k.geom.insertChain(o, q, rows, cls, opts))) as Kernel['geom']['insertChain'] } });
+    // as the kernel refuses a shore that branches: at the commit, the chain named in `refused` (the plant re-made in round S6,
+    // whose stage reads the field and no text)
+    const refuse = (k: Kernel): Kernel => ({ ...k, tx: ((spec: Parameters<Kernel['tx']>[0], fn?: Parameters<Kernel['tx']>[1]) => {
+      let shore = false;
+      const r = k.tx(spec, fn === undefined ? undefined : (o) => {
+        const made = fn(o);
+        shore = made.ok && o.plat.version === 1;
+        return shore ? err('E_INVARIANT', planted) : made;
+      });
+      return shore ? { ok: false, code: 'E_INVARIANT', detail: planted, refused: { role: 'shore', entity: 'water:river:0', ordinal: 0 } } : r;
+    }) as Kernel['tx'] });
     const { r } = runOn([riverOn(through(omega(40, 1200)), 2400)], { refuse });
     if (r.ok) throw new Error('committed');
     expect(r.code).toBe('E_INVARIANT');
@@ -210,13 +222,14 @@ describe('LINE 2: a neck of land under 60 cm (Q248)', () => {
     expect(r.detail).not.toContain('mended');
   });
 
-  it('a ring refused for another cause never enters the rung: rings that meet, and a ring that is not simple, keep today\'s text', () => {
-    // a river 50 cm wide round a 20 m square across its own course (slow-rings.test.ts's loop river)
-    const loop: Pair[] = [[-30_000, 0], [1000, 0], [1000, 2000], [-1000, 2000], [-1000, -2000]];
-    const p = polygonsOf(riverOn(loop, 50), REACH_800);
+  it('a ring refused for another cause never enters the rung: rings that meet keep today\'s text', () => {
+    // a river 4 m wide round a 40 m square, then across the square's middle 50 cm wide: the two islets lie 50 cm apart. Made
+    // in round S6: round S7's loop river reads `near-touch` since the kernel's one engine (C-0660). A ring that is not
+    // simple keeps its text too, for a first body: hardening-s6.test.ts, LINE 5, by hand
+    const course: Pair[] = [[-30_000, 0], [0, 0], [4000, 0], [4000, 4000], [0, 4000], [0, 0], [2000, 0], [2000, 4000]];
+    const p = polygonsOf(riverOn(course, [400, 400, 400, 400, 400, 400, 50, 50]), REACH_800);
     expect(p.dropped).toEqual(['refused']);
-    expect(p.whys).toHaveLength(1);
-    expect(p.whys[0]).toMatch(/; the kernel's ring: not clear \((rings meet|not simple)\)$/);
+    expect(p.whys).toEqual(["hole outside; the kernel's ring: not clear (rings meet)"]);
   });
 });
 
@@ -364,8 +377,9 @@ describe('LINE 5: the kernel\'s clip leaves its vertices beside the arena\'s edg
     const b = riverOn(entering, 1000);
     const clip = kernelRings(b, REACH_800);
     const p = polygonsOf(b, REACH_800, true);
-    // 16 833 of 20 735 m² were kept when the clean dropped the tip
-    expect(Math.round(areaM2(clip))).toBe(20_735);
+    // 16 833 of 20 735 m² were kept when the clean dropped the tip; the clip is 20 854 m² since the kernel's one engine (C-0660;
+    // re-recorded in round S6)
+    expect(Math.round(areaM2(clip))).toBe(20_854);
     expect(Math.abs(areaM2(p.rings) / areaM2(clip) - 1)).toBeLessThan(0.01);
     const run = runOn([b]);
     const { out, failed } = held(run);

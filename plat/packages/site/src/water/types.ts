@@ -97,7 +97,8 @@ export interface S1Report {
   dropped: DroppedBody[];
   /**
    * The bodies whose polygon took the kernel's buffer and booleans, with the fast ring's refusal (C-0229 (2)); a body that
-   * stands on the kernel's rings mended has a second entry after it, naming the mend (hardening round S7).
+   * stands on the kernel's rings mended has a second entry after it, naming the mend (hardening round S7) and each part of
+   * the body left out, by its area and its place (round S6).
    */
   fallbacks: { id: Id; why: string }[];
   /** The water batch was re-run on the kernel's own polygons after the kernel refused it on the fast rings. */

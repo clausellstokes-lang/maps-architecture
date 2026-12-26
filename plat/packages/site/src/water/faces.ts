@@ -30,6 +30,7 @@ import {
   type LatticePoint,
   type Overlay,
   type Plat,
+  type RoleKey,
   type RoleRow,
   type StretchRef,
   type VertexRef,
@@ -206,12 +207,13 @@ export interface WaterFacesOptions extends L0BatchOptions {
 
 /**
  * S1 (8)'s `waterFaces(bodies, k)` with its decks (see the header): one committed L0 batch over the reaches' polygons.
- * Returns each reach's faces and the land components (slots valid until the next commit).
+ * Returns each reach's faces and the land components (slots valid until the next commit); a refusal keeps the kernel's
+ * `refused` (the chain whose role broke at the commit), present only where the kernel set it.
  */
-export function waterFaces(bodies: readonly WaterReach[], k: Kernel, opts: WaterFacesOptions): KernelResult<WaterFaces> {
+export function waterFaces(bodies: readonly WaterReach[], k: Kernel, opts: WaterFacesOptions): Extract<KernelResult<WaterFaces>, { ok: true }> | (Extract<KernelResult<WaterFaces>, { ok: false }> & { readonly refused?: RoleKey }) {
   if (opts.sites.length !== opts.bridgeIds.length) throw new RangeError('waterFaces: one bridge id per site');
   const r = k.tx(spec(opts), (o) => waterBatch(bodies, k, o, opts));
-  if (!r.ok) return err(r.code, `S1 water: ${r.detail}`);
+  if (!r.ok) return { ok: false, code: r.code, detail: `S1 water: ${r.detail}`, ...(r.refused === undefined ? {} : { refused: r.refused }) };
   const value = r.value.value as { faces: FaceId[][]; land: LandComponent[] };
   const bridges = opts.sites.map((s, i) => siteBridge(s, opts.bridgeIds[i], opts.epoch ?? 0));
   return ok({ faces: value.faces, land: value.land, bridges }, r.warnings);

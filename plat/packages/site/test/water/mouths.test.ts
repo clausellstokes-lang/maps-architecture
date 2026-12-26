@@ -4,8 +4,9 @@
 // banks "crossed" it and the body was dropped, `meets an earlier body`. The rung after that refusal (polygons.ts
 // `mendedRings`) draws those vertices onto the shore, drops the folds that makes, and proves the ring as before.
 //
-// The runs through `runS1` are M0-e-02's river fixtures (test/hydro, read here); they need today's overlay to leave what it
-// leaves, so an exact engine under `slowRings` (M0-a-08) may make them idle. The rings given by hand hold under either.
+// The runs through `runS1` are M0-e-02's river fixtures (test/hydro, read here). Since the kernel's one engine (C-0660) cuts a
+// mouth on its shore they stand without the mend (re-made in hardening round S6, LINE 6); the weld keeps its pins by hand
+// here and one run through S1 in hardening-s6.test.ts (`basin`, river from 240°).
 import { createHash } from 'node:crypto';
 import type { LatticePoint } from '@plat/kernel';
 import type { WaterBody } from '@plat/model';
@@ -17,9 +18,6 @@ import { basin, eastward, SMALL, valley } from '../hydro/fixtures.js';
 import { terrainFrom } from '../hydro/support.js';
 import { ground, pointSegGap, pt, siteContext, waterBody } from './support.js';
 import { FRAME_800, held, pts, REACH_800, riverOn, runOn } from './s7.js';
-
-/** The mend's text for a mouth, as a body's second entry names it. */
-const WELD = "mended on the kernel's rings: its banks drawn onto the shore they lie beside";
 
 /** The river from `bearing` (degrees) with a tributary 90° either side of it, traced on the ground `height`, through S1. */
 function family(height: (x: number, y: number) => number, bearing: number, coarse: boolean, seed: number): { run: Parameters<typeof held>[0]; bodies: WaterBody[] } {
@@ -64,10 +62,10 @@ describe('LINE 4: a mouth the overlay left beside its shore (N-s5c-4)', () => {
     expect(out.report.retried).toBe(false);
     expect(out.water.bodies.map((b) => b.id)).toEqual(['water:river:0', 'water:tributary:0', 'water:tributary:1']);
     const mended = out.report.fallbacks.filter((f) => f.id === 'water:tributary:0').map((f) => f.why);
-    // the fast ring's cause, the mend, and then only parts under 1 m thick, dropped as on any ring
+    // the fast ring's cause, and then only parts under 1 m thick, dropped as on any ring: the kernel's one engine (C-0660)
+    // cuts the mouth on the shore, so nothing is left to mend (round S6)
     expect(mended[0]).not.toContain('mended');
-    expect(mended[1]).toBe(WELD);
-    expect(mended.slice(2).filter((w) => !w.startsWith(PART_DROPPED))).toEqual([]);
+    expect(mended.slice(1).filter((w) => !w.startsWith(PART_DROPPED))).toEqual([]);
     const mouth = along(ringsOf(bodies, 'water:tributary:0')[0], ringsOf(bodies, 'water:river:0'));
     expect(mouth).toBeGreaterThan(100);
   });
@@ -80,9 +78,10 @@ describe('LINE 4: a mouth the overlay left beside its shore (N-s5c-4)', () => {
     // some vertex off the shore but within the weld's reach: drawn onto it, the ring would move
     const river = ringsOf(bodies, 'water:river:0');
     expect(weldRing(ring, river, REACH_800)).not.toEqual(ring);
-    // the ring as it was before the round (its count and its bytes' digest)
-    expect(ring).toHaveLength(48);
-    expect(createHash('sha256').update(JSON.stringify([ring])).digest('hex')).toMatch(/^d5ac166a47fd/);
+    // the ring's count and its bytes' digest, re-recorded in round S6: 48 vertices before the widths were eased (C-0608) and
+    // the kernel's one engine (C-0660)
+    expect(ring).toHaveLength(50);
+    expect(createHash('sha256').update(JSON.stringify([ring])).digest('hex')).toMatch(/^47b0709eed20/);
   });
 
   /** A river's bank along y = 0 (its water south of it), and a tributary 10 m wide whose mouth lies `gap` cm off it. */

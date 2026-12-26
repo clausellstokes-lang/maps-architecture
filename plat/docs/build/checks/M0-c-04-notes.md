@@ -2251,7 +2251,7 @@ the census stores `c/`, `c2/`, `e/`, `mut/`, `near/`, the gates' logs) is not un
     import nothing of `growth/`; the class is that of relief-60 25 at 110 m (N-119: S3, M0-c-01 S18's). No base stands on
     this machine, so the base's side is by this reading and not by a run. For the session: M0-c-01's next round (its
     S20 tree may have it already).
-104. **N-104 NEAR at full strength on the tree's bytes (seed 720412436): 87 passed, 18 red, none of the round's.** All 18
+170. **N-170 NEAR at full strength on the tree's bytes (seed 720412436): 87 passed, 18 red, none of the round's.** All 18
     are rows of `reds-after-s14.txt` with the same first line of their failure, 17 marked '=' and one 'W'
     (`later-towns` 'river CITY 9: no point of the last edge more than 200 m beyond the last wall': red before the round
     at another figure, 448 m now; a named town of this item that moves with the declared shift, the session's to choose
@@ -2457,3 +2457,107 @@ in the verdict file's tables; its scratch (`/home/user/maps-scratch/waves/check-
     60 m from the edge (53.0), none under 60 m from the wall (65.5 the least), none under 80 m from another (84.7). The made town's pin (none nearer
     than 60 m) is green. HANDLING: M4, if the 60 m is meant of the ring itself — test the ring's own vertices too in `laid`; a tightening, no
     wrong result.
+
+## Closing check of hardening round S16 (lane `check/M0-c-04-close-s16`, 2026-12-26)
+
+Verdict FAIL (`checks/M0-c-04-s16.md`): one line of SOURCE (LINE 1's bar of the second pass: four towns of 227 share a line on
+their first edge and have none on the second, which stands all the same; `growth/mainRoads.ts` `readShared`) and one of a
+MISSING TEST ALONE (the road owed a gate of the later wall's own, river CITY 8: the checker's mutant lives). The rows below are
+notes, none a blocker; each with its handling. The lane's evidence is in the verdict file's tables; its scratch
+(`/home/user/maps-scratch/waves/check-M0-c-04/s16/`: the chain's logs and exit codes, the census stores `c/`, `analysis.txt`,
+`mut/`, `seat2/`) is not under `plat/`.
+
+162. **N-162 Three walls: `olderWall` reads the latest wall's gates from that stage's own gate list.** A gate the second wall
+     shares with the first is the first wall's by name, so with a third wall it is not among `older.mains` / `older.gates`
+     (the seat's 23 m, the land's `open`). No M0 town draws three walls (`fixtures/flat.ts` `drawRings`: one or two).
+     Suggested handling: M1, with the reader `gatesOf` that the round wrote for it.
+163. **N-163 The shared line depends on where the two rings begin, at the margins of its rules.** The line is read each 5 m
+     and P each 10 m from the ring's first point: of 1 954 made pairs that share, begun elsewhere 12 give another count of
+     stretches or none, 186 move a seat by up to 30 m and 7 by more (`probe/fuzz-shared.mts`, 3 000 pairs, seed 4242). The
+     pipeline hands each ring from one beginning, and 15 towns derived twice have the same digests. Suggested handling: a
+     hardening test, M4.
+164. **N-164 The searches off the foot are charged to `route.nodes`.** Each runs the whole ladder before the search as it
+     was, found or not: over 222 towns 22.59 M nodes on the base, 34.80 M on the tree (23.86 M with the foot never read);
+     over the check's own 187 towns 24.99 M and 28.48 M. No town meets a work limit by it. Suggested handling: M4, with the
+     work limits' review.
+165. **N-165 Four of the checker's mutants live without effect.** `EYE_CM` 0 (an eye under 150 m never holds 7 ha 150 m wide:
+     the rule of the 7 ha closes the same eyes), `LEAST_RUN_CM` 0 (beside a convex older wall 200 m of its line imply 100 m of
+     the run), the self-crossing test of `shareLine` let through (the side P – W is held off both walls already): each gives
+     the pure source's output byte for byte on 3 000 made pairs, and no town of 415 names the self-crossing. The attempt not
+     asked again with no foot on `invalid` (N-136's own addition): the same digests on the eight towns that lose most roads to
+     `invalid`. Suggested handling: a made case for each, M4 (a concave older wall for the run; two stretches whose sides
+     meet; a course off the foot that no level makes lawful).
+166. **N-166 For the session: two more towns keep two close lines, on the check's own seeds.** River CITY 239 ('no clear
+     side between the two walls at an end of the stretch about (32728, -839)'; 15 m apart at the least, near over 558 m) and
+     relief-60 `coarse` 20 with its default rings (the same reason about (19480, -41857); 44 m, 376 m). With the builder's
+     towns 4 of 105 that come near at CITY size, one in 26, within the bar; the check's own 188 towns alone have 2 of 30.
+     Suggested handling: with the item's next round, the joint where ways and water close every side (LAWFUL input,
+     MAKE-IT-SUCCEED; today S14's two lines, typed and reported).
+167. **N-167 The 3 % at CITY size (ruled (a), (b); for the next round's line).** Of 101 towns that share, two hold less than
+     0.97 of the land asked, both on their first edge by the round's rule (c): river CITY 8 (0.966) and flat CITY 8 (0.935).
+     Relief-60 CITY 8 holds 1.064 and shares nothing (the verdict's failing line 1). Suggested handling: the next round's
+     line (a), judged on the wall as laid and not on the edge's reading.
+168. **N-168 For the session: the item's bars on flat CITY 1 – 100 count 716 faults for the base's 662, of the same five
+     kinds.** +53 of 'its course ends at rim node #, not # at its bearing #, and no fallback is recorded' and +1 of 'ends at
+     node #, no rim node' (`probe/bars.mts`, each side with its own `checks.ts`). By LINE 4 the outward way asks the nearest
+     rim off the foot before the bearing's rim by the foot, and a first search that finds nothing leaves no rung in the
+     report (N-136). The bars are red on the base and on the session's list. Suggested handling: with the bars' own row — the
+     check reads a rung the report no longer writes, or the report names the rung.
+169. **N-169 For the session: where the roads go (88 left out on the base, 110 on the tree, 222 towns).** With the foot never
+     read 108; with a fall-back a stage 109 (it serves 1 of the 34 lost); with the foot in walled stages alone 116; **with no
+     second pass 81.** The roads are lost in the last, unwalled stage, whose crossings and places the larger second edge
+     moves; LINE 4's foot costs two of them. Roads through the later wall off every gate (`furtherCrossings`): 4 towns and 9
+     roads on the tree, 5 towns and 7 on the base, of 415 — S14's kind, counted and reported. Suggested handling: with the
+     verdict's failing line 1; the table town by town is in the verdict.
+## Closing check of hardening round S20 (lane `check/M0-c-04-close-s20`, 2026-12-26)
+
+Verdict PASS in `checks/M0-c-04-s20.md`: the five lines stand in the source, each with its pins; 28 of the checker's 31 mutants red, every one the round's order names among them; refusal
+census 0 → 0 over 125 towns, EP-01/S6/zero-area 1 000 refused → 0; no walled stage moves. None of the rows below is a blocker. Scratch: `/home/user/maps-scratch/waves/check-M0-c-04/s20/`.
+The managing seat's rulings (i) to (x) all stand in N-184 to N-192: nothing for this section to add to them.
+
+193. **N-193 a question on the builder's CLEAN-ROOM row L-1520, for the managing seat.** It says that the names in `docs/validation/ribbon-switch-2026-12-25/` *and in its sub-folder `reading-s20`* were
+    listed. J871 lets a seat list the names of a folder whose files the entry names; of a sub-folder it says nothing. No file there was opened by the row's own word. No failing line (J825 (3)): asked, not judged.
+    Handling: the managing seat says whether a sub-folder's names count as the folder's.
+194. **N-194 the builder's slip `git -C / status` (told by itself, N-192).** Against the round's rule (no git command of any kind); it asked outside the repository, wrote nothing and used no output. For the
+    session's record; nothing to mend.
+195. **N-195 LINE 3 (f): EP-01/S6/zero-area is absorbed, where the line expected a refusal with new words. The code shows the line's reading wrong there, and the builder said so (N-183, C-0920 (3)).**
+    Counted by the checker at the cell's 1 000 seeds: tree 1 000 absorbed, 0 refused; base 1 000 refused-safe; self-touching 1 000 absorbed in the tree. The plant spoils the stage's edge with an antenna; the
+    ring S6 is handed is the union of that edge and the wall's land, which has none. By N-58: UNLAWFUL input, REPAIR, deterministic (the same edge, the same ring), named in C-0920. Where the edge holds the whole
+    wall no union is made and an antenna would reach `settlementPerimeter`, which refuses it by name as before (M0-e-04's `ribbon.test.ts`): fail-safe. The pin in ep01.ts and the REFUSED row are retired, seed
+    3899199413 is pinned absorbed. Handling: none; `docs/build/summaries/M0-x-06.json` still says 996 until B-EDGE's next run at 1 000 (J772 (7)).
+196. **N-196 `townOutline`: (a) 'the edge itself, byte for byte' and (c) 'no vertex on a chord' meet in one contrived case.** An edge that holds the whole wall AND has a vertex of its own on a water gate's
+    chord is handed on without that vertex (`bare` runs on every way out), so it is not the edge byte for byte. (c) is the stronger promise (the wall over the water one edge) and wins; no census town has such
+    an edge. Handling: M4, a sentence in the function's comment and a made case that pins which of the two holds.
+197. **N-197 a kernel refusal of `townOutline`'s booleans other than 'empty' is S6's refusal by name** (`S6: the town's outline: …`). That is a typed, visible outcome on OUR OWN INTERMEDIATE (two rings an
+    earlier stage of ours made from lawful input). None in 125 towns, base or tree. By N-58 its verdict is MAKE-IT-SUCCEED should one ever be met: route it with its seed. Handling: M4; nothing now.
+198. **N-198 three mutants of the checker's own stay alive: the source is right in each, a test is wanted (the addendum: no failing line; the managing seat lays them).**
+    * *The last road that leads over asked instead of the first* (`findIndex` → `findLastIndex` in `outsideWall`; LINE 2: 'of several roads that lead over, only the first in the order is asked'). Wanted, in
+      `far-bank.test.ts` (LINE 2), on the made town with a second bridge: 'two roads lead over, drawn third and fifth of five: the third changes places with the second, the fifth keeps its place — the order is
+      1, 3, 2, 4, 5 of the drawn one'.
+    * *The bearing's own node refused where it stands beside a road* (`rims.filter((v) => v === bearing || beside[v] !== 1)` → without `v === bearing`; LINE 5 (b): 'the node at the bearing itself, where the
+      open steps lead to it, is taken also where it stands beside one'). Wanted, in `wall-foot.test.ts` on the hand town: 'a standing road ends on the frame within two lattice steps of the node at the pick's
+      bearing, and the open steps lead to that node: the fork ends at the bearing's own node, not at the nearest one beside no road'.
+    * *The reach asked from every start, not the free ones* (`free.map` → `starts.map` in `forked`; LINE 5 (b): 'from its free starts'). Wanted, in `wall-foot.test.ts`: 'the one start on the near bank of a
+      made river has been left by an earlier road of the batch, the free starts stand on the far bank: the fork goes to the nearest node of the frame on the far bank; asked from every start the node chosen
+      would be the near bank's and no fork would be laid'.
+    Handling: three tests, M4 or with the next round that touches `outsideWall` or `forked`.
+199. **N-199 relief-60 CITY 1: one chosen dry node of the last stage lies outside the stage's own edge** (0.05 ha, beside the 20 ha more its far bank has by the exchange: 9.74 → 29.72 ha). The builder names
+    it (N-184) and the checker's census finds it too, the only one in 125 towns (base: 2 510 such nodes in 12 towns, the far banks that hung apart). Under LINE 4's own bound (no second part over 1 000 m²); it
+    fails safely: S6 commits, the perimeter is simple, the node's ground is the hinterland's. Handling: M4, with the widths of 270 to 300 m (ruling (i)): the level set's small parts, siting's.
+200. **N-200 `siting/selection.test.ts`'s two source scans are red in the tree and on the base; in the tree for S15's `growth/clusters.ts` alone.** Run by the checker on both (one worker, seed 20261226): the
+    base names `growth/mainRoads.ts: source.T[u] = 0` (S15's write in `outsideWall`, which this round cured by writing the copy before it is a field) and stops there; the tree names
+    `growth/clusters.ts: centre.x += …` and `centre.y += …` (a sum made in an object of a point's shape; the file is the same on both sides and is not this round's). The file is outside J812's list (it does
+    not read sources by the calls that list greps for) and outside test/growth. Handling: M0-c-04 S15's seat, or the session: the two sums in a local pair of numbers, or the scan told of a point that is no
+    lattice point.
+201. **N-201 five reds of NEAR stand on no list and are the base's by replay** (seed 443201013, full strength, red on the checker's base copy with the same words): `s5ab/towns-relief-60` 6, 10 and 'together'
+    (ruling (x), N-191: 15.16 and 4.83 cm on both sides) and `testkit/test/edge/repins.test.ts` 'cell/bridge×frame' at 22 and 3418200249 (`expected 0 to be greater than or equal to 1`: no span built). The
+    other sixteen and the one of districts at 1 000 (`integration.test.ts`, river at seed 2 in two walls) are on reds-j3d.txt. Handling: the session adds the five to its list of the base's reds; the two of
+    repins belong to whoever owns S4's spans on this base (M0-x-06's pin, a river round's cause).
+202. **N-202 the declared shift is wider than its sentence in the round's order, and as wide as LINE 5 asks.** The order names the last stage 'wherever a road went by the wall's foot, a bridge's road drew a
+    late place or the far bank was cut off'. In the checker's census 49 of 125 last stages differ by digest, 28 of them in towns with no bounding river (among them flat 11, river 1, 6, 7, 8, 10, 12, 17, 19,
+    22, 36, 40): rules (a) and (b) of LINE 5 move a fork wherever its road had no start 500 m from the frame or its node of the frame was shut off, wall's foot or not. C-0920 (5) states the rules and the
+    figures. Handling: none; said so that a later reader of the digests does not look for a fault.
+203. **N-203 for the next checker's chain: a mutant's whole-town phase must not run with `--bail` over a file the tree has red.** This check's first run of M3b and M3h stopped at `run.test.ts` 'flat: the
+    stages in §4.1's order …', red in the unmutated tree, and called both killed by it; they were run again without bail and judged by the reds the tree does not have (both red: bend, outline-towns). Also
+    two measures that differ and both go to zero: the builder's 'open land inside the last wall' (no district, strip, plaza or water holds it: 47.3 ha on 118 towns) and the checker's 'land of the last wall
+    outside S6's perimeter' (by the kernel's booleans: 149.5 ha on 125 towns). Handling: none.

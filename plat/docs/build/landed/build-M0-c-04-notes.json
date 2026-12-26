@@ -1,16 +1,16 @@
 {
   "schema": "plat-landed-record/1",
   "item": "build-M0-c-04-notes",
-  "lane": "session/wall-group-22",
-  "lanes": ["build/M0-c-04-consolidate-1", "build/M0-c-04-fix-s4", "build/M0-c-04-fix-s5", "build/M0-c-04-fix-s6", "build/M0-c-04-fix-s7", "build/M0-c-04-fix-s9", "build/M0-c-04-fix-s10", "build/M0-c-04-fix-s14", "build/M0-c-04-fix-s15", "build/M0-c-04-fix-s16", "session/wall-group-20", "build/M0-c-04-fix-s20", "session/wall-group-22"],
+  "lane": "session/wall-group-23",
+  "lanes": ["build/M0-c-04-consolidate-1", "build/M0-c-04-fix-s4", "build/M0-c-04-fix-s5", "build/M0-c-04-fix-s6", "build/M0-c-04-fix-s7", "build/M0-c-04-fix-s9", "build/M0-c-04-fix-s10", "build/M0-c-04-fix-s14", "build/M0-c-04-fix-s15", "build/M0-c-04-fix-s16", "session/wall-group-20", "build/M0-c-04-fix-s20", "session/wall-group-22", "session/wall-group-23"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-26T06:01:24.386Z",
+  "date": "2026-12-26T06:33:15.974Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-c-04-notes.md", "plat/docs/build/checks/M0-c-04-s6-evidence/census-after.txt", "plat/docs/build/checks/M0-c-04-s6-evidence/census-before.txt", "plat/docs/build/checks/M0-c-04-s6-evidence/line3-tables.txt", "plat/docs/build/checks/M0-c-04-s6-evidence/q132-shift.txt", "plat/docs/build/checks/M0-c-04-s6-evidence/q173-diagnosis.txt", "plat/docs/build/checks/M0-c-04-s6-evidence/related-reds.txt"],
   "counts": { "created": 7, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-c-04-notes.md", "status": "created", "sha256": "eface515f0350713572dfe461fce2c00756cb18d27577798cfb7c221486b6800", "size": 285837 },
+    { "path": "plat/docs/build/checks/M0-c-04-notes.md", "status": "created", "sha256": "888a90a2f6955705446c8650c7ef038687dbc38ff6fd3f9ef5ee0edc61307046", "size": 299845 },
     { "path": "plat/docs/build/checks/M0-c-04-s6-evidence/census-after.txt", "status": "created", "sha256": "a4a0abc943e3fe6d62ff218d580803aaf9567bf3a0b5510f5dce8ae427d122e8", "size": 2082 },
     { "path": "plat/docs/build/checks/M0-c-04-s6-evidence/census-before.txt", "status": "created", "sha256": "8dab127de2dc121e6e1d87d716c9be1575393ca59658b5f5a8b423f6a7e784a7", "size": 1971 },
     { "path": "plat/docs/build/checks/M0-c-04-s6-evidence/line3-tables.txt", "status": "created", "sha256": "b69463519115e5513ad00f15143e0048c0c08240cd82bfd98eae6a54e79e19c3", "size": 25109 },
@@ -21,8 +21,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0511", "L-0708", "L-0765", "L-0828", "L-0991", "L-1216", "L-1218", "L-1280", "L-1281", "L-1330", "L-1351", "L-1352", "L-1430", "L-1520"],
-      "lines": ["e524726d2c84398c", "88ed84958201406d", "ac4acf44f1c43bb5", "d6e5a37cc0ae0da9", "13fe1eb11485db26", "507f84cc606f0bd0", "f2ae47bfe9e606b7", "7241f5ee3e21c9fd", "971ee3cd211e17dc", "9065379fa03cac87", "9de340c11c6b522c", "e1cc08aabc303693", "aeff160570d4de85", "628d4c4f0231e9c4"],
+      "ids": ["L-0511", "L-0708", "L-0765", "L-0828", "L-0991", "L-1216", "L-1218", "L-1219", "L-1280", "L-1281", "L-1330", "L-1351", "L-1352", "L-1430", "L-1520"],
+      "lines": ["e524726d2c84398c", "88ed84958201406d", "ac4acf44f1c43bb5", "d6e5a37cc0ae0da9", "13fe1eb11485db26", "507f84cc606f0bd0", "f2ae47bfe9e606b7", "884df1d5fd5e76d3", "7241f5ee3e21c9fd", "971ee3cd211e17dc", "9065379fa03cac87", "9de340c11c6b522c", "e1cc08aabc303693", "aeff160570d4de85", "628d4c4f0231e9c4"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {

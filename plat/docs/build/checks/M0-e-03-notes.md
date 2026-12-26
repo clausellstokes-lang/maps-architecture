@@ -1031,3 +1031,204 @@ probes and their records lie in the lane's scratch, `/home/user/maps-scratch/wav
 | N-s7c-6 | **For the session: the closing checker's disclosures** (the verdict's head). The builder's CHECKPOINT and LANDED lines were printed by the first grep of the lane log before the plan was written; the builder's scratch was listed for a before-image (none there); three mutant mirrors ran at once where `--mutants` printed 2; "before" is made by switching the round's lines off in a mirror, there being no before-image and no git; the first seat listed the names of the entry's folder under `docs/validation/` (rule (8) allows the named files only). The check ran on two seats of the lane (J714's hand-off). None of the builder's figures is used as evidence. | — | session |
 | N-s7c-7 | **For the session: L-1100 lists two files of the entry's folder that the entry does not name.** Of `docs/validation/spec-e03-s7-2026-12-22/measured/` the builder read `strips-and-corners` and `eleven-towns-s1-s6` beside the files the entry names (and three lines of `edge.jsonl`, which it names). Rule (8) of the round: the files this entry names, 'nothing else under docs/validation/'. Both lie in the one folder the entry hands over as the managing seat's own measurements of `plat/`; the row discloses them; this lane did not open them. Judged an overreach of rule (8) inside the entry's folder, not a breach of §17.1 (1), and not a blocker. | The session wrote the folder and knows what the two files hold: its ruling. | session |
 | N-s7c-8 | **For the session (J264): what the tributary families still drop on the tree.** No stage refuses (2 592 runs, S1 ok, every stage-end row holding). Two tributaries: 5 `refused`, all `bowlR`, all with the kernel-ring cause `meets an earlier body` (0° no mouth `default` 3 tributary 1; 200° `default` 2 tributary 1 with and without a mouth; 240° estuary `default` 3 tributary 0; 40° estuary `default` 1 tributary 0), and 7 `empty`, all `bowlR`. Three tributaries: 38 `refused` — `bowlR` 27 (18 third tributaries `near-touch`, 9 `meets an earlier body`), `basin` 11 (third tributaries, `meets an earlier body`) — and 18 `empty` (`bowlR` 7, the valleys 11). The entry reads them as courses laid in or along another body's channel, which C-0229 (2) drops and reports; this lane counted them and did not look at their geometry. | If a later round wants them: the run ids are in `chain/parts/trib-tree-{2,3}-*.jsonl` of the lane's scratch, each with its `fallbacks`. | session |
+
+## Hardening round S6 (lane `build/M0-e-03-fix-s6`, 2026-12-26; the session's round: J237 (2), J238, J567, J186, J192, J263 Q1 / Q6, J264 / N-58, J290, N-45; queue rows Q205 with L26, Q289, Q313; notes N-s5c-1, N-s5c-2, N-s7c-3, N-s7c-4, N-s7c-8 and N-s6c-1 of `checks/M0-e-02-notes.md`; choices C-1060) — the builder's row-by-row outcome
+
+Inside the item's owns only, on the integration tree (base bd838664; the base's water files re-made here and equal to the hashes
+of round S7's landed record). Source changed: `water/stage.ts` and `water/faces.ts` (LINE 1), `water/offset.ts` (LINE 3),
+`water/polygons.ts` (LINE 5; comments for LINE 4), one comment of `water/types.ts`. Tests: new `hardening-s6.test.ts` (38 tests)
+with `fixtures/s6-barb.json`; re-made: nine titles of `mouths.test.ts` and `hardening-s7.test.ts` with `jog-rings.json` and
+`jog-slices.json` (LINE 6), and the plant of a tenth (LINE 1). No export of an index or of the barrel added, removed or renamed; no
+new file-level export. The managing seat's trial (`docs/validation/rivers-2026-12-26/`) was the start; where this tree differs from
+its last patch: a chain's own end is read as such, whole metre or not, and rings that hold no point of the chain end nowhere and do
+not stand (the trial's walk let them stand where the chain began outside the arena); four more pins; the comments of LINE 4.
+
+### Row by row
+
+| line | outcome | what changed | pins (hardening-s6 unless named) |
+|---|---|---|---|
+| LINE 1 (Q205, L26) | **FIXED** | `waterFaces` keeps the kernel's `refused` on its refusal, absent where the kernel set none, code and text as before; `runS1` names `refused.entity` where the role is `shore`, else no body; the pattern and its comment are gone. The estuary's branch stays as a guard: a batch refused there holds no fast ring, and the slow-only pass keeps the river whole | P1 to P6; the witness on the four raw rings of Q20: the old pattern, written in the test, and the field name the same body. In hardening-s7 the plant of 'a mended river whose batch the kernel refuses …' is re-made with the field, its expectations word for word |
+| LINE 2 (N-s5c-1, N-s5c-2) | **PINNED**, no source line | — | a hole of 40 000 cm² proved and one of 39 750 dropped; the ring made a hole whose clean turns over, and its mirror |
+| LINE 3 (Q289 (b), N-s7c-4) | **FIXED** | `cleanRing`: once no needle is left the first barb goes (`barbAt`: a corner under 60°, a neighbour within 26 cm, inclusive, of the corner's other edge; never a `fixed` vertex), then the needles again. `clearRing`, `proveRings` and every constant stay | the ring by hand in eight turns: proofs pass, insertion refuses, the clean commits; 26 against 27 cm; the 60° and the fixed corner; the needle first; a barb that leaves a needle, two barbs; the slice of town 683 |
+| LINE 4 (Q289 (a), N-s7c-3) | **PINNED**; cured by C-0660 | comments alone: `OVERLAY_REACH_CM` says what it is for now, `edgeRings` and the file's header with it. The reach is NOT raised, as the queue row offered: nothing is left for it to mend | 37 cm moved, 38 cm the same array; the made river 8 m wide; the six rivers in the count below |
+| LINE 5 (Q313, N-s7c-8) | Q313 **PINNED** (cured by C-0660, inferred); N-s7c-8 **FIXED** but for 27 bodies, below | `mendedRings`' third step, `soundParts`, and `endsInLand` | Q313's two runs; `basin` 240°, 120°, 160° and `coarse` 80°; twelve by hand |
+| LINE 6 (the nine reds) | **RE-MADE**, tests alone | below | the folder has no red |
+
+### LINE 6: the titles, by kind (none is a fault of the source)
+
+| title | kind | cause | before → after |
+|---|---|---|---|
+| mouths, the tributaries that stand again: `valley` 200° seed 1, `basin` 0° seeds 1 and 2, `eastward` 320° `coarse` seed 3 | L, four | C-0660: the exact cut lays the mouth on the shore | the second entry was the weld; now only dropped parts may follow the fast ring's cause. The weld keeps its pins by hand and `basin` 240° through S1 |
+| mouths, 'a tributary that already stood … keeps every byte', `basin` 0° `coarse` seed 3 | D | C-0608, C-0660 | 48 vertices, d5ac166a47fd → 50, 47b0709eed20 |
+| hardening-s7, the slice of town 980 | D | C-0660 | the same jog, the same vertex dropped, (-1269, 54); six of 43 vertices up to 1.34 m along the bank |
+| hardening-s7, the slice of town 411 | M | C-0660: no jog left | its larger width 3 286 → 3 263 cm; the vertex dropped (-1386, 463) |
+| hardening-s7, 'a ring refused for another cause never enters the rung' | M | C-0660: the loop river reads `near-touch` | a river round a square and then across it, two islets 50 cm apart: `rings meet`; that a first body refused `not simple` keeps its text too is held by hand in hardening-s6 |
+| hardening-s7, the river entering at 0.0125 | D | C-0660 | the clip 20 735 → 20 854 m²; the 1 % bar stays |
+
+On the base at seed 779804154 the nine are red and nothing else (148 of 157); round S7's own two files against this round's source
+give the same nine and the tenth of LINE 1. Of the 38 new tests 30 are red on the base; the eight that are green pin what stands
+already (LINE 2, LINE 4, Q313, P5, 'the needles go first'), and each has its mutant.
+
+### The count, before and after: 4 000 rivers through S1 (relief-60 and relief-3000, `default` and `coarse`, seeds 0 to 999, CITY)
+
+The base's side is the trial's store, record for record, made on the same sources (their hashes compared); 119 of its rivers
+were run again here on the base and gave the same digests.
+
+| | before | after |
+|---|---|---|
+| S1 refused / bodies left out / hard rows broken | 0 / 0 / 0 | 0 / 0 / 0 |
+| on the fast ring / the kernel's / S1's own rung (`retried`) | 3 943 / 56 / 1 | 3 944 / 56 / 0 |
+| course ends on the arena's edge, not held by a stretch of the river's ring on that side (within 1 cm) | 0 of 7 581 | 0 of 7 581 |
+| rings with a barb left | 2 (440, 119) | 0 |
+| rivers equal in S1's output and L0's digest | | 3 998 |
+| relief-3000 `default` 440 | S1's own rung, 1 058 vertices, 109 529 m² | the fast ring, 964 vertices, 109 871 m² |
+| relief-3000 `default` 119 | the fast ring, 1 100 vertices | one vertex less, 0.4 m² more |
+
+* **The six rivers along the edge** hold their side at the inlet over `coarse` 420 230 m, `coarse` 946 21 m, `default` 184 468 m, `default` 982 155 m, `default` 639 949 m, `default` 409 368 m.
+* **Stubs:** 415 of the 4 000 rivers are courses of 16 to 23 m on the west edge (relief-3000 `coarse` 255, `default` 152, relief-60 four
+  and four): M0-e-02's degraded delivery (C-0173 (6), C-0175 (8)). Counted; not this round's.
+
+### The families, before and after (2 592 and 1 920 runs, 4 392 of them different)
+
+| | before | after |
+|---|---|---|
+| S1 refused / hard rows broken | 0 / 0 | 0 / 0 |
+| tributaries left out `refused`, two asked | 4 | 3 |
+| … three asked | 64 | 24 |
+| … left out `empty` (all 24 with their whole course in other water) | 24 | 24 |
+| batches refused once, S1's own rung (`retried`) | 8 | 9 |
+
+48 runs move and each had a body `refused` before; the other 4 464 are equal in S1's output and in L0's digest. In 41 a body stands
+that did not. In two of them other bodies move too: `basin` `default` 240° three, no mouth, seed 1 (tributary 1 stands now and tributary
+2 gives way to it) and `basin` `coarse` 160° three, no mouth, seed 3 (the batch is refused once, so S1 takes the kernel's rings for all). In six
+the text alone moves (THE END), and in one, `basin` `default` 80° three, estuary, seed 3, the report alone: the mended body passes the proofs
+and is refused at the commit, so the attempt that stands no longer names its first cause.
+
+**Refused for their end (6):** `basin` `coarse` 80° three seed 1 (none); `basin` `default` 200° three seed 1 (none); `bowlR` `coarse` 240° three seed 1 (none and estuary); `bowlR` `coarse` 160° three seed 3 (none and estuary).
+
+**Whose course goes on over land beyond the water they end at (26 of the 41):** each run with the metres of dry land and of other water
+the course still crosses after the body's last own water, and what the outfalls say:
+
+| ground, cells, river from, seed (three tributaries; the third) | mouth | left out beyond | then, m | cells of the missing course that land drains into | their bank point moved by up to, m |
+|---|---|---|---|---|---|
+| `basin` `coarse` 120° seed 3 | estuary, none | 984 m² at (61287, -69211) | water 13, land 117, water 38 | 0 | — |
+| `basin` `coarse` 160° seed 3 | estuary | 1181 m² at (61983, -71980) | water 11, land 139, water 43 | 2 | 104 |
+| `basin` `coarse` 160° seed 3 | none | 1186 m² at (61983, -71980) | water 11, land 139, water 43 | 2 | 104 |
+| `basin` `coarse` 40° seed 3 | none | 451 m² at (68397, 67400) | water 11, land 206, water 18, land 71, water 9 | 3 | 205 |
+| `basin` `default` 160° seed 1 | none | 1555 m² at (66861, -72511) | water 10, land 187, water 3 | 1 | 129 |
+| `basin` `default` 200° seed 1 | estuary | 529 m² at (-69169, -71229) | water 15, land 63, water 11 | 0 | — |
+| `basin` `default` 240° seed 3 | estuary | 1592 m² at (-76448, -74125) | water 11, land 183, water 6 | 4 | 111 |
+| `basin` `default` 280° seed 2 | estuary | 2735 m² at (-71594, 63543) | water 14, land 323, water 7 | 8 | 247 |
+| `bowlR` `coarse` 200° seed 1 | estuary, none | 665 m² at (-56546, -38241) | water 11, land 62, water 33 | 0 | — |
+| `bowlR` `coarse` 200° seed 3 | estuary, none | 1179 m² at (-72496, -7870) | water 14, land 114, water 6 | 4 | 130 |
+| `bowlR` `coarse` 240° seed 2 | estuary, none | 2780 m² at (-21209, -68873) | water 4, land 354, water 10 | 11 | 279 |
+| `bowlR` `coarse` 40° seed 3 | estuary, none | 383 m² at (41523, 55118); 710 m² at (31261, 60683) | water 11, land 40, water 36, land 36, water 15, land 38, water 10 | 2 | 84 |
+| `bowlR` `default` 120° seed 3 | estuary, none | 543 m² at (48138, -48672) | water 14, land 56, water 6 | 0 | — |
+| `bowlR` `default` 200° seed 2 | estuary, none | by folds alone, no size named (N-s6-6) | water 104, land 36, water 13 | 0 | — |
+| `bowlR` `default` 320° seed 1 | estuary | 1245 m² at (-71738, 9480) | water 16, land 41, water 18, land 142, water 5 | 6 | 104 |
+| `bowlR` `default` 320° seed 1 | none | 1247 m² at (-71738, 9478) | water 16, land 41, water 18, land 141, water 6 | 6 | 104 |
+| `bowlR` `default` 320° seed 2 | none | 963 m² at (-74287, 6100) | water 9, land 95, water 13 | 1 | 22 |
+| `bowlR` `default` 40° seed 3 | estuary, none | 1298 m² at (49271, 46137) | water 7, land 132, water 2 | 2 | 55 |
+
+### The refusal census (J264 (4), N-58) and verdicts (J290)
+
+| inputs | before | after | verdict |
+|---|---|---|---|
+| 4 000 census rivers, S1 refusals and bodies left out | 0, 0 | 0, 0 | — |
+| the exit bar's 100 seeds and three CITY frames | 0 | 0 | — |
+| the families, `refused` | 68 | 27 | LAWFUL. 41 MAKE-IT-SUCCEED here. 6: a body that would end in dry land is left out by name, the session's ruling. 21 REPORTED (N-s6-1, N-s6-2): MAKE-IT-SUCCEED, a later round's |
+| the families, `empty` | 24 | 24 | the course lies in another body's water: nothing of its own to stand (C-0229 (2)) |
+
+### The mutant table (J169, J183)
+
+53 mutants in the lane's mirror (deleted), each on `hardening-s6.test.ts` at seed 779804154; every one red, the unmutated mirror green.
+Three were green at first, on the whole folder, and got a pin each: the needles after a barb, the equal half, the order of the ring sets.
+
+| line | mutation | red |
+|---|---|---|
+| L1 | the branch of a named body never drops | 1: 'P1: a refusal whose field names the tributary's shore, its text naming none: the …' |
+| L1 | `riverRefused` not set | 1: 'P2: the field naming the river: the stage refuses, no further rung' |
+| L1 | no estuary branch | 1: 'P3: the field naming the estuary: the river stands whole, no estuary' |
+| L1 | the pattern kept as a fallback for tributaries | 1: 'P4: a text naming the tributary and no field: the stage stops with that text' |
+| L1 | the pattern kept as a fallback for estuaries | 1: 'P6: a text naming the estuary and no field: the stage stops with that text' |
+| L1 | the base's pattern in place of the field | 5: 'P1: a refusal whose field names the tributary's shore, its text naming none: the …' |
+| L1 | the role not read | 1: 'P5: a field of another role: the stage stops with that text' |
+| L1 | `waterFaces` drops the field | 12: 'by hand, turn 0: the proofs pass the ring and the insertion refuses it; cleaned it is …' |
+| L1 | the attempt drops the field | 3: 'P1: a refusal whose field names the tributary's shore, its text naming none: the …' |
+| L2 | `<=` for `<` | 1: 'a hole the clean leaves at 4 m² is kept and proved, one 1 cm lower is dropped' |
+| L2 | `area2(c) < 0` for `area2(r) < 0` | 1: 'a ring made a hole whose clean winds the other way is dropped as a hole; its mirror, …' |
+| L3 | no barb | 10: 'by hand, turn 0: the proofs pass the ring and the insertion refuses it; cleaned it is …' |
+| L3 | v read before w alone | 5: 'by hand, turn 4: the proofs pass the ring and the insertion refuses it; cleaned it is …' |
+| L3 | v read after w alone | 5: 'by hand, turn 0: the proofs pass the ring and the insertion refuses it; cleaned it is …' |
+| L3 | `<` for `<=` | 1: 'by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a corner over …' |
+| L3 | 27 cm for 26 | 1: 'by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a corner over …' |
+| L3 | no 60 degrees | 1: 'by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a corner over …' |
+| L3 | `fixed` not read | 3: 'by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a corner over …' |
+| L3 | the barbs in the needles' pass, first | 1: 'by hand: the needles go first, so a ring without a barb once they are gone is the …' |
+| L3 | one barb, and no needles after it | 1: 'by hand: a barb that goes leaves a needle, and the needle goes too; two barbs of one …' |
+| L4 | the edge step off | 1: 'by hand: the edge step moves a vertex 37 cm off the edge and leaves one 38 cm off it' |
+| L4 | its reach 60 cm | 1: 'by hand: the edge step moves a vertex 37 cm off the edge and leaves one 38 cm off it' |
+| L4 | its reach 74 cm | 1: 'by hand: the edge step moves a vertex 37 cm off the edge and leaves one 38 cm off it' |
+| L5 | the step off | 11: '`basin`, river from 240°, two tributaries, seed 1: the kernel's ring of the second, …' |
+| L5 | taken for a first body too | 2: 'by hand: a shard of 0.5 m² beside a later body's part goes and the part stands; for a …' |
+| L5 | the half not read | 1: 'by hand: a part in a film along the shore is left out with its area, the larger part …' |
+| L5 | an equal half enough | 1: 'by hand: the parts kept are the larger by area, never the equal' |
+| L5 | a part not named | 5: '`basin`, river from 120°, three tributaries, seed 1: of the third, cut into parts by …' |
+| L5 | the place greatest in x | 4: '`basin`, river from 160°, three tributaries, seed 1: the third ends at another …' |
+| L5 | the place greatest in y | 3: 'by hand: a part in a film along the shore is left out with its area, the larger part …' |
+| L5 | the shards not named | 2: 'by hand: a shard of 0.5 m² beside a later body's part goes and the part stands; for a …' |
+| L5 | the two old causes alone | 9: '`basin`, river from 240°, two tributaries, seed 1: the kernel's ring of the second, …' |
+| L5 | the parts kept not proved together | 1: 'by hand: two parts that pass one by one and stand 40 cm apart stay refused; a part …' |
+| L5 | `throughWater` not read | 1: 'by hand: two parts that pass one by one and stand 40 cm apart stay refused; a part …' |
+| L5 | the end not read | 4: '`basin`, coarse, river from 80°, three tributaries, seed 1: the third would end in …' |
+| L5 | no bound on the land at the end | 2: '`basin`, coarse, river from 80°, three tributaries, seed 1: the third would end in …' |
+| L5 | 1 cm for the metre | 6: 'by hand: a shard of 0.5 m² beside a later body's part goes and the part stands; for a …' |
+| L5 | 101 cm | 1: 'a metre of land before the shore stands, more does not; the edge of the arena ends a …' |
+| L5 | 99 cm | 1: 'a metre of land before the shore stands, more does not; the edge of the arena ends a …' |
+| L5 | the end found by whole metres alone | 5: 'by hand: a shard of 0.5 m² beside a later body's part goes and the part stands; for a …' |
+| L5 | the chain walked up | 8: '`basin`, coarse, river from 80°, three tributaries, seed 1: the third would end in …' |
+| L5 | the arena's edge no end | 1: 'a metre of land before the shore stands, more does not; the edge of the arena ends a …' |
+| L5 | a chain that ends in the parts not read as an end | 2: 'its last sound water at an earlier shore: it stands, the piece beyond named, where …' |
+| L5 | rings that hold no point of the chain walked on | 1: 'a chain that ends in the part's water past its last whole metre stands, one that …' |
+| L5 | 'where its course goes on' never | 2: '`basin`, river from 160°, three tributaries, seed 1: the third ends at another …' |
+| L5 | the same always | 4: '`basin`, river from 160°, three tributaries, seed 1: the third ends at another …' |
+| L5 | the stump not read | 1: 'a kept part of twice the width stands, one a centimetre shorter is refused by name' |
+| L5 | `>` for `>=` | 1: 'a kept part of twice the width stands, one a centimetre shorter is refused by name' |
+| L5 | one width for two | 1: 'a kept part of twice the width stands, one a centimetre shorter is refused by name' |
+| L5 | the stump read before the end | 1: 'a chain that ends in the part's water past its last whole metre stands, one that …' |
+| L5 | the text not in the report | 1: '`basin`, coarse, river from 80°, three tributaries, seed 1: the third would end in …' |
+| L5 | the last ring set's text for the first's | 1: 'the ring sets are read in order: the first that stands is taken, and where none does …' |
+| L6 | the weld off | 3: '`basin`, river from 240°, two tributaries, seed 1: the kernel's ring of the second, …' |
+
+### Notes
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s6-1 | **14 tributaries of the families are refused at the commit on both rings, `fallbacks` empty.** `valleyFallingEast` `default` 200° two seed 1 (estuary); `basin` `coarse` 240° three seed 1 (none and estuary); `bowlR` `coarse` 40° three seed 1 (none and estuary); `bowlR` `default` 200° three seed 1 (none and estuary); `bowlR` `coarse` 0° two seed 2 (estuary); `valleyWithRidge` `coarse` 120° three seed 2 (none and estuary); `bowlR` `coarse` 0° three seed 2 (estuary); `basin` `default` 80° three seed 3 (estuary); `bowlR` `default` 240° three seed 3 (none and estuary). The trial saw the later bank pass 4 to 26 cm from an EARLIER body's vertex, which `clearOf` does not measure, and the insertion draws the bank there (`valleyWithRidge` `coarse` 120° three, seed 2: 9.8 cm at (1730, 39975)). A lawful class, our own intermediate. | `clearOf` reads the earlier rings' vertices against the later bank, and the mend draws or drops there: a round of its own, for it changes a proof of every later body. | M4 |
+| N-s6-2 | **7 tributaries whose larger part is the bad one** stay refused `near-touch`: `bowlR` `coarse` 40° three seed 2 (none and estuary); `bowlR` `coarse` 200° three seed 2 (none and estuary); `bowlR` `default` 320° three seed 3 (none and estuary); `basin` `default` 90° two seed 3 (estuary). | With N-s6-1, or as C-0229 (2)'s lawful overlap. | M4 |
+| N-s6-3 | **Where a course goes on over land the body does not reach, the rest of S1 still reads the whole course.** `outfalls` types the missing stretch's cells as the body's, so land that drains there is given a bank point on the nearest bank that stands: up to 11 cells a run, moved up to 279 m (the table above). Every point lies within 2 cm of the body's own polygon, none at an end not reached. The body's `course` and `flowTo` are the whole tributary's, though it ends at another body it crosses. No census town has a tributary. | The session's: whether a body that lost its lower part keeps its course and receiver, or gives both up to the water it ends at (a record's contract). | session |
+| N-s6-4 | **The end is found by steps of a metre** (the session's text): own water that the chain crosses for under a metre between two steps is not seen, and the end is then read farther up. So a body can be judged by its end before such a scrap of water, either way. None met. | — | — |
+| N-s6-5 | **A body S1 drops after the commit loses its causes in the report** (N-s6-1's 14: `dropped` says `refused`, `fallbacks` has nothing; 13 of them so before this round). | The stage keeps the dropped body's entries of the refused attempt. | M4 |
+| N-s6-6 | **FOR THE SESSION, FOUND HERE, NOT THIS ROUND'S TO CHANGE: round S7's `dropFolds` takes a true corner for a fold.** It drops every vertex off the arena's edge whose edges meet under 30°. Where a tributary crosses another water under 30°, the corners of its parts at that shore are such vertices: by hand, a part 40 m deep that crosses at 20, 25 or 29° loses exactly half of its area, at 31° none; the same part passes the proofs without the mend. In the families the mended bodies lose by it: of the 41 that stand now, 18 lose more than 4 %, the worst 9 022 of 18 122 m² (`basin` `coarse` 40° three, seed 3), then 3 491 of 11 933, 4 972 of 18 376 and 3 140 of 12 322; of the 41 mended ones that stood before, one tributary in four runs 1 234 of 2 085 m² (`bowlR` `coarse` 200°, seed 2, tributary 1), four 4 %, the rest under 4 %. The report says 'a fold along the shore dropped' and no size, and in `bowlR` `default` 200° seed 2 no part is named though 36 m of the course lie dry by it. The body stands, clear and committed, but short of water. The order binds the first two steps of the rung as they are, and the bar asks every run without a refused body to stay equal, so nothing is changed. No census town has a tributary. | A fold is dropped only where it is one: its tip within the overlay's reach of the far edge, or its area under the sliver area; else the corner stays, as `fixedVertices` keeps it through the clean. Pins: the part by hand at 20 to 31°, `basin` `coarse` 40° seed 3. | the next round of this item |
+
+### FOR THE SESSION
+
+* **Q205, L26: closed** by LINE 1. **Q289: closed**, (a) by C-0660 and pinned here, (b) by LINE 3. **Q313: closed** by C-0660 (inferred, not
+  tried apart from the rounds between), pinned here.
+* **N-s6-6 is the one finding of weight:** a mended tributary that crosses another water at a sharp angle loses up to half of its water, by a
+  step of round S7. It is reported, not cured here.
+* **N-s7c-8: closed** but for the 27 bodies named above; N-s6-3 is a question of the record's contract, reported and not built.
+* **Other items' tests:** none is known to move. The two rivers that move, relief-3000 `default` 440 and 119, are named in no test of layout, testkit or bench.
+* **The registered families of `layout` with rivers** were not run beyond `test/siting` (the brief: RELATED is not run in this round).
+
+### Gates
+
+On the final tree, 2026-12-26, Node 24.12.0: `install --frozen-lockfile` 0; `lint` 0, its probe-red lines printed; `build` 0; `scan` 0, 0 unreviewed.
+**NEAR**, `packages/site/test/water` at full strength: 15 files, 195 of 195 (seed 1210133038). **The scan tests** (the six files of
+`packages/site/test` that read sources from disk) at 1 000 runs: 123 of 123 (seed 1146039022). RELATED was not run, as the round says.
+
+**The near run** (`near.sh`, PLAT_FUZZ_RUNS=10, seed 779804154): 49 files, 623 passed, 97 red. `site/test/water` and `site/test/hydro` have
+none. `layout/test/siting` has 97; 95 of them are red on the base too, run here at the same seed, title for title with the same
+messages, and are the 95 of `docs/validation/rivers-2026-12-26/trial/near-reds.txt`, where each is named: bank 1, clear 15, course 10, decks 9, fwall 2, gates 1, land 1, levelset 1, moved-gates 1, picks 6, radius 2, rounded 1, selection 4, shore 31, span-water 1, stage-edge 7, wide 2. Clause
+for all 95: the base has it. The other two are load: `bank.test.ts` 'of the front nodes the one nearest the point 30 m before the deck …' and
+'so too at a deck that runs along no axis …' stopped at vitest's 5 000 ms while three processes ran, and pass alone at the same seed.
