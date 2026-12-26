@@ -1,0 +1,30 @@
+river 62
+river 67
+river 96
+river 208
+relief-60 44
+relief-60c 44
+relief-3000 2
+relief-3000 4
+relief-3000 5
+relief-3000 6
+relief-3000 8
+relief-3000 10
+relief-3000 11
+relief-3000 13
+relief-3000 14
+relief-3000 16
+relief-3000 18
+relief-3000 22
+relief-3000 25
+relief-3000 26
+relief-3000 27
+relief-3000 29
+relief-3000 33
+relief-3000 34
+relief-3000 38
+relief-3000 40
+river 46 30:6
+river 93 30:6
+relief-60 62
+relief-60 67

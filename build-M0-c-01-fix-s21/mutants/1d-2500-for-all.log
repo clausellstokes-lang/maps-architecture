@@ -1,0 +1,82 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/b/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1853483267 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1853483267 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/square.test.ts (12 tests | 4 failed) 66192ms
+   ❯ the square on dry ground (S21 LINE 1) (12)
+     × the distances: 25 m from a river, 38 m from one 100 m wide at the deck nearest the nucleus or that no deck leads over, 75 m from a deck 39ms
+     × 38 m from a river 100.00 m wide, which then bounds the town; 25 m from one of 99.99 m 359ms
+     × a pond that lies wholly inside the drawn square moves it, and so does one that holds it whole, however far its sides 424ms
+     × a river 110 m wide beside the centre bounds the town, and its wall is not led over it (Q385) 5228ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/square.test.ts > the square on dry ground (S21 LINE 1) > the distances: 25 m from a river, 38 m from one 100 m wide at the deck nearest the nucleus or that no deck leads over, 75 m from a deck
+AssertionError: expected [ [ 2500 ], [ 2500 ], [ 2500 ] ] to deeply equal [ [ 2500 ], [ 2500 ], [ 3800 ] ]
+
+- Expected
++ Received
+
+@@ -4,8 +4,8 @@
+    ],
+    [
+      2500,
+    ],
+    [
+-     3800,
++     2500,
+    ],
+  ]
+
+ ❯ test/siting/square.test.ts:31:48
+     29|     const at = (w: number): number[] => squareClearCm(made({ w }));
+     30|     expect([wallClearCm(made()), deckClearCm(made())]).toEqual([3_800,…
+     31|     expect([at(6_000), at(9_999), at(10_000)]).toEqual([[2_500], [2_50…
+       |                                                ^
+     32|     expect(squareClearCm(made({ decks: [] }))).toEqual([3_800]);
+     33|     // One number a face, and of a face's decks the nearest to the nuc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/siting/square.test.ts > the square on dry ground (S21 LINE 1) > 38 m from a river 100.00 m wide, which then bounds the town; 25 m from one of 99.99 m
+AssertionError: expected 2579 to be greater than or equal to 3800
+ ❯ test/siting/square.test.ts:69:27
+     67|       // Its deck far up the river, so that it is the river the square…
+     68|       const s = s3Slice(made({ x: 3_000, w, decks: [deck(0, P(3_000, 6…
+     69|       expect(offWater(s)).toBeGreaterThanOrEqual(cm);
+       |                           ^
+     70|       expect(offWater(s)).toBeLessThan(cm + 200);
+     71|       expect([s.report.river?.rivers[0].role, s.bank === null]).toEqua…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/siting/square.test.ts > the square on dry ground (S21 LINE 1) > a pond that lies wholly inside the drawn square moves it, and so does one that holds it whole, however far its sides
+AssertionError: expected 2529.457226004489 to be greater than or equal to 3800
+ ❯ test/siting/square.test.ts:94:25
+     92|     const s = s3Slice(made({ faces: [inner], decks: [] }));
+     93|     movedBy(drawn, s.plaza);
+     94|     expect(offWater(s)).toBeGreaterThanOrEqual(3_800);
+       |                         ^
+     95|     // No side of either comes near one of the square's: the corners a…
+     96|     for (const face of [inner, box(-20_000, -20_000, 20_000, 20_000)])…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/siting/square.test.ts > the square on dry ground (S21 LINE 1) > a river 110 m wide beside the centre bounds the town, and its wall is not led over it (Q385)
+AssertionError: expected 2545.5693207831855 to be greater than or equal to 3800
+ ❯ test/siting/square.test.ts:170:27
+    168|       expect([name, seed, bugs]).toEqual([name, seed, []]);
+    169|       const s = slice as S3Slice;
+    170|       expect(offWater(s)).toBeGreaterThanOrEqual(3_800);
+       |                           ^
+    171|       expect([s.bank === null, s.report.river?.rivers.map((r) => r.rol…
+    172|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 8 passed (12)
+   Start at  06:38:25
+   Duration  71.17s (tests 93%, transform 6%, import 1%)
+

@@ -1,0 +1,157 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/c/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1700681881 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1700681881 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/square.test.ts (12 tests | 7 failed) 52478ms
+   ❯ the square on dry ground (S21 LINE 1) (12)
+     × a square whose river runs 30 or 50 m east of the nucleus goes the shortest way to 25 m from the river and 75 m from the deck, its shape its own 577ms
+     × 38 m from a river 100.00 m wide, which then bounds the town; 25 m from one of 99.99 m 724ms
+     × on a dry strip too narrow for its distances it stands on the strip and not in the river, by the shortest move that is dry 818ms
+     × with a bridge site in every place's way it keeps its 25 m from the river all the same 2300ms
+     × of two moves as short the one farther south, then the one farther west 21ms
+     × the towns whose square stood in the river or on its edge: on its distance, and S4 lays every street 5498ms
+     × river CITY 47: eight gates, the four on the west bank each with a main street to the square over a bridge inside the wall 6225ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/square.test.ts > the square on dry ground (S21 LINE 1) > a square whose river runs 30 or 50 m east of the nucleus goes the shortest way to 25 m from the river and 75 m from the deck, its shape its own
+Error: river at 3000, seed 1: moved -34, -298 m, and -33, -298 would do
+ ❯ test/siting/square.test.ts:57:100
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |layout| test/siting/square.test.ts > the square on dry ground (S21 LINE 1) > 38 m from a river 100.00 m wide, which then bounds the town; 25 m from one of 99.99 m
+AssertionError: expected 3279 to be less than 2700
+ ❯ test/siting/square.test.ts:70:27
+     68|       const s = s3Slice(made({ x: 3_000, w, decks: [deck(0, P(3_000, 6…
+     69|       expect(offWater(s)).toBeGreaterThanOrEqual(cm);
+     70|       expect(offWater(s)).toBeLessThan(cm + 200);
+       |                           ^
+     71|       expect([s.report.river?.rivers[0].role, s.bank === null]).toEqua…
+     72|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |layout| test/siting/square.test.ts > the square on dry ground (S21 LINE 1) > on a dry strip too narrow for its distances it stands on the strip and not in the river, by the shortest move that is dry
+AssertionError: expected { x: -2400, y: -29900 } to deeply equal { x: -1100, y: +0 }
+
+- Expected
++ Received
+
+  {
+-   "x": -1100,
+-   "y": 0,
++   "x": -2400,
++   "y": -29900,
+  }
+
+ ❯ test/siting/square.test.ts:117:34
+    115|     const faces = [box(2_000, -HIGH, 90_000, HIGH), box(-90_000, -HIGH…
+    116|     const out = onDryGround(square, { faces, decks: [] }, made().frame…
+    117|     expect(movedBy(square, out)).toEqual({ x: -1_100, y: 0 });
+       |                                  ^
+    118|     expect(Math.min(...faces.map((f) => gap(out.ring, f)))).toBe(100);
+    119|     // Its corners stay inside the frame: the whole dry ground west of…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |layout| test/siting/square.test.ts > the square on dry ground (S21 LINE 1) > with a bridge site in every place's way it keeps its 25 m from the river all the same
+AssertionError: expected { x: -2400, y: -29900 } to deeply equal { x: -2000, y: +0 }
+
+- Expected
++ Received
+
+  {
+-   "x": -2000,
+-   "y": 0,
++   "x": -2400,
++   "y": -29900,
+  }
+
+ ❯ test/siting/square.test.ts:128:34
+    126|     const decks = Array.from({ length: 90 }, (_, i) => deck(i, P(3_500…
+    127|     const out = onDryGround(square, { faces: [straight(3_500, 5_500)],…
+    128|     expect(movedBy(square, out)).toEqual({ x: -2_000, y: 0 });
+       |                                  ^
+    129|   });
+    130|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |layout| test/siting/square.test.ts > the square on dry ground (S21 LINE 1) > of two moves as short the one farther south, then the one farther west
+AssertionError: expected { x: +0, y: -30000 } to deeply equal { x: +0, y: -6500 }
+
+- Expected
++ Received
+
+  {
+    "x": 0,
+-   "y": -6500,
++   "y": -30000,
+  }
+
+ ❯ test/siting/square.test.ts:135:52
+    133|     const dry = (face: LatticePoint[]): XY => movedBy(square, onDryGro…
+    134|     // A pond 20 m square at the nucleus: 65 m south, north, east or w…
+    135|     expect(dry(box(-1_000, -1_000, 1_000, 1_000))).toEqual({ x: 0, y: …
+       |                                                    ^
+    136|     // A canal from south to north: east or west.
+    137|     expect(dry(box(-1_000, -HIGH, 1_000, HIGH))).toEqual({ x: -6_500, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |layout| test/siting/square.test.ts > the square on dry ground (S21 LINE 1) > the towns whose square stood in the river or on its edge: on its distance, and S4 lays every street
+AssertionError: expected [ 'river', 38, false ] to deeply equal [ 'river', 38, true ]
+
+- Expected
++ Received
+
+  [
+    "river",
+    38,
+-   true,
++   false,
+  ]
+
+ ❯ test/siting/square.test.ts:144:57
+    142|       const { s, s4 } = town(ground, seed, true);
+    143|       const cm = offWater(s);
+    144|       expect([ground, seed, cm >= 2_500 && cm < 2_700]).toEqual([groun…
+       |                                                         ^
+    145|       expect(Math.min(...s.site.water.decks.map((d) => gap(s.plaza.rin…
+    146|       expect([s4.report.unserved, s.gates.filter((g) => !streetTo(s, s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |layout| test/siting/square.test.ts > the square on dry ground (S21 LINE 1) > river CITY 47: eight gates, the four on the west bank each with a main street to the square over a bridge inside the wall
+AssertionError: expected [ true, 7, 7, [] ] to deeply equal [ true, 8, 8, [] ]
+
+- Expected
++ Received
+
+  [
+    true,
+-   8,
+-   8,
++   7,
++   7,
+    [],
+  ]
+
+ ❯ test/siting/square.test.ts:152:77
+    150|   it("river CITY 47: eight gates, the four on the west bank each with …
+    151|     const { s, s4 } = town('river', 47, true);
+    152|     expect([offWater(s) >= 2_500, s.n, s.gates.length, s4.report.unser…
+       |                                                                             ^
+    153|     const wall = s.levelSet.outline;
+    154|     const over = s.gates.map((g) => ({ gate: g.ordinal, ...streetTo(s,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 5 passed (12)
+   Start at  06:42:25
+   Duration  55.87s (tests 94%, transform 5%, import 1%)
+

@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/clusters.test.ts (25 tests) 3460ms
+   ✓ on a round town with four gate roads (10)
+     ✓ 60 ha asked, every side with land: four clusters, each clear of the town, the roads and one another 447ms
+     ✓ how many are asked, and how many of them are large by rule: past 108 ha one, past 162 two, of the kinds on a road 599ms
+   ✓ the ground and the lanes (4)
+     ✓ a river along one side: no cluster stands on it, nor has its lane over it 750ms
+     ✓ a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too 324ms
+ ✓ |layout| test/growth/s5ab/boundary.test.ts (18 tests) 3991ms
+   ✓ stageBoundary (9)
+     ✓ stage 1 is S3's contour: its threshold, its selection, its contour 1441ms
+     ✓ stage k ≥ 2: {T ≤ t_k} ∪ enclosure(k − 1) holds stages 1 … k's land within one cell and the enclosure 1024ms
+     ✓ a walled stage's boundary is rounded over the enclosure it is handed, and withPins lays the same set again 610ms
+     ✓ an unwalled stage's boundary takes water by the reach it is asked with, and carries it to withPins; a dry town's is the same 522ms
+ ✓ |layout| test/growth/s5ab/far-bank.test.ts (12 tests) 73673ms
+   ✓ the land outside is read on the stage's own lattice (LINE 1) (5)
+     ✓ a river of 60 m: land beyond it, no farther than the bridge's road reaches, none on the quay; the same after S5d has let the stage grow on 5977ms
+     ✓ a river of 290 m: land beyond it, no farther than the bridge's road reaches, none on the quay; the same after S5d has let the stage grow on 3956ms
+     ✓ a river of 310 m: none beyond it, and the stage names the bridge, none on the quay; the same after S5d has let the stage grow on 3636ms
+     ✓ a row on every stretch of the wall: none takes ground of the quay, where the whole lattice would give it some 10831ms
+     ✓ no loose cluster on the quay: as many as the wall allows, on six towns 17934ms
+   ✓ the bridge's road among the first two that share the land outside (LINE 2) (5)
+     ✓ drawn fourth of five it changes places with the second, and no other road moves 2756ms
+     ✓ drawn first or second it stays where it is 5697ms
+     ✓ drawn last, where the last falls out for want of land, its gate does not stand bare: the exchange comes before 2656ms
+     ✓ over a bridge of 310 m no road leads to land of the stage: none moves 4275ms
+     ✓ where the river bounds no wall the order is the drawn one 4790ms
+   ✓ the far bank hangs on the town by its bridge (LINE 4) (2)
+     ✓ rivers of 60, 150 and 250 m: the stage is one part, all of it in its outline, and of the quay the road's own nodes alone are open 8372ms
+     ✓ a road over a bridge of more than 300 m alone keeps none of the quay open 2789ms
+ ✓ |layout| test/growth/s5ab/field-anew.test.ts (2 tests) 15495ms
+   ✓ the field T as S5 begins (2)
+     ✓ a road beyond its gate laid elsewhere: the second stage's edge bulges along the new course, and not along the old 12894ms
+     ✓ no course laid again: S3's own field to the last bit, with a pull and without 2599ms

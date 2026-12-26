@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/b/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1351942383 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1351942383 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/fresh.test.ts (6 tests | 1 failed) 116287ms
+   ❯ a pick that would be dropped is drawn again (S21 LINE 5) (6)
+     × a place whose road leaves the stage beside a gate, or that no way leads round the stage from, is passed over, not taken and drawn away from again 6193ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fresh.test.ts > a pick that would be dropped is drawn again (S21 LINE 5) > a place whose road leaves the stage beside a gate, or that no way leads round the stage from, is passed over, not taken and drawn away from again
+AssertionError: expected [ 'river', 62, 8, [], [] ] to deeply equal [ 'river', 62, 6, [], [] ]
+
+- Expected
++ Received
+
+  [
+    "river",
+    62,
+-   6,
++   8,
+    [],
+    [],
+  ]
+
+ ❯ test/siting/fresh.test.ts:48:161
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  07:20:27
+   Duration  119.87s (tests 97%, transform 2%)
+

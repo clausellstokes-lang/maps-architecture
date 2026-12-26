@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/c/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1742482675 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1742482675 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/thread.test.ts (5 tests | 1 failed) 111188ms
+   ❯ a deck the lattice has no way over (S21 LINE 4) (5)
+     × decks of 60 to 85 m every 60 m along the river, askew by up to 45 degrees: each is threaded whole or not at all, never by folding a triangle 1842ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/thread.test.ts > a deck the lattice has no way over (S21 LINE 4) > decks of 60 to 85 m every 60 m along the river, askew by up to 45 degrees: each is threaded whole or not at all, never by folding a triangle
+AssertionError: expected 559103 to be greater than or equal to 1000000
+ ❯ holds test/siting/thread.test.ts:43:59
+     41|       const u = on.adjacency[6 * v + k];
+     42|       const next = on.adjacency[6 * v + ((k + 1) % 6)];
+     43|       expect(twiceArea(p, on.points[u], on.points[next])).toBeGreaterT…
+       |                                                           ^
+     44|       const e = on.slot[6 * v + k];
+     45|       const w = on.graph.weights[e];
+ ❯ test/siting/thread.test.ts:119:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  06:49:15
+   Duration  115.46s (tests 96%, transform 3%, import 1%)
+

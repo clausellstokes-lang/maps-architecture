@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/c/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -975290527 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-975290527 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/streets.test.ts (3 tests | 2 failed) 9301ms
+   ❯ a street S4 would give up is laid again (S21 LINE 2) (3)
+     × river CITY 11: S4 reports no part unserved, eight gates, each with its main street to the square; every gate and the edge as without it 8119ms
+     × made towns with a brook of 18 m and one deck askew to the streets: each comes to the deck outside both turning circles, and dry 410ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/streets.test.ts > a street S4 would give up is laid again (S21 LINE 2) > river CITY 11: S4 reports no part unserved, eight gates, each with its main street to the square; every gate and the edge as without it
+AssertionError: expected [ 'gate:4/in' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "gate:4/in",
++ ]
+
+ ❯ test/siting/streets.test.ts:47:32
+     45|   it('river CITY 11: S4 reports no part unserved, eight gates, each wi…
+     46|     const { s, s4 } = town('river', 11, true);
+     47|     expect(s4.report.unserved).toEqual([]);
+       |                                ^
+     48|     expect([s.n, s.gates.length, s.gates.filter((g) => !streetTo(s, s4…
+     49|     const { s: alone } = town('river', 11);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/streets.test.ts > a street S4 would give up is laid again (S21 LINE 2) > made towns with a brook of 18 m and one deck askew to the streets: each comes to the deck outside both turning circles, and dry
+AssertionError: expected [ 1, +0, false, false ] to deeply equal [ 1, +0, true, true ]
+
+- Expected
++ Received
+
+  [
+    1,
+    0,
+-   true,
+-   true,
++   false,
++   false,
+  ]
+
+ ❯ test/siting/streets.test.ts:66:133
+     64|       for (const g of crossing) {
+     65|         const { nodes, over } = street(s, g);
+     66|         for (const c of over) expect([seed, g.ordinal, laid(s, nodes, …
+       |                                                                                                                                     ^
+     67|         const r = s.routes.find((q) => q.ordinal === g.ordinal) as S3S…
+     68|         // The route is whole: it begins at the attach point it names,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  06:45:07
+   Duration  13.33s (tests 71%, transform 25%, import 4%)
+

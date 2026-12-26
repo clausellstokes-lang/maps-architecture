@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/c/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1702246839 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1702246839 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/streets.test.ts (3 tests | 1 failed) 9831ms
+   ❯ a street S4 would give up is laid again (S21 LINE 2) (3)
+     × river CITY 11: S4 reports no part unserved, eight gates, each with its main street to the square; every gate and the edge as without it 8033ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/streets.test.ts > a street S4 would give up is laid again (S21 LINE 2) > river CITY 11: S4 reports no part unserved, eight gates, each with its main street to the square; every gate and the edge as without it
+AssertionError: expected [ 'gate:4/in' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "gate:4/in",
++ ]
+
+ ❯ test/siting/streets.test.ts:47:32
+     45|   it('river CITY 11: S4 reports no part unserved, eight gates, each wi…
+     46|     const { s, s4 } = town('river', 11, true);
+     47|     expect(s4.report.unserved).toEqual([]);
+       |                                ^
+     48|     expect([s.n, s.gates.length, s.gates.filter((g) => !streetTo(s, s4…
+     49|     const { s: alone } = town('river', 11);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  06:45:43
+   Duration  13.74s (tests 72%, transform 24%, import 4%)
+

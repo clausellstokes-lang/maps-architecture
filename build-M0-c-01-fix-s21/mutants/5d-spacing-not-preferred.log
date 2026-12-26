@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/c/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 452934326 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=452934326 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/fresh.test.ts (6 tests | 1 failed) 133263ms
+   ❯ a pick that would be dropped is drawn again (S21 LINE 5) (6)
+     × of the places that do, the first whose gate keeps half the even spacing from every other is taken 5509ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fresh.test.ts > a pick that would be dropped is drawn again (S21 LINE 5) > of the places that do, the first whose gate keeps half the even spacing from every other is taken
+AssertionError: expected [ 5, 5, 2 ] to deeply equal [ 5, 5, 1 ]
+
+- Expected
++ Received
+
+  [
+    5,
+    5,
+-   1,
++   2,
+  ]
+
+ ❯ test/siting/fresh.test.ts:55:54
+     53|     // relief-3000 CITY 29, five gates: 36 degrees; with the first tha…
+     54|     const { s } = town('relief-3000', 29);
+     55|     expect([s.n, s.gates.length, freshOf(s).length]).toEqual([5, 5, 1]…
+       |                                                      ^
+     56|     const at = solvedGates(s).map((p) => (Math.atan2(p.y - s.site.cent…
+     57|     const [fresh] = freshOf(s);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  07:21:03
+   Duration  136.88s (tests 97%, transform 2%)
+

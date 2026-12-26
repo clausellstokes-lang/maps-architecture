@@ -1,0 +1,108 @@
+12 10000 4 1 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0
+12 10000 4 2 wide,wide cand 13 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0
+12 10000 4 3 wide,wide cand 13 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0
+12 10000 4 4 wide,wide cand 13 gates 4 rd3:1
+12 10000 4 5 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0
+12 10000 4 6 wide,wide cand 13 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0
+12 10000 5 1 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0
+12 10000 5 2 wide,wide cand 13 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0
+12 10000 5 3 wide,wide cand 13 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0
+12 10000 5 4 wide,wide cand 13 gates 4 rd3:1 rd3:2 rd3:3 do3:0 rd4:1
+12 10000 5 5 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0
+12 10000 5 6 wide,wide cand 13 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0
+12 10000 6 1 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0 rd5:1 rd5:2 rd5:3 do5:0
+12 10000 6 2 wide,wide cand 13 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0 rd5:1 rd5:2 rd5:3 do5:0
+12 10000 6 3 wide,wide cand 13 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0 rd5:1 rd5:2 rd5:3 do5:0
+12 10000 6 4 wide,wide cand 13 gates 4 rd3:1 rd4:1 rd4:2 rd4:3 do4:0 rd5:1 rd5:2 rd5:3 do5:0
+12 10000 6 5 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0 rd5:1 rd5:2 rd5:3 do5:0
+12 10000 6 6 wide,wide cand 13 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0 rd5:1 rd5:2 rd5:3 do5:0
+12 14000 4 1 wide,wide cand 2 gates 1 do1:0
+12 14000 4 2 wide,wide cand 21 gates 4 
+12 14000 4 3 wide,wide cand 1 gates 1 
+12 14000 4 4 wide,wide cand 2 gates 2 
+12 14000 4 5 wide,wide cand 2 gates 2 
+12 14000 4 6 wide,wide cand 2 gates 2 
+12 14000 5 1 wide,wide cand 2 gates 1 do1:0
+12 14000 5 2 wide,wide cand 21 gates 4 rd4:1 rd4:2 rd4:3 do4:0
+12 14000 5 3 wide,wide cand 1 gates 1 
+12 14000 5 4 wide,wide cand 2 gates 2 
+12 14000 5 5 wide,wide cand 2 gates 2 
+12 14000 5 6 wide,wide cand 2 gates 2 
+12 14000 6 1 wide,wide cand 2 gates 1 do1:0
+12 14000 6 2 wide,wide cand 21 gates 4 rd4:1 rd4:2 rd4:3 do4:0 rd5:1 rd5:2 rd5:3 do5:0
+12 14000 6 3 wide,wide cand 1 gates 1 
+12 14000 6 4 wide,wide cand 2 gates 2 
+12 14000 6 5 wide,wide cand 2 gates 2 
+12 14000 6 6 wide,wide cand 2 gates 2 
+20 10000 4 1 wide,wide cand 13 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0
+20 10000 4 2 wide,wide cand 13 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0
+20 10000 4 3 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0
+20 10000 4 4 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0
+20 10000 4 5 wide,wide cand 13 gates 3 rd2:1 rd2:2 rd3:1 rd3:2 rd3:3 do3:0
+20 10000 4 6 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0
+20 10000 5 1 wide,wide cand 13 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0
+20 10000 5 2 wide,wide cand 13 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0
+20 10000 5 3 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0
+20 10000 5 4 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0
+20 10000 5 5 wide,wide cand 13 gates 3 rd2:1 rd2:2 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0
+20 10000 5 6 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0
+20 10000 6 1 wide,wide cand 13 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0 rd5:1 rd5:2 rd5:3 do5:0
+20 10000 6 2 wide,wide cand 13 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0 rd5:1 rd5:2 rd5:3 do5:0
+20 10000 6 3 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0 rd5:1 rd5:2 rd5:3 do5:0
+20 10000 6 4 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0 rd5:1 rd5:2 rd5:3 do5:0
+20 10000 6 5 wide,wide cand 13 gates 3 rd2:1 rd2:2 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0 rd5:1 rd5:2 rd5:3 do5:0
+20 10000 6 6 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0 rd5:1 rd5:2 rd5:3 do5:0
+20 14000 4 1 wide,wide cand 2 gates 2 
+20 14000 4 2 wide,wide cand 2 gates 2 
+20 14000 4 3 wide,wide cand 1 gates 1 
+20 14000 4 4 wide,wide cand 1 gates 1 
+20 14000 4 5 wide,wide cand 1 gates 1 
+20 14000 4 6 wide,wide cand 2 gates 2 
+20 14000 5 1 wide,wide cand 2 gates 2 
+20 14000 5 2 wide,wide cand 2 gates 2 
+20 14000 5 3 wide,wide cand 1 gates 1 
+20 14000 5 4 wide,wide cand 1 gates 1 
+20 14000 5 5 wide,wide cand 1 gates 1 
+20 14000 5 6 wide,wide cand 2 gates 2 
+20 14000 6 1 wide,wide cand 2 gates 2 
+20 14000 6 2 wide,wide cand 2 gates 2 
+20 14000 6 3 wide,wide cand 1 gates 1 
+20 14000 6 4 wide,wide cand 1 gates 1 
+20 14000 6 5 wide,wide cand 1 gates 1 
+20 14000 6 6 wide,wide cand 2 gates 2 
+30 10000 4 1 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0
+30 10000 4 2 wide,wide cand 13 gates 3 rd2:1 rd2:2 rd2:3 do2:0 rd3:1
+30 10000 4 3 wide,wide cand 12 gates 3 rd2:1 rd2:2 rd3:1 rd3:2 rd3:3 do3:0
+30 10000 4 4 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0
+30 10000 4 5 wide,wide cand 12 gates 4 rd3:1 rd3:2
+30 10000 4 6 wide,wide cand 14 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0
+30 10000 5 1 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0
+30 10000 5 2 wide,wide cand 13 gates 3 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd4:1 rd4:2 rd4:3 do4:0
+30 10000 5 3 wide,wide cand 12 gates 4 rd2:1 rd2:2 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3
+30 10000 5 4 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0
+30 10000 5 5 wide,wide cand 12 gates 4 rd3:1 rd3:2 rd4:1 rd4:2 rd4:3 do4:0
+30 10000 5 6 wide,wide cand 14 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0
+30 10000 6 1 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0 rd5:1 rd5:2 rd5:3 do5:0
+30 10000 6 2 wide,wide cand 13 gates 3 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd4:1 rd4:2 rd4:3 do4:0 rd5:1 rd5:2 rd5:3 do5:0
+30 10000 6 3 wide,wide cand 12 gates 4 rd2:1 rd2:2 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 rd5:1 rd5:2 rd5:3 do5:0
+30 10000 6 4 wide,wide cand 12 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0 rd5:1 rd5:2 rd5:3 do5:0
+30 10000 6 5 wide,wide cand 12 gates 4 rd3:1 rd3:2 rd4:1 rd4:2 rd4:3 do4:0 rd5:1 rd5:2 rd5:3 do5:0
+30 10000 6 6 wide,wide cand 14 gates 2 rd2:1 rd2:2 rd2:3 do2:0 rd3:1 rd3:2 rd3:3 do3:0 rd4:1 rd4:2 rd4:3 do4:0 rd5:1 rd5:2 rd5:3 do5:0
+30 14000 4 1 wide,wide cand 1 gates 1 
+30 14000 4 2 wide,wide cand 1 gates 1 
+30 14000 4 3 wide,wide cand 2 gates 2 
+30 14000 4 4 wide,wide cand 1 gates 1 
+30 14000 4 5 wide,wide cand 1 gates 1 
+30 14000 4 6 wide,wide cand 2 gates 1 do1:0
+30 14000 5 1 wide,wide cand 1 gates 1 
+30 14000 5 2 wide,wide cand 1 gates 1 
+30 14000 5 3 wide,wide cand 2 gates 2 
+30 14000 5 4 wide,wide cand 1 gates 1 
+30 14000 5 5 wide,wide cand 1 gates 1 
+30 14000 5 6 wide,wide cand 2 gates 1 do1:0
+30 14000 6 1 wide,wide cand 1 gates 1 
+30 14000 6 2 wide,wide cand 1 gates 1 
+30 14000 6 3 wide,wide cand 2 gates 2 
+30 14000 6 4 wide,wide cand 1 gates 1 
+30 14000 6 5 wide,wide cand 1 gates 1 
+30 14000 6 6 wide,wide cand 2 gates 1 do1:0

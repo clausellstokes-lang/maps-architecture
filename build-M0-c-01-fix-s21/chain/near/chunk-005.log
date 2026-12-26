@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/siting/wide.test.ts (12 tests | 2 failed) 195524ms
+   ✓ the long steps of a lattice (C-0604) (3)
+     ✓ one between every two neighbouring directions whose four short edges are open and take no deck, at the cost of its own straight segment 774ms
+     ✓ of two middle nodes as cheap the one in the lower of its three upward directions is taken, both ways 17ms
+     ✓ a factor on the short steps holds for a long one: the mean of the two it is written as, closed when a node beside it is 112ms
+   ❯ a course at 30 degrees to an axis is straight (C-0604) (3)
+     ✓ without jitter: within 1 m of its line over 1 km, by the least-cost search and by the one with a price on its turns 137ms
+     ✓ on the fixture's lattice, whose nodes are moved by up to 5 m: within 10 m of its line over 1 km, by the least-cost search and by the one with a price on its turns 115ms
+     × the deck rule's re-solve keeps the six directions: no middle node in its course 385ms
+   ❯ the lattice the roads lie on (C-0604) (6)
+     × a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small 1928ms
+     ✓ a triangle that would fold or fall under 50 square metres keeps the node, one that would not lets it move 28ms
+     ✓ a middle node stays where an open edge would then meet water off a deck, or a reservation (Q349); a closed one does not hold it, nor a deck's own 25ms
+     ✓ no open edge of a slice's lattice meets water off a deck, or the plaza: river CITY 11, 18, 25 and 59, relief-60 CITY 9, 11, 15, 34, 64 and 88, small river towns 89334ms
+     ✓ flat CITY 1 to 20: the slice's lattice sound, no two roads across one another but at a node, the axes no longer seen 27205ms
+     ✓ river CITY 1 to 20: the same lattice and no road across another 75456ms
+ ✓ |layout| test/siting/thread.test.ts (5 tests) 94484ms
+   ✓ a deck the lattice has no way over (S21 LINE 4) (5)
+     ✓ 72 made towns, the river at every bearing: each has its bridge; the 48 that had one are the same to the byte, the 24 have the deck threaded 64697ms
+     ✓ decks of 60 to 85 m every 60 m along the river, askew by up to 45 degrees: each is threaded whole or not at all, never by folding a triangle 5327ms
+     ✓ a brook narrower than a step has a dry node on either bank and none between 936ms
+     ✓ the square 25 m from the bank before the deck keeps its nodes: no attach node and no reserved one moves 2157ms
+     ✓ towns whose nearest deck no road could take: it is threaded, S4 lays the road over it, and no way leads round the town 21363ms
+ ✓ |layout| test/siting/threshold.test.ts (5 tests) 1028ms
+   ✓ stageThreshold equals the reading by node numbers (5)
+     ✓ the flat fixture's own field, at its stages' lands and beyond them 823ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > a course at 30 degrees to an axis is straight (C-0604) > the deck rule's re-solve keeps the six directions: no middle node in its course
+AssertionError: expected 5 to be greater than 5
+ ❯ test/siting/wide.test.ts:151:46
+    149|     const off = resolveOffDecks(L, pick, new Uint8Array(L.points.lengt…
+    150|     expect(off.routes[0].middles).toEqual([]);
+    151|     expect(s.solvedRoutes[0].middles.length).toBeGreaterThan(5);
+       |                                              ^
+    152|   });
+    153| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > the lattice the roads lie on (C-0604) > a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small
+AssertionError: expected 1 to be less than or equal to 0.69
+ ❯ test/siting/wide.test.ts:265:20
+    263|       });
+    264|       // Only a triangle keeps one that may move: a few in a hundred a…
+    265|       expect(stay).toBeLessThanOrEqual(0.03 * may.size);
+       |                    ^
+    266|       // The line was read before: the slice's own is the level set of…
+    267|       const set = levelSet(solvedField(s), s.threshold.t, { keepClear:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 20 passed (22)
+   Start at  07:29:39
+   Duration  298.29s (tests 98%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-fix-s21/chain/near/chunk-005.json

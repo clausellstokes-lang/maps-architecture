@@ -1,0 +1,61 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/b/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1260654268 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1260654268 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/second-look.test.ts (3 tests | 2 failed) 48131ms
+   ❯ the second look for the bridge (S21 LINE 3) (3)
+     × towns the first look left without a road over: gate 0 on the bridge, no way round to it, S4 lays it, N as before 16877ms
+     × a deck that begins 140 m from the first wall is the town's bridge; at 170 m there is none, and the slice is the one without the round 509ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/second-look.test.ts > the second look for the bridge (S21 LINE 3) > towns the first look left without a road over: gate 0 on the bridge, no way round to it, S4 lays it, N as before
+AssertionError: expected [ 'river', 208, 'none', 4, …(1) ] to deeply equal [ 'river', 208, 'bridge:19', 4, …(1) ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  [
+    "river",
+    208,
+-   "bridge:19",
++   "none",
+    4,
+    [
+      0,
+      1,
+      2,
+
+ ❯ test/siting/second-look.test.ts:27:97
+     25|     for (const [ground, seed, bridge, n] of towns) {
+     26|       const { s, s4 } = town(ground, seed, true);
+     27|       expect([ground, seed, s.report.river?.gates?.bridge, s.n, s.gate…
+       |                                                                                                 ^
+     28|       const { road, line } = wayToDeck(s);
+     29|       expect(road - line).toBeLessThan(15_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/second-look.test.ts > the second look for the bridge (S21 LINE 3) > a deck that begins 140 m from the first wall is the town's bridge; at 170 m there is none, and the slice is the one without the round
+AssertionError: expected 'none' to be 'bridge:0' // Object.is equality
+
+Expected: "bridge:0"
+Received: "none"
+
+ ❯ test/siting/second-look.test.ts:46:46
+     44|     expect([near.bank === null, near.bankLater]).toEqual([false, null]…
+     45|     expect(Math.round(toDeck(near) / 100)).toBe(141);
+     46|     expect(near.report.river?.gates?.bridge).toBe('bridge:0');
+       |                                              ^
+     47|     const { road, line } = wayToDeck(near);
+     48|     expect(road - line).toBeLessThan(15_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  06:46:31
+   Duration  55.60s (tests 87%, transform 12%, import 1%)
+

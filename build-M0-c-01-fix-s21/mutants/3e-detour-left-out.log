@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/b/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 309666639 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=309666639 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/thread.test.ts (5 tests | 1 failed) 92331ms
+   ❯ a deck the lattice has no way over (S21 LINE 4) (5)
+     × towns whose nearest deck no road could take: it is threaded, S4 lays the road over it, and no way leads round the town 6900ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/thread.test.ts > a deck the lattice has no way over (S21 LINE 4) > towns whose nearest deck no road could take: it is threaded, S4 lays the road over it, and no way leads round the town
+AssertionError: expected [ 'river', 127, 'bridge:17', 5, [] ] to deeply equal [ 'river', 127, 'bridge:18', 5, [] ]
+
+- Expected
++ Received
+
+  [
+    "river",
+    127,
+-   "bridge:18",
++   "bridge:17",
+    5,
+    [],
+  ]
+
+ ❯ test/siting/thread.test.ts:157:97
+    155|     for (const [ground, seed, bridge] of [['river', 127, 'bridge:18'],…
+    156|       const { s, s4 } = town(ground, seed, true);
+    157|       expect([ground, seed, s.report.river?.gates?.bridge, s.gates.len…
+       |                                                                                                 ^
+    158|       expect(s4.routes.find((r) => r.id === 'gate:0/out')?.spans.map((…
+    159|       const d = s.lattice.costs.water.decks.find((q) => q.id === bridg…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 7 passed (8)
+   Start at  06:47:28
+   Duration  166.29s (tests 97%, transform 2%, import 1%)
+

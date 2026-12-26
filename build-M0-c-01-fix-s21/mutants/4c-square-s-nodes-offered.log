@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/b/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1671735872 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1671735872 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/thread.test.ts (5 tests | 1 failed) 106612ms
+   ❯ a deck the lattice has no way over (S21 LINE 4) (5)
+     × the square 25 m from the bank before the deck keeps its nodes: no attach node and no reserved one moves 653ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/thread.test.ts > a deck the lattice has no way over (S21 LINE 4) > the square 25 m from the bank before the deck keeps its nodes: no attach node and no reserved one moves
+AssertionError: expected { x: 4105, y: 1927 } to be { x: 3626, y: 1791 } // Object.is equality
+
+- Expected
++ Received
+
+  {
+-   "x": 3626,
+-   "y": 1791,
++   "x": 4105,
++   "y": 1927,
+  }
+
+ ❯ test/siting/thread.test.ts:146:67
+    144|       const kept = [...l.reservedNodes, ...l.attachNodes.flat()];
+    145|       const on = threaded(l, d);
+    146|       if (on !== null) for (const v of kept) expect(on.points[v]).toBe…
+       |                                                                   ^
+    147|       // With its nodes offered one of them would be laid before the d…
+    148|       const free = threaded({ ...l, reservedNodes: [], attachNodes: [[…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  06:50:15
+   Duration  110.55s (tests 97%, transform 3%, import 1%)
+

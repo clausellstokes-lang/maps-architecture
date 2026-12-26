@@ -1,0 +1,66 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/c/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1015541454 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1015541454 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/square.test.ts (12 tests | 3 failed) 64418ms
+   ❯ the square on dry ground (S21 LINE 1) (12)
+     × a square whose river runs 30 or 50 m east of the nucleus goes the shortest way to 25 m from the river and 75 m from the deck, its shape its own 1006ms
+     × the towns whose square stood in the river or on its edge: on its distance, and S4 lays every street 20280ms
+     × river CITY 47: eight gates, the four on the west bank each with a main street to the square over a bridge inside the wall 8803ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/square.test.ts > the square on dry ground (S21 LINE 1) > a square whose river runs 30 or 50 m east of the nucleus goes the shortest way to 25 m from the river and 75 m from the deck, its shape its own
+AssertionError: expected 2780.5839023355115 to be greater than or equal to 7500
+ ❯ test/siting/square.test.ts:49:43
+     47|         expect([Math.abs(by.x) % 100, Math.abs(by.y) % 100]).toEqual([…
+     48|         expect(offWater(s)).toBeGreaterThanOrEqual(2_500);
+     49|         expect(gap(s.plaza.ring, deckAt)).toBeGreaterThanOrEqual(7_500…
+       |                                           ^
+     50|         // The test's own search: no whole-metre move is shorter, nor …
+     51|         const [mx, my] = [by.x / 100, by.y / 100];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/siting/square.test.ts > the square on dry ground (S21 LINE 1) > the towns whose square stood in the river or on its edge: on its distance, and S4 lays every street
+AssertionError: expected 4337.782036940077 to be greater than or equal to 7500
+ ❯ test/siting/square.test.ts:145:89
+    143|       const cm = offWater(s);
+    144|       expect([ground, seed, cm >= 2_500 && cm < 2_700]).toEqual([groun…
+    145|       expect(Math.min(...s.site.water.decks.map((d) => gap(s.plaza.rin…
+       |                                                                                         ^
+    146|       expect([s4.report.unserved, s.gates.filter((g) => !streetTo(s, s…
+    147|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/siting/square.test.ts > the square on dry ground (S21 LINE 1) > river CITY 47: eight gates, the four on the west bank each with a main street to the square over a bridge inside the wall
+AssertionError: expected [ +0, 3, 4, 6 ] to deeply equal [ +0, 3, 4, 7 ]
+
+- Expected
++ Received
+
+  [
+    0,
+    3,
+    4,
+-   7,
++   6,
+  ]
+
+ ❯ test/siting/square.test.ts:157:59
+    155|     expect(over.every((r) => r.joined)).toBe(true);
+    156|     const west = over.filter((r) => r.bridges.length > 0);
+    157|     expect(west.map((r) => r.gate).sort((a, b) => a - b)).toEqual([0, …
+       |                                                           ^
+    158|     for (const id of new Set(west.flatMap((r) => r.bridges))) {
+    159|       const d = s.site.water.decks.find((q) => q.id === id) as DeckSeg…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 9 passed (12)
+   Start at  06:38:25
+   Duration  69.36s (tests 93%, transform 6%, import 1%)
+

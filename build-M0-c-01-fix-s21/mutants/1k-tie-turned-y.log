@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/b/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 978548861 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=978548861 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/square.test.ts (12 tests | 1 failed) 76777ms
+   ❯ the square on dry ground (S21 LINE 1) (12)
+     × of two moves as short the one farther south, then the one farther west 102ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/square.test.ts > the square on dry ground (S21 LINE 1) > of two moves as short the one farther south, then the one farther west
+AssertionError: expected { x: +0, y: 6500 } to deeply equal { x: +0, y: -6500 }
+
+- Expected
++ Received
+
+  {
+    "x": 0,
+-   "y": -6500,
++   "y": 6500,
+  }
+
+ ❯ test/siting/square.test.ts:135:52
+    133|     const dry = (face: LatticePoint[]): XY => movedBy(square, onDryGro…
+    134|     // A pond 20 m square at the nucleus: 65 m south, north, east or w…
+    135|     expect(dry(box(-1_000, -1_000, 1_000, 1_000))).toEqual({ x: 0, y: …
+       |                                                    ^
+    136|     // A canal from south to north: east or west.
+    137|     expect(dry(box(-1_000, -HIGH, 1_000, HIGH))).toEqual({ x: -6_500, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  06:42:29
+   Duration  80.27s (tests 96%, transform 4%, import 1%)
+

@@ -1,0 +1,52 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/b/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1346240089 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1346240089 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/fresh.test.ts (6 tests | 2 failed) 101588ms
+   ❯ a pick that would be dropped is drawn again (S21 LINE 5) (6)
+     × as many gates as asked, no two within 100 m, no road back in the stage 45712ms
+     × a gate whose road comes back into the stage, and that no way leads round it from, is drawn again: none comes back 8594ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fresh.test.ts > a pick that would be dropped is drawn again (S21 LINE 5) > as many gates as asked, no two within 100 m, no road back in the stage
+AssertionError: expected 7009.713332226932 to be greater than 10000
+ ❯ test/siting/fresh.test.ts:39:77
+     37|         // Such a place stands farther than 100 m from every one the p…
+     38|         const been = mine.slice(0, mine.indexOf(r) + 1).map((q) => s.l…
+     39|         expect(Math.min(...been.map((q) => cm(q, s.lattice.points[r.to…
+       |                                                                             ^
+     40|       }
+     41|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/fresh.test.ts > a pick that would be dropped is drawn again (S21 LINE 5) > a gate whose road comes back into the stage, and that no way leads round it from, is drawn again: none comes back
+AssertionError: expected [ 4, 3, [] ] to deeply equal [ 4, 4, [] ]
+
+- Expected
++ Received
+
+  [
+    4,
+-   4,
++   3,
+    [],
+  ]
+
+ ❯ test/siting/fresh.test.ts:70:48
+     68|     const [none, next] = s.report.gateRungs.slice(at, at + 2);
+     69|     expect(next).toMatchObject({ rung: 'redraw', ordinal: none.ordinal…
+     70|     expect([s.n, s.gates.length, comeBack(s)]).toEqual([4, 4, []]);
+       |                                                ^
+     71|   });
+     72|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  07:18:40
+   Duration  105.64s (tests 96%, transform 3%)
+

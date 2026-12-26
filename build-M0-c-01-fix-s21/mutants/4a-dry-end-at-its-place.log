@@ -1,0 +1,80 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/c/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2020645244 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2020645244 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/thread.test.ts (5 tests | 3 failed) 40916ms
+   ❯ a deck the lattice has no way over (S21 LINE 4) (5)
+     × 72 made towns, the river at every bearing: each has its bridge; the 48 that had one are the same to the byte, the 24 have the deck threaded 5057ms
+     × decks of 60 to 85 m every 60 m along the river, askew by up to 45 degrees: each is threaded whole or not at all, never by folding a triangle 1971ms
+     × towns whose nearest deck no road could take: it is threaded, S4 lays the road over it, and no way leads round the town 29429ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/thread.test.ts > a deck the lattice has no way over (S21 LINE 4) > 72 made towns, the river at every bearing: each has its bridge; the 48 that had one are the same to the byte, the 24 have the deck threaded
+AssertionError: expected [ 'seed 1 at 120', 'none' ] to deeply equal [ 'seed 1 at 120', 'bridge:0' ]
+
+- Expected
++ Received
+
+  [
+    "seed 1 at 120",
+-   "bridge:0",
++   "none",
+  ]
+
+ ❯ test/siting/thread.test.ts:88:55
+     86|         const s = s3Slice(turned(i + 1, b * 30));
+     87|         const name = `seed ${String(i + 1)} at ${String(b * 30)}`;
+     88|         expect([name, s.report.river?.gates?.bridge]).toEqual([name, '…
+       |                                                       ^
+     89|         if (digest !== null) {
+     90|           expect([name, digestOf(s)]).toEqual([name, digest]);
+ ❯ test/siting/thread.test.ts:85:11
+ ❯ test/siting/thread.test.ts:84:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/siting/thread.test.ts > a deck the lattice has no way over (S21 LINE 4) > decks of 60 to 85 m every 60 m along the river, askew by up to 45 degrees: each is threaded whole or not at all, never by folding a triangle
+AssertionError: expected Infinity to be less than Infinity
+ ❯ holds test/siting/thread.test.ts:61:59
+     59|     for (let i = 0; i + 1 < moved.length; i += 1) {
+     60|       const k = [0, 1, 2, 3, 4, 5].find((q) => on.adjacency[6 * moved[…
+     61|       expect(on.graph.weights[on.slot[6 * moved[i] + k]]).toBeLessThan…
+       |                                                           ^
+     62|     }
+     63|   }
+ ❯ test/siting/thread.test.ts:119:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/siting/thread.test.ts > a deck the lattice has no way over (S21 LINE 4) > towns whose nearest deck no road could take: it is threaded, S4 lays the road over it, and no way leads round the town
+AssertionError: expected [ 'coarse', 20, 'bridge:20', 4, [] ] to deeply equal [ 'coarse', 20, 'bridge:19', 4, [] ]
+
+- Expected
++ Received
+
+  [
+    "coarse",
+    20,
+-   "bridge:19",
++   "bridge:20",
+    4,
+    [],
+  ]
+
+ ❯ test/siting/thread.test.ts:157:97
+    155|     for (const [ground, seed, bridge] of [['river', 127, 'bridge:18'],…
+    156|       const { s, s4 } = town(ground, seed, true);
+    157|       expect([ground, seed, s.report.river?.gates?.bridge, s.gates.len…
+       |                                                                                                 ^
+    158|       expect(s4.routes.find((r) => r.id === 'gate:0/out')?.spans.map((…
+    159|       const d = s.lattice.costs.water.decks.find((q) => q.id === bridg…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  06:48:29
+   Duration  45.02s (tests 91%, transform 7%, import 1%)
+

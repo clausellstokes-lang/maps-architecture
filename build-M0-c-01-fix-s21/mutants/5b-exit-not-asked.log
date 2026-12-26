@@ -1,0 +1,60 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/c/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 71506201 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=71506201 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/fresh.test.ts (6 tests | 2 failed) 117878ms
+   ❯ a pick that would be dropped is drawn again (S21 LINE 5) (6)
+     × a place whose road leaves the stage beside a gate, or that no way leads round the stage from, is passed over, not taken and drawn away from again 6688ms
+     × a gate whose road comes back into the stage, and that no way leads round it from, is drawn again: none comes back 9282ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fresh.test.ts > a pick that would be dropped is drawn again (S21 LINE 5) > a place whose road leaves the stage beside a gate, or that no way leads round the stage from, is passed over, not taken and drawn away from again
+AssertionError: expected [ 'river', 62, 8, [], [] ] to deeply equal [ 'river', 62, 6, [], [] ]
+
+- Expected
++ Received
+
+  [
+    "river",
+    62,
+-   6,
++   8,
+    [],
+    [],
+  ]
+
+ ❯ test/siting/fresh.test.ts:48:161
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/fresh.test.ts > a pick that would be dropped is drawn again (S21 LINE 5) > a gate whose road comes back into the stage, and that no way leads round it from, is drawn again: none comes back
+AssertionError: expected [ 4, 3, [] ] to deeply equal [ 4, 4, [] ]
+
+- Expected
++ Received
+
+  [
+    4,
+-   4,
++   3,
+    [],
+  ]
+
+ ❯ test/siting/fresh.test.ts:70:48
+     68|     const [none, next] = s.report.gateRungs.slice(at, at + 2);
+     69|     expect(next).toMatchObject({ rung: 'redraw', ordinal: none.ordinal…
+     70|     expect([s.n, s.gates.length, comeBack(s)]).toEqual([4, 4, []]);
+       |                                                ^
+     71|   });
+     72|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  07:19:01
+   Duration  121.42s (tests 97%, transform 2%)
+

@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/c/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -562892441 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-562892441 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/second-look.test.ts (3 tests | 1 failed) 42772ms
+   ❯ the second look for the bridge (S21 LINE 3) (3)
+     × a town that has its bridge at the first look is the one without the round to the byte, the nodes its searches read too 8306ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/second-look.test.ts > the second look for the bridge (S21 LINE 3) > a town that has its bridge at the first look is the one without the round to the byte, the nodes its searches read too
+AssertionError: expected [ 13, 'bridge:22', 'c249da0267151190' ] to deeply equal [ 13, 'bridge:22', 'dbd6e7bea44742fb' ]
+
+- Expected
++ Received
+
+  [
+    13,
+    "bridge:22",
+-   "dbd6e7bea44742fb",
++   "c249da0267151190",
+  ]
+
+ ❯ test/siting/second-look.test.ts:57:66
+     55|     for (const [seed, bridge, digest] of recorded) {
+     56|       const { s } = town('river', seed);
+     57|       expect([seed, s.report.river?.gates?.bridge, digestOf(s)]).toEqu…
+       |                                                                  ^
+     58|     }
+     59|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  06:47:41
+   Duration  46.92s (tests 91%, transform 7%, import 1%)
+

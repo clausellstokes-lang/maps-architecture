@@ -1,0 +1,59 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/c/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1090947118 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1090947118 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/thread.test.ts (5 tests | 2 failed) 27718ms
+   ❯ a deck the lattice has no way over (S21 LINE 4) (5)
+     × 72 made towns, the river at every bearing: each has its bridge; the 48 that had one are the same to the byte, the 24 have the deck threaded 2829ms
+     × decks of 60 to 85 m every 60 m along the river, askew by up to 45 degrees: each is threaded whole or not at all, never by folding a triangle 1293ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/thread.test.ts > a deck the lattice has no way over (S21 LINE 4) > 72 made towns, the river at every bearing: each has its bridge; the 48 that had one are the same to the byte, the 24 have the deck threaded
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ holds test/siting/thread.test.ts:49:106
+     47|       expect(on.length[e]).toBeCloseTo(Math.hypot(p.x - on.points[u].x…
+     48|       if (w === Infinity) continue;
+     49|       if (wet(p, on.points[u])) expect(was.costs.water.decks.some((q) …
+       |                                                                                                          ^
+     50|       // An edge open before keeps its price; one that was closed is o…
+     51|       expect(was.graph.weights[e] < Infinity ? was.graph.weights[e] ==…
+ ❯ test/siting/thread.test.ts:99:23
+ ❯ test/siting/thread.test.ts:85:11
+ ❯ test/siting/thread.test.ts:84:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/thread.test.ts > a deck the lattice has no way over (S21 LINE 4) > decks of 60 to 85 m every 60 m along the river, askew by up to 45 degrees: each is threaded whole or not at all, never by folding a triangle
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ holds test/siting/thread.test.ts:49:106
+     47|       expect(on.length[e]).toBeCloseTo(Math.hypot(p.x - on.points[u].x…
+     48|       if (w === Infinity) continue;
+     49|       if (wet(p, on.points[u])) expect(was.costs.water.decks.some((q) …
+       |                                                                                                          ^
+     50|       // An edge open before keeps its price; one that was closed is o…
+     51|       expect(was.graph.weights[e] < Infinity ? was.graph.weights[e] ==…
+ ❯ test/siting/thread.test.ts:119:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  06:51:45
+   Duration  31.38s (tests 89%, transform 10%, import 2%)
+

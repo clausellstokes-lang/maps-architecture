@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/b/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1023812393 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1023812393 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/thread.test.ts (5 tests | 1 failed) 114401ms
+   ❯ a deck the lattice has no way over (S21 LINE 4) (5)
+     × decks of 60 to 85 m every 60 m along the river, askew by up to 45 degrees: each is threaded whole or not at all, never by folding a triangle 1457ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/thread.test.ts > a deck the lattice has no way over (S21 LINE 4) > decks of 60 to 85 m every 60 m along the river, askew by up to 45 degrees: each is threaded whole or not at all, never by folding a triangle
+AssertionError: expected Infinity to be less than Infinity
+ ❯ holds test/siting/thread.test.ts:61:59
+     59|     for (let i = 0; i + 1 < moved.length; i += 1) {
+     60|       const k = [0, 1, 2, 3, 4, 5].find((q) => on.adjacency[6 * moved[…
+     61|       expect(on.graph.weights[on.slot[6 * moved[i] + k]]).toBeLessThan…
+       |                                                           ^
+     62|     }
+     63|   }
+ ❯ test/siting/thread.test.ts:119:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  06:52:07
+   Duration  117.70s (tests 97%, transform 2%)
+

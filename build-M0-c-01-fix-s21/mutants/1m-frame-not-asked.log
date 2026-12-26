@@ -1,0 +1,60 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/b/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 280353868 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=280353868 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/square.test.ts (12 tests | 1 failed) 82694ms
+   ❯ the square on dry ground (S21 LINE 1) (12)
+     × on a dry strip too narrow for its distances it stands on the strip and not in the river, by the shortest move that is dry 861ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/square.test.ts > the square on dry ground (S21 LINE 1) > on a dry strip too narrow for its distances it stands on the strip and not in the river, by the shortest move that is dry
+AssertionError: expected { ring: [ …(4) ], …(3) } to be { ring: [ …(4) ], …(3) } // Object.is equality
+
+- Expected
++ Received
+
+  {
+    "areaCm2": 56910099,
+    "compactness": 0.8627500655588505,
+    "ring": [
+      {
+-       "x": -3000,
++       "x": -6500,
+        "y": -3000,
+      },
+      {
+-       "x": 3000,
++       "x": -500,
+        "y": -3000,
+      },
+      {
+-       "x": 3000,
++       "x": -500,
+        "y": 3000,
+      },
+      {
+-       "x": -3000,
++       "x": -6500,
+        "y": 3000,
+      },
+    ],
+    "vertices": 5,
+  }
+
+ ❯ test/siting/square.test.ts:121:113
+    119|     // Its corners stay inside the frame: the whole dry ground west of…
+    120|     const frame = box(-3_500, -HIGH, HIGH, HIGH);
+    121|     expect(onDryGround(square, { faces: [box(2_000, -HIGH, 90_000, HIG…
+       |                                                                                                                 ^
+    122|   });
+    123|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  06:43:50
+   Duration  86.69s (tests 96%, transform 4%, import 1%)
+

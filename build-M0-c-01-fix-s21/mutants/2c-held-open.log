@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/c/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2063962659 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2063962659 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/streets.test.ts (4 tests | 1 failed) 15564ms
+   ❯ a street S4 would give up is laid again (S21 LINE 2) (4)
+     × the nodes before its gate are the street's own: the way laid again passes through none of them, so no route comes to a node twice 348ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/streets.test.ts > a street S4 would give up is laid again (S21 LINE 2) > the nodes before its gate are the street's own: the way laid again passes through none of them, so no route comes to a node twice
+AssertionError: expected 128 to be 129 // Object.is equality
+
+- Expected
++ Received
+
+- 129
++ 128
+
+ ❯ test/siting/streets.test.ts:83:61
+     81|     expect(over.length).toBeGreaterThan(0);
+     82|     for (const g of over) for (const c of street(s, g).over) expect(la…
+     83|     for (const r of s.routes) expect(new Set(r.nodes).size).toBe(r.nod…
+       |                                                             ^
+     84|   });
+     85|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  07:18:40
+   Duration  19.49s (tests 81%, transform 17%, import 2%)
+

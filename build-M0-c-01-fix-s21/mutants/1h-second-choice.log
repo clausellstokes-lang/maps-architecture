@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/c/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1942585417 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1942585417 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/square.test.ts (12 tests | 1 failed) 79294ms
+   ❯ the square on dry ground (S21 LINE 1) (12)
+     × with a bridge site in every place's way it keeps its 25 m from the river all the same 2704ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/square.test.ts > the square on dry ground (S21 LINE 1) > with a bridge site in every place's way it keeps its 25 m from the river all the same
+AssertionError: expected { x: +0, y: +0 } to deeply equal { x: -2000, y: +0 }
+
+- Expected
++ Received
+
+  {
+-   "x": -2000,
++   "x": 0,
+    "y": 0,
+  }
+
+ ❯ test/siting/square.test.ts:128:34
+    126|     const decks = Array.from({ length: 90 }, (_, i) => deck(i, P(3_500…
+    127|     const out = onDryGround(square, { faces: [straight(3_500, 5_500)],…
+    128|     expect(movedBy(square, out)).toEqual({ x: -2_000, y: 0 });
+       |                                  ^
+    129|   });
+    130|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  06:41:01
+   Duration  83.16s (tests 96%, transform 4%, import 1%)
+

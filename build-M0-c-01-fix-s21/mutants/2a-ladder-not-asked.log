@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/c/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 657411927 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=657411927 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/streets.test.ts (3 tests | 1 failed) 17986ms
+   ❯ a street S4 would give up is laid again (S21 LINE 2) (3)
+     × a street that S4 lays over another deck by itself stays as it is: the slice is the one without the round, but for the nodes the question read 330ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/streets.test.ts > a street S4 would give up is laid again (S21 LINE 2) > a street that S4 lays over another deck by itself stays as it is: the slice is the one without the round, but for the nodes the question read
+AssertionError: expected 0 to be greater than 0
+ ❯ test/siting/streets.test.ts:85:26
+     83|         return over.some((c) => !approachUsable(rg, way, c, RADIUS));
+     84|       });
+     85|       expect(bad.length).toBeGreaterThan(0);
+       |                          ^
+     86|       expect(s.report.work['route.nodes']).toBeGreaterThan(nodes);
+     87|       expect(digestOf({ ...s, report: { ...s.report, work: { 'route.no…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  06:44:44
+   Duration  21.91s (tests 83%, transform 15%, import 2%)
+

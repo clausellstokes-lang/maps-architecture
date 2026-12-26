@@ -1,0 +1,66 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s21/c/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -955979416 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-955979416 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/thread.test.ts (5 tests | 2 failed) 20730ms
+   ❯ a deck the lattice has no way over (S21 LINE 4) (5)
+     × 72 made towns, the river at every bearing: each has its bridge; the 48 that had one are the same to the byte, the 24 have the deck threaded 2961ms
+     × towns whose nearest deck no road could take: it is threaded, S4 lays the road over it, and no way leads round the town 6826ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/thread.test.ts > a deck the lattice has no way over (S21 LINE 4) > 72 made towns, the river at every bearing: each has its bridge; the 48 that had one are the same to the byte, the 24 have the deck threaded
+AssertionError: expected [ 'seed 1 at 90', 'none' ] to deeply equal [ 'seed 1 at 90', 'bridge:0' ]
+
+- Expected
++ Received
+
+  [
+    "seed 1 at 90",
+-   "bridge:0",
++   "none",
+  ]
+
+ ❯ test/siting/thread.test.ts:88:55
+     86|         const s = s3Slice(turned(i + 1, b * 30));
+     87|         const name = `seed ${String(i + 1)} at ${String(b * 30)}`;
+     88|         expect([name, s.report.river?.gates?.bridge]).toEqual([name, '…
+       |                                                       ^
+     89|         if (digest !== null) {
+     90|           expect([name, digestOf(s)]).toEqual([name, digest]);
+ ❯ test/siting/thread.test.ts:85:11
+ ❯ test/siting/thread.test.ts:84:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/thread.test.ts > a deck the lattice has no way over (S21 LINE 4) > towns whose nearest deck no road could take: it is threaded, S4 lays the road over it, and no way leads round the town
+AssertionError: expected [ 'river', 127, 'none', 5, [] ] to deeply equal [ 'river', 127, 'bridge:18', 5, [] ]
+
+- Expected
++ Received
+
+  [
+    "river",
+    127,
+-   "bridge:18",
++   "none",
+    5,
+    [],
+  ]
+
+ ❯ test/siting/thread.test.ts:157:97
+    155|     for (const [ground, seed, bridge] of [['river', 127, 'bridge:18'],…
+    156|       const { s, s4 } = town(ground, seed, true);
+    157|       expect([ground, seed, s.report.river?.gates?.bridge, s.gates.len…
+       |                                                                                                 ^
+    158|       expect(s4.routes.find((r) => r.id === 'gate:0/out')?.spans.map((…
+    159|       const d = s.lattice.costs.water.decks.find((q) => q.id === bridg…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  06:52:18
+   Duration  25.07s (tests 83%, transform 14%, import 2%)
+
