@@ -1,0 +1,22 @@
+b {'n': 8, 'b': 15967, 'big': 14, 'bigha': 11.4, 'noroad': 0, 'uncut': 1, 'uncutha': 0.2, 'ref': 0, 'worst': (9517, 'flat 10')} minutes a town 2.3
+flat 10 stop 9517 road 1.5 at (238, -1478) outside wall 593.1 thin 32.5 [('leftover', 1.97, 2)] near lane start 584.9
+flat 3 stop 7475 road 0.0 at (1070, -260) outside wall 336.7 thin 30.2 [] near lane start 1218.2
+flat 2 stop 7411 road 1.5 at (381, 1882) outside wall 995.7 thin 34.0 [('leftover', 4.61, 5)] near lane start None
+river 4 stop 9229 road 1.5 at (-192, 1682) outside wall 741.7 thin 29.3 [('leftover', 1.91, 2)] near lane start 725.0
+river 4 stop 9109 road 0.0 at (940, 1558) outside wall 1113.2 thin 29.2 [('leftover', 4.22, 7)] near lane start 1096.6
+river 4 stop 7577 road 1.5 at (947, 1595) outside wall 1169.6 thin 28.7 [('leftover', 4.22, 7)] near lane start 1153.0
+river 4 stop 9325 road 1.5 at (319, 1051) outside wall 262.1 thin 29.7 [('leftover', 1.03, 2)] near lane start 245.4
+relief-60 7 stop 7430 road 1.5 at (-469, -233) inside wall 126.7 thin 36.9 [] near lane start 421.3
+relief-60 7 stop 7438 road 1.5 at (2240, 813) outside wall 1147.1 thin 34.6 [] near lane start 1130.2
+relief-60 7 stop 7905 road 1.5 at (2011, -615) outside wall 1020.3 thin 26.5 [('leftover', 4.59, 10)] near lane start 10
+relief-60 7 stop 7264 road 1.5 at (2007, -581) outside wall 1005.8 thin 26.4 [('leftover', 4.59, 10)] near lane start 98
+river 1 stop 7860 road 1.5 at (-714, -22) inside wall 8.0 thin 33.7 [] near lane start None
+relief-60 3 stop 8442 road 1.5 at (-603, 1554) outside wall 921.6 thin 27.1 [('leftover', 1.76, 2)] near lane start 934.
+relief-60 3 stop 8345 road 1.5 at (-574, 1570) outside wall 933.5 thin 27.1 [('leftover', 1.76, 2)] near lane start 939.
+river 8 fork 266 35 left 0.76/d1.00/o1.00 right 1.00/d1.00/o1.00 sides 3
+relief-60 3 fork 280 34 left 1.00/d0.98/o1.00 right 0.74/d1.00/o1.00 sides 3
+clusters land covered by blocks 0.981
+out/C45.jsonl 8 refused []
+   {'land': '182 (178-185)', 'short': '-2 (-5-2)', 'suburb': '1209 (1191-1213)', 'far': '1307 (1206-1390)', 'near': '0.53 (0.42-0.60)', 'out': '20 (17-23)', 'big': '23 (22-28)', 'streets': '200 (186-234)', 's5': '6.3 (3.7-7.2)', 's8': '124.8 (114.8-140.6)', 'cl': '7.7 (5.8-9.7)', 'rows': '0.8 (0.0-4.3)', 'inn': '16 (15-17)'}
+
+[exited with code 0]

@@ -1,0 +1,5 @@
+const K='/home/user/maps-scratch/'+process.argv[2]+'/plat/packages/kernel/src'; const t:any=await import(`${K}/arr/tileRings.ts`),num:any=await import(`${K}/num/index.ts`);
+const P=(x:number,y:number)=>({x,y}); const F=3000,h=25;
+const r0=[P(-200,-200),P(-100,-200),P(-100,0),P(F,-1),P(F,-h),P(F+2*h,-h),P(F+2*h,h),P(F,h),P(F,0),P(10,0),P(-100,1),P(-100,200),P(-200,200)];
+const r1=[P(0,-500),P(F+500,-500),P(F+500,500),P(0,500)];
+for(const [n,rs] of [['earlier ring',[r0,r1]]] as any){const r=t.tileRings(rs); console.log(n,r.ok?'OK':r.detail+' ring '+r.ring+' at '+JSON.stringify(r.at)); if(r.ok)r.value.forEach((ps:any,i:number)=>console.log(' ring',i,'areas cm2',ps.map((p:any)=>num.area2(p)/2).join(' '),'as drawn',num.area2(rs[i])/2));}

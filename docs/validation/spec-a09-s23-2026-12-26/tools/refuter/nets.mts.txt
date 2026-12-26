@@ -1,0 +1,25 @@
+// Runs named inputs of the B-FUZZ bands family on a tree, as served and with the ladder switched on; commit only (kerb reads apart).
+// node --conditions=plat-source --import tsx nets.mts <plat dir>
+import fc from 'fast-check';
+const W = process.argv[2];
+const K = `${W}/packages/kernel`;
+const S: any = await import(`${K}/test/arr/bands/support.ts`);
+const C: any = await import(`${K}/test/arr/bands/corpus.ts`);
+const kerbm: any = await import(`${K}/src/arr/kerb.ts`);
+const cu: any = await import(`${K}/src/arr/corridorUnion.ts`);
+const txm: any = await import(`${K}/src/tx/index.ts`);
+const pick = (arb: any, seed: number, at: number[]): any[] => { const out: any[] = []; let i = 0; const max = Math.max(...at) + 1; fc.assert(fc.property(arb, (c: any) => { if (at.includes(i)) out.push([i, c]); i += 1; }), { seed, numRuns: max }); return out; };
+const main = fc.array(C.chordArb, { minLength: 1, maxLength: 3 });
+const cases: [string, any][] = [];
+for (const [seed, at] of [[20261112, [1940, 7793]], [1012, [3340, 6166]]] as const) for (const [i, c] of pick(main, seed, at as any)) cases.push([`main ${seed} ${i}`, c]);
+// Q329: found by its three origins
+{ let i = 0; fc.assert(fc.property(main, (c: any) => { const a = c.map((x: any) => x.a).join(); if (/15213/.test(a) && /12867/.test(a) && /4479/.test(a)) cases.push([`Q329 seed 3 ${i}`, c]); i += 1; }), { seed: 3, numRuns: 10000 }); }
+for (const [name, c] of cases) for (const mode of [null, 'ladder']) {
+  const n = S.network(c); const ws = S.widthsOf(n.table);
+  if (mode) kerbm.setServedMode(n.p, mode);
+  const reads = S.readIn(n.p, 1, (o: any) => n.faces.map((f: number) => { const k = kerbm.kerb(o, f, ws); return k.ok ? 'ok' : `${f}: ${k.code} ${k.detail}`; }));
+  const r = txm.tx(n.p, S.spec(2, S.AT_S9), (o: any) => cu.corridorUnion(o, n.faces, ws));
+  const log = mode ? kerbm.ladderLog(n.p) : null;
+  console.log(name, mode ?? 'served', '| reads', reads.filter((x: string) => x !== 'ok').join('; ') || 'all ok', '| commit', r.ok ? 'ok' : `${r.code} ${r.detail}`, log ? JSON.stringify(log.lastOp) : '');
+  if (mode === null) console.log('   INPUT', JSON.stringify(c));
+}

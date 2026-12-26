@@ -1,0 +1,20 @@
+// compare base spec-wt against ref-wt (prototype A) per network: base-committed operations equal? cmp.mts <family> <seed> <n> 
+import fc from 'fast-check'; import {appendFileSync} from 'node:fs';
+const [family, seedT, nT, skipT]=process.argv.slice(2);
+const load=async(W:string)=>{const K=`/home/user/maps-scratch/${W}/plat/packages/kernel`; return {S:await import(`${K}/test/arr/bands/support.ts`) as any,cu:await import(`${K}/src/arr/corridorUnion.ts`) as any,bu:await import(`${K}/src/arr/bandUnion.ts`) as any,txm:await import(`${K}/src/tx/index.ts`) as any};};
+const C:any=await import('/home/user/maps-scratch/spec-wt/plat/packages/kernel/test/arr/bands/corpus.ts');
+const A=await load('spec-wt'), B=await load('ref-wt');
+let t0=0;
+const run=(M:any,c:any)=>{const {S,cu,bu,txm}=M; const n=family==='main'?S.network(c):S.wideNetwork(c); const p=n.p; const a=txm.tx(p,S.spec(2,S.AT_S9),(o:any)=>cu.corridorUnion(o,n.faces,S.widthsOf(n.table)));
+ const r1=a.ok?JSON.stringify([a.value.value,a.warnings]):`REF ${a.code} ${a.detail}`; const s1=S.state(p); const cl1=JSON.stringify(bu.bandClosings(p)); let r2='-',s2='-',cl2='-'; const ch=S.firstBand(n.table);
+ if(a.ok&&ch.length){const b=txm.tx(p,S.spec(3,S.AT_S9),(o:any)=>bu.bandUnion(o,ch,n.faces,'band','band:1')); r2=b.ok?JSON.stringify([b.value.value,b.warnings]):`REF ${b.code} ${b.detail}`; s2=S.state(p); cl2=JSON.stringify(bu.bandClosings(p));} return {r1,s1,r2,s2,cl1,cl2};};
+let i=0,nn=0; const cnt:any={corrRefBase:0,corrRefNew:0,bandRefBase:0,bandRefNew:0,corrShift:0,bandArenaShift:0,bandLabelShift:0,slid:0}; const t=Date.now();
+fc.assert(fc.property(fc.array(family==='main'?C.chordArb:C.wayArb,{minLength:1,maxLength:3}) as any,(c:any)=>{const at=i++; if(at<+(skipT??0))return; nn++; const a=run(A,c),b=run(B,c);
+ const ra=a.r1.startsWith('REF'),rb=b.r1.startsWith('REF'); cnt.corrRefBase+=+ra; cnt.corrRefNew+=+rb;
+ if(!ra&&(a.r1!==b.r1||a.s1!==b.s1)){cnt.corrShift++; console.log('CORR SHIFT',at,JSON.stringify(c),'\n  ',a.cl1,'\n  ',b.cl1, b.r1.slice(0,200));}
+ if(ra&&!rb)console.log('cured corr',at,a.r1,b.cl1); if(ra&&rb&&a.r1!==b.r1)console.log('ref text',at,a.r1,'|',b.r1);
+ if(!ra&&!rb){const qa=a.r2.startsWith('REF'),qb=b.r2.startsWith('REF'); cnt.bandRefBase+=+qa; cnt.bandRefNew+=+qb; if(qa&&!qb)console.log('cured band',at,a.r2,b.cl2);
+  if(!qa&&a.s2!==b.s2){cnt.bandArenaShift++;console.log('BAND ARENA SHIFT',at,JSON.stringify(c),'\n  ',a.cl2,'\n  ',b.cl2,b.r2.slice(0,200));} else if(!qa&&a.r2!==b.r2)cnt.bandLabelShift++;}
+ if(b.cl1.includes('slid')||b.cl2.includes('slid')){cnt.slid++;console.log('slid',at,b.cl1.slice(0,600),b.cl2.slice(0,600));}
+}),{seed:+seedT,numRuns:+nT});
+console.log(JSON.stringify({family,seed:seedT,nn,...cnt,s:(Date.now()-t)/1000}));

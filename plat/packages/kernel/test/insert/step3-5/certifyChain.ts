@@ -30,6 +30,19 @@ export function certifyChain(p: Plat, level: Level, cls: 'mandatory' | 'optional
   return certify(p, level, chainSegments(p, level, cls, points, opts), rules);
 }
 
+/**
+ * What the certificate says of a refused chain (round S24, LINE 2): 'certified' — no lawful route exists; 'step 2' — a route
+ * may exist, but none from an end asked exactly on a standing vertex, where step 2 as round S22 rules it for the port
+ * route ends the chain (the reading `exact`: a lawful refusal under J264, never a proof); 'open' — nothing said.
+ */
+export type RefusalVerdict = 'certified' | 'step 2' | 'open';
+export function verdictOf(p: Plat, level: Level, cls: 'mandatory' | 'optional', points: readonly P2[], opts: { closed?: boolean; pinned?: readonly number[] }): { readonly verdict: RefusalVerdict; readonly cut: Cut | null } {
+  const cut = certifyChain(p, level, cls, points, opts);
+  if (cut !== null) return { verdict: 'certified', cut };
+  const at2 = certifyChain(p, level, cls, points, opts, { exact: true });
+  return at2 === null ? { verdict: 'open', cut: null } : { verdict: 'step 2', cut: at2 };
+}
+
 /** The commits asked with PLAT_CERTIFY_COMMITS (the run says how many it judged). */
 export const asked = { commits: 0 };
 
@@ -44,9 +57,9 @@ export function soundness(p: Plat, level: Level, cls: 'mandatory' | 'optional', 
   };
 }
 
-/** A cut as one line: its segment and its walls. */
-export function cutText(cut: Cut | null): string {
+/** A verdict as one line: its cut's segment and walls. */
+export function cutText({ verdict, cut }: ReturnType<typeof verdictOf>): string {
   if (cut === null) return 'open';
   const [[ax, ay], [bx, by]] = cut.segment;
-  return `certified: (${ax}, ${ay}) → (${bx}, ${by}) cut by ${cut.walls.join('; ')}`;
+  return `${verdict === 'certified' ? 'certified' : 'refused by step 2'}: (${ax}, ${ay}) → (${bx}, ${by}) cut by ${cut.walls.join('; ')}`;
 }

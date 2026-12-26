@@ -4,7 +4,8 @@
 // its fourth) and P5-ENDRULES (`endRules` false): the notes' 'Hardening round S18' has the searches —, and P5-NOEXT
 // (`extended` false) one (below); so what C-0489 (1) states of the pass is held here instead: it is reached from the op's own block after
 // the whole watch / back / null sequence and from nowhere else, as the cut back's pass ('back'), with the second pass's
-// readings (`extended` true) and the end rule read first (`endRules` true), and once more with the gate route first.
+// readings (`extended` true) and the end rule read first (`endRules` true), once more with the gate route first, and a
+// third time (round S24) with the fan and the pair behind it.
 // The fourth, DEPTH (the router's tighter recursion guard on `ctx.strip` alone), needs a segment that crosses more than
 // 512 runs in pass 5 — minutes of work as a fixture — so its guard is held by its text too.
 import { fileURLToPath } from 'node:url';
@@ -72,7 +73,7 @@ function reachOf(text: string): Reach {
 }
 
 const WANT: Reach = {
-  calls: ['inBound: (true, strip)', 'inBound: (true, strip)', 'passes: (false)', 'passes: (true)', 'insertChain: (true, null, true)', 'insertChain: (true, null, true, true)'],
+  calls: ['inBound: (true, strip)', 'inBound: (true, strip)', 'passes: (false)', 'passes: (true)', 'insertChain: (true, null, true)', 'insertChain: (true, null, true, true)', 'insertChain: (true, null, true, true, true)'],
   others: [],
   before: ['if (!result.ok && boundRefusal(result) && !reentered(result))', "ctx.chainPath = 'back';", 'ctx.endRules = true;'],
 };

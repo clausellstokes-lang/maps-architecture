@@ -54,11 +54,16 @@ export function refusalClassOf(detail: string): string {
 export class ClassTally {
   readonly byClass = new Map<string, number>();
   readonly unclassed: string[] = [];
-  /** The refusals the band certificate proves (no lawful route exists, certificate.ts), and the rest (round S18, LINE 3). */
+  /**
+   * The refusals the band certificate proves (no lawful route exists, certificate.ts; round S18, LINE 3), those step 2 alone
+   * makes (an end asked on a standing vertex; certifyChain.ts `verdictOf`, round S24, LINE 2), and the rest.
+   */
   certified = 0;
+  step2 = 0;
   open = 0;
-  add(detail: string, certified: boolean): void {
-    if (certified) this.certified += 1;
+  add(detail: string, verdict: 'certified' | 'step 2' | 'open'): void {
+    if (verdict === 'certified') this.certified += 1;
+    else if (verdict === 'step 2') this.step2 += 1;
     else this.open += 1;
     const k = refusalClassOf(detail);
     this.byClass.set(k, (this.byClass.get(k) ?? 0) + 1);
@@ -76,13 +81,13 @@ export class ClassTally {
  * The counts a run of a capped property gives (the spec note N-15: a passing run prints nothing): when PLAT_FUZZ_COUNTS
  * names a file, one JSON line per property — its name, the seed (PLAT_FUZZ_SEED), the run size, the E_INVARIANT and the
  * optional N-43 refusals, their sum and the cap, and (round S14, LINE 5 (i)) the counted refusals by class with every
- * unclassed one's detail listed, and (round S18, LINE 3) how many of them the band certificate proves and how many are
- * open — the cap and the ratchet read their sum — so a re-measure reads real counts. Nothing written otherwise.
+ * unclassed one's detail listed, and (rounds S18, LINE 3, and S24, LINE 2) how many of them the band certificate proves, how
+ * many step 2 alone makes and how many are open — the cap and the ratchet read their sum — so a re-measure reads real counts. Nothing written otherwise.
  */
 export function recordCounts(property: string, runs: number, invariant: number, optional: number, cap: number, classes?: ClassTally): void {
   const file = process.env.PLAT_FUZZ_COUNTS;
   if (file === undefined || file === '') return;
-  const byClass = classes === undefined ? {} : { classes: classes.toJSON(), unclassed: classes.unclassed, certified: classes.certified, open: classes.open };
+  const byClass = classes === undefined ? {} : { classes: classes.toJSON(), unclassed: classes.unclassed, certified: classes.certified, step2: classes.step2, open: classes.open };
   appendFileSync(file, `${JSON.stringify({ property, seed: process.env.PLAT_FUZZ_SEED ?? null, runs, invariant, optional, counted: invariant + optional, cap, ...byClass })}\n`);
 }
 
@@ -130,7 +135,7 @@ export class CaseLog {
   }
   /**
    * One counted refusal with its band certificate (round S18, LINE 3): with PLAT_FUZZ_CERTIFICATES naming a file, one line
-   * — seed, property, case, entity, class, code, detail, 'open' or 'certified: …' (certifyChain.ts `cutText`).
+   * — seed, property, case, entity, class, code, detail, 'open', 'certified: …' or 'refused by step 2: …' (certifyChain.ts `cutText`).
    */
   refused(entity: string, code: string, detail: string, certificate: string): void {
     if (this.certificates === '' || this.property === null) return;

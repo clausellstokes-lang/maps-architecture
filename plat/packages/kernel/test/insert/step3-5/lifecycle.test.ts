@@ -260,9 +260,9 @@ const LATER: Pts = [[0, 3501], [735, 705], [2456, 2886]];
 const FOLD: readonly [number, number] = [2431, 2890];
 
 /** One chain in its own L`level` batch through M0-a-06's transaction (as restore.test.ts and the ruling's probe insert). */
-function insertKerb(p: Plat, level: Level, pts: Pts, entity: string): { placed: VertexId[]; warnings: readonly Warning[] } {
-  const note = watchInsertion(p, level, [{ role: 'kerb', entity }]);
-  const r = tx(p, spec(level, { rederivesFrom: 0 as never }), (o) => insertChain(o, pts.map(([x, y]) => pt(x, y)), [{ role: 'kerb', entity }], 'mandatory'));
+function insertKerb(p: Plat, level: Level, pts: Pts, entity: string, role = 'kerb'): { placed: VertexId[]; warnings: readonly Warning[] } {
+  const note = watchInsertion(p, level, [{ role, entity }]);
+  const r = tx(p, spec(level, { rederivesFrom: 0 as never }), (o) => insertChain(o, pts.map(([x, y]) => pt(x, y)), [{ role, entity }], 'mandatory'));
   if (!r.ok) throw new Error(`${entity} refused: ${r.code} ${r.detail}`);
   note((r.value.value as ChainInsert).placed);
   return { placed: (r.value.value as ChainInsert).placed, warnings: r.value.record?.warnings ?? [] };
@@ -416,10 +416,13 @@ function onPE(p: Plat, P: VertexId, E: VertexId): VertexId[] {
 // the closing check's probe (checks/M0-a-05-notes.md N-22). (1) The pair clause: `base:0`'s L2 kerb (3142, 2862) –
 // (499, 2966), then a second `base:0` L2 op (2430, 2874) → (2400, 1500) whose first point lands on the first op's edge at
 // (2431, 2890): the sub-edge's pair is one this op did not write, so the split keeps its flag (mutant M5 clears it). (2)
-// The level clause: `base:0`'s L1 kerb along y = 2 000, crossed twice by a `base:0` L2 V — each crossing splits a run whose
-// rows are the key's at another level (L1), so each keeps its flag, the second (on the pair the first crossing made)
-// too, either way round (mutant M10 clears the second in one direction). Both arenas valid, no dissolvable vertex.
-describe('N-22: ownShapeVertex on a second op of the chain\'s key — the pair and the level clauses keep the split flag (§2.2 rule 3; C-0302)', () => {
+// The entity's other role: `base:0`'s L1 kerb along y = 2 000, crossed twice by an L2 V of `base:0` as `invisible` — each
+// crossing splits a run whose rows are another key's, so each keeps its flag, the second (on the pair the first crossing
+// made) too, either way round (a mutant that reads the entity alone clears the second in one direction). Until round S24
+// the V carried the kerb's own key, and the LEVEL clause (mutant M10) decided; insertChain now refuses that input (a key
+// stands at one level, oneLevel.test.ts), so no row of the op's own key stands at another level than the batch's: the clause
+// is unreachable through the door, and what is left of it is that refusal. Both arenas valid, no dissolvable vertex.
+describe('N-22: ownShapeVertex on a second op of the chain\'s key — the pair and the key clauses keep the split flag (§2.2 rule 3; C-0302)', () => {
   it('the pair clause: a second `base:0` op landing on the first op\'s edge at (2431, 2890) splits it with the flag kept', () => {
     const p = framed();
     insertKerb(p, 2, [[3142, 2862], [499, 2966]], 'base:0');
@@ -433,10 +436,11 @@ describe('N-22: ownShapeVertex on a second op of the chain\'s key — the pair a
   });
 
   for (const [label, vee] of [['east to west', [[1500, 1000], [1250, 3000], [1000, 1000]]], ['west to east', [[1000, 1000], [1250, 3000], [1500, 1000]]]] as const) {
-    it(`the level clause, ${label}: an L2 \`base:0\` V crossing the key's L1 run twice keeps both crossings' split flags`, () => {
+    it(`the level clause, ${label}: an L2 V of \`base:0\` crossing the entity's L1 kerb twice — under the kerb's key refused E_LEVEL, under another role both crossings keep their split flags`, () => {
       const p = framed();
       insertKerb(p, 1, [[0, 2000], [4000, 2000]], 'base:0');
-      insertKerb(p, 2, vee, 'base:0');
+      expect(() => insertKerb(p, 2, vee, 'base:0')).toThrow('base:0 refused: E_LEVEL (kerb, base:0) stands at L1: an L2 batch gives no key a second level (§3.4)');
+      insertKerb(p, 2, vee, 'base:0', 'invisible');
       const crossings: VertexId[] = [];
       for (let v = 0; v < p.slots.vertex.top; v++) if (p.vertices.out[v] !== -1 && p.vertices.y[v] === 2000 && p.vertices.level[v] === 2) crossings.push(v);
       expect(crossings).toHaveLength(2);

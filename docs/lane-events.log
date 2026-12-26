@@ -16057,3 +16057,7 @@
 2026-12-26 06:48 check/M0-a-05-close-s22 CHECKPOINT waiter: the chain in /home/user/maps-scratch/waves/check-M0-a-05/s22 is running (106 runs finished)
 2026-12-26 07:07 check/M0-a-05-close-s22 CHECKPOINT waiter: the chain in /home/user/maps-scratch/waves/check-M0-a-05/s22 is running (121 runs finished)
 2026-12-26 07:26 check/M0-a-05-close-s22 CHECKPOINT waiter: the chain in /home/user/maps-scratch/waves/check-M0-a-05/s22 is running (128 runs finished)
+2026-12-26 07:40 build/M0-a-05-fix-s24 CHECKPOINT started: machine id equal, node 24.12; reading brief, evidence folder, code
+2026-12-26 07:41 build/M0-a-05-fix-s24 CHECKPOINT base copy at /home/user/maps-scratch/waves/s24-build/base/plat (S22 as landed); the prototype's two diffs applied to the tree as the starting point; next: clean-up, tests, mutants
+2026-12-26 07:47 build/M0-a-05-fix-s24 CHECKPOINT sources of the four lines written (insertChain.ts, snapRound.ts, stretch.ts), tsc 0; the six census chains commit in the probe mirror; census base/tree running in s24-build/census1; next: tests, certificate clean-up
+2026-12-26 07:52 build/M0-a-05-fix-s24 CHECKPOINT census base/tree equal but for the 6 new commits (742+; 0 lost, 0 moved); oneLevel.test.ts, thirdAttempt.test.ts, register/s24-chains.json, s24-meeting.json written, lifecycle/fifthPass/gateEnds follow; certificate.ts cleaned; next: certificate.test.ts, meeting test, caps, mutants

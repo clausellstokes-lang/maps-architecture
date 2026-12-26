@@ -1,0 +1,9 @@
+import { LADDER_FIXTURES, LADDER_CONTROLS } from '@plat/testkit';
+import { familyFace } from '../../../packages/testkit/src/ladders/fixtures.ts';
+import { districtOf } from '../../../packages/testkit/src/ladders/support.ts';
+import { readS8, sumLeaves } from '../../../packages/testkit/src/ladders/readers.ts';
+import { s8Stage } from '@plat/layout';
+for (const f of [...LADDER_FIXTURES, ...LADDER_CONTROLS]) if (/^cut|^work.cut|plain.s8/.test(f.id)) { try { console.log(f.id, JSON.stringify(f.run())); } catch (e) { console.log(f.id, 'THROWN', String(e).slice(0, 300)); } }
+const found: Record<string, string[]> = {};
+for (const kind of ['curved', 'round-joined', 'triangular', 'C-shaped', 'holed'] as const) for (let i = 0; i < Number(process.argv[2] ?? 60); i += 1) { try { const f = familyFace(kind, i); const st = s8Stage(); const r: any = st.run(st.inputsOf(districtOf(f.polygon, f.seed).input as never, { kind: 'all' }), { report: undefined } as never); if (!r.ok) { console.log(kind, i, r.code); continue; } const t = {}; readS8(t, r.value); const l = JSON.stringify(sumLeaves(t)); (found[l] ??= []).push(`${kind}#${i}`); } catch (e) { (found[`threw ${String(e).slice(0, 80)}`] ??= []).push(`${kind}#${i}`); } }
+for (const [l, x] of Object.entries(found)) console.log(l, x.length, x.slice(0, 5).join(' '));

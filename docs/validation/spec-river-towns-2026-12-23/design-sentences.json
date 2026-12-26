@@ -5,7 +5,7 @@
   {
    "place": "§1.1, row CITY",
    "old": "3 stages; 0.55 / 0.33 walled, ribbon 0.12",
-   "new": "2 or 3 stages; walled in one ring or two, a ribbon of 0.05 to 0.30 outside (§4.2 S2)",
+   "new": "2 or 3 stages; walled in one ring or two, a ribbon of 0.25 to 0.45 outside (§4.2 S2)",
    "lands_with": "the rings (Q293), with the switch"
   },
   {
@@ -17,7 +17,7 @@
   {
    "place": "§4.2 S2, the same paragraph, after METROPOLIS",
    "old": "inner 0.30, middle 0.30, outer 0.28 (all walled), ribbon 0.12. FTG",
-   "new": "inner 0.30, middle 0.30, outer 0.28 (all walled), ribbon 0.12. S2 draws the number of walls, then `g`, then the share `s`\nof the town's land outside its last wall, once a town, from `stages.rings` (§6.1), always all three; `s` is uniform in\n`outsideShare` ([0.05, 0.30]) and the ribbon is the walled land × `s` ÷ (1 − `s`), the walled land staying as it is. So a town keeps its `g` when the share of one-walled cities changes; a creation\nsetting (*wall rings*, §7.7) sets either by hand. FTG",
+   "new": "inner 0.30, middle 0.30, outer 0.28 (all walled), ribbon 0.12. S2 draws the number of walls, then `g`, then the share `s`\nof the town's land outside its last wall, once a town, from `stages.rings` (§6.1), always all three; `s` is uniform in\n`outsideShare` ([0.25, 0.45]) and the ribbon is the walled land × `s` ÷ (1 − `s`), the walled land staying as it is. So a town keeps its `g` when the share of one-walled cities changes; a creation\nsetting (*wall rings*, §7.7) sets either by hand. FTG",
    "lands_with": "the rings (Q293), with the switch"
   },
   {
@@ -77,7 +77,13 @@
   {
    "place": "§4.3 Routes, a fork at a gate",
    "old": "and each gate\ncarries one road out and one street in (MFCG's gate identity; MFP-4).",
-   "new": "and each gate\ncarries one road out and one street in (MFCG's gate identity; MFP-4), but where two roads part less than 1 m from a gate they\npart at the gate.",
+   "new": "and each gate\ncarries one road out and one street in (MFCG's gate identity; MFP-4), but where two roads part less than 1 m from a gate they\npart at the gate, which then carries more than two ways, and a way may run from gate to gate.",
+   "lands_with": "M0-c-03 S7"
+  },
+  {
+   "place": "§4.3 Result, where a road leaves the map",
+   "old": "**Result.** Through-roads continue to the context margin with their bearings (O14); MFCG's radial gate",
+   "new": "**Result.** Through-roads continue to the context margin with their bearings (O14); a road that has come to the margin leaves\nthe map there, straight on where that is at most two lattice steps, else to the side nearest to it, and never runs on along it; MFCG's radial gate",
    "lands_with": "M0-c-03 S7"
   },
   {
@@ -107,8 +113,8 @@
   {
    "place": "§4.4 S5a Trace (2)",
    "old": "2. **Pull and pin.** The boundary is pulled",
-   "new": "2. **Pull and pin.** The wall is laid on the stage's rounded boundary by one course: points at most 70 m apart along the boundary (no side but a crossing over 77 m), straight between them, each up to 38 m off the boundary where the ground's gain outweighs the turn it causes. A gate is no point of the shape: it stands where its street cuts the straight side between its neighbours, and slides along its street to do so; that place is its pin in what follows. Water is crossed by one straight chord between two bank points, each slid at most 40 m along its bank to the shortest chord. Over 70 m arms neither a gate nor a crossing turns outward by more than 10°, except where the river bends without a straight chord, the band ends or the street runs along the wall: reported. So the boundary is pulled",
-   "lands_with": "M0-c-02 S9 and S10 (stages k ≥ 2: M0-c-04 S9 LINE 5)"
+   "new": "2. **Pull and pin.** The wall is laid on the stage's rounded boundary by one course: points at most 70 m apart along the boundary (no side but a crossing over 77 m), straight between them, each up to 38 m off the boundary where the ground's gain outweighs the turn it causes. A gate is no point of the shape: it stands where its street cuts the straight side between its neighbours, and slides along its street to do so; that place is its pin in what follows. Water is crossed by one straight chord between two bank points, each slid at most 40 m along its bank to the shortest chord. Where the boundary runs into a water and comes back to the bank it left, the wall follows that bank, by the bank's own corners where it curves, and the stretch of bank between the two places stands for the boundary in the 40 m. Over 70 m arms neither a gate nor a crossing turns outward by more than 10°, except where the river bends without a straight chord, the band ends or the street runs along the wall: reported. So the boundary is pulled",
+   "lands_with": "M0-c-02 S9, S10 and S16 (stages k ≥ 2: M0-c-04 S9 LINE 5)"
   },
   {
    "place": "§4.4 S5a Trace (3)",

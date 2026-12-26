@@ -1,0 +1,107 @@
+diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
+index 3d74cc27..64a23ddd 100644
+--- a/plat/packages/layout/src/growth/mainRoads.ts
++++ b/plat/packages/layout/src/growth/mainRoads.ts
+@@ -1369,6 +1369,7 @@ function heldBoundary(state: GrowthState, k: number, walled: boolean, moreCm2 =
+ 
+ /** The second edge stands where what it holds inside the wall lies within this share of what was asked (J897 (1)). */
+ const ASKED_AGAIN_OFF = 0.03;
++type NearingT = NearReading;
+ 
+ /** No destination is offered so near the ends of a stretch where the two walls will be one (cm). */
+ const SHARED_ENDS_CM = 6_000;
+@@ -1390,11 +1391,21 @@ function readShared(state: GrowthState, k: number, first: StageBoundary): { boun
+   };
+   const one = read(first);
+   if (one.cm2 === 0) return { boundary: first, near: one.near, addedCm2: 0, outsideCm2: 0 };
+-  const { boundary } = heldBoundary(state, k, true, one.cm2);
+-  const two = read(boundary);
+-  // In a town of some tens of hectares the larger edge may stand clear of the older wall, and holds then what was added too.
+-  if (Math.abs(boundary.landCm2 - two.cm2 - first.askedCm2) > first.askedCm2 * ASKED_AGAIN_OFF) return { boundary: first, near: one.near, addedCm2: 0, outsideCm2: one.cm2 };
+-  return { boundary, near: two.near, addedCm2: one.cm2, outsideCm2: two.cm2 };
++  // TRIAL (S23 LINE 3): the asking nearest to the stage's land, at most five in all.
++  const asked = first.askedCm2;
++  const D = wallsApartCm(state.slice.site);
++  const sureOf = (b: StageBoundary, near: NearReading): { sure: boolean; least: number } => { const l = near.stretches.length === 0 ? [] : b.set.outline.filter((q) => near.on(q)).map((q) => distToRing(q, older.line)); const least = l.length === 0 ? Infinity : Math.min(...l); return { least, sure: true }; };
++  type Try = { boundary: StageBoundary; near: NearingT; added: number; outside: number; inside: number; sure: boolean; least: number };
++  const at = (more: number): Try => { const boundary = more === 0 ? first : heldBoundary(state, k, true, more).boundary; const r = more === 0 ? one : read(boundary); return { boundary, near: r.near, added: more, outside: r.cm2, inside: boundary.landCm2 - r.cm2, ...sureOf(boundary, r.near) }; };
++  const tries = [at(0), at(one.cm2)];
++  let [lo, hi] = [tries[0], tries[1]];
++  const off = (t: Try): number => Math.abs(t.inside - asked);
++  while (tries.length < 3 && Math.min(...tries.map(off)) > asked * ASKED_AGAIN_OFF && lo.inside < asked && hi.inside > asked) {
++    const t = at((lo.added + hi.added) / 2); tries.push(t); if (t.inside < asked && t.sure) lo = t; else hi = t;
++  }
++let best = tries[0]; for (const t of tries) if (t.sure && off(t) < off(best)) best = t; if (process.env.FORCE !== undefined) { best = at(Number(process.env.FORCE) * 1e8); tries.push(best); }
++  ((globalThis as any).J ??= []).push({ asked: Math.round(asked / 1e7) / 10, tries: tries.map((t) => [Math.round(t.added / 1e7) / 10, Math.round(t.inside / 1e7) / 10, t.near.stretches.map((q) => Math.round((q.to - q.from) / 100)), Math.round(t.least / 100)]) });
++  return { boundary: best.boundary, near: best.near, addedCm2: best.added, outsideCm2: best.outside };
+ }
+ 
+ /**
+@@ -1672,6 +1683,16 @@ function laidOrTraced(state: GrowthState, k: number, edge: readonly LatticePoint
+       had = own.size;
+       for (const x of xs) if (x.way === c.owed) own.add(x);
+     }
++    // TRIAL (S23 LINE 1): a road that leaves by a gate of the older wall needs no gate of this wall's own, if the walls are one there.
++    if (c.shared === undefined && c.laid === null) {
++      for (const x of [...own].filter((q) => lines.some((l) => l.way === q.way && l.runs.some((run) => run.points.some((pt) => older.gates.some((g) => d2(g, pt) < 10_000)))))) {
++        own.delete(x);
++        const t = ask();
++        ((globalThis as any).J ??= []).push({ dropped: x.way, laid: t.laid !== null, why: t.report.why, owed: t.owed });
++        if (t.laid !== null && t.shared !== undefined) { c = t; break; }
++        own.add(x);
++      }
++    }
+     const { r, course } = onCourse(c, older.gates);
+     if (r !== null && c.shared !== undefined) return given(r, { ...c.shared, why: null });
+     why = course.why;
+diff --git a/plat/packages/layout/src/growth/shared.ts b/plat/packages/layout/src/growth/shared.ts
+index bcae9e70..ce60ee88 100644
+--- a/plat/packages/layout/src/growth/shared.ts
++++ b/plat/packages/layout/src/growth/shared.ts
+@@ -306,6 +306,7 @@ export function shareLine(line: readonly LatticePoint[], older: readonly Lattice
+   const old = loopOf(older);
+   const read = readLoop(mine, old, ground.nearCm, [], { beside: edge, gates: ground.gates });
+   const { stretches, waists } = read;
++  ((globalThis as any).PIC ??= []).push({ line, older, waters: ground.waters, ways: ground.ways, olderGates: ground.olderGates, gates: ground.gates, stretches });
+   const not = (why: string): SharedLine => ({ why });
+   if (stretches.length === 0) return not(read.all ? 'all of the line is near' : 'the line runs near the older wall nowhere long enough');
+   const joints: (readonly [Joint, Joint])[] = [];
+@@ -384,26 +385,33 @@ function jointAt(mine: Loop, old: Loop, x: Stretch, dir: 1 | -1, pass: (typeof P
+     if (g.olderGates.some((q) => d2(q, w) < OLDER_GATE_CM * OLDER_GATE_CM)) return [];
+     return [{ s, own, w, back: pointAt(old, s - dir * BACK_CM), ahead: pointAt(old, s + dir * AHEAD_CM) }];
+   });
++  const N: any = { dir, end: pointAt(mine, end), len: Math.round((x.to - x.from) / 100), least: least / 100, most: Math.round(most / 100), seats: seats.length, open: open.length, pNear: 0, sideLong: 0, angle: 0, seatIn: 0, own: 0, water: 0, way: 0, ok: 0 }; ((globalThis as any).J ??= []).push(N);
++  if (g.waters.length > 0) { const pt = (q: XY): number[] => [Math.round(q.x / 100), Math.round(q.y / 100), Math.round(Math.min(...g.waters.map((r) => (inside(r, q) ? -1 : 1) * distToRing(q, r))) / 100)];
++    N.mineAt = Array.from({ length: 31 }, (_, i) => pt(pointAt(mine, end + dir * (i - 20) * 1000))); N.oldAt = Array.from({ length: 41 }, (_, i) => pt(pointAt(old, foot + dir * (i - 25) * 1000))); N.oldGates = g.olderGates.map(pt); N.gates = g.gates.map((q) => [...pt(q), Math.round(wrap(dir * (footAt(mine, q).s - end), mine.length) / 100)]).sort((a: any, b: any) => a[3] - b[3]).slice(0, 3); }
+   let best: Joint | null = null;
+   let score = Infinity;
+   for (let off = least; off <= most; off += PLACE_CM) {
+     const s = end + dir * off;
+     const p = lat(pointAt(mine, s));
+     const next = pointAt(mine, s + dir * NEXT_CM);
+-    if (inside(old.pts, p) || distToRing(p, old.pts) < pass.far * D || distToRing(next, old.pts) < pass.next * D) continue;
++    if (inside(old.pts, p) || distToRing(p, old.pts) < pass.far * D || distToRing(next, old.pts) < pass.next * D) { N.pNear += 1; continue; }
+     for (const seat of open) {
+       const { w } = seat;
+       const side = dist(w, p);
+-      if (side > SIDE_MOST * D) continue;
++      if (side > SIDE_MOST * D) { N.sideLong += 1; continue; }
+       const wedge = 18_000 - turn(seat.ahead, w, p);
+       const bend = turn(w, p, next);
+-      if (wedge < WEDGE_LEAST || bend > BEND_MOST || turn(seat.back, w, p) > TURN_MOST) continue;
++      if (wedge < WEDGE_LEAST || bend > BEND_MOST || turn(seat.back, w, p) > TURN_MOST) { N.angle += 1; continue; }
+       // Degrees, 3 m of P's way, 5 m of the side.
+       const v = (Math.abs(9_000 - wedge) + bend * 0.5) * 0.01 + quot(Math.abs(off), 300, 'length', "P's way") + quot(side, 500, 'length', 'the side') + (seat.own ? 0 : 5);
+       if (v >= score) continue;
+       const off1 = { x: w.x + (p.x - w.x) * 0.02, y: w.y + (p.y - w.y) * 0.02 };
+-      if (inside(old.pts, off1) || crosses(off1, p, old.pts)) continue;
+-      if (meetsOwn(mine, w, p, s, dir, x) || g.waters.some((r) => nears(w, p, r, true, WATER_CLEAR_CM) || inside(r, p)) || g.ways.some((r) => nears(w, p, r, false, WAY_CLEAR_CM))) continue;
++      if (inside(old.pts, off1) || crosses(off1, p, old.pts)) { N.seatIn += 1; continue; }
++      if (meetsOwn(mine, w, p, s, dir, x)) { N.own += 1; continue; }
++      if (g.waters.some((r) => nears(w, p, r, true, WATER_CLEAR_CM) || inside(r, p))) { N.water += 1; continue; }
++      if (g.ways.some((r) => nears(w, p, r, false, WAY_CLEAR_CM))) { N.way += 1; continue; }
++      N.ok += 1;
++      if (false && meetsOwn(mine, w, p, s, dir, x) || g.waters.some((r) => nears(w, p, r, true, WATER_CLEAR_CM) || inside(r, p)) || g.ways.some((r) => nears(w, p, r, false, WAY_CLEAR_CM))) continue;
+       score = v;
+       best = { s, seat: seat.s, p, w, wedge };
+     }

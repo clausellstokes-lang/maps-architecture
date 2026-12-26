@@ -1,0 +1,1 @@
+    if (tried.has(key)) return err('E_INVARIANT', `${RETRACE_DETAIL} for ever, at (${X[x]}, ${Y[x]})`);

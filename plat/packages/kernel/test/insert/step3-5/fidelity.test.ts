@@ -11,7 +11,7 @@ import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import type { Level } from '../../../src/types/index.js';
 import { CaseLog, ClassTally, countedRefusal, FUZZ_PARAMS, recordCounts, refusalCap, refusalClassOf } from './caps.js';
-import { asked, CERTIFY_COMMITS, certifyChain, cutText, soundness } from './certifyChain.js';
+import { asked, CERTIFY_COMMITS, cutText, soundness, verdictOf } from './certifyChain.js';
 import { fidelityProblems } from './fidelity.js';
 import { allProblems, contentPrint, framed, generator, ins, intIn, TIMEOUT, tx } from './support.js';
 
@@ -59,9 +59,9 @@ describe('N-43 B: the fidelity bound on overlay-like mandatory chains (a propert
           } else {
             if (countedRefusal(r.code, r.detail)) {
               invariant += 1;
-              const cut = certifyChain(p, level, 'mandatory', c, {});
-              caseLog.refused(entity, r.code, r.detail, cutText(cut));
-              classes.add(r.detail, cut !== null);
+              const said = verdictOf(p, level, 'mandatory', c, {});
+              caseLog.refused(entity, r.code, r.detail, cutText(said));
+              classes.add(r.detail, said.verdict);
             }
             else other.set(r.code, (other.get(r.code) ?? 0) + 1);
             expect(['E_INVARIANT', 'E_DEGENERATE', 'E_KEPT']).toContain(r.code);
@@ -76,7 +76,7 @@ describe('N-43 B: the fidelity bound on overlay-like mandatory chains (a propert
     } finally {
       caseLog.end();
     }
-    console.log(`fidelity property: ${commits} committed; E_INVARIANT ${invariant} (certified ${classes.certified}, open ${classes.open}; cap ${CAP})${CERTIFY_COMMITS ? `; certificate sound on ${asked.commits} commits` : ''}; ${[...other].map(([c, n]) => `${c} ${n}`).join(', ')}`);
+    console.log(`fidelity property: ${commits} committed; E_INVARIANT ${invariant} (certified ${classes.certified}, step 2 ${classes.step2}, open ${classes.open}; cap ${CAP})${CERTIFY_COMMITS ? `; certificate sound on ${asked.commits} commits` : ''}; ${[...other].map(([c, n]) => `${c} ${n}`).join(', ')}`);
     recordCounts('fidelity', RUNS, invariant, 0, CAP, classes);
     expect(commits).toBeGreaterThan(0);
     expect(invariant, 'chains refused E_INVARIANT (N-44 (3): the property\'s cap, caps.ts)').toBeLessThanOrEqual(CAP);

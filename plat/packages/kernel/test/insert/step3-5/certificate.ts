@@ -37,7 +37,25 @@
 // what a split in U can move it at that place (`near`): a pair the committed geometry could hold apart is never called
 // near.
 //
-// `rules` turns single rules off for the mutants the tests kill (C-SPLIT, C-CONF, C-SHARE, C-ALONE, C-LEAK, C-PAIR, C-RIM).
+// FOUR RULES MORE (round S24, LINE 2), each only closing what no lawful mesh can use, read of §3.10's clearance on the
+// edges as a route splits them:
+//   · THE SHADOW (`shadowed`): a vertex z beside a host u – w that is no neighbour of w and can become none is nearer than
+//     minEdge to the piece from a seat q to w: q is closed, unless an arc can join z to a seat of the host at q or between
+//     q and w. With it THE FLIP (`flipped`): a seat that stands across another edge from its own host's line needs that
+//     edge split too, at least minEdge away;
+//   · REACH (`joinable`): an end of a near edge, or z, is a partner only where a straight arc can get to it. The two are
+//     read again until no seat falls;
+//   · LANDING (`landable`): a free end is a lattice point within the bound itself, at least minEdge from every edge that no
+//     seat splits and no end of which an arc from it reaches;
+//   · THE RIM (`leakRim`): a leak, and a way round a vertex through the 3 cm rim, need the vertex inside the band: an arc
+//     that passes it lies in the band, which is convex.
+// ONE READING APART, off unless asked (`exact`): an end asked exactly on a standing usable vertex ends there, as round S22
+// rules step 2 for the port route. A cut that needs it is NO PROOF that no route exists — flat-9 and integrated-751 each
+// have a route in bound that ends beside the vertex asked, and the ordinary passes land such a point elsewhere (Q357) —: it
+// is 'refused by step 2', a class of its own (certifyChain.ts `verdictOf`).
+//
+// `rules` turns single rules off for the mutants the tests kill (C-SPLIT, C-CONF, C-SHARE, C-ALONE, C-LEAK, C-PAIR, C-RIM;
+// S24: SHADOW, REACH, LANDING, THE RIM).
 import { edgeLevel, faceWalk, isFaceLive, isHalfEdgeLive, isVertexLive, outgoing, type Plat, type VertexId } from '../../../src/arena/index.js';
 import { routeRun } from '../../../src/index/index.js';
 import { insideDoubledRing, segmentCloserThan, segmentsMeet } from '../../../src/num/exact.js';
@@ -70,6 +88,16 @@ export interface Rules {
   /** Seats admitted by a partner on the near edge. */
   readonly pair?: boolean;
   readonly rim?: boolean;
+  /** S24: a seat whose piece comes nearer than minEdge to a vertex no arc joins to the host is closed; the flip. */
+  readonly shadow?: boolean;
+  /** S24: a route vertex frees a seat of a near edge only where an arc joins the two. */
+  readonly reach?: boolean;
+  /** S24: a free end keeps minEdge from an edge no seat splits and no end of which it can join. */
+  readonly landing?: boolean;
+  /** S24: a leak, and a way round a vertex through the rim, need the vertex inside the band itself. */
+  readonly leakRim?: boolean;
+  /** S24, OFF unless asked: an end asked exactly on a standing usable vertex ends on it (never a proof; see above). */
+  readonly exact?: boolean;
 }
 
 export interface Cut {
@@ -104,6 +132,8 @@ interface Arena {
   /** Is the point nearer than minEdge to the edge wherever a split may move it? */
   readonly near: (e: number, x: number, y: number) => boolean;
   readonly closedPoint: (x: number, y: number) => boolean;
+  /** How far a split can move the edge anywhere, cm. */
+  readonly off: (e: number) => number;
 }
 
 function arenaOf(p: Plat, n: Level, segs: readonly (readonly [P2, P2])[]): Arena {
@@ -190,6 +220,7 @@ function arenaOf(p: Plat, n: Level, segs: readonly (readonly [P2, P2])[]): Arena
   };
   return {
     n, x, y, usable, nb, at, edges,
+    off: (e) => (edges[e].level > n ? 0 : partsOf(e).off),
     near: (e, qx, qy) => {
       const { s, t } = edges[e];
       if (!segmentCloserThan(qx, qy, x[s], y[s], x[t], y[t], MIN)) return false;
@@ -212,6 +243,8 @@ interface Joint {
   readonly conflicts: readonly (readonly [number, number])[];
   readonly arcClear: (a: P2, b: P2, skip: (e: number) => boolean) => boolean;
   readonly meetsArc: (e: number, f: number, from: readonly P2[], to: readonly P2[]) => boolean;
+  /** Can a straight arc from the point (a seat of the edge `e`, or −1) end at the vertex v? */
+  readonly toVertex: (q: P2, e: number, v: number) => boolean;
 }
 
 function jointOf(A: Arena, segs: readonly (readonly [P2, P2])[], rules: Rules): Joint {
@@ -282,29 +315,95 @@ function jointOf(A: Arena, segs: readonly (readonly [P2, P2])[], rules: Rules): 
   };
   const meetsArc = (e: number, f: number, from: readonly P2[], to: readonly P2[]): boolean => from.some((a) => to.some((b) => arcClear(a, b, (h) => h === e || h === f)));
   const one = segs.length === 1;
-  const seats = new Map<number, P2[]>();
-  const joinsHost = new Map<string, boolean>();
-  for (const [e, list] of possible) {
+  /** The seat's place on its host's own line (a seat stands up to a hot pixel off it); a point of no edge (−1) as it is. */
+  const foot = (q: P2, e: number): P2 => {
+    if (e < 0) return q;
     const { s, t } = edges[e];
-    seats.set(e, list.filter((q) => {
-      let needs = 0;
-      for (const f of local) {
-        const g = edges[f];
-        if (f === e || g.s === s || g.s === t || g.t === s || g.t === t || !A.near(f, q[0], q[1])) continue;
-        if (routeVertex(g.s) || routeVertex(g.t)) continue;
-        if (rules.pair === false || g.level > n) return false;
-        // A partner on f: a possible seat of it that an arc from q joins.
-        const key = `${q[0]},${q[1]}/${f}`;
-        let joins = joinsHost.get(key);
-        if (joins === undefined) {
-          joins = meetsArc(e, f, [q], possible.get(f) ?? []);
-          joinsHost.set(key, joins);
-        }
-        if (!joins) return false;
-        needs += 1;
+    const [ux, uy] = [x[t] - x[s], y[t] - y[s]];
+    const k = ((q[0] - x[s]) * ux + (q[1] - y[s]) * uy) / (ux * ux + uy * uy);
+    return [x[s] + k * ux, y[s] + k * uy];
+  };
+  /** Does the segment a – b cross the edge f, each properly on both sides of the other? */
+  const parts = (f: number, a: P2, b: P2): boolean => {
+    const { s, t } = edges[f];
+    const side = (px: number, py: number, qx: number, qy: number, rx: number, ry: number): number => (qx - px) * (ry - py) - (qy - py) * (rx - px);
+    const [d1, d2] = [side(x[s], y[s], x[t], y[t], a[0], a[1]), side(x[s], y[s], x[t], y[t], b[0], b[1])];
+    if (!((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0))) return false;
+    const [c1, c2] = [side(a[0], a[1], b[0], b[1], x[s], y[s]), side(a[0], a[1], b[0], b[1], x[t], y[t])];
+    return (c1 > 0 && c2 < 0) || (c1 < 0 && c2 > 0);
+  };
+  /**
+   * REACH: can a straight arc a – b stand, whatever the route splits (`ea`, `eb` the hosts its seats stand on, or −1)? An edge
+   * f stops it for good where the arc crosses f both as given and with its seats put back on their hosts' lines — it is the
+   * host that lies on one side of f, before a split and after it —: f and its split form bound a sliver that holds no
+   * vertex and no host, so a straight arc that enters it leaves it only across the split form.
+   */
+  const joinable = (a: P2, ea: number, b: P2, eb: number, skip: (e: number) => boolean): boolean => dist2(a[0], a[1], b[0], b[1]) >= MIN2
+    && !local.some((f) => !skip(f) && parts(f, a, b) && parts(f, foot(a, ea), foot(b, eb)));
+  const toVertex = (q: P2, e: number, v: number): boolean => routeVertex(v) && joinable(q, e, [x[v], y[v]], -1, (h) => h === e || edges[h].s === v || edges[h].t === v);
+  // THE SHADOW: z beside the host u – w. The piece from a seat q on to w hangs on q and on w (or on a later seat of the
+  // host): where z is no neighbour of w, cannot become one, and no arc joins it to a seat of the host at q or between q and
+  // w, no seat may leave z nearer than minEdge to that piece.
+  const shadowed = (e: number, list: readonly P2[]): P2[] => {
+    let open = [...list];
+    const { s, t } = edges[e];
+    const k = MIN - A.off(e);
+    for (const z of localV) {
+      if (z === s || z === t || !segmentCloserThan(x[z], y[z], x[s], y[s], x[t], y[t], k)) continue;
+      const partners = routeVertex(z) ? list.filter((q) => toVertex(q, e, z)) : [];
+      for (const w of [s, t]) {
+        if (nb[z].includes(w) || (routeVertex(z) && toVertex([x[z], y[z]], -1, w))) continue;
+        // Only a partner at q itself or between q and w ends the piece z stands beside.
+        const next = Math.min(Infinity, ...partners.map((q) => dist2(q[0], q[1], x[w], y[w])));
+        open = open.filter((q) => dist2(q[0], q[1], x[w], y[w]) >= next || !segmentCloserThan(x[z], y[z], q[0], q[1], x[w], y[w], k));
       }
-      return !one || needs <= 2;
-    }));
+    }
+    return open;
+  };
+  // THE FLIP: a seat across another edge f from its own host stands only where f is split too, at a seat at least minEdge
+  // away (two vertices nearer than that are exempt from one another's edges only by two arcs that would cross).
+  const flipped = (e: number, q: P2): boolean => {
+    const at0 = foot(q, e);
+    return local.some((f) => f !== e && segmentsMeet(at0[0], at0[1], q[0], q[1], x[edges[f].s], y[edges[f].s], x[edges[f].t], y[edges[f].t])
+      && !(possible.get(f) ?? []).some((r) => dist2(q[0], q[1], r[0], r[1]) >= MIN2));
+  };
+  const seats = new Map<number, P2[]>();
+  // Read again until no seat falls: a seat closed is a partner no more.
+  for (;;) {
+    if (rules.shadow !== false) {
+      for (const [e, list] of possible) possible.set(e, list.filter((q) => !flipped(e, q)));
+      for (const [e, list] of possible) possible.set(e, shadowed(e, list));
+    }
+    const joinsHost = new Map<string, boolean>();
+    for (const [e, list] of possible) {
+      const { s, t } = edges[e];
+      seats.set(e, list.filter((q) => {
+        let needs = 0;
+        for (const f of local) {
+          const g = edges[f];
+          if (f === e || g.s === s || g.s === t || g.t === s || g.t === t || !A.near(f, q[0], q[1])) continue;
+          if (rules.reach === false ? routeVertex(g.s) || routeVertex(g.t) : toVertex(q, e, g.s) || toVertex(q, e, g.t)) continue;
+          if (rules.pair === false || g.level > n) return false;
+          // A partner on f: a possible seat of it that an arc from q joins.
+          const key = `${q[0]},${q[1]}/${f}`;
+          let joins = joinsHost.get(key);
+          if (joins === undefined) {
+            joins = meetsArc(e, f, [q], possible.get(f) ?? []);
+            joinsHost.set(key, joins);
+          }
+          if (!joins) return false;
+          needs += 1;
+        }
+        return !one || needs <= 2;
+      }));
+    }
+    if (rules.shadow === false && rules.reach === false) break;
+    let fell = false;
+    for (const [e, list] of seats) {
+      if (list.length < (possible.get(e) as P2[]).length) fell = true;
+      possible.set(e, [...list]);
+    }
+    if (!fell) break;
   }
   // The conflict pairs, over every seat of U.
   const conflicts: [number, number][] = [];
@@ -318,7 +417,7 @@ function jointOf(A: Arena, segs: readonly (readonly [P2, P2])[], rules: Rules): 
       if (!meetsArc(e, f, se, sf)) conflicts.push([e, f]);
     }
   }
-  return { one, inU, possible, unsplittable, seats, conflicts, arcClear, meetsArc };
+  return { one, inU, possible, unsplittable, seats, conflicts, arcClear, meetsArc, toVertex };
 }
 
 /** The flood on one segment: null when it reaches pb's end, else the walls of the cut. */
@@ -342,7 +441,7 @@ function floodSegment(A: Arena, J: Joint, pa: P2, pb: P2, rules: Rules): string[
     return Math.max(x[s], x[t]) >= x0 && Math.min(x[s], x[t]) < x0 + W && Math.max(y[s], y[t]) >= y0 && Math.min(y[s], y[t]) < y0 + H;
   });
   // Each step an edge meets: the first such edge, how many meet it, how many of them leak.
-  const leaks = (v: number): boolean => rules.leak !== false && (usable[v] || nb[v].some((w) => usable[w])) && within(x[v], y[v], pa, pb, GROUND2);
+  const leaks = (v: number): boolean => rules.leak !== false && (usable[v] || nb[v].some((w) => usable[w])) && within(x[v], y[v], pa, pb, rules.leakRim === false ? GROUND2 : BOUND2);
   const wall = [new Int32Array(W * H).fill(-1), new Int32Array(W * H).fill(-1)];
   const met = [new Uint8Array(W * H), new Uint8Array(W * H)];
   const leaky = [new Uint8Array(W * H), new Uint8Array(W * H)];
@@ -376,6 +475,23 @@ function floodSegment(A: Arena, J: Joint, pa: P2, pb: P2, rules: Rules): string[
       }
     }
   }
+  // THE RIM: past a vertex that stands outside the band no arc goes round it, for the band is convex: the rim is closed
+  // along the ray from it straight away from the segment.
+  if (rules.leakRim !== false) for (const v of new Set(local.flatMap((e) => [edges[e].s, edges[e].t]))) {
+    if (within(x[v], y[v], pa, pb, BOUND2) || !within(x[v], y[v], pa, pb, (Math.sqrt(GROUND2) + 1) ** 2)) continue;
+    const l2 = dist2(pa[0], pa[1], pb[0], pb[1]);
+    const k = Math.max(0, Math.min(1, ((x[v] - pa[0]) * (pb[0] - pa[0]) + (y[v] - pa[1]) * (pb[1] - pa[1])) / l2));
+    const [ox, oy] = [x[v] - pa[0] - k * (pb[0] - pa[0]), y[v] - pa[1] - k * (pb[1] - pa[1])];
+    const len = Math.sqrt(ox * ox + oy * oy);
+    const [rx, ry] = [x[v] + (6 * ox) / len, y[v] + (6 * oy) / len];
+    const e = at[v][0];
+    for (let qy = y[v] - 8; qy <= y[v] + 8; qy++) for (let qx = x[v] - 8; qx <= x[v] + 8; qx++) for (let d = 0; d < 2; d++) {
+      if (!onGrid(qx, qy) || ground[idx(qx, qy)] === 0 || !segmentsMeet(qx, qy, qx + STEP[d][0], qy + STEP[d][1], x[v], y[v], rx, ry)) continue;
+      const i = idx(qx, qy);
+      if (wall[d][i] < 0) wall[d][i] = e;
+      met[d][i] = 255;
+    }
+  }
   // The cells.
   const cell = new Int32Array(W * H).fill(-1);
   let items = 0;
@@ -406,20 +522,28 @@ function floodSegment(A: Arena, J: Joint, pa: P2, pb: P2, rules: Rules): string[
   };
   const starts: (readonly [number, number])[] = [];
   const ends: (readonly [number, number])[] = [];
+  // LANDING: a free end is a lattice point of its cell within the bound itself, clear of every edge that no seat splits and
+  // no end of which an arc from it reaches. With `exact`, an end asked on a standing usable vertex is that vertex alone.
+  const exactAt = (q: P2): number => (rules.exact !== true ? -1 : x.findIndex((_, v) => usable[v] && x[v] === q[0] && y[v] === q[1]));
+  const exactA = exactAt(pa);
+  const exactB = exactAt(pb);
+  const freeEnd2 = rules.landing === false ? END2 : BOUND2;
+  const landable = (qx: number, qy: number): boolean => rules.landing === false || !local.some((f) => (J.seats.get(f) ?? []).length === 0
+    && segmentCloserThan(qx, qy, x[edges[f].s], y[edges[f].s], x[edges[f].t], y[edges[f].t], MIN) && !J.toVertex([qx, qy], -1, edges[f].s) && !J.toVertex([qx, qy], -1, edges[f].t));
   const mark = (item: number, qx: number, qy: number, host: number): void => {
-    if (dist2(qx, qy, pa[0], pa[1]) <= END2) starts.push([item, host]);
-    if (dist2(qx, qy, pb[0], pb[1]) <= END2) ends.push([item, host]);
+    if (exactA < 0 ? dist2(qx, qy, pa[0], pa[1]) <= END2 : qx === pa[0] && qy === pa[1]) starts.push([item, host]);
+    if (exactB < 0 ? dist2(qx, qy, pb[0], pb[1]) <= END2 : qx === pb[0] && qy === pb[1]) ends.push([item, host]);
   };
   const seenS = new Set<number>();
   const seenE = new Set<number>();
   for (let qy = y0; qy < y0 + H; qy++) for (let qx = x0; qx < x0 + W; qx++) {
     const c = cell[idx(qx, qy)];
     if (c < 0) continue;
-    if (!seenS.has(c) && dist2(qx, qy, pa[0], pa[1]) <= END2) {
+    if (!seenS.has(c) && exactA < 0 && dist2(qx, qy, pa[0], pa[1]) <= freeEnd2 && landable(qx, qy)) {
       seenS.add(c);
       starts.push([c, -1]);
     }
-    if (!seenE.has(c) && dist2(qx, qy, pb[0], pb[1]) <= END2) {
+    if (!seenE.has(c) && exactB < 0 && dist2(qx, qy, pb[0], pb[1]) <= freeEnd2 && landable(qx, qy)) {
       seenE.add(c);
       ends.push([c, -1]);
     }

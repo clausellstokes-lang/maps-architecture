@@ -1,0 +1,17 @@
+# The three lines together: LINE 3's edits (mkclean.py) on the file that carries LINES 1 and 2 (two-course.ts), then the two places where they meet.
+import shutil
+D='/home/user/maps-scratch/gatecorner-tree/three/'
+p=D+'plat/packages/layout/src/enceinte/course.ts'
+shutil.copy(D+'two-course.ts',p)
+exec(open('/home/user/maps-scratch/gatecorner/mkclean.py').read().replace("/home/user/wt-eh1/plat/packages/layout/src/enceinte/course-clean.ts",p))
+r("own.map(({ at: p, s }) => ({ at: p, s, gate: false }))","own.map(({ at: p, s }) => ({ at: p, s, gate: false, added: true }))")
+r("""      const near = own.find((q) => Math.abs(q.go - gap * 0.5) <= CORNER_CLEAR_CM);
+      if (near !== undefined) return [a, { at: near.at, s: near.s, gate: false }];
+""","""      const go = cutAt(a, b, gap);
+      const near = own.find((q) => Math.abs(q.go - go) <= CORNER_CLEAR_CM);
+      if (near !== undefined) return [a, { at: near.at, s: near.s, gate: false, added: true }];
+""")
+r("const s = a.s + cutAt(a, b, gap);","const s = a.s + go;")
+open(p,'w').write(s)
+o='/home/user/wt-eh1/plat/packages/layout/src/enceinte/'
+open(o+'course-all.ts','w').write(s.replace("'./water.js'","'./water-all.js'"))

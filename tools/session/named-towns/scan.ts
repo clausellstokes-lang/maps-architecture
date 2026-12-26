@@ -1,0 +1,20 @@
+import { flatFixture, s3Slice, RIVER_BLUEPRINT, gateRoutes, plazaTree, gatesOnBoundary, levelSet } from '@@/packages/layout/src/index.ts';
+import { leastCourse } from '@@/packages/layout/src/siting/wide.ts';
+import { inWater } from '@@/packages/layout/src/siting/lattice.ts';
+import { EVEN, P, onGround, smallSite, tilted, unlaid, solvedField, derived, digestOf } from '@@/packages/layout/test/siting/support.ts';
+import { landGates, s3Own } from '@@/packages/layout/test/siting/own-slice.ts';
+const [what,lo,hi]=process.argv.slice(2); const seeds=Array.from({length:+hi-+lo+1},(_,i)=>+lo+i);
+const adj=(s:any,u:number)=>[0,1,2,3,4,5].map(d=>s.lattice.adjacency[6*u+d]);
+const beside=(s:any,u:number)=>adj(s,u).some((w:number)=>w!==-1&&s.levelSet.selected[w]!==s.levelSet.selected[u]);
+const leaves=(s:any,r:any)=>r.nodes.findIndex((v:number)=>s.levelSet.selected[v]===0)-1;
+if(what==='far') for(const seed of seeds){const s=s3Slice(flatFixture(seed));const far=(n:number[],at:number)=>[...n.slice(0,Math.max(0,at-4)),...n.slice(at+6)].filter(v=>beside(s,v)).length;
+ const a=s.solvedRoutes.reduce((q:number,r:any)=>q+far(r.nodes,leaves(s,r)),0);const b=s.gates.map((g:any,i:number)=>far(s.routes[i].nodes,g.routeIndex)); if(a>2||b.some(x=>x>0)) console.log('far',seed,'solved',a,'laid',b.join());}
+if(what==='along') for(const seed of seeds){const s=s3Slice(flatFixture(seed));const dir=(u:number,v:number)=>adj(s,u).indexOf(v);
+ s.gates.forEach((g:any,i:number)=>{const d=dir(g.edge[0],g.edge[1]);const {nodes}=s.routes[i];const w=s.solvedRoutes[i].nodes.slice(0,leaves(s,s.solvedRoutes[i])+1).reverse();const steps=w.slice(1,5).map((v:number,k:number)=>dir(v,w[k]));const u=nodes[g.routeIndex],v=nodes[g.routeIndex-1];const str=adj(s,u)[(d+3)%6];
+ console.log('along',seed,'gate',g.ordinal,'idx',i,'again',steps.indexOf(d),'straightBeside',beside(s,str),'ownBeside',beside(s,v),steps.indexOf(d)>=1&&beside(s,str)&&!beside(s,v)?'<<':'');});}
+if(what==='tilt') for(const seed of seeds){const s=s3Slice(tilted(flatFixture(seed,{tables:EVEN}),0.2,0.05)); console.log('tilt',seed,s.report.gateRungs.map((r:any)=>r.rung+':'+r.ordinal).join()||'-');}
+if(what==='span'){const b=[P(14000,-100000),P(34000,-100000),P(34000,100000),P(14000,100000)];}
+if(what==='lsriver') for(const ha of [30,40]) {const band=[P(10000,-100000),P(14000,-100000),P(14000,100000),P(10000,100000)];const water={faces:[band],decks:[{id:'bridge:0',a:P(10000,0),b:P(14000,0)}]} as any;for(const seed of [21,1,2,3]){const s=s3Slice(smallSite(seed,{water,walledHa:ha,rings:{walls:1}}),{requestedN:3});console.log('lsriver',ha,seed,JSON.stringify(s.report.river?.rivers),[...s.levelSet.selected].filter((v,i)=>v===1&&s.lattice.water[i]===1).length);}}
+if(what==='deck900'){const bp:any={...RIVER_BLUEPRINT,size:{...RIVER_BLUEPRINT.size,areaHa:900},walledHa:30};for(const seed of seeds){const {slice,bugs}=derived(bp,seed);if(!slice){console.log('deck900',seed,'none',bugs.join());continue;}const s=s3Own(slice);const {lattice,picks}=landGates(s);const sol=gateRoutes(plazaTree(lattice),picks,{nodeLimit:s.report.routeNodesLimit}).routes;const g=gatesOnBoundary(sol,s.threshold.t,s.levelSet);const wet=g.filter(q=>q&&inWater(s.lattice,q.at)).map(q=>q!.ordinal);if(wet.length||seed===12||seed===290||seed===53)console.log('deck900',seed,'wet',wet.join(),'bank',s.bank!==null,JSON.stringify(s.report.river),s.site.land.stagesHa.join('/'),'gates',s.gates.length,'digest',digestOf(s));}console.log('deck900 done');}
+if(what==='back') for(const seed of seeds){const s=s3Slice(flatFixture(seed));const L=unlaid(s);const t=L.points.map((_,i)=>i).filter(i=>L.rim[i]===1);console.log('back',seed,s.picks.filter((p:any,i:number)=>{const inw=new Set(s.solvedRoutes[i].nodes.slice(0,s.solvedRoutes[i].pickAt));return leastCourse(L,[p.node],t,()=>0)?.nodes.some(v=>inw.has(v));}).map((p:any)=>p.ordinal).join()||'none');}
+if(what==='mid') for(const seed of seeds){const s=s3Slice(smallSite(seed));console.log('mid',seed,s.solvedRoutes[0].middles.length);}

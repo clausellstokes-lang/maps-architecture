@@ -210,8 +210,10 @@ export interface ChainCtx {
    * and pass 5's own readings run (`fifthReadings` in insertChain, classes E, S, D, W, P, V of notBuilt #2). `ports` (round
    * S18): the pass read a second time, every segment by the port route first; `viaPorts` that a segment of this pass stands by
    * the port route, `twisted` that a run of it is no simple path or ring — together they end the pass (insertChain).
+   * `pairs` (round S24): the pass read a third time, with the fan and the pair behind the port route; `arcs` the arcs its
+   * searches have tested so far.
    */
-  fifth?: { a: LatticePoint | null; b: LatticePoint | null; readonly ports?: boolean; viaPorts?: boolean; twisted?: boolean } | null;
+  fifth?: { a: LatticePoint | null; b: LatticePoint | null; readonly ports?: boolean; readonly pairs?: boolean; viaPorts?: boolean; twisted?: boolean; arcs?: number } | null;
   /**
    * Pass 5's reading r8 (round S14, LINE 3; J697: a re-reading of C-0177 (2) under §3.6 step 3's own sentence, which
    * excludes no piece at an end): set by insertChain's `readings` for that reading alone, inside the fifth pass. Set, a
@@ -311,6 +313,8 @@ export interface SegmentPath {
   readonly end: VertexId;
   /** How many cuts the route has made: a route call whose nested call cut stops there, returning to `snapRound`. */
   cuts: number;
+  /** Per mark cut back to, the ways on from it tried so far (snapRound.ts `cutTo`): the same way a second time would never end (round S24, Q328). */
+  readonly tried: Map<unknown, Set<string>>;
   /**
    * Set by a cut: where `snapRound` routes on from (the vertex the route went back to), with the pass and the vertices
    * excluded from step 3; null otherwise.

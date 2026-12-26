@@ -49,7 +49,7 @@ vi.mock('../../../src/insert/snapRound.js', async (original) => {
       else s.paths.push(path.map((g) => ({ x: g.x, y: g.y })));
       return path;
     };
-    return { ...r, value: { next, giveUp: search.giveUp } };
+    return { ...r, value: { ...search, next } };
   };
   return { ...real, portSearch: watched };
 });
@@ -199,13 +199,15 @@ describe('LINE 5 (iv): the two cases round S18 committed — the search gives no
     'flat-8': 'E_INVARIANT insert: no route from (-83676, 16571) to (-83752, 16074) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route\'s farthest vertex (-83737, 16773), 211.0 cm off',
   };
   for (const [id, asked, vertex] of [['integrated-751', [57875, 80875], [57875, 80875]], ['flat-8', [-83683, 16569], [-83676, 16571]]] as const) {
-    it(`${id}: asked at (${asked.join(', ')}), it belongs on (${vertex.join(', ')}); neither reading of the pass finds one path`, () => {
+    it(`${id}: asked at (${asked.join(', ')}), it belongs on (${vertex.join(', ')}); no attempt of the pass finds one path`, () => {
       const { p, last } = replayed(routerSet(id));
       expect(last.points).toContainEqual(asked);
       expect(vertexAtPoint(p, vertex[0], vertex[1])).toBeGreaterThanOrEqual(0);
       searches.length = 0;
       expect(insert(p, last).ok).toBe(false);
-      expect(searches).toEqual([{ ends: { a: -1, b: -1 }, paths: [], ended: true }, { ends: { a: -1, b: -1 }, paths: [], ended: true }]);
+      // one search an attempt: the third (round S24) finds no fan, and a two-point chain has no pair
+      const none = { ends: { a: -1, b: -1 }, paths: [], ended: true };
+      expect(searches).toEqual([none, none, none]);
     }, TIMEOUT);
   }
 });

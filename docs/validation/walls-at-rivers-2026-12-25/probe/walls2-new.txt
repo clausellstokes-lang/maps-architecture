@@ -1,0 +1,10 @@
+form today towns 0 two walls 0 | m of main road at a wall's foot 0 | off a gate []
+  pieces 0 least wide ha None breaking 7 ha or a gate each []
+form new towns 55 two walls 31 | m of main road at a wall's foot 6540 | off a gate [('Cs9-1', 57)]
+  pieces 33 least wide ha 17.4 breaking 7 ha or a gate each [('Cs6-1', 4.9, 0.0, 2, 2), ('Cs9-1', 4.4, 0.0, 2, 2)]
+  shared 20 [('A9-1', [1005, 631], [94, 88, 92, 80]), ('A20-1', [815], [93, 91]), ('A25-1', [250, 2343], [95, 94, 84, 89]), ('A31-1', [1693], [91, 87]), ('A34-1', [966], [89, 107]), ('A42-1', [2173], [86, 91]), ('A84-1', [1707], [91, 86]), ('A91-1', [1848], [90, 79]), ('A96-1', [1233], [89, 57]), ('A114-1', [1553], [97, 94]), ('H1-1', [2554], [89, 102]), ('H12-1', [1733], [82, 89]), ('H15-1', [1438], [92, 86]), ('C20-1', [450], [86, 93]), ('C413-1', [1384], [91, 87]), ('Cr197-1', [693], [119, 91]), ('Cc15-1', [1075], [96, 89]), ('Cc20-1', [466], [121, 87]), ('Cc84-1', [1622], [90, 94]), ('Cc330-1', [272], [85, 93])] 
+  fallbacks [('Cr38-1', 'no clear side between the two walls'), ('Cs6-1', 'all of the line is near'), ('Cs9-1', 'all of the line is near')] 
+  waists [] 
+  two walls at a bounding river: (town, plaza to bank m where town between was drawn, least gap m) [('A20-1', None, 0), ('A25-1', None, 0), ('A31-1', None, 0), ('A34-1', 65, 0), ('A42-1', None, 0), ('A74-1', 255, 162.1), ('A84-1', None, 0), ('A91-1', 169, 0), ('A96-1', None, 0), ('A114-1', None, 0), ('H1-1', None, 0), ('H12-1', None, 0), ('H15-1', None, 0), ('H17-1', 231, 151.1), ('C20-1', None, 0), ('C190-1', 594, 193.7), ('C413-1', None, 0), ('Cr197-1', None, 0), ('Cc15-1', None, 0), ('Cc20-1', None, 0), ('Cc84-1', None, 0), ('Cc330-1', None, 0)] 
+  loose tips m [1.6, 1.7, 2.0, 2.4, 3.3, 3.5, 3.7, 6.0] 
+  later wall gates short [] of 31

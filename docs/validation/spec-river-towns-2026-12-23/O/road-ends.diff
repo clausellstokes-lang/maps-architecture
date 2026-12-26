@@ -1,0 +1,201 @@
+diff --git a/plat/packages/layout/src/backbone/stage.ts b/plat/packages/layout/src/backbone/stage.ts
+index 6903f7bb7..9f00da46a 100644
+--- a/plat/packages/layout/src/backbone/stage.ts
++++ b/plat/packages/layout/src/backbone/stage.ts
+@@ -8,7 +8,7 @@
+ //   where the context margin begins (§4.3 *Result*: "through-roads continue to the context margin with their
+ //   bearings"; the item's "gate ↔ frame edge at the bearing"; the strips' corridor runs there too, C-0226 (10)) — its
+ //   end a `bearing` NodeRef. A last node less than 1 m short of the edge is brought onto it, one beyond the edge goes to
+-//   its foot there (`frameEnd`, c-03 S7);
++//   its foot there (`frameEnds`, c-03 S7);
+ // * the route's lattice nodes within `WAY_SPAN_NODES` of its gate edge are held (the way's corridor the strips stop
+ //   at, C-0226 (10)), so smoothing never carries the way across a strip line;
+ // * a route's run of edges along a deck becomes the deck's span through its two deck ends (C-0076), the end the route
+@@ -42,7 +42,7 @@ import { TOUCH_CM, unitOf } from '../enceinte/plane.js';
+ import { toFrame } from '../enceinte/strips.js';
+ import type { EnceinteEnv } from '../enceinte/types.js';
+ import { bearingCdeg, distToSegment2, insideRing, segmentMeetsRing, segmentsMeet } from '../siting/geom.js';
+-import type { Gate as SliceGate, GateRoute, S3Slice, Site } from '../siting/types.js';
++import type { Gate as SliceGate, GateRoute, Lattice, S3Slice, Site } from '../siting/types.js';
+ import { classGeometryCm } from './classify.js';
+ import { withoutCrossings } from './graph.js';
+ import { commitRoutes, GROUND_PART0, meetsWaterOff, S4_COUNTERS, waterSides, type Seg } from './commit.js';
+@@ -231,29 +231,58 @@ export function onGateSide(points: readonly RoutePoint[], spans: readonly { at:
+ /** Nearer to the frame than this in both axes (cm), a through-road's last point is brought onto it. */
+ const FRAME_REACH_CM = 100;
+ 
++/** A road so many lattice steps from the frame or nearer runs beside it (see `toEdge`). */
++const BESIDE_STEPS = 2;
++/** More nodes than this beside the frame at a road's end are a run along the map's border, not the way out. */
++const BESIDE_NODES = 8;
++
++/**
++ * A road that has come to the map's edge leaves the map there (c-03 S7): an outer course up to its first rim node; or, where its
++ * end runs beside the frame for more than `BESIDE_NODES` nodes, up to the first of them. Else a road whose own end lies
++ * farther along the border would run to it along the border. The first `keep` nodes, the gate's held corridor, always stay.
++ */
++export function toEdge(nodes: readonly number[], lattice: Lattice, keep: number): number[] {
++  const { points, rim, frame: f, spacingCm } = lattice;
++  const beside = (n: number): boolean => Math.min(points[n].x - f.minX, f.maxX - points[n].x, points[n].y - f.minY, f.maxY - points[n].y) <= BESIDE_STEPS * spacingCm;
++  let run = nodes.length;
++  while (run > 0 && beside(nodes[run - 1])) run -= 1;
++  const first = nodes.findIndex((n) => rim[n] === 1);
++  const at = nodes.length - run > BESIDE_NODES ? Math.min(run, first === -1 ? run : first) : first;
++  return at === -1 ? [...nodes] : nodes.slice(0, Math.max(at + 1, keep));
++}
++
++/** Farther than this many lattice steps along its last edge a road does not run on to the frame: it turns to the side nearest to it. */
++const FRAME_RUN_STEPS = 2;
++
+ /**
+- * Where a through-road that comes from `prev` to its last lattice node `last` ends at the frame (c-03 S7): `at` on the
+- * frame, and whether that is a point `beyond` the node (1 m or more on along its last edge) or takes the node's place (nearer,
+- * or the foot of a node that lies outside the frame). Null where the road ends at the node as it is.
++ * The places where a road that comes from `prev` to its last lattice node `last` may end at the frame, the first choice first
++ * (c-03 S7): `at` on the frame, and whether that is a point `beyond` the node (1 m or more on) or takes the node's place
++ * (nearer, or the foot of a node that lies outside the frame). First the point straight on along its last edge, where that is at
++ * most `FRAME_RUN_STEPS` lattice steps away (an edge nearly along the frame would lead the road along the map's border, 4 km on
++ * one town), then the foot on the side nearest to it. None where the node stands on the frame.
+  */
+-export function frameEnd(prev: LatticePoint, last: LatticePoint, frame: readonly LatticePoint[]): { readonly at: LatticePoint; readonly beyond: boolean } | null {
++export function frameEnds(prev: LatticePoint, last: LatticePoint, frame: readonly LatticePoint[], spacingCm: number): { readonly at: LatticePoint; readonly beyond: boolean }[] {
+   const xs = frame.map((p) => p.x);
+   const ys = frame.map((p) => p.y);
+   const foot = { x: Math.min(Math.max(last.x, Math.min(...xs)), Math.max(...xs)), y: Math.min(Math.max(last.y, Math.min(...ys)), Math.max(...ys)) } as LatticePoint;
+-  if (foot.x !== last.x || foot.y !== last.y) return { at: foot, beyond: false };
++  if (foot.x !== last.x || foot.y !== last.y) return [{ at: foot, beyond: false }];
++  const sides = [{ x: Math.min(...xs), y: last.y }, { x: Math.max(...xs), y: last.y }, { x: last.x, y: Math.min(...ys) }, { x: last.x, y: Math.max(...ys) }] as LatticePoint[];
++  const far = (p: LatticePoint): number => Math.sqrt((p.x - last.x) * (p.x - last.x) + (p.y - last.y) * (p.y - last.y));
++  const side = sides.reduce((a, b) => (far(b) < far(a) ? b : a));
++  if (far(side) === 0) return [];
+   const d = unitOf({ x: last.x - prev.x, y: last.y - prev.y });
+   const f = d === null ? null : toFrame(last, d, frame);
+-  if (f === null) return null;
+-  const at = { x: Math.round(f.x), y: Math.round(f.y) } as LatticePoint;
+-  if (at.x === last.x && at.y === last.y) return null;
+-  return { at, beyond: Math.abs(at.x - last.x) >= FRAME_REACH_CM || Math.abs(at.y - last.y) >= FRAME_REACH_CM };
++  const on = f === null ? null : ({ x: Math.round(f.x), y: Math.round(f.y) } as LatticePoint);
++  const ends = on === null || far(on) === 0 || far(on) > FRAME_RUN_STEPS * spacingCm || (on.x === side.x && on.y === side.y) ? [side] : [on, side];
++  return ends.map((at) => ({ at, beyond: Math.abs(at.x - last.x) >= FRAME_REACH_CM || Math.abs(at.y - last.y) >= FRAME_REACH_CM }));
+ }
+ 
+ /**
+  * The rim node nearest to the node `end` among those that the ground alone reaches from `from` (c-03 S7): over open edges
+- * inside `mask`, none of them along a deck. On a tie the lower index; −1 where it reaches none.
++ * inside `mask`, none of them along a deck. A node from which the last metres to the frame are `dry` goes before one from
++ * which they are water, where the road would end short of the map's edge. On a tie the lower index; −1 where it reaches none.
+  */
+-export function rimByGround(rg: RouteGraph, from: number, end: number, mask: Uint8Array): number {
++export function rimByGround(rg: RouteGraph, from: number, end: number, mask: Uint8Array, dry: (node: number) => boolean = () => true): number {
+   const { graph: g, points, rim } = rg.lattice;
+   if (mask[from] !== 1) return -1;
+   const seen = new Uint8Array(g.n);
+@@ -261,15 +290,18 @@ export function rimByGround(rg: RouteGraph, from: number, end: number, mask: Uin
+   const queue = [from];
+   let best = -1;
+   let bd = Infinity;
++  let bestDry = false;
+   for (let q = 0; q < queue.length; q += 1) {
+     const u = queue[q];
+     if (rim[u] === 1) {
++      const onLand = dry(u);
+       const dx = points[u].x - points[end].x;
+       const dy = points[u].y - points[end].y;
+       const d = dx * dx + dy * dy;
+-      if (d < bd || (d === bd && u < best)) {
++      if (onLand === bestDry ? d < bd || (d === bd && u < best) : onLand) {
+         bd = d;
+         best = u;
++        bestDry = onLand;
+       }
+     }
+     for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) {
+@@ -353,7 +385,8 @@ export function routesFromSlice(
+     const outFrom = Math.min(r.nodes.length - 1, gi + 1 + WAY_SPAN_NODES);
+     const outward = outwardCourse(r.nodes.slice(outFrom), without(outside, r.nodes.slice(gi + 1, outFrom)), `${gate.id}/out`);
+     const inNodes = inward === null ? null : simple([...inward.nodes, ...r.nodes.slice(keepIn + 1, gi + 1)], inward.class, `${gate.id}/in`);
+-    const outNodes = outward === null ? null : simple([...r.nodes.slice(gi + 1, outFrom), ...outward.nodes], outward.class, `${gate.id}/out`);
++    const outer = outward === null ? null : simple([...r.nodes.slice(gi + 1, outFrom), ...outward.nodes], outward.class, `${gate.id}/out`);
++    const outNodes = outer === null ? null : toEdge(outer, lattice, WAY_SPAN_NODES);
+     if (inward !== null && inNodes !== null) {
+       const nodes = inNodes;
+       const made = pointsOf(rg, nodes, crossingsOf(rg, nodes), heldNode);
+@@ -382,8 +415,8 @@ export function routesFromSlice(
+       const prev = raw[raw.length - 2];
+       raw[raw.length - 1] = { ...last, pin: 'frame' };
+       // The road runs on to the frame on dry ground only: across water it ends at its last lattice node (C-0250).
+-      const end = frameEnd(prev.at, last.at, site.frameRing);
+-      if (end !== null && !faces.some((ring) => segmentMeetsRing(ring, last.at, end.at))) {
++      const end = frameEnds(prev.at, last.at, site.frameRing, lattice.spacingCm).find((e) => !faces.some((ring) => segmentMeetsRing(ring, last.at, e.at)));
++      if (end !== undefined) {
+         if (end.beyond) raw.splice(raw.length - 1, 1, last, { at: end.at, pin: 'frame' });
+         else if (!meetsWaterOff(prev.at, end.at, sides, prev.pin === 'deck_end' ? [prev.at] : [])) raw[raw.length - 1] = { ...last, at: end.at, pin: 'frame' };
+       }
+@@ -432,7 +465,8 @@ export function routesFromSlice(
+       rungs.push(...first);
+       return served;
+     }
+-    const bank = rimByGround(rg, from, own, mask);
++    const dryAt = (u: number): boolean => frameEnds(pts[u], pts[u], site.frameRing, lattice.spacingCm).every((e) => !faces.some((ring) => segmentMeetsRing(ring, pts[u], e.at)));
++    const bank = rimByGround(rg, from, own, mask, dryAt);
+     for (const [target, targets, excludedDecks] of [
+       ['bank', bank === -1 ? [] : [bank], new Set(rg.decks.map((d) => d.id))],
+       ['rim', rim, undefined],
+diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
+index 62eecfbe3..e2e8f3a6f 100644
+--- a/plat/packages/layout/src/growth/mainRoads.ts
++++ b/plat/packages/layout/src/growth/mainRoads.ts
+@@ -47,12 +47,12 @@ import { S4_COUNTERS } from '../backbone/commit.js';
+ import { classGeometryCm, widthBandCm } from '../backbone/classify.js';
+ import { routeGraph, routeLadder, type RouteGraph } from '../backbone/route.js';
+ import { finishChain, simplifyChain } from '../backbone/smooth.js';
+-import { heightsOf, type S4Output } from '../backbone/stage.js';
++import { frameEnds, heightsOf, toEdge, type S4Output } from '../backbone/stage.js';
+ import type { RouteRung } from '../backbone/types.js';
+ import { OWN_CROSSING_CM, partsOfBatch, streetAbout, streetCrossings, WAY_SPAN_NODES, type S3Commit } from '../enceinte/commit.js';
+ import { heightAt, layCourse } from '../enceinte/course.js';
+ import { d2, distToRing, TOUCH_CM, unitOf } from '../enceinte/plane.js';
+-import { stripWidths, toFrame, traceLine } from '../enceinte/strips.js';
++import { stripWidths, traceLine } from '../enceinte/strips.js';
+ import { BAND_SLACK_CM, bandMoved, courseCells, l1Spec } from '../enceinte/trace.js';
+ import type { CourseReport, EnceinteEnv, XY } from '../enceinte/types.js';
+ import { arenaVertices, generated, GROUND, waterRings } from '../enceinte/water.js';
+@@ -61,7 +61,7 @@ import { bearingDraws, PICK_JITTER, PICK_RANKED, PICK_SLOPE_WEIGHT, gateCount }
+ import { boxOf } from '../siting/lattice.js';
+ import { rimAtBearing } from '../siting/routes.js';
+ import { GATE_REDRAWS } from '../siting/slice.js';
+-import { angularGap, bearingCdeg, distToSegment2, insideRing, quot, segmentsMeet } from '../siting/geom.js';
++import { angularGap, bearingCdeg, distToSegment2, insideRing, quot, segmentMeetsRing, segmentsMeet } from '../siting/geom.js';
+ import type { Field, Lattice, S3Slice } from '../siting/types.js';
+ import {
+   boundaryCrossings,
+@@ -873,7 +873,10 @@ function courses(
+       return r.ok && r.value !== null ? [...r.value.nodes] : null;
+     };
+     // Outward at the radial bearing, else to the nearest frame (S3 (5)'s least-cost outward direction).
+-    const outward = (): number[] | null => search([v], [rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg)], outside, 'out') ?? search([v], rims, outside, 'out-frame');
++    const outward = (): number[] | null => {
++      const r = search([v], [rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg)], outside, 'out') ?? search([v], rims, outside, 'out-frame');
++      return r === null ? null : toEdge(r, lattice, WAY_SPAN_NODES);
++    };
+     let inNodes: number[] | null;
+     let outNodes: number[] | null;
+     if (pick.outside) {
+@@ -919,12 +922,12 @@ function courses(
+     }
+     const last = line[line.length - 1];
+     const prev = line[line.length - 2];
+-    const d = unitOf({ x: last.x - prev.x, y: last.y - prev.y });
+-    const f = d === null ? null : toFrame(last, d, site.frameRing);
+-    if (f !== null && (Math.abs(f.x - last.x) >= 100 || Math.abs(f.y - last.y) >= 100)) {
+-      line.push({ x: Math.round(f.x), y: Math.round(f.y) } as LatticePoint);
++    // The frame's point as S4 takes it (c-03 S7): straight on where that is near, else on the side nearest to the node.
++    const end = frameEnds(prev, last, site.frameRing, lattice.spacingCm).find((e) => !lattice.costs.water.faces.some((r) => segmentMeetsRing(r, last, e.at)));
++    if (end?.beyond === true) {
++      line.push(end.at);
+       held.push(true);
+-    }
++    } else if (end !== undefined) line[line.length - 1] = end.at;
+     // Consecutive duplicates dropped (the junction vertex may stand on its node).
+     const lat0: LatticePoint[] = [];
+     const held0: boolean[] = [];

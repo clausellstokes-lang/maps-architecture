@@ -1,0 +1,2 @@
+{"family":"widened","seed":3,"nets":2000,"reads":5805,"readRefused":0,"corr":[0,1999,1],"band":[0,2000,0],"s":37}
+   636 corridorUnion 2 E_INVARIANT outline: piece 0 of the face 2 ends on a dangling tip at (1483, 3114), off the face's boundary (N-57 (2))

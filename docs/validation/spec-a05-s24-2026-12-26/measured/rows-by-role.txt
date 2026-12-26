@@ -1,0 +1,4 @@
+{"town":"fusion:3","failed":"","by":{"way@L1x2":4,"district_bound@L1x2":61,"wall@L1x2":5,"setback@L1x2":1}}
+{"town":"integrated:4","failed":"","by":{"district_bound@L1x2":57,"way@L1x2":5,"wall@L1x2":6}}
+{"town":"relief-60:2","failed":"","by":{"district_bound@L1x2":68,"way@L1x2":2,"wall@L1x2":6,"setback@L1x2":3}}
+{"town":"river:5","failed":"","by":{"district_bound@L1x2":78,"wall@L1x2":6}}

@@ -1,0 +1,45 @@
+river 9 ms 42729 bugs [] bounded true true between false bridge bridge:30
+ stage 1 wall ha 191  shared - course undefined unserved 0
+ stage 2 wall ha 381 closeBesideM 300 of 9650 shared {"m":[2559],"why":null,"waists":0} course [true,"null"] unserved 0
+ stage 3 wall ha 553 closeBesideM 310 of 11265 shared {"m":[3719],"why":null,"waists":0} course [true,"null"] unserved 0
+ stage 4 wall ha -  shared - course undefined unserved 1
+river 13 ms 43765 bugs [] bounded false false between undefined bridge undefined
+ stage 1 wall ha 191  shared - course undefined unserved 0
+ stage 2 wall ha 383 closeBesideM 0 of 7530 shared - course [true,"null"] unserved 0
+ stage 3 wall ha 562 closeBesideM 0 of 9310 shared - course [true,"null"] unserved 0
+ stage 4 wall ha -  shared - course undefined unserved 0
+relief 22 ms 39155 bugs [] bounded false false between undefined bridge undefined
+ stage 1 wall ha 191  shared - course undefined unserved 0
+ stage 2 wall ha 387 closeBesideM 0 of 7925 shared - course [true,"null"] unserved 0
+ stage 3 wall ha 563 closeBesideM 300 of 9890 shared {"m":[1393],"why":null,"waists":0} course [true,"null"] unserved 0
+ stage 4 wall ha -  shared - course undefined unserved 0
+river 20 ms 43475 bugs [] bounded false false between undefined bridge undefined
+ stage 1 wall ha 191  shared - course undefined unserved 0
+ stage 2 wall ha 382 closeBesideM 0 of 7535 shared - course [true,"null"] unserved 0
+ stage 3 wall ha 569 closeBesideM 570 of 9295 shared {"m":[],"why":"the line runs near the older wall nowhere long enough","waists":2} course [true,"null"] unserved 0
+ stage 4 wall ha -  shared - course undefined unserved 0
+river 31 ms 42866 bugs [] bounded false false between undefined bridge undefined
+ stage 1 wall ha 190  shared - course undefined unserved 0
+ stage 2 wall ha 384 closeBesideM 0 of 7910 shared - course [true,"null"] unserved 0
+ stage 3 wall ha 565 closeBesideM 620 of 10495 shared {"m":[228,886],"why":null,"waists":0} course [true,"null"] unserved 0
+ stage 4 wall ha -  shared - course undefined unserved 0
+river 34 ms 37377 bugs [] bounded true true between false bridge bridge:33
+ stage 1 wall ha 193  shared - course undefined unserved 0
+ stage 2 wall ha 383 closeBesideM 300 of 8530 shared {"m":[2002],"why":null,"waists":0} course [true,"null"] unserved 0
+ stage 3 wall ha 571 closeBesideM 335 of 10385 shared {"m":[2679],"why":null,"waists":0} course [true,"null"] unserved 0
+ stage 4 wall ha -  shared - course undefined unserved 4
+relief 16 ms 40100 bugs [] bounded true true between false bridge bridge:34
+ stage 1 wall ha 192  shared - course undefined unserved 0
+ stage 2 wall ha 385 closeBesideM 300 of 8630 shared {"m":[1957],"why":null,"waists":0} course [true,"null"] unserved 0
+ stage 3 wall ha 554 closeBesideM 310 of 10580 shared {"m":[2850],"why":null,"waists":0} course [true,"null"] unserved 0
+ stage 4 wall ha -  shared - course undefined unserved 0
+relief 3 ms 43041 bugs [] bounded false false between undefined bridge undefined
+ stage 1 wall ha 190  shared - course undefined unserved 0
+ stage 2 wall ha 381 closeBesideM 30 of 7635 shared - course [true,"null"] unserved 0
+ stage 3 wall ha 560 closeBesideM 305 of 9685 shared {"m":[1536],"why":null,"waists":0} course [true,"null"] unserved 0
+ stage 4 wall ha -  shared - course undefined unserved 1
+relief 9 ms 49224 bugs [] bounded true true between false bridge bridge:32
+ stage 1 wall ha 192  shared - course undefined unserved 0
+ stage 2 wall ha 378 closeBesideM 320 of 9700 shared {"m":[2703],"why":null,"waists":0} course [true,"null"] unserved 0
+ stage 3 wall ha 550 closeBesideM 305 of 11490 shared {"m":[3814],"why":null,"waists":0} course [true,"null"] unserved 0
+ stage 4 wall ha -  shared - course undefined unserved 0

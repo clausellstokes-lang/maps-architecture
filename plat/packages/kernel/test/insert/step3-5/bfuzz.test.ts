@@ -43,7 +43,7 @@ import type { InsertTx } from '../../../src/insert/classes.js';
 import type { Warning } from '../../../src/num/index.js';
 import type { Level } from '../../../src/types/index.js';
 import { CaseLog, ClassTally, countedRefusal, FUZZ_PARAMS, recordCounts, refusalCap, refusalClassOf } from './caps.js';
-import { asked, CERTIFY_COMMITS, certifyChain, cutText, soundness } from './certifyChain.js';
+import { asked, CERTIFY_COMMITS, cutText, soundness, verdictOf, type RefusalVerdict } from './certifyChain.js';
 import { anyLevel, chainCase, coarseLevel, SIDE, type Case } from './families.js';
 import { genChain } from './gen.js';
 import { fidelityProblems } from './fidelity.js';
@@ -79,7 +79,7 @@ interface Outcome {
   /** A refusal's detail. */
   readonly detail?: string;
   /** A counted refusal's band certificate: does it prove that no lawful route exists (certificate.ts)? */
-  readonly certified?: boolean;
+  readonly verdict?: RefusalVerdict;
   /** A commit's warnings (the same-seed pins read them). */
   readonly warnings?: readonly Warning[];
 }
@@ -122,10 +122,11 @@ function insertJudged(p: Plat, c: Case, entity: string, validate = true): Outcom
   if (validate) expect(allProblems(p)).toEqual([]);
   if (r.ok) return { ok: true, warnings: r.warnings };
   if (!countedRefusal(r.code, r.detail)) return { ok: false, code: r.code, detail: r.detail };
-  // A refusal the bound caused (round S18, LINE 3; N-58): proven by the band certificate, or open.
-  const cut = certifyChain(p, c.level, c.cls, c.points, opts);
-  caseLog.refused(entity, r.code, r.detail, cutText(cut));
-  return { ok: false, code: r.code, detail: r.detail, certified: cut !== null };
+  // A refusal the bound caused (rounds S18, LINE 3, and S24, LINE 2; N-58): proven by the band certificate, made by step 2
+  // alone, or open.
+  const said = verdictOf(p, c.level, c.cls, c.points, opts);
+  caseLog.refused(entity, r.code, r.detail, cutText(said));
+  return { ok: false, code: r.code, detail: r.detail, verdict: said.verdict };
 }
 
 /**
@@ -142,14 +143,14 @@ class Tally {
     if (o.ok || !countedRefusal(o.code ?? '', o.detail ?? '')) return false;
     if (o.code === 'E_INVARIANT') this.invariant += 1;
     else this.optional += 1;
-    this.classes.add(o.detail ?? '', o.certified === true);
+    this.classes.add(o.detail ?? '', o.verdict ?? 'open');
     return true;
   }
   get total(): number {
     return this.invariant + this.optional;
   }
   toString(): string {
-    return `counted ${this.total} (E_INVARIANT ${this.invariant}, optional E_BELOW_MIN_EDGE N-43 ${this.optional}; certified ${this.classes.certified}, open ${this.classes.open})${CERTIFY_COMMITS ? `; certificate sound on ${asked.commits} commits so far` : ''}`;
+    return `counted ${this.total} (E_INVARIANT ${this.invariant}, optional E_BELOW_MIN_EDGE N-43 ${this.optional}; certified ${this.classes.certified}, step 2 ${this.classes.step2}, open ${this.classes.open})${CERTIFY_COMMITS ? `; certificate sound on ${asked.commits} commits so far` : ''}`;
   }
 }
 

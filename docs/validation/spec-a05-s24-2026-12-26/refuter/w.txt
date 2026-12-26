@@ -1,0 +1,19 @@
+5903
+  the input
+  E_INVARIANT (way, way:q) branches: a linear role forms simple chains or rings (§3.10 role consistency)
+  segs [[[483,3748],[3957,3446]],[[3957,3446],[3944,494]],[[3944,494],[387,3871]],[[387,3871],[483,3748]]]
+5903
+  the witness
+  ok
+  segs [[[483,3748],[3957,3446]],[[3957,3446],[3944,494]],[[3944,494],[387,3871]],[[387,3871],[483,3748]]]
+  edges [[486,3771,3917,3433],[3917,3433,4000,3305],[4000,3305,3921,460],[3921,460,925,3275],[925,3275,317,3871],[317,3871,486,3771]]
+  placed 486,3771 3917,3433 3921,460 317,3871
+  judges []
+8101
+  the input
+  E_LEVEL a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+  segs [[[3081,2945],[3678,1334]],[[3678,1334],[2551,3951]],[[2551,3951],[3678,1334]],[[3678,1334],[2884,4080]]]
+8101
+  the witness
+  E_LEVEL a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+  segs [[[3081,2945],[3678,1334]],[[3678,1334],[2551,3951]],[[2551,3951],[3678,1334]],[[3678,1334],[2884,4080]]]

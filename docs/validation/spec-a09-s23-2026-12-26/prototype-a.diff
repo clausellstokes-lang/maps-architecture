@@ -1,0 +1,188 @@
+diff --git a/plat/packages/kernel/src/arr/bandUnion.ts b/plat/packages/kernel/src/arr/bandUnion.ts
+index fe7ce1b40..925a87c26 100644
+--- a/plat/packages/kernel/src/arr/bandUnion.ts
++++ b/plat/packages/kernel/src/arr/bandUnion.ts
+@@ -150,6 +150,11 @@ function insideRings(rings: readonly (readonly XY[])[], q: XY): boolean {
+   return windsRound(rings, q);
+ }
+ 
++/** Is the point a vertex of the face's route rings? */
++function routeVertex(rings: readonly (readonly XY[])[], q: XY): boolean {
++  return rings.some((r) => r.some((z) => z.x === q.x && z.y === q.y));
++}
++
+ /** The kerb's outline pieces off F's boundary: closed rings, or open runs between two boundary contacts. */
+ export function outlinePieces(read: KerbRead): { points: LatticePoint[]; closed: boolean }[] {
+   const out: { points: LatticePoint[]; closed: boolean }[] = [];
+@@ -318,6 +323,7 @@ export type Closing =
+   | { readonly kind: 'chord'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly tip: LatticePoint; readonly chordCm: number }
+   | { readonly kind: 'along'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly tip: LatticePoint }
+   | { readonly kind: 'pinned'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly dropped: readonly LatticePoint[] }
++  | { readonly kind: 'slid'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly dropped: readonly LatticePoint[] }
+   | { readonly kind: 'folded'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly widthCm: number };
+ 
+ /** Each arena's closings of its last band op (kept beside the arena, never on it; a diagnostic, as savepoint.ts's RESTORES). */
+@@ -375,6 +381,36 @@ export function runVertex(t: OpenTx, rings: readonly LatticePoint[][], outline:
+   return null;
+ }
+ 
++/**
++ * A contact no vertex can stand at (F's boundary there runs within minEdge of other geometry), SLID along the kerb's own run on
++ * F's boundary to the first place that holds one, attractCm a step: the piece then ends there, and what is cut off lies within
++ * attractCm of the line from the contact to the piece's next vertex kept (a tip is cut by its width, never by its length). Null where the run holds no such place.
++ */
++function slidContact(t: OpenTx, rings: readonly LatticePoint[][], outline: readonly Ring[], c: LatticePoint, rest: readonly LatticePoint[]): KernelResult<{ at: LatticePoint; from: number } | null> {
++  const p = t.plat;
++  for (const r of rings) {
++    for (let i = 0; i < r.length; i += 1) {
++      const a = r[i];
++      const b = r[(i + 1) % r.length];
++      if (nearestOn(c, a, b).d2 > ON_BOUNDARY_SQ) continue;
++      for (const e of [a, b]) {
++        const len = Math.sqrt(dist2(e.x, e.y, c.x, c.y));
++        if (len === 0 || !onBoundary(outline, { x: (c.x + e.x) * 0.5, y: (c.y + e.y) * 0.5 })) continue;
++        for (let d = LATTICE.attractCm; d < len; d += LATTICE.attractCm) {
++          const q = { x: Math.round(c.x + ((e.x - c.x) * d) / len), y: Math.round(c.y + ((e.y - c.y) * d) / len) } as LatticePoint;
++          let from = 0;
++          while (from < rest.length - 1 && dist2(rest[from].x, rest[from].y, c.x, c.y) <= d * d) from += 1;
++          if ([q, ...rest.slice(0, from)].some((z) => nearestOn(z, c, rest[from]).d2 > ATTRACT_SQ)) break;
++          const v = pinContact(t, rings, q, PIN_SQ);
++          if (!v.ok) return err(v.code, v.detail);
++          if (v.value !== null) return ok({ at: pointOf(p, v.value), from }, v.warnings);
++        }
++      }
++    }
++  }
++  return ok(null);
++}
++
+ /** The number of edges at a vertex (its outgoing half-edges). */
+ function degree(p: Plat, v: VertexId): number {
+   return [...outgoing(p, v)].length;
+@@ -486,7 +522,7 @@ export function closeEnds(
+  * vertices (null where it collapsed to one point), or the contact that cannot be pinned within attractCm.
+  */
+ function insertPinned(
+-  t: OpenTx, rings: readonly LatticePoint[][], face: FaceId, index: number, piece: Piece, rows: readonly RoleRow[], pinnedEnds: ReadonlySet<string>, log: Closing[],
++  t: OpenTx, rings: readonly LatticePoint[][], outline: readonly Ring[], face: FaceId, index: number, piece: Piece, rows: readonly RoleRow[], pinnedEnds: ReadonlySet<string>, log: Closing[],
+ ): KernelResult<{ points: LatticePoint[]; ends: VertexId[] | null; unpinned: LatticePoint | null }> {
+   const p = t.plat;
+   const q = piece.points;
+@@ -521,7 +557,18 @@ function insertPinned(
+     if (!marked[k]) continue;
+     const at = pin(k);
+     if (!at.ok) return err(at.code, at.detail);
+-    if (at.value === null) return ok({ points: pts, ends: null, unpinned: contact[k] }, warnings);
++    if (at.value === null) {
++      const rest = k === 0 ? pts : pts.slice().reverse();
++      const slid = rest.length === 0 || pieceWidth(rings, q) <= LATTICE.attractCm ? ok(null) : slidContact(t, rings, outline, contact[k], rest);
++      if (!slid.ok) return err(slid.code, slid.detail);
++      if (slid.value === null) return ok({ points: pts, ends: null, unpinned: contact[k] }, warnings);
++      warnings.push(...slid.warnings);
++      const { at: q2, from } = slid.value;
++      log.push({ kind: 'slid', face, piece: index, end: k, contact: contact[k], pin: q2, dropped: rest.slice(0, from) });
++      if (k === 0) pts.splice(0, from, q2);
++      else pts.splice(pts.length - from, from, q2);
++      continue;
++    }
+     if (k === 0) pts.unshift(at.value);
+     else pts.push(at.value);
+   }
+@@ -586,6 +633,7 @@ export function bandCore(t: OpenTx, faces: readonly FaceId[], spec: EngineSpec):
+     const plant = switchedOn(t, spec.widths);
+     ladderLog(t.plat)?.enters();
+     if (plant !== null) return ladderCore(t, faces, spec, plant);
++    if ((globalThis as any).process?.env.EXACT === '1' && spec.quiet !== true) return ladderCore(t, faces, spec);
+   }
+   return engineRun(t, faces, spec);
+ }
+@@ -796,7 +844,7 @@ function writeOutlines(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, p
+   const warnings: Warning[] = [];
+   const log: Closing[] = [];
+   const alongs: Along[] = [];
+-  const openEnds: { read: Read; piece: number; points: LatticePoint[]; v: VertexId }[] = [];
++  const openEnds: { read: Read; piece: number; end: 0 | 1; points: LatticePoint[]; v: VertexId }[] = [];
+   // a sliver piece (within attractCm of F's boundary) whose end no closing could close is folded on the next run
+   const foldable = (read: Read, i: number, piece: Piece): boolean => !pinned.has(foldKey(read.face, i)) && pieceWidth(read.rings, piece.points) <= LATTICE.attractCm;
+   if (spec.quiet !== true) CLOSINGS.set(p, log);
+@@ -828,7 +876,7 @@ function writeOutlines(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, p
+       let placed: readonly VertexId[];
+       if (!piece.closed && (pinned.has(endKey(read.face, i, 0)) || pinned.has(endKey(read.face, i, 1)))) {
+         // N-57 (2): an end the last run could not close at its contact is pinned, its beside vertices dropped
+-        const pf = insertPinned(t, read.rings, read.face, i, piece, rows, pinned, log);
++        const pf = insertPinned(t, read.rings, read.kerb, read.face, i, piece, rows, pinned, log);
+         if (!pf.ok) return err(pf.code, pf.detail);
+         warnings.push(...pf.warnings);
+         const u = pf.value.unpinned;
+@@ -861,11 +909,13 @@ function writeOutlines(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, p
+       // would leave its strip one face with the block beside it: refused, the batch put back, never committed; a tip
+       // the insertion left across F's boundary is judged once every face's outline is in (another face's piece may
+       // reach it)
+-      for (const v of ends.value.ends) {
++      for (const k of [0, 1] as const) {
++        const v = ends.value.ends[k];
+         if (degree(p, v) !== 1) continue;
+         const q = pointOf(p, v);
++        if (routeVertex(read.rings, q)) continue;
+         if (!insideRings(read.rings, q)) {
+-          openEnds.push({ read, piece: i, points: piece.points, v });
++          openEnds.push({ read, piece: i, end: k, points: piece.points, v });
+           continue;
+         }
+         if (foldable(read, i, piece)) return ok({ reads, retry: [foldKey(read.face, i)], alongs }, warnings);
+@@ -893,6 +943,8 @@ function writeOutlines(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, p
+   for (const e of openEnds) {
+     if (degree(p, e.v) !== 1) continue;
+     const q = pointOf(p, e.v);
++    const key = endKey(e.read.face, e.piece, e.end);
++    if (!pinned.has(key)) return ok({ reads, retry: [key], alongs }, warnings);
+     if (foldable(e.read, e.piece, { points: e.points, closed: false })) return ok({ reads, retry: [foldKey(e.read.face, e.piece)], alongs }, warnings);
+     return err('E_INVARIANT', `outline: piece ${String(e.piece)} of the face ${String(e.read.face)} ends on a dangling tip at (${String(q.x)}, ${String(q.y)}), off the face's boundary (N-57 (2))`);
+   }
+@@ -1062,7 +1114,7 @@ function readBack(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, reads:
+       // leaves it all band — and so does a kerb sliver thinner than attractCm that the commit folded onto F's boundary
+       // (nothing of it left inside F): F is judged as its children are, at a point strictly inside it (C-0218 (7))
+       const outline = read.kerb;
+-      const inside = outline.length === 0 ? false : insideKerb(p, 1, read.face, outline, false);
++      const inside = outline.length === 0 ? false : insideKerb(p, 1, read.face, outline);
+       if (inside !== false) whole.push(read.face);
+       else wholeBand.push(read.face);
+       continue;
+diff --git a/plat/packages/kernel/src/arr/kerb.ts b/plat/packages/kernel/src/arr/kerb.ts
+index cbccd40c1..f1951a3cd 100644
+--- a/plat/packages/kernel/src/arr/kerb.ts
++++ b/plat/packages/kernel/src/arr/kerb.ts
+@@ -2462,6 +2462,7 @@ export function switchedOn(t: OpenTx, widths: SpineWidths): LadderPlant | null {
+ /** `kerb`'s guard in a debug build: the read ladder where the switch serves it on this arena, else null. */
+ function switchedRead(o: Overlay, face: FaceId, widths: SpineWidths): KernelResult<Ring[]> | null {
+   const plant = switchedOn(openTx(o), widths);
++  if (plant === null && (globalThis as any).process?.env.EXACT === '1') { const x = exactRead(o, face, widths); if (x.ok) return ok(x.value.kerb, x.value.warnings); }
+   return plant === null ? null : ladderRead(o, face, widths, plant);
+ }
+ 
+diff --git a/plat/packages/kernel/test/arr/bands/definition.ts b/plat/packages/kernel/test/arr/bands/definition.ts
+index b3bf5d1fd..90108f586 100644
+--- a/plat/packages/kernel/test/arr/bands/definition.ts
++++ b/plat/packages/kernel/test/arr/bands/definition.ts
+@@ -291,7 +291,9 @@ export function spinesOf(F: readonly (readonly XY[])[], chains: readonly TruthCh
+         const b = r[(i + 1) % r.length];
+         const da = toPolyline(a, route, c.closed);
+         if (da <= HOT_PIXEL_CM) touches = true;
+-        if (da <= HOT_PIXEL_CM && toPolyline(b, route, c.closed) <= HOT_PIXEL_CM && toPolyline({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, route, c.closed) <= HOT_PIXEL_CM) carries = true;
++        // both are rounded: F's vertex, and the recorded route's own T vertex (Q295)
++        const on = 2 * HOT_PIXEL_CM;
++        if (da <= on && toPolyline(b, route, c.closed) <= on && toPolyline({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, route, c.closed) <= on) carries = true;
+       }
+     }
+     if (carries) edge.push(c);
+@@ -769,7 +771,9 @@ function cappedTruth(F: readonly (readonly XY[])[], chains: readonly TruthChain[
+         const b = r[(i + 1) % r.length];
+         const da = toPolyline(a, route, c.closed);
+         if (da <= HOT_PIXEL_CM) touches = true;
+-        if (da <= HOT_PIXEL_CM && toPolyline(b, route, c.closed) <= HOT_PIXEL_CM && toPolyline({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, route, c.closed) <= HOT_PIXEL_CM) carries = true;
++        // both are rounded: F's vertex, and the recorded route's own T vertex (Q295)
++        const on = 2 * HOT_PIXEL_CM;
++        if (da <= on && toPolyline(b, route, c.closed) <= on && toPolyline({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, route, c.closed) <= on) carries = true;
+       }
+     }
+     if (carries) edge.push(c);
