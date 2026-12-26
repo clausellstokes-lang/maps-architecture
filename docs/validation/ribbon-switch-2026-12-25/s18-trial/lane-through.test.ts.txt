@@ -1,0 +1,94 @@
+// Trial pins of M0-c-04 S18 LINE 1: a loose group's lane does not run through a suburb.
+import { describe, expect, it } from 'vitest';
+import { CLUSTER_DRAWS, looseClusters, type ClustersReport } from '../../../src/growth/clusters.js';
+import type { WayLine } from '../../../src/growth/boundary.js';
+import type { LatticePoint } from '@plat/kernel';
+import { flatFixture } from '../../../src/index.js';
+import { crossRoads, EVEN_ROWS, ground, WALLED_CM } from './made.js';
+import { insideRing, kernelFor, P } from './support.js';
+const HA = 100_000_000;
+const NAMES = ['kind', 'road', 'size', 'side', 'at', 'turn', 'gap', 'knee', 'kneeTurn', 'bend', 'left', 'right', 'short', 'from', 'cutLeft', 'thenLeft', 'cutRight', 'thenRight'] as const;
+type Row = Partial<Record<(typeof NAMES)[number], number>>;
+const row = (r: Row): number[] => [...NAMES.map((n) => r[n] ?? 0.5), ...Array.from({ length: 8 }, () => 0.5)];
+const block = (r: Row): number[] => { const out = [0, 0, 1, 1, 1, 1, 1, 1, ...row(r)]; while (out.length < CLUSTER_DRAWS) out.push(...row({ kind: 0.9, at: 1, gap: 1, size: 1 })); return out; };
+const g = ground();
+const roads = crossRoads(g.lattice);
+const X0 = WALLED_CM + 1_000;
+const WALL = Array.from({ length: 48 }, (_, i) => P(Math.round(X0 * Math.cos((i * Math.PI) / 24 + 0.03)), Math.round(X0 * Math.sin((i * Math.PI) / 24 + 0.03))));
+const kernel = kernelFor(flatFixture(1, { tables: EVEN_ROWS })).k;
+const run = (outline: readonly LatticePoint[], r: Row, slope?: ArrayLike<number>): ClustersReport =>
+  looseClusters({ kernel, lattice: slope === undefined ? g.lattice : ({ ...g.lattice, slope } as never), wall: WALL, outline, lanes: [], askedCm2: 60 * HA, ways: roads.map((n, i): WayLine => ({ way: `way:${String(i)}`, runs: [{ points: n.map((v) => g.lattice.points[v]), halfEdges: [] }] })), courses: roads.map((nodes) => ({ nodes })), draw: block(r),
+    cells: { everyCm2: 13.5 * HA, count: [2, 8], sizeCm2: [0.4 * HA, 2 * HA], largeCm2: [3 * HA, 5 * HA], largeShare: 0.1, gapCm: [6_000, 25_000], share: 1 } });
+/** Land from `a` to `b` cm out along the east road, `down` below it and `up` above it. */
+const tongue = (a: number, b: number, down: number, up: number): LatticePoint[] => [P(X0 + a, -down), P(X0 + b, -down), P(X0 + b, up), P(X0 + a, up)];
+const through = (line: readonly LatticePoint[], ring: readonly LatticePoint[]): number => {
+  let n = 0;
+  for (let i = 1; i < line.length; i += 1) { const [a, b] = [line[i - 1], line[i]]; const l = Math.hypot(b.x - a.x, b.y - a.y); const k = Math.ceil(l / 10); for (let j = 0; j < k; j += 1) if (insideRing(ring, { x: a.x + ((j + 0.5) / k) * (b.x - a.x), y: a.y + ((j + 0.5) / k) * (b.y - a.y) })) n += l / k; }
+  return n;
+};
+const GATE: Row = { kind: 0.1, road: 0.1, at: 0.9, turn: 0.25, gap: 0 };
+const AT = 3_000 + 0.9 * 12_000;
+describe('the lane of a loose group', () => {
+  it('a suburb 300 m long: leaves beyond its end, at the first place where the group may stand', () => {
+    const S = tongue(-5_000, 30_000, 5_000, 5_000);
+    const c = run(S, GATE).clusters[0];
+    expect(c.row).toBe(0);
+    expect(through(c.lanes[0].line, S)).toBeLessThanOrEqual(2_000);
+    expect(c.atCm).toBeGreaterThan(30_000);
+    expect(c.atCm).toBeLessThan(30_000 + 20_000);
+    expect((c.atCm - AT) % 1_000).toBe(0);
+  });
+  it('a suburb on the lane\'s side alone: the other side of the road, at the same place', () => {
+    const c = run(tongue(-5_000, 30_000, 500, 9_000), GATE).clusters[0];
+    expect([c.row, c.atCm]).toEqual([0, AT]);
+    expect(c.ring.every((p) => p.y < 300)).toBe(true);
+  });
+  it('land 19 m deep on its side is crossed, 21 m is not', () => {
+    const at = (up: number): number => run(tongue(-5_000, 30_000, 5_000, up), { ...GATE, gap: 0.3 }).clusters[0].atCm;
+    expect(at(1_900)).toBe(AT);
+    expect(at(2_100)).toBeGreaterThan(30_000);
+  });
+  it('the length is read along the lane as it lies, summed over parts: 25 m of land beyond open ground bars it', () => {
+    // A strip that begins 40 m off the road, over the lane alone.
+    const c = run([P(X0 - 5_000, 4_000), P(X0 + 30_000, 4_000), P(X0 + 30_000, 6_500), P(X0 - 5_000, 6_500)], GATE).clusters[0];
+    expect(c.ring.every((p) => p.y < 300)).toBe(true);
+    const open = run([P(X0 - 5_000, 4_000), P(X0 + 30_000, 4_000), P(X0 + 30_000, 5_500), P(X0 - 5_000, 5_500)], GATE).clusters[0];
+    expect(open.ring.some((p) => p.y > 6_000)).toBe(true);
+  });
+  it('two strips of 15 m bar it as one of 30 m does', () => {
+    const comb = [P(X0 - 5_000, 4_000), P(X0 + 31_000, 4_000), P(X0 + 31_000, 8_500), P(X0 - 5_000, 8_500), P(X0 - 5_000, 7_000), P(X0 + 30_000, 7_000), P(X0 + 30_000, 5_500), P(X0 - 5_000, 5_500)];
+    expect(run(comb, GATE).clusters[0].ring.every((p) => p.y < 300)).toBe(true);
+  });
+  it('read beyond the knee: 15 m of land 50 degrees off the lane\'s square crossing are 23 m, along its first direction 17', () => {
+    const strip = [P(X0 - 5_000, 10_000), P(X0 + 80_000, 10_000), P(X0 + 80_000, 11_500), P(X0 - 5_000, 11_500)];
+    const c = run(strip, { kind: 0.9, road: 0.1, at: 0, turn: 0.4999, knee: 0, kneeTurn: 1, gap: 0.7 }).clusters[0];
+    expect([c.row, c.atCm]).toEqual([0, 50_000]);
+    expect(c.ring.every((p) => p.y < 300)).toBe(true);
+    const straight = run(strip, { kind: 0.9, road: 0.1, at: 0, turn: 0.4999, knee: 0, kneeTurn: 0.5, gap: 0.7 }).clusters[0];
+    expect(straight.ring.some((p) => p.y > 12_000)).toBe(true);
+  });
+  it('a row that finds no place falls with its first reason, not its last', () => {
+    const r = run(tongue(-5_000, 30_000, 5_000, 5_000), GATE, g.lattice.slope.map(() => 0.2));
+    expect(r.fell[0]).toEqual({ row: 0, kind: 'gate', why: 'through a suburb' });
+  });
+  it('the nearest place either way: back towards the gate where that is nearer', () => {
+    const S = tongue(60_000, 115_000, 9_000, 9_000);
+    const c = run(S, { kind: 0.9, road: 0.1, at: 0.25, turn: 0.25, gap: 0 }).clusters[0];
+    expect(c.row).toBe(0);
+    expect(c.atCm).toBeLessThan(60_000);
+  });
+  it('the lane\'s own side first at each place, and the place farther out before the one nearer the gate', () => {
+    // The suburb about the drawn place alone: 95 m of it either way.
+    const c = run(tongue(50_500, 69_500, 5_000, 5_000), { kind: 0.9, road: 0.1, at: 1 / 6, turn: 0.25, gap: 0, size: 0.1 }).clusters[0];
+    expect(c.atCm).toBeGreaterThan(60_000);
+    expect(c.ring.every((p) => p.y > 0)).toBe(true);
+  });
+  it('a suburb as long as the road: the row falls', () => {
+    const r = run(tongue(-5_000, 145_000, 9_000, 9_000), GATE);
+    expect(r.fell[0]).toEqual({ row: 0, kind: 'gate', why: 'through a suburb' });
+  });
+  it('a row refused for another reason alone is not moved along its road', () => {
+    const r = run(WALL, GATE, g.lattice.slope.map((v, u) => (Math.abs(g.lattice.points[u].x - X0 - AT) < 9_000 ? 0.2 : v)));
+    expect(r.fell[0]).toMatchObject({ row: 0, why: 'ground' });
+  });
+});

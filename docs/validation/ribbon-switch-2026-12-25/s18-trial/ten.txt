@@ -1,0 +1,10 @@
+river 70
+relief-60 45
+river 30
+flat 20
+flat 11
+relief-60c 1
+river 39
+flat 2
+relief-60 15
+river 57

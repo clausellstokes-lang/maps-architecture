@@ -9,7 +9,10 @@ git fetch -q origin "+refs/heads/wip/$C:refs/remotes/origin/wip/$C"
 [ -z "$(git -C /home/user/wt-land status --short)" ] || { echo "wt-land is not clean"; exit 1; }
 python3 /home/user/maps-scratch/landform.py wip/$C $BASE $RECS | tee /home/user/maps-scratch/form-$N.log | grep -v "^copied" | cut -c1-200
 grep -q "^conflicts 0" /home/user/maps-scratch/form-$N.log || { echo "CONFLICTS: settle them in wt-land"; exit 1; }
-cd /home/user/wt-land; git add -A
+cd /home/user/wt-land
+# a record the head changed since the child's base: the head's own is kept, else its carried rows are claimed by nobody (J829, landings 135 and 136)
+for r in ${RECS//,/ }; do f=plat/docs/build/landed/$r.json; if git cat-file -e HEAD:$f 2>/dev/null && [ "$(git rev-parse HEAD:$f)" != "$(git rev-parse $BASE:$f 2>/dev/null)" ]; then git checkout -q HEAD -- $f; echo "kept the head's record $r"; fi; done
+git add -A
 git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "Landing form of wip/$C on the head
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>

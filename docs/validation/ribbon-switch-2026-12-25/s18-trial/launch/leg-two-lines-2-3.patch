@@ -1,0 +1,63 @@
+diff --git a/plat/packages/layout/src/growth/boundary.ts b/plat/packages/layout/src/growth/boundary.ts
+index af02e32d..319efff4 100644
+--- a/plat/packages/layout/src/growth/boundary.ts
++++ b/plat/packages/layout/src/growth/boundary.ts
+@@ -198,6 +198,9 @@ export function ribbonField(T: Field, enclosure: Uint8Array, roads: readonly Cou
+   const dist = new Float64Array(g.n).fill(Infinity);
+   const from = new Int32Array(g.n).fill(-1);
+   const done = new Uint8Array(g.n);
++  // The node each is settled from, and the order they are settled in.
++  const by = new Int32Array(g.n).fill(-1);
++  const settled: number[] = [];
+   const heap = new BinaryHeap();
+   const first = new Map<number, number>();
+   for (const [v, i] of roadSources(enclosure, roads)) {
+@@ -211,6 +214,7 @@ export function ribbonField(T: Field, enclosure: Uint8Array, roads: readonly Cou
+     const u = heap.pop();
+     if (done[u] === 1) continue;
+     done[u] = 1;
++    settled.push(u);
+     for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) {
+       const v = g.targets[e];
+       if (done[v] === 1) continue;
+@@ -218,6 +222,7 @@ export function ribbonField(T: Field, enclosure: Uint8Array, roads: readonly Cou
+       if (!(c < dist[v])) continue;
+       dist[v] = c;
+       from[v] = from[u];
++      by[v] = u;
+       heap.push(v, c);
+     }
+   }
+@@ -228,6 +233,17 @@ export function ribbonField(T: Field, enclosure: Uint8Array, roads: readonly Cou
+       if ((p.x - q.x) * (p.x - q.x) + (p.y - q.y) * (p.y - q.y) > reachesCm[from[u]] * reachesCm[from[u]]) dist[u] = Infinity;
+     }
+   }
++  if ((globalThis as any).__L3 !== 0) {
++  // A road's node is land from where the first node beside a road that is settled by way of it is: no land lies on a road alone.
++  const onRoad = new Uint8Array(g.n);
++  for (const { nodes } of roads) for (const u of nodes) onRoad[u] = 1;
++  const beside = new Float64Array(g.n).fill(Infinity);
++  for (let i = settled.length - 1; i >= 0; i -= 1) {
++    const u = settled[i];
++    if (onRoad[u] === 1) dist[u] = Math.max(dist[u], beside[u]);
++    if (by[u] >= 0) beside[by[u]] = Math.min(beside[by[u]], dist[u]);
++  }
++  }
+   return { lattice, T: dist, road, a, from };
+ }
+ 
+diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
+index fe61d54f..47950831 100644
+--- a/plat/packages/layout/src/growth/mainRoads.ts
++++ b/plat/packages/layout/src/growth/mainRoads.ts
+@@ -1834,8 +1834,9 @@ function outsideWall(state: GrowthState, ground: Field, k: number, wall: readonl
+   const row = new Set(held);
+   const nodes = courses.map(() => 0);
+   const farthest = courses.map(() => 0);
++  const { t } = boundary.threshold;
+   field.from.forEach((i, u) => {
+-    if (i < 0 || boundary.set.selected[u] !== 1 || lattice.interior[u] !== 1 || lattice.water[u] !== 0 || row.has(u)) return;
++    if (i < 0 || boundary.set.selected[u] !== 1 || !(field.T[u] <= t) || lattice.interior[u] !== 1 || lattice.water[u] !== 0 || row.has(u)) return;
+     nodes[i] += 1;
+     farthest[i] = Math.max(farthest[i], d2(lattice.points[u], lattice.points[first.get(i) as number]));
+   });

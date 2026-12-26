@@ -1,0 +1,30 @@
+diff --git a/plat/packages/layout/test/growth/s5ab/clusters.test.ts b/plat/packages/layout/test/growth/s5ab/clusters.test.ts
+index f96fb664..621673ac 100644
+--- a/plat/packages/layout/test/growth/s5ab/clusters.test.ts
++++ b/plat/packages/layout/test/growth/s5ab/clusters.test.ts
+@@ -240,11 +240,11 @@ describe('on a round town with four gate roads', () => {
+   });
+ 
+   it('a side lane that leaves its road inside a suburb has its plots 60 m or more beyond that suburb\'s flank', { timeout: 60_000 }, () => {
+-    const wide = [P(WALLED_CM - 5_000, -9_000), P(WALLED_CM + 41_000, -9_000), P(WALLED_CM + 41_000, 9_000), P(WALLED_CM - 5_000, 9_000)];
+-    const [c] = clusters(g, { outline: wide, draw: block([{ kind: KIND.gate, road: 0.1, at: 0.9, turn: 0.25, gap: 0, bend: 0.5, kneeTurn: 0.5 }]) }).clusters;
++    const wide = [P(WALLED_CM - 5_000, -1_900), P(WALLED_CM + 41_000, -1_900), P(WALLED_CM + 41_000, 1_900), P(WALLED_CM - 5_000, 1_900)];
++    const [c] = clusters(g, { outline: wide, draw: block([{ kind: KIND.gate, road: 0.1, at: 0.9, turn: 0.25, gap: 0.3, bend: 0.5, kneeTurn: 0.5 }]) }).clusters;
+     expect([c.kind, c.road]).toEqual(['gate', 'way:0']);
+     expect(apart(c.ring, wide)).toBeGreaterThanOrEqual(6_000 - 1);
+-    expect(apart(c.ring, wide)).toBeLessThan(6_600);
++    expect(apart(c.ring, wide)).toBeLessThan(7_800);
+     // The lane itself comes out through the flank.
+     expect(meetings(segs(c.lanes[0].line), wide).length).toBe(1);
+     // With no suburb there its plots begin at the road.
+@@ -330,8 +330,8 @@ describe('the ground and the lanes', () => {
+ 
+   it('a lane keeps 30 m from every lane given before it, a row\'s or a cluster\'s, and the plots do too', { timeout: 60_000 }, () => {
+     const g = ground();
+-    const wide = [P(WALLED_CM - 5_000, -9_000), P(WALLED_CM + 41_000, -9_000), P(WALLED_CM + 41_000, 9_000), P(WALLED_CM - 5_000, 9_000)];
+-    const rows: Row[] = [{ kind: KIND.gate, road: 0.1, at: 0.9, turn: 0.25, gap: 0 }];
++    const wide = [P(WALLED_CM - 5_000, -1_900), P(WALLED_CM + 41_000, -1_900), P(WALLED_CM + 41_000, 1_900), P(WALLED_CM - 5_000, 1_900)];
++    const rows: Row[] = [{ kind: KIND.gate, road: 0.1, at: 0.9, turn: 0.25, gap: 0.8 }];
+     const [alone] = clusters(g, { outline: wide, draw: block(rows) }).clusters;
+     const bare = alone.lanes[0].line;
+     // A given lane beside its bare part, 25 m or 35 m off it, up to where its plots begin.

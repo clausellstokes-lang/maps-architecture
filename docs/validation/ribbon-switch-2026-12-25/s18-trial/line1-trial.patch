@@ -1,0 +1,107 @@
+diff --git a/plat/packages/layout/src/growth/clusters.ts b/plat/packages/layout/src/growth/clusters.ts
+index ff04b129..a68f8d74 100644
+--- a/plat/packages/layout/src/growth/clusters.ts
++++ b/plat/packages/layout/src/growth/clusters.ts
+@@ -7,7 +7,8 @@
+ //   * HOW MANY: one for so many hectares asked, within a pair of bounds; the block has 24 rows of numbers, tried in order until so
+ //     many stand. Each row has its place in the block whether or not it is used, so one that falls out moves no other's numbers.
+ //   * WHERE: the town's round is cut in six sides from a drawn bearing on, one side in three with nothing; a row walks the roads of
+-//     the others. By a road (`fork`, `road`) or on a side lane near the gate or far out (`gate`, `wedge`).
++//     the others. By a road (`fork`, `road`) or on a side lane near the gate or far out (`gate`, `wedge`). Such a lane is laid
++//     before the suburb has a street that it could join, so it does not run through one: it leaves its road at the nearest place where none is in its way.
+ //   * ITS SHAPE hangs on the row's numbers alone (`clusterPlan`): one plot deep, on one side of its road or lane or on both, each side in
+ //     two parts of different depth, the shorter side with a place of its own, the lane bent twice; a large one on a road has two
+ //     short lanes out of its middle. The ring is exact, by the kernel's union, and no lattice's.
+@@ -56,6 +57,9 @@ const ROAD_LEFT_CM = 6_000;
+ const LEAVES_DEG = [60, 120] as const;
+ const KNEE_DEG = 20;
+ const BEND_DEG = 25;
++/** A lane's bare part lies in the suburbs for at most this in all (cm); one that would for more has no place there. */
++const THROUGH_CM = 2_000;
++const THROUGH = 'through a suburb';
+ /** The longest lane whose plots begin off its road (cm), and how far its suburb's flank is looked for. */
+ const LANE_CM = 65_000;
+ const FLANK_CM = 50_000;
+@@ -286,6 +290,26 @@ function nearer(a: readonly XY[], aClosed: boolean, b: readonly XY[], bClosed: b
+   return false;
+ }
+ 
++/** How much of the open line `line` lies inside the ring `ring` (cm). */
++function lengthWithin(line: readonly XY[], ring: readonly XY[]): number {
++  let sum = 0;
++  for (let i = 1; i < line.length; i += 1) {
++    const [a, b] = [line[i - 1], line[i]];
++    const cuts = [0, 1];
++    ring.forEach((p, j) => {
++      const x = crossParams(a, b, p, ring[j + 1 === ring.length ? 0 : j + 1]);
++      if (x !== null) cuts.push(x.t);
++    });
++    cuts.sort((x, y) => x - y);
++    const l = length(a, b);
++    for (let j = 1; j < cuts.length; j += 1) {
++      const mid = (cuts[j - 1] + cuts[j]) * 0.5;
++      if (insideRing(ring, { x: a.x + mid * (b.x - a.x), y: a.y + mid * (b.y - a.y) })) sum += (cuts[j] - cuts[j - 1]) * l;
++    }
++  }
++  return sum;
++}
++
+ /** Does the region of the ring `ring` come nearer than `cm` to the line `b`, or to the region of the ring `b`? */
+ function regionNearer(ring: readonly XY[], b: readonly XY[], bClosed: boolean, cm: number): boolean {
+   return insideRing(ring, b[0], true) || (bClosed && insideRing(b, ring[0], true)) || nearer(ring, true, b, bClosed, cm);
+@@ -486,11 +510,11 @@ function onRoad(plan: ClusterPlan, road: RoadOut): Place | string {
+   return { atCm, core, strips: [...own, ...arms], landCm2: landOfStrips(own) + armLand, lanes, bare: null };
+ }
+ 
+-/** A cluster on a side lane of its own, on the side of the road its numbers say (`flip`: the other), or why it has no place there. */
+-function onLane(plan: ClusterPlan, road: RoadOut, outline: readonly XY[], flip: boolean): Place | string {
+-  if (plan.atCm > road.endCm) return 'past the road';
+-  const p = road.arc.at(plan.atCm);
+-  const dir = turned(road.arc.along(plan.atCm), (flip ? -1 : 1) * plan.lane.side * plan.lane.deg);
++/** A cluster on a side lane of its own that leaves its road at `atCm`, on the side its numbers say (`flip`: the other), or why it has no place there. */
++function onLane(plan: ClusterPlan, road: RoadOut, outline: readonly XY[], flip: boolean, atCm: number): Place | string {
++  if (atCm > road.endCm) return 'past the road';
++  const p = road.arc.at(atCm);
++  const dir = turned(road.arc.along(atCm), (flip ? -1 : 1) * plan.lane.side * plan.lane.deg);
+   // Through a suburb its plots begin beyond that suburb's flank, read along the lane's first direction.
+   let flank = 0;
+   for (let v = 500; v <= FLANK_CM; v += 500) if (insideRing(outline, plus(p, dir, v), true)) flank = v;
+@@ -503,9 +527,10 @@ function onLane(plan: ClusterPlan, road: RoadOut, outline: readonly XY[], flip:
+   const start = begin === 0 ? p : plus(knee, then, begin * (1 - plan.lane.kneeAt));
+   const middle = plus(start, then, long * 0.5);
+   const end = plus(middle, turned(then, plan.lane.bendDeg), long * 0.5);
++  if (begin > 0 && lengthWithin([p, knee, start], outline) > THROUGH_CM) return THROUGH;
+   const core = arcOf([start, middle, end]);
+   const strips = stripsOf(plan, core, OVER_LANE_CM);
+-  return { atCm: plan.atCm, core, strips, landCm2: landOfStrips(strips), lanes: [begin === 0 ? [p, middle, end] : [p, knee, middle, end]], bare: begin === 0 ? null : [p, knee, start] };
++  return { atCm, core, strips, landCm2: landOfStrips(strips), lanes: [begin === 0 ? [p, middle, end] : [p, knee, middle, end]], bare: begin === 0 ? null : [p, knee, start] };
+ }
+ 
+ /** The loose clusters of a stage (see the header). */
+@@ -608,11 +633,21 @@ export function looseClusters(input: ClustersInput): ClustersReport {
+     for (const r of open) sum += r.weight;
+     let passed = 0;
+     const road = open.find((r) => (passed += r.weight) > u[1] * sum) ?? open[open.length - 1];
+-    let got = laid(row, plan, road, lane ? onLane(plan, road, outline, false) : onRoad(plan, road));
+-    // A lane that finds no place on its side of the road is tried on the other with the same numbers.
+-    if (lane && typeof got === 'string') {
+-      const other = laid(row, plan, road, onLane(plan, road, outline, true));
+-      if (typeof other !== 'string') got = other;
++    // A lane that finds no place on its side of the road is tried on the other with the same numbers. Where a suburb was in its way on
++    // either side, the same is asked at the places before and beyond on its road, the nearest first, whatever bars it at those.
++    let got: Cluster | string = '';
++    let through = false;
++    for (let step = 0; typeof got === 'string' && (step === 0 || (through && step * STEP_CM < ROAD_END_CM)); step += 1) {
++      for (const [by, flip] of !lane ? [[0, false]] as const : step === 0 ? [[0, false], [0, true]] as const : [[step, false], [step, true], [-step, false], [-step, true]] as const) {
++        const atCm = plan.atCm + by * STEP_CM;
++        if (step > 0 && (atCm < AT_CM.gate[0] || atCm > road.endCm)) continue;
++        const place = lane ? onLane(plan, road, outline, flip, atCm) : onRoad(plan, road);
++        through ||= place === THROUGH;
++        const next = laid(row, plan, road, place);
++        // A row that finds no place falls with its first reason.
++        if (typeof next !== 'string' || got === '') got = next;
++        if (typeof next !== 'string') break;
++      }
+     }
+     if (typeof got === 'string') fell.push({ row, kind, why: got });
+     else list.push(got);

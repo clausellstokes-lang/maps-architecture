@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """The WATCH SEAT's whole job (J714): read the live children's backup branches and say QUIET or ALERT.
 
-usage: watch_children.py [--table FILE] [--repo DIR] [--now EPOCH] [--no-fetch]
+usage: watch_children.py [--branch NAME] [--table FILE] [--repo DIR] [--now EPOCH] [--no-fetch]
 
-The managing seat keeps workflows/lane-prompts/session-seats/children/live.json on the design branch:
+The managing seat keeps workflows/lane-prompts/session-seats/children/live.json on its own working line (--branch):
   {"parent": "session_…", "design_branch": "claude/…", "silent_minutes": 90, "terminal_minutes": 45,
    "children": [{"letter": "CW", "session": "session_…", "branch": "wip/child-a06s8e", "created": "2026-11-09T20:40:04Z",
                  "lanes": ["build/M0-a-06-fix-s8", "check/M0-a-06-close-s8"]}]}
@@ -50,8 +50,8 @@ def same_lane(line_lane, listed):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--repo', default='/home/user/maps-architecture')
-    ap.add_argument('--table', default='', help='a local table file (default: the design branch\'s copy, read from origin)')
-    ap.add_argument('--design', default='claude/great-galileo-b4mzbq')
+    ap.add_argument('--table', default='', help='a local table file (default: the copy on --branch, read from origin)')
+    ap.add_argument('--branch', '--design', dest='design', default='claude/youthful-rubin-nvkvm0', help='the managing seat\'s working line, where the table is kept')
     ap.add_argument('--now', type=int, default=0)
     ap.add_argument('--no-fetch', action='store_true')
     a = ap.parse_args()

@@ -1,0 +1,70 @@
+// Trial pins of M0-c-04 S18 LINE 3: no land on a road alone; no reach to the map's edge.
+import { describe, expect, it } from 'vitest';
+import { ribbonField, stageBoundary, type StageBoundary } from '../../../src/growth/boundary.js';
+import { reachToEdge } from '../../../src/growth/mainRoads.js';
+import type { Field } from '../../../src/index.js';
+import { crossRoads, ground, WALLED_CM, type Ground } from './made.js';
+const HA = 100_000_000;
+const fieldOf = (g: Ground, a: number, reach?: readonly number[]): ReturnType<typeof ribbonField> => {
+  const T: Field = { lattice: g.lattice, T: new Float64Array(g.lattice.points.length), road: new Uint8Array(g.lattice.graph.targets.length), a: 1.3 };
+  return ribbonField(T, g.town, crossRoads(g.lattice).map((nodes) => ({ nodes })), a, reach?.map(() => 1), reach);
+};
+const land = (g: Ground, f: Field, ha: number): StageBoundary => {
+  const town = g.town.reduce((s, x, u) => s + (x === 1 && g.lattice.interior[u] === 1 ? 1 : 0), 0) * g.lattice.cellAreaCm2;
+  return stageBoundary(f, 2, { stagesHa: [town / HA, ha] }, { enclosure: g.town, spanReachCm: 15_000 });
+};
+const by = (g: Ground, u: number): number[] => [0, 1, 2, 3, 4, 5].map((d) => g.lattice.adjacency[6 * u + d]).filter((v) => v !== -1);
+const single = (g: Ground, b: StageBoundary): number[] => [...b.set.selected.keys()].filter((u) => b.set.selected[u] === 1 && g.town[u] === 0 && on.has(u) && !by(g, u).some((v) => !on.has(v) && b.set.selected[v] === 1));
+const g = ground();
+const roads = crossRoads(g.lattice);
+const on = new Set(roads.flat());
+describe('no land on a road alone', () => {
+  it('a road costing a twelfth: every road node taken has a taken node beside the road, and the land is as asked', () => {
+    for (const ha of [6, 20, 60, 90]) {
+      const b = land(g, fieldOf(g, 12), ha);
+      expect(single(g, b)).toEqual([]);
+      expect(Math.abs(b.addedCm2 - ha * HA)).toBeLessThanOrEqual(2 * g.lattice.cellAreaCm2);
+      const last = roads.map((r) => r.filter((u) => b.set.selected[u] === 1 && g.town[u] === 0).at(-1) as number);
+      for (const u of last) expect(by(g, u).some((v) => !on.has(v) && b.set.selected[v] === 1)).toBe(true);
+    }
+  });
+  it('a node past its road\'s reach stays shut, on the road too', () => {
+    const f = fieldOf(g, 12, [60_000, 60_000, 60_000, 60_000]);
+    for (const r of roads) { const out = r.filter((u) => g.town[u] === 0); const p = g.lattice.points; for (const u of out) if (Math.hypot(p[u].x - p[out[0]].x, p[u].y - p[out[0]].y) > 60_000) expect(f.T[u]).toBe(Infinity); }
+  });
+  it('a bridge of single nodes that leads to broad land stays with it', () => {
+    const r = ground({ fromCm: WALLED_CM + 10_000, wideCm: 9_000, deckY: 0 });
+    const b = land(r, fieldOf(r, 12), 90);
+    const X = r.lattice.points;
+    const far = [...b.set.selected.keys()].filter((u) => b.set.selected[u] === 1 && X[u].x > r.beyondCm && Math.abs(X[u].y) < 60_000);
+    expect(far.length).toBeGreaterThan(20);
+    const deck = crossRoads(r.lattice)[0].filter((u) => X[u].x > WALLED_CM + 10_000 && X[u].x < r.beyondCm);
+    expect(deck.length).toBeGreaterThan(1);
+    expect(deck.every((u) => b.set.selected[u] === 1)).toBe(true);
+  });
+  it('a road with nothing but steep, shut ground beside it takes no land', () => {
+    const wall = new Uint8Array(g.lattice.points.length);
+    const X = g.lattice.points;
+    X.forEach((p, u) => { if (p.x > WALLED_CM - 3_000 && Math.abs(p.y) < 12_000 && !on.has(u)) wall[u] = 1; });
+    const weights = g.lattice.graph.weights.slice();
+    for (let u = 0; u < g.lattice.graph.n; u += 1) for (let e = g.lattice.graph.offsets[u]; e < g.lattice.graph.offsets[u + 1]; e += 1) if (wall[u] === 1 || wall[g.lattice.graph.targets[e]] === 1) weights[e] = Infinity;
+    const shut: Ground = { ...g, lattice: { ...g.lattice, graph: { ...g.lattice.graph, weights } } };
+    const f = fieldOf(shut, 12);
+    const near = roads[0].filter((u) => g.town[u] === 0 && X[u].x < WALLED_CM + 40_000);
+    const b = land(shut, f, 20);
+    expect(near.some((u) => b.set.selected[u] === 1)).toBe(false);
+  });
+});
+describe('the reach stops before the map\'s edge', () => {
+  const f = { minX: -200_000, maxX: 200_000, minY: -200_000, maxY: 200_000 } as never;
+  const at = (pts: [number, number][], rim: number): number => reachToEdge({ points: pts.map(([x, y]) => ({ x, y })) as never, rim: Uint8Array.from(pts, (_, i) => (i === pts.length - 1 ? rim : 0)), frame: f }, 0, pts.map((_, i) => i));
+  it('straight from the first node to the frame less 100 m, however the way bends', () => {
+    expect(at([[90_000, 0], [140_000, 0], [198_000, 0]], 1)).toBe(100_000);
+    expect(at([[90_000, 0], [140_000, 60_000], [198_000, 0]], 1)).toBe(100_000);
+    expect(at([[90_000, 0], [195_000, 0]], 0)).toBe(100_000);
+  });
+  it('a course that ends short of the edge has no bound; one that leaves the town at the edge none left', () => {
+    expect(at([[90_000, 0], [150_000, 0]], 0)).toBe(Infinity);
+    expect(at([[195_000, 0], [199_000, 0]], 1)).toBe(0);
+  });
+});
