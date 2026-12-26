@@ -1,0 +1,13 @@
+  refused A42-0 S5 E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the late
+  refused A76-0 S3 E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the late
+  refused A91-0 S5 E_INVARIANT band: the trace departs from its boundary by more than 4000 cm on 1 side(s), first from 71269,67805 (§4.2 S3 (9); C
+form today towns 55 two walls 29 | m of main road at a wall's foot 9491 | off a gate [('Cc15-0', 67), ('Cc15-0', 150), ('Cs9-0', 57)]
+  pieces 29 least wide ha 85.1 breaking 7 ha or a gate each [('Cs6-0', 4.9, 0.0, 2, 2), ('Cs9-0', 4.4, 0.0, 2, 2)]
+form new towns 0 two walls 0 | m of main road at a wall's foot 0 | off a gate []
+  pieces 0 least wide ha None breaking 7 ha or a gate each []
+  shared 0 [] 
+  fallbacks [] 
+  waists [] 
+  two walls at a bounding river: (town, plaza to bank m where town between was drawn, least gap m) [] 
+  loose tips m [] 
+  later wall gates short [] of 0

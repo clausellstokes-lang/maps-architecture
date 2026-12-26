@@ -861,7 +861,8 @@
    "again": "only the closing check of M0-c-04 S16 (fable, no further round) is left, at work since 03:05Z; then it hands back and stops (S23 is built by HS)",
    "class": 1,
    "plain": "later walls that share a line with the older wall; the land that is lost there grows back",
-   "launch": "tools/session/seat/gy-create.json"
+   "launch": "tools/session/seat/gy-create.json",
+   "state": "done: S16 checked (FAIL on one source line, bound as M0-c-04 S25 with HS), handed back 06:21Z, pinned wip/child-c04s16-check-done"
   },
   {
    "letter": "GT",
@@ -1217,13 +1218,13 @@
    "session": "session_01FE9mEwUFi1DhE5zqKdteTj",
    "branch": "wip/child-c04s23",
    "created": "2026-12-26T05:19Z",
-   "round": "M0-c-04 S23 (walls that come close share one line; ground outside the last wall that no road reaches)",
+   "round": "M0-c-04 S23, five lines, builds since 05:41Z; then S25 (two lines of S16's check) on its landed tree, one closing check over both",
    "lanes": [
     "build/M0-c-04-fix-s23",
     "check/M0-c-04-close-s23"
    ],
    "base": "eb6b5101b (wip/wall-joined-3, with S20)",
-   "ids": "NEXT 25; L-2080, C-1200 on",
+   "ids": "NEXT 26; L-2080, C-1200 on",
    "again": "M0-c-04 S23, five lines, STEP 0 confirmed 05:41Z (40df5876c on its branch), building; ground outside that no road reaches: none over 0.1 ha left; NEXT 25",
    "class": 1,
    "plain": "two walls that come close become one line; no houses where no road goes",

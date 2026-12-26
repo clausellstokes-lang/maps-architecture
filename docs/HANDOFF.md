@@ -10,7 +10,6 @@
 |---|---|---|---|
 | GP | session_01FE9mEupstSaMprqQKWx4hV | `wip/child-b03s13` | M0-s-02 S2 PASS (30a9fa043); M0-b-03 S13 (the block cutter's switch) builds, next 17 |
 | GN | session_01FE9mEugQPch9fpHJGDnKXU | `wip/child-a05s21` | M0-a-05 S21 LANDED (the 136th); builds M0-a-05 S22 (entry 240, five lines) on wip/child-a05s21-leg1 @ 247536de2; fable; NEXT 27; ids L-1243, C-0712 on |
-| GY | session_01FE9mEueDS64f2gmUQ9eri4 | `wip/child-river-walls` | M0-c-04 S16 (walls that come close share one line), its closing check |
 | GX | session_01FE9mEwfh3cGEy9BCizq1kV | `wip/child-e04s9` | M0-e-04 S9 (quarters outside) and S10 (quarters inside: the floor's merge gets its bound), one closing check over both, on bd8386643 |
 | HD | session_01FE9mEuJaV6yPFQBKgALYAv | `wip/child-c02s18` | M0-c-02 S18 (Q365: a wall crosses a river by the short way; with Q333, Q334, Q337): trial, text, build, closing check, next 19 |
 | HE | session_01FE9mEwpXMNsvKC6xBwG2ff | `wip/child-c04s20` | M0-c-04 S20, the joining round (five lines): its own fresh reader and binding, build, closing check (fable, NEXT 22) |
@@ -25,7 +24,7 @@
 | HQ | session_01FE9mEx5dSjvQGh7geaR8Nz | `wip/child-fault-sheet` | the fault sheet and the lookers, 300 towns on wip/j3-ahead |
 | HR | session_01FE9mEwUuuEuCSRMtoJA3Qj | `wip/child-a05s24` | the text of M0-a-05 S24 on GN's S22 |
 | HT | session_01FE9mEtneuPTVMrSPULWAt5 | `wip/child-b03s14` | M0-b-03 S14 (no block longer than 160 m, pieces no cut takes, blocks without a street), trial first on wip/whole-ahead |
-| HS | session_01FE9mEwUFi1DhE5zqKdteTj | `wip/child-c04s23` | M0-c-04 S23 (walls that come close share one line; ground outside the last wall that no road reaches) |
+| HS | session_01FE9mEwUFi1DhE5zqKdteTj | `wip/child-c04s23` | M0-c-04 S23, five lines, builds since 05:41Z; then S25 (two lines of S16's check) on its landed tree, one closing check over both |
 | HU | session_01FE9mEtRFJJBnJwNrxD4MdJ | `wip/child-a09s23` | M0-a-09 S23 with M0-a-08 S9 (the kernel's joining of shapes, its last round): draft, second reader, then built when the seat sends BOUND |
 | HV | session_01FE9mEsYGCJhRiZJ9o8yPx6 | `wip/child-c04s8` | first M0-c-03 S12 (main roads along the map's edge, the half in backbone/stage.ts; built now on 73647546b; NEXT 16), then M0-c-04 S8 (the half in growth/mainRoads.ts, Q302, Q375, Q381, Q384, Q394, Q399, Q402, Q403, Q135), built when the seat sends BOUND with the tree that holds S17, S23 and S12 |
 | HW | session_01FE9mEtqvs6aWNtmitdjsBL | `wip/child-c03s13` | M0-c-03 S13 (the main road at its gate, its bridge and the square: Q397, Q404): trial, text, second reader, then built when the seat sends BOUND |

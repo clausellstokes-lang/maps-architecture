@@ -6,9 +6,9 @@ PASS, or one whose check asked for a missing test alone that has been laid, gets
 consolidation rounds; rounds older than that form have <ID>.md. TOTAL = done + bound and not done + what is still to bind (TO_BIND below: kept by hand, each with its reason)."""
 import json, re, subprocess, sys
 R = '/home/user/maps-architecture'
-TO_BIND = {'M0-b-03 S14': 'the longest blocks', 'M0-e-04 S10': 'quarters inside', 'M0-c-03 S12': "first main roads along the map's edge", 'M0-c-03 S13': 'main roads at gates, bridges, the square', 'M0-e-02 S7': "the river's line", 'M0-c-01 S25': 'steep ground', 'M0-c-05 S12': 'faces no street divides', 'M0-c-01 S21': 'square, bridges, gates', 'M0-c-02 S20': "the wall's own line", 'M0-c-05 S11': 'side streets', 'M0-e-03 S6': 'rivers', 'M0-e-04 S9': 'quarters outside', 'M0-c-04 S17': 'main roads side by side',
+TO_BIND = {'M0-b-03 S14': 'the longest blocks', 'M0-e-04 S10': 'quarters inside', 'M0-c-03 S12': "first main roads along the map's edge", 'M0-c-03 S13': 'main roads at gates, bridges, the square', 'M0-e-02 S7': "the river's line", 'M0-c-01 S25': 'steep ground', 'M0-c-04 S25': "the shared line's second pass", 'M0-c-05 S12': 'faces no street divides', 'M0-c-01 S21': 'square, bridges, gates', 'M0-c-02 S20': "the wall's own line", 'M0-c-05 S11': 'side streets', 'M0-e-03 S6': 'rivers', 'M0-e-04 S9': 'quarters outside', 'M0-c-04 S17': 'main roads side by side',
            'M0-a-07 S6': 'kernel, Q311 Q348', 'M0-a-05 S24': 'last refused lines', 'M0-a-09 S23': 'joining of shapes', 'M0-a-08 S9': 'with it', 'M0-c-04 S8': 'contracts', 'M0-x-04 S5': 'stored references', 'M0-e-06 last': 'end of the phase', 'M0-f-03b S4': 'end of the phase',
-           'batch 4': 'small edits', 'batch 5': 'small edits', 'named towns 1': 'recorded towns', 'named towns 2': 'recorded towns', 's5-speed-2': 'five rows of speed', 'end-of-phase batch': 'tools and records'}
+           'batch 4': 'small edits', 'batch 5': 'small edits', 'named towns 2': 'recorded towns', 's5-speed-2': 'five rows of speed', 'end-of-phase batch': 'tools and records'}
 # Rounds of the first flows and one consolidation round, done long ago, whose check stands in <ID>.md or in the round's notes.
 OLD = {('M0-c-06', 's0'), ('M0-c-07', 's0'), ('M0-f-02b', 's0'), ('M0-f-03b', 's0'), ('M0-k-07', 's0'), ('M0-t-00', 's0'), ('M0-x-04', 'c1')}
 def g(*a):
@@ -32,7 +32,7 @@ for (i, n) in rounds:
         t = g('show', f'{r}:plat/docs/build/checks/{f}')[:6000]
         if re.search(r'verdict[^A-Za-z]{0,12}(?:is\s+)?\**PASS', t, re.I): done[(i, n)] = (r, f); break
 # Batches of small edits have no entry in specs.json: counted by hand once they have landed.
-BATCHES = {'batch 3': '7ccbfacd9'}
+BATCHES = {'batch 3': '7ccbfacd9', 'named towns 1': '7e56dc1b9'}
 open_ = sorted(k for k in rounds if k not in done)
 name = lambda k: f'{k[0]} {k[1].upper()}'
 bound = [k for k in open_]; tb = [k for k in TO_BIND if k not in {name(x) for x in rounds}]

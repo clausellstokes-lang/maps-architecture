@@ -1,0 +1,105 @@
+
+## flat, the town at its river: 30 towns
+
+### today 30
+refused: [('A42', "S5 E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085"), ('A76', "S3 E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085"), ('A91', 'S5 E_INVARIANT band: the trace departs from its boundary by more than 4000 cm on 1 side(s), first from 71269,67805 (§4.2 S3 (9); C-0232)')]
+walls 42 | meet or cross water: 41 | water gates 84 widths [12, 12, 12, 12.1, 12.1, 12.1, 12.1, 12.1, 12.1, 12.1, 12.1, 18, 18, 18, 18, 18, 18.1, 18.1, 18.1, 18.1, 18.1, 18.1, 18.1, 25.1, 25.1, 25.1, 25.1, 25.1, 25.1, 25.1, 25.1, 25.1, 30, 30, 30.1, 30.1, 30.1, 30.1, 30.1, 30.1, 30.2, 30.2, 30.2, 30.2, 30.2, 30.2, 30.2, 30.2, 30.2, 37.4, 45.2, 45.2, 45.2, 45.2, 45.3, 49.9, 54.9, 60, 60, 60.3, 60.3, 60.3, 60.3, 60.3, 60.3, 60.3, 60.5, 61.7, 63.4, 78.4, 80.4, 80.4, 80.4, 83.2, 110.2, 110.5, 110.6, 111.9, 132.5, 133.1, 137.4, 198.4, 412.8, 548.7]
+land laid over asked, least/middle/most: (1.0, 1.0, 1.0) capped 0 | area over asked (0.96, 1.02, 1.09)
+gates: roads 291 asked 280 | walls with fewer than asked [] | more []
+within 120 m of the river, per wall: (0, 1.0, 4) | outward over 10: 4 | over 30: 2
+corners over 60: 7 on 3 walls | streets through a wall off a gate: 8 in 2 walls
+no way out: {'no_source': 0, 'inner': 0, 'outer': 0, 'invalid': 0, 'twin': 0} short 0 | S4 parts unserved 50 [('A1', ['gate:0/in', 'gate:1/in', 'gate:2/in', 'gate:4/in', 'gate:5/in', 'gate:6/in']), ('A11', ['gate:2/in']), ('A114', ['gate:3/in']), ('A13', ['gate:1/in']), ('A13b', ['gate:3/in']), ('A16', ['gate:3/in', 'gate:5/in']), ('A1b', ['gate:1/in', 'gate:2/in', 'gate:3/in', 'gate:4/in', 'gate:5/in', 'gate:7/out']), ('A23', ['gate:0/in', 'gate:3/in', 'gate:7/in'])]
+walls off their course: []
+length over width: (1.05, 1.3, 2.12) | ms S3 (3120, 6177.0, 29209) S5 (0, 7401.0, 23099) all (10226, 21481.5, 38147)
+far bank (towns whose river bounds in the new form): share (0.0, 0.36, 0.97) ha (0.1, 10.9, 29.2) | no land there 1 | from the bridge, middle None
+
+### new 30
+refused: none
+walls 45 | meet or cross water: 16 | water gates 31 widths [12, 12, 12, 12.1, 12.1, 12.1, 12.1, 12.1, 12.1, 12.1, 12.1, 18, 18.1, 18.1, 18.1, 25.1, 25.1, 25.1, 25.1, 25.1, 30.1, 30.2, 30.2, 54.9, 60, 60.3, 61.7, 63.4, 110.2, 132.5, 548.7]
+land laid over asked, least/middle/most: (1.0, 1.0, 1.0) capped 0 | area over asked (0.91, 1.0, 1.09)
+gates: roads 278 asked 290 | walls with fewer than asked [('A114', 2, 6, 7), ('A20', 2, 6, 7), ('A25', 2, 5, 7), ('A31', 2, 6, 7), ('A34', 2, 6, 7), ('A42', 2, 6, 7), ('A84', 1, 4, 5), ('A84', 2, 6, 7), ('A9', 2, 7, 8), ('A91', 2, 6, 7), ('A96', 2, 6, 7)] | more []
+within 120 m of the river, per wall: (0, 1, 4) | outward over 10: 11 | over 30: 2
+corners over 60: 9 on 5 walls | streets through a wall off a gate: 12 in 3 walls
+no way out: {'no_source': 0, 'inner': 0, 'outer': 0, 'invalid': 0, 'twin': 0} short 0 | S4 parts unserved 26 [('A1', ['gate:0/in', 'gate:1/in', 'gate:2/in', 'gate:4/in', 'gate:5/in', 'gate:6/in']), ('A13', ['gate:1/in']), ('A13b', ['gate:3/in']), ('A1b', ['gate:1/in', 'gate:2/in', 'gate:3/in', 'gate:4/in', 'gate:5/in']), ('A29', ['gate:7/in']), ('A59', ['gate:0/in']), ('A62', ['gate:0/in', 'gate:6/in']), ('A95', ['gate:1/in', 'gate:2/in', 'gate:3/in', 'gate:5/in', 'gate:6/in'])]
+walls off their course: []
+length over width: (1.05, 1.43, 2.22) | ms S3 (3033, 6028.5, 12137) S5 (1548, 5241.5, 14007) all (9076, 15205.0, 32916)
+towns with a bounding river 19 of 30 | widths (18, 45, 110.3)
+a bridge gate 19 | its road over the river 19 | none: []
+walls of those that meet or cross water []
+last wall from the bank: least (15, 15, 17) middle (24.8, 32.4, 38.7)
+first of two: least (15, 15, 15.4) middle (28.4, 35.4, 38.2)
+two walls at the river, least apart (0, 0.0, 162.1) middle (0, 3.75, 260.9) under 23 m: [('A114', 0), ('A20', 0), ('A25', 0), ('A31', 0), ('A34', 0), ('A42', 0), ('A84', 0), ('A91', 0), ('A96', 0)]
+gates of S3 dropped [('A84', 1)] | river gates a wall (0, 1, 2)
+far bank (towns whose river bounds in the new form): share (0.09, 0.26, 0.67) ha (3.2, 10, 30.4) | no land there 0 | from the bridge, middle (97.9, 185.4, 1639.5)
+
+length over width, new over today, last wall: (0.89, 1.3, 1.99) medians 1.116 1.6404999999999998
+
+## relief-60, the town at its river: 10 towns
+
+### today 10
+refused: none
+walls 15 | meet or cross water: 15 | water gates 34 widths [12, 12.1, 12.1, 12.1, 18.1, 18.1, 25, 25, 25.1, 25.1, 25.1, 25.2, 29.5, 30, 30.2, 30.8, 34.7, 45, 45.3, 46.2, 49.1, 60, 60.1, 60.3, 60.3, 80.4, 83.5, 92.1, 110.1, 126.8, 149.2, 152.3, 170.1, 170.9]
+land laid over asked, least/middle/most: (1.0, 1.0, 1.0) capped 0 | area over asked (0.99, 1.04, 1.24)
+gates: roads 106 asked 106 | walls with fewer than asked [] | more []
+within 120 m of the river, per wall: (0, 1, 3) | outward over 10: 7 | over 30: 5
+corners over 60: 2 on 2 walls | streets through a wall off a gate: 4 in 1 walls
+no way out: {'no_source': 0, 'inner': 0, 'outer': 0, 'invalid': 0, 'twin': 0} short 0 | S4 parts unserved 15 [('H1', ['gate:1/in', 'gate:5/in']), ('H11', ['gate:4/in']), ('H12', ['gate:0/in', 'gate:2/in']), ('H13', ['gate:2/in', 'gate:5/in']), ('H15', ['gate:4/in']), ('H16', ['gate:0/in', 'gate:4/in', 'gate:6/in']), ('H17', ['gate:2/in']), ('H20', ['gate:0/in', 'gate:3/in'])]
+walls off their course: [('H12', 1, 'over water'), ('H17', 2, 'the street of gate 7 (way:4) does not cross the line at its own gate')]
+length over width: (1.01, 1.2, 1.64) | ms S3 (4009, 5197.5, 6619) S5 (3899, 6928.0, 13265) all (12343, 16646.0, 25530)
+far bank (towns whose river bounds in the new form): share (0.21, 0.52, 0.7) ha (6.4, 15.5, 20.9) | no land there 0 | from the bridge, middle None
+
+### new 10
+refused: none
+walls 15 | meet or cross water: 3 | water gates 6 widths [12, 12.1, 12.1, 12.1, 18.1, 18.1]
+land laid over asked, least/middle/most: (1.0, 1.0, 1.0) capped 0 | area over asked (0.95, 0.99, 1.04)
+gates: roads 91 asked 95 | walls with fewer than asked [('H1', 2, 6, 7), ('H11', 1, 6, 7), ('H12', 2, 6, 7), ('H15', 2, 6, 7)] | more []
+within 120 m of the river, per wall: (0, 1, 2) | outward over 10: 3 | over 30: 0
+corners over 60: 6 on 5 walls | streets through a wall off a gate: 4 in 1 walls
+no way out: {'no_source': 0, 'inner': 0, 'outer': 0, 'invalid': 0, 'twin': 0} short 0 | S4 parts unserved 3 [('H13', ['gate:2/in', 'gate:5/in']), ('H9', ['gate:1/in'])]
+walls off their course: []
+length over width: (1.05, 1.5, 2.07) | ms S3 (3463, 6696.5, 14686) S5 (2652, 4806.0, 13636) all (12298, 16470.0, 34780)
+towns with a bounding river 8 of 10 | widths (25, 52.55, 110)
+a bridge gate 8 | its road over the river 8 | none: []
+walls of those that meet or cross water []
+last wall from the bank: least (15, 15.0, 20.2) middle (26.1, 38.55, 40.1)
+first of two: least (15, 15, 15.2) middle (25.8, 37.2, 40.5)
+two walls at the river, least apart (0, 0.0, 151.1) middle (0, 55.3, 170.2) under 23 m: [('H1', 0), ('H12', 0), ('H15', 0)]
+gates of S3 dropped [('H11', 1)] | river gates a wall (0, 1.0, 2)
+far bank (towns whose river bounds in the new form): share (0.07, 0.22, 0.34) ha (3.2, 8.15, 15.2) | no land there 0 | from the bridge, middle (136.7, 199.45, 368.2)
+
+length over width, new over today, last wall: (1.0, 1.36, 1.77) medians 1.053 1.4565
+
+## towns whose wall crosses water today: 15 towns
+
+### today 15
+refused: none
+walls 26 | meet or cross water: 22 | water gates 52 widths [10, 10.1, 10.1, 10.1, 20.4, 20.5, 21.1, 21.6, 21.7, 21.8, 21.8, 22, 22.2, 22.6, 23.4, 24.5, 25.9, 26.4, 26.8, 27.7, 28.2, 29.3, 30.7, 31.1, 34.2, 34.4, 34.6, 34.9, 36.1, 40.5, 42.9, 43.2, 43.3, 43.3, 43.4, 43.5, 43.8, 44.3, 44.3, 45.2, 46.2, 46.3, 46.3, 48.4, 50.7, 65.7, 67.4, 75.5, 81.1, 95.7, 140.5, 179.6]
+land laid over asked, least/middle/most: (1.0, 1.0, 1.08) capped 0 | area over asked (0.96, 1.02, 1.29)
+gates: roads 153 asked 153 | walls with fewer than asked [] | more []
+within 120 m of the river, per wall: (0, 1.0, 5) | outward over 10: 2 | over 30: 1
+corners over 60: 9 on 6 walls | streets through a wall off a gate: 24 in 4 walls
+no way out: {'no_source': 0, 'inner': 0, 'outer': 0, 'invalid': 0, 'twin': 0} short 0 | S4 parts unserved 14 [('C413', ['gate:1/out', 'gate:4/in']), ('Cc42', ['gate:6/in']), ('Cc47', ['gate:1/in', 'gate:3/in', 'gate:4/in']), ('Cc84', ['gate:2/in']), ('Cr173', ['gate:3/in']), ('Cr38', ['gate:1/in', 'gate:3/in', 'gate:5/in']), ('Cr95', ['gate:1/out', 'gate:5/in', 'gate:7/in'])]
+walls off their course: []
+length over width: (1.02, 1.4, 2.1) | ms S3 (443, 3957, 8141) S5 (454, 9903, 19856) all (1221, 21850, 29587)
+far bank (towns whose river bounds in the new form): share (0.13, 0.2, 0.75) ha (10.7, 22, 82) | no land there 0 | from the bridge, middle None
+
+### new 15
+refused: none
+walls 26 | meet or cross water: 5 | water gates 10 widths [10, 10.1, 10.1, 10.1, 28.2, 43.2, 43.3, 44.3, 46.2, 48.4]
+land laid over asked, least/middle/most: (1.0, 1.0, 1.08) capped 0 | area over asked (0.97, 0.99, 1.29)
+gates: roads 131 asked 139 | walls with fewer than asked [('C20', 2, 6, 7), ('C413', 2, 6, 7), ('Cc15', 2, 6, 7), ('Cc20', 1, 3, 4), ('Cc20', 2, 6, 7), ('Cc330', 2, 6, 7), ('Cc84', 2, 6, 7), ('Cr197', 2, 6, 7)] | more []
+within 120 m of the river, per wall: (0, 1.0, 2) | outward over 10: 5 | over 30: 1
+corners over 60: 6 on 4 walls | streets through a wall off a gate: 16 in 3 walls
+no way out: {'no_source': 0, 'inner': 0, 'outer': 0, 'invalid': 0, 'twin': 0} short 0 | S4 parts unserved 6 [('Cc47', ['gate:1/in', 'gate:3/in', 'gate:4/in']), ('Cr38', ['gate:1/in', 'gate:3/in', 'gate:5/in'])]
+walls off their course: []
+length over width: (1.04, 1.31, 2.13) | ms S3 (387, 6859, 20172) S5 (655, 10634, 15119) all (1342, 20641, 33352)
+towns with a bounding river 11 of 15 | widths (21.2, 34.9, 46.3)
+a bridge gate 11 | its road over the river 11 | none: []
+walls of those that meet or cross water []
+last wall from the bank: least (15, 15.1, 16.9) middle (33.2, 40.5, 45.9)
+first of two: least (15, 15.1, 59.7) middle (31.8, 40.4, 77.6)
+two walls at the river, least apart (0, 0.0, 193.7) middle (0, 169.35, 368.6) under 23 m: [('C20', 0), ('C413', 0), ('Cc15', 0), ('Cc20', 0), ('Cc330', 0), ('Cc84', 0), ('Cr197', 0)]
+gates of S3 dropped [('Cc20', 1)] | river gates a wall (0, 1, 2)
+far bank (towns whose river bounds in the new form): share (0.17, 0.21, 0.44) ha (17.3, 25.2, 41.6) | no land there 0 | from the bridge, middle (254.2, 352.6, 433)
+
+length over width, new over today, last wall: (0.71, 0.9, 1.44) medians 1.559 1.289
