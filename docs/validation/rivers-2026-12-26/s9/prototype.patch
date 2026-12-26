@@ -1,0 +1,657 @@
+diff --git a/plat/packages/site/src/water/polygons.ts b/plat/packages/site/src/water/polygons.ts
+index 9111a668..92a721f2 100644
+--- a/plat/packages/site/src/water/polygons.ts
++++ b/plat/packages/site/src/water/polygons.ts
+@@ -18,8 +18,10 @@
+ //   (`edgeRings`, hardening round S7), and where the proofs refuse the kernel's rings `near-touch` or `meets an earlier
+ //   body` a declared rung mends them (`mendedRings`: a mouth drawn onto its shore, a jog of the bank dropped, a neck of
+ //   land under RING_CLEAR_CM cut through; round S6: beside an earlier body, and for every cause, its sound parts kept and
+-//   the rest left out, never a body that would end in dry land), reported as the body's second entry in `fallbacks`
+-//   (`MENDED`);
++//   the rest left out, never a body that would end in dry land; round S9: its sharp corners kept, or cut off and named where
++//   it does not stand with them), reported as the body's second entry in `fallbacks` (`MENDED`);
++// * a later body that ends at an earlier one's water, its course coming out on land beyond, has its course ended there and
++//   flows to that body (`endedAtWater`, round S9): the reach's body, which every later reader takes;
+ // * whichever way its rings were made, a body's water tip under 1° against the arena's edge — a river that enters or
+ //   leaves almost along it — is cut off square (`squareTips`), as §3.8's contract for a skeleton's input asks;
+ // * the basic estuary (§4.2 S1 (3) *Mouths*; C-0173 (7)): with `mouth` `estuary` or `delta` the river's last
+@@ -35,7 +37,7 @@
+ // and `PART_DROPPED` (the stage reads them back), `MENDED`, `provedRings`, `fastRings`, `chainOf`, `simplifyChain`,
+ // `SIMPLIFY_CM`, and the steps of round S7 the tests hold by hand: `edgeRings`, `provedOnEdge`, `mendStep`,
+ // `mendedRings`, `weldRing`, `dropFolds`, `dropJogs`, `throughWater`, `squareTips`, `tipsCut`,
+-// `OVERLAY_REACH_CM`.
++// `OVERLAY_REACH_CM`; and round S9's `endedAtWater`.
+ import { booleans, buffer, err, ok, type KernelResult, type LatticePoint, type Ring, type Warning } from '@plat/kernel';
+ import type { CmArray, Id, PointCm, WaterBody } from '@plat/model';
+ import { arcLengths, pointAtArc, type XY } from '../hydro/course.js';
+@@ -77,19 +79,7 @@ export function splitEstuary(bodies: readonly WaterBody[], reach: Reach, mouth:
+     done = true;
+     let k = 1;
+     while (k < course.length - 1 && arcs[k] <= cut) k += 1;
+-    // vertex k is the first past the cut; the cut point lies on segment k − 1 → k
+-    const p = pointAtArc(course, arcs, cut);
+-    const at = lp(p) as PointCm;
+-    const seg = arcs[k] - arcs[k - 1];
+-    const share = seg >= 1 ? quot(cut - arcs[k - 1], seg) : 0;
+-    const wAt = Math.round(widths[k - 1] + (widths[k] - widths[k - 1]) * share);
+-    const head = course.slice(0, k);
+-    const headW = Array.from(widths.slice(0, k));
+-    const last = head[head.length - 1];
+-    if (last.x !== at.x || last.y !== at.y) {
+-      head.push(at);
+-      headW.push(wAt);
+-    }
++    const { river: up, at, wAt } = upTo(b, course, widths, arcs, k, cut);
+     const tail = [at, ...course.slice(k)];
+     const tailW = [wAt, ...Array.from(widths.slice(k))];
+     if (tail.length > 1 && tail[1].x === at.x && tail[1].y === at.y) {
+@@ -97,12 +87,7 @@ export function splitEstuary(bodies: readonly WaterBody[], reach: Reach, mouth:
+       tailW.splice(1, 1);
+     }
+     const id = estuaryId(b.id);
+-    const controls = (b.controls ?? []).filter((c) => nearestOnLine(lineOf(course), c.at).arc <= cut);
+-    const river: WaterBody = { ...b, course: head, widthProfile: Int32Array.from(headW) as CmArray, flowTo: id };
+-    if (b.controls !== undefined) {
+-      river.controls = controls;
+-      river.nextControl = b.nextControl ?? controls.length;
+-    }
++    const river: WaterBody = { ...up, flowTo: id };
+     const estuary: WaterBody = {
+       id,
+       kind: 'estuary',
+@@ -119,6 +104,31 @@ export function splitEstuary(bodies: readonly WaterBody[], reach: Reach, mouth:
+   return out;
+ }
+ 
++/**
++ * A body's course ended at `cut` cm along it, before its vertex k, the first past the cut: the cut point rounded to the
++ * lattice, with the interpolated width; the control knots up to it, the next free ordinal as it was. With the cut point and
++ * its width, which open the piece beyond.
++ */
++function upTo(b: WaterBody, course: readonly PointCm[], widths: CmArray, arcs: Float64Array, k: number, cut: number): { river: WaterBody; at: PointCm; wAt: number } {
++  const at = lp(pointAtArc(course, arcs, cut)) as PointCm;
++  const seg = arcs[k] - arcs[k - 1];
++  const share = seg >= 1 ? quot(cut - arcs[k - 1], seg) : 0;
++  const wAt = Math.round(widths[k - 1] + (widths[k] - widths[k - 1]) * share);
++  const head = course.slice(0, k);
++  const headW = Array.from(widths.slice(0, k));
++  const last = head[head.length - 1];
++  if (last.x !== at.x || last.y !== at.y) {
++    head.push(at);
++    headW.push(wAt);
++  }
++  const river: WaterBody = { ...b, course: head, widthProfile: Int32Array.from(headW) as CmArray };
++  if (b.controls !== undefined) {
++    river.controls = b.controls.filter((c) => nearestOnLine(lineOf(course), c.at).arc <= cut);
++    river.nextControl = b.nextControl ?? river.controls.length;
++  }
++  return { river, at, wAt };
++}
++
+ /** A unit direction from a to b (null when they lie within a centimetre): `unitOf` of the difference. */
+ function unit(a: XY, b: XY): XY | null {
+   return unitOf({ x: b.x - a.x, y: b.y - a.y });
+@@ -129,7 +139,7 @@ function unit(a: XY, b: XY): XY | null {
+  * it ends on it (by its width plus a metre, longer at a grazing angle — `prolonged` — so the clip shapes the end), and
+  * a joined body prolonged to the nearest point of the course it flows into.
+  */
+-export function chainOf(body: WaterBody, reach: Reach, earlier: readonly WaterBody[]): { pts: LatticePoint[]; half: number[]; startOut: boolean; endOut: boolean; joined: boolean } | null {
++export function chainOf(body: WaterBody, reach: Reach, earlier: readonly WaterBody[]): { pts: LatticePoint[]; half: number[]; startOut: boolean; endOut: boolean; joined: boolean; into?: Id } | null {
+   const course = body.course ?? [];
+   const widths = body.widthProfile;
+   if (course.length < 2 || widths === undefined || widths.length !== course.length) return null;
+@@ -138,6 +148,7 @@ export function chainOf(body: WaterBody, reach: Reach, earlier: readonly WaterBo
+   let startOut = false;
+   let endOut = false;
+   let joined = false;
++  let into: Id | undefined;
+   const first = unit(course[1], course[0]);
+   if (first !== null && onRing(reach, course[0])) {
+     startOut = true;
+@@ -153,20 +164,21 @@ export function chainOf(body: WaterBody, reach: Reach, earlier: readonly WaterBo
+   } else if (body.flowTo !== undefined) {
+     // The nearest course point of the earlier bodies (the joined river, or the estuary split from it), when it lies
+     // within JOIN_REACH_CM: a tributary's trace ends beside the river it joins (C-0175 (3)).
+-    let best: { p: XY; d2: number } | null = null;
++    let best: { p: XY; d2: number; id: Id } | null = null;
+     for (const e of earlier) {
+       const line = e.course;
+       if (line === undefined || line.length < 2) continue;
+       const near = nearestOnLine(lineOf(line), course[n - 1]);
+-      if (best === null || near.dist2 < best.d2) best = { p: pointAtArc(line, arcLengths(line), near.arc), d2: near.dist2 };
++      if (best === null || near.dist2 < best.d2) best = { p: pointAtArc(line, arcLengths(line), near.arc), d2: near.dist2, id: e.id };
+     }
+     if (best !== null && best.d2 <= JOIN_REACH_CM * JOIN_REACH_CM) {
+       pts.push(lp(best.p));
+       half.push(half[half.length - 1]);
+       joined = true;
++      into = best.id;
+     }
+   }
+-  return { pts, half, startOut, endOut, joined };
++  return { pts, half, startOut, endOut, joined, ...(into === undefined ? {} : { into }) };
+ }
+ 
+ /**
+@@ -431,6 +443,8 @@ export function waterPolygons(
+   const warnings: Warning[] = [];
+   let covered: Ring[] = [];
+   const earlier: WaterBody[] = [];
++  /** The bodies whose course this attempt ended at another's water (`endedAtWater`). */
++  const ended = new Set<Id>();
+   const split = splitEstuary(bodies, reach, opts.mouth);
+   const keep = (body: WaterBody, made: readonly Ring[]): boolean => {
+     // the one door every body's rings pass: a water tip under 1° against the arena's edge cut off (Q249)
+@@ -442,7 +456,7 @@ export function waterPolygons(
+     }
+     // a part lost beside parts kept is reported, never silent (note 4): its area in m², rounded
+     for (const a of lost) fallbacks.push({ id: body.id, why: `${PART_DROPPED}${String(Math.round(a * 0.0001))} m²` });
+-    reaches.push({ body, parts });
++    reaches.push({ body: endedAtWater(body, parts.flatMap((p) => p.rings), reaches, reach), parts });
+     covered = [...covered, ...parts.flatMap((p) => p.rings)];
+     return true;
+   };
+@@ -516,7 +530,15 @@ export function waterPolygons(
+       }
+       rings = proved;
+     }
+-    keep(body, rings);
++    // a body traced to one whose course was ended short of it flows to the body its chain joins instead
++    const { into } = chain;
++    const flows = body.flowTo !== undefined && ended.has(body.flowTo) && into !== undefined && into !== body.flowTo && reaches.some((r) => r.body.id === into) ? { ...body, flowTo: into } : body;
++    // a later body joins the course that stands
++    if (keep(flows, rings)) {
++      const stands = reaches[reaches.length - 1].body;
++      earlier[earlier.length - 1] = stands;
++      if (stands.course !== flows.course) ended.add(stands.id);
++    }
+   }
+   return ok({ reaches, dropped, fallbacks }, foldWarnings(warnings));
+ }
+@@ -648,9 +670,11 @@ export function provedOnEdge(made: readonly Ring[], reach: Reach, covered: reado
+  * the vertices the overlay left beside its shore drawn onto it (`weldRing`), and the folds dropped, those the weld makes
+  * and those that already lay along the shore, where the clean keeps every vertex (`dropFolds`); then the jogs dropped
+  * (`dropJogs`). With the names of the steps that changed a ring, and what the proofs still refuse — `proveRings`' cause,
+- * or a segment through an earlier body's water (`throughWater`); null when they pass.
++ * or a segment through an earlier body's water (`throughWater`); null when they pass. With `every` (the rung's last resort)
++ * the sharp corners go as the folds do, and what a ring loses by them is named: its area (m², rounded, from half a square
++ * metre) and the first of the corners by x, then by y.
+  */
+-export function mendStep(rings: readonly Ring[], reach: Reach, covered: readonly Ring[]): { rings: Ring[]; how: string[]; left: string | null } {
++export function mendStep(rings: readonly Ring[], reach: Reach, covered: readonly Ring[], every = false): { rings: Ring[]; how: string[]; left: string | null } {
+   const fixed = fixedVertices(reach, covered);
+   const out: Ring[] = [];
+   const how = new Set<string>();
+@@ -658,9 +682,18 @@ export function mendStep(rings: readonly Ring[], reach: Reach, covered: readonly
+     const c = cleanRing(r, fixed);
+     if (c === null || (area2(r) < 0 && Math.abs(area2(c)) < 2 * SLIVER_AREA_CM2)) continue;
+     const welded = weldRing(c, covered, reach);
+-    const w = covered.length === 0 ? c : dropFolds(welded, reach);
++    const w = covered.length === 0 ? c : dropFolds(welded, reach, every);
+     if (welded !== c) how.add('its banks drawn onto the shore they lie beside');
+     else if (w.length < c.length) how.add('a fold along the shore dropped');
++    if (every && covered.length > 0) {
++      const kept = dropFolds(welded, reach);
++      const lost = Math.round((area2(kept) - area2(w)) * 0.00005);
++      const gone = kept.filter((q) => !w.includes(q));
++      if (lost > 0 && gone.length > 0) {
++        const at = gone.reduce((m, q) => (q.x < m.x || (q.x === m.x && q.y < m.y) ? q : m));
++        how.add(`corners of ${String(lost)} m² in all from (${String(at.x)}, ${String(at.y)}) cut off`);
++      }
++    }
+     const j = dropJogs(w, fixed);
+     if (j.length < w.length) how.add('a jog of the bank dropped');
+     out.push(j);
+@@ -675,6 +708,10 @@ export function mendStep(rings: readonly Ring[], reach: Reach, covered: readonly
+  * has cut through its neck, and what lay behind it is an islet judged by the rules that stand — and stepped as before.
+  * Step 3 (round S6; Q313, N-s7c-8), beside an earlier body alone and for every cause: the first ring set whose sound parts,
+  * of the rings as step 1 leaves them, may stand for the body (`soundParts`), what was left out named after the steps.
++ * Beside an earlier body the sharp corners are kept first (`dropFolds`); where no ring set stands so by the first two steps,
++ * these are taken once more with those corners cut off and their water named, and the third with the corners kept; of the two
++ * the one with more water stands, the whole body on a tie; where neither does, the third with the corners cut off, whose
++ * refusal is the text (round S9; N-s6-6).
+  * `tries` are the ring sets with their causes, in order; the names of the steps that changed a ring come with the result.
+  * Null: the refusal stands; a text: it stands, and the first ring set `soundParts` refused by name says so.
+  */
+@@ -685,10 +722,32 @@ export function mendedRings(
+   reach: Reach,
+   covered: readonly Ring[],
+ ): { rings: Ring[]; how: string[]; warnings: readonly Warning[] } | string | null {
++  const whole = wholeRings(tries, simple, frameRing, reach, covered, false);
++  if (covered.length === 0 || whole !== null) return whole;
++  const cut = wholeRings(tries, simple, frameRing, reach, covered, true);
++  const third = stepThree(tries, simple, reach, covered, false);
++  const parts = typeof third === 'string' ? null : third;
++  if (cut === null) return parts ?? stepThree(tries, simple, reach, covered, true);
++  // no step proves the size of a body short of its corners: where its parts with their corners hold more water, they stand
++  return parts !== null && areaOf(parts.rings) > areaOf(cut.rings) ? parts : cut;
++}
++
++/** The area of a ring set, holes taken off (twice, cm²). */
++const areaOf = (rings: readonly Ring[]): number => rings.reduce((sum, r) => sum + area2(r), 0);
++
++/** The first two steps of `mendedRings`; with `every`, each `mendStep` cuts the sharp corners off too. */
++function wholeRings(
++  tries: readonly { rings: readonly Ring[]; cause: string }[],
++  simple: { pts: LatticePoint[]; half: number[] },
++  frameRing: Ring[],
++  reach: Reach,
++  covered: readonly Ring[],
++  every: boolean,
++): { rings: Ring[]; how: string[]; warnings: readonly Warning[] } | null {
+   let narrow: readonly Ring[] | null = null;
+   for (const t of tries) {
+     if (t.cause !== NEAR_TOUCH && t.cause !== MEETS_EARLIER) continue;
+-    const s = mendStep(t.rings, reach, covered);
++    const s = mendStep(t.rings, reach, covered, every);
+     if (s.left === null) return { rings: s.rings, how: s.how, warnings: [] };
+     if (s.left === 'near-touch' && narrow === null) narrow = s.rings;
+   }
+@@ -697,18 +756,27 @@ export function mendedRings(
+   if (again !== null && again.ok) {
+     const edged = edgeRings(again.value, reach);
+     for (const rings of edged === again.value ? [edged] : [edged, again.value]) {
+-      const s = mendStep(rings, reach, covered);
++      const s = mendStep(rings, reach, covered, every);
+       if (s.left === null) return { rings: s.rings, how: ['a neck of land cut through', ...s.how], warnings: again.warnings };
+     }
+   }
++  return null;
++}
++
++/** The third step of `mendedRings`; `every` as in `wholeRings`. */
++function stepThree(
++  tries: readonly { rings: readonly Ring[]; cause: string }[],
++  simple: { pts: LatticePoint[]; half: number[] },
++  reach: Reach,
++  covered: readonly Ring[],
++  every: boolean,
++): { rings: Ring[]; how: string[]; warnings: readonly Warning[] } | string | null {
+   let short: string | null = null;
+-  if (covered.length > 0) {
+-    for (const t of tries) {
+-      const s = mendStep(t.rings, reach, covered);
+-      const kept = soundParts(s.rings, simple, reach, covered);
+-      if (typeof kept === 'string') short ??= kept;
+-      else if (kept !== null) return { rings: kept.rings, how: [...s.how, ...kept.how], warnings: [] };
+-    }
++  for (const t of tries) {
++    const s = mendStep(t.rings, reach, covered, every);
++    const kept = soundParts(s.rings, simple, reach, covered);
++    if (typeof kept === 'string') short ??= kept;
++    else if (kept !== null) return { rings: kept.rings, how: [...s.how, ...kept.how], warnings: [] };
+   }
+   return short;
+ }
+@@ -716,6 +784,52 @@ export function mendedRings(
+ /** The land that may lie along the chain between a body's last water and the water, or the arena's edge, it ends at (cm). */
+ const END_GAP_CM = 100;
+ 
++/** The arc (cm) of a line's last point inside the rings, found by steps of 100 cm from its end, then by the centimetre; negative where no step lies inside. */
++function lastInside(rings: readonly Ring[], line: readonly XY[], arcs: Float64Array): number {
++  const length = arcs[arcs.length - 1];
++  let at = Math.floor(length * 0.01) * 100;
++  while (at >= 0 && !insideRings(rings, pointAtArc(line, arcs, at))) at -= 100;
++  while (at >= 0 && at + 1 < length && insideRings(rings, pointAtArc(line, arcs, at + 1))) at += 1;
++  return at;
++}
++
++/**
++ * A body as its rings leave it (round S9, N-s6-3). Where its own last water along its course (`lastInside`) ends at an
++ * earlier body's water — entered within END_GAP_CM, inclusive — and the course beyond comes out on land again, the body
++ * ends there: `course` at the first centimetre inside that water (`upTo`), `flowTo` the body whose water it is. Every other
++ * body is returned as it is: one that ends in its own water, at the arena's edge or in dry land, and one whose course stays
++ * in the others' water to its end, a mouth, where no point of it speaks of a river that is not there.
++ */
++export function endedAtWater(body: WaterBody, rings: readonly Ring[], earlier: readonly WaterReach[], reach: Reach): WaterBody {
++  const course = body.course ?? [];
++  const widths = body.widthProfile;
++  if (earlier.length === 0 || course.length < 2 || widths === undefined || widths.length !== course.length || insideRings(rings, course[course.length - 1])) return body;
++  const arcs = arcLengths(course);
++  const length = arcs[arcs.length - 1];
++  const own = lastInside(rings, course, arcs);
++  if (own < 0) return body;
++  for (let cut = own + 1; cut <= Math.min(own + END_GAP_CM, length); cut += 1) {
++    const q = pointAtArc(course, arcs, cut);
++    const into = earlier.find((e) => insideRings(e.parts.flatMap((p) => p.rings), q));
++    if (into === undefined) continue;
++    const waters = earlier.map((e) => e.parts.flatMap((p) => p.rings));
++    const water = waters.flat();
++    // a line two earlier bodies share (an estuary's cut) is water, though it lies inside neither
++    const shared = (z: XY): boolean => waters.filter((w) => ringsDist2(w, z) <= FIXED_BAND_CM * FIXED_BAND_CM).length > 1;
++    let land = false;
++    for (let s = cut; !land && s < length + 100; s += 100) {
++      const z = pointAtArc(course, arcs, s);
++      land = !insideRings(water, z) && Math.abs(z.x) < reach.x && Math.abs(z.y) < reach.y && !shared(z);
++    }
++    if (!land) return body;
++    let k = 1;
++    while (k < course.length - 1 && arcs[k] <= cut) k += 1;
++    const next = body.controls === undefined ? {} : { nextControl: body.nextControl ?? body.controls.length };
++    return { ...upTo(body, course, widths, arcs, k, cut).river, ...next, flowTo: into.body.id };
++  }
++  return body;
++}
++
+ /**
+  * Would a body of these rings end in dry land? Its chain is walked downstream: the last of its steps of 100 cm inside the
+  * rings, from there by the centimetre to the last point inside them, then END_GAP_CM more, inclusive, of which one point
+@@ -725,11 +839,8 @@ const END_GAP_CM = 100;
+ function endsInLand(rings: readonly Ring[], chain: readonly LatticePoint[], reach: Reach, covered: readonly Ring[]): boolean {
+   if (insideRings(rings, chain[chain.length - 1])) return false;
+   const arcs = arcLengths(chain);
+-  const length = arcs[arcs.length - 1];
+-  let at = Math.floor(length * 0.01) * 100;
+-  while (at >= 0 && !insideRings(rings, pointAtArc(chain, arcs, at))) at -= 100;
++  const at = lastInside(rings, chain, arcs);
+   if (at < 0) return true;
+-  while (at + 1 < length && insideRings(rings, pointAtArc(chain, arcs, at + 1))) at += 1;
+   for (let d = 1; d <= END_GAP_CM; d += 1) {
+     const q = pointAtArc(chain, arcs, at + d);
+     if (insideRings(covered, q) || Math.abs(q.x) >= reach.x || Math.abs(q.y) >= reach.y) return false;
+@@ -834,10 +945,13 @@ export function weldRing(ring: Ring, covered: readonly Ring[], reach: Reach): Ri
+ 
+ /**
+  * A ring with every fold dropped, again until none: a vertex off the arena's edge whose two edges fold back within
+- * NEEDLE_COS, on a shore or not — `cleanRing` keeps one on an earlier ring (`fixed`), `proveRings` passes a fold that runs
+- * along the shore, and the kernel would refuse the batch for it, which costs the river its estuary (the stage's retry).
++ * NEEDLE_COS and lie within OVERLAY_REACH_CM of each other as far as the shorter runs — the ring runs back over its own
++ * way —, on a shore or not: `cleanRing` keeps one on an earlier ring (`fixed`), `proveRings` passes a fold that runs along
++ * the shore, and the kernel would refuse the batch for it, which costs the river its estuary (the stage's retry). A corner
++ * whose shorter edge ends farther from the other stays whatever its angle (round S9): two waters cross there, or the bank
++ * turns. With `every` such corners go too, however far their edges part.
+  */
+-export function dropFolds(ring: Ring, reach: Reach): Ring {
++export function dropFolds(ring: Ring, reach: Reach, every = false): Ring {
+   const out = ring.slice();
+   for (let i = 0; i < out.length && out.length > 3; i += 1) {
+     const v = out[i];
+@@ -849,7 +963,10 @@ export function dropFolds(ring: Ring, reach: Reach): Ring {
+     const bx = b.x - v.x;
+     const by = b.y - v.y;
+     const dot = ax * bx + ay * by;
+-    if (dot <= 0 || dot * dot <= NEEDLE_COS * NEEDLE_COS * (ax * ax + ay * ay) * (bx * bx + by * by)) continue;
++    const a2 = ax * ax + ay * ay;
++    const b2 = bx * bx + by * by;
++    if (dot <= 0 || dot * dot <= NEEDLE_COS * NEEDLE_COS * a2 * b2) continue;
++    if (!every && (a2 <= b2 ? segDist2(a, v, b) : segDist2(b, v, a)) > OVERLAY_REACH_CM * OVERLAY_REACH_CM) continue;
+     // each drop shortens the ring, so the restart ends
+     out.splice(i, 1);
+     i = -1;
+diff --git a/plat/packages/site/test/water/hardening-s6.test.ts b/plat/packages/site/test/water/hardening-s6.test.ts
+index 41c3e08c..0923f1de 100644
+--- a/plat/packages/site/test/water/hardening-s6.test.ts
++++ b/plat/packages/site/test/water/hardening-s6.test.ts
+@@ -217,14 +217,19 @@ describe('LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one'
+     expect(out.report.dropped).toEqual([]);
+     const why = out.report.fallbacks.filter((f) => f.id === 'water:tributary:2').map((f) => f.why)[1];
+     expect(why).toContain('a part of 1555 m² at (66861, -72511) left out, where its course goes on');
+-    expect(why).toMatch(/a part of 1186 m² at \(71310, 19268\) left out$/);
++    expect(why).toMatch(/a part of 1266 m² at \(71310, 19268\) left out$/);
+   });
+ 
+-  it('`basin`, coarse, river from 80°, three tributaries, seed 1: the third would end in dry land, no part of it left out: refused by name', () => {
+-    const { out, failed } = family(basin, 80, [90, -90, 180], 1, 'none', true);
+-    expect(failed).toEqual([]);
+-    expect(out.report.dropped).toEqual([{ id: 'water:tributary:2', reason: 'refused' }]);
+-    expect(out.report.fallbacks.filter((f) => f.id === 'water:tributary:2').map((f) => f.why)).toEqual(["meets an earlier body; the kernel's ring: not clear (rings meet); its sound parts end in dry land"]);
++  // re-made in round S9: `basin`, coarse, river from 80°, three tributaries, seed 1, was refused here for a dry end that the mend
++  // itself had made, a corner of the body cut off (N-s6-6). No made river is refused by name since: the texts are read by hand
++  it.each([
++    ['its sound parts end in dry land', 'meets an earlier body', [[2700, 3800], [-5600, -800], [800, 1100]], 1000],
++    ['no sound part as long as twice its width of 1500 cm', 'not simple', [[-1600, 1300], [-3200, -900], [5300, 3000]], 1500],
++  ] as [string, string, Pair[], number][])('a tributary that turns about the bank of a river 20 m wide, refused by name in the report: %s', (text, fast, course, width) => {
++    const p = waterPolygons([riverOn([[-80_000, 0], [80_000, 0]], 2000), waterBody('water:tributary:0', 'tributary', pts(course), width)], REACH_800);
++    if (!p.ok) throw new Error(p.detail);
++    expect(p.value.dropped).toEqual([{ id: 'water:tributary:0', reason: 'refused' }]);
++    expect(p.value.fallbacks).toEqual([{ id: 'water:tributary:0', why: `${fast}; the kernel's ring: not clear (rings meet); ${text}` }]);
+   });
+ 
+   // a river along y = 0, its water south of it; a later body in parts north of it
+diff --git a/plat/packages/site/test/water/hardening-s9.test.ts b/plat/packages/site/test/water/hardening-s9.test.ts
+new file mode 100644
+index 00000000..61acc5c4
+--- /dev/null
++++ b/plat/packages/site/test/water/hardening-s9.test.ts
+@@ -0,0 +1,241 @@
++// M0-e-03's hardening round S9, its pins (choices C-1070; checks/M0-e-03-notes.md, 'Hardening round S9'):
++// * LINE 1 (N-s6-6): the mend keeps a sharp corner where the edges of two waters cross; a fold is where the ring runs back over
++//   its own way within 37 cm. Only a body that does not stand with its corners loses them, and then its water is named.
++// * LINE 2 (N-s6-3): a body that ends at an earlier body's water, its course coming out on land beyond it, has its course ended
++//   where it enters that water, and flows to that body.
++// The waters by hand run along the axes, so where a course enters one is read off the drawing.
++import type { LatticePoint, Ring } from '@plat/kernel';
++import type { WaterBody } from '@plat/model';
++import { describe, expect, it } from 'vitest';
++import { runRivers } from '../../src/hydro/index.js';
++import { dropFolds, endedAtWater, mendedRings, mendStep } from '../../src/water/polygons.js';
++import { insideRings, runS1, waterPolygons } from '../../src/water/index.js';
++import { basin, gully, SMALL } from '../hydro/fixtures.js';
++import { terrainFrom } from '../hydro/support.js';
++import { areaM2, FRAME_800, held, pts, REACH_800, riverOn, runOn } from './s7.js';
++import { ground, pt, siteContext, waterBody } from './support.js';
++
++type Pair = [number, number];
++type Height = (x: number, y: number) => number;
++/** A bowl: 30 m at the centre, rising 5 % outward. */
++const bowl: Height = (x, y) => 30 + 0.05 * (Math.hypot(x, y) / 100);
++
++/** The river from `bearing` with tributaries at the angles given from it, traced on `height`, through S1; the rings of its bodies. */
++function family(height: Height, bearing: number, offs: number[], seed: number, coarse: boolean, mouth: 'none' | 'estuary' = 'none') {
++  const terrain = terrainFrom(SMALL, height);
++  const ctx = siteContext(seed);
++  const at = (d: number): { inflowBearingCdeg: number } => ({ inflowBearingCdeg: ((bearing + d + 360) % 360) * 100 });
++  const w = runRivers({ size: SMALL, site: { river: { ...at(0), tributaries: offs.map(at), mouth } } }, terrain, { bodies: [], bridges: [] }, ctx, coarse ? { hydroCoarsen: true } : {});
++  if (!w.ok) throw new Error(w.detail);
++  const carved = (): number[][] => [terrain.heightCm, terrain.flowDir, terrain.flowAccum].map((a) => Array.from(a));
++  const before = carved();
++  const { plat, kernel } = ground(FRAME_800);
++  const { out, failed } = held({ r: runS1({ terrain, water: w.value.water, kernel, mouth }, ctx), plat });
++  expect(failed).toEqual([]);
++  // the ground is as S1 (3) carved it
++  expect(carved()).toEqual(before);
++  const p = waterPolygons(w.value.water.bodies, REACH_800, { mouth });
++  if (!p.ok) throw new Error(p.detail);
++  const area = (id: string): number => Math.round(areaM2(p.value.reaches.filter((r) => r.body.id === id).flatMap((r) => r.parts.flatMap((q) => q.rings))));
++  const why = (id: string): string[] => out.report.fallbacks.filter((f) => f.id === id).map((f) => f.why);
++  return { bodies: w.value.water.bodies, out, area, why };
++}
++const T0 = 'water:tributary:0';
++const T1 = 'water:tributary:1';
++const T2 = 'water:tributary:2';
++
++describe('LINE 1 (N-s6-6): a corner is no fold', () => {
++  // two waters 40 m apart, and a part 10 m wide that crosses the land between them at an angle
++  const shores = [pts([[-40_000, -2000], [40_000, -2000], [40_000, 0], [-40_000, 0]]), pts([[-40_000, 4000], [40_000, 4000], [40_000, 6000], [-40_000, 6000]])];
++  const crossing = (deg: number): Ring => {
++    const dx = Math.round(4000 / Math.tan((deg * Math.PI) / 180));
++    const w = Math.round(1000 / Math.sin((deg * Math.PI) / 180));
++    return pts([[0, 0], [w, 0], [w + dx, 4000], [dx, 4000]]);
++  };
++
++  it.each([[20], [25], [29], [31]])('by hand: a part that crosses the shores of two waters at %i° keeps every vertex', (deg) => {
++    expect(mendStep([crossing(deg)], REACH_800, shores)).toEqual({ rings: [crossing(deg)], how: [], left: null });
++  });
++
++  it('by hand: the ring runs back over its own way within 37 cm, inclusive, as far as the shorter edge runs, on whichever side that is', () => {
++    const back = (gap: number): Ring => pts([[-500, 0], [5000, 0], [1000, gap], [1000, 9000], [-500, 9000]]);
++    const mirror = (r: Ring): Ring => r.map((q) => pt(-q.x, q.y)).reverse();
++    for (const of of [(r: Ring): Ring => r, mirror]) {
++      expect(dropFolds(of(back(37)), REACH_800)).toEqual(of(back(37)).filter((q) => Math.abs(q.x) !== 5000));
++      expect(dropFolds(of(back(38)), REACH_800)).toEqual(of(back(38)));
++    }
++  });
++
++  it('by hand: of the water a ring loses with its corners, what lay in a fold is not counted', () => {
++    // from the far shore down to a tip on the near one and 40 m back, 30 cm off its way: 36 m²; the corner there is 1 817 m²
++    const ring = pts([[-6000, 4000], [18_000, 0], [14_000, 697], [14_000, 4000], [5000, 4000]]);
++    expect(mendStep([ring], REACH_800, shores)).toEqual({ rings: [ring.filter((q) => q.x !== 18_000)], how: ['a fold along the shore dropped'], left: null });
++    expect(mendStep([ring], REACH_800, shores, true).how).toEqual(['a fold along the shore dropped', 'corners of 1817 m² in all from (-6000, 4000) cut off']);
++  });
++
++  /** A box 40 cm beside the sharp corner of a part that crosses at 20°. */
++  const beside = [crossing(20), pts([[-1040, 0], [-40, 0], [-40, 3500], [-1040, 3500]])];
++  const chain = { pts: pts([[11_500, 3500], [-500, 3000], [-500, -1000]]), half: [500, 500, 500] };
++  const frame = [pts([[-80_000, -80_000], [80_000, -80_000], [80_000, 80_000], [-80_000, 80_000]])];
++  it.each([['not clear (near-touch)', 'the whole body'], ['not clear (rings meet)', 'its parts']])('by hand, refused `%s`: where %s cannot stand with the corner it stands without, the corners\' water and the first of them named', (cause) => {
++    expect(mendStep(beside, REACH_800, shores).left).toBe('rings meet');
++    const m = mendedRings([{ rings: beside, cause }], chain, frame, REACH_800, shores);
++    // the first of its two sharp corners, half of the part; a triangle loses no more
++    const [, b, , d] = crossing(20);
++    expect(m).toEqual({ rings: [[b, expect.anything(), d], beside[1]], how: ['a fold along the shore dropped', 'corners of 585 m² in all from (0, 0) cut off'], warnings: [] });
++  });
++
++  it.each([
++    ['`basin`, river from 40°, three tributaries, coarse cells, seed 3: the third', basin, 40, [90, -90, 180], 3, true, T2, 17_529],
++    ['a bowl, river from 200°, two tributaries, coarse cells, seed 2: the second', bowl, 200, [90, -90], 2, true, T1, 2046],
++  ] as const)('%s keeps the corners where it crosses the others', (_n, height, bearing, offs, seed, coarse, id, m2) => {
++    const r = family(height, bearing, [...offs], seed, coarse);
++    expect(r.out.report.dropped).toEqual([]);
++    expect(r.area(id)).toBe(m2);
++    expect(r.why(id).join()).not.toContain('corners of');
++  });
++
++  it('`basin`, river from 80°, three tributaries, coarse cells, seed 1: the third ended in dry land for want of a corner the mend cut off; it stands (the pin of round S6, re-made)', () => {
++    const r = family(basin, 80, [90, -90, 180], 1, true);
++    expect(r.out.report.dropped).toEqual([]);
++    expect(r.area(T2)).toBe(11_971);
++  });
++
++  it('a bowl, river from 120°, three tributaries, seed 1: the third does not stand with its corners; it stands as before, and what it lacks is named', () => {
++    const r = family(bowl, 120, [90, -90, 180], 1, false);
++    expect(r.out.report.dropped).toEqual([]);
++    expect(r.area(T2)).toBe(18_223);
++    expect(r.why(T2)[1]).toContain('corners of 82 m² in all from (-24163, -63395) cut off');
++  });
++
++  it('the same, coarse cells, seed 2: the whole body short of its corners goes before its parts, of which one of 2 995 m² would be left out', () => {
++    const r = family(bowl, 120, [90, -90, 180], 2, true);
++    expect(r.area(T2)).toBe(17_312);
++    expect(r.why(T2)[1]).not.toContain('left out');
++  });
++});
++
++/** The river along y = 0, its banks at y = 1 000 and −1 000. */
++const river = riverOn([[-80_000, 0], [80_000, 0]], 2000);
++const trib = (n: number, course: readonly Pair[], widths: number | readonly number[] = 600, extra: Partial<WaterBody> = { flowTo: 'water:river:0' }): WaterBody => waterBody(`water:tributary:${String(n)}`, 'tributary', course.map(([x, y]) => pt(x, y)), widths, extra);
++/** The bodies as the polygons leave them, by their id. */
++function made(bodies: readonly WaterBody[], slowOnly = false): (id: string) => { body: WaterBody; rings: LatticePoint[][] } {
++  const p = waterPolygons(bodies, REACH_800, { slowOnly });
++  if (!p.ok) throw new Error(p.detail);
++  expect(p.value.dropped).toEqual([]);
++  const reaches = p.value.reaches;
++  return (id) => {
++    const r = reaches.find((q) => q.body.id === id);
++    if (r === undefined) throw new Error(id);
++    return { body: r.body, rings: r.parts.flatMap((q) => q.rings) };
++  };
++}
++
++describe('LINE 2 (N-s6-3): the course of a body that ends at an earlier body\'s water', () => {
++  const controls = [{ ordinal: 0, at: pt(0, 30_000) }, { ordinal: 3, at: pt(0, 10_000) }, { ordinal: 4, at: pt(0, -1500) }];
++  const over = trib(0, [[0, 30_000], [0, 11_000], [0, -1500]], [600, 600, 800], { controls, nextControl: 5, flowTo: 'water:river:0' });
++  it('by hand: a course that crosses the river and comes out 5 m beyond ends a centimetre inside the near bank, its width there between its neighbours\', the knots beyond it gone, the next ordinal kept', () => {
++    // 10 001 of the last segment's 12 500 cm
++    expect(made([river, over])(T0).body).toEqual({ ...over, course: [pt(0, 30_000), pt(0, 11_000), pt(0, 999)], widthProfile: Int32Array.from([600, 600, 760]), controls: controls.slice(0, 2), nextControl: 5 });
++  });
++
++  it('by hand: on the kernel\'s rings alone the same body has water beyond the river too, and its course ends in it: it comes back as it was', () => {
++    const m = made([river, over], true)(T0);
++    expect(insideRings(m.rings, pt(0, -1400))).toBe(true);
++    expect(m.body).toBe(over);
++  });
++
++  it('by hand: a mouth is no such end: a course that ends in the river\'s water, or with it at the arena\'s edge, comes back as it was; one that ends on the far bank\'s line is cut', () => {
++    for (const course of [[[0, 30_000], [0, -900]], [[0, 30_000], [0, -999]], [[60_000, 30_000], [75_000, 500], [80_000, 500]]] as Pair[][]) {
++      const t = trib(0, course, 600, {});
++      expect(made([river, t])(T0).body).toBe(t);
++    }
++    expect(made([river, trib(0, [[0, 30_000], [0, -1000]])])(T0).body.course).toEqual([pt(0, 30_000), pt(0, 999)]);
++  });
++
++  it('by hand: water on both sides of an earlier body, the last of it beyond: the course is not ended there; one that comes out 7 m beyond the brook ends at the brook and flows to it, where the river was named', () => {
++    const brook = trib(0, [[-60_000, 15_000], [60_000, 15_000], [60_000, 0]]);
++    const t = trib(1, [[0, 40_000], [0, -500]], 600, {});
++    const m = made([river, brook, t]);
++    expect([20_000, 5000].map((y) => insideRings(m(T1).rings, pt(0, y)))).toEqual([true, true]);
++    expect(m(T1).body).toBe(t);
++    const beyond = trib(1, [[0, 40_000], [0, 14_000]], 600, { flowTo: 'water:river:0' });
++    expect(made([river, brook, beyond])(T1).body).toMatchObject({ course: [pt(0, 40_000), pt(0, 15_299)], flowTo: T0 });
++  });
++
++  it('by hand: a metre of land before the earlier water, inclusive, is an end at it; more is none, and a body with no water along its course has none', () => {
++    const box = (x: number, y: number, w: number, h: number): Ring => pts([[x, y], [x + w, y], [x + w, y + h], [x, y + h]]);
++    const water = [{ body: river, parts: [{ rings: [box(-40_000, -1000, 80_000, 2000)], seeds: [] }] }];
++    const t = trib(0, [[0, 30_000], [0, -3000]], 600, {});
++    // the last point in the box stands a centimetre in and the first in the river one in: 98 cm of land are 100 along the course
++    const end = (y: number): unknown => endedAtWater(t, [box(-300, y, 600, 29_000 - y)], water, REACH_800).course?.at(-1);
++    expect([end(1000), end(1098), end(1099)]).toEqual([pt(0, 999), pt(0, 999), pt(0, -3000)]);
++    expect(endedAtWater(t, [box(5000, 2000, 600, 5000)], water, REACH_800)).toBe(t);
++    // the last 5 cm of the course, past its last whole metre, in water of its own: it ends there
++    const past = trib(0, [[0, 30_000], [0, -3010]], 600, {});
++    expect(endedAtWater(past, [box(-300, 1000, 600, 28_000), box(-300, -4000, 600, 995)], water, REACH_800)).toBe(past);
++  });
++
++  it('by hand: a later body joins the course that stands, not the stretch cut off', () => {
++    const first = trib(0, [[0, 30_000], [0, -3000]]);
++    const second = trib(1, [[30_000, -20_000], [800, -3000]], 600, { flowTo: T0 });
++    const m = made([river, first, second]);
++    expect(m(T0).body.course).toEqual([pt(0, 30_000), pt(0, 999)]);
++    // the nearest course is the river's, north of its end; the lost end lay west of it
++    expect([pt(800, -1500), pt(300, -3200)].map((q) => insideRings(m(T1).rings, q))).toEqual([true, false]);
++    // and its record says so: it was traced to the first tributary, whose water ends on the other bank
++    expect(m(T1).body.flowTo).toBe('water:river:0');
++  });
++
++  it('by hand: a mouth that crosses or ends on the line two earlier bodies share is no end on land', () => {
++    const box = (x: number, y: number, w: number, h: number): Ring => pts([[x, y], [x + w, y], [x + w, y + h], [x, y + h]]);
++    const at = (body: WaterBody, r: Ring) => ({ body, parts: [{ rings: [r], seeds: [] }] });
++    const water = [at(river, box(-40_000, -1000, 40_000, 2000)), at(waterBody('water:estuary:0', 'estuary', [pt(0, 0), pt(40_000, 0)], [2000, 2000], {}), box(0, -1000, 40_000, 2000))];
++    for (const course of [[[-5001, 30_000], [-5001, 0], [5000, 0]], [[-5050, 30_000], [-5050, 0], [5000, 0]], [[-5000, 30_000], [-5000, 0], [0, 0]]] as Pair[][]) {
++      const t = trib(0, course, 600, {});
++      expect(endedAtWater(t, [box(course[0][0] - 300, 1000, 600, 28_000)], water, REACH_800)).toBe(t);
++    }
++  });
++
++  it('LINE 1, by hand: across a brook and into the river at 9°, the whole tributary short of its corners would keep 271 m²; its parts with them, 10 836 m², stand', () => {
++    const brook = trib(0, [[-79_999, 12_322], [70_000, 2122], [70_000, 0]], 500);
++    const m = made([river, brook, trib(1, [[-18_037, 12_222], [60_000, 2089], [60_000, 0]], 1700)]);
++    expect(Math.round(areaM2(m(T1).rings))).toBe(10_836);
++  });
++
++  it('by hand, through S1: the output holds the body so ended, every hard row holding', () => {
++    const { out, failed } = held(runOn([river, trib(0, [[0, 30_000], [0, -3000]])]));
++    expect(failed).toEqual([]);
++    expect(out.water.bodies[1]).toMatchObject({ id: T0, course: [pt(0, 30_000), pt(0, 999)], flowTo: 'water:river:0' });
++  });
++
++  it('a bowl, river from 240°, three tributaries, coarse cells, seed 2: the third ends at the second\'s water, 354 m of its course over land beyond gone, and no land drains to it from there', () => {
++    const r = family(bowl, 240, [90, -90, 180], 2, true);
++    const was = r.bodies[3].course ?? [];
++    const now = r.out.water.bodies[3];
++    const course = now.course ?? [];
++    expect([r.bodies[3].flowTo, now.id, now.flowTo]).toEqual([undefined, T2, T1]);
++    expect(course.slice(0, -1)).toEqual(was.slice(0, course.length - 1));
++    expect(now.widthProfile).toHaveLength(course.length);
++    expect(course.at(-1)).toEqual(pt(13_960, -67_075));
++    // the point on its bank by its end that the land beyond drained to
++    const ofIt = r.out.terrain.outfalls.filter((o) => o.water === T2).map((o) => [o.at.x, o.at.y]);
++    expect(ofIt.length).toBeGreaterThan(0);
++    expect(ofIt).not.toContainEqual([14_460, -67_081]);
++  });
++
++  it('`gully`, river from 0°, three tributaries, coarse cells, seed 1, an estuary: the third crosses the estuary and comes out 3 m beyond: it flows to the estuary, whose water it is, where the river was named', () => {
++    const r = family(gully, 0, [90, -90, 180], 1, true, 'estuary');
++    expect(r.bodies[3].flowTo).toBe('water:river:0');
++    const now = r.out.water.bodies.find((b) => b.id === T2);
++    expect(now?.flowTo).toBe('water:estuary:0');
++    expect(now?.course?.at(-1)).toEqual(pt(7518, -77_962));
++  });
++
++  it('`basin`, river from 160°, three tributaries, coarse cells, seed 3: the dry bed beyond the third\'s end drains to the second, two bank points of it in place of one of the third', () => {
++    const r = family(basin, 160, [90, -90, 180], 3, true);
++    const at = r.out.terrain.outfalls.map((o) => [o.water, o.at.x, o.at.y]);
++    expect(at).not.toContainEqual([T2, 70_645, -56_462]);
++    for (const q of [[T1, 70_706, -66_754], [T1, 71_355, -61_830]]) expect(at).toContainEqual(q);
++  });
++});

@@ -1,0 +1,669 @@
+== 0 chain: NOT done
+rc files: {'census-T-0': '1', 'census-T-1': '1', 'census-T-2': '1', 'fam-B-0': '0', 'fam-B-1': '0', 'fam-B-2': '0', 'fam-T-0': '0', 'fam-T-1': '0', 'fam-T-2': '0', 'hand-B': '0', 'hand-T': '0', 'named-B': '0', 'near10-B': '1', 'near10-T': '1', 'scan1000': '0'}
+
+== 1 mutants
+CONTROL	CONTROL	rc 0 clean=True	0 red (0 in hardening-s6; 0 by time)	
+L1a-body-never-drops	KILLED	rc 1 clean=True	1 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 1 (Q205, L26): the stage reads the refused body from the kernel's field P1: a refusal whose field names the tributary's shore, its text naming
+L1b-riverRefused-unset	KILLED	rc 1 clean=True	2 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 1 (Q205, L26): the stage reads the refused body from the kernel's field P2: the field naming the river: the stage refuses, no further rung
+L1c-no-estuary-branch	KILLED	rc 1 clean=True	1 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 1 (Q205, L26): the stage reads the refused body from the kernel's field P3: the field naming the estuary: the river stands whole, no estuary
+L1d-pattern-fallback-tributary	KILLED	rc 1 clean=True	1 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 1 (Q205, L26): the stage reads the refused body from the kernel's field P4: a text naming the tributary and no field: the stage stops with tha
+L1e-pattern-fallback-estuary	KILLED	rc 1 clean=True	1 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 1 (Q205, L26): the stage reads the refused body from the kernel's field P6: a text naming the estuary and no field: the stage stops with that 
+L1f-role-not-read	KILLED	rc 1 clean=True	1 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 1 (Q205, L26): the stage reads the refused body from the kernel's field P5: a field of another role: the stage stops with that text
+L1g-waterFaces-drops-field	KILLED	rc 1 clean=True	13 red (12 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean by hand, turn 0: the proofs pass the ring and the insertion refuses it; c
+L2a-le-at-4m2	KILLED	rc 1 clean=True	1 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 2 (N-s5c-1, N-s5c-2): `provedRings` at 4 m² exactly, and the hole as it was made a hole the clean leaves at 4 m² is kept and proved, one 1 cm 
+L2b-winding-of-clean	KILLED	rc 1 clean=True	1 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 2 (N-s5c-1, N-s5c-2): `provedRings` at 4 m² exactly, and the hole as it was made a ring made a hole whose clean winds the other way is dropped
+L3a-no-barb	KILLED	rc 1 clean=True	11 red (11 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean by hand, turn 0: the proofs pass the ring and the insertion refuses it; c
+L3b-v-before-w-alone	KILLED	rc 1 clean=True	6 red (6 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean by hand, turn 4: the proofs pass the ring and the insertion refuses it; c
+L3c-v-after-w-alone	KILLED	rc 1 clean=True	6 red (6 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean by hand, turn 0: the proofs pass the ring and the insertion refuses it; c
+L3d-lt-for-le	KILLED	rc 1 clean=True	1 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a co
+L3e-27cm	KILLED	rc 1 clean=True	1 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a co
+L3f-no-60-degrees	KILLED	rc 1 clean=True	1 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a co
+L3g-fixed-not-read	KILLED	rc 1 clean=True	5 red (3 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a co
+L3h-barbs-before-needles	KILLED	rc 1 clean=True	1 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean by hand: the needles go first, so a ring without a barb once they are gon
+L3k-own-25cm	KILLED	rc 1 clean=True	1 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a co
+L4a-edge-step-off	KILLED	rc 1 clean=True	8 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 4 (Q289 (a)): a river along the arena's edge holds its side by hand: the edge step moves a vertex 37 cm off the edge and leaves one 38 cm off 
+L4b-reach-60	KILLED	rc 1 clean=True	12 red (5 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 4 (Q289 (a)): a river along the arena's edge holds its side by hand: the edge step moves a vertex 37 cm off the edge and leaves one 38 cm off 
+L4c-reach-74	KILLED	rc 1 clean=True	12 red (5 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 4 (Q289 (a)): a river along the arena's edge holds its side by hand: the edge step moves a vertex 37 cm off the edge and leaves one 38 cm off 
+L4d-own-reach-36	KILLED	rc 1 clean=True	2 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 4 (Q289 (a)): a river along the arena's edge holds its side by hand: the edge step moves a vertex 37 cm off the edge and leaves one 38 cm off 
+L5a-step-off	KILLED	rc 1 clean=True	13 red (13 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one `basin`, river from 240°, two tributaries, seed 1: the kernel's ring of the s
+L5b-first-body-too	KILLED	rc 1 clean=True	3 red (2 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one by hand: a shard of 0.5 m² beside a later body's part goes and the part stand
+L5c-half-not-read	KILLED	rc 1 clean=True	2 red (2 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one by hand: a part in a film along the shore is left out with its area, the larg
+L5d-part-not-named	KILLED	rc 1 clean=True	5 red (5 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one `basin`, river from 120°, three tributaries, seed 1: of the third, cut into p
+L5e-shards-not-named	KILLED	rc 1 clean=True	2 red (2 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one by hand: a shard of 0.5 m² beside a later body's part goes and the part stand
+L5f-two-old-causes-alone	KILLED	rc 1 clean=True	10 red (10 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one `basin`, river from 240°, two tributaries, seed 1: the kernel's ring of the s
+L5g-kept-not-proved-together	KILLED	rc 1 clean=True	1 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one by hand: two parts that pass one by one and stand 40 cm apart stay refused; a
+L5h-throughWater-not-read	KILLED	rc 1 clean=True	1 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one by hand: two parts that pass one by one and stand 40 cm apart stay refused; a
+L5i-end-not-read	KILLED	rc 1 clean=True	5 red (5 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one `basin`, coarse, river from 80°, three tributaries, seed 1: the third would e
+L5j-no-bound	KILLED	rc 1 clean=True	3 red (3 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one `basin`, coarse, river from 80°, three tributaries, seed 1: the third would e
+L5k-none-allowed	KILLED	rc 1 clean=True	8 red (8 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one by hand: a shard of 0.5 m² beside a later body's part goes and the part stand
+L5l-walk-up-the-course	KILLED	rc 1 clean=True	10 red (10 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one `basin`, coarse, river from 80°, three tributaries, seed 1: the third would e
+L5m-edge-not-an-end	KILLED	rc 1 clean=True	1 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump a metre of land before the shore stands, more does not; the edge of the arena ends a c
+L5n-goes-on-never	KILLED	rc 1 clean=True	2 red (2 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one `basin`, river from 160°, three tributaries, seed 1: the third ends at anothe
+L5o-goes-on-always	KILLED	rc 1 clean=True	5 red (5 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one `basin`, river from 120°, three tributaries, seed 1: of the third, cut into p
+L5p-stump-not-read	KILLED	rc 1 clean=True	2 red (2 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump a kept part of twice the width stands, one a centimetre shorter is refused by name
+L5q-stump-gt-for-ge	KILLED	rc 1 clean=True	2 red (2 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump a kept part of twice the width stands, one a centimetre shorter is refused by name
+L5r-stump-half-the-width	KILLED	rc 1 clean=True	2 red (2 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump a kept part of twice the width stands, one a centimetre shorter is refused by name
+L5s-own-tie-stands	KILLED	rc 1 clean=True	1 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one by hand: the parts kept are the larger by area, never the equal
+L5u-own-last-text	KILLED	rc 1 clean=True	1 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump the ring sets are read in order: the first that stands is taken, and where none does t
+L5v-own-place-by-y	KILLED	rc 1 clean=True	2 red (2 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one `basin`, river from 120°, three tributaries, seed 1: of the third, cut into p
+L5x-own-no-mendStep	KILLED	rc 1 clean=True	4 red (4 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one `basin`, river from 240°, two tributaries, seed 1: the kernel's ring of the s
+L5y-own-no-centimetre-walk	KILLED	rc 1 clean=True	6 red (6 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one by hand: a shard of 0.5 m² beside a later body's part goes and the part stand
+L5z-own-no-chain-point-stands	KILLED	rc 1 clean=True	1 red (1 in hardening-s6; 0 by time)	hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump a chain that ends in the part's water past its last whole metre stands, one that never
+mutants killed 46, not killed 0, without rc 0
+
+== 2 hand probes
+-- hand-T rc 0
+{
+ "barbs": {
+  "rings": 3000,
+  "proofsPass": 3000,
+  "near": 732,
+  "far": 2268,
+  "rawRefusedNear": 535,
+  "rawRefusedFar": 0,
+  "cleanedChanged": 732,
+  "cleanedRefusedNear": 1,
+  "cleanedRefusedFar": 0,
+  "cleanNull": 0,
+  "worstLossCm2": 74500,
+  "examples": [
+   {
+    "v": [
+     15,
+     26
+    ],
+    "deg": 59.3,
+    "len": 30.2,
+    "far": [
+     3979,
+     0
+    ],
+    "kept": 5
+   }
+  ]
+ },
+ "endAtShore": {
+  "land 0 cm before the earlier shore": [
+   "shards dropped"
+  ],
+  "land 1 cm before the earlier shore": [
+   "shards dropped"
+  ],
+  "land 60 cm before the earlier shore": [
+   "shards dropped"
+  ],
+  "land 97 cm before the earlier shore": [
+   "shards dropped"
+  ],
+  "land 98 cm before the earlier shore": [
+   "shards dropped"
+  ],
+  "land 99 cm before the earlier shore": "its sound parts end in dry land",
+  "land 100 cm before the earlier shore": "its sound parts end in dry land",
+  "land 101 cm before the earlier shore": "its sound parts end in dry land",
+  "land 102 cm before the earlier shore": "its sound parts end in dry land",
+  "land 150 cm before the earlier shore": "its sound parts end in dry land"
+ },
+ "endAtEdge": {
+  "land 0 cm before the arena's edge": [
+   "shards dropped"
+  ],
+  "land 60 cm before the arena's edge": [
+   "shards dropped"
+  ],
+  "land 98 cm before the arena's edge": [
+   "shards dropped"
+  ],
+  "land 99 cm before the arena's edge": [
+   "shards dropped"
+  ],
+  "land 100 cm before the arena's edge": "its sound parts end in dry land",
+  "land 101 cm before the arena's edge": "its sound parts end in dry land",
+  "land 102 cm before the arena's edge": "its sound parts end in dry land"
+ },
+ "stump": {
+  "part 1598 cm long, width 800": "no sound part as long as twice its width of 800 cm",
+  "part 1599 cm long, width 800": "no sound part as long as twice its width of 800 cm",
+  "part 1600 cm long, width 800": [
+   "shards dropped"
+  ],
+  "part 1601 cm long, width 800": [
+   "shards dropped"
+  ]
+ },
+ "firstBody": null,
+ "headInLand": [
+  "shards dropped"
+ ],
+ "secondSetStands": [
+  [
+   24000,
+   300
+  ],
+  [
+   30000,
+   300
+  ],
+  [
+   30000,
+   1100
+  ],
+  [
+   24000,
+   1100
+  ]
+ ],
+ "folds": {
+  "crossing at 20 degrees": {
+   "m2": 719.97,
+   "afterTheCleanAlone": 719.97,
+   "afterStep1": 261.1236,
+   "how": [
+    "a fold along the shore dropped"
+   ],
+   "left": null,
+   "provedAlone": 719.97
+  },
+  "crossing at 25 degrees": {
+   "m2": 719.84405,
+   "afterTheCleanAlone": 719.84405,
+   "afterStep1": 282.62605,
+   "how": [
+    "a fold along the shore dropped"
+   ],
+   "left": null,
+   "provedAlone": 719.84405
+  },
+  "crossing at 29 degrees": {
+   "m2": 720.3061,
+   "afterTheCleanAlone": 720.3061,
+   "afterStep1": 295.1769,
+   "how": [
+    "a fold along the shore dropped"
+   ],
+   "left": null,
+   "provedAlone": 720.3061
+  },
+  "crossing at 31 degrees": {
+   "m2": 720.14705,
+   "afterTheCleanAlone": 720.14705,
+   "afterStep1": 720.14705,
+   "how": [],
+   "left": null,
+   "provedAlone": 720.14705
+  },
+  "crossing at 45 degrees": {
+   "m2": 720.3765,
+   "afterTheCleanAlone": 720.3765,
+   "afterStep1": 720.3765,
+   "how": [],
+   "left": null,
+   "provedAlone": 720.3765
+  },
+  "crossing at 90 degrees": {
+   "m2": 720,
+   "afterTheCleanAlone": 720,
+   "afterStep1": 720,
+   "how": [],
+   "left": null,
+   "provedAlone": 720
+  }
+ }
+}
+-- hand-B rc 0
+{
+ "barbs": {
+  "rings": 3000,
+  "proofsPass": 3000,
+  "near": 732,
+  "far": 2268,
+  "rawRefusedNear": 535,
+  "rawRefusedFar": 0,
+  "cleanedChanged": 27,
+  "cleanedRefusedNear": 515,
+  "cleanedRefusedFar": 0,
+  "cleanNull": 0,
+  "worstLossCm2": 74500,
+  "examples": [
+   {
+    "v": [
+     35,
+     21
+    ],
+    "deg": 31.3,
+    "len": 41,
+    "far": [
+     3627,
+     0
+    ],
+    "kept": 5
+   },
+   {
+    "v": [
+     31,
+     19
+    ],
+    "deg": 31.5,
+    "len": 36.6,
+    "far": [
+     4187,
+     0
+    ],
+    "kept": 5
+   },
+   {
+    "v": [
+     33,
+     26
+    ],
+    "deg": 39,
+    "len": 41.9,
+    "far": [
+     3979,
+     0
+    ],
+    "kept": 5
+   },
+   {
+    "v": [
+     28,
+     26
+    ],
+    "deg": 43,
+    "len": 37.8,
+    "far": [
+     4965,
+     0
+    ],
+    "kept": 5
+   },
+   {
+    "v": [
+     27,
+     21
+    ],
+    "deg": 38,
+    "len": 34.4,
+    "far": [
+     4281,
+     0
+    ],
+    "kept": 5
+   },
+   {
+    "v": [
+     28,
+     20
+    ],
+    "deg": 35.9,
+    "len": 34.3,
+    "far": [
+     4566,
+     0
+    ],
+    "kept": 5
+   },
+   {
+    "v": [
+     27,
+     22
+    ],
+    "deg": 39.1,
+    "len": 34.7,
+    "far": [
+     3801,
+     0
+    ],
+    "kept": 5
+   },
+   {
+    "v": [
+     24,
+     22
+    ],
+    "deg": 41.5,
+    "len": 32.4,
+    "far": [
+     4557,
+     0
+    ],
+    "kept": 5
+   },
+   {
+    "v": [
+     29,
+     25
+    ],
+    "deg": 40.4,
+    "len": 38.1,
+    "far": [
+     3440,
+     0
+    ],
+    "kept": 5
+   },
+   {
+    "v": [
+     29,
+     24
+    ],
+    "deg": 39.8,
+    "len": 37.7,
+    "far": [
+     4279,
+     0
+    ],
+    "kept": 5
+   },
+   {
+    "v": [
+     24,
+     20
+    ],
+    "deg": 39,
+    "len": 31.4,
+    "far": [
+     4769,
+     0
+    ],
+    "kept": 5
+   },
+   {
+    "v": [
+     30,
+     26
+    ],
+    "deg": 40.2,
+    "len": 39.6,
+    "far": [
+     3367,
+     0
+    ],
+    "kept": 5
+   }
+  ]
+ },
+ "folds": {
+  "crossing at 20 degrees": {
+   "m2": 719.97,
+   "afterTheCleanAlone": 719.97,
+   "afterStep1": 261.1236,
+   "how": [
+    "a fold along the shore dropped"
+   ],
+   "left": null,
+   "provedAlone": 719.97
+  },
+  "crossing at 25 degrees": {
+   "m2": 719.84405,
+   "afterTheCleanAlone": 719.84405,
+   "afterStep1": 282.62605,
+   "how": [
+    "a fold along the shore dropped"
+   ],
+   "left": null,
+   "provedAlone": 719.84405
+  },
+  "crossing at 29 degrees": {
+   "m2": 720.3061,
+   "afterTheCleanAlone": 720.3061,
+   "afterStep1": 295.1769,
+   "how": [
+    "a fold along the shore dropped"
+   ],
+   "left": null,
+   "provedAlone": 720.3061
+  },
+  "crossing at 31 degrees": {
+   "m2": 720.14705,
+   "afterTheCleanAlone": 720.14705,
+   "afterStep1": 720.14705,
+   "how": [],
+   "left": null,
+   "provedAlone": 720.14705
+  },
+  "crossing at 45 degrees": {
+   "m2": 720.3765,
+   "afterTheCleanAlone": 720.3765,
+   "afterStep1": 720.3765,
+   "how": [],
+   "left": null,
+   "provedAlone": 720.3765
+  },
+  "crossing at 90 degrees": {
+   "m2": 720,
+   "afterTheCleanAlone": 720,
+   "afterStep1": 720,
+   "how": [],
+   "left": null,
+   "provedAlone": 720
+  }
+ }
+}
+
+== 3 near at 10 runs, seed 779804154, tree mirror against base mirror
+T near rc=1: 49 of 49 files, 625 tests passed, 95 failed, seed 779804154, strength 10
+B near rc=1: 48 of 48 files, 578 tests passed, 104 failed, seed 779804154, strength 10
+tree reds by folder {'packages/layout/test/siting': 95}
+base reds by folder {'packages/layout/test/siting': 95, 'packages/site/test/water': 9}
+red on the tree only:
+red on the base only: 9
+   ('packages/site/test/water/hardening-s7.test.ts', "LINE 2: a jog of the bank (Q248) the slice of town 411, on the kernel's ring only: the body stands on the refused ring less the jog's one vertex, the mend reported after the fast ring's cause")
+   ('packages/site/test/water/hardening-s7.test.ts', "LINE 2: a jog of the bank (Q248) the slice of town 980, on the kernel's ring only: the body stands on the refused ring less the jog's one vertex, the mend reported after the fast ring's cause")
+   ('packages/site/test/water/hardening-s7.test.ts', "LINE 2: a neck of land under 60 cm (Q248) a ring refused for another cause never enters the rung: rings that meet, and a ring that is not simple, keep today's text")
+   ('packages/site/test/water/hardening-s7.test.ts', "LINE 5: the kernel's clip leaves its vertices beside the arena's edge a river entering at a slope of 0.0125, on the kernel's ring only: the kept water is the clip's within 1 %, S1 commits it, and it holds the edge at its inlet")
+   ('packages/site/test/water/mouths.test.ts', "LINE 4: a mouth the overlay left beside its shore (N-s5c-4) a tributary that already stood on the kernel's ring keeps every byte: `basin`, river from 0°, coarse cells, seed 3 — a vertex of it lies off the shore within the weld's reach, but the proofs pass and the rung is never entered")
+   ('packages/site/test/water/mouths.test.ts', "LINE 4: a mouth the overlay left beside its shore (N-s5c-4) basin, river from 0°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding")
+   ('packages/site/test/water/mouths.test.ts', "LINE 4: a mouth the overlay left beside its shore (N-s5c-4) basin, river from 0°, default cells, seed 2: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding")
+   ('packages/site/test/water/mouths.test.ts', "LINE 4: a mouth the overlay left beside its shore (N-s5c-4) eastward, river from 320°, coarse cells, seed 3: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding")
+   ('packages/site/test/water/mouths.test.ts', "LINE 4: a mouth the overlay left beside its shore (N-s5c-4) valley, river from 200°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding")
+   ('packages/site/test/water/hardening-s7.test.ts', "LINE 2: a jog of the bank (Q248) the slice of town 411, on the kernel's ring only: the body stands on the refused ring less the jog's one vertex, the mend reported after the fast ring's cause")
+   ('packages/site/test/water/hardening-s7.test.ts', "LINE 2: a jog of the bank (Q248) the slice of town 980, on the kernel's ring only: the body stands on the refused ring less the jog's one vertex, the mend reported after the fast ring's cause")
+   ('packages/site/test/water/hardening-s7.test.ts', "LINE 2: a neck of land under 60 cm (Q248) a ring refused for another cause never enters the rung: rings that meet, and a ring that is not simple, keep today's text")
+   ('packages/site/test/water/hardening-s7.test.ts', "LINE 5: the kernel's clip leaves its vertices beside the arena's edge a river entering at a slope of 0.0125, on the kernel's ring only: the kept water is the clip's within 1 %, S1 commits it, and it holds the edge at its inlet")
+   ('packages/site/test/water/mouths.test.ts', "LINE 4: a mouth the overlay left beside its shore (N-s5c-4) a tributary that already stood on the kernel's ring keeps every byte: `basin`, river from 0°, coarse cells, seed 3 — a vertex of it lies off the shore within the weld's reach, but the proofs pass and the rung is never entered")
+   ('packages/site/test/water/mouths.test.ts', "LINE 4: a mouth the overlay left beside its shore (N-s5c-4) basin, river from 0°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding")
+   ('packages/site/test/water/mouths.test.ts', "LINE 4: a mouth the overlay left beside its shore (N-s5c-4) basin, river from 0°, default cells, seed 2: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding")
+   ('packages/site/test/water/mouths.test.ts', "LINE 4: a mouth the overlay left beside its shore (N-s5c-4) eastward, river from 320°, coarse cells, seed 3: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding")
+   ('packages/site/test/water/mouths.test.ts', "LINE 4: a mouth the overlay left beside its shore (N-s5c-4) valley, river from 200°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding")
+red on both 95, of them with another message (first 120 chars): 38
+   ('packages/layout/test/siting/selection.test.ts', "no source of the package writes what a kept selection stands on it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value") 
+     T: AssertionError: expected [ …(13) ] to deeply equal [ …(12) ] at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/selection.test.ts: 
+     B: AssertionError: expected [ …(13) ] to deeply equal [ …(12) ] at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/selection.test.ts:
+   ('packages/layout/test/siting/decks.test.ts', "§4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) the small river frame at seed 914597522 (Q52 D)") 
+     T: AssertionError: expected [ +0, 1 ] to deeply equal [] at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/decks.test.ts:72:102 at f 
+     B: AssertionError: expected [ +0, 1 ] to deeply equal [] at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/decks.test.ts:72:102 at f
+   ('packages/layout/test/siting/clear.test.ts', "the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) seed 2931: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear") 
+     T: AssertionError: expected 0 to be greater than 0 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/clear.test.ts:431:32 at file:// 
+     B: AssertionError: expected 0 to be greater than 0 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/clear.test.ts:431:32 at file://
+   ('packages/layout/test/siting/selection.test.ts', "levelSet answers as on a fresh field, whatever it was asked before with an unwalled stage's reach over water between, on a town with a river") 
+     T: AssertionError: expected 2 to be 3 // Object.is equality at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/selection.test.ts:149: 
+     B: AssertionError: expected 2 to be 3 // Object.is equality at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/selection.test.ts:149:
+   ('packages/layout/test/siting/clear.test.ts', "the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) seed 2466: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear") 
+     T: AssertionError: expected 0 to be greater than 0 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/clear.test.ts:431:32 at file:// 
+     B: AssertionError: expected 0 to be greater than 0 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/clear.test.ts:431:32 at file://
+   ('packages/layout/test/siting/picks.test.ts', 'picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) seed 3, river at x 200–240 m, deck at y 0 m: no pick or gate on water, every route served, N gates') 
+     T: AssertionError: expected 0 to be greater than 0 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/picks.test.ts:252:27 at file:// 
+     B: AssertionError: expected 0 to be greater than 0 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/picks.test.ts:252:27 at file://
+   ('packages/layout/test/siting/selection.test.ts', 'levelSet answers as on a fresh field, whatever it was asked before beside the rounding the reach over water changes nothing, on a town where the two rules differ') 
+     T: AssertionError: expected 1 to be greater than 5 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/selection.test.ts:165:24 at fil 
+     B: AssertionError: expected 1 to be greater than 5 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/selection.test.ts:165:24 at fil
+   ('packages/layout/test/siting/span-water.test.ts', "an unwalled stage takes the water between its own banks and no other (C-0602) a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside") 
+     T: AssertionError: expected 230 to be greater than 230 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/span-water.test.ts:74:49 at 
+     B: AssertionError: expected 230 to be greater than 230 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/span-water.test.ts:74:49 at
+   ('packages/layout/test/siting/picks.test.ts', 'nested picks (§4.2 S3 (4)) a candidate added beside a pick already taken, which its gap keeps from ever winning, changes no pick') 
+     T: AssertionError: expected 12 to be greater than 20 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/picks.test.ts:153:19 at file: 
+     B: AssertionError: expected 12 to be greater than 20 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/picks.test.ts:153:19 at file:
+   ('packages/layout/test/siting/levelset.test.ts', 'the level set (C-0017) spans a river: the water the selection reaches from its banks is selected, never counted as land, and the boundary crosses the river (C-0201 (8))') 
+     T: AssertionError: expected 0 to be greater than 5 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/levelset.test.ts:178:25 at file 
+     B: AssertionError: expected 0 to be greater than 5 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/levelset.test.ts:178:25 at file
+   ('packages/layout/test/siting/shore.test.ts', 'the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0601) small site 3, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds') 
+     T: AssertionError: expected true to be false // Object.is equality at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/shore.test.ts:2 
+     B: AssertionError: expected true to be false // Object.is equality at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/shore.test.ts:2
+   ('packages/layout/test/siting/picks.test.ts', "nested picks (§4.2 S3 (4)) holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3") 
+     T: AssertionError: expected [ …(3) ] to deeply equal [ …(3) ] at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/picks.test.ts:64:33  
+     B: AssertionError: expected [ …(3) ] to deeply equal [ …(3) ] at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/picks.test.ts:64:33 
+   ('packages/layout/test/siting/clear.test.ts', "the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) seed 2126: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear") 
+     T: AssertionError: expected 0 to be greater than 0 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/clear.test.ts:431:32 at file:// 
+     B: AssertionError: expected 0 to be greater than 0 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/clear.test.ts:431:32 at file://
+   ('packages/layout/test/siting/course.test.ts', 'streets that meet, part and meet again are counted (C-0603) the slice reports them, of its routes as laid: whole routes, one that meets another inside and again in the land among them') 
+     T: AssertionError: expected +0 to be 3 // Object.is equality at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/course.test.ts:489:32 
+     B: AssertionError: expected +0 to be 3 // Object.is equality at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/course.test.ts:489:32
+   ('packages/layout/test/siting/decks.test.ts', "§4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C)") 
+     T: AssertionError: expected 1 to be 2 // Object.is equality at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/decks.test.ts:62:34 at 
+     B: AssertionError: expected 1 to be 2 // Object.is equality at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/decks.test.ts:62:34 at
+   ('packages/layout/test/siting/radius.test.ts', 'a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) where no way leads there it goes to the nearest of all rim nodes') 
+     T: TypeError: Cannot read properties of undefined (reading 'ordinal') at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/radius.test. 
+     B: TypeError: Cannot read properties of undefined (reading 'ordinal') at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/radius.test.
+   ('packages/layout/test/siting/course.test.ts', "a street on a made slope (C-0603) 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not") 
+     T: AssertionError: expected 27 to be greater than 30 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/course.test.ts:159:46 at Arra 
+     B: AssertionError: expected 27 to be greater than 30 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/course.test.ts:159:46 at Arra
+   ('packages/layout/test/siting/decks.test.ts', "§4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) the small river frame at seed 3484178840 (Q52 D)") 
+     T: AssertionError: expected [ …(2) ] to deeply equal [ …(2) ] at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/decks.test.ts:74:54  
+     B: AssertionError: expected [ …(2) ] to deeply equal [ …(2) ] at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/decks.test.ts:74:54 
+   ('packages/layout/test/siting/course.test.ts', 'a course keeps off the boundary (C-0604) flat CITY 2, 6, 13, 32 and 33: beyond the fifth node from its gate no course has a node beside the boundary, though one of each town had as solved') 
+     T: AssertionError: expected 0 to be greater than 2 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/course.test.ts:329:82 at file:/ 
+     B: AssertionError: expected 0 to be greater than 2 at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/course.test.ts:329:82 at file:/
+   ('packages/layout/test/siting/course.test.ts', 'a course keeps off the boundary (C-0604) flat CITY 50 and 53: the street inside is not made straight along the wall') 
+     T: AssertionError: expected false to be true // Object.is equality at /home/user/maps-scratch/waves/check-M0-e-03/s6/mT/packages/layout/test/siting/course.test.ts: 
+     B: AssertionError: expected false to be true // Object.is equality at /home/user/maps-scratch/waves/check-M0-e-03/s6/mB/packages/layout/test/siting/course.test.ts:
+
+== 4 scan tests at 1000 runs (tree): rc 0
+files 6, passed 123, failed 0
+
+== 5 the families (unique runs; the 120 runs both sets hold are counted twice in the figures marked x2)
+-- before (base mirror)
+     refused: at the commit (no entry) x2: 13
+     refused: not clear (meets an earlier body) x2: 1
+     refused: not clear (near-touch) x2: 36
+     refused: not clear (not simple) x2: 6
+     refused: not clear (rings meet) x2: 12
+   dropped empty (1 tributaries) x2: 1
+   dropped empty (2 tributaries) x2: 7
+   dropped empty (3 tributaries) x2: 16
+   dropped empty x2: 24
+   dropped refused (2 tributaries) x2: 4
+   dropped refused (3 tributaries) x2: 64
+   dropped refused x2: 68
+   retried x2: 8
+   runs: 4392
+   runs x2: 4512
+-- after (tree mirror)
+     refused: at the commit (no entry) x2: 14
+     refused: end in dry land x2: 6
+     refused: not clear (near-touch) x2: 7
+   dropped empty (1 tributaries) x2: 1
+   dropped empty (2 tributaries) x2: 7
+   dropped empty (3 tributaries) x2: 16
+   dropped empty x2: 24
+   dropped refused (2 tributaries) x2: 3
+   dropped refused (3 tributaries) x2: 24
+   dropped refused x2: 27
+   retried x2: 9
+   runs: 4392
+   runs x2: 4512
+runs on both sides 4392; moved 48 (x2: 48); moved WITHOUT a refused body before: []
+equal among the runs with no refused body before: 4324 of 4324
+bodies that stand after and not before (x2): 41; bodies that stood before and not after: []
+refused after, by run:
+   basin|200|3|none|default|1 water:tributary:2 | meets an earlier body; the kernel's ring: not clear (not simple); its sound parts end in dry land
+   basin|240|3|estuary|coarse|1 water:tributary:2 | no entry (refused at the commit)
+   basin|240|3|none|coarse|1 water:tributary:2 | no entry (refused at the commit)
+   basin|80|3|estuary|default|3 water:tributary:2 | no entry (refused at the commit)
+   basin|80|3|none|coarse|1 water:tributary:2 | meets an earlier body; the kernel's ring: not clear (rings meet); its sound parts end in dry land
+   basin|90|2|estuary|default|3 water:tributary:1 | meets an earlier body; the kernel's ring: not clear (near-touch)
+   bowlR|0|2|estuary|coarse|2 water:tributary:1 | no entry (refused at the commit)
+   bowlR|0|3|estuary|coarse|2 water:tributary:1 | no entry (refused at the commit)
+   bowlR|160|3|estuary|coarse|3 water:tributary:2 | meets an earlier body; the kernel's ring: not clear (near-touch); its sound parts end in dry land
+   bowlR|160|3|none|coarse|3 water:tributary:2 | meets an earlier body; the kernel's ring: not clear (near-touch); its sound parts end in dry land
+   bowlR|200|3|estuary|coarse|2 water:tributary:2 | meets an earlier body; the kernel's ring: not clear (near-touch)
+   bowlR|200|3|estuary|default|1 water:tributary:2 | no entry (refused at the commit)
+   bowlR|200|3|none|coarse|2 water:tributary:2 | meets an earlier body; the kernel's ring: not clear (near-touch)
+   bowlR|200|3|none|default|1 water:tributary:2 | no entry (refused at the commit)
+   bowlR|240|3|estuary|coarse|1 water:tributary:2 | meets an earlier body; the kernel's ring: not clear (rings meet); its sound parts end in dry land
+   bowlR|240|3|estuary|default|3 water:tributary:2 | no entry (refused at the commit)
+   bowlR|240|3|none|coarse|1 water:tributary:2 | meets an earlier body; the kernel's ring: not clear (rings meet); its sound parts end in dry land
+   bowlR|240|3|none|default|3 water:tributary:2 | no entry (refused at the commit)
+   bowlR|320|3|estuary|default|3 water:tributary:2 | meets an earlier body; the kernel's ring: not clear (near-touch)
+   bowlR|320|3|none|default|3 water:tributary:2 | meets an earlier body; the kernel's ring: not clear (near-touch)
+   bowlR|40|3|estuary|coarse|1 water:tributary:2 | no entry (refused at the commit)
+   bowlR|40|3|estuary|coarse|2 water:tributary:2 | meets an earlier body; the kernel's ring: not clear (near-touch)
+   bowlR|40|3|none|coarse|1 water:tributary:2 | no entry (refused at the commit)
+   bowlR|40|3|none|coarse|2 water:tributary:2 | meets an earlier body; the kernel's ring: not clear (near-touch)
+   valleyFallingEast|200|2|estuary|default|1 water:tributary:1 | no entry (refused at the commit)
+   valleyWithRidge|120|3|estuary|coarse|2 water:tributary:2 | no entry (refused at the commit)
+   valleyWithRidge|120|3|none|coarse|2 water:tributary:2 | no entry (refused at the commit)
+moved runs:
+   basin|0|3|none|default|1 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   basin|120|3|estuary|coarse|1 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   basin|120|3|estuary|coarse|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   basin|120|3|estuary|default|1 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   basin|120|3|none|coarse|1 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   basin|120|3|none|coarse|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   basin|120|3|none|default|1 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   basin|160|3|estuary|coarse|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   basin|160|3|estuary|default|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   basin|160|3|none|coarse|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> True
+   basin|160|3|none|default|1 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   basin|200|3|estuary|coarse|2 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   basin|200|3|estuary|default|1 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   basin|200|3|none|coarse|2 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   basin|200|3|none|default|1 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | retried False -> False
+   basin|240|2|none|default|1 | before dropped [{'id': 'water:tributary:1', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   basin|240|3|estuary|default|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   basin|240|3|none|default|1 | before dropped [{'id': 'water:tributary:1', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   basin|280|3|estuary|default|2 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   basin|40|3|none|coarse|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   basin|80|3|estuary|default|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | retried False -> False
+   basin|80|3|none|coarse|1 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | retried False -> False
+   basin|80|3|none|default|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|120|3|estuary|default|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|120|3|none|default|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|160|3|estuary|coarse|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | retried False -> False
+   bowlR|160|3|estuary|default|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|160|3|none|coarse|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | retried False -> False
+   bowlR|160|3|none|default|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|200|3|estuary|coarse|1 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|200|3|estuary|coarse|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|200|3|estuary|default|2 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|200|3|none|coarse|1 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|200|3|none|coarse|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|200|3|none|default|2 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|240|3|estuary|coarse|1 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | retried False -> False
+   bowlR|240|3|estuary|coarse|2 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|240|3|none|coarse|1 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | retried False -> False
+   bowlR|240|3|none|coarse|2 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|320|3|estuary|coarse|1 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|320|3|estuary|default|1 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|320|3|none|coarse|1 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|320|3|none|default|1 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|320|3|none|default|2 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|40|3|estuary|coarse|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|40|3|estuary|default|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|40|3|none|coarse|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+   bowlR|40|3|none|default|3 | before dropped [{'id': 'water:tributary:2', 'reason': 'refused'}] | after dropped [] | retried False -> False
+after: second entries naming a part left out: 30 ; 'where its course goes on': 26
+
+== 6 the 4 000 rivers
+-- before (base mirror)
+   course ends on the edge: 20
+   retried: 1
+   ring fast: 2
+   ring kernel: 8
+   rivers: 10
+   ! relief-3000|default|440 {'retried': True} []
+-- after (tree mirror)
+   course ends on the edge: 2520
+   ring fast: 1304
+   ring kernel: 20
+   rivers: 1324
+   stubs (ends under 30 m apart): 57
+rivers on both sides 1; moved in S1 output or L0 digest: 0: []
+   relief-60|coarse|420 | before [('W', True, 23045), ('S', True, 4449)] kernel False | after [('W', True, 23045), ('S', True, 4449)] kernel False
+   relief-60|coarse|946 | before [('W', True, 2089), ('N', True, 4292)] kernel False | after [] None None
+   relief-60|default|184 | before [('W', True, 46782), ('S', True, 2049)] kernel False | after [] None None
+   relief-60|default|982 | before [('W', True, 15525), ('N', True, 4758)] kernel False | after [] None None
+   relief-60|default|639 | before [('W', True, 94903), ('N', True, 3073)] kernel False | after [] None None
+   relief-60|default|409 | before [('W', True, 36901), ('S', True, 11911)] kernel False | after [] None None
+   relief-3000|default|440 | before [('W', True, 1023), ('S', True, 3186)] kernel True | after [] None None
+   relief-3000|default|119 | before [('W', True, 1104), ('N', True, 6769)] fast False | after [] None None

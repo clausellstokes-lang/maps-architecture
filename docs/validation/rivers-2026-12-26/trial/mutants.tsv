@@ -1,0 +1,42 @@
+control	 Tests 29 passed (29)	
+B1-no-barb	 Tests 10 failed | 19 passed (29)	by hand, turn 0: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 1: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 2: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 3: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 4: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 5: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 6: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 7: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a corner over 60° st|the slice of relief-3000 `default` 683 as its river ran on M0-e-03 S7's tree: the fast rin|
+B2-one-side-only	 Tests 5 failed | 24 passed (29)	by hand, turn 4: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 5: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 6: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 7: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a corner over 60° st|
+B3-other-side-only	 Tests 5 failed | 24 passed (29)	by hand, turn 0: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 1: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 2: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 3: the proofs pass the ring and the insertion refuses it; cleaned it is one |the slice of relief-3000 `default` 683 as its river ran on M0-e-03 S7's tree: the fast rin|
+B7-barbs-before-needles	 Tests 1 failed | 28 passed (29)	a ring made a hole whose clean winds the other way is dropped as a hole; its mirror, made |
+B4-strict-reach	 Tests 1 failed | 28 passed (29)	by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a corner over 60° st|
+B5-reach-27	 Tests 1 failed | 28 passed (29)	by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a corner over 60° st|
+B6-no-angle	 Tests 1 failed | 28 passed (29)	by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a corner over 60° st|
+B6b-no-angle-no-sign	 Tests 2 failed | 27 passed (29)	by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a corner over 60° st|by hand: the needles go first, so a ring without a barb once they are gone is the ring the|
+B8-fixed-ignored	 Tests 2 failed | 27 passed (29)	`basin`, river from 240°, two tributaries, seed 1: the kernel's ring of the second, refus|by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a corner over 60° st|
+M1-body-never-dropped	 Tests 1 failed | 28 passed (29)	P1: a refusal whose field names the tributary's shore, its text naming none: the tributary|
+M2-river-not-set	 Tests 1 failed | 28 passed (29)	P2: the field naming the river: the stage refuses, no further rung|
+M3-no-estuary-branch	 Tests 1 failed | 28 passed (29)	P3: the field naming the estuary: the river stands whole, no estuary|
+M4-text-fallback	 Tests 1 failed | 28 passed (29)	P4: a text naming the tributary and no field: the stage stops with that text|
+M5-any-role	 Tests 1 failed | 28 passed (29)	P5: a field of another role: the stage stops with that text|
+M6-text-fallback-estuary	 Tests 1 failed | 28 passed (29)	P6: a text naming the estuary and no field: the stage stops with that text|
+M7-field-not-kept	 Tests 12 failed | 17 passed (29)	P1: a refusal whose field names the tributary's shore, its text naming none: the tributary|P2: the field naming the river: the stage refuses, no further rung|P3: the field naming the estuary: the river stands whole, no estuary|by hand, turn 0: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 1: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 2: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 3: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 4: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 5: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 6: the proofs pass the ring and the insertion refuses it; cleaned it is one |by hand, turn 7: the proofs pass the ring and the insertion refuses it; cleaned it is one |the kernel's own refusals: on the four rings of Q20 the old expression, read off the text,|
+K8-le	 Tests 1 failed | 28 passed (29)	a hole the clean leaves at 4 m² is kept and proved, one 1 cm lower is dropped|
+K9-csign	 Tests 1 failed | 28 passed (29)	a ring made a hole whose clean winds the other way is dropped as a hole; its mirror, made |
+E1-edge-step-off	 Tests 1 failed | 28 passed (29)	by hand: the edge step moves a vertex 37 cm off the edge and leaves one 38 cm off it|
+E2-edge-reach-74	 Tests 1 failed | 28 passed (29)	by hand: the edge step moves a vertex 37 cm off the edge and leaves one 38 cm off it|
+E3-edge-reach-60	 Tests 1 failed | 28 passed (29)	by hand: the edge step moves a vertex 37 cm off the edge and leaves one 38 cm off it|
+R1-no-parts	 Tests 5 failed | 24 passed (29)	`basin`, river from 120°, three tributaries, seed 1: of the third, cut into parts by the |`basin`, river from 240°, two tributaries, seed 1: the kernel's ring of the second, refus|by hand: a part in a film along the shore is left out with its area, the larger part stand|by hand: a shard of 0.5 m² beside a later body's part goes and the part stands; for a fir|by hand: two parts that pass one by one and stand 40 cm apart stay refused; a part whose s|
+R2-parts-for-first-body	 Tests 2 failed | 27 passed (29)	by hand: a part in a film along the shore is left out with its area, the larger part stand|by hand: a shard of 0.5 m² beside a later body's part goes and the part stands; for a fir|
+R3-parts-any-share	 Tests 1 failed | 28 passed (29)	by hand: a part in a film along the shore is left out with its area, the larger part stand|
+R4-parts-not-named	 Tests 3 failed | 26 passed (29)	`basin`, river from 120°, three tributaries, seed 1: of the third, cut into parts by the |by hand: a part in a film along the shore is left out with its area, the larger part stand|by hand: two parts that pass one by one and stand 40 cm apart stay refused; a part whose s|
+R5-shards-not-named	 Tests 1 failed | 28 passed (29)	by hand: a shard of 0.5 m² beside a later body's part goes and the part stands; for a fir|
+R6-only-two-causes	 Tests 4 failed | 25 passed (29)	`basin`, river from 120°, three tributaries, seed 1: of the third, cut into parts by the |`basin`, river from 240°, two tributaries, seed 1: the kernel's ring of the second, refus|by hand: a shard of 0.5 m² beside a later body's part goes and the part stands; for a fir|by hand: two parts that pass one by one and stand 40 cm apart stay refused; a part whose s|
+B0-barbs-in-the-needle-pass	 Tests 1 failed | 28 passed (29)	by hand: the needles go first, so a ring without a barb once they are gone is the ring the|
+R3-half-not-read	      Tests  1 failed | 33 passed (34)
+L1-dry-end-not-read	      Tests  3 failed | 31 passed (34)
+L2-no-gap-allowed	      Tests  9 failed | 25 passed (34)
+L3-bound-taken-away	      Tests  2 failed | 32 passed (34)
+L4-edge-not-an-end	      Tests  1 failed | 33 passed (34)
+L5-walked-up	      Tests  7 failed | 27 passed (34)
+L6-goes-on-never	      Tests  2 failed | 32 passed (34)
+L7-goes-on-always	      Tests  4 failed | 30 passed (34)
+S3-stump-not-read	      Tests  1 failed | 33 passed (34)
+S4-strict	      Tests  1 failed | 33 passed (34)
+S5-half-for-width	      Tests  1 failed | 33 passed (34)
+R7-not-together	      Tests  1 failed | 33 passed (34)
+R8-through-water	      Tests  1 failed | 33 passed (34)

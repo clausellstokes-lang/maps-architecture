@@ -17,7 +17,7 @@
 // (`provedRings`); a body they cannot make clear is dropped there, reason `refused`. The stage draws nothing (no stream
 // key). Its input carries the kernel façade the runner hands it: §14's `run(input, ctx)` has no kernel parameter and the
 // StageContext no kernel slot (C-0229 (1)).
-import { checkStageEnd, err, ok, STAGES, type Invariant, type InvariantResult, type Kernel, type KernelError, type KernelResult, type LatticePoint, type Plat, type Warning } from '@plat/kernel';
+import { checkStageEnd, err, ok, STAGES, type Invariant, type InvariantResult, type Kernel, type KernelError, type KernelResult, type LatticePoint, type Plat, type RoleKey, type Warning } from '@plat/kernel';
 import type { Bridge, Cm, GeomRef, HydroGrid, Id, Outfall, PointCm, Rung, Scope, Stage, StageContext, WaterBody, WaterSet, WorkLimitLaw } from '@plat/model';
 import { loadWorkLimits, workLimitOf } from '@plat/tables';
 import { cellIndexAt, type XY } from '../hydro/course.js';
@@ -57,7 +57,7 @@ export function l0WorkLimit(vertices: number, faces: number): number {
 
 type Attempt =
   | { ok: true; polys: Extract<ReturnType<typeof waterPolygons>, { ok: true }>; sites: CrossingSite[]; faces: Extract<ReturnType<typeof waterFaces>, { ok: true }>; retried: boolean }
-  | { ok: false; code: KernelError; detail: string; fast: boolean; fallbacks: readonly { id: Id; why: string }[]; riverPolygon?: true };
+  | { ok: false; code: KernelError; detail: string; fast: boolean; fallbacks: readonly { id: Id; why: string }[]; riverPolygon?: true; refused?: RoleKey };
 
 /** One try at the water: the polygons (fast, or the kernel's only), the sites on them, the water batch. */
 function water(input: S1Input, bodies: readonly WaterBody[], mouth: S1Input['mouth'], reach: Reach, params: WaterParams, k: Kernel, ctx: StageContext<SiteEnv>, opts: S1StageOptions, slowOnly: boolean): Attempt {
@@ -89,7 +89,7 @@ function water(input: S1Input, bodies: readonly WaterBody[], mouth: S1Input['mou
     }
   }
   const faces = waterFaces(reaches, k, { key: GROUND_KEY, stage: STAGES.S1, workLimit: opts.workLimit ?? l0WorkLimit(points, 2 * rings + 2), sites, bridgeIds: ids, epoch: ctx.epoch });
-  if (!faces.ok) return { ok: false, code: faces.code, detail: faces.detail, fast, fallbacks };
+  if (!faces.ok) return { ok: false, code: faces.code, detail: faces.detail, fast, fallbacks, ...(faces.refused === undefined ? {} : { refused: faces.refused }) };
   return { ok: true, polys, sites, faces, retried: slowOnly };
 }
 
@@ -124,9 +124,10 @@ export function runS1(input: S1Input, ctx: StageContext<SiteEnv>, opts: S1StageO
       attempt = water(input, standing, mouth, reach, params, k, ctx, opts, true);
       if (attempt.ok || attempt.code !== 'E_INVARIANT') break;
     }
-    // the refused body, named by the kernel's refusal detail as `(shore, <id>)` — a message contract with @plat/kernel
-    // (its texts are frozen with its API)
-    const named = /\(shore, ([^)]+)\)/.exec(attempt.detail)?.[1];
+    // the refused body, read from the kernel's own field: the chain whose role broke at the commit (`refused`, shore
+    // alone). Any other refusal names none, and the stage stops. The estuary's branch is a guard no real batch reaches: a
+    // batch refused here holds no fast ring, and the slow-only pass keeps the river whole
+    const named = attempt.refused?.role === 'shore' ? attempt.refused.entity : undefined;
     if (named !== undefined && named.startsWith('water:estuary:') && mouth !== undefined && mouth !== 'none') {
       // the estuary refused: the river kept whole
       refused.push({ id: named, reason: 'refused' });

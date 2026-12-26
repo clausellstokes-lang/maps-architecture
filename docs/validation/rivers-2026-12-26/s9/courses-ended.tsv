@@ -1,0 +1,98 @@
+run	body	then, m	flowTo before	flowTo after	ended at	metres off the course	control knots before, after
+A gully coarse 270 t2 estuary 1	water:tributary:1	tributary:0 8, land 15	water:tributary:0	water:tributary:0	(9425, -76531)	22	2, 1
+A gully coarse 270 t2 none 1	water:tributary:1	tributary:0 8, land 15	water:tributary:0	water:tributary:0	(9425, -76531)	22	2, 1
+A gully default 315 t2 none 2	water:tributary:1	river:0 10, land 6	water:river:0	water:river:0	(-74616, -73683)	16	4, 3
+A valley default 315 t2 none 2	water:tributary:1	river:0 10, land 6	water:river:0	water:river:0	(-74616, -73683)	16	4, 3
+A valleyWithCrater coarse 270 t2 estuary 3	water:tributary:1	tributary:0 24, land 25	water:tributary:0	water:tributary:0	(1291, -78709)	50	2, 1
+A valleyWithCrater coarse 270 t2 none 3	water:tributary:1	tributary:0 24, land 25	water:tributary:0	water:tributary:0	(1291, -78709)	50	2, 1
+A valleyWithCrater default 315 t2 none 2	water:tributary:1	river:0 10, land 6	water:river:0	water:river:0	(-74616, -73683)	16	4, 3
+A valleyWithGully coarse 0 t1 estuary 2	water:tributary:0	river:0 13, land 1	water:river:0	water:river:0	(6185, -2035)	15	6, 5
+A valleyWithGully coarse 0 t1 none 2	water:tributary:0	river:0 13, land 1	water:river:0	water:river:0	(6185, -2035)	15	6, 5
+A valleyWithGully coarse 0 t2 estuary 2	water:tributary:0	river:0 13, land 1	water:river:0	water:river:0	(6185, -2035)	15	6, 5
+A valleyWithGully coarse 0 t2 none 2	water:tributary:0	river:0 13, land 1	water:river:0	water:river:0	(6185, -2035)	15	6, 5
+A valleyWithRidge coarse 180 t2 none 2	water:tributary:1	river:0 13, land 1	water:river:0	water:river:0	(71769, -70629)	14	6, 5
+A valleyWithSide default 90 t1 none 1	water:tributary:0	river:0 27, land 4	water:river:0	water:river:0	(4074, -75926)	30	2, 1
+A valleyWithSide default 90 t1 none 2	water:tributary:0	river:0 25, land 8	water:river:0	water:river:0	(3906, -76094)	33	2, 1
+A valleyWithSide default 90 t1 none 3	water:tributary:0	river:0 22, land 5	water:river:0	water:river:0	(3872, -77677)	28	2, 1
+A valleyWithSide default 90 t2 none 1	water:tributary:0	river:0 29, land 3	water:river:0	water:river:0	(4003, -75997)	31	2, 1
+A valleyWithSide default 90 t2 none 2	water:tributary:0	river:0 27, land 7	water:river:0	water:river:0	(3828, -76172)	34	2, 1
+A valleyWithSide default 90 t2 none 3	water:tributary:0	river:0 23, land 5	water:river:0	water:river:0	(3856, -77686)	28	2, 1
+A valleyWithSink default 315 t2 none 2	water:tributary:1	river:0 10, land 6	water:river:0	water:river:0	(-74616, -73683)	16	4, 3
+reg basin coarse 120 t3 estuary 3	water:tributary:2	tributary:0 13, land 117, tributary:0 38	None	water:tributary:0	(60470, -68800)	168	83, 78
+reg basin coarse 120 t3 none 3	water:tributary:2	tributary:0 13, land 117, tributary:0 38	None	water:tributary:0	(60470, -68800)	168	83, 78
+reg basin coarse 160 t3 estuary 3	water:tributary:2	tributary:1 11, land 139, tributary:1 43	None	water:tributary:1	(70551, -55679)	194	24, 21
+reg basin coarse 160 t3 none 3	water:tributary:2	tributary:1 11, land 139, tributary:1 43	None	water:tributary:1	(70551, -55679)	194	24, 21
+reg basin coarse 40 t3 none 3	water:tributary:2	tributary:0 18, land 71, tributary:0 9	None	water:tributary:0	(68800, 63329)	99	83, 80
+reg basin default 160 t3 none 1	water:tributary:2	tributary:1 10, land 187, tributary:1 3	None	water:tributary:1	(75596, -54628)	200	32, 29
+reg basin default 200 t3 estuary 1	water:tributary:2	tributary:0 15, land 63, tributary:0 11	None	water:tributary:0	(-67432, -62498)	88	30, 29
+reg basin default 240 t3 estuary 3	water:tributary:2	tributary:1 11, land 183, tributary:1 6	None	water:tributary:1	(-57478, -71479)	199	27, 24
+reg basin default 280 t3 estuary 2	water:tributary:2	tributary:0 14, land 323, tributary:0 7	None	water:tributary:0	(-38683, 67050)	343	30, 25
+reg bowlR coarse 160 t3 estuary 3	water:tributary:2	tributary:1 16, land 57, tributary:1 13	None	water:tributary:1	(68800, -526)	87	46, 43
+reg bowlR coarse 160 t3 none 3	water:tributary:2	tributary:1 16, land 57, tributary:1 13	None	water:tributary:1	(68800, -526)	87	46, 43
+reg bowlR coarse 200 t3 estuary 1	water:tributary:2	tributary:0 11, land 62, tributary:0 33	None	water:tributary:0	(-56138, -37449)	106	58, 55
+reg bowlR coarse 200 t3 estuary 3	water:tributary:2	tributary:0 14, land 114, tributary:0 6	None	water:tributary:0	(-69005, 1956)	134	16, 14
+reg bowlR coarse 200 t3 none 1	water:tributary:2	tributary:0 11, land 62, tributary:0 33	None	water:tributary:0	(-56138, -37449)	106	58, 55
+reg bowlR coarse 200 t3 none 3	water:tributary:2	tributary:0 14, land 114, tributary:0 6	None	water:tributary:0	(-69005, 1956)	134	16, 14
+reg bowlR coarse 240 t3 estuary 2	water:tributary:2	tributary:1 4, land 354, tributary:1 10	None	water:tributary:1	(13960, -67075)	369	15, 11
+reg bowlR coarse 240 t3 none 2	water:tributary:2	tributary:1 4, land 354, tributary:1 10	None	water:tributary:1	(13960, -67075)	369	15, 11
+reg bowlR coarse 280 t2 none 3	water:tributary:1	river:0 10, land 6	water:river:0	water:river:0	(-12033, -76576)	16	2, 1
+reg bowlR coarse 280 t3 none 3	water:tributary:1	river:0 10, land 6	water:river:0	water:river:0	(-12033, -76576)	16	2, 1
+reg bowlR coarse 40 t3 estuary 3	water:tributary:2	tributary:1 11, land 40, tributary:1 36, land 36, tributary:1 15, land 38, tributary:1 10	None	water:tributary:1	(31321, 61511)	187	69, 64
+reg bowlR coarse 40 t3 none 3	water:tributary:2	tributary:1 11, land 40, tributary:1 36, land 36, tributary:1 15, land 38, tributary:1 10	None	water:tributary:1	(31321, 61511)	187	69, 64
+reg bowlR default 120 t3 estuary 3	water:tributary:2	tributary:0 14, land 56, tributary:0 6	None	water:tributary:0	(47869, -49631)	77	81, 78
+reg bowlR default 120 t3 none 3	water:tributary:2	tributary:0 14, land 56, tributary:0 6	None	water:tributary:0	(47869, -49631)	77	81, 78
+reg bowlR default 320 t3 estuary 1	water:tributary:2	tributary:1 18, land 142, tributary:1 5	None	water:tributary:1	(-71250, 6374)	165	70, 64
+reg bowlR default 320 t3 none 1	water:tributary:2	tributary:1 18, land 141, tributary:1 6	None	water:tributary:1	(-71250, 6374)	165	70, 64
+reg bowlR default 320 t3 none 2	water:tributary:2	tributary:1 9, land 95, tributary:1 13	None	water:tributary:1	(-71081, -4953)	116	17, 15
+reg bowlR default 40 t3 estuary 3	water:tributary:2	tributary:0 7, land 132, tributary:0 2	None	water:tributary:0	(56240, 40675)	142	25, 23
+reg bowlR default 40 t3 none 3	water:tributary:2	tributary:0 7, land 132, tributary:0 2	None	water:tributary:0	(56240, 40675)	142	25, 23
+reg eastward coarse 160 t2 estuary 3	water:tributary:1	tributary:0 15, land 1	water:tributary:0	water:tributary:0	(72704, -25793)	16	5, 4
+reg eastward coarse 160 t2 none 3	water:tributary:1	tributary:0 15, land 1	water:tributary:0	water:tributary:0	(72704, -25793)	16	5, 4
+reg eastward coarse 160 t3 estuary 3	water:tributary:1	tributary:0 15, land 1	water:tributary:0	water:tributary:0	(72704, -25793)	16	5, 4
+reg eastward coarse 160 t3 none 3	water:tributary:1	tributary:0 15, land 1	water:tributary:0	water:tributary:0	(72704, -25793)	16	5, 4
+reg gully coarse 0 t3 estuary 1	water:tributary:2	estuary:0 44, land 3	water:river:0	water:estuary:0	(7518, -77962)	46	2, 1
+reg gully coarse 0 t3 none 1	water:tributary:2	river:0 19, land 14	water:river:0	water:river:0	(8587, -77160)	33	2, 1
+reg gully coarse 160 t2 none 3	water:tributary:1	river:0 15, land 5	water:river:0	water:river:0	(72895, -73409)	20	8, 7
+reg gully coarse 160 t3 none 3	water:tributary:1	river:0 15, land 5	water:river:0	water:river:0	(72895, -73409)	20	8, 7
+reg gully default 240 t3 estuary 3	water:tributary:2	tributary:1 17, land 1	water:tributary:1	water:tributary:1	(72856, -72138)	19	10, 9
+reg gully default 240 t3 none 3	water:tributary:2	tributary:1 17, land 1	water:tributary:1	water:tributary:1	(72856, -72138)	19	10, 9
+reg gully default 40 t3 estuary 2	water:tributary:2	tributary:1 12, land 3	water:tributary:1	water:tributary:1	(-74907, -74422)	15	4, 3
+reg gully default 40 t3 none 2	water:tributary:2	tributary:1 12, land 3	water:tributary:1	water:tributary:1	(-74907, -74422)	15	4, 3
+reg valley default 160 t2 none 3	water:tributary:1	river:0 13, land 3	water:river:0	water:river:0	(73620, -74672)	15	9, 8
+reg valley default 160 t3 none 3	water:tributary:1	river:0 13, land 3	water:river:0	water:river:0	(73620, -74672)	15	9, 8
+reg valley default 240 t3 estuary 3	water:tributary:2	tributary:1 17, land 1	water:tributary:1	water:tributary:1	(72856, -72138)	19	10, 9
+reg valley default 240 t3 none 3	water:tributary:2	tributary:1 17, land 1	water:tributary:1	water:tributary:1	(72856, -72138)	19	10, 9
+reg valley default 40 t3 estuary 2	water:tributary:2	tributary:1 12, land 3	water:tributary:1	water:tributary:1	(-74907, -74422)	15	4, 3
+reg valley default 40 t3 none 2	water:tributary:2	tributary:1 12, land 3	water:tributary:1	water:tributary:1	(-74907, -74422)	15	4, 3
+reg valleyFallingEast coarse 0 t3 none 1	water:tributary:2	river:0 26, land 21	water:river:0	water:river:0	(1466, -78534)	47	2, 1
+reg valleyFallingEast coarse 0 t3 none 2	water:tributary:2	river:0 25, land 23	water:river:0	water:river:0	(1356, -78644)	49	2, 1
+reg valleyFallingEast coarse 160 t2 none 3	water:tributary:1	river:0 15, land 5	water:river:0	water:river:0	(72895, -73409)	20	8, 7
+reg valleyFallingEast coarse 160 t3 none 3	water:tributary:1	river:0 15, land 5	water:river:0	water:river:0	(72895, -73409)	20	8, 7
+reg valleyFallingEast coarse 40 t3 estuary 3	water:tributary:2	tributary:0 16, land 1	water:tributary:0	water:tributary:0	(73550, -74772)	17	10, 9
+reg valleyFallingEast coarse 40 t3 none 3	water:tributary:2	tributary:0 16, land 1	water:tributary:0	water:tributary:0	(73550, -74772)	17	10, 9
+reg valleyWithCrater default 160 t2 none 3	water:tributary:1	river:0 13, land 3	water:river:0	water:river:0	(73620, -74672)	15	9, 8
+reg valleyWithCrater default 160 t3 none 3	water:tributary:1	river:0 13, land 3	water:river:0	water:river:0	(73620, -74672)	15	9, 8
+reg valleyWithCrater default 240 t3 estuary 3	water:tributary:2	tributary:1 17, land 1	water:tributary:1	water:tributary:1	(72856, -72138)	19	10, 9
+reg valleyWithCrater default 240 t3 none 3	water:tributary:2	tributary:1 17, land 1	water:tributary:1	water:tributary:1	(72856, -72138)	19	10, 9
+reg valleyWithCrater default 280 t2 estuary 2	water:tributary:1	tributary:0 13, land 2	water:tributary:0	water:tributary:0	(-141, -76590)	14	2, 1
+reg valleyWithCrater default 280 t2 none 2	water:tributary:1	tributary:0 13, land 2	water:tributary:0	water:tributary:0	(-141, -76590)	14	2, 1
+reg valleyWithCrater default 280 t3 estuary 2	water:tributary:1	tributary:0 13, land 2	water:tributary:0	water:tributary:0	(-141, -76590)	14	2, 1
+reg valleyWithCrater default 280 t3 none 2	water:tributary:1	tributary:0 13, land 2	water:tributary:0	water:tributary:0	(-141, -76590)	14	2, 1
+reg valleyWithCrater default 40 t3 estuary 2	water:tributary:2	tributary:1 12, land 3	water:tributary:1	water:tributary:1	(-74907, -74422)	15	4, 3
+reg valleyWithCrater default 40 t3 none 2	water:tributary:2	tributary:1 12, land 3	water:tributary:1	water:tributary:1	(-74907, -74422)	15	4, 3
+reg valleyWithGully coarse 0 t2 estuary 2	water:tributary:0	river:0 13, land 1	water:river:0	water:river:0	(6185, -2035)	15	6, 5
+reg valleyWithGully coarse 0 t2 none 2	water:tributary:0	river:0 13, land 1	water:river:0	water:river:0	(6185, -2035)	15	6, 5
+reg valleyWithGully coarse 0 t3 estuary 2	water:tributary:0	river:0 13, land 1	water:river:0	water:river:0	(6185, -2035)	15	6, 5
+reg valleyWithGully coarse 0 t3 none 2	water:tributary:0	river:0 13, land 1	water:river:0	water:river:0	(6185, -2035)	15	6, 5
+reg valleyWithRidge default 160 t2 none 3	water:tributary:1	river:0 13, land 3	water:river:0	water:river:0	(73620, -74672)	15	9, 8
+reg valleyWithRidge default 160 t3 none 3	water:tributary:1	river:0 13, land 3	water:river:0	water:river:0	(73620, -74672)	15	9, 8
+reg valleyWithSide coarse 80 t2 estuary 2	water:tributary:1	river:0 14	water:river:0	water:river:0	(574, -7020)	14	7, 6
+reg valleyWithSide coarse 80 t2 none 2	water:tributary:1	river:0 14	water:river:0	water:river:0	(574, -7020)	14	7, 6
+reg valleyWithSide coarse 80 t3 estuary 2	water:tributary:1	river:0 14	water:river:0	water:river:0	(574, -7020)	14	7, 6
+reg valleyWithSide coarse 80 t3 none 2	water:tributary:1	river:0 14	water:river:0	water:river:0	(574, -7020)	14	7, 6
+reg valleyWithSink default 160 t2 none 3	water:tributary:1	river:0 13, land 3	water:river:0	water:river:0	(73620, -74672)	15	9, 8
+reg valleyWithSink default 160 t3 none 3	water:tributary:1	river:0 13, land 3	water:river:0	water:river:0	(73620, -74672)	15	9, 8
+reg valleyWithSink default 240 t3 estuary 3	water:tributary:2	tributary:1 17, land 1	water:tributary:1	water:tributary:1	(72856, -72138)	19	10, 9
+reg valleyWithSink default 240 t3 none 3	water:tributary:2	tributary:1 17, land 1	water:tributary:1	water:tributary:1	(72856, -72138)	19	10, 9
+reg valleyWithSink default 40 t3 estuary 2	water:tributary:2	tributary:1 12, land 3	water:tributary:1	water:tributary:1	(-74907, -74422)	15	4, 3
+reg valleyWithSink default 40 t3 none 2	water:tributary:2	tributary:1 12, land 3	water:tributary:1	water:tributary:1	(-74907, -74422)	15	4, 3

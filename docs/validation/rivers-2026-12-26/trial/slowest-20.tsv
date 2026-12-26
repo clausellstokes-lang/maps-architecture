@@ -1,0 +1,21 @@
+river	terrain ms	hydrology ms	S1 ms	rung	vertices	crossings
+relief-60 coarse 685	45	126	15171	fast	3795	93
+relief-60 default 233	45	177	13521	fast	3373	78
+relief-3000 default 135	57	346	7267	fast	2593	53
+relief-60 default 735	43	156	7112	fast	2901	71
+relief-60 default 371	45	161	7021	fast	2595	62
+relief-60 default 872	45	144	7031	fast	3627	90
+relief-60 coarse 233	66	127	6242	fast	2753	77
+relief-60 coarse 411	62	120	6034	fast	2597	59
+relief-60 coarse 413	65	113	5946	fast	2791	69
+relief-60 default 95	46	152	5913	fast	3241	83
+relief-60 default 208	44	180	5840	fast	2070	90
+relief-60 coarse 367	50	105	5846	fast	2989	72
+relief-60 default 967	45	222	5730	fast	2503	52
+relief-60 default 74	45	308	5529	fast	2185	56
+relief-60 default 738	43	231	5565	kernel	2667	49
+relief-60 default 576	49	172	5491	fast	2390	60
+relief-60 default 411	50	161	5493	fast	2519	60
+relief-60 default 685	43	124	5422	fast	3714	93
+relief-60 coarse 872	54	96	5190	fast	3400	89
+relief-60 default 684	64	208	4779	fast	2371	61

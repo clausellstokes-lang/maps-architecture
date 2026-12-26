@@ -1,28 +1,28 @@
 {
   "schema": "plat-landed-record/1",
   "item": "build-M0-e-03-notes",
-  "lane": "build/M0-e-03-fix-s7",
-  "lanes": ["build/M0-e-03-consolidate-1", "build/M0-e-03-fix-s3", "build/M0-e-03-fix-s4", "build/M0-e-03-fix-s5", "build/M0-e-03-fix-s7"],
+  "lane": "build/M0-e-03-fix-s6",
+  "lanes": ["build/M0-e-03-consolidate-1", "build/M0-e-03-fix-s3", "build/M0-e-03-fix-s4", "build/M0-e-03-fix-s5", "build/M0-e-03-fix-s7", "build/M0-e-03-fix-s6"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T10:25:43.699Z",
+  "date": "2026-12-26T06:22:29.998Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-e-03-notes.md"],
   "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-e-03-notes.md", "status": "created", "sha256": "78cd49a27c71c7b4649bb356a94542cd5467d0f73f1d38e0efc6b0bc2365660b", "size": 143380 }
+    { "path": "plat/docs/build/checks/M0-e-03-notes.md", "status": "created", "sha256": "1081d883d0ccff7fb1430d81a648c1e0b5c65896d3d34f94a1cef15845381bb9", "size": 167867 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0499", "L-0673", "L-0823", "L-0851", "L-1100"],
-      "lines": ["287de190982fb2e9", "0a4b8faca02118b9", "9eb842339a0bb4a5", "3144dcf1b9955516", "87516267260d92b4"],
+      "ids": ["L-0499", "L-0673", "L-0823", "L-0851", "L-1100", "L-1800"],
+      "lines": ["287de190982fb2e9", "0a4b8faca02118b9", "9eb842339a0bb4a5", "3144dcf1b9955516", "87516267260d92b4", "5b3a9374d43f40ae"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0348", "C-0434", "C-0499", "C-0512", "C-0600"],
-      "lines": ["daf6cb562c9a1ffc", "d8afb4865288d14c", "03fdb963bb48a2c3", "cb0e8bd767409636", "ac879b71165ca086"],
+      "ids": ["C-0348", "C-0434", "C-0499", "C-0512", "C-0600", "C-1060"],
+      "lines": ["daf6cb562c9a1ffc", "d8afb4865288d14c", "03fdb963bb48a2c3", "cb0e8bd767409636", "ac879b71165ca086", "9383c592150af53b"],
       "removed": []
     }
   ]
