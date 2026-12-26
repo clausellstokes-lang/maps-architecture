@@ -104,7 +104,6 @@ Write to them in plain words: no ids, no file names, no jargon; short; what was 
 | HP | 2 | the wall's own line: weaving over a small river, courses given up | `wip/child-c02s20` | eb6b5101b (wip/wall-joined-3), sent 05:13Z; the trial stands on bd8386643 | NEXT 21; L-1920, C-1120 on | launches/hp.md; trial first, same folder; the build waits for the same tree |
 | HR | 2 | the last lawful lines the kernel refuses | `wip/child-a05s24` | 965c05bcd; its probes on the newest of wip/child-a05s21 | NEXT 28; L-1960, C-1140 on | M0-a-05 S24, four lines, ready on its branch (48b740b9c); it builds as soon as S22 has landed on the working line (send it that hash); NEXT 28 |
 | HU | 2 | the last repairs of how the core joins shapes, written first and read by a second reader | `wip/child-a09s23` | a97cd8a53 (the working line) | NEXT 26 for S23, 29 for S28; L-2160, C-1240 on | launches/hu.md (launch-spec.md); folder docs/validation/spec-a09-s23-2026-12-26/ on its branch |
-| HL | 3 | recorded towns of the first wall, batch 2 | `wip/child-named-towns-2` | bd8386643 (wip/wall-joined-3) | L-1760, C-1040 on | launches/hl.md; docs/validation/named-towns-2026-12-26/ |
 <!-- /children -->
 
 **To start one of them again** (their containers are gone for you, their branches are not): `again.py` (section 2, step 7); what it says to the child stands in the handbook, section 3. The old branch stays as it is; the new child pushes to `<old name>-b`. Then change `session`, `branch` and `created` in the child's entry of `live.json` by hand (`addchild.py` is for new letters only).

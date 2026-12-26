@@ -1082,7 +1082,7 @@
    "session": "session_01FE9mEweb4Q7ZpeAJxKDm2t",
    "branch": "wip/child-named-towns-2",
    "created": "2026-12-26T03:26Z",
-   "round": "named towns 2 handed back 06:42Z, PASS (385ba869b), joined with L-1221; writes tools/session/named-towns/README.md, then done",
+   "round": "named towns 2: PASS (385ba869b), joined with L-1221; its tools stand in tools/session/named-towns/ (52428e8ae)",
    "lanes": [
     "session/named-towns-2"
    ],
@@ -1091,7 +1091,8 @@
    "again": "launches/hl.md; docs/validation/named-towns-2026-12-26/",
    "class": 3,
    "plain": "recorded towns of the first wall, batch 2",
-   "launch": "workflows/lane-prompts/session-seats/children/launches/hl.md"
+   "launch": "workflows/lane-prompts/session-seats/children/launches/hl.md",
+   "state": "done"
   },
   {
    "letter": "HM",
@@ -1218,7 +1219,7 @@
    "session": "session_01FE9mEwUFi1DhE5zqKdteTj",
    "branch": "wip/child-c04s23",
    "created": "2026-12-26T05:19Z",
-   "round": "M0-c-04 S23, five lines, builds since 05:41Z; then S25 (two lines of S16's check) on its landed tree, one closing check over both",
+   "round": "M0-c-04 S23: five lines in the tree, 42 mutants dead, the three folders at 10 runs since 06:54Z, then notes, records, LANDED; S25 after it with five lines (the second edge tried with the shared stretch held; flat CITY 8; checks-mend.diff; relief-60 17), one check over both",
    "lanes": [
     "build/M0-c-04-fix-s23",
     "check/M0-c-04-close-s23"
