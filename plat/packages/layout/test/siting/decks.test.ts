@@ -104,23 +104,25 @@ describe("§4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on th
 });
 
 describe("F-WALL's re-draw of a route the deck rule re-solved: the re-draw replaces the route T reads (C-0397 (1); C-0201 (6))", () => {
-  it('smallSite(3), river at x 200–240 m, deck at y 0, four picks given: one deck re-solve of gate 3, one re-draw, T the field of the standing routes, no second re-draw', () => {
+  it('smallSite(6), river at x 80–120 m, decks at y 0 and 280 m, four picks given: one deck re-solve of gate 3, one re-draw, T the field of the standing routes, no second re-draw', () => {
     // Round S2's closing check (checks/M0-c-01-s2.md, mutant M8): with the re-draw keeping the deck rule's stored "route
     // as (5) solved it", T and the boundary went on reading the dropped pick's route, a second re-draw followed and T
     // was no longer the field of the gates' own routes. Drawn picks reach that branch once in some thousands
-    // of small river sites, so these are given: the site's own three, the third's route the one the deck rule re-solves, and one
-    // before it on the ground where the re-solved route leaves the stage (C-0603). The walls are given too: the first holds
-    // 18.75 ha, and the river lies on its edge.
-    const x0 = 20_000;
+    // of small river sites, so these are given: two of the site's own, the last, whose route the
+    // deck rule re-solves, and one before it on the ground where the re-solved route leaves the stage (C-0603). The town's one wall
+    // crosses the river (C-0800), at the second deck.
+    const x0 = 8_000;
     const w = 4_000;
-    const deckY = 0;
     const band = [P(x0, -100_000), P(x0 + w, -100_000), P(x0 + w, 100_000), P(x0, 100_000)];
-    const water = { faces: [band], decks: [{ id: 'bridge:0', a: P(x0, deckY), b: P(x0 + w, deckY) }] };
-    const site = smallSite(3, { water, tables: EVEN, rings: { walls: 2, growth: 1.6 } });
-    const L = unlaid(s3Slice(site, { requestedN: 3 }));
-    const [DECK, FAR] = [2918, 3724];
-    const firstPicks: GatePick[] = [[4593], [3464], [2835], [DECK, FAR]].map((ranked, ordinal) => ({ ordinal, node: ranked[0], at: L.points[ranked[0]], ranked, forced: false }));
+    const water = { faces: [band], decks: [0, 28_000].map((y, i) => ({ id: `bridge:${String(i)}`, a: P(x0, y), b: P(x0 + w, y) })) };
+    const site = smallSite(6, { water, tables: EVEN, rings: { walls: 1 } });
+    const own = s3Slice(site, { requestedN: 3 });
+    const L = unlaid(own);
+    const [DECK, FAR] = [4847, 2596];
+    expect(own.picks.slice(0, 2).map((p) => p.node)).toEqual([4110, 3251]);
+    const firstPicks: GatePick[] = [[4110], [3251], [4448], [DECK, FAR]].map((ranked, ordinal) => ({ ordinal, node: ranked[0], at: L.points[ranked[0]], ranked, forced: false }));
     const s = s3Slice(site, { requestedN: 4, picks: firstPicks });
+    expect(s.report.river?.rivers).toEqual([{ widthM: 40, role: 'crossed' }]);
     const limit = s.report.routeNodesLimit;
     const a1 = stageA(s.site);
     const areaCm2 = s.site.land.stagesHa[0] * 1e8;
@@ -145,7 +147,7 @@ describe("F-WALL's re-draw of a route the deck rule re-solved: the re-draw repla
     expect(apart(g1b[3], g1b[2])).toBeLessThanOrEqual(10_000);
     // One re-draw rung, of gate 3 against gate 2, and no second re-draw.
     expect(s.report.gateRungs).toEqual([{ rung: 'redraw', ordinal: 3, with: 2, attempt: 1, from: DECK, to: FAR }]);
-    expect(s.picks.map((p) => p.node)).toEqual([4593, 3464, 2835, FAR]);
+    expect(s.picks.map((p) => p.node)).toEqual([4110, 3251, 4448, FAR]);
     // The re-draw replaces the route T reads: the standing routes are (5)'s routes of the standing picks, the re-drawn
     // route as (5) solves it, and T is their field byte for byte (not the dropped pick's stored route).
     const standing = gateRoutes(tree, s.picks, { nodeLimit: limit }).routes;

@@ -23,6 +23,7 @@ import {
   siteCosts,
   stageA,
   stageThreshold,
+  type GatePick,
   type LevelSet,
 } from '../../src/index.js';
 import { bearingDraws } from '../../src/siting/gates.js';
@@ -31,9 +32,9 @@ import { inWater, meetsWater } from '../../src/siting/lattice.js';
 import { resolveOffDecks } from '../../src/siting/routes.js';
 import { derived, EVEN, P, sliceOf, smallSite, unlaid } from './support.js';
 
-/** The pick contour of a small site (a 30 ha walled area in a 4 km² frame). */
+/** The pick contour of a small site: 30 ha inside one wall in a 4 km² frame, its candidates in every fourth degree about the nucleus or nearer. */
 function pickContour(seed: number): LevelSet {
-  const site = smallSite(seed);
+  const site = smallSite(seed, { rings: { walls: 1 } });
   const p = plaza(site.centre, site.stream(CONCERNS['reserve.plaza']), { rung: 'TOWN' });
   const lattice = buildLattice(site, siteCosts(site, [{ id: 'plaza:0', ring: p.ring, attach: p.ring }]));
   const field = fieldT(lattice, [], 1);
@@ -58,10 +59,15 @@ describe('nested picks (§4.2 S3 (4))', () => {
     );
   });
 
-  it("holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3", () => {
+  it("holds on the flat fixture's own pick contour: the 6 gates' picks extend the first 3", () => {
     const s = sliceOf(1);
-    const three = gatePicks(s.pickSet, 3, s.site.stream(CONCERNS['gate.pick']), { centre: s.site.centre });
-    expect(s.picks.slice(0, 3)).toEqual(three);
+    expect(s.picks).toHaveLength(6);
+    // On the lattice as the picks were made: the slice's own has the middle nodes of the roads' long steps on their lines (C-0604), and
+    // a candidate moved so may stand in another degree.
+    const contour: LevelSet = { ...s.pickSet, field: { ...s.pickSet.field, lattice: unlaid(s) } };
+    const three = gatePicks(contour, 3, s.site.stream(CONCERNS['gate.pick']), { centre: s.site.centre });
+    const placed = (ps: readonly GatePick[]): unknown[] => ps.map((p) => ({ ...p, at: s.lattice.points[p.node] }));
+    expect(s.picks.slice(0, 3)).toEqual(placed(three));
   });
 
   it('picks lie on the pick contour (inside ends of its crossed edges), distinct, with their ordinals in order', () => {
