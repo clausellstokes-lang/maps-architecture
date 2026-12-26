@@ -4,7 +4,7 @@
 // does not settle, which moves no cut: its pieces are those of the first as they stopped, one for one.
 import { isDeepStrictEqual } from 'node:util';
 import { expect, it } from 'vitest';
-import type { LiveEntry, Seam } from '@plat/model';
+import type { Seam } from '@plat/model';
 import type { WrittenPlan } from '../../../packages/layout/src/infill/plan/groups.js';
 import type { Rings } from '../../../packages/layout/src/infill/plan/edge.js';
 import { AS_THE_ARENA, AT_THE_SWITCH, type PlanHow } from '../../../packages/layout/src/infill/plan/ladder.js';
@@ -19,12 +19,11 @@ import { differences } from './same.js';
 const SEEDS = Array.from({ length: 12 }, (_, i) => i + 1);
 const at = (q: { readonly x: number; readonly y: number }): string => `(${String(q.x)}, ${String(q.y)})`;
 
-const byId = (list: readonly LiveEntry[]): LiveEntry[] => list.slice().sort((a, b) => (a.id < b.id ? -1 : 1));
 /** The portals of some seams, each as its seam and its id. */
 const portalsIn = (seams: readonly Seam[]): string[] => seams.flatMap((s) => s.portals.map((q) => `${s.id} ${q.id}`)).sort();
 
 export function writtenTowns(kind: RunKind, river: boolean): void {
-  const met = { districts: 0, lanes: 0, groups: 0, late: 0, pieces: 0, moved: 0, seeds: 0, since: 0, minted: 0, seams: 0, portals: 0 };
+  const met = { districts: 0, lanes: 0, groups: 0, late: 0, pieces: 0, moved: 0, seeds: 0, since: 0, minted: 0, seams: 0, portals: 0, warned: 0 };
   it.each(SEEDS)('seed %i', { timeout: 1_800_000 }, (seed) => {
     const size = { ...TEST_SIZE, river };
     // At each district's turn.
@@ -37,7 +36,7 @@ export function writtenTowns(kind: RunKind, river: boolean): void {
     const asked = askedTown(kind, seed, size);
     const run = (how: PlanHow, write: Writer): ReturnType<typeof derived> & { planned: WrittenPlan<Asked>[]; handed: Handed } => {
       let planned: WrittenPlan<Asked>[] = [];
-      let handed: Handed = { live: [], seams: [] };
+      let handed: Handed = { told: {}, live: [], seams: [] };
       const r = derived(kind, seed, size, groupedFabric(asked, how, (x, h) => {
         planned = firstPlans(x);
         handed = h;
@@ -53,12 +52,22 @@ export function writtenTowns(kind: RunKind, river: boolean): void {
 
     // S8's live list and its seams: what the stage was handed, and beside it all the plans minted and every portal of their lanes, each once.
     const { live, seams } = town.out.infill;
-    const minted = town.planned.flatMap((x) => x.plan.minted);
-    expect(byId(live)).toEqual(byId([...town.handed.live, ...minted]));
+    // The list grows as the districts are written: group by group, and in a group in lineage order.
+    const minted = town.planned.slice().sort((x, y) => x.group - y.group).flatMap((x) => x.plan.minted);
+    expect(live).toEqual([...town.handed.live, ...minted]);
     expect(new Set(live.map((e) => e.id)).size).toBe(live.length);
     const portals = town.planned.flatMap(({ plan }) =>
       plan.lanes.flatMap((l) => l.on.ends.flatMap((end, e) => (end.portal === null ? [] : [`${plan.town.seams[end.portal.seam].id} ${String(l.portals[e])}`]))));
     expect(portalsIn(seams)).toEqual([...portalsIn(town.handed.seams), ...portals].sort());
+    // The report's sink was told every warning of every plan, each once.
+    const warned: Record<string, number> = {};
+    for (const x of town.planned) {
+      const own = { ...x.plan.report.warnings };
+      if (x.lost > 0) own['W_BLOCK_SEED_LOST'] = (own['W_BLOCK_SEED_LOST'] ?? 0) + x.lost;
+      if (Object.keys(own).length > 0) met.warned += 1;
+      for (const [code, n] of Object.entries(own)) warned[code] = (warned[code] ?? 0) + n;
+    }
+    expect(town.handed.told).toEqual(warned);
     met.minted += minted.length;
     met.seams += seams.length;
     met.portals += portals.length;
@@ -102,7 +111,7 @@ export function writtenTowns(kind: RunKind, river: boolean): void {
   it('none of it empty', () => {
     console.log(`plan-first, written, ${kind}${river ? ' river' : ''}: ${JSON.stringify(met)}`);
     // How many pieces changed hangs on where the lanes run: it is told, and the hand case of ladder.test.ts holds it.
-    for (const k of ['lanes', 'late', 'pieces', 'minted'] as const) expect(met[k], k).toBeGreaterThan(0);
+    for (const k of ['lanes', 'late', 'pieces', 'minted', 'warned'] as const) expect(met[k], k).toBeGreaterThan(0);
     // The fusion towns hand S8 no seam.
     expect([met.seams > 0, met.portals > 0]).toEqual([kind === 'integrated', kind === 'integrated']);
     expect(met.groups).toBeGreaterThan(2);

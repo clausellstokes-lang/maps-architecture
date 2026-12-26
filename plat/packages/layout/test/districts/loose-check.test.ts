@@ -48,7 +48,8 @@ describe('land in a loose ring that S6 left unclaimed is counted like land under
     const square = (x: number): { x: number; y: number }[] => [{ x: x - 150_000, y: -150_000 }, { x: x + 150_000, y: -150_000 }, { x: x + 150_000, y: 150_000 }, { x: x - 150_000, y: 150_000 }];
     expect(counted(undefined)).toBe(0);
     expect(counted([square(10_000_000)])).toBe(0);
-    expect(counted([square(0)])).toBeGreaterThan(5);
-    expect(counted([square(10_000_000), square(0)])).toBeGreaterThan(5);
+    // Four faces: the scraps between the last edge and the wall are the town's since M0-c-04 S20, and open ground no more.
+    expect(counted([square(0)])).toBeGreaterThanOrEqual(4);
+    expect(counted([square(10_000_000), square(0)])).toBeGreaterThanOrEqual(4);
   });
 });

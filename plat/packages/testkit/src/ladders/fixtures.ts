@@ -36,6 +36,21 @@ function runS8Stage(c: S8Case, patch: Partial<S8Input> = {}): Leaves {
   return sumLeaves(t);
 }
 
+/** The proof refuses the first plan's first lane once, by one of its edges (`FabricFaults.prove`). */
+function firstLaneRefused(): Partial<S8Input> {
+  let asked = 0;
+  return {
+    faults: {
+      prove: (record, real) => {
+        asked += 1;
+        const e = Array.from(record.rows).indexOf(0);
+        const at = (v: number): string => `(${String(record.x[v])}, ${String(record.y[v])})`;
+        return asked === 1 ? err('E_INVARIANT', `subdivision clearance: planted (M0-x-05) at the edge ${at(record.origin[2 * e])}–${at(record.origin[2 * e + 1])}`) : real(record);
+      },
+    },
+  };
+}
+
 /** A face of M0-k-01's M0 (b) synthetic set at block scale, drawn at `seedFamily('x05/<kind>', i)` (M0-b-04's draw). */
 export function familyFace(kind: 'curved' | 'round-joined' | 'triangular' | 'C-shaped' | 'holed', i: number): { polygon: PolygonCm; seed: number } {
   const s = seedFamily(`x05/${kind}`, i);
@@ -51,30 +66,30 @@ export const RECT = [P(0, 0), P(20_000, 0), P(20_000, 15_000), P(0, 15_000)];
 
 /**
  * The second plain district (notes row 8): a regular hexagon of 110 m radius — convex, no right angle, no side parallel
- * to a frame axis but two —, whose every face takes rung (a) at attempt 0 (measured 2026-10-27: 18 cuts, 19 blocks).
+ * to a frame axis but two —, whose every face takes rung (a) at attempt 0 (measured 2026-12-25 at the depths of M0-s-02 S2: 12 cuts and one spine, 13 blocks).
  */
 export const HEXAGON = [P(11_000, 0), P(5500, 9526), P(-5500, 9526), P(-11_000, 0), P(-5500, -9526), P(5500, -9526)];
 
 /**
- * Rung (c)'s sliding foot, made by hand (C-0269): a yard 124 m × 68 m (its outer ring, then its holes) holding two
- * reserved pads, 94 m × 21 m each, with a passage 10 m wide between them. No generated town is read.
+ * Rung (c)'s sliding foot, made by hand (C-0269): a yard 174 m × 95 m (its outer ring, then its holes) holding two
+ * reserved pads, 132 m × 29 m each, with a passage 14 m wide between them. No generated town is read. The shape is the yard of
+ * C-0269 made 1.4 times as large, for M0-s-02 S2's plot depths raise (d)'s area bound (M0-b-03, hardening round S13).
  *   * The pads' long sides are the face's longest runs, so (a)'s cut in every frame and (b)'s go from pad to pad: both
  *     ends on holes, refused.
  *   * The outer ring's longest run is the west side (each long side bends 11° at its middle and reads as two runs), so
- *     (c) cuts eastward down the passage. The east side leans 13° from 60 cm below that cut upward: the foot slides
+ *     (c) cuts eastward down the passage. The east side leans 13° from 84 cm below that cut upward: the foot slides
  *     until the cut lands below the bend, square.
- *   * The yard is 1.06 × (d)'s area bound, so the slide goes on past a refused foot.
+ *   * The yard's outer ring is 1.16 × (d)'s area bound, so the slide goes on past a refused foot.
  * How it was found: a search over random outlines without holes gave only faces whose (a) is refused by the luck of its
- * draws (47 seeds of 100 at best), so the pads were drawn to refuse it by shape. Measured 2026-12-23 on S8's Stage
- * object at seeds 1 to 40, all alike: (a) refused at attempts 0, 1 and 2, (b) refused, (c) refused at the midpoint and
- * at slides 1 and 2, cut at slide 3, both children blocks. On a copy of the ladder's walk at seeds 1 to 2 000: 1 989
- * alike, (a) cutting in a turned frame at the other 11. At seed 1 without the pads (a) cuts the yard at attempt 0, and
- * with the east side straight (c) cuts it at the midpoint.
+ * draws (47 seeds of 100 at best), so the pads were drawn to refuse it by shape. Measured 2026-12-25 on S8's Stage
+ * object at seeds 1 to 400: at 376, the first 40 among them, (a) refused at attempts 0, 1 and 2, (b) refused, (c) refused at the
+ * midpoint and at slides 1 and 2, cut at slide 3; at the other 24 a turned frame slits the yard. At seed 1 both children are blocks;
+ * without the pads (a) cuts the yard at attempt 0, and with the east side straight (c) cuts it at the midpoint.
  */
 export const PADDED_YARD = [
-  [P(0, 0), P(6200, -600), P(12_400, 0), P(12_400, 3340), P(11_600, 6800), P(6200, 7400), P(0, 6800)],
-  [P(1500, 800), P(10_900, 800), P(10_900, 2900), P(1500, 2900)],
-  [P(1500, 3900), P(10_900, 3900), P(10_900, 6000), P(1500, 6000)],
+  [P(0, 0), P(8680, -840), P(17_360, 0), P(17_360, 4676), P(16_240, 9520), P(8680, 10_360), P(0, 9520)],
+  [P(2100, 1120), P(15_260, 1120), P(15_260, 4060), P(2100, 4060)],
+  [P(2100, 5460), P(15_260, 5460), P(15_260, 8400), P(2100, 8400)],
 ];
 
 /**
@@ -89,11 +104,11 @@ export function fcutConcave(i: number): { polygon: PolygonCm; seed: number; case
 
 /**
  * M0-b-03 N-3's face (§4.6 step 8 (d): substitution "only for faces ≤ 2 × the band's upper block area; a larger face
- * reaching (d) is cut by (c) again"): F-CUT's concave #106 at seed 1, 2.08 × e_hi² — above the bound —, whose every
- * rung before (c) and every straight foot of (c)'s slide are refused (measured 2026-10-27 on the tree after M0-b-03's
- * round S7, C-0426's squared ends): it must be cut by (c), never a court.
+ * reaching (d) is cut by (c) again"): F-CUT's concave #1920 at seed 1, 3.92 × e_hi² — above the bound —, whose every
+ * rung before (c) and every straight foot of (c)'s slide are refused (measured 2026-12-25 at the depths of M0-s-02 S2, where #106,
+ * the face before it, lies under the bound): it must be cut by (c), never a court.
  */
-export const ABOVE_BOUND_FACE = 106;
+export const ABOVE_BOUND_FACE = 1920;
 
 /** Two districts in a 400 m × 300 m ring road split by an arterial (M0-b-03's F-WORK fixture). */
 export function twoDistricts(seed: number): S8Case {
@@ -229,10 +244,11 @@ export const LADDER_FIXTURES: readonly LadderFixture[] = Object.freeze([
   // F-CUT on S8's Stage object.
   { id: 'cut/reflex', forces: 'an L-shaped one-face district (300 m arms, 120 m wide): its reflex vertex 127 m deep', run: () => runS8Stage(districtOf([L_SHAPE], 1)) },
   { id: 'cut/antenna', forces: `the small flat town at seed 5 through S8, its district ${ANTENNA_DISTRICT}: a face whose ring carries a dead-end way’s antenna`, run: () => chain({ blueprint: smallFlat(), seed: 5, until: 'S8', override: { S8: { districts: [ANTENNA_DISTRICT] } } }) },
-  { id: 'cut/turned-frame', forces: 'M0 (b)’s curved face x05/curved #4: its attempt-0 plan refused, the turned frame cuts', run: () => { const f = familyFace('curved', 4); return runS8Stage(districtOf(f.polygon, f.seed)); } },
-  { id: 'cut/mean-normal', forces: 'M0 (b)’s round-joined face x05/round-joined #35: the three frames refused, rung (b) cuts', run: () => { const f = familyFace('round-joined', 35); return runS8Stage(districtOf(f.polygon, f.seed)); } },
-  { id: 'cut/court', forces: 'M0 (b)’s round-joined face x05/round-joined #25: a face within (d)’s area bound no rung can cut', run: () => { const f = familyFace('round-joined', 25); return runS8Stage(districtOf(f.polygon, f.seed)); } },
+  { id: 'cut/turned-frame', forces: 'M0 (b)’s curved face x05/curved #3: its attempt-0 plan refused, the turned frame cuts', run: () => { const f = familyFace('curved', 3); return runS8Stage(districtOf(f.polygon, f.seed)); } },
+  { id: 'cut/mean-normal', forces: 'M0 (b)’s round-joined face x05/round-joined #130: the three frames refused, rung (b) cuts', run: () => { const f = familyFace('round-joined', 130); return runS8Stage(districtOf(f.polygon, f.seed)); } },
+  { id: 'cut/court', forces: 'M0 (b)’s curved face x05/curved #5: a face within (d)’s area bound no rung can cut', run: () => { const f = familyFace('curved', 5); return runS8Stage(districtOf(f.polygon, f.seed)); } },
   { id: 'cut/slide', forces: 'a hand-made face with two reserved holes, above (d)’s area bound: the three frames and rung (b) refused, rung (c)’s foot slides 3 steps', run: () => runS8Stage(districtOf(PADDED_YARD, 1)) },
+  { id: 'cut/commit', forces: 'the plain rectangle, the proof of its first plan refused once at its first lane: the lane barred, the district planned again', run: () => runS8Stage(districtOf([RECT], 1), firstLaneRefused()) },
   { id: 'work/cut', forces: 'two districts under a test-side cut.recursionDepth floor of 2', run: () => runS8Stage(twoDistricts(7), { tables: { workLimits: lowFloor('cut.recursionDepth', 2) } }) },
   // F-ROUTE on S4's Stage object.
   { id: 'route/another-site', forces: 'the small river town (a river from the west) at seed 2 through S4: a gate route’s nearest crossing site cannot meet the class radius', run: () => chain({ blueprint: smallRiver(), seed: 2, until: 'S4' }) },

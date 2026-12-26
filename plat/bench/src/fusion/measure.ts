@@ -23,7 +23,7 @@
 //     back through the five kernel laws), route.nodes at S3, S4 and S5, S1's hydro.cells, S6's grower.turns and
 //     field.cells — beside `work`'s growth.* (S5) and cut.* (S8) rows; report.ts folds them into the per-stage blocks.
 import { corridorUnion, faceRings, idOf, isFaceLive, kerb, LATTICE, pointLocate, STAGES, type Hash128, type KernelTx, type LatticePoint, type StageId } from '@plat/kernel';
-import { spineWidthsOf, wayLines, wayWidthCm, type FieldsPass1, type GrowthState, type S3Slice, type S4Output, type S5Record, type S6Output, type S8Output } from '@plat/layout';
+import { spineWidthsOf, wayLines, wayWidthCm, type BlockFaces, type FieldsPass1, type GrowthState, type S3Slice, type S4Output, type S5Record, type S6Output, type S8Output } from '@plat/layout';
 import type { District, Id, Terrain, Way } from '@plat/model';
 import type { RiverReport } from '@plat/site';
 import { armGapsDeg, metricById, streetGraph, turnCliff, type MetricDoc, type MetricWay } from '@plat/testkit';
@@ -433,6 +433,24 @@ export function stopKerb(b: { readonly kerb: readonly LatticePoint[] }): readonl
   return b.kerb;
 }
 
+/** A piece of a block's land with the road edge it stopped on. */
+export interface LandPiece {
+  readonly seed: LatticePoint;
+  readonly stop: readonly LatticePoint[];
+}
+
+/**
+ * The pieces of a block that has a list of its land (`BlockFaces.land`), each with the edge that is its own: seed i with the i-th
+ * half its spine left, or with the block's one edge where it has no halves; then each further part of its face. Null for a
+ * block without the list (the arena's ladder cut its district), whose halves have no edge of their own.
+ */
+export function landPieces(b: Pick<BlockFaces, 'seeds' | 'kerb' | 'land'>): LandPiece[] | null {
+  if (b.land === undefined) return null;
+  const halves = b.land.filter((x) => x.kind === 'half');
+  const further = b.land.filter((x) => x.kind === 'further');
+  return [...b.seeds.map((seed, i) => ({ seed, stop: halves.length > 0 ? (halves[i]?.kerb ?? []) : b.kerb })), ...further.map((x) => ({ seed: x.seed, stop: x.kerb }))];
+}
+
 /**
  * A planted change for the contract test (the tests' 1 cm shift): the working block read, changed before it is compared —
  * with S9's block and with the kerb S8 stopped on (its drift).
@@ -549,7 +567,7 @@ export function blockDrift(stop: readonly P[], working: readonly (readonly P[])[
  * the outer ring at a vertex as a loop of it, `kerb` returns it as its own ring). The hard bar: Hausdorff ≤ 2 · √2 ·
  * attractCm on every block (`beyond` 0; exact at every vertex), a larger distance a defect that fails the run; the
  * exact-0 share reported (ratcheted by the tests, `S8S9_EXACT_FLOOR`). Beside it the drift clause (N-57 (4),
- * `blockDrift`): the kerb S8 stopped on against the working block's outer ring — the sliver width of any region between
+ * `blockDrift`): the kerb S8 stopped on, piece by piece where the block lists its land (`landPieces`), against the working block's outer ring — the sliver width of any region between
  * the two asserted within the same bound (`driftBeyond` 0); the one-sided distance stop → working, the Hausdorff
  * distance and the needle's length reported. A
  * refused union or kerb read is counted and its blocks are beyond the bound. The batches are the harness's: they run
@@ -568,14 +586,15 @@ export function s8s9(d: Derivation, plant?: KerbPlant): S8S9Record {
   const lanes = laneBands(d);
   const spec = (level: 1 | 2): KernelTx => ({ key: GROUND, level, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: STAGES.S8 as StageId }, stage: STAGES.S8 as StageId, rederivesFrom: STAGES.S8 as StageId, workLimit: 1_000_000_000 });
   // Per block seed: the working block, kerb(F) read after S8 (before S9's batch): the ring holding the seed, its holes.
-  const blocks: { block: Id; stop: readonly LatticePoint[]; seeds: { seed: LatticePoint; working: readonly LatticePoint[]; holes: readonly LatticePoint[][] }[] }[] = [];
+  const blocks: { block: Id; stop: readonly LatticePoint[]; pieces: readonly LandPiece[] | null; seeds: { seed: LatticePoint; working: readonly LatticePoint[]; holes: readonly LatticePoint[][] }[] }[] = [];
   let split = 0;
   let kerbReads = 0;
   const reads = k.tx(spec(1), (o) => {
     for (const b of infill.blockFaces) {
       if (b.seeds.length > 1) split += 1;
       const seeds: (typeof blocks)[number]['seeds'] = [];
-      for (const s of b.seeds) {
+      const pieces = landPieces(b);
+      for (const s of pieces === null ? b.seeds : pieces.map((x) => x.seed)) {
         const at = pointLocate(p, GROUND, 1, s);
         let working: readonly LatticePoint[] = [];
         let holes: LatticePoint[][] = [];
@@ -590,7 +609,7 @@ export function s8s9(d: Derivation, plant?: KerbPlant): S8S9Record {
         if (working.length < 3) kerbReads += 1;
         seeds.push({ seed: s, working, holes });
       }
-      blocks.push({ block: b.block, stop: stopKerb(b), seeds });
+      blocks.push({ block: b.block, stop: stopKerb(b), pieces, seeds });
     }
     return { ok: true as const, value: undefined, warnings: [] };
   });
@@ -622,7 +641,8 @@ export function s8s9(d: Derivation, plant?: KerbPlant): S8S9Record {
   const others: HausdorffMiss[] = [];
   for (const b of blocks) {
     const planted = b.seeds.map((w) => (plant === undefined || w.working.length < 3 ? w.working : plant(b.block, w.working)));
-    const drift = blockDrift(b.stop, planted, lanes, b.seeds.map((w) => w.seed));
+    // A piece with an edge of its own is compared with that edge as it stands: no lane is taken out of it.
+    const drift: BlockDrift = b.pieces === null ? blockDrift(b.stop, planted, lanes, b.seeds.map((w) => w.seed)) : { rows: b.pieces.flatMap((x, i) => blockDrift(x.stop, [planted[i]], []).rows), spines: [], seedless: 0 };
     driftSeedless += drift.seedless;
     b.seeds.forEach((w, i) => {
       const at = pointLocate(p, GROUND, 2, w.seed);

@@ -44,6 +44,7 @@ import {
   type S3Commit,
   type S3Slice,
 } from '../../../src/index.js';
+import { outlineFaults } from '../../districts/support.js';
 import { maskByLocate } from './support.js';
 
 /** The test size, two walls whatever the seed draws (Q293): on 30 ha a smaller first wall than this one grows no side street. */
@@ -314,7 +315,7 @@ describe("S3's planned water and S6's input are composed from what S1 and S5 com
     expect(flat.water).toEqual({ faces: [], decks: [] });
   });
 
-  it("flat: S6's input is S5's last boundary with land, every stage's outline, the walls, the gates, the ways and the town root's reroll", { timeout: 900_000 }, () => {
+  it("flat: S6's input is the town's outline, S5's last boundary with land and the last wall's land together (M0-c-04 S20), every stage's outline, the walls, the gates, the ways and the town root's reroll", { timeout: 900_000 }, () => {
     const r = runOf('flat:1', FLAT, 1);
     const state = r.model.data.get('s5.growth') as GrowthState;
     const commit = r.model.data.get('s3.commit') as S3Commit;
@@ -327,13 +328,18 @@ describe("S3's planned water and S6's input are composed from what S1 and S5 com
     const inp = made.value;
     const last = state.stages[state.lastWithLand - 1].boundary;
     expect(last).not.toBeNull();
-    expect(inp.boundary).toEqual(last?.set.outline);
+    const edge = last?.set.outline ?? [];
+    expect(last?.ribbon).toBe(true);
+    expect(outlineFaults(inp.boundary, edge, state.stages.filter((st) => st.wall !== null).at(-1)?.wall ?? [])).toEqual([]);
+    expect(inp.boundary).not.toEqual(edge);
     // S6 is told of a ribbon by the last boundary's own word, and of nothing else (M0-e-04 S8)
     expect(inp.ribbon).toBe(last?.ribbon === true ? true : undefined);
     for (const ribbon of [true, false]) {
       const stages = state.stages.map((st, i) => (i !== state.lastWithLand - 1 || st.boundary === null ? st : { ...st, boundary: ribbon ? { ...st.boundary, ribbon } : (({ ribbon: _own, ...plain }) => plain)(st.boundary) }));
       const told = baseS6Input({ bp: { ...FLAT, seed: 1 }, slice, commit, state: { ...state, stages }, water: { bodies: [], bridges: [] }, terrain: slice.site.terrain }, r.model.kernel, ctx);
       expect(told.ok && told.value.ribbon).toBe(ribbon ? true : undefined);
+      // where it is told of none the edge is the boundary as it stands
+      expect(told.ok && told.value.boundary).toEqual(ribbon ? inp.boundary : edge);
     }
     expect(inp.stageBoundaries).toHaveLength(state.stages.length);
     state.stages.forEach((st, i) => {

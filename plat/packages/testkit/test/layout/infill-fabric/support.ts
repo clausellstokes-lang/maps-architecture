@@ -23,11 +23,17 @@ import {
   type PlatKey,
   type PolygonCm,
 } from '@plat/kernel';
-import { granularityBands, localThickness, spineWidthsOf, type S8District, type S8Input } from '@plat/layout';
+import { BENT_CUT, BentCutFabric, granularityBands, localThickness, spineWidthsOf, type S8District, type S8Input } from '@plat/layout';
 import { mint, type District, type Id, type LiveEntry, type Seam, type Way } from '@plat/model';
 import { rungProfile } from '@plat/tables';
 
 export const GROUND: PlatKey = { layer: 'ground', part: 0 };
+
+/**
+ * S8's input with the ladder on the arena in the place of its registered fabric (M0-b-03, hardening round S13): for a test of that
+ * ladder's own paths (its faults, a face re-walked by an undo) or of its count of kernel calls.
+ */
+export const ARENA: Pick<S8Input, 'fabrics'> = { fabrics: new Map([[BENT_CUT, BentCutFabric]]) };
 
 export function P(x: number, y: number): LatticePoint {
   return { x: x as Cm, y: y as Cm };

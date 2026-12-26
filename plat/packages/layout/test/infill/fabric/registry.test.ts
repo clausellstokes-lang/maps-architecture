@@ -1,9 +1,9 @@
 // T41-1 (§13.2; §6.1, with M0-d-01's registry): cut.stop registered with its reader S8; cut.side and cut.farSideAlt
 // reserved ids that no reader draws — and S8's own declaration: the concerns it draws, never a retired one, its op form,
-// its ladders and laws, and its registration in a StrategyRegistry; BentCutFabric under `bent-cut`.
+// its ladders and laws, and its registration in a StrategyRegistry; PlannedFabric under `bent-cut`.
 import { CONCERN_REGISTRY, CONCERNS, STAGES } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
-import { BASE_FABRICS, BentCutFabric, BENT_CUT, BLOCK_FLOOR_ROW, createRegistry, register, s8Stage, S8_COUNTERS, SEAM_PORTAL_ROW, type PipelineStage } from '../../../src/index.js';
+import { BASE_FABRICS, BentCutFabric, BENT_CUT, BLOCK_FLOOR_ROW, createRegistry, PlannedFabric, register, s8Stage, S8_COUNTERS, SEAM_PORTAL_ROW, type PipelineStage } from '../../../src/index.js';
 
 const row = (name: string) => CONCERN_REGISTRY.rows.find((r) => r.name === name);
 
@@ -47,7 +47,7 @@ describe('S8’s declaration (§4.1, §4.12) and the fabric slot (§4.6)', () =>
     expect(s.id).toBe(STAGES.S8);
     expect(s.txForm).toBe('callback');
     expect(s.ladder.map((l) => l.failureClass)).toEqual(['F-CUT', 'F-WORK']);
-    expect(s.ladder[0].rungs).toEqual(['reflexPreCut', 'antennaSplit', 'turnedFrame', 'meanNormal', 'perpendicularSlide', 'substitution']);
+    expect(s.ladder[0].rungs).toEqual(['reflexPreCut', 'antennaSplit', 'turnedFrame', 'meanNormal', 'perpendicularSlide', 'substitution', 'commit']);
     expect(s.workLimits.map((l) => l.counter)).toEqual([...S8_COUNTERS]);
     expect(s.workLimits.find((l) => l.counter === 'cut.recursionDepth')?.log2).toBe(true);
     expect(s.invariants).toEqual([BLOCK_FLOOR_ROW, SEAM_PORTAL_ROW]);
@@ -58,15 +58,20 @@ describe('S8’s declaration (§4.1, §4.12) and the fabric slot (§4.6)', () =>
     const reg = createRegistry();
     register(reg, s8Stage() as unknown as PipelineStage);
     expect(reg.products.get('base')?.stages.map((x) => x.id)).toEqual([STAGES.S8]);
-    reg.fabric.set(BENT_CUT, BentCutFabric);
-    expect(reg.fabric.get('bent-cut')).toBe(BentCutFabric);
+    reg.fabric.set(BENT_CUT, PlannedFabric);
+    expect(reg.fabric.get('bent-cut')).toBe(PlannedFabric);
   });
 
-  it('BentCutFabric: registered for bent-cut; levelledUnits [] and terracedEdges true at M0 (their readers are M3a’s)', { timeout: 120_000 }, () => {
-    expect(BASE_FABRICS.get('bent-cut')).toBe(BentCutFabric);
-    expect(BentCutFabric.levelledUnits({} as never, [], [])).toEqual([]);
-    expect(BentCutFabric.terracedEdges).toBe(true);
-    expect(typeof BentCutFabric.partition).toBe('function');
+  it('PlannedFabric: registered for bent-cut, alone; levelledUnits [] and terracedEdges true at M0 (their readers are M3a’s), as BentCutFabric’s; it alone cuts districts together', { timeout: 120_000 }, () => {
+    expect([...BASE_FABRICS]).toEqual([['bent-cut', PlannedFabric]]);
+    for (const fabric of [PlannedFabric, BentCutFabric]) {
+      expect(fabric.levelledUnits({} as never, [], [])).toEqual([]);
+      expect(fabric.terracedEdges).toBe(true);
+      expect(typeof fabric.partition).toBe('function');
+    }
+    expect([typeof PlannedFabric.partitionAll, BentCutFabric.partitionAll]).toEqual(['function', undefined]);
+    // A district of another fabric is a programming error, as it is BentCutFabric's.
+    for (const fabric of [PlannedFabric, BentCutFabric]) expect(() => fabric.partition({ id: 'district:x', fabric: 'other' } as never, [], { ways: new Map(), lineage: [1, 2] } as never, {}, {} as never)).toThrow('asks for fabric \'other\', not bent-cut');
   });
 
   it('reads its record from the model: none written, nothing to cut; a record lacking a field refused E_INVARIANT', { timeout: 120_000 }, () => {

@@ -18,7 +18,8 @@
 //   unevenly: ranked (`roadOrder`), each takes the land of the one before it times one number a town (`roadWeights`), by the root of
 //   which its way costs more, and ends at a reach of its own from its gate (`suburbReaches`); a road whose part would be too small
 //   has none. Beside the outline a boundary may carry rows of plots along the wall (./wallside.ts), whose land is in it and whose
-//   lanes are in `lanes`, and loose clusters (./clusters.ts), a ring each in `loose`, whose land no lattice node holds;
+//   lanes are in `lanes`, and loose clusters (./clusters.ts), a ring each in `loose`, whose land no lattice node holds. The outline of a
+//   town with such a stage is that edge with all the land inside the last wall (`townOutline`), which the pipeline hands S6;
 // * stage 1's boundary is S3's contour and S5a commits S3's trace for it unchanged: `traceStage1` lays the registered
 //   strategy's trace and the strip stand-in by the enceinte's `traceWithStrips`, the calls `commitS3Slice` makes;
 // * T is one field: S3's, made once anew from the roads as S4 laid them when S5 begins (./mainRoads.ts `growthStart`), then
@@ -49,6 +50,7 @@ import {
   dest,
   err,
   ok,
+  orient2d,
   outgoing,
   rowKey,
   rowsOn,
@@ -332,6 +334,94 @@ export function stageBoundary(T: Field, k: number, quotas: StageQuotas, opts: St
 /** The outline of a stage boundary with more contour vertices kept (the selection unchanged). */
 export function withPins(b: StageBoundary, pins: readonly LatticePoint[]): StageBoundary {
   return { ...b, set: levelSet(b.field, b.threshold.t, { ...setAsked(b), pins }) };
+}
+
+// ---- the town's outline ----------------------------------------------------------------------------------------------------
+
+/** What `townOutline` reads beside the last stage's edge. */
+export interface OutlineOf {
+  /** The last wall's own line, and the two bank points of each of its water gates. */
+  readonly wall: readonly LatticePoint[];
+  readonly chords: readonly (readonly [LatticePoint, LatticePoint])[];
+  /** The water's rings: outer ones counter-clockwise, holes clockwise. */
+  readonly water: readonly (readonly LatticePoint[])[];
+  /** The dry lattice points the stage holds. */
+  readonly dry: readonly LatticePoint[];
+}
+
+/** A point so near a water gate's chord stands on it (cm): the overlay's rounding, twice. */
+const ON_CHORD_CM = 2;
+
+/** Does `p` stand on the chord between its two ends? */
+function onChord(p: XY, [a, b]: readonly [XY, XY]): boolean {
+  const [x, y] = [b.x - a.x, b.y - a.y];
+  const l2 = x * x + y * y;
+  const along = (p.x - a.x) * x + (p.y - a.y) * y;
+  return along > 0 && along < l2 && Math.abs((p.y - a.y) * x - (p.x - a.x) * y) <= ON_CHORD_CM * Math.sqrt(l2);
+}
+
+/** Does the closed line pass from one side of the chord to the other between its two ends? One that only touches it does not. */
+function passesChord(ring: readonly XY[], [a, b]: readonly [XY, XY]): boolean {
+  const n = ring.length;
+  const turn = (p: XY, q: XY, r: XY): number => Math.sign(orient2d(p.x, p.y, q.x, q.y, r.x, r.y));
+  const side = ring.map((p) => turn(a, b, p));
+  const within = (p: XY): boolean => (p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y) > 0 && (p.x - b.x) * (a.x - b.x) + (p.y - b.y) * (a.y - b.y) > 0;
+  for (let i = 0; i < n; i += 1) {
+    if (side[i] === 0) continue;
+    // The next vertex off the chord's line; those before it stand on the line.
+    let j = i + 1;
+    while (side[j % n] === 0) j += 1;
+    if (side[j % n] === side[i]) continue;
+    if (j === i + 1 ? turn(ring[i], ring[j % n], a) * turn(ring[i], ring[j % n], b) < 0 : Array.from({ length: j - i - 1 }, (_, q) => ring[(i + 1 + q) % n]).some(within)) return true;
+  }
+  return false;
+}
+
+/**
+ * The outline of a town with land outside its last wall (M0-c-04 S20; Q364): the outer ring of the last stage's `edge` and the land that
+ * wall's own line holds, together. The edge is a smoothed level set and the wall a course laid beside it, so each holds ground the other
+ * leaves; all the ground inside the wall is the town's, and so is a pocket the two lines close off between them.
+ *   * Where the edge leaves none of the wall's land out it is the outline itself, and no overlay's ring is taken.
+ *   * Where the edge crosses the chord of a water gate, the water it holds beyond the wall there, touching that chord, is the river's:
+ *     the outline comes along the bank to the gate and runs over the whole chord. Water by which alone ground of the stage hangs on
+ *     the town (a dry lattice point it holds) stays.
+ *   * No vertex of the outline stands on such a chord between its banks, so that the wall over the water stays one edge.
+ * The largest ring; E_INVARIANT where there is none. The stage's own records keep the edge as it is.
+ */
+export function townOutline(edge: readonly LatticePoint[], of: OutlineOf, k: Kernel): KernelResult<LatticePoint[]> {
+  type Rings = readonly (readonly LatticePoint[])[];
+  const wall = ccw(openRing(of.wall));
+  let refusal: KernelResult<never> | null = null;
+  const over = (op: 'difference' | 'intersection' | 'union', a: Rings, b: Rings): Rings => {
+    const r = k.geom.booleans(op, a.map((x) => x.slice()), b.map((x) => x.slice()), 'nonzero');
+    if (r.ok) return r.value;
+    // The kernel refuses to return no ring at all: here that is an answer.
+    if (!(r.code === 'E_DEGENERATE' && r.detail === 'empty')) refusal ??= err(r.code, `the town's outline: ${r.detail}`);
+    return [];
+  };
+  const outer = (rings: Rings): Rings => rings.filter((r) => area2Of(r) > 0);
+  const largest = (rings: Rings): readonly LatticePoint[] => outer(rings).reduce((m, r) => (area2Of(r) > area2Of(m) ? r : m), []);
+  /** The ring without its vertices on the chords, where it is still a simple one. */
+  const bare = (ring: readonly LatticePoint[]): LatticePoint[] => {
+    const less = ring.filter((p) => !of.chords.some((c) => onChord(p, c)));
+    return less.length < ring.length && ringIsSimple(less) ? less : ring.slice();
+  };
+  let ring = edge;
+  if (outer(over('difference', [wall], [edge])).length > 0) {
+    ring = largest(over('union', [edge], [wall]));
+    const passed = of.chords.filter((c) => passesChord(edge, c));
+    const wet = passed.length === 0 ? [] : outer(over('intersection', over('difference', [edge], [wall]), of.water));
+    const held = wet.length === 0 ? [] : of.dry.filter((p) => insideRing(edge, p) && !insideRing(wall, p, true));
+    let own: Rings = [edge];
+    for (const piece of wet.filter((r) => r.some((p) => passed.some((c) => onChord(p, c))))) {
+      const less = over('difference', own, [piece]);
+      const without = largest(over('union', less, [wall]));
+      if (!held.every((p) => insideRing(without, p, true))) continue;
+      [own, ring] = [less, without];
+    }
+  }
+  if (refusal !== null) return refusal;
+  return ring.length === 0 ? err('E_INVARIANT', "the town's outline: the last stage's edge and the last wall have no ring together") : ok(bare(ring));
 }
 
 /** The re-settled field and the nodes the new roads lowered. */

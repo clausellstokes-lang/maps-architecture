@@ -45,7 +45,7 @@ const DEFERRED_BY_NAME: Readonly<Record<string, string>> = {
 /** The places of the V14 F-SITE's row (§5.2's staged table: "G1–G8, E1–E4, R2, R4"), none of them a stage of M0. */
 const V14_SITE_PLACES = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8', 'E1', 'E2', 'E3', 'E4', 'R2', 'R4'];
 
-/** C-0085's list: every stage rung M0 builds, as (ladder, stage, code) — each a built row with its own fixture. */
+/** C-0085's list, with F-CUT's commit rung (M0-b-03 S13; Q257): every stage rung M0 builds, as (ladder, stage, code) — each a built row with its own fixture. */
 const C0085_BUILT: readonly [string, string, string][] = [
   ['F-CUT', 'S8', 'pre'],
   ['F-CUT', 'S8', 'antenna'],
@@ -53,6 +53,7 @@ const C0085_BUILT: readonly [string, string, string][] = [
   ['F-CUT', 'S8', 'b'],
   ['F-CUT', 'S8', 'W_CUT_SLID'],
   ['F-CUT', 'S8', 'd'],
+  ['F-CUT', 'S8', 'commit'],
   ['F-ROUTE', 'S4/S5b', 'another_site'],
   ['F-ROUTE', 'S4/S5b', 'slope'],
   ['F-ROUTE', 'S4/S5b', 'unserved'],

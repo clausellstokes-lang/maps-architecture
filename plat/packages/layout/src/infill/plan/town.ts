@@ -1,7 +1,7 @@
 // The district a plan is made on (§4.6 step 8; M0-b-03, hardening round S10): the kernel's net of the district's L1 faces
 // (kernel/src/faces/net.ts) and beside it what S8 reads of the town there — the ways as whole lines with their widths,
 // the seams with their portals, the junction rows — read from the arena once and then changed by the plan's own lanes
-// alone. Nothing here writes to an arena. In the dark: only its tests call it.
+// alone. Nothing here writes to an arena.
 //
 // THE READINGS ARE TODAY'S, each on the copy instead of the arena:
 // * a line is `chainRuns`' reading of a way (portals.ts), its runs in the arena's own run order and direction;

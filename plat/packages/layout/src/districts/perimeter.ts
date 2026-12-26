@@ -172,8 +172,9 @@ function regionLoops(ring: readonly LatticePoint[]): LatticePoint[][] | null {
 /**
  * The outline a boundary that is no simple ring stands for with no offset (M0-e-04 S8), or null: its lobes (`regionLoops`),
  * less those another one holds — a ring given twice round is itself once, a loop turned inward nothing. One that is left is
- * the outline; lobes that lie side by side and meet at points alone are the boundary as it stands, its repeats dropped, for
- * it walks round each of them once. Any other (an antenna, a clockwise lobe, lobes that cross) has none.
+ * the outline; of lobes that lie side by side and meet at points alone the largest is, the first of equal ones, and the others'
+ * land is the hinterland's, as the frame clip's smaller pieces are (C-0245 (2)): the outline is a simple ring. Any other (an
+ * antenna, a clockwise lobe, lobes that cross) has none.
  */
 function regionRing(ring: readonly LatticePoint[]): LatticePoint[] | null {
   const lobes = regionLoops(ring);
@@ -187,7 +188,7 @@ function regionRing(ring: readonly LatticePoint[]): LatticePoint[] | null {
   const own = lobes.filter((l, i) => !lobes.some((m, j) => j !== i && holds(m, l) && (j < i || !holds(l, m))));
   if (own.length === 1) return own[0];
   const beside = own.every((l, i) => own.every((m, j) => j === i || (!cross(l, m) && l.every((q) => on(m, q) || !insideRing(m, q)))));
-  return own.length === lobes.length && beside ? withoutRepeats(ring) : null;
+  return own.length === lobes.length && beside ? largestOuter(own) : null;
 }
 
 /** The ring with its consecutive repeated vertices dropped (cyclically): the same point set, every edge of length > 0. */

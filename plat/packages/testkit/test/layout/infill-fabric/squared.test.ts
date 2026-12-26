@@ -4,8 +4,10 @@
 // from the longest run arrives square only on a side parallel to that run, which a concave face may lack — 59 of
 // F-CUT's 10⁵ faces at seed 1 ended `unresolved`, every foot of the slide refused 'kerb-arrival' or 'width'. The slide's
 // cut now ends square instead (ladder.ts `squaredFarEnd`: the leg runs on to a corner short of the far side and a stub
-// leaves it square), so the face is cut. Pinned on six of the 59, drawn and built as M0-b-04's bench draws them, the
-// ladder at depth 0 alone (the bench's F-CUT run: `cut.recursionDepth` fixed at 1, no deep factor reached).
+// leaves it square), so the face is cut. Pinned on six faces of that family, drawn and built as M0-b-04's bench draws them, the
+// ladder at depth 0 alone (the bench's F-CUT run: `cut.recursionDepth` fixed at 1, no deep factor reached). At the plot depths of
+// M0-s-02 S2 four of the first six (#106, #748, #1361, #2015) stop or are cut by an earlier rung; the first four others of the
+// family that meet the case stand in their place (M0-b-03, hardening round S13).
 import fc from 'fast-check';
 import { dest, isHalfEdgeLive, rowKey, rowsOn, type Plat } from '@plat/kernel';
 import { runS8 } from '@plat/layout';
@@ -62,24 +64,24 @@ function chainOf(plat: Plat, id: string): [number, number][] {
 }
 
 /**
- * The blocks the six faces get after round S7 (C-0426 (2)'s DECLARED shift; recorded in round S8 from the tree as S7
- * landed it, closing check S7's Q65): the one lane rung (c) commits, its chain from the end with the smaller (x, y) —
+ * The blocks the six faces get (C-0426 (2)'s DECLARED shift, first recorded in round S8; recorded again in round S13, at the
+ * depths and the flattened bend of M0-s-02 S2, C-0780): the one lane rung (c) commits, its chain from the end with the smaller (x, y) —
  * the straight cut stopped at its corner K, min(e_lo / 2, L / 3) short of the kerb end it could not reach square, then
  * the stub from K square to the boundary — and its width. A change to the squared construction (the leg, the corner,
  * the stub) moves a chain here (S7's Y19: the leg L / 2 moved all six).
  */
 const SQUARED: Readonly<Record<number, { readonly chain: readonly (readonly [number, number])[]; readonly widthCm: number }>> = {
-  106: { chain: [[-242097, 151990], [-240952, 151847], [-238766, 150738]], widthCm: 353.0721587848525 },
-  748: { chain: [[158748, -236970], [159393, -238766], [159713, -243219]], widthCm: 403.9678980905083 },
-  1274: { chain: [[230272, -126430], [232059, -126193], [238753, -128236]], widthCm: 359.1104188460406 },
-  1361: { chain: [[-37926, -60576], [-37296, -62102], [-32367, -59201]], widthCm: 363.34639864530396 },
+  309: { chain: [[-234599, 23356], [-232822, 523]], widthCm: 480.6138432945782 },
+  1274: { chain: [[230296, -126611], [232479, -126321], [238753, -128236]], widthCm: 358.84603041510695 },
   1920: { chain: [[-236181, -225785], [-232592, -226735], [-231279, -225760]], widthCm: 385.9167917208956 },
-  2015: { chain: [[-241935, -245727], [-241239, -245618], [-239688, -246410]], widthCm: 313.89097636957996 },
+  2123: { chain: [[164974, 188708], [169219, 187042], [171125, 187391]], widthCm: 313.0405539950529 },
+  4144: { chain: [[-224833, 227064], [-224229, 232604], [-222544, 233443]], widthCm: 331.5019657835486 },
+  4259: { chain: [[-124666, 172036], [-122450, 172577], [-97608, 170034]], widthCm: 359.48463353010345 },
 };
 
 describe('rung (c) ends square on a boundary with no spine, so a concave face is cut (queue row Q65)', () => {
-  for (const i of [106, 748, 1274, 1361, 1920, 2015]) {
-    it(`F-CUT concave #${String(i)} (seed 1; before: unresolved, every rung refused): the depth-0 ladder cuts, ≤ 6 kernel calls, every end square`, { timeout: 300_000 }, () => {
+  for (const i of [309, 1274, 1920, 2123, 4144, 4259]) {
+    it(`F-CUT concave #${String(i)} (seed 1; every straight foot of the slide refused): the depth-0 ladder cuts, ≤ 6 kernel calls, every end square`, { timeout: 300_000 }, () => {
       const c = fcutConcave(i);
       const r = runS8({ ...c.input, tables: { workLimits: depthOne() }, deepFactor: 1e9 }, { report: undefined } as never);
       expect(r.ok).toBe(true);
@@ -92,6 +94,10 @@ describe('rung (c) ends square on a boundary with no spine, so a concave face is
       // The cut is rung (c)'s, and no face of the district stands unresolved.
       const cut = rep.rungs.filter((x) => x.face === top?.face && x.outcome === 'cut');
       expect(cut.map((x) => x.rung)).toEqual(['c']);
+      // Every foot before it was refused, for its arrival at the least once: what the squared ends are for.
+      const straight = rep.rungs.filter((x) => x.face === top?.face && x.rung === 'c' && x.outcome === 'refused');
+      expect(straight.length).toBeGreaterThan(100);
+      expect(straight.some((x) => x.why === 'kerb-arrival')).toBe(true);
       expect(rep.faces.some((f) => f.outcome === 'unresolved')).toBe(false);
       for (const fl of rep.faces) expect(fl.facesAfter).toBeGreaterThanOrEqual(1);
       // The blocks this face now gets (C-0426 (2)'s DECLARED shift, recorded in round S8): the one lane's committed chain
@@ -107,9 +113,9 @@ describe('rung (c) ends square on a boundary with no spine, so a concave face is
 });
 
 describe('the squared ends are rung (c)’s second pass above the substitution bound only (queue row Q65)', () => {
-  it('a face within (d)’s bound (x05/round-joined #25, M0-x-05’s cut/court face): (c)’s straight foot refused, the court of (d) as before, no squared end tried', { timeout: 300_000 }, () => {
-    const s = seedFamily('x05/round-joined', 25);
-    const [face] = fc.sample(arb.faceSet('round-joined', { scale: 'block' }), { seed: s | 0, numRuns: 1 });
+  it('a face within (d)’s bound (x05/curved #47): (c)’s straight foot refused, the court of (d) as before, no squared end tried', { timeout: 300_000 }, () => {
+    const s = seedFamily('x05/curved', 47);
+    const [face] = fc.sample(arb.faceSet('curved', { scale: 'block' }), { seed: s | 0, numRuns: 1 });
     const c = districtCase(face.polygon, s >>> 0);
     const r = runS8(c.input, { report: undefined } as never);
     expect(r.ok).toBe(true);

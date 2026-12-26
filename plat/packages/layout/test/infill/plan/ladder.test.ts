@@ -8,13 +8,13 @@ import type { GranularityBands, S8Output } from '../../../src/index.js';
 import { edgeReader, insidePart, partsOf, type Rings } from '../../../src/infill/plan/edge.js';
 import { crossesPart, faceWith, PLACE, type DistrictPlan, type PlanHow } from '../../../src/infill/plan/ladder.js';
 import { poleOf } from '../../../src/infill/plan/judge.js';
-import type { PlanParts } from '../../../src/infill/plan/parts.js';
+import { PARTS, type PlanParts } from '../../../src/infill/plan/parts.js';
 import { faceUnanswered } from '../../../src/infill/plan/prove.js';
 import type { SpineRule } from '../../../src/infill/plan/refused.js';
 import type { Town } from '../../../src/infill/plan/town.js';
 import { starFixture } from '../fabric/star.js';
-import { fixture, GROUND, needleWedge, P, runFixture, twoDistricts, type Fixture, type FixtureWay } from '../fabric/support.js';
-import { BANDS, drawing, exactEdge, lanePoints, PART_CM2, PARTS, planOf } from './support.js';
+import { ARENA, fixture, GROUND, needleWedge, P, runFixture, twoDistricts, type Fixture, type FixtureWay } from '../fabric/support.js';
+import { BANDS, drawing, exactEdge, lanePoints, PART_CM2, planOf } from './support.js';
 
 const SQUARE = 16_000;
 const ringOf = (points: readonly (readonly [number, number])[], widthCm = 600): FixtureWay => ({ id: 'way:ring', cls: 'secondary', widthCm, points: points.map(([x, y]) => P(x, y)), closed: true });
@@ -33,7 +33,7 @@ function readEdge(town: Town, face: number): Rings {
 
 /** S8 on the arena with a fixture's districts under the test's bands and the exact edge. */
 function onArena(f: Fixture, patch: Parameters<typeof runFixture>[1] = {}): S8Output {
-  return runFixture(f, { faults: { kerbRead: exactEdge }, seams: f.seams, ...patch, districts: f.input.districts.map((d) => ({ ...d, bands: BANDS })) });
+  return runFixture(f, { ...ARENA, faults: { kerbRead: exactEdge }, seams: f.seams, ...patch, districts: f.input.districts.map((d) => ({ ...d, bands: BANDS })) });
 }
 
 describe('the count of a face (line 1)', () => {
@@ -52,16 +52,19 @@ describe('the count of a face (line 1)', () => {
     expect(on.report.faces.reduce((n, x) => n + x.kernelCalls, 0), 'one a lane').toBe(on.report.lanes);
   });
 
-  it('Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87', { timeout: 300_000 }, () => {
-    for (const [n, today] of [[281, 19], [340, 87]] as const) {
+  it('Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 35 and 87', { timeout: 300_000 }, () => {
+    // The two stars meet the swap at the plot depths the row was found with (the table before M0-s-02 S2), handed to both ladders.
+    const bands: GranularityBands = { frontageM: [6.779907975460123, 10.299846625766872], depthM: [19.819785276073618, 32.59969325153374] };
+    for (const [n, today] of [[281, 35], [340, 87]] as const) {
       const f = starFixture(n);
-      const patch = { preset: 'MFCG' as const, bands: f.districts[0].bands };
+      const patch = { preset: 'MFCG' as const, bands };
       const calls = (how: Partial<PlanHow>): number => Math.max(...planOf(f, how, patch).report.faces.map((x) => x.kernelCalls));
       expect(calls({ cutOnLeft: true }), `star ${String(n)}`).toBeLessThanOrEqual(1);
       // With the reading off the plan is the arena ladder's, the cuts of rungs (a) and (b) squared at the end among its rungs.
-      const arena = runFixture(starFixture(n), { faults: { kerbRead: exactEdge }, preset: 'MFCG' });
+      const own = starFixture(n);
+      const arena = runFixture(own, { ...ARENA, faults: { kerbRead: exactEdge }, preset: 'MFCG', districts: own.input.districts.map((d) => ({ ...d, bands })) });
       expect(planOf(f, {}, patch).report).toEqual(arena.infill.report.districts[0]);
-      // The figure of the arena's ladder rests on the table's depths; that it is over the bar of 6 is what is held.
+      // That the arena's ladder is over the bar of 6 is what is held.
       expect(calls({}), `star ${String(n)}, as today: ${String(today)} measured`).toBeGreaterThan(6);
     }
   });

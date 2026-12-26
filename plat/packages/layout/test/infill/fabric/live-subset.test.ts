@@ -18,7 +18,8 @@
 //         `~1` of the address the chain ends at (that address held under a foreign lineage) — every address `~2`.
 import { addressOf, lineageHash, type BatchRecord, type LiveEntry, type Minted } from '@plat/model';
 import { describe, expect, it, vi } from 'vitest';
-import { runFixture, twoDistricts } from './support.js';
+import type { S8Input, S8Output } from '../../../src/index.js';
+import { ARENA, runFixture as runForm, twoDistricts, type Fixture } from './support.js';
 
 const seen = vi.hoisted(() => ({ on: false, calls: [] as { rec: BatchRecord; list: LiveEntry[] }[], records: null as { rec: BatchRecord; minted: Minted }[] | null }));
 
@@ -77,7 +78,12 @@ function firstReach(rec: BatchRecord, live: readonly LiveEntry[]): { order: Live
   return { order, again, apart: dupChain.some((e) => !tilde.includes(e)) && tilde.some((e) => !dupChain.includes(e)) };
 }
 
-describe('S8 beside retired live entries: the subset mint lists each entry once (F1 of check M0-d-05a S2; J741)', () => {
+/**
+ * Both of S8's forms are held to (P-a), (P-b) and (P-d). (P-c) is the arena's ladder's alone: the plan asks the mint only where an
+ * id or a lineage is taken, and hands it the whole list.
+ */
+describe.each([['the ladder on the arena', ARENA], ['the registered fabric', {}]] as const)('S8 beside retired live entries: the subset mint lists each entry once (F1 of check M0-d-05a S2; J741): %s', (form, fabrics) => {
+  const runFixture = (f: Fixture, patch: Partial<S8Input> = {}): S8Output => runForm(f, { ...fabrics, ...patch });
   const first = twoDistricts();
   const base = first.input.live ?? [];
   const own = runFixture(first).infill.live.slice(base.length);
@@ -147,7 +153,7 @@ describe('S8 beside retired live entries: the subset mint lists each entry once 
     expect(out).toEqual(whole);
   });
 
-  it('(P-c) every one-record mint of those runs is handed no entry and no id twice, in the order of the first reach — the dup chain, then the ~k chain — and some are handed a retired entry', { timeout: 600_000 }, () => {
+  it.runIf(form === 'the ladder on the arena')('(P-c) every one-record mint of those runs is handed no entry and no id twice, in the order of the first reach — the dup chain, then the ~k chain — and some are handed a retired entry', { timeout: 600_000 }, () => {
     const errors: unknown[] = [];
     let calls = 0;
     let retiredSeen = false;

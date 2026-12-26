@@ -10,9 +10,15 @@
 // plateau), no cut can split it: the cut moves to the nearest index where the sorted values step (the nearer below on a
 // tie), the cuts stay ascending, and the miss is reported in cells (`errorCells`) — never hidden. With no land cell the
 // default cuts of bands.json stand (`from: 'default'`).
+//
+// A QUARTER'S OWN READING (M0-b-03, hardening round S13; J866). A quarter's mean lies further in than the cells it is made of, so
+// a town's quarters read by their means come out almost alike and none is ever rich. S8 reads a quarter at its place in the
+// order of the town's quarters instead (`placeInOrder`), between the bands' default cuts; the order is recorded beside the cuts
+// (`quarterOrder`), on the prosperity record alone.
+import { ratio } from '@plat/kernel';
 import { bandOf, defaultBandCuts } from '@plat/tables';
-import type { FieldBands } from '@plat/model';
-import type { CutResult, FieldName } from './types.js';
+import type { FieldBands, Id } from '@plat/model';
+import type { CutResult, FieldName, ScalarField } from './types.js';
 
 /** The middle band (§4.5): the band where the shares' cumulative sum first passes one half. */
 export function middleOf(bands: readonly string[], shares: readonly number[]): string {
@@ -113,4 +119,72 @@ export function holdBand(value: number, held: string, fb: FieldBands): string {
   const hi = b === fb.bands.length - 1 ? Infinity : fb.cuts[b] + fb.hysteresis;
   if (value >= lo && value <= hi) return held;
   return bandOf(value, fb);
+}
+
+/**
+ * A district's pass-1 value of a field (C-0264 (6)): the mean of its coarse faces' stored values weighted by their
+ * cells; the plain mean of its faces' values when none holds a cell centre. A district that owns no face of the field
+ * has no value: a RangeError (the base's S8 refuses such an input `E_INVARIANT` before it reads a value, C-0443 (3)) —
+ * never the field's value at some other point.
+ */
+export function districtValue(field: Pick<ScalarField, 'field' | 'faces'>, district: Id): number {
+  let cells = 0;
+  let sum = 0;
+  let n = 0;
+  let plain = 0;
+  for (const fv of field.faces) {
+    if (fv.owner !== district) continue;
+    cells += fv.cells;
+    sum += fv.value * fv.cells;
+    n += 1;
+    plain += fv.value;
+  }
+  if (cells > 0) {
+    const r = ratio(sum, cells, 'count');
+    if (r.ok) return r.value;
+  }
+  const r = ratio(plain, n, 'count');
+  if (!r.ok) throw new RangeError(`districtValue: the district ${district} owns no face of the ${field.field} field (C-0443 (3))`);
+  return r.value;
+}
+
+/** The town's quarters in order (`FieldBands.order`, §2.5). */
+type QuarterOrder = NonNullable<FieldBands['order']>;
+
+/**
+ * The record of the town's quarters beside the cuts they were taken with: each district's mean and its land in cells, in
+ * the order the districts are handed in (S6's, by lineage). A district that owns no face of the field is left out: S8
+ * refuses such a town before it reads a value (C-0443 (3)).
+ */
+export function quarterOrder(field: Pick<ScalarField, 'field' | 'faces'>, districts: readonly { readonly id: Id }[]): QuarterOrder {
+  const out: QuarterOrder = [];
+  for (const { id } of districts) {
+    const own = field.faces.filter((fv) => fv.owner === id);
+    if (own.length > 0) out.push({ district: id, mean: districtValue(field, id), land: own.reduce((n, fv) => n + fv.cells, 0) });
+  }
+  return out;
+}
+
+/** Lifts a quotient's two sides over `ratio`'s floor; a power of two (2⁴⁰), so that no digit of either changes. */
+const LIFT = 1_099_511_627_776;
+
+/**
+ * A quarter's place in the order of its town's quarters (§4.5), in [0, 1]: the share of the quarters' land that is poorer than it.
+ * Another quarter's land counts by a linear ramp over the difference of the two means, 0 at −`hysteresis` and 1 at
+ * +`hysteresis`; its own counts by half. So p = Σ land · clamp(difference + h, 0, 2h) / (2h · Σ land), its own difference 0; with
+ * h = 0 the ramp is a step, a half at equal means. `mean` is the quarter's mean as it is now, `order` the recorded others.
+ * The bands' default cuts are the shares of the land below each band, so a row is read at p between them. A half where
+ * no quarter has land.
+ */
+export function placeInOrder(mean: number, district: Id, order: Readonly<QuarterOrder>, hysteresis: number): number {
+  const over = (d: number): number => (hysteresis > 0 ? Math.max(0, Math.min(2 * hysteresis, d + hysteresis)) : d > 0 ? 1 : d < 0 ? 0 : 0.5);
+  const whole = hysteresis > 0 ? 2 * hysteresis : 1;
+  let poorer = 0;
+  let land = 0;
+  for (const q of order) {
+    poorer += q.land * over(q.district === district ? 0 : mean - q.mean);
+    land += q.land;
+  }
+  const p = ratio(poorer * LIFT, whole * land * LIFT, 'count');
+  return p.ok ? Math.min(1, p.value) : 0.5;
 }

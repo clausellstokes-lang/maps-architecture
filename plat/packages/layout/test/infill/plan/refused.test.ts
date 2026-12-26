@@ -8,9 +8,10 @@ import type { Candidate } from '../../../src/infill/ladder.js';
 import { edgeReader, insidePart, partsOf, ringPoints } from '../../../src/infill/plan/edge.js';
 import { circleOf, shortSide } from '../../../src/infill/plan/judge.js';
 import type { DistrictPlan } from '../../../src/infill/plan/ladder.js';
+import { PARTS } from '../../../src/infill/plan/parts.js';
 import { besideWiderEnd, fallingSpines, offsetsPastHoles, todaysSpines, type SpineBlock, type SpineKind, type SpineRefusal, type SpineRule } from '../../../src/infill/plan/refused.js';
 import { fixture, P, type FixtureWay } from '../fabric/support.js';
-import { drawing, PARTS, planOf } from './support.js';
+import { drawing, planOf } from './support.js';
 
 type Point = readonly [number, number];
 type Street = readonly [id: string, widthCm: number, ...points: Point[]];

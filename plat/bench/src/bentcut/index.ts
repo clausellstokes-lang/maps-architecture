@@ -36,7 +36,7 @@ import type { FaceRecord, FcutRecord, FullRecord, Task } from './runs.js';
 
 export { faceAt, faceSeed, faceSet, FCUT_KINDS, M0B_KINDS, type BentCutFaceKind, type FaceScale } from './faces.js';
 export { DENSITY, districtFaces, faceDistrict, FRAME_HALF_CM, GROUND, PROSPERITY, type FaceDistrict, type FaceDistrictOptions } from './district.js';
-export { contextOf, kerbFaceOf, LAND_TOL_CM, lands, lineAngleCdeg, measureCut, placeAlong, replayDistrict, sampleOf, type CutSample, type FrameLine, type ReplayCounts, type ReplayResult, type SignatureCut } from './signature.js';
+export { LAND_TOL_CM, lands, lineAngleCdeg, measureCut, placeAlong, replayDistrict, sampleOf, type CutSample, type FrameLine, type ReplayCounts, type ReplayResult, type SignatureCut } from './signature.js';
 export { depthOneLimits, districtSeed, NO_DEEP, runFcut, runFull, runTask, type FaceRecord, type FcutRecord, type FullRecord, type Task } from './runs.js';
 export { runTasks } from './pool.js';
 export {
