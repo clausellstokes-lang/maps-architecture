@@ -8,7 +8,7 @@
 // that fails is refused (`{ refused }`, its reason) and the caller takes the kernel's buffer and booleans for that body.
 // Every export of this file — the two rings, `unitOf` and the ring tools — is file-level: shared by path inside
 // `@plat/site` (polygons.ts, the tests), not part of the package's API (the water index lists none; J263 Q1's convention).
-import { dmath, type LatticePoint } from '@plat/kernel';
+import { dmath, LATTICE, type LatticePoint } from '@plat/kernel';
 import type { XY } from '../hydro/course.js';
 import { PI } from '../terrain/primitives.js';
 import { area2, footOn, insideRings, lp, quot, segDist2, type Reach } from './geometry.js';
@@ -450,10 +450,24 @@ export const NEEDLE_COS = 0.8660254037844386;
 export const RING_CLEAR_CM = 60;
 
 /**
+ * Is the corner w a barb: under 60°, with v, the vertex beside it, within the kernel's attraction distance of the edge from
+ * w to z (Q289 (b))? Past the needles that is an edge v–w of 52 cm at most. `clearRing` leaves the pair unread, as §3.10's
+ * one-ring does, and the insertion of w–z is drawn onto v: the chain passes v twice, and its shore branches there.
+ */
+function barbAt(v: XY, w: XY, z: XY): boolean {
+  const ax = v.x - w.x;
+  const ay = v.y - w.y;
+  const bx = z.x - w.x;
+  const by = z.y - w.y;
+  const dot = ax * bx + ay * by;
+  return dot > 0 && 4 * dot * dot > (ax * ax + ay * ay) * (bx * bx + by * by) && segDist2(v, w, z) <= LATTICE.attractCm * LATTICE.attractCm;
+}
+
+/**
  * A lattice ring cleaned for insertion: Douglas–Peucker at RING_TOL_CM (from its first vertex and the vertex farthest
  * from it), which drops the tiny zig-zags the mitres and the loop cuts leave, then every vertex closer than
- * RING_CLEAR_CM ÷ 2 to the one before it dropped, then every needle (an angle below 30°); the `fixed` vertices (on the
- * arena's edge, on an earlier ring) always stay. Null below three vertices.
+ * RING_CLEAR_CM ÷ 2 to the one before it dropped, then every needle (an angle below 30°) and every barb (`barbAt`); the
+ * `fixed` vertices (on the arena's edge, on an earlier ring) always stay. Null below three vertices.
  */
 export function cleanRing(ring: readonly LatticePoint[], fixed: (q: XY) => boolean = () => false): LatticePoint[] | null {
   const n = ring.length;
@@ -516,7 +530,8 @@ export function cleanRing(ring: readonly LatticePoint[], fixed: (q: XY) => boole
     }
     out.push(ring[i]);
   }
-  // a needle — a vertex whose two edges fold back within NEEDLE_COS of each other — is dropped, again until none
+  // a needle — a vertex whose two edges fold back within NEEDLE_COS of each other — is dropped, again until none; then the
+  // first barb (`barbAt`, hardening round S6), and the needles again: a ring without a barb is the one the needles leave
   for (let changed = true; changed && out.length > 3; ) {
     changed = false;
     for (let i = 0; i < out.length && out.length > 3; i += 1) {
@@ -535,6 +550,16 @@ export function cleanRing(ring: readonly LatticePoint[], fixed: (q: XY) => boole
         i -= 1;
       }
     }
+    if (changed) continue;
+    const at = out.findIndex((w, i) => {
+      if (fixed(w)) return false;
+      const a = out[(i + out.length - 1) % out.length];
+      const b = out[(i + 1) % out.length];
+      return barbAt(a, w, b) || barbAt(b, w, a);
+    });
+    if (at < 0) break;
+    out.splice(at, 1);
+    changed = true;
   }
   while (out.length > 3 && !fixed(out[out.length - 1])) {
     const dx = out[0].x - out[out.length - 1].x;

@@ -14,11 +14,12 @@
 //   reported in `fallbacks` with the refusal (the kernel's union costs tens of seconds on a CITY river, the fast ring
 //   milliseconds); the kernel's rings are then cleaned and proved as the fast ring is (`provedRings`, C-0307), and a
 //   body whose rings stay unclear is dropped, reason `refused`, its cause in `fallbacks`;
-// * the kernel's overlay leaves a clipped vertex up to OVERLAY_REACH_CM beside the line it was cut on (hardening round
-//   S7): one beside the arena's edge is moved onto it before the clean (`edgeRings`), and where the proofs refuse the
-//   kernel's rings `near-touch` or `meets an earlier body` a declared rung mends them (`mendedRings`: a mouth drawn onto
-//   its shore, a jog of the bank dropped, a neck of land under RING_CLEAR_CM cut through), reported as the body's second
-//   entry in `fallbacks` (`MENDED`);
+// * a vertex of the kernel's rings within OVERLAY_REACH_CM of the arena's edge is moved onto it before the clean
+//   (`edgeRings`, hardening round S7), and where the proofs refuse the kernel's rings `near-touch` or `meets an earlier
+//   body` a declared rung mends them (`mendedRings`: a mouth drawn onto its shore, a jog of the bank dropped, a neck of
+//   land under RING_CLEAR_CM cut through; round S6: beside an earlier body, and for every cause, its sound parts kept and
+//   the rest left out, never a body that would end in dry land), reported as the body's second entry in `fallbacks`
+//   (`MENDED`);
 // * whichever way its rings were made, a body's water tip under 1° against the arena's edge — a river that enters or
 //   leaves almost along it — is cut off square (`squareTips`), as §3.8's contract for a skeleton's input asks;
 // * the basic estuary (§4.2 S1 (3) *Mouths*; C-0173 (7)): with `mouth` `estuary` or `delta` the river's last
@@ -500,7 +501,8 @@ export function waterPolygons(
       else {
         proved = edged.tries[edged.tries.length - 1].cause;
         const m = mendedRings(edged.tries, simple, frameRing, reach, covered);
-        if (m !== null) {
+        if (typeof m === 'string') proved = `${proved}; ${m}`;
+        else if (m !== null) {
           fallbacks.push({ id: body.id, why: `${MENDED}${m.how.join(', ')}` });
           warnings.push(...m.warnings);
           proved = m.rings;
@@ -583,10 +585,13 @@ export function provedRings(rings: readonly Ring[], reach: Reach, covered: reado
 }
 
 /**
- * How far the kernel's overlay may leave a clipped or subtracted vertex beside the line it was cut on (cm): the furthest a
- * mouth's vertex was measured off its river's shore, some 37 cm, the counts thinning out from there (attractCm · √2 on the
- * lattice; the design's bound for a committed chain, 2 · √2 · attractCm, is wider and would draw in a bank that only runs
- * beside a shore). The weld's reach (`weldRing`), the edge step's (`edgeRings`) and the chord check's.
+ * How near a line — a side of the arena, an earlier shore — a vertex of a body's rings is taken to lie on it (cm):
+ * attractCm · √2 on the lattice, rounded up. The kernel's one engine (C-0660) cuts exactly on its line and leaves no clipped
+ * vertex beside it; the overlay before it left them up to this far off, whence the name. At the arena's edge the reach
+ * stays for the true bank: a vertex of it this near is laid on the edge, so that none stands at the insertion's own reach
+ * off it. A longer one (the design's bound for a committed chain is 2 · √2 · attractCm) would draw in sound banks for no
+ * fault, on the edge (Q289 (a), hardening round S6: at 60 cm, 29 of the 56 census rivers on the kernel's rings) and beside a
+ * shore. The weld's reach (`weldRing`), the edge step's (`edgeRings`) and the chord check's (`throughWater`).
  */
 export const OVERLAY_REACH_CM = 37;
 
@@ -605,9 +610,9 @@ function withoutRepeats(ring: readonly LatticePoint[]): LatticePoint[] {
 
 /**
  * The kernel's rings with every vertex within OVERLAY_REACH_CM of a side of the arena, inside it or outside, moved onto
- * that side, square to it, and the repeats dropped (hardening round S7): the clip leaves its vertices up to 26 cm beside
- * the edge, where `fixedVertices` — exact there — does not see them and `cleanRing` drops them as a needle with the water
- * behind them. The same array when no vertex moves.
+ * that side, square to it, and the repeats dropped (hardening round S7): a bank that near the edge would stand at the
+ * insertion's own reach off it, and `fixedVertices` — exact there — does not see it, so `cleanRing` may drop it as a needle
+ * with the water behind it. The same array when no vertex moves.
  */
 export function edgeRings(rings: readonly Ring[], reach: Reach): readonly Ring[] {
   const onto = (v: number, lim: number): number => {
@@ -668,8 +673,10 @@ export function mendStep(rings: readonly Ring[], reach: Reach, covered: readonly
  * `near-touch` and `meets an earlier body` alone. Step 1 is `mendStep`. Step 2, only where step 1 leaves `near-touch`:
  * the buffer made once more with the chain widened beside every neck of land under RING_CLEAR_CM (`neckHalf`) — the river
  * has cut through its neck, and what lay behind it is an islet judged by the rules that stand — and stepped as before.
+ * Step 3 (round S6; Q313, N-s7c-8), beside an earlier body alone and for every cause: the first ring set whose sound parts,
+ * of the rings as step 1 leaves them, may stand for the body (`soundParts`), what was left out named after the steps.
  * `tries` are the ring sets with their causes, in order; the names of the steps that changed a ring come with the result.
- * Null: the refusal stands.
+ * Null: the refusal stands; a text: it stands, and the first ring set `soundParts` refused by name says so.
  */
 export function mendedRings(
   tries: readonly { rings: readonly Ring[]; cause: string }[],
@@ -677,7 +684,7 @@ export function mendedRings(
   frameRing: Ring[],
   reach: Reach,
   covered: readonly Ring[],
-): { rings: Ring[]; how: string[]; warnings: readonly Warning[] } | null {
+): { rings: Ring[]; how: string[]; warnings: readonly Warning[] } | string | null {
   let narrow: readonly Ring[] | null = null;
   for (const t of tries) {
     if (t.cause !== NEAR_TOUCH && t.cause !== MEETS_EARLIER) continue;
@@ -686,18 +693,92 @@ export function mendedRings(
     if (s.left === 'near-touch' && narrow === null) narrow = s.rings;
   }
   const half = narrow === null ? null : neckHalf(simple, narrow);
-  if (half === null) return null;
-  const again = slowRings({ pts: simple.pts, half }, frameRing, covered.slice());
-  if (!again.ok) return null;
-  const edged = edgeRings(again.value, reach);
-  for (const rings of edged === again.value ? [edged] : [edged, again.value]) {
-    const s = mendStep(rings, reach, covered);
-    if (s.left === null) return { rings: s.rings, how: ['a neck of land cut through', ...s.how], warnings: again.warnings };
+  const again = half === null ? null : slowRings({ pts: simple.pts, half }, frameRing, covered.slice());
+  if (again !== null && again.ok) {
+    const edged = edgeRings(again.value, reach);
+    for (const rings of edged === again.value ? [edged] : [edged, again.value]) {
+      const s = mendStep(rings, reach, covered);
+      if (s.left === null) return { rings: s.rings, how: ['a neck of land cut through', ...s.how], warnings: again.warnings };
+    }
   }
-  return null;
+  let short: string | null = null;
+  if (covered.length > 0) {
+    for (const t of tries) {
+      const s = mendStep(t.rings, reach, covered);
+      const kept = soundParts(s.rings, simple, reach, covered);
+      if (typeof kept === 'string') short ??= kept;
+      else if (kept !== null) return { rings: kept.rings, how: [...s.how, ...kept.how], warnings: [] };
+    }
+  }
+  return short;
 }
 
-/** The two causes of `provedRings` the rung answers. */
+/** The land that may lie along the chain between a body's last water and the water, or the arena's edge, it ends at (cm). */
+const END_GAP_CM = 100;
+
+/**
+ * Would a body of these rings end in dry land? Its chain is walked downstream: the last of its steps of 100 cm inside the
+ * rings, from there by the centimetre to the last point inside them, then END_GAP_CM more, inclusive, of which one point
+ * must lie in an earlier body's water, or on or past the arena's edge. A chain that ends inside the rings ends in water;
+ * rings that hold no point of the chain end nowhere: true.
+ */
+function endsInLand(rings: readonly Ring[], chain: readonly LatticePoint[], reach: Reach, covered: readonly Ring[]): boolean {
+  if (insideRings(rings, chain[chain.length - 1])) return false;
+  const arcs = arcLengths(chain);
+  const length = arcs[arcs.length - 1];
+  let at = Math.floor(length * 0.01) * 100;
+  while (at >= 0 && !insideRings(rings, pointAtArc(chain, arcs, at))) at -= 100;
+  if (at < 0) return true;
+  while (at + 1 < length && insideRings(rings, pointAtArc(chain, arcs, at + 1))) at += 1;
+  for (let d = 1; d <= END_GAP_CM; d += 1) {
+    const q = pointAtArc(chain, arcs, at + d);
+    if (insideRings(covered, q) || Math.abs(q.x) >= reach.x || Math.abs(q.y) >= reach.y) return false;
+  }
+  return true;
+}
+
+/**
+ * The sound parts of a later body's rings (step 3 of `mendedRings`): where earlier bodies cut a course into parts, the parts
+ * — outer rings with their holes, `partsOf` — the proofs pass one by one, without the shards under SLIVER_AREA_CM2, which
+ * `partsOf` drops anyway, and without the parts the proofs refuse, each named by its area (m², rounded) and its place (the
+ * vertex of its outer ring least in x, then in y, cm) and, where it reaches farther along the chain than every part kept, as
+ * the place the course goes on. Null where the parts kept are not together larger than the parts left out, or do not pass
+ * the proofs together. A text where the body would end in dry land (`endsInLand`: no river ends in a field, whether what
+ * is missing there is a part, a shard or a fold), or where no part kept is as long, measured along the chain, as twice the
+ * body's greatest width: a stump.
+ */
+function soundParts(rings: readonly Ring[], simple: { pts: readonly LatticePoint[]; half: readonly number[] }, reach: Reach, covered: readonly Ring[]): { rings: Ring[]; how: string[] } | string | null {
+  const line = lineOf(simple.pts);
+  const kept: Ring[] = [];
+  const left: { area: number; at: LatticePoint; to: number }[] = [];
+  let keptArea = 0;
+  let leftArea = 0;
+  let keptTo = 0;
+  let longest = 0;
+  for (const part of partsOf(rings)) {
+    const area = part.reduce((s, r) => s + area2(r), 0) * 0.5;
+    const arcs = part[0].map((q) => nearestOnLine(line, q).arc);
+    const to = arcs.reduce((m, v) => Math.max(m, v));
+    if (proveRings(part, covered) === null && !throughWater(part, covered)) {
+      kept.push(...part);
+      keptArea += area;
+      keptTo = Math.max(keptTo, to);
+      longest = Math.max(longest, to - arcs.reduce((m, v) => Math.min(m, v)));
+    } else {
+      leftArea += area;
+      left.push({ area, at: part[0].reduce((m, q) => (q.x < m.x || (q.x === m.x && q.y < m.y) ? q : m)), to });
+    }
+  }
+  if (keptArea <= leftArea || proveRings(kept, covered) !== null) return null;
+  if (endsInLand(kept, simple.pts, reach, covered)) return 'its sound parts end in dry land';
+  const width = 2 * simple.half.reduce((m, h) => Math.max(m, h), 0);
+  if (longest < 2 * width) return `no sound part as long as twice its width of ${String(Math.round(width))} cm`;
+  const how = rings.some((r) => Math.abs(area2(r)) < 2 * SLIVER_AREA_CM2) ? ['shards dropped'] : [];
+  for (const p of left) how.push(`a part of ${String(Math.round(p.area * 0.0001))} m² at (${String(p.at.x)}, ${String(p.at.y)}) left out${p.to > keptTo ? ', where its course goes on' : ''}`);
+  return { rings: kept, how };
+}
+
+/** The two causes of `provedRings` the rung's first two steps answer. */
 const NEAR_TOUCH = 'not clear (near-touch)';
 const MEETS_EARLIER = 'not clear (meets an earlier body)';
 

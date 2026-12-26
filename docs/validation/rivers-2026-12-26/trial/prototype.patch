@@ -1,0 +1,696 @@
+diff --git a/plat/packages/site/src/water/faces.ts b/plat/packages/site/src/water/faces.ts
+index 97a42937..437b21e6 100644
+--- a/plat/packages/site/src/water/faces.ts
++++ b/plat/packages/site/src/water/faces.ts
+@@ -30,6 +30,7 @@ import {
+   type LatticePoint,
+   type Overlay,
+   type Plat,
++  type RoleKey,
+   type RoleRow,
+   type StretchRef,
+   type VertexRef,
+@@ -206,12 +207,13 @@ export interface WaterFacesOptions extends L0BatchOptions {
+ 
+ /**
+  * S1 (8)'s `waterFaces(bodies, k)` with its decks (see the header): one committed L0 batch over the reaches' polygons.
+- * Returns each reach's faces and the land components (slots valid until the next commit).
++ * Returns each reach's faces and the land components (slots valid until the next commit); a refusal keeps the kernel's
++ * `refused` (the chain whose role broke at the commit), present only where the kernel set it.
+  */
+-export function waterFaces(bodies: readonly WaterReach[], k: Kernel, opts: WaterFacesOptions): KernelResult<WaterFaces> {
++export function waterFaces(bodies: readonly WaterReach[], k: Kernel, opts: WaterFacesOptions): Extract<KernelResult<WaterFaces>, { ok: true }> | (Extract<KernelResult<WaterFaces>, { ok: false }> & { readonly refused?: RoleKey }) {
+   if (opts.sites.length !== opts.bridgeIds.length) throw new RangeError('waterFaces: one bridge id per site');
+   const r = k.tx(spec(opts), (o) => waterBatch(bodies, k, o, opts));
+-  if (!r.ok) return err(r.code, `S1 water: ${r.detail}`);
++  if (!r.ok) return { ok: false, code: r.code, detail: `S1 water: ${r.detail}`, ...(r.refused === undefined ? {} : { refused: r.refused }) };
+   const value = r.value.value as { faces: FaceId[][]; land: LandComponent[] };
+   const bridges = opts.sites.map((s, i) => siteBridge(s, opts.bridgeIds[i], opts.epoch ?? 0));
+   return ok({ faces: value.faces, land: value.land, bridges }, r.warnings);
+diff --git a/plat/packages/site/src/water/offset.ts b/plat/packages/site/src/water/offset.ts
+index fff73801..6d7d7086 100644
+--- a/plat/packages/site/src/water/offset.ts
++++ b/plat/packages/site/src/water/offset.ts
+@@ -8,7 +8,7 @@
+ // that fails is refused (`{ refused }`, its reason) and the caller takes the kernel's buffer and booleans for that body.
+ // Every export of this file — the two rings, `unitOf` and the ring tools — is file-level: shared by path inside
+ // `@plat/site` (polygons.ts, the tests), not part of the package's API (the water index lists none; J263 Q1's convention).
+-import { dmath, type LatticePoint } from '@plat/kernel';
++import { dmath, LATTICE, type LatticePoint } from '@plat/kernel';
+ import type { XY } from '../hydro/course.js';
+ import { PI } from '../terrain/primitives.js';
+ import { area2, footOn, insideRings, lp, quot, segDist2, type Reach } from './geometry.js';
+@@ -449,11 +449,25 @@ export const NEEDLE_COS = 0.8660254037844386;
+ /** The least clearance (cm) between a vertex of a fast ring and any segment of it not incident to the vertex. */
+ export const RING_CLEAR_CM = 60;
+ 
++/**
++ * Is the corner w a barb: under 60°, with v, the vertex beside it, within the kernel's attraction distance of the edge from
++ * w to z (Q289 (b))? Past the needles that is an edge v–w of 52 cm at most. `clearRing` leaves the pair unread, as §3.10's
++ * one-ring does, and the insertion of w–z is drawn onto v: the chain passes v twice, and its shore branches there.
++ */
++function barbAt(v: XY, w: XY, z: XY): boolean {
++  const ax = v.x - w.x;
++  const ay = v.y - w.y;
++  const bx = z.x - w.x;
++  const by = z.y - w.y;
++  const dot = ax * bx + ay * by;
++  return dot > 0 && 4 * dot * dot > (ax * ax + ay * ay) * (bx * bx + by * by) && segDist2(v, w, z) <= LATTICE.attractCm * LATTICE.attractCm;
++}
++
+ /**
+  * A lattice ring cleaned for insertion: Douglas–Peucker at RING_TOL_CM (from its first vertex and the vertex farthest
+  * from it), which drops the tiny zig-zags the mitres and the loop cuts leave, then every vertex closer than
+- * RING_CLEAR_CM ÷ 2 to the one before it dropped, then every needle (an angle below 30°); the `fixed` vertices (on the
+- * arena's edge, on an earlier ring) always stay. Null below three vertices.
++ * RING_CLEAR_CM ÷ 2 to the one before it dropped, then every needle (an angle below 30°) and every barb (`barbAt`); the
++ * `fixed` vertices (on the arena's edge, on an earlier ring) always stay. Null below three vertices.
+  */
+ export function cleanRing(ring: readonly LatticePoint[], fixed: (q: XY) => boolean = () => false): LatticePoint[] | null {
+   const n = ring.length;
+@@ -516,7 +530,8 @@ export function cleanRing(ring: readonly LatticePoint[], fixed: (q: XY) => boole
+     }
+     out.push(ring[i]);
+   }
+-  // a needle — a vertex whose two edges fold back within NEEDLE_COS of each other — is dropped, again until none
++  // a needle — a vertex whose two edges fold back within NEEDLE_COS of each other — is dropped, again until none; then the
++  // first barb (`barbAt`, hardening round S6), and the needles again: a ring without a barb is the one the needles leave
+   for (let changed = true; changed && out.length > 3; ) {
+     changed = false;
+     for (let i = 0; i < out.length && out.length > 3; i += 1) {
+@@ -535,6 +550,16 @@ export function cleanRing(ring: readonly LatticePoint[], fixed: (q: XY) => boole
+         i -= 1;
+       }
+     }
++    if (changed) continue;
++    const at = out.findIndex((w, i) => {
++      if (fixed(w)) return false;
++      const a = out[(i + out.length - 1) % out.length];
++      const b = out[(i + 1) % out.length];
++      return barbAt(a, w, b) || barbAt(b, w, a);
++    });
++    if (at < 0) break;
++    out.splice(at, 1);
++    changed = true;
+   }
+   while (out.length > 3 && !fixed(out[out.length - 1])) {
+     const dx = out[0].x - out[out.length - 1].x;
+diff --git a/plat/packages/site/src/water/polygons.ts b/plat/packages/site/src/water/polygons.ts
+index 76f437e1..38b75c7e 100644
+--- a/plat/packages/site/src/water/polygons.ts
++++ b/plat/packages/site/src/water/polygons.ts
+@@ -500,7 +500,8 @@ export function waterPolygons(
+       else {
+         proved = edged.tries[edged.tries.length - 1].cause;
+         const m = mendedRings(edged.tries, simple, frameRing, reach, covered);
+-        if (m !== null) {
++        if (typeof m === 'string') proved = `${proved}; ${m}`;
++        else if (m !== null) {
+           fallbacks.push({ id: body.id, why: `${MENDED}${m.how.join(', ')}` });
+           warnings.push(...m.warnings);
+           proved = m.rings;
+@@ -668,6 +669,10 @@ export function mendStep(rings: readonly Ring[], reach: Reach, covered: readonly
+  * `near-touch` and `meets an earlier body` alone. Step 1 is `mendStep`. Step 2, only where step 1 leaves `near-touch`:
+  * the buffer made once more with the chain widened beside every neck of land under RING_CLEAR_CM (`neckHalf`) — the river
+  * has cut through its neck, and what lay behind it is an islet judged by the rules that stand — and stepped as before.
++ * Step 3 (round S6), beside an earlier body alone and for every cause: of the rings as step 1 leaves them, the parts that
++ * pass the proofs, without the shards under the sliver area and without the parts that do not pass (`soundParts`); where they
++ * end in dry land, or no part kept is as long as twice the body's width, the body is refused, and the text
++ * returned says so.
+  * `tries` are the ring sets with their causes, in order; the names of the steps that changed a ring come with the result.
+  * Null: the refusal stands.
+  */
+@@ -677,7 +682,7 @@ export function mendedRings(
+   frameRing: Ring[],
+   reach: Reach,
+   covered: readonly Ring[],
+-): { rings: Ring[]; how: string[]; warnings: readonly Warning[] } | null {
++): { rings: Ring[]; how: string[]; warnings: readonly Warning[] } | string | null {
+   let narrow: readonly Ring[] | null = null;
+   for (const t of tries) {
+     if (t.cause !== NEAR_TOUCH && t.cause !== MEETS_EARLIER) continue;
+@@ -686,18 +691,87 @@ export function mendedRings(
+     if (s.left === 'near-touch' && narrow === null) narrow = s.rings;
+   }
+   const half = narrow === null ? null : neckHalf(simple, narrow);
+-  if (half === null) return null;
+-  const again = slowRings({ pts: simple.pts, half }, frameRing, covered.slice());
+-  if (!again.ok) return null;
+-  const edged = edgeRings(again.value, reach);
+-  for (const rings of edged === again.value ? [edged] : [edged, again.value]) {
+-    const s = mendStep(rings, reach, covered);
+-    if (s.left === null) return { rings: s.rings, how: ['a neck of land cut through', ...s.how], warnings: again.warnings };
++  const again = half === null ? null : slowRings({ pts: simple.pts, half }, frameRing, covered.slice());
++  if (again !== null && again.ok) {
++    const edged = edgeRings(again.value, reach);
++    for (const rings of edged === again.value ? [edged] : [edged, again.value]) {
++      const s = mendStep(rings, reach, covered);
++      if (s.left === null) return { rings: s.rings, how: ['a neck of land cut through', ...s.how], warnings: again.warnings };
++    }
+   }
+-  return null;
++  let short: string | null = null;
++  if (covered.length > 0) {
++    for (const t of tries) {
++      const s = mendStep(t.rings, reach, covered);
++      const kept = soundParts(s.rings, covered, reach, simple);
++      if (kept === null) continue;
++      if (typeof kept !== 'string') return { rings: kept.rings, how: [...s.how, ...kept.how], warnings: [] };
++      short ??= kept;
++    }
++  }
++  return short;
++}
++
++/** What `soundParts` adds to a part left out beyond the kept ones: the course ran on past the water the body now ends at. */
++export const GOES_ON = ', where its course goes on';
++
++/** The land a body's water may leave between its end and the water or the edge it ends at (cm). */
++const END_GAP_CM = 100;
++
++/**
++ * Does a body's water end in dry land. The chain is walked downstream: the last of its steps of 100 cm in the body's own
++ * rings, from there on by the centimetre to the last point in them, and then END_GAP_CM more, of which one must lie in an
++ * earlier body's water or on or past the arena's edge. A chain that ends in the body's own rings ends there: false.
++ */
++function endsInLand(own: readonly Ring[], covered: readonly Ring[], reach: Reach, pts: readonly LatticePoint[]): boolean {
++  const arcs = arcLengths(pts);
++  const length = arcs[arcs.length - 1];
++  let at = Math.floor(length * 0.01) * 100;
++  while (at >= 0 && !insideRings(own, pointAtArc(pts, arcs, at))) at -= 100;
++  while (at + 1 <= length && insideRings(own, pointAtArc(pts, arcs, at + 1))) at += 1;
++  if (at + 1 > length) return false;
++  for (let d = 1; d <= END_GAP_CM && at + d <= length; d += 1) {
++    const q = pointAtArc(pts, arcs, at + d);
++    if (insideRings(covered, q) || Math.abs(q.x) >= reach.x || Math.abs(q.y) >= reach.y) return false;
++  }
++  return true;
++}
++
++/**
++ * The parts of a later body's rings that pass the proofs one by one (hardening round S6), with what was left out: the
++ * shards under the sliver area, and each part that does not pass by its area (m², rounded) and its place (the vertex least
++ * in x, then y, cm) — where an earlier body's water cuts a course into parts, one part that runs in a film along a shore is
++ * left out, not the tributary. Null where the parts kept are not over half of the water, or do not pass the proofs together;
++ * a text where they end in dry land (`endsInLand`: a river that ends in a field is worse than none), or where none of them is
++ * as long, measured along the chain, as twice the body's greatest width.
++ */
++function soundParts(rings: readonly Ring[], covered: readonly Ring[], reach: Reach, simple: { pts: LatticePoint[]; half: number[] }): { rings: Ring[]; how: string[] } | string | null {
++  const line = lineOf(simple.pts);
++  const parts = partsOf(rings).map((part) => {
++    const arcs = part[0].map((q) => nearestOnLine(line, q).arc);
++    const from = arcs.reduce((m, v) => Math.min(m, v), Infinity);
++    const to = arcs.reduce((m, v) => Math.max(m, v), 0);
++    return { part, to, long: to - from, area: part.reduce((s, r) => s + area2(r), 0), sound: proveRings(part, covered) === null && !throughWater(part, covered) };
++  });
++  const end = parts.reduce((m, p) => (p.sound ? Math.max(m, p.to) : m), 0);
++  const how: string[] = [];
++  if (rings.some((r) => Math.abs(area2(r)) < 2 * SLIVER_AREA_CM2)) how.push('shards dropped');
++  parts.forEach((p) => {
++    if (p.sound) return;
++    const at = p.part[0].reduce((m, q) => (q.x < m.x || (q.x === m.x && q.y < m.y) ? q : m));
++    how.push(`a part of ${String(Math.round(p.area * 0.00005))} m² at (${String(at.x)}, ${String(at.y)}) left out${p.to > end ? GOES_ON : ''}`);
++  });
++  const sum = (sound: boolean): number => parts.reduce((s, p) => (p.sound === sound ? s + p.area : s), 0);
++  const kept = parts.filter((p) => p.sound);
++  const out = kept.flatMap((p) => p.part);
++  if (sum(true) <= sum(false) || proveRings(out, covered) !== null) return null;
++  if (endsInLand(out, covered, reach, simple.pts)) return 'its sound parts end in dry land';
++  const width = 2 * simple.half.reduce((m, h) => Math.max(m, h), 0);
++  if (!kept.some((p) => p.long >= 2 * width)) return `no sound part as long as twice its width of ${String(Math.round(width))} cm`;
++  return { rings: out, how };
+ }
+ 
+-/** The two causes of `provedRings` the rung answers. */
++/** The two causes of `provedRings` the rung's first two steps answer. */
+ const NEAR_TOUCH = 'not clear (near-touch)';
+ const MEETS_EARLIER = 'not clear (meets an earlier body)';
+ 
+diff --git a/plat/packages/site/src/water/stage.ts b/plat/packages/site/src/water/stage.ts
+index b778b29b..56b40632 100644
+--- a/plat/packages/site/src/water/stage.ts
++++ b/plat/packages/site/src/water/stage.ts
+@@ -17,7 +17,7 @@
+ // (`provedRings`); a body they cannot make clear is dropped there, reason `refused`. The stage draws nothing (no stream
+ // key). Its input carries the kernel façade the runner hands it: §14's `run(input, ctx)` has no kernel parameter and the
+ // StageContext no kernel slot (C-0229 (1)).
+-import { checkStageEnd, err, ok, STAGES, type Invariant, type InvariantResult, type Kernel, type KernelError, type KernelResult, type LatticePoint, type Plat, type Warning } from '@plat/kernel';
++import { checkStageEnd, err, ok, STAGES, type Invariant, type InvariantResult, type Kernel, type KernelError, type KernelResult, type LatticePoint, type Plat, type RoleKey, type Warning } from '@plat/kernel';
+ import type { Bridge, Cm, GeomRef, HydroGrid, Id, Outfall, PointCm, Rung, Scope, Stage, StageContext, WaterBody, WaterSet, WorkLimitLaw } from '@plat/model';
+ import { loadWorkLimits, workLimitOf } from '@plat/tables';
+ import { cellIndexAt, type XY } from '../hydro/course.js';
+@@ -57,7 +57,7 @@ export function l0WorkLimit(vertices: number, faces: number): number {
+ 
+ type Attempt =
+   | { ok: true; polys: Extract<ReturnType<typeof waterPolygons>, { ok: true }>; sites: CrossingSite[]; faces: Extract<ReturnType<typeof waterFaces>, { ok: true }>; retried: boolean }
+-  | { ok: false; code: KernelError; detail: string; fast: boolean; fallbacks: readonly { id: Id; why: string }[]; riverPolygon?: true };
++  | { ok: false; code: KernelError; detail: string; fast: boolean; fallbacks: readonly { id: Id; why: string }[]; riverPolygon?: true; refused?: RoleKey };
+ 
+ /** One try at the water: the polygons (fast, or the kernel's only), the sites on them, the water batch. */
+ function water(input: S1Input, bodies: readonly WaterBody[], mouth: S1Input['mouth'], reach: Reach, params: WaterParams, k: Kernel, ctx: StageContext<SiteEnv>, opts: S1StageOptions, slowOnly: boolean): Attempt {
+@@ -89,7 +89,7 @@ function water(input: S1Input, bodies: readonly WaterBody[], mouth: S1Input['mou
+     }
+   }
+   const faces = waterFaces(reaches, k, { key: GROUND_KEY, stage: STAGES.S1, workLimit: opts.workLimit ?? l0WorkLimit(points, 2 * rings + 2), sites, bridgeIds: ids, epoch: ctx.epoch });
+-  if (!faces.ok) return { ok: false, code: faces.code, detail: faces.detail, fast, fallbacks };
++  if (!faces.ok) return { ok: false, code: faces.code, detail: faces.detail, fast, fallbacks, ...(faces.refused === undefined ? {} : { refused: faces.refused }) };
+   return { ok: true, polys, sites, faces, retried: slowOnly };
+ }
+ 
+@@ -124,9 +124,10 @@ export function runS1(input: S1Input, ctx: StageContext<SiteEnv>, opts: S1StageO
+       attempt = water(input, standing, mouth, reach, params, k, ctx, opts, true);
+       if (attempt.ok || attempt.code !== 'E_INVARIANT') break;
+     }
+-    // the refused body, named by the kernel's refusal detail as `(shore, <id>)` — a message contract with @plat/kernel
+-    // (its texts are frozen with its API)
+-    const named = /\(shore, ([^)]+)\)/.exec(attempt.detail)?.[1];
++    // the refused body, read from the kernel's own field: the chain whose role broke at the commit (`refused`, shore
++    // alone). Any other refusal names none, and the stage stops. The estuary's branch is a guard no real batch reaches: a
++    // batch refused here holds no fast ring, and the slow-only pass keeps the river whole
++    const named = attempt.refused?.role === 'shore' ? attempt.refused.entity : undefined;
+     if (named !== undefined && named.startsWith('water:estuary:') && mouth !== undefined && mouth !== 'none') {
+       // the estuary refused: the river kept whole
+       refused.push({ id: named, reason: 'refused' });
+diff --git a/plat/packages/site/test/water/fixtures/jog-rings.json b/plat/packages/site/test/water/fixtures/jog-rings.json
+index 21d9066f..28158d9f 100644
+--- a/plat/packages/site/test/water/fixtures/jog-rings.json
++++ b/plat/packages/site/test/water/fixtures/jog-rings.json
+@@ -1 +1 @@
+-{"411":{"refused":[[-190,-3639],[235,-3595],[626,-3421],[944,-3135],[1159,-2765],[1248,-2347],[1198,-1232],[1328,-363],[1694,-36],[1738,178],[1780,790],[1711,1397],[1615,1765],[1214,2612],[1046,2887],[829,3124],[569,3315],[122,3496],[-197,3542],[-518,3524],[-830,3443],[-1121,3304],[-1378,3110],[-1593,2870],[-1757,2593],[-1863,2289],[-1909,1970],[-1858,1491],[-1517,689],[-1529,513],[-1420,506],[-1397,458],[-1364,502],[-1318,362],[-1539,-1098],[-1482,-2344],[-1438,-2626],[-1264,-3017],[-978,-3335],[-608,-3550]],"dropped":[-1397,458]},"980":{"refused":[[-852,-4480],[-597,-4436],[-454,-4336],[113,-3509],[370,-2698],[500,11],[1317,342],[1200,995],[822,1791],[683,2009],[84,2649],[-127,2830],[-977,3404],[-2381,4164],[-2799,4262],[-3225,4221],[-3617,4047],[-3838,3864],[-4014,3638],[-4138,3380],[-4203,3101],[-4207,2814],[-4149,2534],[-4032,2272],[-3862,2042],[-3646,1853],[-2362,1149],[-1641,628],[-1473,458],[-1332,178],[-1305,47],[-1269,54],[-1252,20],[-1126,84],[-900,130],[-501,-11],[-651,-2642],[-850,-3173],[-1216,-3694],[-1305,-3937],[-1290,-4110],[-1217,-4268],[-1095,-4391]],"dropped":[-1269,54]}}
++{"411":{"refused":[[-190,-3639],[235,-3595],[626,-3421],[944,-3135],[1159,-2765],[1248,-2347],[1198,-1232],[1330,-351],[1683,-33],[1727,180],[1768,790],[1700,1395],[1605,1761],[1203,2607],[1037,2880],[821,3116],[421,3379],[119,3485],[-357,3529],[-674,3480],[-974,3370],[-1247,3204],[-1483,2988],[-1672,2730],[-1807,2440],[-1882,2129],[-1896,1810],[-1800,1341],[-1504,709],[-1518,513],[-1406,505],[-1386,463],[-1354,478],[-1318,362],[-1539,-1098],[-1482,-2344],[-1438,-2626],[-1264,-3017],[-978,-3335],[-608,-3550]],"dropped":[-1386,463]},"980":{"refused":[[-852,-4480],[-597,-4436],[-454,-4336],[113,-3509],[370,-2698],[500,11],[1317,342],[1200,995],[822,1791],[683,2009],[84,2649],[-127,2830],[-977,3404],[-2381,4164],[-2799,4262],[-3225,4221],[-3617,4047],[-3838,3864],[-4014,3638],[-4138,3380],[-4203,3101],[-4207,2814],[-4149,2534],[-4032,2272],[-3862,2042],[-3646,1853],[-2310,1113],[-1737,721],[-1457,426],[-1332,178],[-1305,47],[-1269,54],[-1252,20],[-1126,84],[-899,130],[-501,-11],[-625,-2578],[-809,-3117],[-1216,-3694],[-1305,-3937],[-1290,-4110],[-1217,-4268],[-1095,-4391]],"dropped":[-1269,54]}}
+diff --git a/plat/packages/site/test/water/fixtures/jog-slices.json b/plat/packages/site/test/water/fixtures/jog-slices.json
+index f6f0085c..ffc0afd8 100644
+--- a/plat/packages/site/test/water/fixtures/jog-slices.json
++++ b/plat/packages/site/test/water/fixtures/jog-slices.json
+@@ -1 +1 @@
+-{"411":{"course":[[-117,-2274],[-161,-1910],[-180,-1540],[-174,-1164],[-141,-782],[-83,-394],[0,0],[110,400],[137,790],[84,1170],[-51,1540],[-267,1900]],"widths":[2734,2734,2734,2734,2734,2734,2734,3286,3286,3286,3286,3286]},"980":{"course":[[-807,-3982],[-556,-3669],[-360,-3347],[-217,-3016],[-129,-2674],[-95,-2323],[-66,-1977],[-42,-1635],[-24,-1299],[-10,-967],[-2,-640],[2,-318],[0,0],[-7,312],[-69,616],[-188,910],[-361,1195],[-591,1470],[-876,1737],[-1216,1994],[-1613,2242],[-2064,2481],[-2490,2714],[-2888,2940]],"widths":[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,2649,2649,2649,2649,2649,2649,2649,2649,2650,2650,2650]}}
+\ No newline at end of file
++{"411":{"course":[[-117,-2274],[-161,-1910],[-180,-1540],[-174,-1164],[-141,-782],[-83,-394],[0,0],[110,400],[137,790],[84,1170],[-51,1540],[-267,1900]],"widths":[2734,2734,2734,2734,2734,2734,2734,3263,3263,3263,3263,3263]},"980":{"course":[[-807,-3982],[-556,-3669],[-360,-3347],[-217,-3016],[-129,-2674],[-95,-2323],[-66,-1977],[-42,-1635],[-24,-1299],[-10,-967],[-2,-640],[2,-318],[0,0],[-7,312],[-69,616],[-188,910],[-361,1195],[-591,1470],[-876,1737],[-1216,1994],[-1613,2242],[-2064,2481],[-2490,2714],[-2888,2940]],"widths":[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,2649,2649,2649,2649,2649,2649,2649,2649,2650,2650,2650]}}
+\ No newline at end of file
+diff --git a/plat/packages/site/test/water/fixtures/s6-barb.json b/plat/packages/site/test/water/fixtures/s6-barb.json
+new file mode 100644
+index 00000000..02f6ca8c
+--- /dev/null
++++ b/plat/packages/site/test/water/fixtures/s6-barb.json
+@@ -0,0 +1 @@
++{"relief-3000 default 683":{"course":[[-22354,20139],[-22042,19999],[-21723,19852],[-21398,19699],[-21067,19539],[-20730,19372],[-20387,19199],[-20038,19019],[-19683,18833],[-19321,18639],[-18979,18418],[-18655,18170],[-18350,17894],[-18064,17590],[-17797,17258],[-17549,16898],[-17320,16511],[-17110,16097],[-16870,15711],[-16602,15355],[-16303,15028],[-15976,14730],[-15619,14462],[-15233,14223],[-14818,14013],[-14374,13833],[-14004,13626],[-13709,13393],[-13489,13133],[-13343,12847],[-13273,12535],[-13277,12197],[-13356,11832],[-13509,11440],[-13603,11051],[-13638,10663],[-13613,10277],[-13529,9892],[-13386,9509],[-13183,9128],[-12920,8748],[-12598,8371],[-12269,8062],[-11933,7821],[-11590,7650],[-11240,7548],[-10883,7514],[-10519,7549],[-10148,7653],[-9771,7826],[-9408,7917],[-9061,7927],[-8730,7856],[-8415,7703],[-8114,7468],[-7830,7152],[-7561,6755],[-7307,6276],[-7033,5830],[-6739,5419],[-6424,5042],[-6089,4699],[-5733,4389],[-5356,4114],[-4960,3872],[-4542,3664],[-4152,3429],[-3789,3167],[-3453,2879],[-3144,2563],[-2862,2219],[-2607,1849],[-2379,1452],[-2179,1028],[-1956,675],[-1710,394],[-1443,185],[-1153,48],[-842,-18],[-508,-12],[-151,65],[227,215],[593,291],[946,295],[1286,227],[1614,85],[1928,-129],[2230,-415],[2519,-775],[2796,-1206],[3089,-1611],[3399,-1988],[3726,-2338],[4070,-2661],[4430,-2957],[4808,-3225],[5202,-3466],[5614,-3680],[5997,-3922],[6351,-4192],[6678,-4491],[6976,-4818],[7246,-5173],[7487,-5556],[7701,-5968],[7886,-6408],[8105,-6814],[8359,-7185],[8647,-7522],[8969,-7825],[9326,-8093],[9717,-8327],[10142,-8526],[10602,-8692],[10987,-8886],[11297,-9108],[11533,-9360],[11694,-9640],[11780,-9948],[11791,-10286],[11728,-10652],[11589,-11047],[11489,-11432],[11428,-11806],[11404,-12170],[11419,-12523],[11471,-12867],[11562,-13200],[11691,-13523],[11858,-13835],[11978,-14148],[12051,-14460],[12077,-14773],[12056,-15085],[11988,-15398],[11873,-15710],[11710,-16023],[11501,-16335],[11297,-16653],[11097,-16977],[10903,-17307],[10714,-17642],[10530,-17983],[10351,-18330],[10177,-18682],[10008,-19041],[9844,-19387],[9685,-19723],[9531,-20046],[9381,-20359],[9236,-20660],[9097,-20950],[8962,-21228],[8831,-21495],[8736,-21768],[8676,-22046],[8651,-22330],[8660,-22619],[8705,-22915],[8784,-23216],[8898,-23523]],"widths":[2461,2872,2872,2872,2872,2872,2872,2872,2873,2874,2874,2874,2874,2874,2874,2874,2874,2875,2875,2875,2875,2875,2875,2875,2875,2875,2876,2876,2876,2876,2876,2876,2876,2876,2876,2876,2876,2876,2876,2876,2877,2877,2877,2877,2877,2877,2877,2877,2877,2877,2878,2878,2878,2878,2878,2878,2878,2879,2879,2879,2879,2879,2879,2879,2879,2880,2880,2880,2880,2880,2880,2880,2880,2881,2881,2881,2881,2881,2881,2881,2881,2881,4017,4017,4017,4017,4017,4017,4017,4019,4021,4021,4021,4021,4021,4021,4021,4044,4044,4044,4044,4044,4044,4044,4044,4045,4045,4045,4045,4045,4045,4045,4045,4045,4045,4045,4045,4045,4045,4045,4045,4045,4046,4046,4046,4046,4046,4046,4046,4049,4049,4049,4049,4049,4049,4049,4049,4049,4049,4049,4049,4049,4049,4049,4049,4049,4049,4049,4049,4049,4049,4049,4050,4050,4050,4050,4050,4050,4050,4050,4050]}}
+\ No newline at end of file
+diff --git a/plat/packages/site/test/water/hardening-s6.test.ts b/plat/packages/site/test/water/hardening-s6.test.ts
+new file mode 100644
+index 00000000..7b6d58e0
+--- /dev/null
++++ b/plat/packages/site/test/water/hardening-s6.test.ts
+@@ -0,0 +1,299 @@
++// M0-e-03's hardening round S6 — PROTOTYPE of the trial seat. Pinned here:
++// * Q289 (b): a barb (an edge under 60 cm at a corner under 60°, its far end within 26 cm of the side past the corner)
++//   goes in the clean, so the river stands on its fast ring; Q289 (a): the six rivers along the edge hold their side.
++// * Q205 / L26: the stage reads the body the kernel refused from `refused`, never from a text.
++// * N-s5c-1, N-s5c-2: `provedRings`' two readings.
++import { readFileSync } from 'node:fs';
++import { err, type Frame, type Kernel, type LatticePoint, type RoleKey, type Ring } from '@plat/kernel';
++import { describe, expect, it } from 'vitest';
++import { cleanRing, clearRing, isSimple } from '../../src/water/offset.js';
++import { edgeRings, mendedRings, mendStep, provedOnEdge, provedRings } from '../../src/water/polygons.js';
++import { insideRings, outerRingBatch, reachOf, ringsDist2, runS1, waterFaces, waterPolygons } from '../../src/water/index.js';
++import { ground, pt, siteContext, SMALL_ARENA, waterBody } from './support.js';
++import { areaM2, FRAME_800, held, pts, REACH_800, riverOn, runOn } from './s7.js';
++import { runRivers } from '../../src/hydro/index.js';
++import { basin, SMALL, valleyWithCrater } from '../hydro/fixtures.js';
++import { terrainFrom } from '../hydro/support.js';
++
++type Pair = [number, number];
++const { FRAME, REACH, OPTS } = SMALL_ARENA;
++
++/** The ring as one river's only part, committed by the water batch: the refusal, or null. */
++function commit(ring: Ring, seed: LatticePoint): { detail: string; refused?: RoleKey } | null {
++  const { kernel } = ground(FRAME);
++  if (!outerRingBatch(kernel, 'terrain:ground', REACH, OPTS).ok) throw new Error('the outer ring');
++  const b = waterBody('water:river:0', 'river', [seed, pt(seed.x + 100, seed.y)], 100);
++  const r = waterFaces([{ body: b, parts: [{ rings: [ring], seeds: [seed] }] }], kernel, { ...OPTS, sites: [], bridgeIds: [] });
++  return r.ok ? null : r;
++}
++
++/** The four quarter turns, each with its mirror: every one keeps the lattice and a ring's distances. */
++const TURNS: ((q: Pair) => Pair)[] = [([x, y]) => [x, y], ([x, y]) => [-y, x], ([x, y]) => [-x, -y], ([x, y]) => [y, -x], ([x, y]) => [-x, y], ([x, y]) => [y, x], ([x, y]) => [x, -y], ([x, y]) => [-y, -x]];
++const counterClockwise = (r: LatticePoint[]): LatticePoint[] => (areaM2([r]) < 0 ? r.slice().reverse() : r);
++
++describe('Q289 (b): a short edge at a sharp corner is dropped in the clean', () => {
++  // town 683's place: the bank out to (0, 0) and back past the vertex (34, 23), 41 cm from the corner and 23 cm off the side
++  const barb: Pair[] = [[4000, 0], [0, 0], [34, 23], [-1500, 5000], [6000, 5000]];
++
++  it.each(TURNS.map((t, i) => [i, t] as const))('by hand, turn %i: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits', (_i, turn) => {
++    const ring = counterClockwise(pts(barb.map(turn)));
++    const [cx, cy] = turn([0, 0]);
++    const [sx, sy] = turn([2500, 3000]);
++    expect([isSimple(ring), clearRing(ring)]).toEqual([true, true]);
++    expect(commit(ring, pt(sx, sy))?.refused).toEqual({ role: 'shore', entity: 'water:river:0', ordinal: 0 });
++    const clean = cleanRing(ring) as LatticePoint[];
++    expect([...clean].sort((a, b) => a.x - b.x || a.y - b.y)).toEqual(ring.filter((q) => q.x !== cx || q.y !== cy).sort((a, b) => a.x - b.x || a.y - b.y));
++    expect(commit(clean, pt(sx, sy))).toBeNull();
++  });
++
++  it('by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a corner over 60° stays though its edge is under 26 cm; a corner on the arena\'s edge or a shore stays', () => {
++    const at = (h: number): LatticePoint[] => pts([[4000, 0], [0, 0], [34, h], [-1500, 5000], [6000, 5000]]);
++    expect(cleanRing(at(26))).toHaveLength(4);
++    expect(cleanRing(at(27))).toEqual(at(27));
++    const stub = pts([[4000, 0], [0, 0], [10, 24], [-1500, 5000], [6000, 5000]]);
++    expect(cleanRing(stub, (q) => q.x === 10)).toEqual(stub);
++    expect(cleanRing(at(23), (q) => q.x === 0 && q.y === 0)).toEqual(at(23));
++  });
++
++  it('by hand: the needles go first, so a ring without a barb once they are gone is the ring they leave', () => {
++    const ring = pts([[4000, 0], [6, 23], [29, 43], [-14, 11], [-4000, 0], [-4000, 5000], [4000, 5000]]);
++    expect(cleanRing(ring)).toEqual(ring.filter((q) => q.x !== 29));
++  });
++
++  it('the slice of relief-3000 `default` 683 as its river ran on M0-e-03 S7\'s tree: the fast ring stands, S1 commits it on the first try', () => {
++    const c = (JSON.parse(readFileSync(new URL('./fixtures/s6-barb.json', import.meta.url), 'utf8')) as Record<string, { course: Pair[]; widths: number[] }>)['relief-3000 default 683'];
++    const { out, failed } = held(runOn([riverOn(c.course, c.widths)]));
++    expect(failed).toEqual([]);
++    expect(out.report.fallbacks).toEqual([]);
++    expect(out.report.retried).toBe(false);
++  });
++});
++
++describe('Q289 (a): a river along the arena\'s edge holds its side', () => {
++  const E = -REACH_800.x;
++  it('a river 8 m wide that rises 60 cm in 100 m from the west edge: the kernel\'s ring holds the edge round its inlet, and keeps the clip\'s water within 0.5 %', () => {
++    const b = riverOn([[E, -20_000], [E + 120, 0], [E + 6000, 20_000], [0, 30_000], [-E, 20_000]], 800);
++    const p = waterPolygons([b], REACH_800, { slowOnly: true });
++    if (!p.ok) throw new Error(p.detail);
++    const ring = p.value.reaches[0].parts[0].rings[0];
++    const side = ring.map((q, i): [LatticePoint, LatticePoint] => [q, ring[(i + 1) % ring.length]]).filter(([a, c]) => a.x === E && c.x === E);
++    expect(side.some(([a, c]) => Math.min(a.y, c.y) < -20_000 && Math.max(a.y, c.y) > -20_000)).toBe(true);
++  });
++
++  it('by hand: the edge step moves a vertex 37 cm off the edge and leaves one 38 cm off it', () => {
++    const ring = (g: number): LatticePoint[] => pts([[E + g, 3000], [E, -5000], [-60_000, -5000], [-60_000, 3000]]);
++    expect(edgeRings([ring(37)], REACH_800)).toEqual([ring(0)]);
++    const far = [ring(38)];
++    expect(edgeRings(far, REACH_800)).toBe(far);
++    expect('rings' in provedOnEdge(far, REACH_800, [])).toBe(true);
++  });
++});
++
++/** The façade that refuses water batches: those `applies` picks (by the shores seen and the batch's number), with `planted` as what `tx` returns. */
++function planting(applies: (shores: ReadonlySet<string>, n: number) => boolean, planted: { detail: string; refused?: RoleKey }): (k: Kernel) => Kernel {
++  return (k) => {
++    let shores = new Set<string>();
++    let n = 0;
++    const geom = { ...k.geom, insertChain: ((o, q, rows, cls, opts) => {
++      for (const r of rows) if (r.role === 'shore') shores.add(r.entity);
++      return k.geom.insertChain(o, q, rows, cls, opts);
++    }) as Kernel['geom']['insertChain'] };
++    const tx = ((spec: never, fn?: (o: never) => { ok: boolean }) => {
++      if (fn === undefined) return k.tx(spec);
++      shores = new Set();
++      let hit = false;
++      const r = k.tx(spec, ((o: never) => {
++        const made = fn(o);
++        if (!made.ok || shores.size === 0) return made;
++        n += 1;
++        hit = applies(shores, n);
++        return hit ? err('E_INVARIANT', 'the plant') : made;
++      }) as never);
++      return hit ? { ok: false, code: 'E_INVARIANT', ...planted } : r;
++    }) as unknown as Kernel['tx'];
++    return { ...k, geom, tx };
++  };
++}
++
++describe('Q205 / L26: the stage reads the refused body from the kernel\'s field', () => {
++  const river = riverOn([[-80_000, 0], [-20_000, 0], [20_000, 600], [80_000, 0]], 2000);
++  const tributary = waterBody('water:tributary:0', 'tributary', [[-3000, 80_000], [-3000, 30_000], [0, 2500]].map(([x, y]) => pt(x, y)), 600, { flowTo: 'water:river:0' });
++  const key = (role: RoleKey['role'], entity: string): RoleKey => ({ role, entity, ordinal: 0 });
++  const holding = (id: string) => (s: ReadonlySet<string>): boolean => s.has(id);
++  const firstTwo = (_s: ReadonlySet<string>, n: number): boolean => n <= 2;
++
++  it('P1: a refusal whose field names the tributary\'s shore, its text naming none: the tributary is left out `refused`, the river commits', () => {
++    const { out } = held(runOn([river, tributary], { refuse: planting(holding('water:tributary:0'), { detail: 'planted: this text names no body', refused: key('shore', 'water:tributary:0') }) }));
++    expect(out.report.dropped).toEqual([{ id: 'water:tributary:0', reason: 'refused' }]);
++    expect(out.water.bodies.map((b) => b.id)).toEqual(['water:river:0']);
++    expect(out.report.retried).toBe(false);
++  });
++  it('P2: the field naming the river: the stage refuses, no further rung', () => {
++    const { r, plat } = runOn([river, tributary], { refuse: planting(holding('water:river:0'), { detail: 'planted: this text names no body', refused: key('shore', 'water:river:0') }) });
++    expect(r.ok ? 'ok' : r.detail).toBe("S1 water: the river's ring was refused on the kernel's polygons (the fast ring: inserted, refused at commit); no further rung — S1 water: planted: this text names no body");
++    expect(plat.version).toBe(1);
++  });
++  it('P3: the field naming the estuary: the river stands whole, no estuary', () => {
++    const { out } = held(runOn([river], { mouth: 'estuary', refuse: planting(firstTwo, { detail: 'planted: this text names no body', refused: key('shore', 'water:estuary:0') }) }));
++    expect(out.report.dropped).toEqual([{ id: 'water:estuary:0', reason: 'refused' }]);
++    expect(out.water.bodies.map((b) => b.id)).toEqual(['water:river:0']);
++    expect(out.report.retried).toBe(false);
++  });
++  it.each([
++    ['P4: a text naming the tributary and no field', { detail: '(shore, water:tributary:0) branches (planted)' }, 'none'],
++    ['P5: a field of another role', { detail: 'planted', refused: key('bank', 'water:tributary:0') }, 'none'],
++    ['P6: a text naming the estuary and no field', { detail: 'water:estuary:0 ring 0.0: arena: the element already carries (shore, water:estuary:0, 0)' }, 'estuary'],
++  ] as const)('%s: the stage stops with that text', (_n, planted, mouth) => {
++    const { r } = runOn(mouth === 'none' ? [river, tributary] : [river], { mouth, refuse: planting(mouth === 'none' ? holding('water:tributary:0') : firstTwo, planted) });
++    expect(r.ok ? 'ok' : [r.code, r.detail]).toEqual(['E_INVARIANT', `S1 water: ${planted.detail}`]);
++  });
++
++  it('the kernel\'s own refusals: on the four rings of Q20 the old expression, read off the text, names what the field names', () => {
++    const q20 = (JSON.parse(readFileSync(new URL('./fixtures/q20-slow-rings.json', import.meta.url), 'utf8')) as { rings: { frame: Frame; ring: Pair[] }[] }).rings;
++    expect(q20).toHaveLength(4);
++    for (const q of q20) {
++      const ring = pts(q.ring);
++      const { kernel } = ground(q.frame);
++      const reach = reachOf(q.frame);
++      if (!outerRingBatch(kernel, 'terrain:ground', reach, OPTS).ok) throw new Error('the outer ring');
++      const seeds: LatticePoint[] = [];
++      for (let x = -reach.x; x < reach.x; x += 2000) for (let y = -reach.y; y < reach.y; y += 2000) if (insideRings([ring], pt(x, y)) && ringsDist2([ring], pt(x, y)) >= 10_000) seeds.push(pt(x, y));
++      const r = waterFaces([{ body: waterBody('water:river:0', 'river', [pt(0, 0), pt(1000, 0)], 2000), parts: [{ rings: [ring], seeds }] }], kernel, { ...OPTS, sites: [], bridgeIds: [] });
++      if (r.ok) throw new Error('committed');
++      expect(r.refused).toEqual(key('shore', 'water:river:0'));
++      expect(/\(shore, ([^)]+)\)/.exec(r.detail)?.[1]).toBe(r.refused?.entity);
++    }
++  });
++});
++
++describe('Q313, N-s7c-8: what a later body loses beside an earlier one', () => {
++  /** The river from `bearing` with tributaries at the angles given from it, traced on `height`, through S1. */
++  function family(height: (x: number, y: number) => number, bearing: number, offs: number[], seed: number, mouth: 'none' | 'estuary' = 'none', coarse = false): ReturnType<typeof held> {
++    const terrain = terrainFrom(SMALL, height);
++    const ctx = siteContext(seed);
++    const at = (d: number): { inflowBearingCdeg: number } => ({ inflowBearingCdeg: ((bearing + d + 360) % 360) * 100 });
++    const w = runRivers({ size: SMALL, site: { river: { ...at(0), tributaries: offs.map(at), mouth } } }, terrain, { bodies: [], bridges: [] }, ctx, coarse ? { hydroCoarsen: true } : {});
++    if (!w.ok) throw new Error(w.detail);
++    const { plat, kernel } = ground(FRAME_800);
++    return held({ r: runS1({ terrain, water: w.value.water, kernel, mouth }, ctx), plat });
++  }
++
++  it.each(['none', 'estuary'] as const)('Q313: `valleyWithCrater`, river from 270°, tributaries from 0° and 180°, seed 1, mouth %s: the 64 m tributary beside the other\'s exit stands', (mouth) => {
++    const { out, failed } = family(valleyWithCrater, 270, [90, -90], 1, mouth);
++    expect(failed).toEqual([]);
++    expect(out.report.dropped).toEqual([]);
++    expect(out.water.bodies.map((b) => b.id)).toContain('water:tributary:1');
++  });
++
++  it('`basin`, river from 240°, two tributaries, seed 1: the kernel\'s ring of the second, refused `not simple`, is mended beside the first', () => {
++    const { out, failed } = family(basin, 240, [90, -90], 1);
++    expect(failed).toEqual([]);
++    expect(out.report.dropped).toEqual([]);
++    expect(out.report.fallbacks.filter((f) => f.id === 'water:tributary:1').map((f) => f.why)).toEqual(['meets an earlier body', "mended on the kernel's rings: its banks drawn onto the shore they lie beside"]);
++  });
++
++  it('`basin`, river from 120°, three tributaries, seed 1: of the third, cut into parts by the others, one part of 719 m² is left out and named; the rest stands', () => {
++    const { out, failed } = family(basin, 120, [90, -90, 180], 1);
++    expect(failed).toEqual([]);
++    expect(out.report.dropped).toEqual([]);
++    expect(out.report.fallbacks.filter((f) => f.id === 'water:tributary:2').map((f) => f.why)[1]).toMatch(/a part of 719 m² at \(-?\d+, -?\d+\) left out/);
++  });
++
++  it('`basin`, river from 160°, three tributaries, seed 1: the third ends at another river\'s shore and stands; the piece beyond is named, where its course goes on', () => {
++    const { out, failed } = family(basin, 160, [90, -90, 180], 1);
++    expect(failed).toEqual([]);
++    expect(out.report.dropped).toEqual([]);
++    const why = out.report.fallbacks.filter((f) => f.id === 'water:tributary:2').map((f) => f.why)[1];
++    expect(why).toContain('a part of 1555 m² at (66861, -72511) left out, where its course goes on');
++    expect(why).toMatch(/a part of 1186 m² at \(71310, 19268\) left out$/);
++  });
++
++  it('`basin`, coarse, river from 80°, three tributaries, seed 1: the third would end in dry land, no part of it left out: refused by name', () => {
++    const { out, failed } = family(basin, 80, [90, -90, 180], 1, 'none', true);
++    expect(failed).toEqual([]);
++    expect(out.report.dropped).toEqual([{ id: 'water:tributary:2', reason: 'refused' }]);
++    expect(out.report.fallbacks.filter((f) => f.id === 'water:tributary:2').map((f) => f.why)).toEqual(["meets an earlier body; the kernel's ring: not clear (rings meet); its sound parts end in dry land"]);
++  });
++
++  // a river along y = 0, its water south of it; a later body in parts north of it
++  const shore = [pts([[-40_000, -2000], [40_000, -2000], [40_000, 0], [-40_000, 0]])];
++  const box = (x: number, w: number, h: number): LatticePoint[] => pts([[x, 0], [x + w, 0], [x + w, h], [x, h]]);
++  const frame = [pts([[-80_000, -80_000], [80_000, -80_000], [80_000, 80_000], [-80_000, 80_000]])];
++  const simple = { pts: pts([[500, 9000], [500, -1000]]), half: [500, 500] };
++  /** A part whose bank runs 45 cm off the shore for 19 m: refused `near-touch`, no jog and no neck of land. */
++  const film = (x: number): LatticePoint[] => pts([[x, 0], [x + 4000, 0], [x + 4000, 1000], [x + 2000, 1000], [x + 2000, 45], [x + 100, 45], [x + 100, 1000], [x, 1000]]);
++
++  it('by hand: a shard of 0.5 m² beside a later body\'s part goes and the part stands; for a first body the same two rings stay refused `rings meet`', () => {
++    const rings = [box(0, 1000, 9000), pts([[1040, 0], [1140, 0], [1140, 100]])];
++    expect(provedRings(rings, REACH_800, shore)).toBe('not clear (rings meet)');
++    expect(mendedRings([{ rings, cause: 'not clear (rings meet)' }], simple, frame, REACH_800, shore)).toEqual({ rings: [rings[0]], how: ['shards dropped'], warnings: [] });
++    expect(provedRings(rings, REACH_800, [])).toBe('not clear (rings meet)');
++    expect(mendedRings([{ rings, cause: 'not clear (rings meet)' }], simple, frame, REACH_800, [])).toBeNull();
++  });
++
++  it('by hand: a part in a film along the shore is left out with its area, the larger part stands; where the film is the larger, or the body is the first, the refusal stands', () => {
++    const f = film(5000);
++    expect(mendStep([f], REACH_800, shore).left).toBe('near-touch');
++    const m = mendedRings([{ rings: [box(0, 1000, 9000), f], cause: 'not clear (near-touch)' }], simple, frame, REACH_800, shore);
++    expect(m?.rings).toEqual([box(0, 1000, 9000)]);
++    expect(m?.how).toEqual([`a part of ${String(Math.round(areaM2([f])))} m² at (5000, 0) left out`]);
++    expect(mendedRings([{ rings: [box(0, 1000, 2100), f], cause: 'not clear (near-touch)' }], simple, frame, REACH_800, shore)).toBeNull();
++    expect(mendedRings([{ rings: [box(0, 1000, 9000), f], cause: 'not clear (near-touch)' }], simple, frame, REACH_800, [])).toBeNull();
++  });
++
++  it('by hand: two parts that pass one by one and stand 40 cm apart stay refused; a part whose side runs through the earlier body\'s water is left out', () => {
++    expect(mendedRings([{ rings: [box(0, 1000, 9000), box(1040, 1000, 300)], cause: 'not clear (rings meet)' }], simple, frame, REACH_800, shore)).toBeNull();
++    const bulge = [pts([[-40_000, -2000], [40_000, -2000], [40_000, 0], [5900, 0], [5500, 300], [5100, 0], [-40_000, 0]])];
++    const through = mendedRings([{ rings: [box(0, 1000, 9000), box(5000, 1000, 5000)], cause: 'not clear (not simple)' }], simple, frame, REACH_800, bulge);
++    expect(through).toEqual({ rings: [box(0, 1000, 9000)], how: ['a part of 500 m² at (5000, 0) left out'], warnings: [] });
++  });
++});
++
++describe('where a body in parts may end, and the stump (the session on LINE 5)', () => {
++  const shore = [pts([[-40_000, -2000], [40_000, -2000], [40_000, 0], [-40_000, 0]])];
++  const frame = [pts([[-80_000, -80_000], [80_000, -80_000], [80_000, 80_000], [-80_000, 80_000]])];
++  const box = (x: number, w: number, h: number, y = 0): LatticePoint[] => pts([[x, y], [x + w, y], [x + w, y + h], [x, y + h]]);
++  const film = pts([[5000, 0], [9000, 0], [9000, 1000], [7000, 1000], [7000, 45], [5100, 45], [5100, 1000], [5000, 1000]]);
++  const run = (rings: Ring[], line: Pair[]) => mendedRings([{ rings, cause: 'not clear (rings meet)' }], { pts: pts(line), half: line.map(() => 500) }, frame, REACH_800, shore);
++  const text = `a part of ${String(Math.round(areaM2([film])))} m² at (5000, 0) left out`;
++  it('its last sound water at an earlier shore: it stands, the piece beyond named, where the course goes on; in dry land: refused by name', () => {
++    const rings = [box(0, 1000, 9000), film];
++    expect(run(rings, [[500, 8950], [500, -1000], [6000, -1000], [6000, 950]])).toMatchObject({ rings: [rings[0]], how: [`${text}, where its course goes on`] });
++    expect(run(rings, [[500, 8950], [500, 500], [9000, 500]])).toBe('its sound parts end in dry land');
++    // the course the other way round ends inside the sound part: the piece left out is its first
++    expect(run(rings, [[6000, 950], [6000, -1000], [500, -1000], [500, 8950]])).toMatchObject({ rings: [rings[0]], how: [text] });
++  });
++  it('a metre of land before the shore stands, more does not; the edge of the arena ends a course too', () => {
++    const line: Pair[] = [[500, 9050], [500, -950]];
++    const shard = pts([[2040, 0], [2140, 0], [2140, 100]]);
++    expect(run([box(0, 1000, 8000, 98), shard, shard], line)).toMatchObject({ rings: [box(0, 1000, 8000, 98)] });
++    expect(run([box(0, 1000, 8000, 102), shard, shard], line)).toBe('its sound parts end in dry land');
++    expect(run([box(75_000, 5000, 1000, 2000), shard, shard], [[75_050, 2500], [81_050, 2500]])).toMatchObject({ rings: [box(75_000, 5000, 1000, 2000)] });
++  });
++  it('a kept part of twice the width stands, one a centimetre shorter is refused by name', () => {
++    const shard = pts([[1040, 0], [1140, 0], [1140, 100]]);
++    const line: Pair[] = [[500, 9000], [500, -1000]];
++    expect(run([box(0, 1000, 2000), shard], line)).toMatchObject({ how: ['shards dropped'] });
++    expect(run([box(0, 1000, 1999), shard], line)).toBe('no sound part as long as twice its width of 1000 cm');
++  });
++});
++
++describe('N-s5c-1, N-s5c-2: `provedRings` at 4 m² exactly, and the hole as it was made', () => {
++  const outer = pts([[-5000, -5000], [5000, -5000], [5000, 5000], [-5000, 5000]]);
++  const hole = (h: number): LatticePoint[] => pts([[0, -4990], [0, -4990 + h], [250, -4990 + h], [250, -4990]]);
++  const turnedOver: Pair[] = [[148, -4986], [35, -4995], [18, -4981], [117, -4982], [37, -4956]];
++  it('a hole the clean leaves at 4 m² is kept and proved, one 1 cm lower is dropped', () => {
++    expect([areaM2([hole(160)]), areaM2([hole(159)])]).toEqual([-4, -3.975]);
++    expect(provedRings([outer, hole(160)], REACH, [])).toBe('not clear (rings meet)');
++    expect(provedRings([outer, hole(159)], REACH, [])).toEqual([outer]);
++  });
++  it('a ring made a hole whose clean winds the other way is dropped as a hole; its mirror, made an outer ring, is proved', () => {
++    const r = pts(turnedOver);
++    const m = pts(turnedOver.map(([x, y]): Pair => [-x, y]));
++    expect([areaM2([r]), areaM2([cleanRing(r) as Ring])].map(Math.sign)).toEqual([-1, 1]);
++    expect(provedRings([outer, r], REACH, [])).toEqual([outer]);
++    expect([areaM2([m]), areaM2([cleanRing(m) as Ring])].map(Math.sign)).toEqual([1, -1]);
++    expect(provedRings([outer, m], REACH, [])).toBe('not clear (rings meet)');
++  });
++});
++
+diff --git a/plat/packages/site/test/water/hardening-s7.test.ts b/plat/packages/site/test/water/hardening-s7.test.ts
+index ad518512..1c0b705c 100644
+--- a/plat/packages/site/test/water/hardening-s7.test.ts
++++ b/plat/packages/site/test/water/hardening-s7.test.ts
+@@ -201,7 +201,16 @@ describe('LINE 2: a neck of land under 60 cm (Q248)', () => {
+ 
+   it('a mended river whose batch the kernel refuses is refused with the fast ring\'s cause alone: the mend\'s text never enters the stage\'s detail', () => {
+     const planted = 'role consistency: (shore, water:river:0) branches (planted)';
+-    const refuse = (k: Kernel): Kernel => ({ ...k, geom: { ...k.geom, insertChain: ((o, q, rows, cls, opts) => (rows.some((x) => x.role === 'shore') ? err('E_INVARIANT', planted) : k.geom.insertChain(o, q, rows, cls, opts))) as Kernel['geom']['insertChain'] } });
++    // as the kernel refuses a shore that branches: at the commit, the chain named in `refused`
++    const refuse = (k: Kernel): Kernel => ({ ...k, tx: ((spec: Parameters<Kernel['tx']>[0], fn?: Parameters<Kernel['tx']>[1]) => {
++      let shore = false;
++      const r = k.tx(spec, fn === undefined ? undefined : (o) => {
++        const made = fn(o);
++        shore = made.ok && o.plat.version === 1;
++        return shore ? err('E_INVARIANT', planted) : made;
++      });
++      return shore ? { ok: false, code: 'E_INVARIANT', detail: planted, refused: { role: 'shore', entity: 'water:river:0', ordinal: 0 } } : r;
++    }) as Kernel['tx'] });
+     const { r } = runOn([riverOn(through(omega(40, 1200)), 2400)], { refuse });
+     if (r.ok) throw new Error('committed');
+     expect(r.code).toBe('E_INVARIANT');
+@@ -210,13 +219,13 @@ describe('LINE 2: a neck of land under 60 cm (Q248)', () => {
+     expect(r.detail).not.toContain('mended');
+   });
+ 
+-  it('a ring refused for another cause never enters the rung: rings that meet, and a ring that is not simple, keep today\'s text', () => {
+-    // a river 50 cm wide round a 20 m square across its own course (slow-rings.test.ts's loop river)
+-    const loop: Pair[] = [[-30_000, 0], [1000, 0], [1000, 2000], [-1000, 2000], [-1000, -2000]];
+-    const p = polygonsOf(riverOn(loop, 50), REACH_800);
++  it('a ring refused for another cause never enters the rung: rings that meet keep today\'s text', () => {
++    // a river 4 m wide round a 40 m square, then across the square's middle 50 cm wide: the two islets lie 50 cm apart. The
++    // round S7's loop river reads `near-touch` since the kernel's one engine (C-0660)
++    const course: Pair[] = [[-30_000, 0], [0, 0], [4000, 0], [4000, 4000], [0, 4000], [0, 0], [2000, 0], [2000, 4000]];
++    const p = polygonsOf(riverOn(course, [400, 400, 400, 400, 400, 400, 50, 50]), REACH_800);
+     expect(p.dropped).toEqual(['refused']);
+-    expect(p.whys).toHaveLength(1);
+-    expect(p.whys[0]).toMatch(/; the kernel's ring: not clear \((rings meet|not simple)\)$/);
++    expect(p.whys).toEqual(["hole outside; the kernel's ring: not clear (rings meet)"]);
+   });
+ });
+ 
+@@ -364,8 +373,8 @@ describe('LINE 5: the kernel\'s clip leaves its vertices beside the arena\'s edg
+     const b = riverOn(entering, 1000);
+     const clip = kernelRings(b, REACH_800);
+     const p = polygonsOf(b, REACH_800, true);
+-    // 16 833 of 20 735 m² were kept when the clean dropped the tip
+-    expect(Math.round(areaM2(clip))).toBe(20_735);
++    // 16 833 of 20 735 m² were kept when the clean dropped the tip (the clip is 20 854 m² since the kernel's one engine, C-0660)
++    expect(Math.round(areaM2(clip))).toBe(20_854);
+     expect(Math.abs(areaM2(p.rings) / areaM2(clip) - 1)).toBeLessThan(0.01);
+     const run = runOn([b]);
+     const { out, failed } = held(run);
+diff --git a/plat/packages/site/test/water/mouths.test.ts b/plat/packages/site/test/water/mouths.test.ts
+index 69da562b..ab082ae2 100644
+--- a/plat/packages/site/test/water/mouths.test.ts
++++ b/plat/packages/site/test/water/mouths.test.ts
+@@ -18,9 +18,6 @@ import { terrainFrom } from '../hydro/support.js';
+ import { ground, pointSegGap, pt, siteContext, waterBody } from './support.js';
+ import { FRAME_800, held, pts, REACH_800, riverOn, runOn } from './s7.js';
+ 
+-/** The mend's text for a mouth, as a body's second entry names it. */
+-const WELD = "mended on the kernel's rings: its banks drawn onto the shore they lie beside";
+-
+ /** The river from `bearing` (degrees) with a tributary 90° either side of it, traced on the ground `height`, through S1. */
+ function family(height: (x: number, y: number) => number, bearing: number, coarse: boolean, seed: number): { run: Parameters<typeof held>[0]; bodies: WaterBody[] } {
+   const terrain = terrainFrom(SMALL, height);
+@@ -64,10 +61,10 @@ describe('LINE 4: a mouth the overlay left beside its shore (N-s5c-4)', () => {
+     expect(out.report.retried).toBe(false);
+     expect(out.water.bodies.map((b) => b.id)).toEqual(['water:river:0', 'water:tributary:0', 'water:tributary:1']);
+     const mended = out.report.fallbacks.filter((f) => f.id === 'water:tributary:0').map((f) => f.why);
+-    // the fast ring's cause, the mend, and then only parts under 1 m thick, dropped as on any ring
++    // the fast ring's cause, and then only parts under 1 m thick, dropped as on any ring: the kernel's one engine (C-0660)
++    // cuts the mouth on the shore, so nothing is left to mend
+     expect(mended[0]).not.toContain('mended');
+-    expect(mended[1]).toBe(WELD);
+-    expect(mended.slice(2).filter((w) => !w.startsWith(PART_DROPPED))).toEqual([]);
++    expect(mended.slice(1).filter((w) => !w.startsWith(PART_DROPPED))).toEqual([]);
+     const mouth = along(ringsOf(bodies, 'water:tributary:0')[0], ringsOf(bodies, 'water:river:0'));
+     expect(mouth).toBeGreaterThan(100);
+   });
+@@ -80,9 +77,9 @@ describe('LINE 4: a mouth the overlay left beside its shore (N-s5c-4)', () => {
+     // some vertex off the shore but within the weld's reach: drawn onto it, the ring would move
+     const river = ringsOf(bodies, 'water:river:0');
+     expect(weldRing(ring, river, REACH_800)).not.toEqual(ring);
+-    // the ring as it was before the round (its count and its bytes' digest)
+-    expect(ring).toHaveLength(48);
+-    expect(createHash('sha256').update(JSON.stringify([ring])).digest('hex')).toMatch(/^d5ac166a47fd/);
++    // the ring's count and its bytes' digest: 48 vertices before the widths were eased (C-0608) and the kernel's one engine (C-0660)
++    expect(ring).toHaveLength(50);
++    expect(createHash('sha256').update(JSON.stringify([ring])).digest('hex')).toMatch(/^47b0709eed20/);
+   });
+ 
+   /** A river's bank along y = 0 (its water south of it), and a tributary 10 m wide whose mouth lies `gap` cm off it. */
