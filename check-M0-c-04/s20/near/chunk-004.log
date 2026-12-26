@@ -1,0 +1,162 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/growth/s5ab/later-course.test.ts (15 tests | 1 failed) 210469ms
+   ✓ a later wall is laid by its course (§4.4 S5a *Trace*) (8)
+     ✓ on the small flat site: a gate for each crossing of the edge, on the line and on its road; two batches, the plan and the wall 2862ms
+     ✓ over a river: the water crossings handed on are the course's, a water gate at each 6540ms
+     ✓ relief-60 at the test size, seed 48: one road crosses the laid wall once more off its gate, counted and no gate 3004ms
+     ✓ relief-3000 at CITY, seed 8: the road that crosses it once more has no gate on this wall 56207ms
+     ✓ relief-60 at the test size, seed 36: a road that crosses the line as handed on, and the wall as the insertion laid it nowhere 2778ms
+     ✓ relief-60 at the test size, seed 37: a road that ends along the wall passes it nowhere 3640ms
+     ✓ relief-3000 at CITY, seed 1: a road runs 2.8 m along the wall into its gate, and is not counted 30876ms
+     ✓ relief-3000 at CITY, seed 29: a road the insertion laid along the wall for 11 m passes it nowhere 33017ms
+   ❯ where the course is not taken the stage is traced on its edge (7)
+     ✓ the course's own reason: every gate within the snap of its road's crossing of the edge, no laid line handed on 2381ms
+     ✓ the strips of the laid line refused: nothing of it stays, the arena digest for digest the one with the course switched off 5858ms
+     ✓ the trace of the laid line refused: nothing of it stays, the arena digest for digest the one with the course switched off 4679ms
+     ✓ a road that does not cross the line at its own gate: by name, no laid line tried 2194ms
+     ✓ a gate put on another road's crossing: its own road's is asked for, by name (N-87) 2158ms
+     × two gates of one road that find the same crossing, relief-3000 at CITY, seed 11: a gate each, on the edge 40408ms
+     ✓ the plain trace's second try is a batch of its own, made only where the insertion moved the first past the band (C-0567) 13864ms
+ ✓ |layout| test/growth/s5ab/later-bank.test.ts (23 tests) 203556ms
+   ✓ a later walled stage grows on the same bank (LINE 1) (6)
+     ✓ a river of 60 m, town between the two walls: both edges on one bank, the second 30 m from it, the walls 150 m apart along the river 6664ms
+     ✓ the field is T's twin on the stage's own view: the same road set and 1/a, the quay its own, the held nodes open; T itself stays over every deck 6783ms
+     ✓ no town between: the first wall slid towards the bank, and the second edge passes between it and the water, metres clear of both 3480ms
+     ✓ river CITY 91 in M0's own place, its plaza too near the river for town between: both walls stand (the second edge came to 1.9 m of the first wall, and the trace was refused) 17330ms
+     ✓ stage 1 begins on the field its own level set was read from 2439ms
+     ✓ the later wall's course keeps 15 m off the river and off the wall before it 150 m, or 23 m where no town is to stand between; by no river nothing is asked 17189ms
+   ✓ a later walled stage's gates by the river (LINE 2) (3)
+     ✓ no candidate of any pick ends on the quay, on five seeds 24766ms
+     ✓ the water is read on the stage's own contour: a first wall that stands off the river, a second that comes to it 11436ms
+   ✓ the quay is no land of the last stage (LINE 3) (6)
+     ✓ a town with one wall: its last stage, the second, keeps off that wall's quay the same way 2641ms
+     ✓ a bridge of 310 m gives the far bank no land, and the stage names its road and its length; one of 290 m does 11072ms
+     ✓ beyond a long bridge the far bank is land where another standing bridge of 300 m or less leads there, but not where one no road takes does 10709ms
+     ✓ S5d's top-up grows on the stage's own lattice: no quay by it either 7269ms
+   ✓ no river bounds the later walls: every stage as recorded on the tree before the round (8)
+     ✓ flat CITY 1 13230ms
+     ✓ flat CITY 2 3412ms
+     ✓ flat CITY 3 15645ms
+     ✓ river CITY 1 16664ms
+     ✓ river CITY 2 3938ms
+     ✓ river CITY 3 18869ms
+     ✓ river CITY 4 5289ms
+     ✓ river CITY 5 4538ms
+ ✓ |layout| test/growth/s5ab/later-fork.test.ts (12 tests) 226709ms
+   ✓ the search from priced starts (`forkCourse`) (2)
+     ✓ finds the least of price and way over twelve directions, with ground beside a road three times as dear 411ms
+   ✓ a town with one main road (2)
+     ✓ that offers one vertex out in the open, nearest to two lattice nodes: the first of two roads leaves there, the second does not 1970ms
+     ✓ and one pick 90 degrees away: the road parts from it at 50 to 100 degrees, straight for the frame, and does not circle the wall 1554ms
+   ✓ the ground beside a road (1)
+     ✓ two roads of one stage from one road, to the north-east 12 degrees apart, do not run side by side: the second leaves farther on 3137ms
+   ✓ the price of the way along the standing road (2)
+     ✓ is a little under open ground's: a road to the east-north-east stays on it a while, one to the north leaves it first of all 2974ms
+     ✓ is read at the cheapest edge of its node, along which the road was laid: dear ground across it changes nothing 2700ms
+   ✓ the last roads of flat towns (3)
+     ✓ CITY 1 to 4: they part from standing roads, with one wall or two, 500 m or more from the frame where their own road has such a place, and none runs within 80 m outside the wall 43432ms
+     ✓ on a frame of 400 ha, 30 ha of the town outside the wall: roads part from others there too, nearer to the frame, and on 240 ha none does 23292ms
+     ✓ on even ground, CITY 1 to 8: each parts from its road by 50 to 100 degrees, 74 in the middle, and lies along its long steps' lines 81112ms
+   ✓ a later road that doubles back is laid again, its gate kept (2)
+     ✓ relief-3000 CITY 1, the second wall's first road: less of it near itself, the same last steps before the gate 12658ms
+     ✓ relief-3000 CITY 2, the last stage: a road that parts out in the open is laid again too, whole, and comes less near itself 53447ms
+ ✓ |layout| test/growth/s5ab/later-roads.test.ts (16 tests) 70113ms
+   ✓ a walled stage owes its gates (§4.4 S5b; the floor a preference, 100 m from another gate never) (5)
+     ✓ where every place left stands within 100 m of an older road's crossing the pick is unserved, twin, and the wall one gate short 5236ms
+     ✓ a pick whose best places stand within 100 m of a crossing takes the first beyond, inside the floor, and none of them is a re-draw 2875ms
+     ✓ two picks where there is room for one: the second is twin to the gate this stage has laid 2620ms
+     ✓ a road into the stage starts from a standing road inside the edge: one that runs 12 m outside it serves no gate 2639ms
+     ✓ no road of a walled stage starts outside it: with its ring shut there is no pick 2707ms
+   ✓ an unwalled stage keeps the floor (§4.4 S5b) (6)
+     ✓ where every place left stands beside a road the rest is short: nothing nearer than the floor is picked 7145ms
+     ✓ with its ring shut its roads leave standing roads outside the edge and never enter the town 7517ms
+     ✓ nor by such a place at all where the stage has places to fork at, whatever kept the fork from it: every try has failed, and none was searched (M0-c-04 S20) 7469ms
+     ✓ a wall across every course: every destination unserved, the obstacle named, no road committed 3677ms
+     ✓ a road that stays outside comes to its place by another way than it leaves: with one passage there it is unserved, not laid over itself 7130ms
+     ✓ a re-draw is measured against the picks still to be laid, as against the crossings and the roads laid 7357ms
+   ✓ the re-draws (2)
+     ✓ each stands four lattice steps from every candidate routed before it, and the whole list is open: four neighbours fail for one reason 2680ms
+     ✓ a pick that fails three re-draws outside the floor tries three inside it on a walled stage, and keeps its first reason 1304ms
+   ✓ what a place reaches is read without the bridges, for these roads take none (1)
+     ✓ a side of the town from which only a bridge leads to the frame has no place: short, not a pick that fails 7172ms
+   ✓ a later road leaves the map where it comes to it (c-03 S7: `frameEnds`) (2)
+     ✓ seed 43: its end is on the frame, and it runs at most 150 m within 60 m of it 1291ms
+     ✓ seed 47: its end is on the frame, and it runs at most 150 m within 60 m of it 1287ms
+ ✓ |layout| test/growth/s5ab/later-gates.test.ts (8 tests) 14516ms
+   ✓ a later wall's strips and the road that stands through its gate (C-0567) (8)
+     ✓ R1: a road that runs 150 m along the wall outside its gate: no metre of it in a strip 1851ms
+     ✓ R2: one road through the wall three times is one corridor: three strips a side, no setback line loose 1597ms
+     ✓ R3: a gate 10 m from the north frame, straight: the strips commit, no road in them 1498ms
+     ✓ R3: a gate 10 m from the south frame, straight: the strips commit, no road in them 1482ms
+     ✓ R3: a gate 10 m from the south frame, laid from the border in: the strips commit, no road in them 1445ms
+     ✓ R3: a gate 10 m from the south frame, along the wall: the strips commit, no road in them 1490ms
+     ✓ R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of the wall, as before the round 3854ms
+     ✓ R4: a T at the gate whose ending road stands first in the arena: the road that passes is read 1294ms
+ ❯ |layout| test/growth/s5ab/later-towns.test.ts (10 tests | 1 failed) 715613ms
+   ❯ later stages of whole towns (M0-c-04 S9) (10)
+     ✓ relief-60 coarse 242 at CITY: the second wall, whose first runs along the river, builds on its course, its edge round the first 24048ms
+     ✓ river CITY 9: the last edge stands more than 200 m beyond the last wall along the main roads alone, and not up the river (603 m once), nor where S3 saw a road and none was laid 18964ms
+     ✓ river CITY 16 with two walls, the second 1.6 times the first and let over the river: eight gates (one was lost to a place only a bridge led on from) 16523ms
+     ✓ relief-3000 CITY 1: every gate of the second wall this stage spawned keeps the floor, 22.5 degrees, from every other (three stood within 3 degrees of a road) 29956ms
+     ✓ the hill of 200 m, seed 3, its rings drawn: no two gates of the second wall nearer than 60 m 25850ms
+     ✓ relief-60 CITY 9, its rings drawn: no two gates of the second wall nearer than 60 m 15545ms
+     ✓ relief-3000 CITY 1 to 5: no two roads of the last stage leave one vertex of a standing road, and none of them is unserved 161803ms
+     ✓ relief-3000 CITY 6 to 10: no two roads of the last stage leave one vertex of a standing road, and none of them is unserved 207316ms
+     ✓ relief-3000 CITY 11 to 15: no two roads of the last stage leave one vertex of a standing road, and none of them is unserved 211785ms
+     × the flat town that fills its frame (240 ha, 220 ha walled), seeds 1 to 30: none is refused, every wall inside the next edge 3818ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-course.test.ts > where the course is not taken the stage is traced on its edge > two gates of one road that find the same crossing, relief-3000 at CITY, seed 11: a gate each, on the edge
+AssertionError: expected { laid: false, …(3) } to match object { laid: false, …(1) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "laid": false,
+-   "why": "two gates find the same crossing of their street with the line",
++   "why": "E_INVARIANT laid: a gate's angle: the line's two sides at the gate 99981,-17358 meet at less than 10000 centidegrees",
+  }
+
+ ❯ test/growth/s5ab/later-course.test.ts:230:44
+    228|     const xs = asked(state);
+    229|     const st = traced(state);
+    230|     expect(st.trace?.traced.report.course).toMatchObject({ laid: false…
+       |                                            ^
+    231|     expect(new Set(xs.map((x) => x.way)).size).toBeLessThan(xs.length);
+    232|     const places = st.gates.filter((g) => g.kind === 'main').map((g) =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-towns.test.ts > later stages of whole towns (M0-c-04 S9) > the flat town that fills its frame (240 ha, 220 ha walled), seeds 1 to 30: none is refused, every wall inside the next edge
+AssertionError: seed 1: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "stage 2: 3 points of the wall before it outside its boundary",
++ ]
+
+ ❯ test/growth/s5ab/later-towns.test.ts:87:108
+     85|   it('the flat town that fills its frame (240 ha, 220 ha walled), seed…
+     86|     const bp: BaseBlueprint = { ...FLAT_BLUEPRINT, size: { ...FLAT_BLU…
+     87|     for (let seed = 1; seed <= 30; seed += 1) expect(roundBreaks(grown…
+       |                                                                                                            ^
+     88|   });
+     89| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 82 passed (84)
+   Start at  04:18:55
+   Duration  1448.79s (tests 100%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/near/chunk-004.json

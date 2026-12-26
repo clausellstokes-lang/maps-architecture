@@ -1,0 +1,59 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s20/m0
+
+ ❯ |layout| test/growth/s5ab/far-bank.test.ts (12 tests | 1 failed) 48273ms
+   ✓ the land outside is read on the stage's own lattice (LINE 1) (5)
+     ✓ a river of 60 m: land beyond it, no farther than the bridge's road reaches, none on the quay; the same after S5d has let the stage grow on 5112ms
+     ✓ a river of 290 m: land beyond it, no farther than the bridge's road reaches, none on the quay; the same after S5d has let the stage grow on 3444ms
+     ✓ a river of 310 m: none beyond it, and the stage names the bridge, none on the quay; the same after S5d has let the stage grow on 3644ms
+     ✓ a row on every stretch of the wall: none takes ground of the quay, where the whole lattice would give it some 9997ms
+     ✓ no loose cluster on the quay: as many as the wall allows, on six towns 15200ms
+   ❯ the bridge's road among the first two that share the land outside (LINE 2) (5)
+     ✓ drawn fourth of five it changes places with the second, and no other road moves 2148ms
+     ✓ drawn first or second it stays where it is 4435ms
+     ✓ drawn last, where the last falls out for want of land, its gate does not stand bare: the exchange comes before 2209ms
+     × over a bridge of 310 m no road leads to land of the stage: none moves 2074ms
+     · where the river bounds no wall the order is the drawn one
+   ↓ the far bank hangs on the town by its bridge (LINE 4) (2)
+     · rivers of 60, 150 and 250 m: the stage is one part, all of it in its outline, and of the quay the road's own nodes alone are open
+     · a road over a bridge of more than 300 m alone keeps none of the quay open
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank.test.ts > the bridge's road among the first two that share the land outside (LINE 2) > over a bridge of 310 m no road leads to land of the stage: none moves
+AssertionError: expected { order: [ 1, +0, 3, 2, 4 ], …(2) } to match object { Object (order, farHa) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "farHa": 0,
+    "order": [
+      1,
+-     2,
+-     3,
+      0,
++     3,
++     2,
+      4,
+    ],
+  }
+
+ ❯ test/growth/s5ab/far-bank.test.ts:154:43
+    152|
+    153|   it('over a bridge of 310 m no road leads to land of the stage: none …
+    154|     expect(shared(FOURTH, { w: 31_000 })).toMatchObject({ order: [1, 2…
+       |                                           ^
+    155|     expect(shared(FOURTH, { w: 29_000 }).order).toEqual([1, 0, 3, 2, 4…
+    156|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (12)
+   Start at  05:30:20
+   Duration  51.44s (tests 94%, transform 5%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/mut/M2d.a.json

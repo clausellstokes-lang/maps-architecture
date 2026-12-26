@@ -1,0 +1,219 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s20/m1
+
+ ❯ |layout| test/pipeline/base/run.test.ts (20 tests | 6 failed) 140017ms
+   ❯ the registered M0 stages run in §4.1's order through the façade with their declared op forms (here-bar) (2)
+     × flat: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form 9383ms
+     × river: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form 8881ms
+   ✓ two runs of the flat fixture and the river fixture at one seed give identical model digests (the item’s test) (3)
+     ✓ flat: equal roots, stage roots, level digests, records and reports 8309ms
+     ✓ river: equal roots, stage roots, level digests, records and reports 8684ms
+     ✓ the digest tells the fixtures and the seeds apart (a constant root would pass the equality above) 8544ms
+   ✓ the composition equals the items' own through S5 (M0-c-01 … M0-c-05) (1)
+     ✓ S3's site is the flat fixture's with S1's terrain; the slice, S4's and S5's records equal runS4 and runS5 over the fixture 3355ms
+   ✓ the run option `rerolls` reaches the stage it names (C-0090) and no stage before it (1)
+     ✓ rerolls { S3: 1 } moves S3 on; { S5: 1 } moves S5 on and leaves S1 – S4 as they were 15858ms
+   ✓ S3's planned water and S6's input are composed from what S1 and S5 committed (C-0264 (3), (5)) (2)
+     ✓ river: S3's site plans each body's L0 faces as water and each S1 bridge's deck at its two deck_end vertices, in order 4ms
+     ✓ flat: S6's input is the town's outline, S5's last boundary with land and the last wall's land together (M0-c-04 S20), every stage's outline, the walls, the gates, the ways and the town root's reroll 12ms
+   ✓ the data keys `enceintes` and `reservations` (x-04 note 4; C-0443 (7)) (2)
+     ✓ flat: enceintes is S3's enceinte, then every walled stage's trace enceinte in stage order; reservations is [S3's plaza] 1ms
+     ✓ river: enceintes is S3's enceinte, then every walled stage's trace enceinte in stage order; reservations is [S3's plaza] 0ms
+   ❯ S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) (2)
+     × river at seed 5 with a second S1 site built on S4’s through way: the bridgehead features come in the order the bridges reach S6, and follow it reversed 9475ms
+     × the CITY frame with a river from the south at seed 5 (S8 left out): S4 builds two bridges on bridgehead-class ways, and every deck end reaches S6 in S4’s order: one grows its ward, three are left out by name 10480ms
+   ❯ S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.5 *Grower*; C-0267, refining C-0264 (5)) (1)
+     × river at seed 11: S4 builds bridge:16 on a through way outside the last wall, both deck ends reach S6 as bridgeheads and stand among those left out; where one grows a ward, withholding S4’s bridges moves S6 and only S6 29956ms
+   ✓ S6's second half: pass 1 over the arena S6 left, from the run's records (C-0255 (12); C-0264 (5), (11)) (2)
+     ✓ flat: the fields record equals fieldsPass1 recomputed from S5's ways and gates, the plaza, S1's water, terrain and resources; the bands in order 2731ms
+     ✓ river: the fields record equals fieldsPass1 recomputed from S5's ways and gates, the plaza, S1's water, terrain and resources; the bands in order 3863ms
+   ❯ S3's commits take S1's water: a stage-1 trace across the river gates it (C-0087; C-0264 (3)) (1)
+     × river from the north at seed 1: the trace crosses the river and S3 commits its water gates on S1’s river body 11077ms
+   ✓ the river stage's F-WORK limit and report reach the run (C-0173 (8)) (2)
+     ✓ the river run keeps S1 (3)’s report on S1’s record and its requests in the report; no cut at the law’s limit 1ms
+     ✓ a hydro.cells limit below the grid coarsens it once: work_cut on S1’s record and an F-WORK ladder use on the town root’s water.river 8260ms
+   ✓ S1 (10) runs in the registered S1, after the water (C-0165 (5); C-0264 (11)) (1)
+     ✓ the resources cover the resource grid; on the river fixture the water's cells hold nothing and fish lie beside them; none on the flat 1140ms
+ ❯ |layout| test/enceinte/bend.test.ts (14 tests | 1 failed) 29131ms
+   ✓ a crossing whose chord would leave the water is routed along its banks within the band (Q40 (1); C-0324 (1)) (9)
+     ✓ crossWater with the band: the oblique crossing walks the shore to the inner corner and crosses there as one clear chord; without the band it is left as before 483ms
+     ✓ crossWater: no route when the band does not reach a clear chord (the inner corner 33 m from the entry, a 5 m band) 248ms
+     ✓ crossWater: a pair whose chord leaves the band is no route (the inner corner's chord 18.6 m from the boundary under a 15 m band, its walk 11.7 m) 389ms
+     ✓ crossWater: a chord through a thin land needle between its nine samples is not clear — another pair is taken, its chord crossing no shore 472ms
+     ✓ crossWater: a main gate in the water between the banks keeps the course (not routed), as before 1ms
+     ✓ through the strategy: the L-bend commits, each water gate one wall_gate edge across the water joining its two gate_end vertices on the shores, no other wall edge over water 643ms
+     ✓ a routed chord settles as every chord does (Y12): a way's vertex in the water 10 cm off it, no shore's, leaves it not clear — refused before the batch, named, nothing written 486ms
+     ✓ a crossing that enters one water body and ends on another's shore is never routed on one ring's side indices (Y15): its chord leaves the water, no route, no chord 2ms
+     ✓ through the strategy with a 5 m band: no bank route reaches a clear chord, so the trace is refused E_INVARIANT `water`, named, nothing written 260ms
+   ✓ the route's guards, each by its own fixture (L31; N-30, N-31) (1)
+     ✓ a chord cutting a 20 cm land sliver 30 cm from its bank is not clear: a meeting farther than a centimetre from both ends counts (Y17) 1ms
+   ✓ a boundary in and out of a U-shaped water by its inner shores (L31; N-30, N-32) (1)
+     ✓ the crossing has no chord in the water and no bank route within the band clears one: refused E_INVARIANT `water`, named, nothing written — never a gate over the peninsula (Y07) 66ms
+   ✓ water gate ids across enceintes (Q40 (2); C-0324 (3)) (1)
+     ✓ a second trace crossing the river where the first holds gate:w0 and gate:w1 takes gate:w2 and gate:w3, each gate_end resolving to one vertex 381ms
+   ✓ the base RIVER fixture from the north at seed 5, 900 ha, 30 ha walled (KI-10; Q46; C-0292 (2)) (1)
+     ✓ runBase commits every stage with no bug; no setback vertex of either enceinte lies in the water 11181ms
+   ❯ the base RIVER fixture at seed 2, 900 ha, 45 ha walled (Q40; the replay of M0-x-02 s2 finding (b)) (1)
+     × runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 and gate:w3, each one chord from shore to shore, and S6 and S8 run 14512ms
+ ❯ |layout| test/districts/outline-towns.test.ts (4 tests | 2 failed) 74225ms
+   ❯ S6 on towns with land outside the last wall (4)
+     ✓ river CITY 11: under 0.05 ha of open land inside the wall; the wall over the water one edge at each gate; the stage's ground all in the outline 9555ms
+     × river CITY 20: under 0.05 ha of open land inside the wall; the wall over the water one edge at each gate; the stage's ground all in the outline 20924ms
+     ✓ river CITY 31: under 0.05 ha of open land inside the wall; the wall over the water nowhere; the stage's ground all in the outline 19574ms
+     × relief-60 CITY 13: under 0.05 ha of open land inside the wall; the wall over the water one edge at each gate; the stage's ground all in the outline 24171ms
+ ✓ |layout| test/pipeline/base/outline.test.ts (10 tests) 22ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/outline-towns.test.ts > S6 on towns with land outside the last wall > river CITY 20: under 0.05 ha of open land inside the wall; the wall over the water one edge at each gate; the stage's ground all in the outline
+ FAIL  |layout| test/districts/outline-towns.test.ts > S6 on towns with land outside the last wall > relief-60 CITY 13: under 0.05 ha of open land inside the wall; the wall over the water one edge at each gate; the stage's ground all in the outline
+AssertionError: gate:w0: expected [ …(2) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ test/districts/outline-towns.test.ts:66:28
+     64|       for (const g of over) {
+     65|         const mine = edges.get(g.id) ?? [];
+     66|         expect(mine, g.id).toHaveLength(1);
+       |                            ^
+     67|         expect(keys(mine[0])).toEqual(keys(verticesWith(plat, 'gate_en…
+     68|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |layout| test/enceinte/bend.test.ts > the base RIVER fixture at seed 2, 900 ha, 45 ha walled (Q40; the replay of M0-x-02 s2 finding (b)) > runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 and gate:w3, each one chord from shore to shore, and S6 and S8 run
+AssertionError: gate:w2: expected [ { h: 2990, level: 1, …(3) }, …(1) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ test/enceinte/bend.test.ts:364:24
+    362|       }
+    363|       const gated = edgesWith(plat, 'wall_gate', g);
+    364|       expect(gated, g).toHaveLength(1);
+       |                        ^
+    365|       expect([k2(gated[0].a), k2(gated[0].b)].sort(), g).toEqual([k2(e…
+    366|       expect(rings.some((w) => wetAlong(w, gated[0].a, gated[0].b)), g…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > the registered M0 stages run in §4.1's order through the façade with their declared op forms (here-bar) > flat: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form
+ FAIL  |layout| test/pipeline/base/run.test.ts > the registered M0 stages run in §4.1's order through the façade with their declared op forms (here-bar) > river: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/pipeline/base/run.test.ts:153:75
+    151|       expect(K).toBeGreaterThanOrEqual(3);
+    152|       expect(s5.some((b) => b.k === 2 && b.sub === 'S5b' && b.committe…
+    153|       expect(s5.some((b) => b.k === 1 && b.sub === 'S5c' && b.committe…
+       |                                                                           ^
+    154|       expect(Math.max(...s5.map((b) => b.k))).toBe(K);
+    155|       // Every batch in its sub-stage's declared form — S5a's excepted…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) > river at seed 5 with a second S1 site built on S4’s through way: the bridgehead features come in the order the bridges reach S6, and follow it reversed
+AssertionError: expected undefined to be 'bridge:8' // Object.is equality
+
+- Expected:
+"bridge:8"
+
++ Received:
+undefined
+
+ ❯ test/pipeline/base/run.test.ts:392:23
+    390|     const bridges = r.model.data.get('bridges') as Bridge[];
+    391|     const built = bridges.find((b) => b.state === 'built');
+    392|     expect(built?.id).toBe('bridge:8');
+       |                       ^
+    393|     if (built === undefined) return;
+    394|     // a second crossing site S1 laid, made built on the same through …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) > the CITY frame with a river from the south at seed 5 (S8 left out): S4 builds two bridges on bridgehead-class ways, and every deck end reaches S6 in S4’s order: one grows its ward, three are left out by name
+AssertionError: expected [ [ 'bridge:18', 'way:1', 'through' ] ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "bridge:18",
+-     "way:12",
+-     "primary",
+-   ],
+-   [
+-     "bridge:19",
+-     "way:4",
++     "way:1",
+      "through",
+    ],
+  ]
+
+ ❯ test/pipeline/base/run.test.ts:438:71
+    436|     const classes = new Map((r.model.data.get('ways') as Way[]).map((w…
+    437|     const built = bridges.filter((b) => b.state === 'built');
+    438|     expect(built.map((b) => [b.id, b.way, classes.get(b.way ?? '')])).…
+       |                                                                       ^
+    439|       ['bridge:18', 'way:12', 'primary'],
+    440|       ['bridge:19', 'way:4', 'through'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.5 *Grower*; C-0267, refining C-0264 (5)) > river at seed 11: S4 builds bridge:16 on a through way outside the last wall, both deck ends reach S6 as bridgeheads and stand among those left out; where one grows a ward, withholding S4’s bridges moves S6 and only S6
+AssertionError: expected [ [], [], [] ] to deeply equal [ [ 'bridge:19/end:0' ], [], [] ]
+
+- Expected
++ Received
+
+  [
+-   [
+-     "bridge:19/end:0",
+-   ],
++   [],
+    [],
+    [],
+  ]
+
+ ❯ test/pipeline/base/run.test.ts:504:49
+    502|     const [a, b] = [runOn(true, south, 5), runOn(false, south, 5)];
+    503|     const [s6a, s6b] = [a, b].map((x) => x.model.data.get('s6') as S6O…
+    504|     expect([heads(s6a), heads(s6b), left(s6b)]).toEqual([['bridge:19/e…
+       |                                                 ^
+    505|     expect(s6b.report.seeds).toBe(s6a.report.seeds);
+    506|     for (const s of ['S1', 'S3', 'S4', 'S5']) expect(b.model.stageRoot…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S3's commits take S1's water: a stage-1 trace across the river gates it (C-0087; C-0264 (3)) > river from the north at seed 1: the trace crosses the river and S3 commits its water gates on S1’s river body
+AssertionError: expected 0 to be greater than 0
+ ❯ test/pipeline/base/run.test.ts:570:38
+    568|     const commit = r.model.data.get('s3.commit') as S3Commit;
+    569|     const bodies = (r.model.data.get('water') as { bodies: { id: strin…
+    570|     expect(commit.waterGates.length).toBeGreaterThan(0);
+       |                                      ^
+    571|     for (const g of commit.waterGates) {
+    572|       expect(bodies).toContain(g.body);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  9 failed | 39 passed (48)
+   Start at  06:14:49
+   Duration  248.19s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/mut/M3h.c.json

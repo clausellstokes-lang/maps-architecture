@@ -1,0 +1,90 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s20/m2
+
+ ✓ |layout| test/districts/perimeter.test.ts (31 tests) 9103ms
+   ✓ the perimeter is the Minkowski sum on sharp reflex corners (C-0245 (1); the first check’s B-1) (6)
+     ✓ on generated notched stars and ribbon fingers, point by point: the land and every point within 50 m inside, none beyond it 6129ms
+   ✓ the sum check’s halving is bounded: a piece budget per ring edge, a typed refusal when it is spent (Q141 / N-s4-2; C-0471) (3)
+     ✓ the ridge ring lies in the overlay’s shell (its bottom sampled each metre); split every 50 m it passes; as one edge its halving spends the budget and the check does not pass it 574ms
+     ✓ settlementPerimeter refuses the ridge ring E_WORK_LIMIT on the overlay and on the buffer rung, the texts pinned verbatim; the split ring stands on the overlay 820ms
+     ✓ where both rungs refuse, the overlay’s code leads and the detail carries both: one unproven, the other no sum, either way round (N-s5c-5) 917ms
+ ❯ |layout| test/districts/ribbon.test.ts (21 tests | 1 failed) 351ms
+   ❯ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (8)
+     ✓ the boundary itself, its collinear vertices merged, clipped to the frame, with no overlay and no offset 253ms
+     × with no offset a boundary that is no simple ring gives the outline of its region or is refused, never itself (C-0458’s reading) 93ms
+     · the same boundary round no ribbon keeps the cell’s 50 m, whatever walls stand; `ribbon` false and an empty `loose` are nothing
+     · two loose rings, 1 ha and 0.4 ha: every face in them a district’s, a main road parting the first in two, a lane not the second
+     · a part under 1 000 m² beside the wall is the hinterland’s, by the grower’s own compartments; one above it is a district
+     · a small part inside the wall is no scrap of these: it stays the town’s
+     · a ribbon the river crosses gives its two banks to two districts
+     · two districts that meet across such a part alone are no neighbours in the quarters’ tree
+   ↓ LINE 2: the law counts the land inside the last wall (7)
+     · three strips: three districts beside N_d, N_d inside; the law, the band and every seed read off the 100 ha the wall holds
+     · a suburb of 30 ha or of 90 in faces of 1 ha takes none of the seeds and ends in districts of the band’s top and floor at most
+     · of two walls the last one is read; the land between them is counted
+     · a ribbon with no wall line given, and a last stage that is none, count every district and all the land
+     · a bridgehead outside the last wall seeds no ward across it and is named among the dropped, in the features’ order; one inside, or on the line, stands
+     · the wards’ limit is a third of the law’s number inside the wall, however much land lies outside
+     · a row of plots 20 m deep behind the wall’s strip stands as a district of its own
+   ↓ the districts beside N_d in the grower (4)
+     · the floor’s stop reads the districts inside alone: three strips more let none of them go
+     · small ones outside go together although the stop has come, never across the wall
+     · the count step counts none of them and moves none of them
+     · in a loose ring the two sides of a main road stay two; elsewhere they go together
+   ↓ the scraps outside the last wall (2)
+     · a face 331 m by 20 clear of the wall’s line is none, at that line it is one; inside the wall both are
+     · a face 331 m by 42 at the wall’s line, a lane inside over its whole length, is none and stands on its own; inside the wall the lane counts
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge > with no offset a boundary that is no simple ring gives the outline of its region or is refused, never itself (C-0458’s reading)
+AssertionError: expected [ [ +0, +0 ], [ -3000, +0 ], …(6) ] to deeply equal [ [ +0, +0 ], [ 9000, +0 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -2,10 +2,26 @@
+    [
+      0,
+      0,
+    ],
+    [
++     -3000,
++     0,
++   ],
++   [
++     -3000,
++     -3000,
++   ],
++   [
++     0,
++     -3000,
++   ],
++   [
++     0,
++     0,
++   ],
++   [
+      9000,
+      0,
+    ],
+    [
+      9000,
+
+ ❯ test/districts/ribbon.test.ts:89:23
+     87|     // outline, wherever the boundary begins, and of two equal ones th…
+     88|     const two = [sq[0], [-3000, 0], [-3000, -3000], [0, -3000], ...sq]…
+     89|     expect(ring(two)).toEqual(sq);
+       |                       ^
+     90|     expect(ring([...sq, ...two.slice(0, 4)])).toEqual(sq);
+     91|     const large = [sq[0], [-12_000, 0], [-12_000, -12_000], [0, -12_00…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 32 passed (52)
+   Start at  05:32:52
+   Duration  13.19s (tests 73%, transform 21%, import 6%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/mut/M3f.a.json

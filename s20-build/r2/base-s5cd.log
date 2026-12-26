@@ -1,0 +1,380 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/s20-base/plat
+
+ ❯ |layout| test/growth/s5cd/edge.test.ts (25 tests | 2 failed) 35849ms
+   ❯ the towns whose streets went out into the fields (Q345) (2)
+     × flat CITY, seed 86: no street of the last stage stands more than 5 m outside its edge and the last wall 17999ms
+     × flat CITY, seed 31: no street of the last stage stands more than 5 m outside its edge and the last wall 17414ms
+ ❯ |layout| test/growth/s5cd/capacity.test.ts (13 tests | 5 failed) 71172ms
+   ❯ the plain fixture takes no top-up (the stand-in demand, C-0016) (7)
+     × seed 1 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: every stage within 5 %, no top-up, a whole report 4030ms
+     × seed 2 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: every stage within 5 %, no top-up, a whole report 3167ms
+     × seed 1 {}: every stage within 5 %, no top-up, a whole report 20422ms
+     × the ramp reaches as far as the land grown so far: no built face of a walled stage is priced at 0, however small the first wall (Q293) 3194ms
+   ❯ the top-up (F-BUDGET-STAGE) (5)
+     × an unwalled stage short by > 5 % takes ONE top-up: its level set grows, S5c grows the rim, the remainder is reported 6988ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/capacity.test.ts > the plain fixture takes no top-up (the stand-in demand, C-0016) > seed 1 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: every stage within 5 %, no top-up, a whole report
+AssertionError: expected 688941591.2283895 to be close to 793979824.329613, received difference is 105038233.10122347, but expected 50
+ ❯ test/growth/s5cd/capacity.test.ts:59:35
+     57|         // The stand-in: the stage's quota at its measured built share…
+     58|         const q = g.site.land.stagesHa[d.k - 1] * 1e8;
+     59|         expect(d.check.demandCm2).toBeCloseTo((q * d.check.builtCm2) /…
+       |                                   ^
+     60|         // The stage's land is the land S5a gave it (its cells), withi…
+     61|         const gs = g.run.state.stages[d.k - 1];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |layout| test/growth/s5cd/capacity.test.ts > the plain fixture takes no top-up (the stand-in demand, C-0016) > seed 2 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: every stage within 5 %, no top-up, a whole report
+AssertionError: expected 720357724.9047571 to be close to 803248248.1594441, received difference is 82890523.25468695, but expected 50
+ ❯ test/growth/s5cd/capacity.test.ts:59:35
+     57|         // The stand-in: the stage's quota at its measured built share…
+     58|         const q = g.site.land.stagesHa[d.k - 1] * 1e8;
+     59|         expect(d.check.demandCm2).toBeCloseTo((q * d.check.builtCm2) /…
+       |                                   ^
+     60|         // The stage's land is the land S5a gave it (its cells), withi…
+     61|         const gs = g.run.state.stages[d.k - 1];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |layout| test/growth/s5cd/capacity.test.ts > the plain fixture takes no top-up (the stand-in demand, C-0016) > seed 1 {}: every stage within 5 %, no top-up, a whole report
+AssertionError: expected 9014158545.623436 to be close to 9777258791.419231, received difference is 763100245.7957954, but expected 50
+ ❯ test/growth/s5cd/capacity.test.ts:59:35
+     57|         // The stand-in: the stage's quota at its measured built share…
+     58|         const q = g.site.land.stagesHa[d.k - 1] * 1e8;
+     59|         expect(d.check.demandCm2).toBeCloseTo((q * d.check.builtCm2) /…
+       |                                   ^
+     60|         // The stage's land is the land S5a gave it (its cells), withi…
+     61|         const gs = g.run.state.stages[d.k - 1];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |layout| test/growth/s5cd/capacity.test.ts > the plain fixture takes no top-up (the stand-in demand, C-0016) > the ramp reaches as far as the land grown so far: no built face of a walled stage is priced at 0, however small the first wall (Q293)
+AssertionError: expected 0 to be greater than 0
+ ❯ test/growth/s5cd/capacity.test.ts:104:44
+    102|     const built = g.run.capacity[1].check.faces.filter((f) => f.builtC…
+    103|     expect(built.length).toBeGreaterThan(2);
+    104|     for (const f of built) expect(f.value).toBeGreaterThan(0);
+       |                                            ^
+    105|     expect(() => stageReach(state, 0)).toThrow(RangeError);
+    106|     expect(() => stageReach(state, 4)).toThrow(RangeError);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |layout| test/growth/s5cd/capacity.test.ts > the top-up (F-BUDGET-STAGE) > an unwalled stage short by > 5 % takes ONE top-up: its level set grows, S5c grows the rim, the remainder is reported
+AssertionError: expected 179159005.4079044 to be less than or equal to 10825317.547305483
+ ❯ test/growth/s5cd/capacity.test.ts:186:62
+    184|     const nb = d.boundary!;
+    185|     expect(nb.landCm2).toBeGreaterThan(oldB.landCm2);
+    186|     expect(Math.abs(nb.landCm2 - oldB.landCm2 - d.extraCm2)).toBeLessT…
+       |                                                              ^
+    187|     // The extra land: the shortfall at the stage's measured built sha…
+    188|     expect(d.extraCm2).toBeCloseTo((d.check.shortfallCm2 * d.check.lan…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > the towns whose streets went out into the fields (Q345) > flat CITY, seed 86: no street of the last stage stands more than 5 m outside its edge and the last wall
+AssertionError: expected [ [ 59043, 21909 ], …(32) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     59043,
++     21909,
++   ],
++   [
++     -116934,
++     38942,
++   ],
++   [
++     -103963,
++     38564,
++   ],
++   [
++     -27098,
++     -176856,
++   ],
++   [
++     -31834,
++     -175216,
++   ],
++   [
++     -48221,
++     -165789,
++   ],
++   [
++     -54360,
++     -160130,
++   ],
++   [
++     -72492,
++     -104998,
++   ],
++   [
++     -85998,
++     -106475,
++   ],
++   [
++     42584,
++     120997,
++   ],
++   [
++     63647,
++     130442,
++   ],
++   [
++     90663,
++     129807,
++   ],
++   [
++     63647,
++     130442,
++   ],
++   [
++     82833,
++     -163265,
++   ],
++   [
++     84026,
++     -160048,
++   ],
++   [
++     85986,
++     -134607,
++   ],
++   [
++     109880,
++     -178889,
++   ],
++   [
++     111033,
++     -164937,
++   ],
++   [
++     121164,
++     -146321,
++   ],
++   [
++     71436,
++     -33631,
++   ],
++   [
++     71176,
++     -19908,
++   ],
++   [
++     69348,
++     -6304,
++   ],
++   [
++     66434,
++     124278,
++   ],
++   [
++     62846,
++     125068,
++   ],
++   [
++     63866,
++     133990,
++   ],
++   [
++     60303,
++     134239,
++   ],
++   [
++     167390,
++     -13979,
++   ],
++   [
++     167144,
++     -10704,
++   ],
++   [
++     170141,
++     -10677,
++   ],
++   [
++     170267,
++     -7471,
++   ],
++   [
++     176046,
++     -11295,
++   ],
++   [
++     177436,
++     -8814,
++   ],
++   [
++     177605,
++     -8490,
++   ],
++ ]
+
+ ❯ test/growth/s5cd/edge.test.ts:273:143
+    271|     const grown = state.ways.filter((w) => w.growthStage === last.k &&…
+    272|     const pts = wayLines(state.kernel, grown, state.key).flatMap((l) =…
+    273|     expect(pts.filter((q) => !rings.some((r) => insideRing(r, q)) && s…
+       |                                                                                                                                               ^
+    274|     expect(grown.length).toBeGreaterThan(10);
+    275|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > the towns whose streets went out into the fields (Q345) > flat CITY, seed 31: no street of the last stage stands more than 5 m outside its edge and the last wall
+AssertionError: expected [ [ 83307, 45597 ], …(30) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     83307,
++     45597,
++   ],
++   [
++     -230501,
++     -76366,
++   ],
++   [
++     -232498,
++     -49563,
++   ],
++   [
++     -232498,
++     -49563,
++   ],
++   [
++     -238912,
++     -29559,
++   ],
++   [
++     68751,
++     149382,
++   ],
++   [
++     83987,
++     161820,
++   ],
++   [
++     83987,
++     161820,
++   ],
++   [
++     105531,
++     169540,
++   ],
++   [
++     -191506,
++     -36801,
++   ],
++   [
++     -212444,
++     -31226,
++   ],
++   [
++     -222243,
++     -25559,
++   ],
++   [
++     77560,
++     117317,
++   ],
++   [
++     51443,
++     125934,
++   ],
++   [
++     99738,
++     108512,
++   ],
++   [
++     77560,
++     117317,
++   ],
++   [
++     -210142,
++     -103401,
++   ],
++   [
++     -212004,
++     -93570,
++   ],
++   [
++     -212801,
++     -63237,
++   ],
++   [
++     -210389,
++     -51929,
++   ],
++   [
++     -131028,
++     -5119,
++   ],
++   [
++     -139210,
++     5270,
++   ],
++   [
++     -142597,
++     10120,
++   ],
++   [
++     -229078,
++     -50111,
++   ],
++   [
++     -228075,
++     -46356,
++   ],
++   [
++     -228039,
++     -46282,
++   ],
++   [
++     76030,
++     107454,
++   ],
++   [
++     75761,
++     107646,
++   ],
++   [
++     72921,
++     109308,
++   ],
++   [
++     87674,
++     170454,
++   ],
++   [
++     84225,
++     171391,
++   ],
++ ]
+
+ ❯ test/growth/s5cd/edge.test.ts:273:143
+    271|     const grown = state.ways.filter((w) => w.growthStage === last.k &&…
+    272|     const pts = wayLines(state.kernel, grown, state.key).flatMap((l) =…
+    273|     expect(pts.filter((q) => !rings.some((r) => insideRing(r, q)) && s…
+       |                                                                                                                                               ^
+    274|     expect(grown.length).toBeGreaterThan(10);
+    275|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  7 failed | 31 passed (38)
+   Start at  03:40:12
+   Duration  112.15s (tests 96%, transform 3%, import 1%)
+

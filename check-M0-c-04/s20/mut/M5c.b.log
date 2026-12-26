@@ -1,0 +1,52 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s20/m2
+
+ ✓ |layout| test/growth/s5ab/later-fork.test.ts (12 tests) 202800ms
+   ✓ the search from priced starts (`forkCourse`) (2)
+     ✓ finds the least of price and way over twelve directions, with ground beside a road three times as dear 332ms
+   ✓ a town with one main road (2)
+     ✓ that offers one vertex out in the open, nearest to two lattice nodes: the first of two roads leaves there, the second does not 1959ms
+     ✓ and one pick 90 degrees away: the road parts from it at 50 to 100 degrees, straight for the frame, and does not circle the wall 1446ms
+   ✓ the ground beside a road (1)
+     ✓ two roads of one stage from one road, to the north-east 12 degrees apart, do not run side by side: the second leaves farther on 3101ms
+   ✓ the price of the way along the standing road (2)
+     ✓ is a little under open ground's: a road to the east-north-east stays on it a while, one to the north leaves it first of all 2362ms
+     ✓ is read at the cheapest edge of its node, along which the road was laid: dear ground across it changes nothing 2427ms
+   ✓ the last roads of flat towns (3)
+     ✓ CITY 1 to 4: they part from standing roads, with one wall or two, 500 m or more from the frame where their own road has such a place, and none runs within 80 m outside the wall 38647ms
+     ✓ on a frame of 400 ha, 30 ha of the town outside the wall: roads part from others there too, nearer to the frame, and on 240 ha none does 21183ms
+     ✓ on even ground, CITY 1 to 8: each parts from its road by 50 to 100 degrees, 74 in the middle, and lies along its long steps' lines 71799ms
+   ✓ a later road that doubles back is laid again, its gate kept (2)
+     ✓ relief-3000 CITY 1, the second wall's first road: less of it near itself, the same last steps before the gate 12484ms
+     ✓ relief-3000 CITY 2, the last stage: a road that parts out in the open is laid again too, whole, and comes less near itself 47032ms
+ ❯ |layout| test/growth/s5ab/wall-foot-towns.test.ts (7 tests | 1 failed) 21729ms
+   ❯ the last roads and the foot of the last wall (7)
+     × relief-60 CITY 6 21719ms
+     · relief-60 CITY 16
+     · river CITY 6
+     · river CITY 21
+     · river CITY 28
+     · river CITY 39
+     · river CITY 43
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/wall-foot-towns.test.ts > the last roads and the foot of the last wall > relief-60 CITY 6
+AssertionError: way:76: expected 1998.2906120052498 to be greater than or equal to 6000
+ ❯ test/growth/s5ab/wall-foot-towns.test.ts:24:77
+     22|         for (const r of last.roads) {
+     23|           const away = stepped(r.points, false, 500).filter((p) => gat…
+     24|           expect(Math.min(...away.map((p) => ringDist(p, wall))), r.wa…
+       |                                                                             ^
+     25|         }
+     26|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (4)
+      Tests  1 failed | 12 passed (19)
+   Start at  05:29:02
+   Duration  229.17s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/mut/M5c.b.json

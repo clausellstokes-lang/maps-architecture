@@ -1,0 +1,96 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s20/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2050771681 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2050771681 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/far-bank.test.ts (12 tests | 3 failed | 7 skipped) 23367ms
+   ❯ the bridge's road among the first two that share the land outside (LINE 2) (5)
+     × drawn fourth of five it changes places with the second, and no other road moves 4551ms
+     × drawn last, where the last falls out for want of land, its gate does not stand bare: the exchange comes before 3178ms
+     × over a bridge of 310 m no road leads to land of the stage: none moves 5313ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank.test.ts > the bridge's road among the first two that share the land outside (LINE 2) > drawn fourth of five it changes places with the second, and no other road moves
+AssertionError: expected [ 1, 2, 3, +0, 4 ] to deeply equal [ 1, +0, 3, 2, 4 ]
+
+- Expected
++ Received
+
+  [
+    1,
+-   0,
+-   3,
+    2,
++   3,
++   0,
+    4,
+  ]
+
+ ❯ test/growth/s5ab/far-bank.test.ts:132:19
+    130|   it('drawn fourth of five it changes places with the second, and no o…
+    131|     const { order, weights, farHa } = shared(FOURTH);
+    132|     expect(order).toEqual([1, 0, 3, 2, 4]);
+       |                   ^
+    133|     // The weights go by the places: the town's fall between any two t…
+    134|     expect(weights[0]).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank.test.ts > the bridge's road among the first two that share the land outside (LINE 2) > drawn last, where the last falls out for want of land, its gate does not stand bare: the exchange comes before
+AssertionError: expected [ 1, 2, 3, 4, +0 ] to deeply equal [ 1, +0, 3, 4, 2 ]
+
+- Expected
++ Received
+
+  [
+    1,
+-   0,
++   2,
+    3,
+    4,
+-   2,
++   0,
+  ]
+
+ ❯ test/growth/s5ab/far-bank.test.ts:147:24
+    145|   it('drawn last, where the last falls out for want of land, its gate …
+    146|     const last = shared([0.05, 0.9, 0.8, 0.7, 0.1]);
+    147|     expect(last.order).toEqual([1, 0, 3, 4, 2]);
+       |                        ^
+    148|     expect(last.weights[4]).toBe(0);
+    149|     expect(last.weights[1]).toBeGreaterThan(0.4);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank.test.ts > the bridge's road among the first two that share the land outside (LINE 2) > over a bridge of 310 m no road leads to land of the stage: none moves
+AssertionError: expected [ 1, 2, 3, +0, 4 ] to deeply equal [ 1, +0, 3, 2, 4 ]
+
+- Expected
++ Received
+
+  [
+    1,
+-   0,
+-   3,
+    2,
++   3,
++   0,
+    4,
+  ]
+
+ ❯ test/growth/s5ab/far-bank.test.ts:155:49
+    153|   it('over a bridge of 310 m no road leads to land of the stage: none …
+    154|     expect(shared(FOURTH, { w: 31_000 })).toMatchObject({ order: [1, 2…
+    155|     expect(shared(FOURTH, { w: 29_000 }).order).toEqual([1, 0, 3, 2, 4…
+       |                                                 ^
+    156|   });
+    157|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed | 7 skipped (12)
+   Start at  02:12:53
+   Duration  27.60s (tests 85%, transform 12%, import 3%)
+

@@ -1,0 +1,351 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s20/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 305810033 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=305810033 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/pipeline/base/outline.test.ts (10 tests | 9 failed) 31ms
+   ❯ all the land inside the last wall belongs to the town (5)
+     × an edge that runs 20 m inside the wall over 200 m: the 0.4 ha are in the outline, and the rest of it is as it was 12ms
+     × an edge that crosses the wall four times gives one ring, whichever way the wall is written 4ms
+     × a pocket the edge and the wall close off between them is the town's 1ms
+     × with no ring the refusal says so by name, and an overlay's own is handed on 3ms
+   ❯ the wall over the water is one edge from bank to bank (5)
+     × an edge that crosses a water gate's chord once: the water it holds beyond is the river's, and the outline comes along the bank to the gate 1ms
+     × twice: nothing beyond the chord is left, and no vertex on it 1ms
+     × by a vertex of its own on the chord, or along it for a while: the same 1ms
+     × one that touches the chord alone does not cross it: what it holds beyond stays, and its vertex there goes 2ms
+     × ground of the stage that hangs on the town by that water alone stays with it 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > all the land inside the last wall belongs to the town > an edge that runs 20 m inside the wall over 200 m: the 0.4 ha are in the outline, and the rest of it is as it was
+AssertionError: expected [ [ -20000, -20000 ], …(7) ] to deeply equal [ [ -20000, -20000 ], …(7) ]
+
+- Expected
++ Received
+
+@@ -10,15 +10,15 @@
+    [
+      120000,
+      40000,
+    ],
+    [
+-     100000,
++     98000,
+      40000,
+    ],
+    [
+-     100000,
++     98000,
+      60000,
+    ],
+    [
+      120000,
+      60000,
+
+ ❯ test/pipeline/base/outline.test.ts:43:24
+     41|     const edge = ring([-20_000, -20_000], [120_000, -20_000], [120_000…
+     42|     const got = outline(edge, DRY);
+     43|     expect(plain(got)).toEqual([[-20_000, -20_000], [120_000, -20_000]…
+       |                        ^
+     44|     expect(area(got) - area(edge)).toBe(2_000 * 20_000);
+     45|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > all the land inside the last wall belongs to the town > an edge that crosses the wall four times gives one ring, whichever way the wall is written
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/pipeline/base/outline.test.ts:60:130
+     58|     const edge = ring([500, 500], [60_000, 500], [130_000, -10_000], […
+     59|     const got = outline(edge, DRY);
+     60|     for (const p of [...WALL, ...edge]) expect(insideRing(got, P(p.x +…
+       |                                                                                                                                  ^
+     61|     expect(got.every((p) => WALL.some((q) => q.x === p.x && q.y === p.…
+     62|     expect(plain(outline(edge, { ...DRY, wall: [...WALL].reverse() }))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > all the land inside the last wall belongs to the town > a pocket the edge and the wall close off between them is the town's
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/pipeline/base/outline.test.ts:73:49
+     71|     expect(edge.length).toBe(simple.length + 1);
+     72|     const got = outline(simple, DRY);
+     73|     expect(insideRing(got, P(110_000, 50_000))).toBe(true);
+       |                                                 ^
+     74|     expect(plain(got)).toEqual([[0, 0], [M, 0], [M, 1_000], [130_000, …
+     75|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > all the land inside the last wall belongs to the town > with no ring the refusal says so by name, and an overlay's own is handed on
+AssertionError: expected { ok: true, value: [ …(4) ], …(1) } to match object { Object (ok, code, ...) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "E_INVARIANT",
+-   "detail": "the town's outline: the last stage's edge and the last wall have no ring together",
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ test/pipeline/base/outline.test.ts:80:42
+     78|     const edge = ring([500, 500], [90_000, 500], [90_000, 90_000], [50…
+     79|     const none = { geom: { booleans: (op: string) => ({ ok: true, valu…
+     80|     expect(townOutline(edge, DRY, none)).toMatchObject({ ok: false, co…
+       |                                          ^
+     81|     const refusing = { geom: { booleans: (op: string) => (op === 'unio…
+     82|     expect(townOutline(edge, DRY, refusing)).toMatchObject({ ok: false…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > the wall over the water is one edge from bank to bank > an edge that crosses a water gate's chord once: the water it holds beyond is the river's, and the outline comes along the bank to the gate
+AssertionError: expected [ [ +0, +0 ], [ 100000, +0 ], …(4) ] to deeply equal [ [ +0, +0 ], [ 100000, +0 ], …(4) ]
+
+- Expected
++ Received
+
+@@ -10,17 +10,17 @@
+    [
+      100000,
+      130000,
+    ],
+    [
+-     50000,
++     45000,
+      130000,
+    ],
+    [
+-     50000,
+-     100000,
++     46000,
++     90000,
+    ],
+    [
+      0,
+-     100000,
++     90000,
+    ],
+  ]
+
+ ❯ test/pipeline/base/outline.test.ts:91:24
+     89|     const edge = ring([0, 0], [M, 0], [M, 130_000], [45_000, 130_000],…
+     90|     const got = outline(edge, WET);
+     91|     expect(plain(got)).toEqual([[0, 0], [M, 0], [M, 130_000], [EAST, 1…
+       |                        ^
+     92|     expect(between(got)).toEqual([]);
+     93|     expect(got.some((p) => p.x === EAST && p.y === M)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > the wall over the water is one edge from bank to bank > twice: nothing beyond the chord is left, and no vertex on it
+AssertionError: expected [ [ +0, +0 ], [ 100000, +0 ], …(6) ] to deeply equal [ [ +0, +0 ], [ 100000, +0 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -7,12 +7,28 @@
+      100000,
+      0,
+    ],
+    [
+      100000,
+-     100000,
++     99000,
++   ],
++   [
++     47000,
++     99000,
++   ],
++   [
++     47100,
++     110000,
++   ],
++   [
++     43000,
++     110300,
+    ],
+    [
++     43000,
++     99000,
++   ],
++   [
+      0,
+-     100000,
++     99000,
+    ],
+  ]
+
+ ❯ test/pipeline/base/outline.test.ts:98:39
+     96|   it('twice: nothing beyond the chord is left, and no vertex on it', (…
+     97|     const edge = ring([0, 0], [M, 0], [M, 99_000], [47_000, 99_000], […
+     98|     expect(plain(outline(edge, WET))).toEqual(plain(WALL));
+       |                                       ^
+     99|     expect(between(outline(edge, WET))).toEqual([]);
+    100|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > the wall over the water is one edge from bank to bank > by a vertex of its own on the chord, or along it for a while: the same
+AssertionError: expected [ [ +0, +0 ], [ 100000, +0 ], …(4) ] to deeply equal [ [ +0, +0 ], [ 100000, +0 ], …(4) ]
+
+- Expected
++ Received
+
+@@ -10,17 +10,17 @@
+    [
+      100000,
+      130000,
+    ],
+    [
+-     50000,
++     45000,
+      130000,
+    ],
+    [
+-     50000,
+-     100000,
++     46000,
++     90000,
+    ],
+    [
+      0,
+-     100000,
++     90000,
+    ],
+  ]
+
+ ❯ test/pipeline/base/outline.test.ts:105:71
+    103|     const at = ring([0, 0], [M, 0], [M, 130_000], [45_000, 130_000], […
+    104|     const along = ring([0, 0], [M, 0], [M, 130_000], [44_000, 130_000]…
+    105|     for (const edge of [at, along]) expect(plain(outline(edge, WET))).…
+       |                                                                       ^
+    106|   });
+    107|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > the wall over the water is one edge from bank to bank > one that touches the chord alone does not cross it: what it holds beyond stays, and its vertex there goes
+AssertionError: expected [ [ 500, 500 ], [ 99500, 500 ], …(2) ] to deeply equal [ [ +0, +0 ], [ 100000, +0 ], …(2) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     0,
+-     0,
++     500,
++     500,
+    ],
+    [
+-     100000,
+-     0,
++     99500,
++     500,
+    ],
+    [
+-     100000,
+-     100000,
++     99500,
++     99500,
+    ],
+    [
+-     0,
+-     100000,
++     500,
++     99500,
+    ],
+  ]
+
+ ❯ test/pipeline/base/outline.test.ts:111:41
+    109|     // From inside: the edge a few metres within the wall, one corner …
+    110|     const inside = ring([500, 500], [99_500, 500], [99_500, 99_500], […
+    111|     expect(plain(outline(inside, WET))).toEqual(plain(WALL));
+       |                                         ^
+    112|     expect(between(outline(inside, WET))).toEqual([]);
+    113|     // From outside: the suburb north of the wall over both banks come…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > the wall over the water is one edge from bank to bank > ground of the stage that hangs on the town by that water alone stays with it
+AssertionError: expected [ [ +0, +0 ], [ 100000, +0 ], …(8) ] to deeply equal [ [ +0, +0 ], [ 100000, +0 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -7,12 +7,36 @@
+      100000,
+      0,
+    ],
+    [
+      100000,
+-     100000,
++     90000,
++   ],
++   [
++     47000,
++     90000,
++   ],
++   [
++     47000,
++     105000,
++   ],
++   [
++     90000,
++     105000,
++   ],
++   [
++     90000,
++     140000,
+    ],
+    [
++     44000,
++     140000,
++   ],
++   [
++     44000,
++     90000,
++   ],
++   [
+      0,
+-     100000,
++     90000,
+    ],
+  ]
+
+ ❯ test/pipeline/base/outline.test.ts:133:72
+    131|     expect(between(got)).toEqual([]);
+    132|     // With no such ground there the water goes, and what hangs on it.
+    133|     expect(plain(outline(edge, { ...WET, dry: [P(10_000, 10_000)] })))…
+       |                                                                        ^
+    134|   });
+    135| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 1 passed (10)
+   Start at  02:08:56
+   Duration  4.31s (transform 78%, import 20%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 3.12s · 78% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

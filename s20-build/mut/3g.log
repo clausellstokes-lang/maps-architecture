@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s20/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1127785361 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1127785361 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/pipeline/base/outline.test.ts (10 tests | 1 failed) 50ms
+   ❯ the wall over the water is one edge from bank to bank (5)
+     × ground of the stage that hangs on the town by that water alone stays with it 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > the wall over the water is one edge from bank to bank > ground of the stage that hangs on the town by that water alone stays with it
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/pipeline/base/outline.test.ts:130:35
+    128|     const node = P(70_000, 120_000);
+    129|     const got = outline(edge, { ...WET, dry: [node, P(10_000, 10_000)]…
+    130|     expect(insideRing(got, node)).toBe(true);
+       |                                   ^
+    131|     expect(between(got)).toEqual([]);
+    132|     // With no such ground there the water goes, and what hangs on it.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  02:09:24
+   Duration  8.30s (transform 87%, import 12%, tests 1%, setup 1%)
+
+  Transform  |layout| transforming modules took 6.95s · 87% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

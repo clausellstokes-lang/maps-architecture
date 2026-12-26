@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s20/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 14808501 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=14808501 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/wall-foot.test.ts (4 tests | 1 failed) 5868ms
+   ❯ a town with two main roads by hand (2)
+     × with the frame at its bearing shut off, the fork goes to the nearest node of the frame it comes to that stands beside no road 1614ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/wall-foot.test.ts > a town with two main roads by hand > with the frame at its bearing shut off, the fork goes to the nearest node of the frame it comes to that stands beside no road
+AssertionError: expected 2691 to be greater than or equal to 5000
+ ❯ test/growth/s5ab/wall-foot.test.ts:89:25
+     87|     // Three steps of the lattice off that road, and no more than the …
+     88|     expect(end.x).toBe(-150_000);
+     89|     expect(toLine(end)).toBeGreaterThanOrEqual(2 * spacingCm);
+       |                         ^
+     90|     expect(toLine(end)).toBeLessThanOrEqual(6 * spacingCm);
+     91|     // Nearer ones there are, beside the road.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  02:10:19
+   Duration  10.40s (tests 58%, transform 32%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.25s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

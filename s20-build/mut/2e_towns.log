@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s20/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1027776027 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1027776027 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/far-bank-towns.test.ts (6 tests | 1 failed | 5 skipped) 25391ms
+   ❯ the bridge's road among the first two (1)
+     × river CITY 31: drawn fourth, it stands second, and the far bank has 20 ha and more; by the drawn order, under 10 25389ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank-towns.test.ts > the bridge's road among the first two > river CITY 31: drawn fourth, it stands second, and the far bank has 20 ha and more; by the drawn order, under 10
+AssertionError: expected [ 1, 2, 3, +0, 4, 5, 6 ] to deeply equal [ 1, +0, 3, 2, 4, 5, 6 ]
+
+- Expected
++ Received
+
+  [
+    1,
+-   0,
+-   3,
+    2,
++   3,
++   0,
+    4,
+    5,
+    6,
+  ]
+
+ ❯ test/growth/s5ab/far-bank-towns.test.ts:57:19
+     55|     const drawnOrder = roadOrder([...order].sort((x, y) => x - y), g.o…
+     56|     expect(drawnOrder.indexOf(0)).toBe(3);
+     57|     expect(order).toEqual([drawnOrder[0], drawnOrder[3], drawnOrder[2]…
+       |                   ^
+     58|     const far = (selected: Uint8Array): number => haOf(g, selected, (i…
+     59|     expect(far(b.set.selected)).toBeGreaterThan(20);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  02:20:55
+   Duration  29.04s (tests 88%, transform 9%, import 2%)
+

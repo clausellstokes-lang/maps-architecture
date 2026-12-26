@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s20/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -518102404 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-518102404 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/wall-foot.test.ts (4 tests | 1 failed) 7961ms
+   ❯ a town with two main roads by hand (2)
+     × with the frame at its bearing shut off, the fork goes to the nearest node of the frame it comes to that stands beside no road 2141ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/wall-foot.test.ts > a town with two main roads by hand > with the frame at its bearing shut off, the fork goes to the nearest node of the frame it comes to that stands beside no road
+AssertionError: expected 41250 to be -150000 // Object.is equality
+
+- Expected
++ Received
+
+- -150000
++ 41250
+
+ ❯ test/growth/s5ab/wall-foot.test.ts:88:19
+     86|     const toLine = (p: { x: number; y: number }): number => Math.min(.…
+     87|     // Three steps of the lattice off that road, and no more than the …
+     88|     expect(end.x).toBe(-150_000);
+       |                   ^
+     89|     expect(toLine(end)).toBeGreaterThanOrEqual(2 * spacingCm);
+     90|     expect(toLine(end)).toBeLessThanOrEqual(6 * spacingCm);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  02:10:03
+   Duration  15.23s (tests 54%, transform 36%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 5.35s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

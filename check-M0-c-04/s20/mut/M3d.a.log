@@ -1,0 +1,65 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s20/m0
+
+ ❯ |layout| test/pipeline/base/outline.test.ts (10 tests | 1 failed) 32ms
+   ✓ all the land inside the last wall belongs to the town (5)
+     ✓ an edge 20 m within the wall for 200 m: the 0.4 ha are in the outline, all else is as it was 5ms
+     ✓ an edge outside the wall everywhere, or on its line, is the outline itself, vertex for vertex, those of a straight run too 1ms
+     ✓ an edge that crosses the wall four times gives one ring, whichever way the wall is written 3ms
+     ✓ a pocket the edge and the wall close off between them is the town's 2ms
+     ✓ with no ring the refusal says so by name, and an overlay's own is handed on 1ms
+   ❯ the wall over the water is one edge from bank to bank (5)
+     × an edge that crosses a water gate's chord once: the water it holds beyond is the river's, and the outline comes along the bank to the gate 13ms
+     · twice: nothing beyond the chord is left, and no vertex on it
+     · by a vertex of its own on the chord, or along it for a while: the same
+     · one that touches the chord alone does not cross it: what it holds beyond stays, and its vertex there goes
+     · ground of the stage that hangs on the town by that water alone stays with it
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > the wall over the water is one edge from bank to bank > an edge that crosses a water gate's chord once: the water it holds beyond is the river's, and the outline comes along the bank to the gate
+AssertionError: expected [ [ +0, +0 ], [ 100000, +0 ], …(3) ] to deeply equal [ [ +0, +0 ], [ 100000, +0 ], …(4) ]
+
+- Expected
++ Received
+
+@@ -10,16 +10,12 @@
+    [
+      100000,
+      130000,
+    ],
+    [
+-     50000,
++     45000,
+      130000,
+-   ],
+-   [
+-     50000,
+-     100000,
+    ],
+    [
+      0,
+      100000,
+    ],
+
+ ❯ test/pipeline/base/outline.test.ts:91:24
+     89|     const edge = ring([0, 0], [M, 0], [M, 130_000], [45_000, 130_000],…
+     90|     const got = outline(edge, WET);
+     91|     expect(plain(got)).toEqual([[0, 0], [M, 0], [M, 130_000], [EAST, 1…
+       |                        ^
+     92|     expect(between(got)).toEqual([]);
+     93|     expect(got.some((p) => p.x === EAST && p.y === M)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (10)
+   Start at  05:31:12
+   Duration  2.84s (transform 82%, import 15%, tests 1%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.22s · 82% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/mut/M3d.a.json

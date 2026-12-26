@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/districts/outline-towns.test.ts (4 tests) 89346ms
+   ✓ S6 on towns with land outside the last wall (4)
+     ✓ river CITY 11: under 0.05 ha of open land inside the wall; the wall over the water one edge at each gate; the stage's ground all in the outline 12784ms
+     ✓ river CITY 20: under 0.05 ha of open land inside the wall; the wall over the water one edge at each gate; the stage's ground all in the outline 25655ms
+     ✓ river CITY 31: under 0.05 ha of open land inside the wall; the wall over the water nowhere; the stage's ground all in the outline 22890ms
+     ✓ relief-60 CITY 13: under 0.05 ha of open land inside the wall; the wall over the water one edge at each gate; the stage's ground all in the outline 28012ms
+ ✓ |layout| test/districts/perimeter.test.ts (31 tests) 10469ms
+   ✓ the perimeter is the Minkowski sum on sharp reflex corners (C-0245 (1); the first check’s B-1) (6)
+     ✓ on generated notched stars and ribbon fingers, point by point: the land and every point within 50 m inside, none beyond it 6657ms
+   ✓ the sum check’s halving is bounded: a piece budget per ring edge, a typed refusal when it is spent (Q141 / N-s4-2; C-0471) (3)
+     ✓ the ridge ring lies in the overlay’s shell (its bottom sampled each metre); split every 50 m it passes; as one edge its halving spends the budget and the check does not pass it 697ms
+     ✓ settlementPerimeter refuses the ridge ring E_WORK_LIMIT on the overlay and on the buffer rung, the texts pinned verbatim; the split ring stands on the overlay 1095ms
+     ✓ where both rungs refuse, the overlay’s code leads and the detail carries both: one unproven, the other no sum, either way round (N-s5c-5) 1173ms
+ ✓ |layout| test/districts/ribbon.test.ts (21 tests) 2673ms
+   ✓ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (8)
+     ✓ the same boundary round no ribbon keeps the cell’s 50 m, whatever walls stand; `ribbon` false and an empty `loose` are nothing 360ms
+   ✓ LINE 2: the law counts the land inside the last wall (7)
+     ✓ a suburb of 30 ha or of 90 in faces of 1 ha takes none of the seeds and ends in districts of the band’s top and floor at most 333ms
+ ✓ |layout| test/districts/q133.test.ts (8 tests) 110280ms
+   ✓ Q133 and Q122’s S6 class: the captured perimeter inputs stand on their rungs (C-0458) (7)
+     ✓ B1 (integrated 195, relief-60 172): the overlay’s correct ring now passes the sum check — the overlay rung 402ms
+     ✓ A on the site spike (relief-60 183 in both configurations, relief-3000 77): the refused overlay is made in one exact pass — the overlay rung 303ms
+     ✓ the remaining captured inputs of the long run stand on the rung the fixture names 537ms
+   ✓ Q133: the long run’s eight seeds derive through S6 and commit (the base pipeline, S8 dropped) (1)
+     ✓ seeds 73 195 243 253 310 476 751 999: no bug, S6's districts hold every coarse face inside a simple perimeter; which is the last stage's own edge with the land inside the last wall 108787ms
+ ✓ |layout| test/districts/ribbon-towns.test.ts (4 tests) 37015ms
+   ✓ flat CITY with the rings a seed draws, S1 to S6 (3)
+     ✓ seed 1: the last stage’s districts hold its land, less what of the strips lies on it, and no more 15826ms
+     ✓ seeds 1 and 3: the law’s number of districts inside the last wall, give or take one; those outside named apart; none on two sides 18738ms
+   ✓ a ribbon S5d’s top-up grew (1)
+     ✓ is still the perimeter, with the land inside the last wall: the boundary made anew keeps its mark, and S6 is told 2426ms
+ ✓ |layout| test/districts/loose-check.test.ts (1 test) 10404ms
+   ✓ land in a loose ring that S6 left unclaimed is counted like land under the boundary (1)
+     ✓ no ring, a ring off the map, a ring round the whole frame: 0, 0, every face of the open ground 10402ms
+
+ Test Files  6 passed (6)
+      Tests  69 passed (69)
+   Start at  04:13:27
+   Duration  267.52s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/near/chunk-000.json

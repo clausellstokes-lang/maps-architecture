@@ -1,0 +1,129 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/pipeline/base/run.test.ts (20 tests | 6 failed) 159508ms
+   ❯ the registered M0 stages run in §4.1's order through the façade with their declared op forms (here-bar) (2)
+     × flat: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form 12029ms
+     × river: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form 11362ms
+   ❯ S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) (2)
+     × river at seed 5 with a second S1 site built on S4’s through way: the bridgehead features come in the order the bridges reach S6, and follow it reversed 10137ms
+     × the CITY frame with a river from the south at seed 5 (S8 left out): S4 builds two bridges on bridgehead-class ways, and every deck end reaches S6 in S4’s order: one grows its ward, three are left out by name 11846ms
+   ❯ S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.5 *Grower*; C-0267, refining C-0264 (5)) (1)
+     × river at seed 11: S4 builds bridge:16 on a through way outside the last wall, both deck ends reach S6 as bridgeheads and stand among those left out; where one grows a ward, withholding S4’s bridges moves S6 and only S6 32105ms
+   ❯ S3's commits take S1's water: a stage-1 trace across the river gates it (C-0087; C-0264 (3)) (1)
+     × river from the north at seed 1: the trace crosses the river and S3 commits its water gates on S1’s river body 12563ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > the registered M0 stages run in §4.1's order through the façade with their declared op forms (here-bar) > flat: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form
+ FAIL  |layout| test/pipeline/base/run.test.ts > the registered M0 stages run in §4.1's order through the façade with their declared op forms (here-bar) > river: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/pipeline/base/run.test.ts:153:75
+    151|       expect(K).toBeGreaterThanOrEqual(3);
+    152|       expect(s5.some((b) => b.k === 2 && b.sub === 'S5b' && b.committe…
+    153|       expect(s5.some((b) => b.k === 1 && b.sub === 'S5c' && b.committe…
+       |                                                                           ^
+    154|       expect(Math.max(...s5.map((b) => b.k))).toBe(K);
+    155|       // Every batch in its sub-stage's declared form — S5a's excepted…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) > river at seed 5 with a second S1 site built on S4’s through way: the bridgehead features come in the order the bridges reach S6, and follow it reversed
+AssertionError: expected undefined to be 'bridge:8' // Object.is equality
+
+- Expected:
+"bridge:8"
+
++ Received:
+undefined
+
+ ❯ test/pipeline/base/run.test.ts:392:23
+    390|     const bridges = r.model.data.get('bridges') as Bridge[];
+    391|     const built = bridges.find((b) => b.state === 'built');
+    392|     expect(built?.id).toBe('bridge:8');
+       |                       ^
+    393|     if (built === undefined) return;
+    394|     // a second crossing site S1 laid, made built on the same through …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) > the CITY frame with a river from the south at seed 5 (S8 left out): S4 builds two bridges on bridgehead-class ways, and every deck end reaches S6 in S4’s order: one grows its ward, three are left out by name
+AssertionError: expected [ [ 'bridge:18', 'way:1', 'through' ] ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "bridge:18",
+-     "way:12",
+-     "primary",
+-   ],
+-   [
+-     "bridge:19",
+-     "way:4",
++     "way:1",
+      "through",
+    ],
+  ]
+
+ ❯ test/pipeline/base/run.test.ts:438:71
+    436|     const classes = new Map((r.model.data.get('ways') as Way[]).map((w…
+    437|     const built = bridges.filter((b) => b.state === 'built');
+    438|     expect(built.map((b) => [b.id, b.way, classes.get(b.way ?? '')])).…
+       |                                                                       ^
+    439|       ['bridge:18', 'way:12', 'primary'],
+    440|       ['bridge:19', 'way:4', 'through'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.5 *Grower*; C-0267, refining C-0264 (5)) > river at seed 11: S4 builds bridge:16 on a through way outside the last wall, both deck ends reach S6 as bridgeheads and stand among those left out; where one grows a ward, withholding S4’s bridges moves S6 and only S6
+AssertionError: expected [ [], [], [] ] to deeply equal [ [ 'bridge:19/end:0' ], [], [] ]
+
+- Expected
++ Received
+
+  [
+-   [
+-     "bridge:19/end:0",
+-   ],
++   [],
+    [],
+    [],
+  ]
+
+ ❯ test/pipeline/base/run.test.ts:504:49
+    502|     const [a, b] = [runOn(true, south, 5), runOn(false, south, 5)];
+    503|     const [s6a, s6b] = [a, b].map((x) => x.model.data.get('s6') as S6O…
+    504|     expect([heads(s6a), heads(s6b), left(s6b)]).toEqual([['bridge:19/e…
+       |                                                 ^
+    505|     expect(s6b.report.seeds).toBe(s6a.report.seeds);
+    506|     for (const s of ['S1', 'S3', 'S4', 'S5']) expect(b.model.stageRoot…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S3's commits take S1's water: a stage-1 trace across the river gates it (C-0087; C-0264 (3)) > river from the north at seed 1: the trace crosses the river and S3 commits its water gates on S1’s river body
+AssertionError: expected 0 to be greater than 0
+ ❯ test/pipeline/base/run.test.ts:570:38
+    568|     const commit = r.model.data.get('s3.commit') as S3Commit;
+    569|     const bodies = (r.model.data.get('water') as { bodies: { id: strin…
+    570|     expect(commit.waterGates.length).toBeGreaterThan(0);
+       |                                      ^
+    571|     for (const g of commit.waterGates) {
+    572|       expect(bodies).toContain(g.body);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 14 passed (20)
+   Start at  03:43:34
+   Duration  163.64s (tests 98%, transform 2%)
+

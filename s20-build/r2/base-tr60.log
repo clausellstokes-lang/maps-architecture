@@ -1,0 +1,60 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/s20-base/plat
+
+ ❯ |layout| test/growth/s5ab/towns-relief-60.test.ts (11 tests | 3 failed) 345209ms
+   ❯ relief-60 CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     × relief-60 6 46351ms
+     × relief-60 10 16964ms
+     × together: rows on most, five or more clusters a town, 0.05 to 0.12 of the land outside at the middle 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-relief-60.test.ts > relief-60 CITY 1 to 10, their walls drawn, S1 to S6 > relief-60 6
+AssertionError: expected 15.161186274324109 to be less than 3
+ ❯ test/growth/s5ab/towns-case.ts:60:100
+     58|         expect(lanes.length).toBe(laid.length);
+     59|         // Each runs at the edge of the wall's clear ground, 15 m from…
+     60|         for (const l of lanes) expect(Math.abs(ringDist(l.line[l.line.…
+       |                                                                                                    ^
+     61|         for (const l of lanes) for (const p of stepped(l.line, false, …
+     62|         const rowLand = laid.reduce((s, r) => s + r.landCm2, 0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-relief-60.test.ts > relief-60 CITY 1 to 10, their walls drawn, S1 to S6 > relief-60 10
+AssertionError: expected 4.83302466043142 to be less than 3
+ ❯ test/growth/s5ab/towns-case.ts:60:100
+     58|         expect(lanes.length).toBe(laid.length);
+     59|         // Each runs at the edge of the wall's clear ground, 15 m from…
+     60|         for (const l of lanes) expect(Math.abs(ringDist(l.line[l.line.…
+       |                                                                                                    ^
+     61|         for (const l of lanes) for (const p of stepped(l.line, false, …
+     62|         const rowLand = laid.reduce((s, r) => s + r.landCm2, 0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-relief-60.test.ts > relief-60 CITY 1 to 10, their walls drawn, S1 to S6 > together: rows on most, five or more clusters a town, 0.05 to 0.12 of the land outside at the middle
+AssertionError: expected 8 to be 10 // Object.is equality
+
+- Expected
++ Received
+
+- 10
++ 8
+
+ ❯ test/growth/s5ab/towns-case.ts:118:27
+    116|
+    117|     it('together: rows on most, five or more clusters a town, 0.05 to …
+    118|       expect(part.length).toBe(10);
+       |                           ^
+    119|       expect(rows).toBeGreaterThanOrEqual(15);
+    120|       expect(clusters).toBeGreaterThanOrEqual(50);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 8 passed (11)
+   Start at  03:42:32
+   Duration  348.77s (tests 99%, transform 1%)
+

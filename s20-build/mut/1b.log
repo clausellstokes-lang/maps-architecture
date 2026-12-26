@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s20/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2094340156 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2094340156 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/far-bank.test.ts (12 tests | 1 failed | 11 skipped) 15387ms
+   ❯ the land outside is read on the stage's own lattice (LINE 1) (5)
+     × a row on every stretch of the wall: none takes ground of the quay, where the whole lattice would give it some 15385ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank.test.ts > the land outside is read on the stage's own lattice (LINE 1) > a row on every stretch of the wall: none takes ground of the quay, where the whole lattice would give it some
+AssertionError: expected [ 14118, 14237, 14357 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   14118,
++   14237,
++   14357,
++ ]
+
+ ❯ test/growth/s5ab/far-bank.test.ts:94:100
+     92|       const quay = quayOf(g, 2);
+     93|       expect(s.outside?.rows.rows.length).toBeGreaterThan(1);
+     94|       expect(quay.filter((i) => s.boundary.set.selected[i] === 1 || s.…
+       |                                                                                                    ^
+     95|       const [input] = asked.splice(0);
+     96|       const { wallRows } = REAL;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+   Start at  02:14:06
+   Duration  20.12s (tests 77%, transform 19%, import 4%)
+

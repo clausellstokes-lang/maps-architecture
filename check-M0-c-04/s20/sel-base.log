@@ -1,0 +1,75 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s20/base
+
+ ❯ |layout| test/siting/selection.test.ts (13 tests | 2 failed | 11 skipped) 13121ms
+   ↓ levelSet answers as on a fresh field, whatever it was asked before (11)
+     ↓ with pins A, then B, then A
+     ↓ with another threshold between
+     ↓ with other rings kept clear between: none, one on the edge of the selection, another there, both; and a ring added to the list handed in
+     ↓ with a second field between, on the same lattice object, at the same threshold, with other costs
+     ↓ with a rounding at the same threshold between, and none between two roundings: neither hands out the other
+     ↓ with another reach, other nodes held (by the array handed in) and a later stage between
+     ↓ with an unwalled stage's reach over water between, on a town with a river
+     ↓ beside the rounding the reach over water changes nothing, on a town where the two rules differ
+     ↓ an empty selection, asked twice
+     ↓ two calls that differ in pins alone take the selection once
+     ↓ after S3 to S5 of the small fixture every stage holds the level set a fresh field gives
+   ❯ no source of the package writes what a kept selection stands on (2)
+     × no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 7138ms
+     × it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value 5981ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "growth/mainRoads.ts: source.T[u] = 0",
++ ]
+
+ ❯ test/siting/selection.test.ts:218:22
+    216|   it('no write to a field\'s T, a lattice\'s points, adjacency, water …
+    217|     const r = readKeptArrays();
+    218|     expect(r.writes).toEqual([]);
+       |                      ^
+    219|     expect(r.moved).toEqual([]);
+    220|     // The reading reached the arrays under their other names too.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value
+AssertionError: expected [ …(13) ] to deeply equal [ …(12) ]
+
+- Expected
++ Received
+
+@@ -9,6 +9,7 @@
+    "siting/levelset.ts: f.T = new Float64Array(0)",
+    "siting/levelset.ts: f.lattice.adjacency.set([1], 0)",
+    "siting/levelset.ts: z8(s).reverse()",
+    "siting/levelset.ts: s.contour.length = 0",
+    "siting/levelset.ts: f.lattice.costs.reservations[0].ring.push(f.lattice.points[0])",
++   "growth/mainRoads.ts: source.T[u] = 0",
+  ]
+
+ ❯ test/siting/selection.test.ts:243:22
+    241|     const r = readKeptArrays({ 'siting/levelset.ts': plants.join('\n')…
+    242|     const at = (texts: string[]): string[] => texts.map((x) => `siting…
+    243|     expect(r.writes).toEqual(at([
+       |                      ^
+    244|       's.selected[0] = 1', 'sel[1] = 1', 'a[2] ^= 1', 'points.pop()', …
+    245|       'z8(s).reverse()', 's.contour.length = 0', 'f.lattice.costs.rese…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 skipped (13)
+   Start at  06:16:36
+   Duration  16.78s (tests 79%, transform 16%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/sel-base.json

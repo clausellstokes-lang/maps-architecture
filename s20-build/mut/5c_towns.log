@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s20/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2070546083 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2070546083 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/wall-foot-towns.test.ts (7 tests | 3 failed) 160817ms
+   ❯ the last roads and the foot of the last wall (7)
+     × relief-60 CITY 6 24984ms
+     × river CITY 6 19622ms
+     × river CITY 43 26865ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/wall-foot-towns.test.ts > the last roads and the foot of the last wall > relief-60 CITY 6
+AssertionError: way:76: expected 1998.2906120052498 to be greater than or equal to 6000
+ ❯ test/growth/s5ab/wall-foot-towns.test.ts:24:77
+     22|         for (const r of last.roads) {
+     23|           const away = stepped(r.points, false, 500).filter((p) => gat…
+     24|           expect(Math.min(...away.map((p) => ringDist(p, wall))), r.wa…
+       |                                                                             ^
+     25|         }
+     26|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/wall-foot-towns.test.ts > the last roads and the foot of the last wall > river CITY 6
+AssertionError: way:77: expected 1059.7510675215576 to be greater than or equal to 6000
+ ❯ test/growth/s5ab/wall-foot-towns.test.ts:24:77
+     22|         for (const r of last.roads) {
+     23|           const away = stepped(r.points, false, 500).filter((p) => gat…
+     24|           expect(Math.min(...away.map((p) => ringDist(p, wall))), r.wa…
+       |                                                                             ^
+     25|         }
+     26|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/wall-foot-towns.test.ts > the last roads and the foot of the last wall > river CITY 43
+AssertionError: way:78: expected 1863.86954550812 to be greater than or equal to 6000
+ ❯ test/growth/s5ab/wall-foot-towns.test.ts:24:77
+     22|         for (const r of last.roads) {
+     23|           const away = stepped(r.points, false, 500).filter((p) => gat…
+     24|           expect(Math.min(...away.map((p) => ringDist(p, wall))), r.wa…
+       |                                                                             ^
+     25|         }
+     26|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  02:18:09
+   Duration  164.50s (tests 98%, transform 2%)
+

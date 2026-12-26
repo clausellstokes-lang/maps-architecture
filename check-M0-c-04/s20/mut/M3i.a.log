@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s20/m2
+
+ ❯ |layout| test/pipeline/base/outline.test.ts (10 tests | 1 failed) 33ms
+   ✓ all the land inside the last wall belongs to the town (5)
+     ✓ an edge 20 m within the wall for 200 m: the 0.4 ha are in the outline, all else is as it was 5ms
+     ✓ an edge outside the wall everywhere, or on its line, is the outline itself, vertex for vertex, those of a straight run too 1ms
+     ✓ an edge that crosses the wall four times gives one ring, whichever way the wall is written 3ms
+     ✓ a pocket the edge and the wall close off between them is the town's 1ms
+     ✓ with no ring the refusal says so by name, and an overlay's own is handed on 1ms
+   ❯ the wall over the water is one edge from bank to bank (5)
+     ✓ an edge that crosses a water gate's chord once: the water it holds beyond is the river's, and the outline comes along the bank to the gate 1ms
+     ✓ twice: nothing beyond the chord is left, and no vertex on it 2ms
+     ✓ by a vertex of its own on the chord, or along it for a while: the same 2ms
+     × one that touches the chord alone does not cross it: what it holds beyond stays, and its vertex there goes 8ms
+     · ground of the stage that hangs on the town by that water alone stays with it
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > the wall over the water is one edge from bank to bank > one that touches the chord alone does not cross it: what it holds beyond stays, and its vertex there goes
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/pipeline/base/outline.test.ts:117:49
+    115|     const got = outline(outside, WET);
+    116|     expect(between(got)).toEqual([]);
+    117|     expect(insideRing(got, P(45_000, 120_000))).toBe(true);
+       |                                                 ^
+    118|     expect(insideRing(got, P(45_000, 99_990))).toBe(true);
+    119|     // The water beside a chord no edge crosses stays the stage's: her…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (10)
+   Start at  05:49:50
+   Duration  2.68s (transform 82%, import 15%, tests 1%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.11s · 82% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/mut/M3i.a.json

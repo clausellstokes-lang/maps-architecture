@@ -1,0 +1,64 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s20/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2042997620 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2042997620 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (21 tests | 1 failed | 20 skipped) 452ms
+   ❯ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (8)
+     × with no offset a boundary that is no simple ring gives the outline of its region or is refused, never itself (C-0458’s reading) 449ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge > with no offset a boundary that is no simple ring gives the outline of its region or is refused, never itself (C-0458’s reading)
+AssertionError: expected [ [ +0, +0 ], [ -3000, +0 ], …(6) ] to deeply equal [ [ +0, +0 ], [ 9000, +0 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -2,10 +2,26 @@
+    [
+      0,
+      0,
+    ],
+    [
++     -3000,
++     0,
++   ],
++   [
++     -3000,
++     -3000,
++   ],
++   [
++     0,
++     -3000,
++   ],
++   [
++     0,
++     0,
++   ],
++   [
+      9000,
+      0,
+    ],
+    [
+      9000,
+
+ ❯ test/districts/ribbon.test.ts:89:23
+     87|     // outline, wherever the boundary begins, and of two equal ones th…
+     88|     const two = [sq[0], [-3000, 0], [-3000, -3000], [0, -3000], ...sq]…
+     89|     expect(ring(two)).toEqual(sq);
+       |                       ^
+     90|     expect(ring([...sq, ...two.slice(0, 4)])).toEqual(sq);
+     91|     const large = [sq[0], [-12_000, 0], [-12_000, -12_000], [0, -12_00…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 20 skipped (21)
+   Start at  02:09:34
+   Duration  8.35s (transform 81%, import 12%, tests 6%, setup 1%)
+
+  Transform  |layout| transforming modules took 6.44s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

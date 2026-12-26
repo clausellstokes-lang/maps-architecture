@@ -1,0 +1,137 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s20/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1629622794 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1629622794 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/far-bank.test.ts (12 tests | 4 failed | 7 skipped) 38673ms
+   ❯ the land outside is read on the stage's own lattice (LINE 1) (5)
+     × a river of 60 m: land beyond it, no farther than the bridge's road reaches, none on the quay; the same after S5d has let the stage grow on 6904ms
+     × a river of 290 m: land beyond it, no farther than the bridge's road reaches, none on the quay; the same after S5d has let the stage grow on 5095ms
+     × a river of 310 m: none beyond it, and the stage names the bridge, none on the quay; the same after S5d has let the stage grow on 4104ms
+     × a row on every stretch of the wall: none takes ground of the quay, where the whole lattice would give it some 3019ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank.test.ts > the land outside is read on the stage's own lattice (LINE 1) > a river of 60 m: land beyond it, no farther than the bridge's road reaches, none on the quay; the same after S5d has let the stage grow on
+AssertionError: expected [ 3186, 3306, 7749, 7870, 7989, …(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   3186,
++   3306,
++   7749,
++   7870,
++   7989,
++   8109,
++   8228,
++   8468,
++   8588,
++   8708,
++   8829,
++   8948,
++ ]
+
+ ❯ test/growth/s5ab/far-bank.test.ts:81:61
+     79|         if (land) expect(ha).toBeGreaterThan(1);
+     80|         else expect(ha).toBe(0);
+     81|         expect(quay.filter((i) => b.set.selected[i] === 1)).toEqual([]…
+       |                                                             ^
+     82|       }
+     83|       expect(s.longBridges?.map((x) => [x.bridge, x.widthM])).toEqual(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank.test.ts > the land outside is read on the stage's own lattice (LINE 1) > a river of 290 m: land beyond it, no farther than the bridge's road reaches, none on the quay; the same after S5d has let the stage grow on
+AssertionError: expected [ 3186, 3187, 3306, 3307, 7629, …(11) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   3186,
++   3187,
++   3306,
++   3307,
++   7629,
++   7749,
++   7870,
++   7989,
++   8109,
++   8228,
++   8468,
++   8588,
++   8708,
++   8829,
++   8948,
++   9068,
++ ]
+
+ ❯ test/growth/s5ab/far-bank.test.ts:81:61
+     79|         if (land) expect(ha).toBeGreaterThan(1);
+     80|         else expect(ha).toBe(0);
+     81|         expect(quay.filter((i) => b.set.selected[i] === 1)).toEqual([]…
+       |                                                             ^
+     82|       }
+     83|       expect(s.longBridges?.map((x) => [x.bridge, x.widthM])).toEqual(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank.test.ts > the land outside is read on the stage's own lattice (LINE 1) > a river of 310 m: none beyond it, and the stage names the bridge, none on the quay; the same after S5d has let the stage grow on
+AssertionError: expected 4.709013133077885 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 4.709013133077885
+
+ ❯ test/growth/s5ab/far-bank.test.ts:80:25
+     78|         expect(overCm).toBe(0);
+     79|         if (land) expect(ha).toBeGreaterThan(1);
+     80|         else expect(ha).toBe(0);
+       |                         ^
+     81|         expect(quay.filter((i) => b.set.selected[i] === 1)).toEqual([]…
+     82|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank.test.ts > the land outside is read on the stage's own lattice (LINE 1) > a row on every stretch of the wall: none takes ground of the quay, where the whole lattice would give it some
+AssertionError: expected [ 7749, 7870, 7990, 8110, 8229, …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   7749,
++   7870,
++   7990,
++   8110,
++   8229,
++   8469,
++   8470,
++   8590,
++   8709,
++   8830,
++   8949,
++ ]
+
+ ❯ test/growth/s5ab/far-bank.test.ts:94:100
+     92|       const quay = quayOf(g, 2);
+     93|       expect(s.outside?.rows.rows.length).toBeGreaterThan(1);
+     94|       expect(quay.filter((i) => s.boundary.set.selected[i] === 1 || s.…
+       |                                                                                                    ^
+     95|       const [input] = asked.splice(0);
+     96|       const { wallRows } = REAL;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed | 7 skipped (12)
+   Start at  02:13:21
+   Duration  43.01s (tests 90%, transform 8%, import 2%)
+

@@ -1,0 +1,65 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s20/m0
+
+ ❯ |layout| test/pipeline/base/outline.test.ts (10 tests | 1 failed) 22ms
+   ❯ all the land inside the last wall belongs to the town (5)
+     × an edge 20 m within the wall for 200 m: the 0.4 ha are in the outline, all else is as it was 18ms
+     · an edge outside the wall everywhere, or on its line, is the outline itself, vertex for vertex, those of a straight run too
+     · an edge that crosses the wall four times gives one ring, whichever way the wall is written
+     · a pocket the edge and the wall close off between them is the town's
+     · with no ring the refusal says so by name, and an overlay's own is handed on
+   ↓ the wall over the water is one edge from bank to bank (5)
+     · an edge that crosses a water gate's chord once: the water it holds beyond is the river's, and the outline comes along the bank to the gate
+     · twice: nothing beyond the chord is left, and no vertex on it
+     · by a vertex of its own on the chord, or along it for a while: the same
+     · one that touches the chord alone does not cross it: what it holds beyond stays, and its vertex there goes
+     · ground of the stage that hangs on the town by that water alone stays with it
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > all the land inside the last wall belongs to the town > an edge 20 m within the wall for 200 m: the 0.4 ha are in the outline, all else is as it was
+AssertionError: expected [ [ -20000, -20000 ], …(7) ] to deeply equal [ [ -20000, -20000 ], …(7) ]
+
+- Expected
++ Received
+
+@@ -10,15 +10,15 @@
+    [
+      120000,
+      40000,
+    ],
+    [
+-     100000,
++     98000,
+      40000,
+    ],
+    [
+-     100000,
++     98000,
+      60000,
+    ],
+    [
+      120000,
+      60000,
+
+ ❯ test/pipeline/base/outline.test.ts:43:24
+     41|     const edge = ring([-20_000, -20_000], [120_000, -20_000], [120_000…
+     42|     const got = outline(edge, DRY);
+     43|     expect(plain(got)).toEqual([[-20_000, -20_000], [120_000, -20_000]…
+       |                        ^
+     44|     expect(area(got) - area(edge)).toBe(2_000 * 20_000);
+     45|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (10)
+   Start at  05:28:06
+   Duration  3.50s (transform 84%, import 15%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 2.81s · 84% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/mut/M3a.a.json

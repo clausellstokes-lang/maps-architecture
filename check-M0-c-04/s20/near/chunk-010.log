@@ -1,0 +1,72 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |testkit| test/edge/repins.test.ts (29 tests | 2 failed) 11195ms
+   ✓ every refused-safe cell, re-pinned on a named seed of the committed tree (B4, Q14) (9)
+     ✓ names one seed for every pinned cell, and only pinned cells 2ms
+     ✓ a rare pin names every seed its share counts at 1 000 (the one rare cell, and only it); a share's count is the run's 1ms
+     ✓ every named seed of every rare pin refuses with the pin's code on its first state, the arena put back (c2-1) 469ms
+     ✓ EP-01/S1/zero-length at seed 218369345: refused-safe E_DEGENERATE, the arena bit-identical to the stage's start 69ms
+     ✓ EP-01/S1/zero-area at seed 492415066: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 38ms
+     ✓ EP-01/S1/self-touching at seed 2893352673: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 64ms
+     ✓ EP-01/S1/collinear at seed 3531121151: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 66ms
+     ✓ EP-01/S5b/zero-length at seed 3504584308: refused-safe E_DEGENERATE, the arena bit-identical to the stage's start 1498ms
+     ✓ EP-01/S5b/self-touching at seed 1745954339: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 907ms
+   ✓ the outcomes the round names, re-pinned to the committed stages (N-56 (6), J267, Q22) (15)
+     ✓ EP-01/S3/zero-length at seed 2376620364: laddered, the trace on its edge committed, the reason in report.course 148ms
+     ✓ EP-01/S3/zero-area at seed 642402145: laddered, the trace on its edge committed, the reason in report.course 169ms
+     ✓ EP-01/S3/self-touching at seed 2065051154: laddered, the trace on its edge committed, the reason in report.course 115ms
+     ✓ EP-01/S3/collinear at seed 2401321442: laddered, the trace on its edge committed, the reason in report.course 104ms
+     ✓ EP-01/S5a/zero-length at seed 1924675773: laddered, the trace on its edge committed, the reason in report.course 348ms
+     ✓ EP-01/S5a/zero-area at seed 2829448911: laddered, the trace on its edge committed, the reason in report.course 262ms
+     ✓ EP-01/S5a/self-touching at seed 3380957245: laddered, the trace on its edge committed, the reason in report.course 307ms
+     ✓ EP-01/S5a/collinear at seed 716606205: laddered, the trace on its edge committed, the reason in report.course 347ms
+     ✓ EP-01/S1/self-touching at 2651453823 is laddered on S1's retry (M0-e-03 S3's declared Q45 shift, C-0434; Q113 — refused-safe before it) 54ms
+     ✓ EP-01/S6/self-touching at 2191303060 is absorbed (M0-e-04 s2: the collinear ring N-56 (2) read as a refusal) 353ms
+     ✓ EP-01/S6/self-touching at 4101706098, 2461000155 and 3009257304 and EP-01/S6/coincident at 2708765650 and 14238338 — the seeds once pinned refused-safe — are absorbed on their first state (M0-e-04 S4's buffer rung C-0458; Q140, J691: both cells 1 000 of 1 000 on the landed tree) 1688ms
+     ✓ EP-01/S6/zero-area at 3899199413, once pinned refused-safe, is absorbed on its first state (M0-c-04 S20: the town's outline is a union, and an antenna is none of it; the cell 1 000 of 1 000) 366ms
+     ✓ cell/river×frame at 1595424233 commits on its first state: one edge both roles (M0-e-03 s1) 28ms
+     ✓ EP-01/S5a/coincident at the five seeds once pinned refused-safe is absorbed on its first state (M0-a-05 S9's declared shift, RQ3, item 130 (e); Q106) 1345ms
+     ✓ EP-01/S5a/coincident at Q22's seeds 3443032966 and 2300104848 is absorbed on its first state (M0-c-02 s3) 519ms
+   ❯ bridge × frame where S4 builds a span (the hardening round S1, note 5) (3)
+     × cell/bridge×frame at 22: a span built, both deck ends inside the frame, a site beyond it never spanned 362ms
+     × cell/bridge×frame at 3418200249: a span built, both deck ends inside the frame, a site beyond it never spanned 236ms
+     ✓ cell/bridge×frame at 2148998138: a span built, both deck ends inside the frame, a site beyond it never spanned 348ms
+   ✓ J264's census on the named lawful-input refusals (C-0342 (2), (3)) (2)
+     ✓ Q37's three seeds 957349493, 2306189499 and 4102748823: EP-01/S5a/coincident commits on its first state (M0-c-02 s5) 814ms
+     ✓ EP-01/S8/zero-length at 2521534151 ladders: S8's seam-portals refusal of the lawful arterial is gone (Q41 fixed by M0-b-03 s4, C-0329) 150ms
+ ✓ |testkit| test/edge/ep01-s6-s8.test.ts (11 tests) 21344ms
+   ✓ EP-01 at S6 and S8 (B-EDGE, PLAT_EDGE_SEEDS = 10) (11)
+     ✓ EP-01/S6/zero-length 4481ms
+     ✓ EP-01/S6/zero-area 3339ms
+     ✓ EP-01/S6/self-touching 3341ms
+     ✓ EP-01/S6/collinear 3172ms
+     ✓ EP-01/S6/coincident 3183ms
+     ✓ EP-01/S8/zero-length 719ms
+     ✓ EP-01/S8/zero-area 1040ms
+     ✓ EP-01/S8/self-touching 1004ms
+     ✓ EP-01/S8/collinear 611ms
+     ✓ EP-01/S8/coincident 447ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/edge/repins.test.ts > bridge × frame where S4 builds a span (the hardening round S1, note 5) > cell/bridge×frame at 22: a span built, both deck ends inside the frame, a site beyond it never spanned
+ FAIL  |testkit| test/edge/repins.test.ts > bridge × frame where S4 builds a span (the hardening round S1, note 5) > cell/bridge×frame at 3418200249: a span built, both deck ends inside the frame, a site beyond it never spanned
+AssertionError: expected 0 to be greater than or equal to 1
+ ❯ test/edge/repins.test.ts:213:29
+    211|       expect(o.problems).toEqual([]);
+    212|       expect(o.facts.tries).toBe(1);
+    213|       expect(o.facts.built).toBeGreaterThanOrEqual(1);
+       |                             ^
+    214|       expect(o.facts.builtInside).toBe(o.facts.built);
+    215|       expect(o.facts.beyond).toBeGreaterThanOrEqual(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 38 passed (40)
+   Start at  04:44:56
+   Duration  37.27s (tests 88%, transform 9%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/near/chunk-010.json

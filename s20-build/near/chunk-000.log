@@ -1,0 +1,118 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/districts/outline-towns.test.ts (4 tests) 116186ms
+   ✓ S6 on towns with land outside the last wall (4)
+     ✓ river CITY 11: under 0.05 ha of open land inside the wall; the wall over the water one edge at each gate; the stage's ground all in the outline 21379ms
+     ✓ river CITY 20: under 0.05 ha of open land inside the wall; the wall over the water one edge at each gate; the stage's ground all in the outline 34751ms
+     ✓ river CITY 31: under 0.05 ha of open land inside the wall; the wall over the water nowhere; the stage's ground all in the outline 25970ms
+     ✓ relief-60 CITY 13: under 0.05 ha of open land inside the wall; the wall over the water one edge at each gate; the stage's ground all in the outline 34078ms
+ ✓ |layout| test/enceinte/bend.test.ts (14 tests) 43959ms
+   ✓ a crossing whose chord would leave the water is routed along its banks within the band (Q40 (1); C-0324 (1)) (9)
+     ✓ crossWater with the band: the oblique crossing walks the shore to the inner corner and crosses there as one clear chord; without the band it is left as before 731ms
+     ✓ crossWater: no route when the band does not reach a clear chord (the inner corner 33 m from the entry, a 5 m band) 354ms
+     ✓ crossWater: a pair whose chord leaves the band is no route (the inner corner's chord 18.6 m from the boundary under a 15 m band, its walk 11.7 m) 576ms
+     ✓ crossWater: a chord through a thin land needle between its nine samples is not clear — another pair is taken, its chord crossing no shore 638ms
+     ✓ through the strategy: the L-bend commits, each water gate one wall_gate edge across the water joining its two gate_end vertices on the shores, no other wall edge over water 882ms
+     ✓ a routed chord settles as every chord does (Y12): a way's vertex in the water 10 cm off it, no shore's, leaves it not clear — refused before the batch, named, nothing written 670ms
+     ✓ through the strategy with a 5 m band: no bank route reaches a clear chord, so the trace is refused E_INVARIANT `water`, named, nothing written 380ms
+   ✓ water gate ids across enceintes (Q40 (2); C-0324 (3)) (1)
+     ✓ a second trace crossing the river where the first holds gate:w0 and gate:w1 takes gate:w2 and gate:w3, each gate_end resolving to one vertex 519ms
+   ✓ the base RIVER fixture from the north at seed 5, 900 ha, 30 ha walled (KI-10; Q46; C-0292 (2)) (1)
+     ✓ runBase commits every stage with no bug; no setback vertex of either enceinte lies in the water 17484ms
+   ✓ the base RIVER fixture at seed 2, 900 ha, 45 ha walled (Q40; the replay of M0-x-02 s2 finding (b)) (1)
+     ✓ runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 and gate:w3, each one chord from shore to shore, and S6 and S8 run 21602ms
+ ✓ |layout| test/districts/ribbon.test.ts (21 tests) 3842ms
+   ✓ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (8)
+     ✓ the boundary itself, its collinear vertices merged, clipped to the frame, with no overlay and no offset 446ms
+     ✓ the same boundary round no ribbon keeps the cell’s 50 m, whatever walls stand; `ribbon` false and an empty `loose` are nothing 566ms
+     ✓ two loose rings, 1 ha and 0.4 ha: every face in them a district’s, a main road parting the first in two, a lane not the second 317ms
+   ✓ LINE 2: the law counts the land inside the last wall (7)
+     ✓ a suburb of 30 ha or of 90 in faces of 1 ha takes none of the seeds and ends in districts of the band’s top and floor at most 376ms
+     ✓ a ribbon with no wall line given, and a last stage that is none, count every district and all the land 338ms
+     ✓ a bridgehead outside the last wall seeds no ward across it and is named among the dropped, in the features’ order; one inside, or on the line, stands 401ms
+stdout | test/growth/s5ab/bar-2.test.ts > the S5a / S5b bar on CITY seeds 21 – 40 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+21: 3.244 km/km², gates on primaries 1 of 13
+22: 3.048 km/km², gates on primaries 1 of 8
+23: 3.553 km/km², gates on primaries 1 of 12
+24: 3.056 km/km², gates on primaries 1 of 13
+25: 3.273 km/km², gates on primaries 1 of 13
+26: 3.519 km/km², gates on primaries 1 of 8
+27: 2.998 km/km², gates on primaries 1 of 12
+28: 3.570 km/km², gates on primaries 1 of 13
+29: 3.477 km/km², gates on primaries 1 of 13
+30: 3.215 km/km², gates on primaries 1 of 12
+31: 3.024 km/km², gates on primaries 1 of 12
+32: 3.411 km/km², gates on primaries 1 of 13
+33: 3.091 km/km², gates on primaries 1 of 13
+34: 3.683 km/km², gates on primaries 1 of 8
+35: 3.277 km/km², gates on primaries 1 of 12
+36: 2.796 km/km², gates on primaries 1 of 13
+37: 3.093 km/km², gates on primaries 1 of 13
+38: 3.249 km/km², gates on primaries 1 of 14
+39: 3.226 km/km², gates on primaries 1 of 12
+40: 3.411 km/km², gates on primaries 1 of 13
+
+ ✓ |layout| test/growth/s5ab/bar-2.test.ts (1 test) 372940ms
+   ✓ the S5a / S5b bar on CITY seeds 21 – 40 (1)
+     ✓ nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 372937ms
+stdout | test/growth/s5ab/bar-3.test.ts > the S5a / S5b bar on CITY seeds 41 – 60 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+41: 3.397 km/km², gates on primaries 1 of 8
+42: 3.493 km/km², gates on primaries 1 of 8
+43: 3.224 km/km², gates on primaries 1 of 12
+44: 3.487 km/km², gates on primaries 1 of 8
+45: 3.538 km/km², gates on primaries 1 of 14
+46: 3.482 km/km², gates on primaries 1 of 12
+47: 3.077 km/km², gates on primaries 1 of 8
+48: 2.684 km/km², gates on primaries 1 of 13
+49: 3.724 km/km², gates on primaries 1 of 13
+50: 3.484 km/km², gates on primaries 1 of 8
+51: 3.463 km/km², gates on primaries 1 of 13
+52: 3.553 km/km², gates on primaries 1 of 8
+53: 3.548 km/km², gates on primaries 1 of 14
+54: 2.980 km/km², gates on primaries 1 of 13
+55: 3.422 km/km², gates on primaries 1 of 14
+56: 3.636 km/km², gates on primaries 1 of 8
+57: 3.710 km/km², gates on primaries 1 of 8
+58: 3.457 km/km², gates on primaries 1 of 8
+59: 3.128 km/km², gates on primaries 1 of 8
+60: 3.288 km/km², gates on primaries 1 of 12
+
+ ✓ |layout| test/growth/s5ab/bar-3.test.ts (1 test) 274754ms
+   ✓ the S5a / S5b bar on CITY seeds 41 – 60 (1)
+     ✓ nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 274751ms
+stdout | test/growth/s5ab/bar-1.test.ts > the S5a / S5b bar on CITY seeds 1 – 20 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+1: 3.359 km/km², gates on primaries 1 of 14
+2: 3.355 km/km², gates on primaries 1 of 8
+3: 3.335 km/km², gates on primaries 1 of 12
+4: 3.605 km/km², gates on primaries 1 of 8
+5: 3.485 km/km², gates on primaries 1 of 8
+6: 3.001 km/km², gates on primaries 1 of 12
+7: 3.138 km/km², gates on primaries 1 of 12
+8: 3.306 km/km², gates on primaries 1 of 14
+9: 3.418 km/km², gates on primaries 1 of 12
+10: 3.606 km/km², gates on primaries 1 of 8
+11: 3.743 km/km², gates on primaries 1 of 8
+12: 3.266 km/km², gates on primaries 1 of 13
+13: 3.272 km/km², gates on primaries 1 of 13
+14: 3.684 km/km², gates on primaries 1 of 8
+15: 3.154 km/km², gates on primaries 1 of 13
+16: 3.325 km/km², gates on primaries 1 of 13
+17: 2.849 km/km², gates on primaries 1 of 12
+18: 3.428 km/km², gates on primaries 1 of 8
+19: 3.397 km/km², gates on primaries 1 of 13
+20: 3.121 km/km², gates on primaries 1 of 12
+
+ ✓ |layout| test/growth/s5ab/bar-1.test.ts (1 test) 279560ms
+   ✓ the S5a / S5b bar on CITY seeds 1 – 20 (1)
+     ✓ nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 279557ms
+
+ Test Files  6 passed (6)
+      Tests  42 passed (42)
+   Start at  02:21:26
+   Duration  1102.44s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/s20-build/near/chunk-000.json

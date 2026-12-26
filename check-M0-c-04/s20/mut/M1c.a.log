@@ -1,0 +1,154 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s20/m2
+
+ ❯ |layout| test/growth/s5ab/far-bank.test.ts (12 tests | 1 failed) 5534ms
+   ❯ the land outside is read on the stage's own lattice (LINE 1) (5)
+     × a river of 60 m: land beyond it, no farther than the bridge's road reaches, none on the quay; the same after S5d has let the stage grow on 5506ms
+     · a river of 290 m: land beyond it, no farther than the bridge's road reaches, none on the quay; the same after S5d has let the stage grow on
+     · a river of 310 m: none beyond it, and the stage names the bridge, none on the quay; the same after S5d has let the stage grow on
+     · a row on every stretch of the wall: none takes ground of the quay, where the whole lattice would give it some
+     · no loose cluster on the quay: as many as the wall allows, on six towns
+   ↓ the bridge's road among the first two that share the land outside (LINE 2) (5)
+     · drawn fourth of five it changes places with the second, and no other road moves
+     · drawn first or second it stays where it is
+     · drawn last, where the last falls out for want of land, its gate does not stand bare: the exchange comes before
+     · over a bridge of 310 m no road leads to land of the stage: none moves
+     · where the river bounds no wall the order is the drawn one
+   ↓ the far bank hangs on the town by its bridge (LINE 4) (2)
+     · rivers of 60, 150 and 250 m: the stage is one part, all of it in its outline, and of the quay the road's own nodes alone are open
+     · a road over a bridge of more than 300 m alone keeps none of the quay open
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank.test.ts > the land outside is read on the stage's own lattice (LINE 1) > a river of 60 m: land beyond it, no farther than the bridge's road reaches, none on the quay; the same after S5d has let the stage grow on
+AssertionError: expected [ 3186, 3187, 3306, 3307, 3427, …(96) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   3186,
++   3187,
++   3306,
++   3307,
++   3427,
++   3547,
++   3666,
++   3787,
++   3907,
++   3908,
++   4028,
++   4147,
++   4268,
++   4387,
++   4508,
++   4628,
++   4748,
++   4868,
++   4869,
++   4989,
++   5109,
++   5230,
++   5350,
++   5470,
++   5590,
++   5711,
++   5830,
++   5831,
++   5950,
++   6069,
++   6190,
++   6309,
++   6430,
++   6549,
++   6670,
++   6789,
++   6909,
++   7029,
++   7030,
++   7150,
++   7269,
++   7389,
++   7509,
++   7629,
++   7749,
++   7870,
++   7989,
++   8109,
++   8228,
++   8468,
++   8588,
++   8708,
++   8829,
++   8948,
++   9068,
++   9188,
++   9308,
++   9428,
++   9548,
++   9668,
++   9788,
++   9908,
++   9909,
++   10029,
++   10149,
++   10269,
++   10389,
++   10510,
++   10629,
++   10750,
++   10869,
++   10990,
++   11110,
++   11230,
++   11349,
++   11350,
++   11470,
++   11590,
++   11710,
++   11830,
++   11950,
++   12070,
++   12191,
++   12311,
++   12432,
++   12551,
++   12552,
++   12671,
++   12791,
++   12792,
++   12911,
++   13030,
++   13151,
++   13270,
++   13390,
++   13509,
++   13629,
++   13747,
++   13748,
++   13867,
++   13986,
++ ]
+
+ ❯ test/growth/s5ab/far-bank.test.ts:81:61
+     79|         if (land) expect(ha).toBeGreaterThan(1);
+     80|         else expect(ha).toBe(0);
+     81|         expect(quay.filter((i) => b.set.selected[i] === 1)).toEqual([]…
+       |                                                             ^
+     82|       }
+     83|       expect(s.longBridges?.map((x) => [x.bridge, x.widthM])).toEqual(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (12)
+   Start at  05:27:46
+   Duration  9.01s (tests 62%, transform 32%, import 5%)
+
+  Transform  |layout| transforming modules took 2.86s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/mut/M1c.a.json

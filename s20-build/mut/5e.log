@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s20/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1348528523 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1348528523 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/wall-foot.test.ts (4 tests | 1 failed) 5737ms
+   ❯ the node of the frame a fork is led to (`nearestReached`) (2)
+     × of two as near the lower one, in whatever order they are asked; an edge the lattice itself has shut is no step 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/wall-foot.test.ts > the node of the frame a fork is led to (`nearestReached`) > of two as near the lower one, in whatever order they are asked; an edge the lattice itself has shut is no step
+AssertionError: expected 23043 to be 23041 // Object.is equality
+
+- Expected
++ Received
+
+- 23041
++ 23043
+
+ ❯ test/growth/s5ab/wall-foot.test.ts:41:113
+     39|     const [a, b] = [l.adjacency[6 * at], l.adjacency[6 * at + 3]];
+     40|     expect(dist(l.points[a], l.points[at])).toBe(dist(l.points[b], l.p…
+     41|     for (const ends of [[a, b], [b, a]]) expect(nearestReached(l, [nod…
+       |                                                                                                                 ^
+     42|     const shut: Lattice = { ...l, graph: { ...l.graph, weights: l.grap…
+     43|     expect(nearestReached(shut, [nodeAt(l, 30_000, 10_000)], free, [a,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  02:10:31
+   Duration  10.07s (tests 58%, transform 32%, import 9%)
+
+  Transform  |layout| transforming modules took 3.16s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

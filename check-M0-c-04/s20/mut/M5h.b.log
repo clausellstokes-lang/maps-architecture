@@ -1,0 +1,90 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s20/m2
+
+ ✓ |layout| test/growth/s5ab/later-fork.test.ts (12 tests) 196395ms
+   ✓ the search from priced starts (`forkCourse`) (2)
+     ✓ finds the least of price and way over twelve directions, with ground beside a road three times as dear 305ms
+   ✓ a town with one main road (2)
+     ✓ that offers one vertex out in the open, nearest to two lattice nodes: the first of two roads leaves there, the second does not 1564ms
+     ✓ and one pick 90 degrees away: the road parts from it at 50 to 100 degrees, straight for the frame, and does not circle the wall 1380ms
+   ✓ the ground beside a road (1)
+     ✓ two roads of one stage from one road, to the north-east 12 degrees apart, do not run side by side: the second leaves farther on 2742ms
+   ✓ the price of the way along the standing road (2)
+     ✓ is a little under open ground's: a road to the east-north-east stays on it a while, one to the north leaves it first of all 2279ms
+     ✓ is read at the cheapest edge of its node, along which the road was laid: dear ground across it changes nothing 2310ms
+   ✓ the last roads of flat towns (3)
+     ✓ CITY 1 to 4: they part from standing roads, with one wall or two, 500 m or more from the frame where their own road has such a place, and none runs within 80 m outside the wall 37992ms
+     ✓ on a frame of 400 ha, 30 ha of the town outside the wall: roads part from others there too, nearer to the frame, and on 240 ha none does 20740ms
+     ✓ on even ground, CITY 1 to 8: each parts from its road by 50 to 100 degrees, 74 in the middle, and lies along its long steps' lines 70266ms
+   ✓ a later road that doubles back is laid again, its gate kept (2)
+     ✓ relief-3000 CITY 1, the second wall's first road: less of it near itself, the same last steps before the gate 10914ms
+     ✓ relief-3000 CITY 2, the last stage: a road that parts out in the open is laid again too, whole, and comes less near itself 45885ms
+ ✓ |layout| test/growth/s5ab/wall-foot-towns.test.ts (7 tests) 137104ms
+   ✓ the last roads and the foot of the last wall (7)
+     ✓ relief-60 CITY 6 21865ms
+     ✓ relief-60 CITY 16 23514ms
+     ✓ river CITY 6 16258ms
+     ✓ river CITY 21 18660ms
+     ✓ river CITY 28 16465ms
+     ✓ river CITY 39 17273ms
+     ✓ river CITY 43 23067ms
+ ✓ |layout| test/growth/s5ab/growth.test.ts (13 tests) 116664ms
+   ✓ S5a / S5b on the CITY fixture (7)
+     ✓ every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T) 38119ms
+     ✓ the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled 14652ms
+     ✓ T is one field: stage 1 stands on S3's, stage 2 reads it as made anew of S4's roads, S5b re-settles that one, never a new one; the ribbon's own is another 13340ms
+     ✓ pins the junction each S5b road leaves on seed 2 15536ms
+     ✓ each S5b road's op carries its way's lineage key (§6.3) 4131ms
+     ✓ is deterministic: the same seed grows the same stages, roads, gates and walls 8332ms
+   ✓ the steps and the Stage declarations (3)
+     ✓ s5bStage(k) then s5aStage(k) are runS5ab's steps: declared, S5, the town root's growth.mainroad and growth.weight streams 3767ms
+     ✓ a wall across every course: every destination unserved invalid, its faults named, no road committed 4117ms
+     ✓ a stage capped with nothing to add folds into the last stage with land, its quota with it 4069ms
+   ✓ S5a / S5b on the frames whose stages take the other branches (3)
+     ✓ N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 4632ms
+     ✓ a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2) 4154ms
+     ✓ a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (a made case) 1801ms
+ ❯ |layout| test/growth/s5ab/later-roads.test.ts (16 tests | 1 failed) 26972ms
+   ✓ a walled stage owes its gates (§4.4 S5b; the floor a preference, 100 m from another gate never) (5)
+     ✓ where every place left stands within 100 m of an older road's crossing the pick is unserved, twin, and the wall one gate short 4232ms
+     ✓ a pick whose best places stand within 100 m of a crossing takes the first beyond, inside the floor, and none of them is a re-draw 2456ms
+     ✓ two picks where there is room for one: the second is twin to the gate this stage has laid 2414ms
+     ✓ a road into the stage starts from a standing road inside the edge: one that runs 12 m outside it serves no gate 2363ms
+     ✓ no road of a walled stage starts outside it: with its ring shut there is no pick 2389ms
+   ❯ an unwalled stage keeps the floor (§4.4 S5b) (6)
+     ✓ where every place left stands beside a road the rest is short: nothing nearer than the floor is picked 6573ms
+     × with its ring shut its roads leave standing roads outside the edge and never enter the town 6537ms
+     · nor by such a place at all where the stage has places to fork at, whatever kept the fork from it: every try has failed, and none was searched (M0-c-04 S20)
+     · a wall across every course: every destination unserved, the obstacle named, no road committed
+     · a road that stays outside comes to its place by another way than it leaves: with one passage there it is unserved, not laid over itself
+     · a re-draw is measured against the picks still to be laid, as against the crossings and the roads laid
+   ↓ the re-draws (2)
+     · each stands four lattice steps from every candidate routed before it, and the whole list is open: four neighbours fail for one reason
+     · a pick that fails three re-draws outside the floor tries three inside it on a walled stage, and keeps its first reason
+   ↓ what a place reaches is read without the bridges, for these roads take none (1)
+     · a side of the town from which only a bridge leads to the frame has no place: short, not a pick that fails
+   ↓ a later road leaves the map where it comes to it (c-03 S7: `frameEnds`) (2)
+     · seed 43: its end is on the frame, and it runs at most 150 m within 60 m of it
+     · seed 47: its end is on the frame, and it runs at most 150 m within 60 m of it
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-roads.test.ts > an unwalled stage keeps the floor (§4.4 S5b) > with its ring shut its roads leave standing roads outside the edge and never enter the town
+AssertionError: expected 0 to be greater than 1
+ ❯ test/growth/s5ab/later-roads.test.ts:210:29
+    208|     const b = st.boundary;
+    209|     if (b === null) throw new Error('later-roads.test: no boundary');
+    210|     expect(st.roads.length).toBeGreaterThan(1);
+       |                             ^
+    211|     const ways = roleEdges(state.kernel.plat(state.key), 'way');
+    212|     for (const r of st.roads) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 38 passed (48)
+   Start at  05:41:47
+   Duration  482.13s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/mut/M5h.b.json

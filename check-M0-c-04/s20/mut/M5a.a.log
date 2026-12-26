@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s20/m0
+
+ ❯ |layout| test/growth/s5ab/wall-foot.test.ts (4 tests | 1 failed) 1976ms
+   ✓ the node of the frame a fork is led to (`nearestReached`) (2)
+     ✓ is the asked one where the steps lead there; by a river between, the nearest on the bank of the starts 25ms
+     ✓ of two as near the lower one, in whatever order they are asked; an edge the lattice itself has shut is no step 18ms
+   ❯ a town with two main roads by hand (2)
+     × the 500 m from the frame are asked road by road: one road to the east with places farther in, one to the north with none 1928ms
+     · with the frame at its bearing shut off, the fork goes to the nearest node of the frame it comes to that stands beside no road
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/wall-foot.test.ts > a town with two main roads by hand > the 500 m from the frame are asked road by road: one road to the east with places farther in, one to the north with none
+AssertionError: expected [ [ true, 'way:1' ] ] to deeply equal [ [ true, 'way:2' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      true,
+-     "way:2",
++     "way:1",
+    ],
+  ]
+
+ ❯ test/growth/s5ab/wall-foot.test.ts:65:54
+     63|     expect(picks).toHaveLength(1);
+     64|     // It parts from the northern road, 450 m or less from the frame, …
+     65|     expect(roads.map((r) => [r.forked, r.from.way])).toEqual([[true, '…
+       |                                                      ^
+     66|     expect(150_000 - roads[0].from.at.y).toBeLessThanOrEqual(45_000);
+     67|     const other = handRoads([[...EVERY_50_M.map((x) => [x, 0] as const…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (4)
+   Start at  05:29:11
+   Duration  5.47s (transform 50%, tests 37%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.69s · 50% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/mut/M5a.a.json

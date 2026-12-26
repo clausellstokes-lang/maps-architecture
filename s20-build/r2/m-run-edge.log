@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/s20-new/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 742502938 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=742502938 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/pipeline/base/run.test.ts (20 tests | 1 failed | 19 skipped) 10108ms
+   ❯ S3's planned water and S6's input are composed from what S1 and S5 committed (C-0264 (3), (5)) (2)
+     × flat: S6's input is the town's outline, S5's last boundary with land and the last wall's land together (M0-c-04 S20), every stage's outline, the walls, the gates, the ways and the town root's reroll 10106ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S3's planned water and S6's input are composed from what S1 and S5 committed (C-0264 (3), (5)) > flat: S6's input is the town's outline, S5's last boundary with land and the last wall's land together (M0-c-04 S20), every stage's outline, the walls, the gates, the ways and the town root's reroll
+AssertionError: expected [ …(14) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "the wall at -575, -26553 stands outside",
++   "the wall at 6358, -25818 stands outside",
++   "the wall at 25872, -18612 stands outside",
++   "the wall at 28599, 10764 stands outside",
++   "the wall at 23860, 14662 stands outside",
++   "the wall at 18749, 17881 stands outside",
++   "the wall at -1318, 25108 stands outside",
++   "the wall at -7819, 26030 stands outside",
++   "the wall at -14343, 25732 stands outside",
++   "the wall at -20813, 24227 stands outside",
++   "the wall at -38886, -1142 stands outside",
++   "the wall at -36205, -7590 stands outside",
++   "the wall at -32132, -13198 stands outside",
++   "the wall at -27210, -18084 stands outside",
++ ]
+
+ ❯ test/pipeline/base/run.test.ts:333:113
+    331|     const edge = last?.set.outline ?? [];
+    332|     expect(last?.ribbon).toBe(true);
+    333|     expect(outlineFaults(inp.boundary, edge, state.stages.filter((st) …
+       |                                                                                                                 ^
+    334|     expect(inp.boundary).not.toEqual(edge);
+    335|     // S6 is told of a ribbon by the last boundary's own word, and of …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 skipped (20)
+   Start at  03:53:33
+   Duration  13.29s (tests 77%, transform 19%, import 3%)
+

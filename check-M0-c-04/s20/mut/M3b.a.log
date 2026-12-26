@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s20/m1
+
+ ✓ |layout| test/pipeline/base/outline.test.ts (10 tests) 29ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  05:28:59
+   Duration  3.07s (transform 83%, import 15%, tests 1%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.45s · 83% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/mut/M3b.a.json

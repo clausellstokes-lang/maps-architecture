@@ -1,0 +1,2 @@
+near rc=1: 18 of 18 files, 201 tests passed, 1 failed, seed 516715260, strength 1000
+  red: packages/layout/test/districts/integration.test.ts > S6 on the river fixture: the water clause and the water seeds (§4.5; C-0245 (3), (4); note 2) river at seed 2 (900 ha, 30 ha walled in two walls): no district holds both sides of a shore or bank; one riverbank seed per river; both deck ends of each built arterial bridge seed

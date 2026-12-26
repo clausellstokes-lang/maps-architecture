@@ -1,0 +1,121 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/stage1.test.ts (3 tests) 22441ms
+   ✓ S5a, k = 1 (3)
+     ✓ commits S3's trace byte for byte: every level digest equal to commitS3Slice's arena 6346ms
+     ✓ with a river band given: the same arena, the same water gates and strips, the same warnings 14800ms
+     ✓ S5 starts from stage 1 as S3 and S4 left it: S3's boundary over S3's field, its trace, S4's network, T of the roads that stand, no S5b 1293ms
+ ✓ |layout| test/growth/s5ab/top-up.test.ts (4 tests) 18487ms
+   ✓ a stage with loose clusters (2)
+     ✓ is not short for their land: the demand that stands in is its quota less theirs 5694ms
+     ✓ a top-up asks for their land less, keeps them, their lanes and their mark, and grows no street in them again 4509ms
+   ✓ the land S5c grows a stage with loose clusters in (2)
+     ✓ is the edge and the rings: seeds in both, the bounds of both, and both an edge that no street passes; a rim has the rings' edge alone 4115ms
+     ✓ a street that leaves its ring is cut at the ring 4166ms
+ ✓ |layout| test/growth/s5ab/towns-named.test.ts (13 tests) 279719ms
+   ✓ flat towns by name (3)
+     ✓ CITY 3: each road has 0.561 of the one before, the first number of a stream of its own; of eight two are bare, the largest holds 0.40 20372ms
+     ✓ CITY 2: three bare gates of eight, the largest road 0.47 of the land, and no row 4851ms
+     ✓ CITY 5: two rows, of 85 and 280 m 4706ms
+   ✓ a share of 0.45 outside, on ten towns (10)
+     ✓ flat 2: no land of a road farther out than 1 225 m, and none short 9088ms
+     ✓ flat 3: no land of a road farther out than 1 225 m, and none short 33925ms
+     ✓ flat 10: no land of a road farther out than 1 225 m, and none short 8447ms
+     ✓ river 1: no land of a road farther out than 1 225 m, and none short 38318ms
+     ✓ river 2: no land of a road farther out than 1 225 m, and none short 10169ms
+     ✓ river 4: no land of a road farther out than 1 225 m, and none short 12445ms
+     ✓ river 8: no land of a road farther out than 1 225 m, and none short 38965ms
+     ✓ relief-60 3: no land of a road farther out than 1 225 m, and none short 50476ms
+     ✓ relief-60 5: no land of a road farther out than 1 225 m, and none short 13231ms
+     ✓ relief-60 7: no land of a road farther out than 1 225 m, and none short 34719ms
+ ✓ |layout| test/growth/s5ab/towns-river.test.ts (11 tests) 454637ms
+   ✓ river CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     ✓ river 1 65438ms
+     ✓ river 2 19346ms
+     ✓ river 3 66893ms
+     ✓ river 4 22634ms
+     ✓ river 5 19095ms
+     ✓ river 6 55379ms
+     ✓ river 7 55371ms
+     ✓ river 8 63496ms
+     ✓ river 9 68980ms
+     ✓ river 10 17996ms
+ ✓ |layout| test/growth/s5ab/towns-flat.test.ts (11 tests) 338394ms
+   ✓ flat CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     ✓ flat 1 51265ms
+     ✓ flat 2 15235ms
+     ✓ flat 3 56285ms
+     ✓ flat 4 12990ms
+     ✓ flat 5 12824ms
+     ✓ flat 6 42725ms
+     ✓ flat 7 38064ms
+     ✓ flat 8 48295ms
+     ✓ flat 9 48197ms
+     ✓ flat 10 12505ms
+ ❯ |layout| test/growth/s5ab/towns-relief-60.test.ts (11 tests | 3 failed) 361822ms
+   ❯ relief-60 CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     ✓ relief-60 1 85208ms
+     ✓ relief-60 2 13293ms
+     ✓ relief-60 3 54401ms
+     ✓ relief-60 4 13258ms
+     ✓ relief-60 5 16039ms
+     × relief-60 6 48225ms
+     ✓ relief-60 7 36874ms
+     ✓ relief-60 8 36539ms
+     ✓ relief-60 9 40136ms
+     × relief-60 10 17838ms
+     × together: rows on most, five or more clusters a town, 0.05 to 0.12 of the land outside at the middle 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-relief-60.test.ts > relief-60 CITY 1 to 10, their walls drawn, S1 to S6 > relief-60 6
+AssertionError: expected 15.161186274324109 to be less than 3
+ ❯ test/growth/s5ab/towns-case.ts:60:100
+     58|         expect(lanes.length).toBe(laid.length);
+     59|         // Each runs at the edge of the wall's clear ground, 15 m from…
+     60|         for (const l of lanes) expect(Math.abs(ringDist(l.line[l.line.…
+       |                                                                                                    ^
+     61|         for (const l of lanes) for (const p of stepped(l.line, false, …
+     62|         const rowLand = laid.reduce((s, r) => s + r.landCm2, 0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-relief-60.test.ts > relief-60 CITY 1 to 10, their walls drawn, S1 to S6 > relief-60 10
+AssertionError: expected 4.83302466043142 to be less than 3
+ ❯ test/growth/s5ab/towns-case.ts:60:100
+     58|         expect(lanes.length).toBe(laid.length);
+     59|         // Each runs at the edge of the wall's clear ground, 15 m from…
+     60|         for (const l of lanes) expect(Math.abs(ringDist(l.line[l.line.…
+       |                                                                                                    ^
+     61|         for (const l of lanes) for (const p of stepped(l.line, false, …
+     62|         const rowLand = laid.reduce((s, r) => s + r.landCm2, 0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-relief-60.test.ts > relief-60 CITY 1 to 10, their walls drawn, S1 to S6 > together: rows on most, five or more clusters a town, 0.05 to 0.12 of the land outside at the middle
+AssertionError: expected 8 to be 10 // Object.is equality
+
+- Expected
++ Received
+
+- 10
++ 8
+
+ ❯ test/growth/s5ab/towns-case.ts:118:27
+    116|
+    117|     it('together: rows on most, five or more clusters a town, 0.05 to …
+    118|       expect(part.length).toBe(10);
+       |                           ^
+    119|       expect(rows).toBeGreaterThanOrEqual(15);
+    120|       expect(clusters).toBeGreaterThanOrEqual(50);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  3 failed | 50 passed (53)
+   Start at  03:03:00
+   Duration  1483.39s (tests 100%)
+
+JSON report written to /home/user/maps-scratch/waves/s20-build/six/chunk-015.json

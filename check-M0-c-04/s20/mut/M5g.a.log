@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s20/m1
+
+ ✓ |layout| test/growth/s5ab/wall-foot.test.ts (4 tests) 4029ms
+   ✓ a town with two main roads by hand (2)
+     ✓ the 500 m from the frame are asked road by road: one road to the east with places farther in, one to the north with none 2836ms
+     ✓ with the frame at its bearing shut off, the fork goes to the nearest node of the frame it comes to that stands beside no road 1152ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  05:34:15
+   Duration  6.95s (tests 59%, transform 33%, import 8%)
+
+  Transform  |layout| transforming modules took 2.22s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/mut/M5g.a.json

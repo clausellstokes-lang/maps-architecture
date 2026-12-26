@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s20/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 451031778 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=451031778 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/wall-foot.test.ts (4 tests | 1 failed) 7071ms
+   ❯ a town with two main roads by hand (2)
+     × the 500 m from the frame are asked road by road: one road to the east with places farther in, one to the north with none 4294ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/wall-foot.test.ts > a town with two main roads by hand > the 500 m from the frame are asked road by road: one road to the east with places farther in, one to the north with none
+AssertionError: expected [ [ true, 'way:1' ] ] to deeply equal [ [ true, 'way:2' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      true,
+-     "way:2",
++     "way:1",
+    ],
+  ]
+
+ ❯ test/growth/s5ab/wall-foot.test.ts:65:54
+     63|     expect(picks).toHaveLength(1);
+     64|     // It parts from the northern road, 450 m or less from the frame, …
+     65|     expect(roads.map((r) => [r.forked, r.from.way])).toEqual([[true, '…
+       |                                                      ^
+     66|     expect(150_000 - roads[0].from.at.y).toBeLessThanOrEqual(45_000);
+     67|     const other = handRoads([[...EVERY_50_M.map((x) => [x, 0] as const…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  02:09:44
+   Duration  16.95s (transform 47%, tests 43%, import 9%)
+
+  Transform  |layout| transforming modules took 7.74s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,71 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s20/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1886522869 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1886522869 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/pipeline/base/outline.test.ts (10 tests | 1 failed) 71ms
+   ❯ all the land inside the last wall belongs to the town (5)
+     × an edge outside the wall everywhere, or on its line, is the outline itself, vertex for vertex, those of a straight run too 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > all the land inside the last wall belongs to the town > an edge outside the wall everywhere, or on its line, is the outline itself, vertex for vertex, those of a straight run too
+AssertionError: expected [ { x: -20000, y: -20000 }, …(3) ] to deeply equal [ { x: 120000, y: 50000 }, …(6) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": 120000,
+-     "y": 50000,
++     "x": -20000,
++     "y": -20000,
+    },
+    {
+      "x": 120000,
+-     "y": 120000,
++     "y": -20000,
+    },
+    {
+-     "x": 50000,
++     "x": 120000,
+      "y": 120000,
+    },
+    {
+      "x": -20000,
+      "y": 120000,
+-   },
+-   {
+-     "x": -20000,
+-     "y": -20000,
+-   },
+-   {
+-     "x": 40000,
+-     "y": -20000,
+-   },
+-   {
+-     "x": 120000,
+-     "y": -20000,
+    },
+  ]
+
+ ❯ test/pipeline/base/outline.test.ts:50:32
+     48|     // It begins at no corner a union would begin at.
+     49|     const wide = ring([120_000, 50_000], [120_000, 120_000], [50_000, …
+     50|     expect(outline(wide, DRY)).toEqual(wide);
+       |                                ^
+     51|     expect(outline(wide, WET)).toEqual(wide);
+     52|     const along = ring([M, 50_000], [120_000, 60_000], [120_000, 120_0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  02:09:01
+   Duration  4.03s (transform 75%, import 21%, tests 2%, setup 2%)
+
+  Transform  |layout| transforming modules took 2.86s · 75% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

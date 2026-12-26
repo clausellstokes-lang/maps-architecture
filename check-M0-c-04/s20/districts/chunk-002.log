@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/districts/ribbon-towns.test.ts (4 tests) 34886ms
+   ✓ flat CITY with the rings a seed draws, S1 to S6 (3)
+     ✓ seed 1: the last stage’s districts hold its land, less what of the strips lies on it, and no more 15447ms
+     ✓ seeds 1 and 3: the law’s number of districts inside the last wall, give or take one; those outside named apart; none on two sides 17069ms
+   ✓ a ribbon S5d’s top-up grew (1)
+     ✓ is still the perimeter, with the land inside the last wall: the boundary made anew keeps its mark, and S6 is told 2349ms
+ ✓ |layout| test/districts/stage.test.ts (29 tests) 5664ms
+   ✓ containment 100 % by construction (§4.5; §5.3) (2)
+     ✓ every land point inside the perimeter lies on a district’s face, every point outside on the hinterland’s 1861ms
+   ✓ the edge test and the patch test (§4.5) (4)
+     ✓ every patch the grower held passed the patch test: area within the band’s top, compactness ≥ 0.5, no hole 454ms
+   ✓ F-WORK (C-0085), the edges of the input, determinism, the Stage (5)
+     ✓ a low grower.turns limit ends the grower by the leftover rule with work_cut; containment still 100 % 673ms
+   ✓ S6’s hand-over, read from its output (N-c1b-3, N-c1c-1, note 4) (4)
+     ✓ the arena key defaults to the ground arena: S6 with `key` omitted equals the keyed run, by runS6 and by the Stage 368ms
+     ✓ each district’s family reaches the quarter tree: one family for every kind gives the tree of no family penalty, not the shipped one 407ms
+   ✓ an outside region cut off from the frame is the hinterland’s (C-0245 (2); note 9) (1)
+     ✓ a primary ring road between the perimeter and the frame: every face it encloses outside the perimeter takes the hinterland’s id 385ms
+ ✓ |layout| test/districts/ribbon.test.ts (21 tests) 2935ms
+   ✓ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (8)
+     ✓ the boundary itself, its collinear vertices merged, clipped to the frame, with no overlay and no offset 389ms
+     ✓ the same boundary round no ribbon keeps the cell’s 50 m, whatever walls stand; `ribbon` false and an empty `loose` are nothing 416ms
+   ✓ LINE 2: the law counts the land inside the last wall (7)
+     ✓ a suburb of 30 ha or of 90 in faces of 1 ha takes none of the seeds and ends in districts of the band’s top and floor at most 316ms
+ ✓ |layout| test/districts/walls.test.ts (4 tests) 48701ms
+   ✓ gate wards on two enceintes (C-0257; the g13 integration check’s B-1) (4)
+     ✓ every gate ward sits within reach of its gate, on land met through compartments below the floor, behind its own wall and outside every inner enceinte; a gate with no free seat there, or beyond the limit, is dropped and reported 32095ms
+     ✓ two runs of one seed on two enceintes are identical (districts, typing, the report) 16406ms
+ ✓ |layout| test/districts/seeds.test.ts (4 tests) 95ms
+ ✓ |layout| test/districts/typing.test.ts (9 tests) 9ms
+
+ Test Files  6 passed (6)
+      Tests  71 passed (71)
+   Start at  06:00:55
+   Duration  98.91s (tests 94%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/districts/chunk-002.json

@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s20/m0
+
+ ❯ |layout| test/growth/s5ab/wall-foot.test.ts (4 tests | 1 failed) 4524ms
+   ✓ the node of the frame a fork is led to (`nearestReached`) (2)
+     ✓ is the asked one where the steps lead there; by a river between, the nearest on the bank of the starts 20ms
+     ✓ of two as near the lower one, in whatever order they are asked; an edge the lattice itself has shut is no step 13ms
+   ❯ a town with two main roads by hand (2)
+     ✓ the 500 m from the frame are asked road by road: one road to the east with places farther in, one to the north with none 3244ms
+     × with the frame at its bearing shut off, the fork goes to the nearest node of the frame it comes to that stands beside no road 1232ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/wall-foot.test.ts > a town with two main roads by hand > with the frame at its bearing shut off, the fork goes to the nearest node of the frame it comes to that stands beside no road
+AssertionError: expected 2691 to be greater than or equal to 5000
+ ❯ test/growth/s5ab/wall-foot.test.ts:89:25
+     87|     // Three steps of the lattice off that road, and no more than the …
+     88|     expect(end.x).toBe(-150_000);
+     89|     expect(toLine(end)).toBeGreaterThanOrEqual(2 * spacingCm);
+       |                         ^
+     90|     expect(toLine(end)).toBeLessThanOrEqual(6 * spacingCm);
+     91|     // Nearer ones there are, beside the road.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  05:32:26
+   Duration  7.65s (tests 60%, transform 31%, import 8%)
+
+  Transform  |layout| transforming modules took 2.34s · 31% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/mut/M5d.a.json

@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/s20-base/plat
+
+ ✓ |layout| test/growth/s5ab/boundary.test.ts (18 tests) 4577ms
+   ✓ stageBoundary (9)
+     ✓ stage 1 is S3's contour: its threshold, its selection, its contour 1680ms
+     ✓ stage k ≥ 2: {T ≤ t_k} ∪ enclosure(k − 1) holds stages 1 … k's land within one cell and the enclosure 1044ms
+     ✓ a walled stage's boundary is rounded over the enclosure it is handed, and withPins lays the same set again 793ms
+     ✓ an unwalled stage's boundary takes water by the reach it is asked with, and carries it to withPins; a dry town's is the same 532ms

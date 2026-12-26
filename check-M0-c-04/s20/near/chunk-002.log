@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/clusters.test.ts (25 tests) 3950ms
+   ✓ on a round town with four gate roads (10)
+     ✓ 60 ha asked, every side with land: four clusters, each clear of the town, the roads and one another 483ms
+     ✓ how many are asked, and how many of them are large by rule: past 108 ha one, past 162 two, of the kinds on a road 624ms
+   ✓ the ground and the lanes (4)
+     ✓ a river along one side: no cluster stands on it, nor has its lane over it 834ms
+     ✓ steep ground, or the edge of the frame, under any of its plots: none 335ms
+     ✓ a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too 522ms
+ ✓ |layout| test/growth/s5ab/boundary.test.ts (18 tests) 4729ms
+   ✓ stageBoundary (9)
+     ✓ stage 1 is S3's contour: its threshold, its selection, its contour 1755ms
+     ✓ stage k ≥ 2: {T ≤ t_k} ∪ enclosure(k − 1) holds stages 1 … k's land within one cell and the enclosure 1149ms
+     ✓ a walled stage's boundary is rounded over the enclosure it is handed, and withPins lays the same set again 757ms
+     ✓ an unwalled stage's boundary takes water by the reach it is asked with, and carries it to withPins; a dry town's is the same 582ms
+ ✓ |layout| test/growth/s5ab/far-bank-more.test.ts (7 tests) 120600ms
+   ✓ the far bank hangs on the town by its bridge, and has streets: river CITY (7)
+     ✓ 23 22044ms
+     ✓ 31 20626ms
+     ✓ 42 11321ms
+     ✓ 84 20057ms
+     ✓ 91 19715ms
+     ✓ 413 19138ms
+     ✓ 76, whose river bounds no wall: one part 7693ms
+ ✓ |layout| test/growth/s5ab/far-bank-towns.test.ts (6 tests) 105201ms
+   ✓ the far bank hangs on the town by its bridge, and has streets (3)
+     ✓ relief-60 CITY 11 (19.5 ha stood 67 m apart, and nobody built on them) 14545ms
+     ✓ river CITY 190 (32.8 ha, 62 m apart) 20899ms
+     ✓ river CITY 207 (18.2 ha, 61 m apart) 17754ms
+   ✓ what the round leaves as it was, by the digests of the tree before it (2)
+     ✓ no wall and no gate moves: flat CITY 5, and the three towns by a river here 4866ms
+     ✓ relief-60 CITY 12, whose far bank hung on the town already and whose bridge's road stood second or first: the last stage as it was 25541ms
+   ✓ the bridge's road among the first two (1)
+     ✓ river CITY 31: drawn fourth, it stands second, and the far bank has 20 ha and more; by the drawn order, under 10 21593ms
+ ✓ |layout| test/growth/s5ab/far-bank.test.ts (12 tests) 70278ms
+   ✓ the land outside is read on the stage's own lattice (LINE 1) (5)
+     ✓ a river of 60 m: land beyond it, no farther than the bridge's road reaches, none on the quay; the same after S5d has let the stage grow on 5104ms
+     ✓ a river of 290 m: land beyond it, no farther than the bridge's road reaches, none on the quay; the same after S5d has let the stage grow on 3570ms
+     ✓ a river of 310 m: none beyond it, and the stage names the bridge, none on the quay; the same after S5d has let the stage grow on 3688ms
+     ✓ a row on every stretch of the wall: none takes ground of the quay, where the whole lattice would give it some 12101ms
+     ✓ no loose cluster on the quay: as many as the wall allows, on six towns 17278ms
+   ✓ the bridge's road among the first two that share the land outside (LINE 2) (5)
+     ✓ drawn fourth of five it changes places with the second, and no other road moves 2500ms
+     ✓ drawn first or second it stays where it is 4820ms
+     ✓ drawn last, where the last falls out for want of land, its gate does not stand bare: the exchange comes before 2530ms
+     ✓ over a bridge of 310 m no road leads to land of the stage: none moves 4645ms
+     ✓ where the river bounds no wall the order is the drawn one 3380ms
+   ✓ the far bank hangs on the town by its bridge (LINE 4) (2)
+     ✓ rivers of 60, 150 and 250 m: the stage is one part, all of it in its outline, and of the quay the road's own nodes alone are open 8130ms
+     ✓ a road over a bridge of more than 300 m alone keeps none of the quay open 2532ms
+ ✓ |layout| test/growth/s5ab/field-anew.test.ts (2 tests) 14444ms
+   ✓ the field T as S5 begins (2)
+     ✓ a road beyond its gate laid elsewhere: the second stage's edge bulges along the new course, and not along the old 11827ms
+     ✓ no course laid again: S3's own field to the last bit, with a pull and without 2615ms
+
+ Test Files  6 passed (6)
+      Tests  70 passed (70)
+   Start at  04:13:27
+   Duration  327.31s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/near/chunk-002.json

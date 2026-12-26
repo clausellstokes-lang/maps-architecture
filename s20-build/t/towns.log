@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -5478840 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-5478840 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/outline-towns.test.ts (4 tests | 1 failed) 100945ms
+   ❯ S6 on towns with land outside the last wall (4)
+     × river CITY 11: under 0.05 ha of open land inside the wall; the wall over the water one edge at each gate; the stage's ground all in the outline 17666ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/outline-towns.test.ts > S6 on towns with land outside the last wall > river CITY 11: under 0.05 ha of open land inside the wall; the wall over the water one edge at each gate; the stage's ground all in the outline
+AssertionError: expected [] to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ test/districts/outline-towns.test.ts:63:20
+     61|       const trace = state.stages.filter((s) => s.wall !== null).at(-1)…
+     62|       const over: readonly WaterGate[] = trace?.waterGates ?? [];
+     63|       expect(over).toHaveLength(gates);
+       |                    ^
+     64|       const edges = roleEdges(plat, 'wall_gate');
+     65|       for (const g of over) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  01:52:13
+   Duration  105.36s (tests 96%, transform 3%, import 1%)
+

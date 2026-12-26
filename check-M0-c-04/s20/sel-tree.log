@@ -1,0 +1,70 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/siting/selection.test.ts (13 tests | 2 failed | 11 skipped) 12162ms
+   ↓ levelSet answers as on a fresh field, whatever it was asked before (11)
+     ↓ with pins A, then B, then A
+     ↓ with another threshold between
+     ↓ with other rings kept clear between: none, one on the edge of the selection, another there, both; and a ring added to the list handed in
+     ↓ with a second field between, on the same lattice object, at the same threshold, with other costs
+     ↓ with a rounding at the same threshold between, and none between two roundings: neither hands out the other
+     ↓ with another reach, other nodes held (by the array handed in) and a later stage between
+     ↓ with an unwalled stage's reach over water between, on a town with a river
+     ↓ beside the rounding the reach over water changes nothing, on a town where the two rules differ
+     ↓ an empty selection, asked twice
+     ↓ two calls that differ in pins alone take the selection once
+     ↓ after S3 to S5 of the small fixture every stage holds the level set a fresh field gives
+   ❯ no source of the package writes what a kept selection stands on (2)
+     × no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 6423ms
+     × it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value 5738ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "growth/clusters.ts: centre.x += quot(p.x, wall.length, 'count', 'middle of the wall')",
++   "growth/clusters.ts: centre.y += quot(p.y, wall.length, 'count', 'middle of the wall')",
++ ]
+
+ ❯ test/siting/selection.test.ts:219:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value
+AssertionError: expected [ …(5) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    "siting/levelset.ts: f.lattice.points[0].x = 1 as Cm",
+    "siting/levelset.ts: this.x = 2",
+    "siting/levelset.ts: this.x = 3",
++   "growth/clusters.ts: centre.x += quot(p.x, wall.length, 'count', 'middle of the wall')",
++   "growth/clusters.ts: centre.y += quot(p.y, wall.length, 'count', 'middle of the wall')",
+  ]
+
+ ❯ test/siting/selection.test.ts:247:21
+    245|       'z8(s).reverse()', 's.contour.length = 0', 'f.lattice.costs.rese…
+    246|     ]));
+    247|     expect(r.moved).toEqual(at(['f.lattice.points[0].x = 1 as Cm', 'th…
+       |                     ^
+    248|   });
+    249| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 skipped (13)
+   Start at  06:16:19
+   Duration  16.13s (tests 76%, transform 18%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/sel-tree.json

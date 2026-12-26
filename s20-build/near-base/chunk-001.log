@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/s20-base/plat
+
+ ✓ |layout| test/growth/s5ab/clusters.test.ts (25 tests) 3924ms
+   ✓ on a round town with four gate roads (10)
+     ✓ 60 ha asked, every side with land: four clusters, each clear of the town, the roads and one another 543ms
+     ✓ how many are asked, and how many of them are large by rule: past 108 ha one, past 162 two, of the kinds on a road 651ms
+   ✓ the ground and the lanes (4)
+     ✓ a river along one side: no cluster stands on it, nor has its lane over it 827ms
+     ✓ steep ground, or the edge of the frame, under any of its plots: none 303ms
+     ✓ a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too 411ms
+ ✓ |layout| test/growth/s5ab/growth.test.ts (13 tests) 119752ms
+   ✓ S5a / S5b on the CITY fixture (7)
+     ✓ every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T) 38142ms
+     ✓ the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled 14577ms
+     ✓ T is one field: stage 1 stands on S3's, stage 2 reads it as made anew of S4's roads, S5b re-settles that one, never a new one; the ribbon's own is another 13489ms
+     ✓ pins the junction each S5b road leaves on seed 2 15595ms
+     ✓ each S5b road's op carries its way's lineage key (§6.3) 4496ms
+     ✓ is deterministic: the same seed grows the same stages, roads, gates and walls 9257ms
+   ✓ the steps and the Stage declarations (3)
+     ✓ s5bStage(k) then s5aStage(k) are runS5ab's steps: declared, S5, the town root's growth.mainroad and growth.weight streams 4301ms
+     ✓ a wall across every course: every destination unserved invalid, its faults named, no road committed 4834ms
+     ✓ a stage capped with nothing to add folds into the last stage with land, its quota with it 4298ms
+   ✓ S5a / S5b on the frames whose stages take the other branches (3)
+     ✓ N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 4634ms
+     ✓ a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2) 4251ms
+     ✓ a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (a made case) 1861ms
+ ✓ |layout| test/growth/s5ab/guards.test.ts (16 tests) 16ms
+ ✓ |layout| test/growth/s5ab/given-lanes.test.ts (5 tests) 491ms
+ ✓ |layout| test/growth/s5ab/field-anew.test.ts (2 tests) 13971ms
+   ✓ the field T as S5 begins (2)
+     ✓ a road beyond its gate laid elsewhere: the second stage's edge bulges along the new course, and not along the old 11532ms
+     ✓ no course laid again: S3's own field to the last bit, with a pull and without 2436ms

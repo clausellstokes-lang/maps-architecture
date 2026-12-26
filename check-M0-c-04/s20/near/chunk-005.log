@@ -1,0 +1,75 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/ribbon.test.ts (25 tests) 172467ms
+   ✓ the land along one gate road on even ground (5)
+     ✓ is a wedge along it, 4.6 to 5.2 times as long as half its width at a = 4, and nothing lies along the wall beyond it 1001ms
+     ✓ is half a hexagon round the gate at a = 1: no more than 1.3 times as long as half its width 713ms
+     ✓ two gate roads 200 m apart share one ribbon 361ms
+     ✓ where no road leaves the town there is no land, and the stage folds 370ms
+     ✓ a road that leaves twice has land at both places 348ms
+   ✓ a gate road that takes a bridge right behind its gate (7)
+     ✓ over a river of 20 m the land follows it to the far bank, in one ring 1546ms
+     ✓ over a river of 40 m the land follows it to the far bank, in one ring 1373ms
+     ✓ over a river of 80 m the land follows it to the far bank, in one ring 1506ms
+     ✓ over a river of 150 m the land follows it to the far bank, in one ring 1374ms
+     ✓ over a river of 250 m the land follows it to the far bank, in one ring 1292ms
+     ✓ the same bridge with the road on this bank leaves the far bank empty 544ms
+     ✓ a road that runs 250 m along the quay to its bridge has most of its land over there, and the rest on the quay 321ms
+   ✓ the last stage of flat towns (5)
+     ✓ CITY 1, its own walls and 30 ha outside, shared evenly: nine tenths of that land within 100 m of a main road 19250ms
+     ✓ CITY 7, its own walls and 30 ha outside, shared evenly: nine tenths of that land within 100 m of a main road 14956ms
+     ✓ CITY 101, its own walls and 30 ha outside, shared evenly: nine tenths of that land within 100 m of a main road 15338ms
+     ✓ with one wall it is the second stage, along the gate roads as well, and its boundary says so with other pins too 3547ms
+     ✓ where no wall stands before it the stage grows over T, its count and its crossings read on its own edge 3736ms
+   ✓ how many main roads a ribbon gets (§4.4 S5b) (8)
+     ✓ is read off the edge before it: the same count and the same crossings at a = 4 and a = 1.3, whose outlines are not the same 37802ms
+     ✓ flat CITY 1 with its side streets: the crossings are the last wall's main gates 20120ms
+     ✓ flat CITY 2 with its side streets: the crossings are the last wall's main gates 6004ms
+     ✓ flat CITY 3 with its side streets: the crossings are the last wall's main gates 17940ms
+     ✓ flat CITY 4 with its side streets: the crossings are the last wall's main gates 5485ms
+     ✓ a street and its road beyond the gate that meet on that edge itself are one crossing 1250ms
+     ✓ two walls: the trace of the second and S3's first field are not touched by the ribbon 16265ms
+ ✓ |layout| test/growth/s5ab/shares.test.ts (13 tests) 9828ms
+   ✓ a round town on even ground, four roads a quarter turn apart, each with half the land of the one before (6)
+     ✓ 30 ha: 16, 8, 4 and 2 ha, the first two within a tenth and the last two within a fifth, at two turns of the cross 718ms
+     ✓ a road of weight 0 has a bare gate, and its edges stay cheap for the others 683ms
+     ✓ with reaches and 30 ha asked no road comes near its own: the same threshold, selection and outline as without 542ms
+     ✓ with 200 ha asked each road ends at its reach, 1 200, 1 024, 900 and 812 m, and takes in width what it lost in length 1019ms
+     ✓ an island the reach leaves apart from the town is no part of the edge 383ms
+   ✓ the numbers in a stage (3)
+     ✓ a road reads the number of its own place, also where the second of the list does not leave the town 2321ms
+     ✓ 64 roads are the most a stage serves 1952ms
+     ✓ shared evenly, with no reach, no row and no cluster, it is the plain ribbon to the last bit 1753ms
+ ✓ |layout| test/growth/s5ab/proof.test.ts (3 tests) 5064ms
+   ✓ S5a's strips with the pond's stop withheld (N-16) (3)
+     ✓ handed every stop, the strips are laid and keep off the pond and the puddle 1981ms
+     ✓ the puddle's stop withheld: a setback edge crossing it between two dry vertices refuses the strips' batch, nothing written 1651ms
+     ✓ the pond's stop withheld: a setback vertex in the pond refuses the strips' batch, nothing written 1430ms
+ ✓ |layout| test/growth/s5ab/second-try.test.ts (5 tests) 7654ms
+   ✓ a later stage's second try (C-0567) (5)
+     ✓ the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips' 1752ms
+     ✓ nothing beside the wall: the strategy runs once 1630ms
+     ✓ a trace refused for another reason is not tried again 1065ms
+     ✓ the second try refused too: the first refusal is the answer 1073ms
+     ✓ a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14)) 2131ms
+ ✓ |layout| test/growth/s5ab/resettle.test.ts (5 tests) 3057ms
+   ✓ resettleT (5)
+     ✓ equals a full recompute over the extended road set, lowering exactly the nodes whose T falls (60 road sets) 2970ms
+ ✓ |layout| test/growth/s5ab/q173.test.ts (8 tests) 270427ms
+   ✓ Q173: the boundary S5a hands the stage-2 trace is clean, and the trace commits with every gate of it at its point (8)
+     ✓ relief-60 default seed 118 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point 17136ms
+     ✓ relief-3000 default seed 32 (was E_INVARIANT trace: gate gate:7 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point 34457ms
+     ✓ relief-3000 default seed 81 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point 50866ms
+     ✓ relief-3000 default seed 188 (was E_INVARIANT trace: gate gate:9 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point 32656ms
+     ✓ relief-60 coarse seed 118 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point 15676ms
+     ✓ relief-3000 coarse seed 32 (was E_INVARIANT trace: gate gate:7 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point 35080ms
+     ✓ relief-3000 coarse seed 81 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point 51551ms
+     ✓ relief-3000 coarse seed 188 (was E_INVARIANT trace: gate gate:9 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point 32998ms
+
+ Test Files  6 passed (6)
+      Tests  59 passed (59)
+   Start at  04:29:40
+   Duration  477.47s (tests 98%, import 1%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/near/chunk-005.json

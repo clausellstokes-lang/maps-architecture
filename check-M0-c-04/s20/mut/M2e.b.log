@@ -1,0 +1,20 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s20/m1
+
+ ✓ |layout| test/growth/s5ab/far-bank-towns.test.ts (6 tests) 89990ms
+   ✓ the far bank hangs on the town by its bridge, and has streets (3)
+     ✓ relief-60 CITY 11 (19.5 ha stood 67 m apart, and nobody built on them) 12715ms
+     ✓ river CITY 190 (32.8 ha, 62 m apart) 17203ms
+     ✓ river CITY 207 (18.2 ha, 61 m apart) 15260ms
+   ✓ what the round leaves as it was, by the digests of the tree before it (2)
+     ✓ no wall and no gate moves: flat CITY 5, and the three towns by a river here 4576ms
+     ✓ relief-60 CITY 12, whose far bank hung on the town already and whose bridge's road stood second or first: the last stage as it was 22280ms
+   ✓ the bridge's road among the first two (1)
+     ✓ river CITY 31: drawn fourth, it stands second, and the far bank has 20 ha and more; by the drawn order, under 10 17954ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  05:32:33
+   Duration  93.59s (tests 96%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/mut/M2e.b.json

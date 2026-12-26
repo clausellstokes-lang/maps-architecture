@@ -1,0 +1,91 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/siting/selection.test.ts (13 tests | 4 failed) 19716ms
+   ❯ levelSet answers as on a fresh field, whatever it was asked before (11)
+     × with an unwalled stage's reach over water between, on a town with a river 557ms
+     × beside the rounding the reach over water changes nothing, on a town where the two rules differ 557ms
+   ❯ no source of the package writes what a kept selection stands on (2)
+     × no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 6689ms
+     × it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value 5841ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > with an unwalled stage's reach over water between, on a town with a river
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ test/siting/selection.test.ts:149:76
+    147|     const want = asked.map((o) => fresh(field, threshold.t, o));
+    148|     expect(asked.map((o) => record(levelSet(f, threshold.t, o)))).toEq…
+    149|     expect(new Set(want.slice(0, 3).map((w) => w.selected.join(''))).s…
+       |                                                                            ^
+    150|     // A rounded stage has its own rule for water: the reach is not re…
+    151|     expect(want[4]).toEqual(want[5]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > beside the rounding the reach over water changes nothing, on a town where the two rules differ
+AssertionError: expected 1 to be greater than 5
+ ❯ test/siting/selection.test.ts:165:24
+    163|     const [spanned, share] = [spannedWater(field, plain.selected, 15_0…
+    164|     const out = [...plain.selected.keys()].filter((i) => plain.selecte…
+    165|     expect(out.length).toBeGreaterThan(5);
+       |                        ^
+    166|   });
+    167|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "growth/clusters.ts: centre.x += quot(p.x, wall.length, 'count', 'middle of the wall')",
++   "growth/clusters.ts: centre.y += quot(p.y, wall.length, 'count', 'middle of the wall')",
++ ]
+
+ ❯ test/siting/selection.test.ts:219:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value
+AssertionError: expected [ …(5) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    "siting/levelset.ts: f.lattice.points[0].x = 1 as Cm",
+    "siting/levelset.ts: this.x = 2",
+    "siting/levelset.ts: this.x = 3",
++   "growth/clusters.ts: centre.x += quot(p.x, wall.length, 'count', 'middle of the wall')",
++   "growth/clusters.ts: centre.y += quot(p.y, wall.length, 'count', 'middle of the wall')",
+  ]
+
+ ❯ test/siting/selection.test.ts:247:21
+    245|       'z8(s).reverse()', 's.contour.length = 0', 'f.lattice.costs.rese…
+    246|     ]));
+    247|     expect(r.moved).toEqual(at(['f.lattice.points[0].x = 1 as Cm', 'th…
+       |                     ^
+    248|   });
+    249| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  4 failed | 38 passed (42)
+   Start at  03:43:34
+   Duration  228.19s (tests 98%, transform 2%, import 1%)
+

@@ -1,0 +1,52 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s20/m0
+
+ ❯ |layout| test/growth/s5ab/far-bank.test.ts (12 tests | 1 failed) 56454ms
+   ✓ the land outside is read on the stage's own lattice (LINE 1) (5)
+     ✓ a river of 60 m: land beyond it, no farther than the bridge's road reaches, none on the quay; the same after S5d has let the stage grow on 5115ms
+     ✓ a river of 290 m: land beyond it, no farther than the bridge's road reaches, none on the quay; the same after S5d has let the stage grow on 3705ms
+     ✓ a river of 310 m: none beyond it, and the stage names the bridge, none on the quay; the same after S5d has let the stage grow on 3724ms
+     ✓ a row on every stretch of the wall: none takes ground of the quay, where the whole lattice would give it some 9977ms
+     ✓ no loose cluster on the quay: as many as the wall allows, on six towns 15068ms
+   ✓ the bridge's road among the first two that share the land outside (LINE 2) (5)
+     ✓ drawn fourth of five it changes places with the second, and no other road moves 2303ms
+     ✓ drawn first or second it stays where it is 4541ms
+     ✓ drawn last, where the last falls out for want of land, its gate does not stand bare: the exchange comes before 2187ms
+     ✓ over a bridge of 310 m no road leads to land of the stage: none moves 4378ms
+     ✓ where the river bounds no wall the order is the drawn one 3097ms
+   ❯ the far bank hangs on the town by its bridge (LINE 4) (2)
+     × rivers of 60, 150 and 250 m: the stage is one part, all of it in its outline, and of the quay the road's own nodes alone are open 2346ms
+     · a road over a bridge of more than 300 m alone keeps none of the quay open
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank.test.ts > the far bank hangs on the town by its bridge (LINE 4) > rivers of 60, 150 and 250 m: the stage is one part, all of it in its outline, and of the quay the road's own nodes alone are open
+AssertionError: expected [ +0, 1, +0 ] to deeply equal [ Infinity, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   Infinity,
+    0,
++   1,
+    0,
+  ]
+
+ ❯ test/growth/s5ab/far-bank.test.ts:176:91
+    174|       expect([...road].filter((i) => water[i] === 0 && own[i] === 1).l…
+    175|       expect([...road].filter((i) => water[i] === 1).length).toBeGreat…
+    176|       for (const i of road) expect([lattice.room?.[i], lattice.water[i…
+       |                                                                                           ^
+    177|       for (const i of quayOf(g, 2)) expect([lattice.room?.[i], lattice…
+    178|       expect(points.flatMap((_, i) => (wet[i] === 1 && !road.has(i) &&…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (12)
+   Start at  05:28:10
+   Duration  59.82s (tests 95%, transform 4%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/mut/M4a.a.json

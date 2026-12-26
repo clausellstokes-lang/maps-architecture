@@ -1,0 +1,122 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s20/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1642168483 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1642168483 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/far-bank.test.ts (12 tests | 4 failed | 7 skipped) 24800ms
+   ❯ the bridge's road among the first two that share the land outside (LINE 2) (5)
+     × drawn fourth of five it changes places with the second, and no other road moves 4808ms
+     × drawn first or second it stays where it is 6742ms
+     × drawn last, where the last falls out for want of land, its gate does not stand bare: the exchange comes before 3141ms
+     × over a bridge of 310 m no road leads to land of the stage: none moves 5943ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank.test.ts > the bridge's road among the first two that share the land outside (LINE 2) > drawn fourth of five it changes places with the second, and no other road moves
+AssertionError: expected [ +0, 2, 3, 1, 4 ] to deeply equal [ 1, +0, 3, 2, 4 ]
+
+- Expected
++ Received
+
+  [
+-   1,
+    0,
+-   3,
+    2,
++   3,
++   1,
+    4,
+  ]
+
+ ❯ test/growth/s5ab/far-bank.test.ts:132:19
+    130|   it('drawn fourth of five it changes places with the second, and no o…
+    131|     const { order, weights, farHa } = shared(FOURTH);
+    132|     expect(order).toEqual([1, 0, 3, 2, 4]);
+       |                   ^
+    133|     // The weights go by the places: the town's fall between any two t…
+    134|     expect(weights[0]).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank.test.ts > the bridge's road among the first two that share the land outside (LINE 2) > drawn first or second it stays where it is
+AssertionError: expected [ +0, 1, 2, 3, 4 ] to deeply equal [ 1, +0, 2, 3, 4 ]
+
+- Expected
++ Received
+
+  [
+-   1,
+    0,
++   1,
+    2,
+    3,
+    4,
+  ]
+
+ ❯ test/growth/s5ab/far-bank.test.ts:142:54
+    140|   it('drawn first or second it stays where it is', () => {
+    141|     expect(shared([0.95, 0.9, 0.8, 0.7, 0.1]).order).toEqual([0, 1, 2,…
+    142|     expect(shared([0.85, 0.9, 0.8, 0.7, 0.1]).order).toEqual([1, 0, 2,…
+       |                                                      ^
+    143|   });
+    144|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank.test.ts > the bridge's road among the first two that share the land outside (LINE 2) > drawn last, where the last falls out for want of land, its gate does not stand bare: the exchange comes before
+AssertionError: expected [ +0, 2, 3, 4, 1 ] to deeply equal [ 1, +0, 3, 4, 2 ]
+
+- Expected
++ Received
+
+  [
+-   1,
+    0,
++   2,
+    3,
+    4,
+-   2,
++   1,
+  ]
+
+ ❯ test/growth/s5ab/far-bank.test.ts:147:24
+    145|   it('drawn last, where the last falls out for want of land, its gate …
+    146|     const last = shared([0.05, 0.9, 0.8, 0.7, 0.1]);
+    147|     expect(last.order).toEqual([1, 0, 3, 4, 2]);
+       |                        ^
+    148|     expect(last.weights[4]).toBe(0);
+    149|     expect(last.weights[1]).toBeGreaterThan(0.4);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank.test.ts > the bridge's road among the first two that share the land outside (LINE 2) > over a bridge of 310 m no road leads to land of the stage: none moves
+AssertionError: expected [ +0, 2, 3, 1, 4 ] to deeply equal [ 1, +0, 3, 2, 4 ]
+
+- Expected
++ Received
+
+  [
+-   1,
+    0,
+-   3,
+    2,
++   3,
++   1,
+    4,
+  ]
+
+ ❯ test/growth/s5ab/far-bank.test.ts:155:49
+    153|   it('over a bridge of 310 m no road leads to land of the stage: none …
+    154|     expect(shared(FOURTH, { w: 31_000 })).toMatchObject({ order: [1, 2…
+    155|     expect(shared(FOURTH, { w: 29_000 }).order).toEqual([1, 0, 3, 2, 4…
+       |                                                 ^
+    156|   });
+    157|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed | 7 skipped (12)
+   Start at  02:11:26
+   Duration  28.88s (tests 86%, transform 11%, import 2%)
+

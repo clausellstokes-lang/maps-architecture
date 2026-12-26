@@ -1,0 +1,130 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s20/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1487381142 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1487381142 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-bank.test.ts (23 tests | 1 failed | 22 skipped) 8478ms
+   ❯ the quay is no land of the last stage (LINE 3) (6)
+     × a pocket between the wall and a suburb beyond the river, with the quay and the water in it, is not filled; one of plain ground is 8473ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > the quay is no land of the last stage (LINE 3) > a pocket between the wall and a suburb beyond the river, with the quay and the water in it, is not filled; one of plain ground is
+AssertionError: expected [ 3666, 3787, 3907, 3908, 4028, …(89) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   3666,
++   3787,
++   3907,
++   3908,
++   4028,
++   4147,
++   4268,
++   4387,
++   4508,
++   4628,
++   4748,
++   4868,
++   4869,
++   4989,
++   5109,
++   5230,
++   5350,
++   5470,
++   5590,
++   5711,
++   5830,
++   5831,
++   5950,
++   6069,
++   6190,
++   6309,
++   6430,
++   6549,
++   6670,
++   6789,
++   6909,
++   7029,
++   7030,
++   7150,
++   7269,
++   7389,
++   7509,
++   7629,
++   7749,
++   7870,
++   7989,
++   8109,
++   8228,
++   8468,
++   8588,
++   8708,
++   8829,
++   8948,
++   9068,
++   9188,
++   9308,
++   9428,
++   9548,
++   9668,
++   9788,
++   9908,
++   9909,
++   10029,
++   10149,
++   10269,
++   10389,
++   10510,
++   10629,
++   10750,
++   10869,
++   10990,
++   11110,
++   11230,
++   11349,
++   11350,
++   11470,
++   11590,
++   11710,
++   11830,
++   11950,
++   12070,
++   12191,
++   12311,
++   12432,
++   12551,
++   12552,
++   12671,
++   12791,
++   12792,
++   12911,
++   13030,
++   13151,
++   13270,
++   13390,
++   13509,
++   13629,
++   13747,
++   13748,
++   13867,
++ ]
+
+ ❯ test/growth/s5ab/later-bank.test.ts:263:60
+    261|     const spanned = (north: boolean): boolean => set.selected.some((v,…
+    262|     expect([spanned(true), spanned(false)]).toEqual([true, true]);
+    263|     expect([...quay].filter((i) => set.selected[i] === 1)).toEqual([]);
+       |                                                            ^
+    264|     expect(set.selected[pit]).toBe(1);
+    265|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 skipped (23)
+   Start at  02:15:21
+   Duration  12.18s (tests 71%, transform 23%, import 5%)
+

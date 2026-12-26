@@ -1,0 +1,81 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s20/m2
+
+ ❯ |layout| test/pipeline/base/outline.test.ts (10 tests | 1 failed) 16ms
+   ❯ all the land inside the last wall belongs to the town (5)
+     ✓ an edge 20 m within the wall for 200 m: the 0.4 ha are in the outline, all else is as it was 4ms
+     × an edge outside the wall everywhere, or on its line, is the outline itself, vertex for vertex, those of a straight run too 9ms
+     · an edge that crosses the wall four times gives one ring, whichever way the wall is written
+     · a pocket the edge and the wall close off between them is the town's
+     · with no ring the refusal says so by name, and an overlay's own is handed on
+   ↓ the wall over the water is one edge from bank to bank (5)
+     · an edge that crosses a water gate's chord once: the water it holds beyond is the river's, and the outline comes along the bank to the gate
+     · twice: nothing beyond the chord is left, and no vertex on it
+     · by a vertex of its own on the chord, or along it for a while: the same
+     · one that touches the chord alone does not cross it: what it holds beyond stays, and its vertex there goes
+     · ground of the stage that hangs on the town by that water alone stays with it
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > all the land inside the last wall belongs to the town > an edge outside the wall everywhere, or on its line, is the outline itself, vertex for vertex, those of a straight run too
+AssertionError: expected [ { x: -20000, y: -20000 }, …(3) ] to deeply equal [ { x: 120000, y: 50000 }, …(6) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": 120000,
+-     "y": 50000,
++     "x": -20000,
++     "y": -20000,
+    },
+    {
+      "x": 120000,
+-     "y": 120000,
++     "y": -20000,
+    },
+    {
+-     "x": 50000,
++     "x": 120000,
+      "y": 120000,
+    },
+    {
+      "x": -20000,
+      "y": 120000,
+-   },
+-   {
+-     "x": -20000,
+-     "y": -20000,
+-   },
+-   {
+-     "x": 40000,
+-     "y": -20000,
+-   },
+-   {
+-     "x": 120000,
+-     "y": -20000,
+    },
+  ]
+
+ ❯ test/pipeline/base/outline.test.ts:50:32
+     48|     // It begins at no corner a union would begin at.
+     49|     const wide = ring([120_000, 50_000], [120_000, 120_000], [50_000, …
+     50|     expect(outline(wide, DRY)).toEqual(wide);
+       |                                ^
+     51|     expect(outline(wide, WET)).toEqual(wide);
+     52|     const along = ring([M, 50_000], [120_000, 60_000], [120_000, 120_0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (10)
+   Start at  05:28:41
+   Duration  3.14s (transform 83%, import 15%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 2.50s · 83% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s20/mut/M3c.a.json

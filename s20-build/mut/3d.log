@@ -1,0 +1,191 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s20/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1848087549 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1848087549 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/pipeline/base/outline.test.ts (10 tests | 5 failed) 69ms
+   ❯ the wall over the water is one edge from bank to bank (5)
+     × an edge that crosses a water gate's chord once: the water it holds beyond is the river's, and the outline comes along the bank to the gate 12ms
+     × twice: nothing beyond the chord is left, and no vertex on it 2ms
+     × by a vertex of its own on the chord, or along it for a while: the same 10ms
+     × one that touches the chord alone does not cross it: what it holds beyond stays, and its vertex there goes 11ms
+     × ground of the stage that hangs on the town by that water alone stays with it 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > the wall over the water is one edge from bank to bank > an edge that crosses a water gate's chord once: the water it holds beyond is the river's, and the outline comes along the bank to the gate
+AssertionError: expected [ [ +0, +0 ], [ 100000, +0 ], …(3) ] to deeply equal [ [ +0, +0 ], [ 100000, +0 ], …(4) ]
+
+- Expected
++ Received
+
+@@ -10,16 +10,12 @@
+    [
+      100000,
+      130000,
+    ],
+    [
+-     50000,
++     45000,
+      130000,
+-   ],
+-   [
+-     50000,
+-     100000,
+    ],
+    [
+      0,
+      100000,
+    ],
+
+ ❯ test/pipeline/base/outline.test.ts:91:24
+     89|     const edge = ring([0, 0], [M, 0], [M, 130_000], [45_000, 130_000],…
+     90|     const got = outline(edge, WET);
+     91|     expect(plain(got)).toEqual([[0, 0], [M, 0], [M, 130_000], [EAST, 1…
+       |                        ^
+     92|     expect(between(got)).toEqual([]);
+     93|     expect(got.some((p) => p.x === EAST && p.y === M)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > the wall over the water is one edge from bank to bank > twice: nothing beyond the chord is left, and no vertex on it
+AssertionError: expected [ [ +0, +0 ], [ 100000, +0 ], …(4) ] to deeply equal [ [ +0, +0 ], [ 100000, +0 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -10,9 +10,17 @@
+    [
+      100000,
+      100000,
+    ],
+    [
++     47100,
++     110000,
++   ],
++   [
++     43000,
++     110300,
++   ],
++   [
+      0,
+      100000,
+    ],
+  ]
+
+ ❯ test/pipeline/base/outline.test.ts:98:39
+     96|   it('twice: nothing beyond the chord is left, and no vertex on it', (…
+     97|     const edge = ring([0, 0], [M, 0], [M, 99_000], [47_000, 99_000], […
+     98|     expect(plain(outline(edge, WET))).toEqual(plain(WALL));
+       |                                       ^
+     99|     expect(between(outline(edge, WET))).toEqual([]);
+    100|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > the wall over the water is one edge from bank to bank > by a vertex of its own on the chord, or along it for a while: the same
+AssertionError: expected [ [ +0, +0 ], [ 100000, +0 ], …(3) ] to deeply equal [ [ +0, +0 ], [ 100000, +0 ], …(4) ]
+
+- Expected
++ Received
+
+@@ -10,16 +10,12 @@
+    [
+      100000,
+      130000,
+    ],
+    [
+-     50000,
++     45000,
+      130000,
+-   ],
+-   [
+-     50000,
+-     100000,
+    ],
+    [
+      0,
+      100000,
+    ],
+
+ ❯ test/pipeline/base/outline.test.ts:105:71
+    103|     const at = ring([0, 0], [M, 0], [M, 130_000], [45_000, 130_000], […
+    104|     const along = ring([0, 0], [M, 0], [M, 130_000], [44_000, 130_000]…
+    105|     for (const edge of [at, along]) expect(plain(outline(edge, WET))).…
+       |                                                                       ^
+    106|   });
+    107|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > the wall over the water is one edge from bank to bank > one that touches the chord alone does not cross it: what it holds beyond stays, and its vertex there goes
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/pipeline/base/outline.test.ts:122:65
+    120|     const south = ring([0, 0], [30_000, -20_000], [60_000, -20_000], […
+    121|     expect(insideRing(outline(south, WET), P(45_000, -10_000))).toBe(t…
+    122|     expect(insideRing(outline(south, WET), P(48_000, 110_000))).toBe(f…
+       |                                                                 ^
+    123|   });
+    124|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/pipeline/base/outline.test.ts > the wall over the water is one edge from bank to bank > ground of the stage that hangs on the town by that water alone stays with it
+AssertionError: expected [ [ +0, +0 ], [ 100000, +0 ], …(6) ] to deeply equal [ [ +0, +0 ], [ 100000, +0 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -10,9 +10,25 @@
+    [
+      100000,
+      100000,
+    ],
+    [
++     47000,
++     105000,
++   ],
++   [
++     90000,
++     105000,
++   ],
++   [
++     90000,
++     140000,
++   ],
++   [
++     44000,
++     140000,
++   ],
++   [
+      0,
+      100000,
+    ],
+  ]
+
+ ❯ test/pipeline/base/outline.test.ts:133:72
+    131|     expect(between(got)).toEqual([]);
+    132|     // With no such ground there the water goes, and what hangs on it.
+    133|     expect(plain(outline(edge, { ...WET, dry: [P(10_000, 10_000)] })))…
+       |                                                                        ^
+    134|   });
+    135| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 5 passed (10)
+   Start at  02:09:07
+   Duration  5.98s (transform 82%, import 15%, tests 1%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.59s · 82% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

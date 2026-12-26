@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s20/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 526284273 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=526284273 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/far-bank.test.ts (12 tests | 1 failed | 7 skipped) 21343ms
+   ❯ the bridge's road among the first two that share the land outside (LINE 2) (5)
+     × over a bridge of 310 m no road leads to land of the stage: none moves 2597ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank.test.ts > the bridge's road among the first two that share the land outside (LINE 2) > over a bridge of 310 m no road leads to land of the stage: none moves
+AssertionError: expected { order: [ 1, +0, 3, 2, 4 ], …(2) } to match object { Object (order, farHa) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "farHa": 0,
+    "order": [
+      1,
+-     2,
+-     3,
+      0,
++     3,
++     2,
+      4,
+    ],
+  }
+
+ ❯ test/growth/s5ab/far-bank.test.ts:154:43
+    152|
+    153|   it('over a bridge of 310 m no road leads to land of the stage: none …
+    154|     expect(shared(FOURTH, { w: 31_000 })).toMatchObject({ order: [1, 2…
+       |                                           ^
+    155|     expect(shared(FOURTH, { w: 29_000 }).order).toEqual([1, 0, 3, 2, 4…
+    156|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 7 skipped (12)
+   Start at  02:12:26
+   Duration  25.80s (tests 83%, transform 14%, import 3%)
+

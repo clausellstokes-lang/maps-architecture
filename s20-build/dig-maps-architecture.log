@@ -1,0 +1,199 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 673249057 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=673249057 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/zz.test.ts (23 tests | 8 failed | 15 skipped) 90997ms
+   ❯ no river bounds the later walls: every stage as recorded on the tree before the round (8)
+     × flat CITY 1 15690ms
+     × flat CITY 2 3939ms
+     × flat CITY 3 16566ms
+     × river CITY 1 18656ms
+     × river CITY 2 4628ms
+     × river CITY 3 20692ms
+     × river CITY 4 5957ms
+     × river CITY 5 4867ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/zz.test.ts > no river bounds the later walls: every stage as recorded on the tree before the round > flat CITY 1
+AssertionError: expected [ '9c1ea9c3c3826758', …(1) ] to deeply equal [ 'f6c707af89d54fef', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "f6c707af89d54fef",
+-   "e673fe915e52bec1",
++   "9c1ea9c3c3826758",
++   "9479ebacd9aa2bb1",
+  ]
+
+ ❯ test/growth/s5ab/zz.test.ts:351:19
+    349|         return digestOfStage(s);
+    350|       });
+    351|       expect(got).toEqual(digests);
+       |                   ^
+    352|     });
+    353|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/zz.test.ts > no river bounds the later walls: every stage as recorded on the tree before the round > flat CITY 2
+AssertionError: expected [ 'a1b6a819e93cc0e7' ] to deeply equal [ '1ec289efaecae2e5' ]
+
+- Expected
++ Received
+
+  [
+-   "1ec289efaecae2e5",
++   "a1b6a819e93cc0e7",
+  ]
+
+ ❯ test/growth/s5ab/zz.test.ts:351:19
+    349|         return digestOfStage(s);
+    350|       });
+    351|       expect(got).toEqual(digests);
+       |                   ^
+    352|     });
+    353|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/zz.test.ts > no river bounds the later walls: every stage as recorded on the tree before the round > flat CITY 3
+AssertionError: expected [ 'a818a9ddf9c10901', …(1) ] to deeply equal [ '1972a9c6282ef2cf', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "1972a9c6282ef2cf",
+-   "a50192d323968d8a",
++   "a818a9ddf9c10901",
++   "28f065bfce46c09c",
+  ]
+
+ ❯ test/growth/s5ab/zz.test.ts:351:19
+    349|         return digestOfStage(s);
+    350|       });
+    351|       expect(got).toEqual(digests);
+       |                   ^
+    352|     });
+    353|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/zz.test.ts > no river bounds the later walls: every stage as recorded on the tree before the round > river CITY 1
+AssertionError: expected [ '921ca07cc661fcd1', …(1) ] to deeply equal [ 'c7eb3a913950815b', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "c7eb3a913950815b",
+-   "75cdea0fae274a15",
++   "921ca07cc661fcd1",
++   "02a78a8c94913656",
+  ]
+
+ ❯ test/growth/s5ab/zz.test.ts:351:19
+    349|         return digestOfStage(s);
+    350|       });
+    351|       expect(got).toEqual(digests);
+       |                   ^
+    352|     });
+    353|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/zz.test.ts > no river bounds the later walls: every stage as recorded on the tree before the round > river CITY 2
+AssertionError: expected [ 'a1348c08bb546d44' ] to deeply equal [ '879b9eee0134232c' ]
+
+- Expected
++ Received
+
+  [
+-   "879b9eee0134232c",
++   "a1348c08bb546d44",
+  ]
+
+ ❯ test/growth/s5ab/zz.test.ts:351:19
+    349|         return digestOfStage(s);
+    350|       });
+    351|       expect(got).toEqual(digests);
+       |                   ^
+    352|     });
+    353|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/zz.test.ts > no river bounds the later walls: every stage as recorded on the tree before the round > river CITY 3
+AssertionError: expected [ 'cdf4d831d7201167', …(1) ] to deeply equal [ 'd0b5ec5f53c30af1', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "d0b5ec5f53c30af1",
+-   "e224f6fe049887d7",
++   "cdf4d831d7201167",
++   "61076efd80dfff09",
+  ]
+
+ ❯ test/growth/s5ab/zz.test.ts:351:19
+    349|         return digestOfStage(s);
+    350|       });
+    351|       expect(got).toEqual(digests);
+       |                   ^
+    352|     });
+    353|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/zz.test.ts > no river bounds the later walls: every stage as recorded on the tree before the round > river CITY 4
+AssertionError: expected [ '1461fb3e902357f1' ] to deeply equal [ '01b528f0823b21d3' ]
+
+- Expected
++ Received
+
+  [
+-   "01b528f0823b21d3",
++   "1461fb3e902357f1",
+  ]
+
+ ❯ test/growth/s5ab/zz.test.ts:351:19
+    349|         return digestOfStage(s);
+    350|       });
+    351|       expect(got).toEqual(digests);
+       |                   ^
+    352|     });
+    353|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/zz.test.ts > no river bounds the later walls: every stage as recorded on the tree before the round > river CITY 5
+AssertionError: expected [ '4a68e5bb9415b7c6' ] to deeply equal [ 'd3ec4989513768f2' ]
+
+- Expected
++ Received
+
+  [
+-   "d3ec4989513768f2",
++   "4a68e5bb9415b7c6",
+  ]
+
+ ❯ test/growth/s5ab/zz.test.ts:351:19
+    349|         return digestOfStage(s);
+    350|       });
+    351|       expect(got).toEqual(digests);
+       |                   ^
+    352|     });
+    353|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 15 skipped (23)
+   Start at  02:04:11
+   Duration  95.16s (tests 96%, transform 4%, import 1%)
+
