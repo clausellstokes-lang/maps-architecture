@@ -1,0 +1,17 @@
+import { pathToFileURL } from 'node:url';
+const im = (p: string): Promise<any> => import(pathToFileURL(`${process.cwd()}/${p}`).href);
+const { RIVER_BLUEPRINT, runBase } = await im('packages/layout/src/index.ts');
+const S = await im('packages/layout/test/enceinte/support.ts').catch(() => ({}));
+const RIVER = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 45, rings: { walls: 2, growth: 1.6, riverLimitM: 1000 } };
+import { writeFileSync } from 'node:fs';
+const K = await im('packages/layout/node_modules/@plat/kernel/src/index.ts');
+const upto = process.argv[2];
+const r = runBase(RIVER, 2, upto ? { kind: 'stages', stages: [] } : { kind: 'all' });
+const k = r.model.kernel; const GROUND = (S as any).GROUND ?? 'ground';
+console.log(Object.keys(S).slice(0, 60));
+const plat = k.plat(GROUND);
+const { edgesWith } = S as any;
+const all = (await im('packages/layout/src/index.ts'));
+for (const g of ['gate:w0', 'gate:w1']) for (const e of edgesWith(plat, 'wall_gate', g)) console.log(g, e.level, JSON.stringify(e.a), JSON.stringify(e.b), JSON.stringify(e.rows));
+const gr = r.model.data.get('s5.growth');
+for (const s of gr.stages) console.log(s.k, s.gates.map((x: any) => x.id), JSON.stringify(s.shared));

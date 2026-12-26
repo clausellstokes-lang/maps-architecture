@@ -1,0 +1,129 @@
+--- a/plat/packages/layout/src/growth/mainRoads.ts	2026-12-26 05:20:15.707950350 +0000
++++ b/plat/packages/layout/src/growth/mainRoads.ts	2026-12-26 05:27:19.964663420 +0000
+@@ -1731,10 +1731,38 @@
+  * land the stage adds and the fold read the previous selection, the held nodes being land the stage adds. `moreCm2`: land
+  * asked of a walled stage beside its own.
+  */
++const LEAST_UNSERVED_CM2 = 0.5 * HA_CM2;
++/** The enclosure an unwalled stage after `wall` starts from: the last selection without its connected dry pieces outside that wall that no standing main road's course sets a node on. */
++function servedEnclosure(state: GrowthState, wall: readonly LatticePoint[]): Uint8Array {
++  const { lattice } = state.slice;
++  const sel = state.enclosure;
++  const n = sel.length;
++  const beyond = Uint8Array.from(sel, (v, i) => (v === 1 && lattice.interior[i] === 1 && lattice.water[i] === 0 && !insideRing(wall, lattice.points[i], true) ? 1 : 0));
++  const onRoad = new Set(standingCourses(state).flatMap((c) => c.nodes));
++  let out: Uint8Array | null = null;
++  const seen = new Uint8Array(n);
++  for (let i = 0; i < n; i += 1) {
++    if (beyond[i] !== 1 || seen[i] === 1) continue;
++    const piece = [i];
++    seen[i] = 1;
++    for (let j = 0; j < piece.length; j += 1) for (let d = 0; d < 6; d += 1) {
++      const v = lattice.adjacency[6 * piece[j] + d];
++      if (v >= 0 && beyond[v] === 1 && seen[v] === 0) { seen[v] = 1; piece.push(v); }
++    }
++    if (piece.length * lattice.cellAreaCm2 < LEAST_UNSERVED_CM2 || piece.some((u) => onRoad.has(u))) continue;
++    out ??= sel.slice();
++    for (const u of piece) out[u] = 0;
++    ((globalThis as any).J5 ??= []).push(piece.length * lattice.cellAreaCm2 / HA_CM2);
++  }
++  return out ?? sel;
++}
++
+ function heldBoundary(state: GrowthState, k: number, walled: boolean, weight: Stream, moreCm2 = 0): { readonly boundary: StageBoundary; readonly longBridges: LongBridge[]; readonly outside?: OutsideReport } {
+   const { bankLater: bank, site } = state.slice;
+   const reachCm = edgeReachCm(site);
+   if (!walled) {
++    const last = lastWall(state);
++    if (last !== null && !(globalThis as any).__NO5) state.enclosure = servedEnclosure(state, last);
+     const { lattice, longBridges } = bank === null ? { lattice: null, longBridges: [] } : unwalledLattice(state, bank);
+     const ground = lattice === null ? state.field : { ...state.field, lattice };
+     const wall = lastWall(state);
+@@ -1864,13 +1892,17 @@
+     const { points } = state.slice.lattice;
+     return { near, cm2: near.stretches.length === 0 ? 0 : landOf(b.field, b.set.selected.map((v, i) => (v === 1 && state.enclosure[i] === 0 && near.between(points[i]) ? 1 : 0))) };
+   };
+-  const one = read(first);
+-  if (one.cm2 === 0) return { boundary: first, near: one.near, addedCm2: 0, outsideCm2: 0 };
+-  const { boundary } = heldBoundary(state, k, true, weight, one.cm2);
+-  const two = read(boundary);
+-  // In a town of some tens of hectares the larger edge may stand clear of the older wall, and holds then what was added too.
+-  if (Math.abs(boundary.landCm2 - two.cm2 - first.askedCm2) > first.askedCm2 * ASKED_AGAIN_OFF) return { boundary: first, near: one.near, addedCm2: 0, outsideCm2: one.cm2 };
+-  return { boundary, near: two.near, addedCm2: one.cm2, outsideCm2: two.cm2 };
++  type Try = { boundary: StageBoundary; near: NearReading; addedCm2: number; outsideCm2: number };
++  const at = (more: number): Try => { const boundary = more === 0 ? first : heldBoundary(state, k, true, weight, more).boundary; const r = read(boundary); return { boundary, near: r.near, addedCm2: more, outsideCm2: r.cm2 }; };
++  const asked = first.askedCm2;
++  const one = at(0);
++  if (one.outsideCm2 === 0) return one;
++  const holds = (t: Try): number => t.boundary.landCm2 - t.outsideCm2;
++  const tries = [one, at(one.outsideCm2)];
++  if (holds(one) < asked && holds(tries[1]) > asked * (1 + ASKED_AGAIN_OFF)) tries.push(at(one.outsideCm2 * 0.5));
++  const off = (t: Try): number => Math.abs(holds(t) - asked);
++  ((globalThis as any).J3 ??= []).push(tries.map((t) => +(holds(t) / asked).toFixed(3)));
++  return tries.reduce((m, t) => (off(t) < off(m) ? t : m));
+ }
+ 
+ /**
+@@ -1888,6 +1920,7 @@
+   const walled = stageWalled(site, k);
+   const { boundary: first, longBridges, outside } = heldBoundary(state, k, walled, weight);
+   const { boundary: b0, near, addedCm2, outsideCm2 } = walled ? readShared(state, k, first, weight) : { boundary: first, near: null, addedCm2: 0, outsideCm2: 0 };
++  if (walled) (state as any).__first = { b: first };
+   const rec: GrowthStage = {
+     k,
+     regime: site.land.regimes[k - 1],
+@@ -2163,6 +2196,13 @@
+       had = own.size;
+       for (const x of xs) if (x.way === c.owed) own.add(x);
+     }
++    if (c.laid === null && c.shared === undefined) for (const x of [...own].filter((q) => lines.some((l) => l.way === q.way && l.runs.some((run) => run.points.some((pt) => older.mains.some((g) => d2(g, pt) < 100)))))) {
++      own.delete(x);
++      const t = ask();
++      ((globalThis as any).J1 ??= []).push([x.way, t.laid !== null, t.report.why, t.owed]);
++      if (t.laid !== null) { c = t; break; }
++      own.add(x);
++    }
+     const { r, course } = onCourse(c, older.gates);
+     if (r !== null && c.shared !== undefined) return given(r, { ...c.shared, why: null });
+     why = course.why;
+@@ -2176,6 +2216,24 @@
+   return given(told(second.ok ? second : first, course), { why });
+ }
+ 
++/** trial: null where a course stands, else why; nothing left behind is not checked. */
++function laidOrTracedNoTrace(state: GrowthState, k: number, edge: any, lines: any, xs: any, prev: any, sharing: any, only = false): string | null {
++  const whys: string[] = [];
++  if (sharing !== null) {
++    const { older, near } = sharing;
++    const own = new Set<any>(xs.filter((x: any) => !near.on(x.at)));
++    const ask = (): StageCourse => stageCourse(state, edge, lines, xs.filter((x: any) => own.has(x)), prev, { ...sharing, through: xs.filter((x: any) => !own.has(x)) });
++    let c = ask();
++    for (let had = -1; c.owed !== undefined && had < own.size; c = ask()) { had = own.size; for (const x of xs) if (x.way === c.owed) own.add(x); }
++    if (c.laid !== null) return null;
++    whys.push('shared: ' + c.report.why);
++  }
++  if (only) return whys.join('; ') || 'no stretch';
++  const c = stageCourse(state, edge, lines, xs, prev);
++  if (c.laid !== null) return null;
++  return [...whys, 'two lines: ' + c.report.why].join('; ');
++}
++
+ /**
+  * S5a's trace for stage k (§4.4 S5a *Trace*): k = 1 — S3's trace, already committed with S3's batch (`commitS3Slice`),
+  * read unchanged; k ≥ 2 walled — the wall laid by its course about the stage's boundary, or traced on it, a gate for every
+@@ -2195,6 +2253,15 @@
+     if (prev === null) return err('E_INVARIANT', `S5a: stage ${String(k)} is walled with no earlier enceinte standing`);
+     const older = rec.shared === undefined ? null : olderWall(state);
+     const near = older === null ? null : readNear(b.set.outline, older.line, wallsApartCm(site), older.mains);
++    if (older !== null && (rec.shared?.land.addedCm2 ?? 0) > 0) {
++      const probe = laidOrTracedNoTrace(state, k, b.set.outline, lines, xs, prev, near === null || near.stretches.length === 0 ? null : { older, near });
++      if (probe !== null) {
++        const { state: _s, ...first } = { state, ...(state as any).__first };
++        const o1 = (first as any).b.set.outline; const n1 = readNear(o1, older.line, wallsApartCm(site), older.mains); const x1 = boundaryCrossings(o1, lines, site.centre);
++        const q = laidOrTracedNoTrace(state, k, o1, lines, x1, prev, n1.stretches.length === 0 ? null : { older, near: n1 }, true);
++        ((globalThis as any).J2 ??= []).push([k, probe, q === null ? 'HOLDS' : q]);
++      }
++    }
+     const t = laidOrTraced(state, k, b.set.outline, lines, xs, prev, older === null || near === null || near.stretches.length === 0 ? null : { older, near });
+     if (!t.ok) return err(t.code, t.detail);
+     const { laid, shared } = t.value;

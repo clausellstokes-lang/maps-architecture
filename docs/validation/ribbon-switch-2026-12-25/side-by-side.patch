@@ -1,0 +1,48 @@
+diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
+index 21340b1a8..1145e9364 100644
+--- a/plat/packages/layout/src/growth/mainRoads.ts
++++ b/plat/packages/layout/src/growth/mainRoads.ts
+@@ -1167,6 +1167,8 @@ function courses(
+   const left = new Set<string>();
+   const beside = new Uint8Array(pts.length);
+   markBeside(lattice, beside, besideStanding);
++  // A walled stage's roads keep off the ground beside the standing roads, where there is other ground on the way to the frame.
++  if (walled) markBeside(lattice, beside, standingCourses(state).flatMap((c) => c.nodes.filter((w) => outside[w] === 1)));
+   const openGround: StepFactor = (e, _u, v) => (outside[v] === 1 && state.rg.deckOf[e] === -1 && weights[e] < Infinity ? (beside[v] === 1 ? FORK_BESIDE : 1) : Infinity);
+   /** The course from a standing road out in the open to the frame at the pick's bearing, or null: no start, no way, no lawful line. */
+   const forked = (pick: MainRoadPick, outline: readonly XY[]): Course | null => {
+@@ -1197,7 +1199,20 @@ function courses(
+     };
+     // Outward at the radial bearing, else to the nearest frame (S3 (5)'s least-cost outward direction).
+     const outward = (before: number): Part | null => {
+-      const r = search([v], [rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg)], outside, 'out') ?? search([v], rims, outside, 'out-frame');
++      const rim = rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg);
++      if (walled) {
++        // Off the ground beside the roads that stand, and to a node of the frame beside none, where that is not too dear.
++        const near = new Uint8Array(pts.length);
++        markBeside(lattice, near, [v]);
++        const offRoads: StepFactor = (e, _u, w) => (outside[w] === 1 && state.rg.deckOf[e] === -1 && weights[e] < Infinity ? (beside[w] === 1 && near[w] !== 1 ? FORK_BESIDE : 1) : Infinity);
++        const to = nearestReached(lattice, [v], offRoads, rims.filter((w) => beside[w] !== 1), rim);
++        if (to !== -1) {
++          const { course, labelled } = forkCourse(lattice, [{ node: v, price: 0 }], to, offRoads, limit);
++          work.n += labelled;
++          if (course !== null) return atEdge(calmed(atEdge(course, WAY_SPAN_NODES), outside, before, -1), WAY_SPAN_NODES);
++        }
++      }
++      const r = search([v], [rim], outside, 'out') ?? search([v], rims, outside, 'out-frame');
+       return r === null ? null : atEdge(calmed(atEdge({ nodes: r, middles: [] }, WAY_SPAN_NODES), outside, before, -1), WAY_SPAN_NODES);
+     };
+     let inner: Part;
+@@ -1332,10 +1347,8 @@ function courses(
+       out.push(course);
+       blockEdges(weights, lattice, grid, segsOf(course.points, false));
+       for (const w of course.nodes) stoodOn.add(w);
+-      if (!walled) {
+-        left.add(placeOf(course.from.at));
+-        markBeside(lattice, beside, course.nodes);
+-      }
++      if (!walled) left.add(placeOf(course.from.at));
++      markBeside(lattice, beside, walled ? course.nodes.filter((w) => outside[w] === 1) : course.nodes);
+       // The road stands for the later picks: its vertices (but its two junctions) are candidate junctions.
+       const at = cand.length;
+       for (let q = 1; q + 1 < course.points.length; q += 1) if (clearOf(course.points[q])) cand.push({ way: course.wayId, at: course.points[q] });

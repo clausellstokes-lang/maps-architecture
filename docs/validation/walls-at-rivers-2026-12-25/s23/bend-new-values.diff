@@ -1,0 +1,32 @@
+--- a/plat/packages/layout/test/enceinte/bend.test.ts
++++ b/plat/packages/layout/test/enceinte/bend.test.ts
+@@ -331,7 +331,8 @@
+   // 45 ha, not the finding's 30: of those the first wall would hold 3 ha beyond the river and stop at it, and no limit stops the town (Q339).
+   const RIVER: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 45, rings: { walls: 2, growth: 1.6, riverLimitM: 1_000 } };
+ 
+-  it('runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 and gate:w3, each one chord from shore to shore, and S6 and S8 run', () => {
++  it('runBase commits every stage with no bug: stage 2 takes the first wall\'s line over the river, whose gate:w0 and gate:w1 serve both walls, each one chord from shore to shore, and S6 and S8 run', () => {
++    // Since M0-c-04 S23 the larger edge of stage 2 stands (it holds 0.951 of the land, the first 0.702): the walls share a line at both crossings.
+     const r = runBase(RIVER, 2, { kind: 'all' });
+     // No bug: a refused S5 would read [{ cls: 'E_INVARIANT', stage: 'S5', … }], with S6 and S8 idle on missing inputs.
+     expect(r.report.bugs).toEqual([]);
+@@ -344,17 +345,15 @@
+     expect(gates.filter((g) => g.kind === 'water').map((g) => [g.id, g.enceinte])).toEqual([
+       ['gate:w0', 'enceinte:1'],
+       ['gate:w1', 'enceinte:1'],
+-      ['gate:w2', 'enceinte:2'],
+-      ['gate:w3', 'enceinte:2'],
+     ]);
+     const enceintes = r.model.data.get('enceintes') as { id: string; gates: string[] }[];
+     // Every gate a wall names has its record, naming that wall.
+     for (const e of enceintes) expect(gates.filter((g) => g.enceinte === e.id).map((g) => g.id), e.id).toEqual(e.gates);
+-    expect(enceintes.find((e) => e.id === 'enceinte:2')?.gates.filter((g) => g.startsWith('gate:w'))).toEqual(['gate:w2', 'gate:w3']);
++    expect(enceintes.find((e) => e.id === 'enceinte:2')?.gates.filter((g) => g.startsWith('gate:w'))).toEqual([]);
+     const rings = waterRings(r.model.data.get('water') as never, k, GROUND).map((w) => w.ring);
+     expect(rings.length).toBeGreaterThan(0);
+     const onShore = (q: { x: number; y: number }): boolean => rings.some((w) => ringDist(q, w) <= 1);
+-    for (const g of ['gate:w0', 'gate:w1', 'gate:w2', 'gate:w3']) {
++    for (const g of ['gate:w0', 'gate:w1']) {
+       const ends = [0, 1].map((o) => verticesWith(plat, 'gate_end', g, o));
+       for (const e of ends) {
+         expect(e, g).toHaveLength(1);

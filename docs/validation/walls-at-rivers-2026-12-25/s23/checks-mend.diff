@@ -1,0 +1,32 @@
+--- /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/final/packages/layout/test/growth/s5ab/checks.ts	2026-12-26 05:20:15.751249897 +0000
++++ packages/layout/test/growth/s5ab/checks.ts	2026-12-26 06:43:19.982866225 +0000
+@@ -44,6 +44,8 @@
+       if (st.foldedInto === null) say(`stage ${String(st.k)}: no boundary and not folded`);
+       continue;
+     }
++    // An unwalled stage after a wall starts from the last selection without its ground outside that wall no main road reaches (S23).
++    if (!st.walled) prevSel = servedOf(lattice, prevSel, prevWall, [...g.s4.outward, ...roadsSoFar]);
+     // (1) The nested stages: {T ≤ t_k} ∪ enclosure(k − 1), recounted from T as it stood, equals stages 1 … k's land
+     // within one cell (unless capped), and holds the previous enclosure.
+     let asked = 0;
+@@ -293,6 +295,20 @@
+ 
+ type Pt = { x: number; y: number };
+ 
++/** A selection without its connected dry, interior pieces of 0.5 ha or more outside `wall` that no road's course sets a node on (no street of an earlier stage stands on one in the bar's towns). */
++function servedOf(lattice: Grown['slice']['lattice'], selected: Uint8Array, wall: readonly Pt[], roads: readonly { readonly nodes: readonly number[] }[]): Uint8Array {
++  const out = selected.slice();
++  const left = new Set(lattice.points.flatMap((p, i) => (selected[i] === 1 && lattice.interior[i] === 1 && lattice.water[i] === 0 && !insideRing(wall, p) && ringDist(p, wall) > 0 ? [i] : [])));
++  const on = new Set(roads.flatMap((r) => r.nodes));
++  for (const u of left) {
++    const piece = [u];
++    left.delete(u);
++    for (const v of piece) for (const w of lattice.adjacency.subarray(6 * v, 6 * v + 6)) if (left.delete(w)) piece.push(w);
++    if (piece.length * lattice.cellAreaCm2 >= 0.5 * HA && !piece.some((v) => on.has(v))) for (const v of piece) out[v] = 0;
++  }
++  return out;
++}
++
+ /** The gates' roads as they stand when S5 begins: S3's streets up to their gates, S4's courses beyond them. */
+ export function coursesOf(g: Pick<Grown, 'slice' | 's4'>): { nodes: number[] }[] {
+   const inward = g.slice.gates.map((q) => ({ nodes: (g.slice.routes.find((r) => r.ordinal === q.ordinal)?.nodes ?? []).slice(0, q.routeIndex + 1) }));

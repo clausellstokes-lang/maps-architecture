@@ -1,0 +1,49 @@
+river 1 : river 1 0 j2 13.3s {"S1":1514,"S3":2588,"S4":780,"S5":7968} walls 6+0 off0 8+0 off0 
+relief-60c 1 : relief-60c 1 0 j2 20.0s {"S1":4106,"S3":4500,"S4":918,"S5":9904} walls 5+0 off0 5+0 off0 
+relief-60 1 : relief-60 1 0 j2 35.4s {"S1":5410,"S3":5169,"S4":919,"S5":23365} walls 5+0 off0 7+0 off0 
+river 2 : river 2 0 j2 8.3s {"S1":1120,"S3":2461,"S4":924,"S5":3286} walls 8+0 off0 
+relief-60 2 : relief-60 2 0 j2 8.8s {"S1":1587,"S3":2518,"S4":997,"S5":3178} walls 8+0 off0 
+relief-60c 2 : relief-60c 2 0 j2 8.1s {"S1":1224,"S3":2518,"S4":937,"S5":2973} walls 8+0 off0 
+river 3 : river 3 0 j2 14.3s {"S1":1152,"S3":2124,"S4":853,"S5":9581} walls 4+0 off0 8+0 off0 
+relief-60 3 : relief-60 3 0 j2 16.5s {"S1":2041,"S3":2368,"S4":731,"S5":10741} walls 4+0 off0 8+0 off0 
+relief-60c 3 : relief-60c 3 0 j2 16.1s {"S1":1795,"S3":2276,"S4":705,"S5":10733} walls 4+0 off0 8+0 off0 
+river 4 : river 4 0 j2 8.5s {"S1":1062,"S3":2586,"S4":933,"S5":3422} walls 8+0 off0 
+relief-60 4 : relief-60 4 0 j2 8.8s {"S1":1439,"S3":2453,"S4":960,"S5":3472} walls 8+0 off0 
+relief-60c 4 : relief-60c 4 0 j2 8.8s {"S1":1495,"S3":2419,"S4":1043,"S5":3450} walls 8+0 off0 
+river 5 : river 5 0 j2 9.7s {"S1":1168,"S3":2583,"S4":935,"S5":4468} walls 8+0 off0 
+relief-60 5 : relief-60 5 0 j2 10.0s {"S1":1227,"S3":2632,"S4":1045,"S5":4325} walls 8+0 off0 
+relief-60c 5 : relief-60c 5 0 j2 10.1s {"S1":1425,"S3":3220,"S4":920,"S5":3954} walls 8+0 off0 
+river 6 : river 6 0 j2 12.7s {"S1":1212,"S3":1586,"S4":512,"S5":8661} walls 4+0 off0 8+0 off0 
+relief-60 6 : relief-60 6 0 j2 14.5s {"S1":1801,"S3":1866,"S4":471,"S5":9741} walls 4+0 off0 8+0 off0 
+relief-60c 6 : relief-60c 6 0 j2 13.6s {"S1":1240,"S3":1831,"S4":371,"S5":9496} walls 4+0 off0 8+0 off0 
+river 7 : river 7 0 j2 11.0s {"S1":1235,"S3":1725,"S4":449,"S5":7247} walls 4+0 off0 8+0 off0 
+relief-60 7 : relief-60 7 0 j2 10.8s {"S1":1531,"S3":1536,"S4":547,"S5":6837} walls 4+0 off0 8+0 off0 
+relief-60c 7 : relief-60c 7 0 j2 10.8s {"S1":1417,"S3":1584,"S4":424,"S5":7090} walls 4+0 off0 8+0 off0 
+river 8 : river 8 0 j2 14.9s {"S1":1343,"S3":2223,"S4":789,"S5":10078} walls 6+0 off0 8+0 off0 
+relief-60 8 : relief-60 8 0 j2 12.4s {"S1":1147,"S3":2162,"S4":838,"S5":7769} walls 6+0 off0 7+0 off0 
+relief-60c 8 : relief-60c 8 0 j2 13.9s {"S1":1654,"S3":2544,"S4":886,"S5":8329} walls 6+0 off0 7+0 off0 
+river 9 : river 9 0 j2 14.1s {"S1":1343,"S3":2638,"S4":498,"S5":8897} walls 4+0 off0 8+0 off0 
+relief-60 9 : relief-60 9 0 j2 14.4s {"S1":2029,"S3":2516,"S4":566,"S5":8821} walls 4+0 off0 7+0 off0 
+relief-60c 9 : relief-60c 9 0 j2 15.0s {"S1":1726,"S3":2545,"S4":439,"S5":9724} walls 4+0 off0 8+0 off0 
+river 10 : river 10 0 j2 8.1s {"S1":916,"S3":2410,"S4":870,"S5":3461} walls 8+0 off0 
+relief-60 10 : relief-60 10 0 j2 10.0s {"S1":1660,"S3":2812,"S4":1148,"S5":3675} walls 8+0 off0 
+relief-60c 10 : relief-60c 10 0 j2 8.9s {"S1":1061,"S3":2744,"S4":1024,"S5":3553} walls 8+0 off0 
+river 11 : river 11 0 j2 10.9s {"S1":1370,"S3":4255,"S4":1075,"S5":3668} walls 8+2 off0 
+relief-60 11 : relief-60 11 0 j2 12.3s {"S1":2700,"S3":4293,"S4":839,"S5":3927} walls 7+0 off0 
+relief-60c 11 : relief-60c 11 0 j2 10.9s {"S1":1945,"S3":4258,"S4":830,"S5":3366} walls 7+0 off0 
+river 12 : river 12 0 j2 12.5s {"S1":1317,"S3":2088,"S4":610,"S5":8087} walls 5+0 off0 8+0 off0 
+relief-60 12 : relief-60 12 0 j2 15.9s {"S1":2912,"S3":2942,"S4":493,"S5":9119} walls 4+0 off0 6+0 off0 
+relief-60c 12 : relief-60c 12 0 j2 17.4s {"S1":3389,"S3":3038,"S4":436,"S5":9947} walls 4+0 off0 6+0 off0 
+flat 1 : flat 1 0 j2 10.0s {"S1":258,"S3":2022,"S4":648,"S5":6742} walls 6+0 off0 8+0 off0 
+flat 2 : flat 2 0 j2 5.9s {"S1":263,"S3":1938,"S4":716,"S5":2496} walls 8+0 off0 
+relief-3000 1 : relief-3000 1 0 j2 21.2s {"S1":1186,"S3":3356,"S4":1278,"S5":14812} walls 6+0 off0 4+0 off0 
+relief-3000 2 : relief-3000 2 0 j2 12.9s {"S1":1815,"S3":5922,"S4":925,"S5":3805} walls 4+0 off0 
+flat 3 : flat 3 0 j2 10.9s {"S1":259,"S3":1443,"S4":608,"S5":8109} walls 4+0 off0 8+0 off0 
+flat 4 : flat 4 0 j2 6.3s {"S1":278,"S3":2108,"S4":845,"S5":2566} walls 8+0 off0 
+relief-3000 3 : relief-3000 3 0 j2 22.0s {"S1":1934,"S3":2914,"S4":780,"S5":16010} walls 4+0 off0 3+0 off0 
+relief-3000 4 : relief-3000 4 0 j2 11.6s {"S1":1323,"S3":4971,"S4":1359,"S5":3540} walls 5+0 off0 
+flat 5 : flat 5 0 j2 6.8s {"S1":292,"S3":2087,"S4":872,"S5":3134} walls 8+0 off0 
+flat 6 : flat 6 0 j2 8.7s {"S1":263,"S3":1320,"S4":576,"S5":6158} walls 4+0 off0 8+0 off0 
+relief-3000 5 : relief-3000 5 0 j2 12.5s {"S1":1282,"S3":6121,"S4":702,"S5":3940} walls 4+0 off0 
+relief-3000 6 : relief-3000 6 0 j2 18.9s {"S1":1340,"S3":2521,"S4":406,"S5":14117} walls 3+0 off0 8+0 off1 
+ALL DONE

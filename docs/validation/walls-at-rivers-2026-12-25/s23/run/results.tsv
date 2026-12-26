@@ -1,0 +1,42 @@
+L1-nothing-back	RED	Tests  1 failed | 9 skipped (11)	AssertionError: expected { stretches: [], …(3) } to match object { why: null, oneGate: [ { …(2) } ] }
+L1-one-asking	RED	Tests  1 failed | 10 skipped (11)	AssertionError: expected { stretches: [], …(3) } to match object { why: null, …(1) }
+L1-no-cap	RED	Tests  1 failed | 10 skipped (11)	AssertionError: expected [ 7, 6, 5, 4 ] to deeply equal [ 7, 6, 5 ]
+L1-no-gate-asked	RED	Tests  1 failed | 9 skipped (11)	AssertionError: expected [ 7, 5 ] to deeply equal [ 7 ]
+L1-seats-not-asked	RED	Tests  1 failed | 10 skipped (11)	AssertionError: expected [ 7, 5 ] to deeply equal [ 7 ]
+L1-half-cured	RED	Tests  1 failed | 10 skipped (11)	AssertionError: expected [ 7, 6 ] to deeply equal [ 7 ]
+L1-second-round	RED	Tests  1 failed | 10 skipped (11)	AssertionError: expected [ 6, 5, 6 ] to deeply equal [ 6, 5 ]
+L1-last-reason	RED	Tests  1 failed | 9 skipped (11)	AssertionError: expected { stretches: [], …(3) } to match object { why: 'refusal 1', stretches: [] }
+L1-not-told	RED	Tests  1 failed | 9 skipped (11)	AssertionError: expected { stretches: [ { …(4) } ], …(3) } to match object { why: null, oneGate: [ { …(2) } ] }
+L1-next-the-last	RED	Tests  1 failed | 10 skipped (11)	AssertionError: expected [ [ +0, 'to', +0 ] ] to deeply equal [ [ +0, 'to', 2 ] ]
+L1-seats-stretch-alone	RED	Tests  1 failed | 10 skipped (11)	AssertionError: expected [ true, true, false, false, …(3) ] to deeply equal [ true, true, true, true, false, …(2) ]
+L1-one-end-named	RED	Tests  1 failed | 8 skipped (11)	AssertionError: expected [ [ +0, 'from', +0 ] ] to deeply equal [ [ +0, 'from', +0 ], [ +0, 'to', 2 ] ]
+L2-no-form	RED	Tests  1 failed | 6 skipped (10)	AssertionError: expected [ false, 6508789924.723358, false ] to deeply equal [ true, 6000000000, true ]
+L2-before-two-lines	RED	Tests  1 failed | 2 passed | 6 skipped (10)	AssertionError: expected 2 to be 1 // Object.is equality
+L2-larger-stays	RED	Tests  1 failed | 9 skipped (10)	AssertionError: expected [ true, 6000000000, false ] to deeply equal [ true, 6000000000, true ]
+L2-record-larger	RED	Tests  1 failed | 9 skipped (10)	AssertionError: expected [ false, 6508789924.723358, true ] to deeply equal [ true, 6000000000, true ]
+L2-added-stays	RED	Tests  1 failed | 9 skipped (10)	AssertionError: expected { stretches: [ { …(4) } ], …(3) } to match object { why: null, …(1) }
+L2-reason-lost	RED	Tests  1 failed | 9 skipped (10)	AssertionError: expected { stretches: [], …(3) } to match object { stretches: [], …(1) }
+L2-first-kept	RED	Tests  1 failed | 9 skipped (10)	AssertionError: expected true to be false // Object.is equality
+L1-end-twice	RED	Tests  1 failed | 11 skipped (12)	AssertionError: expected [ 6, 5, 4 ] to deeply equal [ 6, 5 ]
+L1-shut-first-pass	RED	Tests  1 failed | 1 passed (12)	AssertionError: expected [ 'from', 'to' ] to deeply equal [ 'from' ]
+L3-no-third	RED	Tests  1 failed | 8 skipped (10)	AssertionError: expected [ 0.9264667600902277, …(1) ] to have a length of 3 but got 2
+L3-all-again	RED	Tests  1 failed | 9 skipped (10)	AssertionError: expected 2.219190097197629 to be less than 0.001
+L3-last-stands	RED	Tests  1 failed | 9 skipped (10)	AssertionError: expected 2 to be +0 // Object.is equality
+L3-later-of-two	RED	Tests  1 failed | 9 skipped (10)	AssertionError: expected 2 to be 1 // Object.is equality
+L3-third-always	RED	Tests  1 failed | 8 skipped (10)	AssertionError: expected [ 3, 1 ] to deeply equal [ 2, 1 ]
+L3-third-from-8	RED	Tests  1 failed | 8 skipped (10)	AssertionError: expected [ 0.9264667600902277, …(1) ] to have a length of 3 but got 2
+L3-first-thrown-away	RED	Tests  1 failed | 9 skipped (10)	AssertionError: expected +0 to be 2 // Object.is equality
+L4-foot-not-read	RED	Tests  1 failed (1)	AssertionError: expected 17 to be +0 // Object.is equality
+L4-foot-alone	RED	Tests  1 failed (1)	AssertionError: expected [] to have a length of 1 but got +0
+L5-kept	RED	Tests  1 failed | 8 skipped (9)	AssertionError: expected 65 to be +0 // Object.is equality
+L5-hectares-lost	RED	Tests  1 failed | 8 skipped (9)	AssertionError: expected 4.366571058634172 to be less than or equal to 0.05412658773652742
+L5-by-distance	RED	Tests  1 failed | 8 skipped (9)	AssertionError: expected 52 to be +0 // Object.is equality
+L5-served-dropped	RED	Tests  1 failed | 7 skipped (9)	AssertionError: expected 81 to be +0 // Object.is equality
+L5-from-5-ha	RED	Tests  1 failed | 8 skipped (9)	AssertionError: expected 65 to be +0 // Object.is equality
+L5-street-not-read	RED	Tests  1 failed | 8 skipped (9)	AssertionError: expected false to be true // Object.is equality
+L5-street-within	RED	Tests  1 failed | 8 skipped (9)	AssertionError: expected 81 to be +0 // Object.is equality
+L5-folded-loses	RED	Tests  1 failed | 8 skipped (9)	AssertionError: expected [ 2, null, false ] to deeply equal [ 2, null, true ]
+L5-field-reads-all	RED	Tests  1 failed | 8 skipped (9)	AssertionError: expected 64.30238623099457 to be close to 60.78415802812029, received difference is 3.5182282028742833, but expected 5e-7
+L2-larger-reading	RED	Tests  1 failed | 9 skipped (10)	AssertionError: expected 2616.783156199651 to be less than 1
+L5-rows-too	RED	Tests  1 failed | 8 skipped (9)	AssertionError: expected 4.709013133077885 to be less than 0.2
+L5-record-of-before	RED	Tests  1 failed | 8 skipped (9)	AssertionError: expected 65 to be +0 // Object.is equality
