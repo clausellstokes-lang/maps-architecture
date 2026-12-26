@@ -1,6 +1,6 @@
 # The last round on the joining of shapes: M0-a-09 S23 and S28, M0-a-08 S9 (child HU, 2026-12-26)
 
-Read on: claude/youthful-rubin-nvkvm0 @ 1a86884f (packages/kernel WITHOUT M0-a-05 S22; its sources are unchanged at a97cd8a5) and wip/whole-ahead @ 5c2905ac (the block cutter's switch, M0-a-08 S7 and S8). Not built, not landed. Entries: `spec-M0-a-09-S23.json` (7 lines), `spec-M0-a-09-S28.json` (4), `spec-M0-a-08-S9.json` (1). A fresh reader made 19 findings (`review.md`); all are folded in, the one difference is in section 6.
+Read on: claude/youthful-rubin-nvkvm0 @ 1a86884f (packages/kernel WITHOUT M0-a-05 S22; its sources are unchanged at a97cd8a5) and wip/whole-ahead @ 5c2905ac (the block cutter's switch, M0-a-08 S7 and S8). Not built, not landed. Entries: `spec-M0-a-09-S23.json` (7 lines), `spec-M0-a-09-S28.json` (5), `spec-M0-a-08-S9.json` (1). A fresh reader made 19 findings (`review.md`); all are folded in, the one difference is in section 6.
 
 ## 1. The decision: what of S22 is used once the switch stands
 | part of S22 | read by | verdict |
@@ -59,3 +59,5 @@ S28 whole on any tree with M0-a-05 S22; the prototype diffs with S22 in; Q191's 
 ## 6. Prototypes and tools
 `prototype-a.diff` (S23 L1, L2, L5, and an EXACT=1 switch that is a probe's only). `prototype-q353.diff`: ITS WIDTH TEST IS WRONG (review 1); do not copy it. `cases.json`: every named input. `tools/`: the probes, `.txt` appended; `out/`: their output.
 Difference from the review: its ask that S1 keep `kerb` against S9 as a bar is met for holes and by naming the six blocks, not as a bar: they are necks S8 closes on purpose.
+
+The four later points of the design's text (J913): `sheet-2.md`. They were not read by the refuter.
