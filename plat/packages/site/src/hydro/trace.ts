@@ -31,16 +31,18 @@
 //      re-trace, so a re-trace reads no new stream (a tier-2 repair, §5.1). When RETRACE_MAX re-traces leave the
 //      course failing, the halving is taken to its limit (hardening round S2, Q123): one last re-trace, whole, from
 //      the inlet, with no offsets — the course through the river's descent line itself on the surface walled at the
-//      inlet's edge alone — delivered when it fits, else the last try stands. The third rung — moving the inlet
-//      (attempt) — is the strategy's (./strategy.ts).
+//      inlet's edge alone — delivered when it fits, else the last try stands. Since hardening round S7 (Q400) that
+//      last try keeps ordinary knots wherever the ground lets it (`looseCourse`) and takes the line's cells' centres
+//      only about the places that fail, so that no river runs in steps of 45 degrees along its whole length. The third
+//      rung — moving the inlet (attempt) — is the strategy's (./strategy.ts).
 import { ratio, type Stream } from '@plat/kernel';
 import type { HydroGrid, Terrain } from '@plat/model';
 import { cellCentre } from '../terrain/grid.js';
 import { planCarve, rasterGeom, type CarvePlan } from './carve.js';
-import { cellIndexAt, chaikin, firstSelfTouch, pointSegDist2, rasterise, rounded, type GridGeom, type XY } from './course.js';
+import { arcLengths, cellIndexAt, chaikin, firstSelfTouch, pointSegDist2, rasterise, rounded, type GridGeom, type XY } from './course.js';
 import { slopeKey } from './d8.js';
 import { cellCount, D8_DX, D8_DY, invCols, invOfCols, onBorder, outwardCode, rowOf, type HydroField } from './field.js';
-import { CHAIKIN_ROUNDS, KNOT_DEVIATION_CELLS, MEANDER_MIN_SHARE, MEANDER_SAME_SIDE, RETRACE_MAX } from './params.js';
+import { CHAIKIN_ROUNDS, KNOT_DEVIATION_CELLS, LOOSE_REACH, LOOSE_SCALES, LOOSE_SEEN_CM, LOOSE_TRIES, MEANDER_MIN_SHARE, MEANDER_SAME_SIDE, RETRACE_MAX } from './params.js';
 import { NO_PARENT, riverSurface, surfaceCapCm, type RiverSurface } from './surface.js';
 
 /** A river's entry: the border cell it enters by and the point on the arena's edge where it arrives. */
@@ -60,6 +62,8 @@ export interface TraceOptions {
   clearanceCm: number;
   /** The arena's half-extent about the frame's centre (frame + margin). */
   reach: { x: number; y: number };
+  /** Whether a point lies on the map (inside the frame); absent, every point does. Read by the last try alone. */
+  sees?: (p: XY) => boolean;
   /** Cells beside which a tributary's descent ends (the river it joins: its corridor). */
   stop?: Uint8Array;
 }
@@ -103,7 +107,7 @@ export interface RiverTrace {
   plan: CarvePlan;
   /** How the descent ended: at the frame edge, beside a joined river (its cell), or stuck. */
   end: { kind: 'frame' | 'join' | 'stuck'; cell: number };
-  /** The offsets' scale of the last try (1, ½, ¼, …; 0 for the descent line itself, the halving's limit). */
+  /** The offsets' scale of the last try (1, ½, ¼, …; 0 for the re-trace of the descent line, the halving's limit). */
   scale: number;
   events: TraceEvent[];
 }
@@ -124,6 +128,14 @@ export class MeanderDraws {
       this.shares.push(MEANDER_MIN_SHARE + (1 - MEANDER_MIN_SHARE) * u2);
     }
     return { side: this.sides[k], share: this.shares[k] };
+  }
+  /**
+   * The draws made so far, read over and over: an ordinal past the last one drawn starts again at the first. Nothing is
+   * drawn, so the stream, which a river shares with its tributaries, stands where it stood (hardening round S7, Q400).
+   */
+  again(): Pick<MeanderDraws, 'get'> {
+    const drawn = this.sides.length - 1;
+    return { get: (k) => (drawn < 1 ? { side: 1, share: MEANDER_MIN_SHARE } : this.get(1 + ((k - 1) % drawn))) };
   }
 }
 
@@ -292,7 +304,7 @@ function knotsAlong(
   cells: readonly number[],
   endAt: XY,
   firstOrdinal: number,
-  draws: MeanderDraws,
+  draws: Pick<MeanderDraws, 'get'>,
   scale: number,
   opts: TraceOptions,
 ): Knot[] {
@@ -449,30 +461,127 @@ export function traceRiver(grid: HydroField, inlet: Inlet, stream: Stream | Mean
     startCell = kept.length === 1 ? inlet.cell : kc;
   }
   if (last === null) throw new Error('traceRiver: no try ran');
-  if (last.ok) return last;
-  // F-RIVER's second rung at its limit (hardening round S2, Q123): RETRACE_MAX re-traces have not cured the failure, so
-  // the course is re-traced once more, whole, from the inlet, with the offsets at their limit — none: the course
-  // through the river's descent line itself (the inlet, the line's cells' centres, its end) on the surface with only
-  // the inlet's edge walled. Delivered when it fits (no touch, no cut past the cap, an outlet reached); else the last
-  // try stands, degraded.
+  return last.ok ? last : retracedLine(grid, inlet, draws, opts, last);
+}
+
+/** The knot at the centre of a line's cell (whole centimetres), with no offset but the rounding's. */
+function centreKnot(ordinal: number, base: XY): Knot {
+  const at = { x: Math.round(base.x), y: Math.round(base.y) };
+  return { ordinal, at, base, offsetCm: Math.sqrt((at.x - base.x) * (at.x - base.x) + (at.y - base.y) * (at.y - base.y)) };
+}
+
+/**
+ * F-RIVER's second rung at its limit (hardening round S2, Q123): RETRACE_MAX re-traces have not cured the failure (`last`),
+ * so the course is re-traced once more, whole, from the inlet, along the river's descent line itself, on the surface with
+ * only the inlet's edge walled. First with ordinary knots wherever they fit (`looseCourse`, at most `tries` redrawings;
+ * hardening round S7, Q400), if at least LOOSE_SEEN_CM of the line lie on the map; else, or when that comes to nothing,
+ * with the offsets at their limit — none: the inlet, the line's cells' centres, its end. Delivered when it fits (no touch,
+ * no cut past the cap, an outlet reached); else the last try stands, degraded. `draws` are the re-traces' own, read again:
+ * the stream is not touched. File-level: shared by path, not part of the package's API (J263 Q1's convention).
+ */
+export function retracedLine(grid: HydroField, inlet: Inlet, draws: MeanderDraws, opts: TraceOptions, last: RiverTrace, tries = LOOSE_TRIES): RiverTrace {
+  const g = grid.grid;
+  const masks = inletMasks(g, inlet.cell, opts.stop);
   const surface = riverSurface(grid, masks.outlet, masks.edge, surfaceCapCm(opts.carveMaxCm));
   const tried: TraceEvent[] = [];
   const line = descentLine(grid, surface, inlet.cell, opts.stop, tried);
   if (line.end.kind === 'stuck') return last;
   const endAt = lineEnd(g, line, opts.reach);
-  const knots: Knot[] = [{ ordinal: 0, at: { x: inlet.at.x, y: inlet.at.y }, base: { x: inlet.at.x, y: inlet.at.y }, offsetCm: 0 }];
-  for (let q = 1; q < line.cells.length; q += 1) {
-    const b = centreOf(g, line.cells[q]);
-    const at = { x: Math.round(b.x), y: Math.round(b.y) };
-    knots.push({ ordinal: knots.length, at, base: b, offsetCm: Math.sqrt((at.x - b.x) * (at.x - b.x) + (at.y - b.y) * (at.y - b.y)) });
+  const delivered = (course: XY[], knots: Knot[], plan: CarvePlan): RiverTrace => {
+    last.events.push({ rung: 'retrace', value: 0, cause: last.failure ?? 'carve' }, ...tried);
+    return { ok: true, failure: null, failAt: -1, cutAt: -1, course, knots, plan, end: line.end, scale: 0, events: last.events };
+  };
+  const centres = line.cells.map((c) => centreOf(g, c));
+  if (seenLength(centres, opts.sees) >= LOOSE_SEEN_CM) {
+    const loose = looseCourse(g, inlet, line.cells, endAt, draws.again(), opts, tries);
+    if (loose !== null) return delivered(loose.course, loose.knots, loose.plan);
   }
+  const knots: Knot[] = [{ ordinal: 0, at: { x: inlet.at.x, y: inlet.at.y }, base: { x: inlet.at.x, y: inlet.at.y }, offsetCm: 0 }];
+  for (let q = 1; q < centres.length; q += 1) knots.push(centreKnot(q, centres[q]));
   knots.push({ ordinal: knots.length, at: endAt, base: endAt, offsetCm: 0 });
   const course = rounded(chaikin(knots.map((k) => k.at), CHAIKIN_ROUNDS));
   if (course.length >= 4 && firstSelfTouch(course, opts.clearanceCm) !== null) return last;
   const plan = planCarve(opts.terrain, course, opts.carveMaxCm);
   if (plan.firstExceed >= 0) return last;
-  events.push({ rung: 'retrace', value: 0, cause: last.failure ?? 'carve' }, ...tried);
-  return { ok: true, failure: null, failAt: -1, cutAt: -1, course, knots, plan, end: line.end, scale: 0, events };
+  return delivered(course, knots, plan);
+}
+
+/** How much of a polyline lies on the map (cm): its segments with both ends there. */
+function seenLength(points: readonly XY[], sees: ((p: XY) => boolean) | undefined): number {
+  const arcs = arcLengths(points);
+  let sum = 0;
+  for (let i = 1; i < points.length; i += 1) if (sees === undefined || (sees(points[i - 1]) && sees(points[i]))) sum += arcs[i] - arcs[i - 1];
+  return sum;
+}
+
+/** The index of the point nearest `p` (the first on a tie). */
+function nearestIndex(points: readonly XY[], p: XY): number {
+  let best = 0;
+  let bestD = Infinity;
+  for (let q = 0; q < points.length; q += 1) {
+    const dx = points[q].x - p.x;
+    const dy = points[q].y - p.y;
+    const d = dx * dx + dy * dy;
+    if (d < bestD) {
+      bestD = d;
+      best = q;
+    }
+  }
+  return best;
+}
+
+/**
+ * The descent line's course with ordinary knots where the ground lets it (hardening round S7, Q400). The line's knots are
+ * laid at each of LOOSE_SCALES; every cell of the line starts at the first scale and gives the course the knots of its own.
+ * Where the course touches itself or cuts past the cap, the cells within LOOSE_REACH of the failure — of both stretches of a
+ * touch, of the cut and of the place whose height made the bed there — go one scale down, after the last one to their own
+ * centres, and the course is drawn again, at most `tries` times. Null when none of these drawings fits.
+ */
+function looseCourse(g: GridGeom, inlet: Inlet, cells: readonly number[], endAt: XY, draws: Pick<MeanderDraws, 'get'>, opts: TraceOptions, tries: number): { course: XY[]; knots: Knot[]; plan: CarvePlan } | null {
+  const n = cells.length;
+  const start: Knot = { ordinal: 0, at: { x: inlet.at.x, y: inlet.at.y }, base: { x: inlet.at.x, y: inlet.at.y }, offsetCm: 0 };
+  const centres = cells.map((c) => centreOf(g, c));
+  // Per scale, the knots by the index of the line's cell each stands on.
+  const byCell = LOOSE_SCALES.map((scale) => {
+    const out = new Map<number, Knot>();
+    let q = 1;
+    for (const k of knotsAlong(g, start.at, cells, endAt, 1, draws, scale, opts)) {
+      while (centres[q].x !== k.base.x || centres[q].y !== k.base.y) q += 1;
+      out.set(q, k);
+    }
+    return out;
+  });
+  const level = new Uint8Array(n);
+  for (let redrawn = 0; redrawn <= tries; redrawn += 1) {
+    const knots: Knot[] = [start];
+    for (let q = 1; q < n; q += 1) {
+      const k = level[q] < byCell.length ? byCell[level[q]].get(q) : centreKnot(0, centres[q]);
+      if (k !== undefined) knots.push({ ...k, ordinal: knots.length });
+    }
+    knots.push({ ordinal: knots.length, at: endAt, base: endAt, offsetCm: 0 });
+    const course = rounded(chaikin(knots.map((k) => k.at), CHAIKIN_ROUNDS));
+    const plan = planCarve(opts.terrain, course, opts.carveMaxCm);
+    const touch = course.length >= 4 ? firstSelfTouch(course, opts.clearanceCm) : null;
+    const failed: number[] = [];
+    if (touch !== null) failed.push(touch.i, touch.j);
+    if (plan.firstExceed >= 0) {
+      let bed = plan.firstExceed;
+      while (bed > 0 && plan.vertexBedCm[bed - 1] === plan.vertexBedCm[plan.firstExceed]) bed -= 1;
+      failed.push(plan.firstExceed, bed);
+    }
+    if (failed.length === 0) return { course, knots, plan };
+    let lowered = false;
+    for (const v of failed) {
+      const at = nearestIndex(centres, course[v]);
+      for (let q = Math.max(0, at - LOOSE_REACH); q <= Math.min(n - 1, at + LOOSE_REACH); q += 1) {
+        if (level[q] === byCell.length) continue;
+        level[q] += 1;
+        lowered = true;
+      }
+    }
+    if (!lowered) return null;
+  }
+  return null;
 }
 
 /** Where a descent line's course ends: on the arena's edge past its outlet cell, or at the centre of its join or stuck cell. */

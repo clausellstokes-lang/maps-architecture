@@ -116,8 +116,8 @@ export interface S6Input {
   readonly ribbon?: boolean;
   /**
    * Rings of land beside the last stage's boundary, each counter-clockwise, simple, clear of the boundary and of each other:
-   * what lies in one is the town's, what lies between them the hinterland's. The land on each side of a main road in one is
-   * a district of its own, however small.
+   * what lies in one is the town's, what lies between them the hinterland's. The land of one is a district, a main road
+   * through it or not: its parts below the band's floor go together across the road.
    */
   readonly loose?: readonly (readonly LatticePoint[])[];
   /** The frame rectangle (counter-clockwise): the perimeter is clipped to it. */

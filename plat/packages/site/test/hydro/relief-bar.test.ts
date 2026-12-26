@@ -36,7 +36,7 @@ import {
   type RiverSurface,
   type XY,
 } from '../../src/hydro/index.js';
-import { bedAlong, carveBars, courseOf, D8_STEPS, drainPath, nonIncreasing, RELIEF_3000, RELIEF_60, siteContext, TABLES, terrainOf } from './support.js';
+import { bedAlong, carveBars, courseOf, D8_STEPS, drainPath, knotsOfLine, nonIncreasing, onMap, RELIEF_3000, RELIEF_60, siteContext, TABLES, terrainOf } from './support.js';
 
 /** These fixtures build rasters of 0.4 – 1.6 × 10⁶ cells: a generous timeout for a contended machine. */
 const HEAVY = 240_000;
@@ -66,6 +66,11 @@ function sinkCrossings(surface: RiverSurface, heightCm: Int32Array, cells: reado
   }
   if (level >= 0) out.push(level - low);
   return out;
+}
+
+/** How much of a line lies on the map (cm): its segments with both ends there. */
+function seenOf(points: readonly XY[], sees: (p: XY) => boolean): number {
+  return points.slice(1).reduce((sum, p, k) => (sees(p) && sees(points[k]) ? sum + Math.hypot(p.x - points[k].x, p.y - points[k].y) : sum), 0);
 }
 
 /** The index of the last re-trace use in a list of ladder uses (−1 when none). */
@@ -224,7 +229,7 @@ describe('§13.1 / §2.3: D8 on 100 % of the hydrology grid over frame and margi
     expectBars(before, b, rb.value.report, 'TOWN');
   }, HEAVY);
 
-  it('Q123: on the 3 000 m relief with the river fixture\'s bearing (from the west), where no halving of the meander fits, the descent line itself is delivered (keys 2, 4, 8); where every attempt\'s inlet lies in a hollow its surface cannot leave (keys 12, 14, 28) the river stays degraded — the measured cause (hardening round S2)', () => {
+  it('Q123: on the 3 000 m relief with the river fixture\'s bearing (from the west), where no halving of the meander fits, the descent line is delivered, with the cells\' centres for knots only where its ordinary ones fail (keys 2, 4, 8; hardening round S7, Q400 (c)); where every attempt\'s inlet lies in a hollow its surface cannot leave (keys 12, 14, 28) the river stays degraded — the measured cause (hardening round S2)', () => {
     const p = hydroParams(TABLES, 'CITY');
     const f = siteFrame({}, rungProfile('CITY'), TABLES);
     if (!f.ok) throw new Error(f.detail);
@@ -244,8 +249,8 @@ describe('§13.1 / §2.3: D8 on 100 % of the hydrology grid over frame and margi
       const a = r.value.report.rivers[0].attempt;
       const own = r.value.report.ladderUses.filter((u) => u.name === 'retrace' && u.key === (a === 0 ? 'S1/water.river@town' : `S1/water.river@town/a=${String(a)}`));
       expect([key, own.length, own[own.length - 1]?.value]).toEqual([key, 4, 0]);
-      // Its control knots are the inlet, the cells' centres of the river's descent line from it — on the surface walled
-      // at the inlet's edge alone, as the first try's — and the outlet on the arena's edge: the line itself, no offset.
+      // Its control knots are the inlet, knots of the river's descent line from it — on the surface walled at the inlet's
+      // edge alone, as the first try's — and the outlet on the arena's edge. Before round S7 each was a cell's centre.
       const hyd = hydrology(before, hydroGridOver(rasterGeom(before), p.hydroCellCm), p.lakeThresholdCm);
       const g = hyd.field.grid;
       const ctx = siteContext(key);
@@ -265,7 +270,17 @@ describe('§13.1 / §2.3: D8 on 100 % of the hydrology grid over frame and margi
       const last = line.cells[line.cells.length - 1];
       const centre = (c: number): XY => ({ x: g.originX + ((c % g.cols) + 0.5) * g.cellCm, y: g.originY + (Math.floor(c / g.cols) + 0.5) * g.cellCm });
       const end = edgePoint(g, last, reach, outwardCode(g, last % g.cols, Math.floor(last / g.cols)));
-      expect((r.value.water.bodies[0].controls ?? []).map((k) => ({ x: k.at.x, y: k.at.y }))).toEqual([inlet.at, ...line.cells.slice(1).map(centre), end]);
+      const controls = (r.value.water.bodies[0].controls ?? []).map((k) => ({ x: k.at.x, y: k.at.y }));
+      const { ordered, onCentre } = knotsOfLine(controls, inlet.at, line.cells.map(centre), end, p.controlSpacingCm / 2);
+      expect([key, ordered]).toEqual([key, true]);
+      // Key 2's line crosses the arena's corner and never the map: it keeps every cell's centre. On the other two, under
+      // half of the cells need their centres and a third of the cells and more have no knot.
+      expect([key, seenOf(line.cells.map(centre), onMap(f.value)) >= 40_000]).toEqual([key, key !== 2]);
+      if (key === 2) expect(controls).toEqual([inlet.at, ...line.cells.slice(1).map(centre), end]);
+      else {
+        expect(onCentre).toBeLessThan(0.5 * line.cells.length);
+        expect(controls.length).toBeLessThan(0.67 * line.cells.length);
+      }
       expect(r.value.report.requested[0]).toEqual({ feature: 'river', delivered: 'degraded', tier: 4, entity: 'water:river:0', cause: 'F-RIVER' });
     }
     // The residual (the fixture's): the acropolis hill's ground falls back towards the requested west edge, and at every
@@ -301,7 +316,7 @@ describe('§13.1 / §2.3: D8 on 100 % of the hydrology grid over frame and margi
     }
   }, HEAVY);
 
-  it('Q123: the line re-trace after a third re-trace that failed on a touch (key 19) or on a stuck descent (key 31) — the fourth re-trace, from the inlet, is delivered and its event records the third\'s cause; its carve uses are the line\'s own sink crossings (hardening round S3, notes N-s2c-3 and N-s2c-5)', () => {
+  it('Q123: the line re-trace after a third re-trace that failed on a touch (key 19) or on a stuck descent (key 31) — the fourth re-trace, from the inlet, is delivered and its event records the third\'s cause, on these lines off the map through the cells\' centres, and with the whole arena seen through ordinary knots too (hardening round S7, Q400 (c)); its carve uses are the line\'s own sink crossings (hardening round S3, notes N-s2c-3 and N-s2c-5)', () => {
     const p = hydroParams(TABLES, 'CITY');
     const f = siteFrame({}, rungProfile('CITY'), TABLES);
     if (!f.ok) throw new Error(f.detail);
@@ -329,7 +344,7 @@ describe('§13.1 / §2.3: D8 on 100 % of the hydrology grid over frame and margi
       const ctx = siteContext(key);
       const stream = ctx.stream(concern, TOWN_ROOT, ctx.streamOpts(concern, TOWN_ROOT, 0));
       const { inlet } = inletOf(hyd.field, reach, frameHalf, 27_000, null, -1, p.carveMaxCm);
-      const tr = traceRiver(hyd.field, inlet, new MeanderDraws(stream), { terrain: before, carveMaxCm: p.carveMaxCm, spacingCm: p.controlSpacingCm, clearanceCm: p.riverBandCm[0], reach });
+      const tr = traceRiver(hyd.field, inlet, new MeanderDraws(stream), { terrain: before, carveMaxCm: p.carveMaxCm, spacingCm: p.controlSpacingCm, clearanceCm: p.riverBandCm[0], reach, sees: onMap(f.value) });
       expect([key, tr.events.filter((e) => e.rung === 'retrace').map((e) => [e.value, e.cause])]).toEqual([key, retraces]);
       expect([tr.ok, tr.failure, tr.scale, tr.end.kind]).toEqual([true, null, 0, 'frame']);
       expect(tr.course).toEqual(courseOf(body));
@@ -342,6 +357,20 @@ describe('§13.1 / §2.3: D8 on 100 % of the hydrology grid over frame and margi
       const last = line.cells[line.cells.length - 1];
       const end = edgePoint(g, last, reach, outwardCode(g, last % g.cols, Math.floor(last / g.cols)));
       expect((body.controls ?? []).map((k) => ({ x: k.at.x, y: k.at.y }))).toEqual([inlet.at, ...line.cells.slice(1).map(centre), end]);
+      expect(seenOf(line.cells.map(centre), onMap(f.value))).toBeLessThan(40_000);
+      // Were the whole arena the map, the same re-trace of the same line, with the same events, has ordinary knots: each
+      // laid from a centre of the line, in its order, its offset the distance between the two, within half the spacing.
+      const again = siteContext(key);
+      const wide = traceRiver(hyd.field, inlet, new MeanderDraws(again.stream(concern, TOWN_ROOT, again.streamOpts(concern, TOWN_ROOT, 0))), { terrain: before, carveMaxCm: p.carveMaxCm, spacingCm: p.controlSpacingCm, clearanceCm: p.riverBandCm[0], reach });
+      expect([wide.ok, wide.scale, wide.end, wide.events]).toEqual([true, 0, tr.end, tr.events]);
+      const knots = wide.knots.map((k) => k.at);
+      const { ordered, onCentre } = knotsOfLine(knots, inlet.at, line.cells.map(centre), end, p.controlSpacingCm / 2);
+      expect([key, ordered]).toEqual([key, true]);
+      expect(onCentre).toBeLessThan(0.67 * line.cells.length);
+      const at = wide.knots.slice(1, -1).map((k) => line.cells.findIndex((c) => centre(c).x === k.base.x && centre(c).y === k.base.y));
+      expect(at.every((q, k) => q > (k === 0 ? 0 : at[k - 1]))).toBe(true);
+      for (const k of wide.knots) expect(k.offsetCm).toBeCloseTo(Math.hypot(k.at.x - k.base.x, k.at.y - k.base.y), 6);
+      expect(wide.course).toEqual(rounded(chaikin(knots, 3)));
       // F-RIVER's carve rung on the delivered line: the carve uses after its last re-trace are its own sink crossings.
       const after = uses.slice(lastRetrace(uses) + 1);
       const crossings = sinkCrossings(surface, hyd.field.heightCm, line.cells);

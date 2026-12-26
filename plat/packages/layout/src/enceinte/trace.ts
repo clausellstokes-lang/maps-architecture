@@ -95,7 +95,7 @@ export function wallCells(ctx: Pick<EnceinteContext, 'tables'>, era = 'era.defau
 }
 
 /** The numbers of walls.json's trace row the course is laid by (cm, m, ratios), as `layCourse` takes them (C-0650). */
-export function courseCells(ctx: Pick<EnceinteContext, 'tables'>): Pick<CourseInput, 'bandCm' | 'pointSpacingCm' | 'crossingSlideCm' | 'turnWeight' | 'departureWeight' | 'heightCapM'> {
+export function courseCells(ctx: Pick<EnceinteContext, 'tables'>): Pick<CourseInput, 'bandCm' | 'pointSpacingCm' | 'crossingSlideCm' | 'turnWeight' | 'departureWeight' | 'heightCapM' | 'wallsApartCm' | 'gateAngleCdeg'> {
   const t = ctx.tables.table('walls');
   return {
     bandCm: Math.round(t.num('trace', 'searchBandM') * 100),
@@ -104,6 +104,8 @@ export function courseCells(ctx: Pick<EnceinteContext, 'tables'>): Pick<CourseIn
     turnWeight: t.num('trace', 'turnWeight'),
     departureWeight: t.num('trace', 'departureWeight'),
     heightCapM: t.num('trace', 'heightCapM'),
+    wallsApartCm: Math.round(t.num('gateLaw', 'wallsApartM') * 100),
+    gateAngleCdeg: t.num('trace', 'simplifyMinAngleCdeg'),
   };
 }
 

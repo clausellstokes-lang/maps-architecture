@@ -467,3 +467,87 @@ export function roundOf(s: number, length: number): number {
   const u = s % length;
   return u < 0 ? u + length : u;
 }
+
+/** A street's crossing of the wall counts as its gate's this near the gate's point (cm). */
+export const OWN_CROSSING_CM = 60;
+
+/** Where a street passes from one side of a closed line to the other, in its order. */
+export function streetCrossings(street: readonly XY[], line: readonly XY[]): XY[] {
+  // The places where the street meets the line, and between each two of them a point that says on which side it runs.
+  const cuts: XY[] = [street[0]];
+  for (let i = 0; i + 1 < street.length; i += 1) {
+    const a = street[i];
+    const b = street[i + 1];
+    const met: number[] = [];
+    line.forEach((c, j) => {
+      const x = crossParams(a, b, c, line[j + 1 === line.length ? 0 : j + 1]);
+      if (x !== null) met.push(x.t);
+    });
+    met.sort((p, q) => p - q);
+    for (const t of [...met, 1]) cuts.push({ x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) });
+  }
+  const out: XY[] = [];
+  let side: boolean | null = null;
+  for (let i = 0; i + 1 < cuts.length; i += 1) {
+    // A stretch of a centimetre says nothing: the line's vertex met on two of its sides.
+    if (d2(cuts[i], cuts[i + 1]) < 1) continue;
+    const now = inside(line, { x: (cuts[i].x + cuts[i + 1].x) * 0.5, y: (cuts[i].y + cuts[i + 1].y) * 0.5 });
+    if (side !== null && now !== side) out.push(cuts[i]);
+    side = now;
+  }
+  return out;
+}
+
+/** A street that comes back over the wall without having been farther from it than this (cm) only touches it: a gate's own crossing is looked for as far from its point. */
+export const TOUCH_DEEP_CM = OWN_CROSSING_CM;
+
+/** A place where a street cuts one of the sides between a line's bends: the side and the cut's share of it, the street's side `j` and the share `t` of that. */
+export interface Cut {
+  readonly p: XY;
+  readonly side: number;
+  readonly share: number;
+  readonly j: number;
+  readonly t: number;
+}
+
+/** Every cut of a street with the straight sides from bend to bend of an open line, side by side, along the street on each. */
+export function cutsOf(street: readonly XY[], bends: readonly XY[]): Cut[] {
+  const out: Cut[] = [];
+  for (let side = 0; side + 1 < bends.length; side += 1) {
+    for (let j = 0; j + 1 < street.length; j += 1) {
+      const x = crossParams(street[j], street[j + 1], bends[side], bends[side + 1]);
+      if (x !== null) out.push({ p: pointOn(street[j], street[j + 1], x.t), side, share: x.u, j, t: x.t });
+    }
+  }
+  return out;
+}
+
+/**
+ * Does the street only touch the line at `cut`, one of its `cuts`? Cuts less than a centimetre apart are one place: a street's own vertex on the line is
+ * met by two of its sides. The street touches where it stays on one side of the line there, or has a point on it next; or where it goes to the next
+ * place along it, either way, no farther than `TOUCH_DEEP_CM` from the line. Where it begins or ends at the place, only the second is asked.
+ */
+export function touchesAt(street: readonly XY[], bends: readonly XY[], cuts: readonly Cut[], cut: Cut): boolean {
+  const order = cuts.slice().sort((p, q) => p.j - q.j || p.t - q.t);
+  let lo = order.indexOf(cut);
+  let hi = lo;
+  while (lo > 0 && dist(order[lo - 1].p, order[lo].p) < 1) lo -= 1;
+  while (hi + 1 < order.length && dist(order[hi].p, order[hi + 1].p) < 1) hi += 1;
+  // The street's points before and after the place that do not lie on it.
+  let from = order[lo].j;
+  while (from >= 0 && dist(street[from], cut.p) < 1) from -= 1;
+  let to = order[hi].j + 1;
+  while (to < street.length && dist(street[to], cut.p) < 1) to += 1;
+  if (from >= 0 && to < street.length) {
+    const [c, d] = [bends[cut.side], bends[cut.side + 1]];
+    const sideOf = (p: XY): number => (d.x - c.x) * (p.y - c.y) - (d.y - c.y) * (p.x - c.x);
+    if (sideOf(street[from]) * sideOf(street[to]) >= 0) return true;
+  }
+  const line = thereAndBack(bends);
+  const shallow = (a: Cut | undefined, b: Cut | undefined): boolean => {
+    if (a === undefined || b === undefined) return false;
+    const way = [a.p, ...street.slice(a.j + 1, b.j + 1), b.p];
+    return way.every((p, i) => i === 0 || sideDeparture(way[i - 1], p, line, TOUCH_DEEP_CM) <= TOUCH_DEEP_CM);
+  };
+  return shallow(order[lo - 1], order[lo]) || shallow(order[hi], order[hi + 1]);
+}

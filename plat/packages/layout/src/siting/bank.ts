@@ -20,7 +20,7 @@ import { segD2 } from '../enceinte/plane.js';
 import { stripWidths } from '../enceinte/strips.js';
 import { fieldT, stageThreshold } from './field.js';
 import { bearingCdeg, distToSegment, distToSegment2, HA_CM2, insideRing, latticeAt, quot, type XY } from './geom.js';
-import { boxOf, meetsFace } from './lattice.js';
+import { boxOf, latticeSpacing, meetsFace } from './lattice.js';
 import { levelSet } from './levelset.js';
 import { isClosed } from './rounded.js';
 import { alongRadius, outwardHeuristic, rimNodes, WorkLimitReached } from './routes.js';
@@ -133,6 +133,41 @@ const stripsOf = (site: Site): { inner: number; outer: number } => stripWidths(s
 export function quayCm(site: Site, k: number, between: boolean): number {
   const quay = 2 * stripsOf(site).outer;
   return between && k < lastWalled(site) ? quay + site.tables.table('walls').num('gateLaw', 'wallsApartM') * 100 + BETWEEN_SLACK_CM : quay;
+}
+
+/** The room (cm) a square leaves before a river that bounds the town: a wall and its quay. Nearer than that a wide river cannot bound it. */
+export function wallClearCm(site: Site): number {
+  const { inner, outer } = stripsOf(site);
+  return 2 * outer + inner;
+}
+
+/** A river so wide (cm) is never walled across here: of the 27 towns J896's study read on one wider than about 100 m none did it. */
+const NEVER_CROSSED_CM = 10_000;
+
+/**
+ * How far (cm) the square keeps from each water face (Q380): one step of the lattice, so that a street passes before it; from a river
+ * 100 m wide or wider at the deck nearest the nucleus, or that no deck leads over, the room of a wall and its quay, for such a river
+ * must bound the town and no wall can go over it (Q385).
+ */
+export function squareClearCm(site: Site): number[] {
+  const { spacingCm } = latticeSpacing(site);
+  return site.water.faces.map((ring) => {
+    let least = Infinity;
+    let width = Infinity;
+    for (const d of site.water.decks) {
+      const cm = distToSegment(site.centre, d.a, d.b);
+      if (cm < least && deckIn(ring, d)) [least, width] = [cm, distance(d.a, d.b)];
+    }
+    return width >= NEVER_CROSSED_CM ? wallClearCm(site) : spacingCm;
+  });
+}
+
+/**
+ * How far (cm) a square that is moved keeps from every bridge site: a through road's least radius and a wall's outer strip. The road
+ * over a bridge comes to it straight for that radius; with the square nearer before the deck no road could.
+ */
+export function deckClearCm(site: Site): number {
+  return site.tables.table('ways').num('through', 'minRadiusM') * 100 + stripsOf(site).outer;
 }
 
 /** The squared distance between the sides of two rings. */
@@ -343,13 +378,13 @@ function frontNodes(view: Lattice, contourEdges: LevelSet['contourEdges']): numb
 }
 
 /** The last walled stage as the terrain alone lays it: its view, and the front nodes of the level set of all the walled land together. */
-export function lastFront(site: Site, lattice: Lattice, bank: Bank): { view: Lattice; quay: number; front: number[] } {
+export function lastFront(site: Site, lattice: Lattice, bank: Bank): { view: Lattice; quay: number; front: number[]; set: LevelSet } {
   const last = lastWalled(site);
   const quay = quayCm(site, last, false);
   const view = walledView(lattice, bank, quay);
   const field = fieldT(view, [], 1);
   const set = levelSet(field, stageThreshold(field, walledHa(site, last) * HA_CM2).t);
-  return { view, quay, front: frontNodes(view, set.contourEdges) };
+  return { view, quay, front: frontNodes(view, set.contourEdges), set };
 }
 
 /** What a walled stage at threshold `t` holds beyond the one river `off` is read from, whose bank `own` is the plaza's. */
@@ -391,7 +426,7 @@ export function bankOf(site: Site, lattice: Lattice, dist: Float64Array): Banks 
   };
   faces.forEach((_, i) => {
     const wide = last > 0 && widths[i] >= riverLimitM * 100;
-    const role = !wide ? 'crossed' : rooms[i] >= 2 * strips.outer + strips.inner ? 'wide' : 'near';
+    const role = !wide ? 'crossed' : rooms[i] >= wallClearCm(site) ? 'wide' : 'near';
     roles.push({ widthM: widths[i] < Infinity ? Math.round(widths[i]) / 100 : null, role });
   });
   const withRole = (...of: RiverRole[]): number[] => roles.flatMap((r, i) => (of.includes(r.role) ? [i] : []));
@@ -406,7 +441,7 @@ export function bankOf(site: Site, lattice: Lattice, dist: Float64Array): Banks 
   }
 
   // The narrower ones, each by itself, with the wide ones shut: what would the stages hold beyond it?
-  const narrow = last === 0 ? [] : withRole('crossed').filter((i) => widths[i] < riverLimitM * 100 && rooms[i] >= 2 * strips.outer + strips.inner);
+  const narrow = last === 0 ? [] : withRole('crossed').filter((i) => widths[i] < riverLimitM * 100 && rooms[i] >= wallClearCm(site));
   if (narrow.length > 0) {
     const field = fieldT(bank === null ? lattice : { ...lattice, graph: { ...lattice.graph, weights: bank.shut } }, [], 1);
     const at = [...new Set([1, last])].map((k) => stageThreshold(field, walledHa(site, k) * HA_CM2).t);
@@ -462,8 +497,24 @@ export interface BridgeSearch {
   readonly front: readonly number[];
   /** The first stage's pick contour, where the front is the last wall's: the pick stands where the way leaves it. */
   readonly within?: Uint8Array;
+  /**
+   * A second look, where the first found no road (Q377): the land the stage takes (1). The way from the front to the deck may then use
+   * any ground of the plaza's bank outside it, not the quay alone, and as many front nodes are tried for the last wall as for the first.
+   */
+  readonly taken?: Uint8Array;
+  /** How far (cm) from a front node the deck may begin; default two lattice steps beyond the quay. */
+  readonly reachCm?: number;
   /** route.nodes' limit, for each search. */
   readonly limit: number;
+}
+
+/** How far (cm) from a wall that stands back from the quay a deck may begin and still be the town's bridge, and what a second look's way to it may be longer than the straight one. */
+export const DECK_REACH_CM = 15_000;
+
+/** The inside nodes of a contour, open and clear of the plaza, by index: where a gate that stands back from the quay can open. */
+export function contourNodes(view: Lattice, set: Pick<LevelSet, 'contourEdges'>): number[] {
+  const reserved = new Set(view.reservedNodes);
+  return [...new Set(set.contourEdges.filter(([u]) => view.interior[u] === 1 && view.water[u] === 0 && !reserved.has(u)).map(([u]) => u))].sort((a, b) => a - b);
 }
 
 /** The bridge's gate: its pick, its whole route, and the deck. */
@@ -480,9 +531,9 @@ export const frontOf = (view: Lattice, set: LevelSet): number[] => frontNodes(vi
  * The gate a town has at its bridge (§4.2 S3 (4), (5); J896): of the bounding rivers' decks that lead from the plaza's bank to another
  * and begin near the front, in the order of the way to them from the plaza, the first over which a road leads that S4 can lay: from the
  * plaza to a front node, over the quay and the deck to a node 120 m beyond it, and on to the frame. `charged`: the nodes its searches
- * labelled, whether or not one is found.
+ * labelled, whether or not one is found; `near`: the decks within reach, in the order they were tried.
  */
-export function bridgeOf(site: Site, s: BridgeSearch): { gate: BridgeGate | null; charged: number } {
+export function bridgeOf(site: Site, s: BridgeSearch): { gate: BridgeGate | null; charged: number; near: DeckSegment[] } {
   const { lattice, dist, bank, view, quay, limit } = s;
   const { points, water, interior, rim, spacingCm, graph } = lattice;
   const n = points.length;
@@ -512,14 +563,14 @@ export function bridgeOf(site: Site, s: BridgeSearch): { gate: BridgeGate | null
     }
     return best;
   };
-  const reach = quay + REACH_STEPS * spacingCm;
-  const decks: { near: LatticePoint; far: LatticePoint; way: number }[] = [];
+  const reach = s.reachCm ?? quay + REACH_STEPS * spacingCm;
+  const decks: { deck: DeckSegment; near: LatticePoint; far: LatticePoint; way: number }[] = [];
   for (const d of lattice.costs.water.decks) {
     if (!bank.rivers.some((r) => deckIn(r.ring, d))) continue;
     const [a, b] = [nearestDry(d.a), nearestDry(d.b)];
     if (own[a] === own[b]) continue;
     const [near, far, at] = own[a] === 1 ? [d.a, d.b, a] : [d.b, d.a, b];
-    if (s.front.some((u) => distance(points[u], near) <= reach)) decks.push({ near, far, way: dist[at] });
+    if (s.front.some((u) => distance(points[u], near) <= reach)) decks.push({ deck: d, near, far, way: dist[at] });
   }
   decks.sort((p, q) => (p.way === q.way ? 0 : p.way - q.way) || p.near.x - q.near.x || p.near.y - q.near.y);
 
@@ -561,15 +612,17 @@ export function bridgeOf(site: Site, s: BridgeSearch): { gate: BridgeGate | null
       if (cm >= radius && cm <= 2 * radius + BARRED_SLACK_CM && insideTurningCircles(end, other, points[i], radius)) barred[i] = 1;
     }
     // The point the front nodes are ranked to lies on the land, the quay's width before the deck: there the road comes straight to it.
-    const fronts = nearestFirst(s.front.filter((u) => barred[u] === 0), beyond(near, far, quay)).slice(0, s.within === undefined ? FRONT_TRIED : 1);
+    const fronts = nearestFirst(s.front.filter((u) => barred[u] === 0), beyond(near, far, quay)).slice(0, s.within === undefined || s.taken !== undefined ? FRONT_TRIED : 1);
     const fars = nearestFirst(farBank.filter((i) => barred[i] === 0), beyond(far, near, 2 * radius)).filter((f) => f.cm <= AT_DECK * spacingCm).slice(0, FAR_TRIED);
     if (fars.length === 0) continue;
     const inland = shutAt(barred.map((x, i) => (x === 1 || own[i] === 0 || isClosed(view, i) ? 1 : 0)));
+    /** On a second look: a node so far aside that the way over it from `u` to the deck is 150 m longer than the straight one, a road round the town. */
+    const astray = (i: number, u: number): boolean => distance(points[i], points[u]) + distance(points[i], near) > distance(points[u], near) + DECK_REACH_CM;
     const besideDeck = (i: number): boolean => distToSegment(points[i], near, far) <= spacingCm;
     for (const { i: u } of fronts) {
       const inn = search(roots.filter((r) => barred[r] === 0), [u], inland);
       if (inn === null) continue;
-      const quayside = shutAt(barred.map((x, i) => (x === 1 || (own[i] === 1 && i !== u && !isClosed(view, i)) ? 1 : 0)));
+      const quayside = shutAt(barred.map((x, i) => (x === 1 || (own[i] === 1 && i !== u && (s.taken === undefined ? !isClosed(view, i) : s.taken[i] === 1 || astray(i, u))) ? 1 : 0)));
       const overDeck: StepFactor = (e, a, b) => (bank.shut[e] === Infinity && graph.weights[e] < Infinity && !(besideDeck(a) && besideDeck(b)) ? Infinity : quayside(e, a, b));
       for (const { i: f } of fars) {
         const over = search([u], [f], overDeck);
@@ -609,9 +662,10 @@ export function bridgeOf(site: Site, s: BridgeSearch): { gate: BridgeGate | null
             deck,
           },
           charged,
+          near: decks.map((d) => d.deck),
         };
       }
     }
   }
-  return { gate: null, charged };
+  return { gate: null, charged, near: decks.map((d) => d.deck) };
 }

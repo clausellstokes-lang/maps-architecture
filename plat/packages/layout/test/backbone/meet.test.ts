@@ -293,23 +293,24 @@ describe("a road's end at the map's edge (rows Q347, Q362)", () => {
     expect(rimByGround(rg, from, end, new Uint8Array(points.length).fill(1))).toBe(end);
   });
 
-  it('toEdge: cut at a rim node with water before the frame the road goes on to the next of its nodes beside the frame that is dry, at most eight on', () => {
+  it('toEdge: cut at a rim node with water before the frame the road goes on to the next of its nodes at the edge that is dry, however far on (c-03 S12: the ninth too)', () => {
     const cutOf = (wet: number, on: number, turn = 97_500, keep = WAY_SPAN_NODES): number => {
       const pts: LatticePoint[] = [...Array.from({ length: 21 }, (_v, i) => P(97_500 - (20 - i) * 2500, 30_000)), ...Array.from({ length: on }, (_v, i) => P(turn, 30_000 + (i + 1) * 2500))];
       const pool = [P(98_000, 25_000), P(99_500, 25_000), P(99_500, 30_000 + wet * 2500 - 1250), P(98_000, 30_000 + wet * 2500 - 1250)];
-      const lattice = { points: pts, rim: Uint8Array.from(pts, (_p, i) => (i >= 20 ? 1 : 0)), frame: { minX: 0, minY: 0, maxX: 100_000, maxY: 100_000 }, spacingCm: 2500, costs: { water: { faces: [pool] } } } as unknown as Lattice;
+      const lattice = { points: pts, rim: Uint8Array.from(pts, (p, i) => (i >= 20 && p.x === 97_500 ? 1 : 0)), frame: { minX: 0, minY: 0, maxX: 100_000, maxY: 100_000 }, spacingCm: 2500, costs: { water: { faces: [pool] } } } as unknown as Lattice;
       return toEdge(pts.map((_p, i) => i), lattice, keep).length;
     };
     expect(cutOf(0, 5)).toBe(21);
     expect(cutOf(1, 5)).toBe(22);
     expect(cutOf(5, 5)).toBe(26);
-    // The road ends before it is dry: where today's cut stands.
+    // The road ends before it is dry: at its first rim node.
     expect(cutOf(6, 5)).toBe(21);
     // Dry, but three steps from the frame.
     expect(cutOf(1, 5, 92_500)).toBe(21);
-    // The eighth node on is taken, the ninth is not. (Water 2 m wide beside a run of more than eight nodes: the cut stands where that run begins, at the 20th.)
+    // The eighth node on is taken, and the ninth.
     expect(cutOf(7, 12)).toBe(28);
-    expect(cutOf(8, 12)).toBe(20);
+    expect(cutOf(8, 12)).toBe(29);
+    expect(cutOf(9, 12)).toBe(30);
     // Straight on along its last edge it comes to the frame on dry ground, though its foot there is wet: no node more.
     const slant = [...Array.from({ length: 21 }, (_v, i) => P(97_500 - (20 - i) * 2500, 30_000 - (20 - i) * 2500)), P(97_500, 32_500), P(97_500, 35_000)];
     const low = { points: slant, rim: Uint8Array.from(slant, (_p, i) => (i >= 20 ? 1 : 0)), frame: { minX: 0, minY: -100_000, maxX: 100_000, maxY: 100_000 }, spacingCm: 2500, costs: { water: { faces: [[P(98_000, 25_000), P(99_500, 25_000), P(99_500, 30_400), P(98_000, 30_400)]] } } } as unknown as Lattice;

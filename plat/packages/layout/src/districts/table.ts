@@ -87,9 +87,9 @@ export function minBarrierClass(t: Table = s6Table()): string {
 
 /**
  * S6's own cells of the small districts and the wards' seats (Q217), in cm. Two hold outside a ribbon town's last wall alone
- * (./stage.ts): `scrap.apartWidthM`, the scrap's width there where no face of the district meets the wall's line — a row of
- * plots one plot deep along the wall is no scrap, at 20 m two rows of river CITY 9 were —, and `open.leastM2`, under which a
- * part of that land is no district's (`openLeastCm2`, cm²).
+ * (./stage.ts): `scrap.apartWidthM`, the scrap's width there of a district clear of the wall's line, or of a row of plots
+ * that touches it for `scrap.widthM` at most (./grow.ts) — a row one plot deep along the wall is no scrap, at 20 m two rows
+ * of river CITY 9 were —, and `open.leastM2`, under which a part of that land is no district's (`openLeastCm2`, cm²).
  */
 export function mergeCells(t: Table = s6Table()): { readonly scrapWidthCm: number; readonly wardReachCm: number; readonly apartScrapWidthCm: number; readonly openLeastCm2: number } {
   return { scrapWidthCm: t.num('scrap', 'widthM') * 100, wardReachCm: t.num('ward', 'reachM') * 100, apartScrapWidthCm: t.num('scrap', 'apartWidthM') * 100, openLeastCm2: t.num('open', 'leastM2') * 10_000 };

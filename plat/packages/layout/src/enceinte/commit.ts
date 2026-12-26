@@ -19,11 +19,13 @@ import { PLAZA_AREA_BAND_HA } from '../siting/plaza.js';
 import { withGatesAt } from '../siting/slice.js';
 import type { S3Slice, Site } from '../siting/types.js';
 import { heightAt, layCourse, type CourseInput } from './course.js';
-import { crossParams, d2, dist, inside, lat, unitOf } from './plane.js';
+import { d2, dist, lat, OWN_CROSSING_CM, streetCrossings, unitOf } from './plane.js';
 import { layStrips, stripWidths, toFrame } from './strips.js';
 import { BAND_SLACK_CM, bandMoved, baseEnceinte, courseCells, l1Spec } from './trace.js';
 import type { CourseReport, EnceinteContext, LaidLine, StripsLaid, StripStop, Traced, TraceOptions, WaterGate, XY } from './types.js';
 import { arenaVertices, GROUND, generated, waterRings } from './water.js';
+
+export { OWN_CROSSING_CM, streetCrossings };
 
 /** The route nodes on each side of a gate's edge its way's corridor is taken along (4 × 25 m: past both strips). */
 export const WAY_SPAN_NODES = 4;
@@ -169,8 +171,6 @@ export function partsOfBatch(k: Kernel, o: Overlay): Kernel {
 
 /** How far each way of its gate a street's line reaches at the least (cm): a gate may move 120 m. */
 export const STREET_REACH_CM = 15_000;
-/** A street's crossing of the wall counts as its gate's this near the gate's point (cm). */
-export const OWN_CROSSING_CM = 60;
 
 /** The part of a street from the last point `STREET_REACH_CM` or more before its side `side` to the first so far after it. */
 export function streetAbout(path: readonly LatticePoint[], side: number, at: XY): LatticePoint[] {
@@ -184,33 +184,6 @@ export function streetAbout(path: readonly LatticePoint[], side: number, at: XY)
     return i;
   };
   return path.slice(run(side, -1), run(side + 1, 1) + 1);
-}
-
-/** Where a street passes from one side of a closed line to the other, in its order. */
-export function streetCrossings(street: readonly XY[], line: readonly XY[]): XY[] {
-  // The places where the street meets the line, and between each two of them a point that says on which side it runs.
-  const cuts: XY[] = [street[0]];
-  for (let i = 0; i + 1 < street.length; i += 1) {
-    const a = street[i];
-    const b = street[i + 1];
-    const met: number[] = [];
-    line.forEach((c, j) => {
-      const x = crossParams(a, b, c, line[j + 1 === line.length ? 0 : j + 1]);
-      if (x !== null) met.push(x.t);
-    });
-    met.sort((p, q) => p - q);
-    for (const t of [...met, 1]) cuts.push({ x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) });
-  }
-  const out: XY[] = [];
-  let side: boolean | null = null;
-  for (let i = 0; i + 1 < cuts.length; i += 1) {
-    // A stretch of a centimetre says nothing: the line's vertex met on two of its sides.
-    if (d2(cuts[i], cuts[i + 1]) < 1) continue;
-    const now = inside(line, { x: (cuts[i].x + cuts[i + 1].x) * 0.5, y: (cuts[i].y + cuts[i + 1].y) * 0.5 });
-    if (side !== null && now !== side) out.push(cuts[i]);
-    side = now;
-  }
-  return out;
 }
 
 /** The course of a stage 1's wall where it holds: the slice with its gates moved and the laid line; and what the report says. */

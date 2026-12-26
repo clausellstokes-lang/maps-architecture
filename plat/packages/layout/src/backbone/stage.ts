@@ -9,10 +9,10 @@
 //   bearings"; the item's "gate ↔ frame edge at the bearing"; the strips' corridor runs there too, C-0226 (10)) — its
 //   end a `bearing` NodeRef. A last node less than 1 m short of the edge is brought onto it, one beyond the edge goes to
 //   its foot there; where the edge lies farther along that last edge than two lattice steps, the road turns to the side
-//   nearest to it (`frameEnds`, c-03 S7);
-// * a road that has come to the map's edge leaves the map there: its course is cut at its first rim node, or where a
-//   long run beside the edge begins (`toEdge`, c-03 S7); where water lies before the edge there, at the first of its next few nodes
-//   beside the edge that has a dry way to it (c-03 S8);
+//   nearest to it, and where that is more than a step and a half away too, at a slant (`frameEnds`, c-03 S7, S12);
+// * a road that has come to the map's edge leaves the map there: its course is cut at its first rim node or, where its way there
+//   from its first node within 60 m of the edge is longer than 75 m, at that node (`toEdge`, c-03 S7, S12); where water lies before
+//   the edge at the cut, at the first of all its next nodes at the edge that has a dry way to it (c-03 S8, S12);
 // * the route's lattice nodes within `WAY_SPAN_NODES` of its gate edge are held (the way's corridor the strips stop
 //   at, C-0226 (10)), so smoothing never carries the way across a strip line;
 //   An outward corridor ends at the latest at the bank before the road's first bridge beyond the gate, and the approach to a bridge is
@@ -239,25 +239,30 @@ export function onGateSide(points: readonly RoutePoint[], spans: readonly { at: 
 /** Nearer to the frame than this in both axes (cm), a through-road's last point is brought onto it. */
 const FRAME_REACH_CM = 100;
 
-/** A road so many lattice steps from the frame or nearer runs beside it (see `toEdge`). */
-const BESIDE_STEPS = 2;
-/** More nodes than this beside the frame at a road's end are a run along the map's border, not the way out. */
-const BESIDE_NODES = 8;
+/** A road whose node stands so near to the frame (cm), or on the rim, has come to the map's edge (see `toEdge`): our own choice. */
+const AT_EDGE_CM = 6_000;
+/** A longer way than this (cm) from there to the rim runs along the map's border, for straight out it is at most some 70 m: our own choice. */
+const WAY_OUT_CM = 7_500;
 
 /**
- * A road that has come to the map's edge leaves the map there (c-03 S7): an outer course up to its first rim node; or, where its
- * end runs beside the frame for more than `BESIDE_NODES` nodes, up to the first of them. Else a road whose own end lies
- * farther along the border would run to it along the border. The first `keep` nodes, the gate's held corridor, always stay.
- * Where water lies before the frame at that node, the road goes on to the first of its next `BESIDE_NODES` nodes that stands beside
- * the frame with a dry way to it (`frameEnds`; c-03 S8); where there is none, it is cut at that node all the same.
+ * A road that has come to the map's edge leaves the map there (c-03 S7, S12): an outer course up to its first rim node. But where its way
+ * along its nodes from its first one at the edge (on the rim, or within `AT_EDGE_CM` of the frame) to that rim node, or to its end where it
+ * has none, is longer than `WAY_OUT_CM`, it would run along the border, and it is cut at that first node at the edge. Both are counted
+ * from its first node that is not at the edge, where there is one: a road that begins at the edge may go in and come out elsewhere.
+ * Where water lies before the frame at the cut (`frameEnds`, read from the node before; c-03 S8), the road goes on to the first of all its
+ * next nodes at the edge with a dry way to the frame; where there is none, it ends at that rim node, or at the cut where it has none.
+ * The first `keep` nodes, what the gate holds, always stay.
  */
 export function toEdge(nodes: readonly number[], lattice: Lattice, keep: number): number[] {
   const { points, rim, frame: f, spacingCm } = lattice;
-  const beside = (n: number): boolean => Math.min(points[n].x - f.minX, f.maxX - points[n].x, points[n].y - f.minY, f.maxY - points[n].y) <= BESIDE_STEPS * spacingCm;
-  let run = nodes.length;
-  while (run > 0 && beside(nodes[run - 1])) run -= 1;
-  const first = nodes.findIndex((n) => rim[n] === 1);
-  const at = nodes.length - run > BESIDE_NODES ? Math.min(run, first === -1 ? run : first) : first;
+  const atEdge = (n: number): boolean => rim[n] === 1 || Math.min(points[n].x - f.minX, f.maxX - points[n].x, points[n].y - f.minY, f.maxY - points[n].y) <= AT_EDGE_CM;
+  const inner = Math.max(0, nodes.findIndex((n) => !atEdge(n)));
+  const near = nodes.findIndex((n, i) => i >= inner && atEdge(n));
+  if (near === -1) return [...nodes];
+  const first = nodes.findIndex((n, i) => i >= inner && rim[n] === 1);
+  let way = 0;
+  for (let i = near + 1; i <= (first === -1 ? nodes.length - 1 : first); i += 1) way += Math.sqrt(d2(points[nodes[i - 1]], points[nodes[i]]));
+  const at = way > WAY_OUT_CM ? near : first;
   if (at === -1) return [...nodes];
   const cut = Math.max(at, keep - 1);
   const ring = [{ x: f.minX, y: f.minY }, { x: f.maxX, y: f.minY }, { x: f.maxX, y: f.maxY }, { x: f.minX, y: f.maxY }] as LatticePoint[];
@@ -266,19 +271,27 @@ export function toEdge(nodes: readonly number[], lattice: Lattice, keep: number)
     const ends = frameEnds(points[nodes[Math.max(0, i - 1)]], last, ring, spacingCm);
     return ends.length === 0 || ends.some((e) => !lattice.costs.water.faces.some((r) => segmentMeetsRing(r, last, e.at)));
   };
-  for (let i = cut; i < nodes.length && i <= cut + BESIDE_NODES; i += 1) if ((i === cut || beside(nodes[i])) && dry(i)) return nodes.slice(0, i + 1);
-  return nodes.slice(0, cut + 1);
+  for (let i = cut; i < nodes.length; i += 1) if ((i === cut || atEdge(nodes[i])) && dry(i)) return nodes.slice(0, i + 1);
+  return nodes.slice(0, Math.max(cut, first) + 1);
 }
 
 /** Farther than this many lattice steps along its last edge a road does not run on to the frame: it turns to the side nearest to it. */
 const FRAME_RUN_STEPS = 2;
+/** A rim node stands nearer to the frame than this many lattice steps; what ends farther in is a road cut before the rim (`toEdge`). */
+const OFF_RIM_STEPS = 1.5;
+/** So many times its distance from the frame such a road goes on along the side at most, straight on (30 degrees to the side) or turned (`ASLANT`, 30.5). */
+const ALONG = 2;
+const ASLANT = 1.7;
 
 /**
  * The places where a road that comes from `prev` to its last lattice node `last` may end at the frame, the first choice first
  * (c-03 S7): `at` on the frame, and whether that is a point `beyond` the node (1 m or more on) or takes the node's place
  * (nearer, or the foot of a node that lies outside the frame). First the point straight on along its last edge, where that is at
  * most `FRAME_RUN_STEPS` lattice steps away (an edge nearly along the frame would lead the road along the map's border, 4 km on
- * one town), then the foot on the side nearest to it. None where the node stands on the frame.
+ * one town), then the foot on the side nearest to it. Where that side is more than `OFF_RIM_STEPS` steps away the road leaves at a slant
+ * and does not turn square to the side (c-03 S12): the point straight on is the first too where it lies on that same side at most `ALONG`
+ * times as far as the side; where it is farther, the foot moved on along the side in the road's direction by `ASLANT` times the distance
+ * to it, no farther than the frame's corner; the foot itself comes after either. None where the node stands on the frame.
  */
 export function frameEnds(prev: LatticePoint, last: LatticePoint, frame: readonly LatticePoint[], spacingCm: number): { readonly at: LatticePoint; readonly beyond: boolean }[] {
   const xs = frame.map((p) => p.x);
@@ -292,8 +305,24 @@ export function frameEnds(prev: LatticePoint, last: LatticePoint, frame: readonl
   const d = unitOf({ x: last.x - prev.x, y: last.y - prev.y });
   const f = d === null ? null : toFrame(last, d, frame);
   const on = f === null ? null : ({ x: Math.round(f.x), y: Math.round(f.y) } as LatticePoint);
-  const ends = on === null || far(on) === 0 || far(on) > FRAME_RUN_STEPS * spacingCm || (on.x === side.x && on.y === side.y) ? [side] : [on, side];
+  let ahead = on === null || far(on) === 0 || (on.x === side.x && on.y === side.y) ? null : on;
+  if (d !== null && ahead !== null && far(ahead) > FRAME_RUN_STEPS * spacingCm) {
+    const sameSide = side.x === last.x ? ahead.y === side.y : ahead.x === side.x;
+    if (far(side) <= OFF_RIM_STEPS * spacingCm) ahead = null;
+    else if (!sameSide || far(ahead) > ALONG * far(side)) ahead = aslant(last, side, d, xs, ys);
+  }
+  const ends = ahead === null ? [side] : [ahead, side];
   return ends.map((at) => ({ at, beyond: Math.abs(at.x - last.x) >= FRAME_REACH_CM || Math.abs(at.y - last.y) >= FRAME_REACH_CM }));
+}
+
+/** The place that a road along `d` turns to where straight on is far: `side`, the foot of `last` on a side of the frame, moved on along that side in the road's direction, no farther than the corner. None for a road square to it. */
+function aslant(last: LatticePoint, side: LatticePoint, d: { readonly x: number; readonly y: number }, xs: readonly number[], ys: readonly number[]): LatticePoint | null {
+  const x = side.x - last.x;
+  const y = side.y - last.y;
+  const turn = ASLANT * Math.sign(x * d.y - y * d.x);
+  if (turn === 0) return null;
+  const within = (v: number, of: readonly number[]): number => Math.min(Math.max(Math.round(v), Math.min(...of)), Math.max(...of));
+  return { x: within(side.x - turn * y, xs), y: within(side.y + turn * x, ys) } as LatticePoint;
 }
 
 /** A way over the ground longer than this many times the straight line to where it ends goes round (see `rimByGround`). */

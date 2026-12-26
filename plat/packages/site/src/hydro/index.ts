@@ -7,7 +7,9 @@
 // its folder are M0-e-02's. Its files also export, at file level, helpers shared by path inside `@plat/site`; they are
 // not part of the package's API and so are not listed here (J263 Q1): course.ts `segParam` (read by the water folder's
 // geometry.ts) and `cellIndexAt` (its outfalls.ts), `lengthQuotient`; field.ts `invOfCols`, `rowOf`; d8.ts `slopeKey`;
-// strategy.ts `easeWidths`; params.ts `BANK_EASE_SHARE` (the last six read by this folder's files).
+// strategy.ts `easeWidths`; params.ts `BANK_EASE_SHARE` (the last six read by this folder's files); carve.ts `carveJoint`
+// and `JointBed`, strategy.ts `easedCourse` and `limitGrowth`, trace.ts `retracedLine`, ease.ts whole and the constants of
+// params.ts the list below leaves out (read by this folder's files and its tests).
 export {
   cellCount,
   codeOf,

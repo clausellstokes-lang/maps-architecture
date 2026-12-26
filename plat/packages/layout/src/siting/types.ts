@@ -252,9 +252,9 @@ export interface GateRung {
   /** redraw / drop: F-WALL's gate rungs; reroute: a route's outward stretch re-solved outside the stage (C-0201 (6)). */
   rung: 'redraw' | 'drop' | 'reroute';
   ordinal: number;
-  /** The pick ordinal whose gate it stood too near to (−1 for a reroute). */
+  /** The pick ordinal whose gate it stood too near to (−1 for a reroute, and for a re-draw of a gate whose road came back into the stage). */
   with: number;
-  /** The re-draw's or reroute's attempt (1 … 3); 0 for a drop. */
+  /** The re-draw's attempt: 1 … 3 from its ranked places, and counted on past them for a place on the land side (Q370). The reroute's, 1 … 3; 0 for a drop. */
   attempt: number;
   /** The pick node (re-draw, drop) or the route's old rim node (reroute). */
   from: number;
@@ -262,7 +262,7 @@ export interface GateRung {
   to: number;
 }
 
-/** The plaza (§4.2 S3 (2)): a compact polygon at the nucleus whose vertices are the attach points. */
+/** The plaza (§4.2 S3 (2)): a compact polygon at the nucleus, or beside water the nearest dry place to it (plaza.ts `onDryGround`), whose vertices are the attach points. */
 export interface Plaza {
   ring: LatticePoint[];
   areaCm2: number;
