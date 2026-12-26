@@ -599,11 +599,12 @@ describe('a bank the rounding takes itself: the water between two banks of the r
     }
   });
 
-  // Two CITY towns where the rounding takes a bank itself: of 188 looked at six do. At seed 188 the bar holds for every length of way; at
-  // the other five (23, 38, 64, 127, 169) two far sides of the town's own shape stand 480 to 1 390 m apart with a little over twice as much
-  // way between them, which is no fold. At seed 23 the edge comes back to within 16 m of itself after 50 m of way without the rule, and
-  // there the same bar is read for ways of up to 400 m.
-  for (const [seed, upTo] of [[188, Infinity], [23, 40_000]] as const) {
+  // Two CITY towns where the rounding takes a bank itself: of 188 looked at six do. At the other four (38, 64, 127, 169) and at seed 23 two
+  // far sides of the town's own shape miss the bar: they stand 394 to 1 427 m apart with a little over twice as much way between them,
+  // which is no fold. Seed 188 holds the bar for every length of way, and the nodes left out; its edge does not fold without the rule
+  // either. Seed 23 alone holds the fold: without the rule its edge comes back to within 24 m of itself after 70 m of way. Its own shape
+  // misses the bar from 810 m of way on, so there the bar is read for ways of up to 800 m.
+  for (const [seed, upTo] of [[188, Infinity], [23, 80_000]] as const) {
     it(`relief-60 at CITY, seed ${String(seed)}: S3 commits, and no two sides of the edge fold onto one another`, { timeout: 300_000 }, () => {
       const { bugs, slice } = derived(RELIEF_60, seed);
       expect(bugs).toEqual([]);

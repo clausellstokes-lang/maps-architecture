@@ -181,7 +181,8 @@ describe('a street on a made slope (C-0603)', () => {
   });
 
   it('on ground of 100 and 200 % the legs part too', () => {
-    // The first seeds of 24 at each grade at which no price leaves a leg near.
+    // The first seeds of 24 at each grade at which no leg stays near. At the others no price parts them all, or a search reaches the
+    // limit of route.nodes and the best course so far stands (C-0603 (3)), as at 100 % seed 6.
     for (const [grade, seed] of [[1, 7], [2, 5], [2, 7]] as const) {
       const s = on(grade, seed);
       for (const r of s.solvedRoutes) expect(bends(s.lattice, r.nodes).near).toBeGreaterThan(NEAR_CM);
@@ -496,7 +497,7 @@ describe('streets that meet, part and meet again are counted (C-0603)', () => {
 
   it('the slice reports them, of its routes as laid: whole routes, one that meets another inside and again in the land among them', () => {
     const s = on(0.3, 1);
-    // Two of its streets share nodes inside the wall and nodes in the land.
+    // The first of 24 such cones: two of its streets share nodes inside the wall and nodes in the land.
     const both = (side: number): boolean => s.routes[1].nodes.some((v) => s.levelSet.selected[v] === side && s.routes[0].nodes.includes(v));
     expect([both(1), both(0)]).toEqual([true, true]);
     expect(s.report.meetAgain).toBe(meetAgain(s.routes));
