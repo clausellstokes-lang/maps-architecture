@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s14/plat1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 237960010 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=237960010 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-bank.test.ts (21 tests | 1 failed | 15 skipped) 9042ms
+   ❯ the quay is no land of the last stage (LINE 3) (6)
+     × a town with one wall: its last stage, the second, keeps off that wall's quay the same way 2785ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > the quay is no land of the last stage (LINE 3) > a town with one wall: its last stage, the second, keeps off that wall's quay the same way
+AssertionError: expected undefined to be Infinity // Object.is equality
+
+- Expected:
+Infinity
+
++ Received:
+undefined
+
+ ❯ test/growth/s5ab/later-bank.test.ts:259:108
+    257|     const quay = strip(g, 1);
+    258|     expect([s2.walled, quay.size > 40]).toEqual([false, true]);
+    259|     s2.boundary.set.field.lattice.points.forEach((_, i) => expect(s2.b…
+       |                                                                                                            ^
+    260|     expect([...quay].filter((i) => s2.boundary.set.selected[i] === 1))…
+    261|     expect(haOf(g, s2.boundary.set.selected, (i) => bankOfTown(g).own[…
+ ❯ test/growth/s5ab/later-bank.test.ts:259:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 15 skipped (21)
+   Start at  22:52:07
+   Duration  13.51s (tests 68%, transform 27%, import 4%)
+
+  Transform  |layout| transforming modules took 3.65s · 27% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

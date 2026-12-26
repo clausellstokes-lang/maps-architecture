@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 3667ms
+   ❯ which rivers bound a town (LINE 2) (8)
+     × one no deck leads over is wider than any limit 489ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > which rivers bound a town (LINE 2) > one no deck leads over is wider than any limit
+AssertionError: expected +0 to be Infinity // Object.is equality
+
+- Expected
++ Received
+
+- Infinity
++ 0
+
+ ❯ test/siting/bank.test.ts:86:37
+     84|   it('one no deck leads over is wider than any limit', () => {
+     85|     const { bank, report } = banksOf(made({ w: 1_000, limit: 40, decks…
+     86|     expect(bank?.rivers[0].widthCm).toBe(Infinity);
+       |                                     ^
+     87|     expect(report?.rivers).toEqual([{ widthM: null, role: 'wide' }]);
+     88|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (31)
+   Start at  21:27:42
+   Duration  8.16s (tests 46%, transform 46%, import 8%)
+
+  Transform  |layout| transforming modules took 3.66s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

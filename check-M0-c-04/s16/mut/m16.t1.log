@@ -1,0 +1,97 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s16/mA
+
+ ❯ |layout| test/growth/s5ab/foot.test.ts (4 tests | 1 failed) 2200ms
+   ❯ a walled stage: off the line its own wall will stand on (2)
+     × the frame open only back along the wall: no point of the road beyond 80 m from its gate within 45 m of the edge, inside or out 2193ms
+     · where the land outside is a neck of 45 m beside the edge the road goes through it all the same, and near its gate the foot is no bar
+   ↓ a stage without a wall: off the last wall (1)
+     · its ring shut, each road leaves a standing road outside and stays 45 m clear of the wall to the frame, from 260 m off it and round to its far side among them
+   ↓ the river family (1)
+     · river CITY 1 to 20: at most half of the metres at a wall's foot, and no more roads missing
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/foot.test.ts > a walled stage: off the line its own wall will stand on > the frame open only back along the wall: no point of the road beyond 80 m from its gate within 45 m of the edge, inside or out
+AssertionError: expected [ { x: -14669, y: 17644 }, …(12) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "x": -14669,
++     "y": 17644,
++   },
++   {
++     "x": -16269,
++     "y": 15631,
++   },
++   {
++     "x": -17756,
++     "y": 12743,
++   },
++   {
++     "x": -18472,
++     "y": 10766,
++   },
++   {
++     "x": -18924,
++     "y": 6936,
++   },
++   {
++     "x": -19851,
++     "y": 4202,
++   },
++   {
++     "x": -21230,
++     "y": 2103,
++   },
++   {
++     "x": -22871,
++     "y": -254,
++   },
++   {
++     "x": -23423,
++     "y": -2022,
++   },
++   {
++     "x": -22404,
++     "y": -3853,
++   },
++   {
++     "x": -23574,
++     "y": -6819,
++   },
++   {
++     "x": -22920,
++     "y": -8689,
++   },
++   {
++     "x": -21732,
++     "y": -10747,
++   },
++ ]
+
+ ❯ test/growth/s5ab/foot.test.ts:68:48
+     66|       expect([st.roads.length, st.unserved]).toEqual([1, []]);
+     67|       const edge = st.boundary.set.outline;
+     68|       expect(inFoot(state, st.roads[0], edge)).toEqual([]);
+       |                                                ^
+     69|       // As laid, smoothed: a hand's breadth of what the nodes keep.
+     70|       expect(Math.min(...along(st.roads[0].points).filter((q) => dist(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (4)
+   Start at  04:20:07
+   Duration  5.41s (transform 50%, tests 42%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.64s · 50% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s16/mut/m16.t1.json

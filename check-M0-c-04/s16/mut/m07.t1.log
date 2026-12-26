@@ -1,0 +1,56 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s16/mB
+
+ ✓ |layout| test/growth/s5ab/shared-towns.test.ts (14 tests) 305240ms
+   ✓ two walls on one bank share one line (LINE 1) (4)
+     ✓ the made town: one shared stretch of a kilometre with clear angles; nowhere else do the walls come nearer than 150 m but beside its two joints 4493ms
+     ✓ the land inside the later wall is what was asked: the land between the walls' line and the river is added elsewhere, once, and the gates are counted on the land inside 13591ms
+     ✓ no place of a later road on the stretch nor within 60 m of its ends, and none of the stage's roads between it and the older wall 10218ms
+     ✓ what its course is asked: the crossings off the stretch, the plaza alone for a core, the river and the older wall in `apart`; where the walls stand 160 m apart, what it was asked before, and the same wall 22530ms
+   ✓ the later wall is laid on the older one's edges, and its strips end on the older one's (LINE 2) (4)
+     ✓ every edge between the seats carries both walls' rows, each wall is one closed run, and the shared points are the older wall's own 3891ms
+     ✓ a joined line with a side over the river is none: the two lines of before stand, the report says why, and nothing is shared 4826ms
+     ✓ the older wall's strips are what they were, but where the later wall's side cuts one: both parts keep the owner; the later strips end on them, and nothing of its line hangs loose at a joint 3568ms
+     ✓ a stream of 12 m under the shared stretch: one `wall_gate` edge there with both walls' rows, one water gate; the later wall has one of its own where it crosses the stream alone 9879ms
+   ✓ one gate serves both walls where they are one (LINE 3) (1)
+     ✓ the bridge's gate is among the gates of both, the older wall's by name; the later wall lays six of its own for the seven it owes, no two within 60 m 3954ms
+   ✓ towns of the base's own families (5)
+     ✓ river CITY 62, whose river turns away from the first wall twice: the two pockets of 2 ha no gate opened on are gone, the walls one line past them 13419ms
+     ✓ river CITY 8: a road that crosses the edge where the walls would be one, but the line where it has left the older wall again, has a gate of the later wall's own 14484ms
+     ✓ a town of 30 ha whose larger edge would hold far more than was asked keeps its first one, the land by the older wall outside the later 928ms
+     ✓ relief-60 `coarse` 20, a limit of 15 m and its own drawn growth of 4.51, no town between: it shares 466 m within 30 13890ms
+     ✓ through S8: a town whose walls share a line has its quarters and houses, and no stage reports a fault 185568ms
+ ❯ |layout| test/enceinte/joined.test.ts (3 tests | 1 failed) 7331ms
+   ❯ a wall laid on an older wall's line (3)
+     ✓ the older wall's water gates serve it: laid whole, no water gate of its own, both walls' rows on each gate's edge 4421ms
+     ✓ without the older line it is refused as today, before anything is written 2875ms
+     × a side over the water beside the gate's own is refused, joined or not: 20 m along the river, and on the way between 32ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/joined.test.ts > a wall laid on an older wall's line > a side over the water beside the gate's own is refused, joined or not: 20 m along the river, and on the way between
+AssertionError: expected 'water: the committed wall edge 30000,…' to match /lies over water or a reservation and …/
+
+- Expected:
+/lies over water or a reservation and is no water gate's course/
+
++ Received:
+"water: the committed wall edge 30000,-24626 → 34000,-24223 lies over water or a reservation and carries no wall_gate (§4.4 *Water and the waterfront*; N-54 (1))"
+
+ ❯ test/enceinte/joined.test.ts:48:36
+     46|     for (const joined of [true, false]) {
+     47|       const { r } = second((l, [a, b]) => l.map((q) => (same(q, a) || …
+     48|       expect(r.ok ? '' : r.detail).toMatch(/lies over water or a reser…
+       |                                    ^
+     49|     }
+     50|     // One point more on the chord, in mid-river: its two halves are n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 16 passed (17)
+   Start at  04:43:54
+   Duration  316.87s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s16/mut/m07.t1.json

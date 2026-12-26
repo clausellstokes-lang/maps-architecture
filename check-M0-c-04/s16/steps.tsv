@@ -1,0 +1,18 @@
+lint	corepack pnpm lint
+scans	W=$(python3 /home/user/maps-architecture/tools/test_budget.py); PLAT_FUZZ_RUNS=1000 corepack pnpm exec vitest run --maxWorkers=$W packages/layout/test/growth/s5cd/locator.test.ts packages/layout/test/growth/s5ab/guards.test.ts
+near	W=$(python3 /home/user/maps-architecture/tools/test_budget.py); bash /home/user/maps-architecture/tools/session/near.sh /home/user/maps-scratch/waves/check-M0-c-04/s16/mirror /home/user/maps-scratch/waves/check-M0-c-04/s16/near $W packages/layout/test/enceinte/joined.test.ts packages/layout/test/enceinte/laid.test.ts packages/layout/test/enceinte/trace.test.ts packages/layout/test/growth/s5ab packages/layout/test/growth/s5cd/capacity.test.ts packages/layout/test/growth/s5cd/reach.test.ts packages/layout/test/growth/s5cd/rim.test.ts
+cTb	bash /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/census.sh Tb /home/user/maps-scratch/waves/check-M0-c-04/s16/mirror /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/jb
+cBb	bash /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/census.sh Bb /home/user/maps-scratch/waves/build-M0-c-04-fix-s16/base /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/jb
+cVb	bash /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/census.sh Vb /home/user/maps-scratch/waves/check-M0-c-04/s16/vB /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/jb
+cFb	bash /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/census.sh Fb /home/user/maps-scratch/waves/check-M0-c-04/s16/vF /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/jb
+cWb	bash /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/census.sh Wb /home/user/maps-scratch/waves/check-M0-c-04/s16/vW /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/jb
+cSb	bash /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/census.sh Sb /home/user/maps-scratch/waves/check-M0-c-04/s16/vS /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/jb
+cTo	bash /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/census.sh To /home/user/maps-scratch/waves/check-M0-c-04/s16/mirror /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/jo
+cBo	bash /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/census.sh Bo /home/user/maps-scratch/waves/build-M0-c-04-fix-s16/base /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/jo
+cTr	bash /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/census.sh Tr /home/user/maps-scratch/waves/check-M0-c-04/s16/mirror /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/jr
+mut	bash /home/user/maps-scratch/waves/check-M0-c-04/s16/mut/run_all.sh
+bars	bash /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/bars.sh
+cT8	bash /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/census8.sh T8 /home/user/maps-scratch/waves/check-M0-c-04/s16/mirror /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/j8
+cB8	bash /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/census8b.sh
+near10	W=$(python3 /home/user/maps-architecture/tools/test_budget.py); PLAT_FUZZ_RUNS=10 PLAT_FUZZ_SEED=779804154 bash /home/user/maps-architecture/tools/session/near.sh /home/user/maps-scratch/waves/check-M0-c-04/s16/mirror /home/user/maps-scratch/waves/check-M0-c-04/s16/near10 $W packages/layout/test/siting packages/layout/test/enceinte packages/layout/test/backbone packages/layout/test/growth packages/layout/test/districts packages/layout/test/pipeline
+post	bash /home/user/maps-scratch/waves/check-M0-c-04/s16/probe/post.sh

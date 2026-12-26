@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s16/mirror
+
+ ✓ |layout| test/growth/s5ab/span.test.ts (15 tests) 17019ms
+   ✓ S5a: a stage boundary crossing a bridge's span (N-54 (3)) (15)
+     ✓ the gate is the bridgehead on the stage's side, the span stays one edge between its deck ends 1815ms
+     ✓ a refused trace leaves the arena as it found it: no gate split, the span whole, the version unchanged 883ms
+     ✓ a boundary crossing the span twice (no single deck end on the stage's side) is refused, nothing written 706ms
+     ✓ a finger of the boundary across the span with neither deck end inside is refused, named verbatim, nothing written (carried: the trace beneath a deck is M3a's) 681ms
+     ✓ a crossing in the water off every span is refused, nothing written 552ms
+     ✓ a trace whose wall crosses a span over the water is refused in its own batch by the chord proof, nothing written 788ms
+     ✓ a trace whose wall would put a vertex on a span is refused in its own batch by the span proof, nothing written (the pond withheld: a caller's miss) 843ms
+     ✓ an outline crossing the dry approach edge 3 m before the bridgehead: the gate split at the crossing, the strips off the pond, the span whole 1311ms
+     ✓ an outline crossing the way 20 m before the bridge: the strips end at the banks, none in the pond 1261ms
+     ✓ the trace makes one callback batch and the strips one, after the gate plan; nothing else is opened 1166ms
+     ✓ two gates at one bridgehead are refused, named, nothing written 726ms
+     ✓ a crossing 20 cm from the far deck end gates at that deck end (the vertex snap first), the span whole 1334ms
+     ✓ a crossing 40 cm from a way vertex takes that vertex as its gate; nothing split beside it 1444ms
+     ✓ a stage-3 trace over the water after stage 2's water gates commits with the lowest free ones, gate:w2 and gate:w3 2240ms
+     ✓ strips that would break a span are refused in their own batch, no setback line written (a line over the deck planted beside theirs) 1264ms
+ ✓ |layout| test/growth/s5ab/shared-towns.test.ts (14 tests) 304850ms
+   ✓ two walls on one bank share one line (LINE 1) (4)
+     ✓ the made town: one shared stretch of a kilometre with clear angles; nowhere else do the walls come nearer than 150 m but beside its two joints 4997ms
+     ✓ the land inside the later wall is what was asked: the land between the walls' line and the river is added elsewhere, once, and the gates are counted on the land inside 12493ms
+     ✓ no place of a later road on the stretch nor within 60 m of its ends, and none of the stage's roads between it and the older wall 10033ms
+     ✓ what its course is asked: the crossings off the stretch, the plaza alone for a core, the river and the older wall in `apart`; where the walls stand 160 m apart, what it was asked before, and the same wall 22879ms
+   ✓ the later wall is laid on the older one's edges, and its strips end on the older one's (LINE 2) (4)
+     ✓ every edge between the seats carries both walls' rows, each wall is one closed run, and the shared points are the older wall's own 3675ms
+     ✓ a joined line with a side over the river is none: the two lines of before stand, the report says why, and nothing is shared 4946ms
+     ✓ the older wall's strips are what they were, but where the later wall's side cuts one: both parts keep the owner; the later strips end on them, and nothing of its line hangs loose at a joint 3707ms
+     ✓ a stream of 12 m under the shared stretch: one `wall_gate` edge there with both walls' rows, one water gate; the later wall has one of its own where it crosses the stream alone 9369ms
+   ✓ one gate serves both walls where they are one (LINE 3) (1)
+     ✓ the bridge's gate is among the gates of both, the older wall's by name; the later wall lays six of its own for the seven it owes, no two within 60 m 3591ms
+   ✓ towns of the base's own families (5)
+     ✓ river CITY 62, whose river turns away from the first wall twice: the two pockets of 2 ha no gate opened on are gone, the walls one line past them 13341ms
+     ✓ river CITY 8: a road that crosses the edge where the walls would be one, but the line where it has left the older wall again, has a gate of the later wall's own 14465ms
+     ✓ a town of 30 ha whose larger edge would hold far more than was asked keeps its first one, the land by the older wall outside the later 816ms
+     ✓ relief-60 `coarse` 20, a limit of 15 m and its own drawn growth of 4.51, no town between: it shares 466 m within 30 13764ms
+     ✓ through S8: a town whose walls share a line has its quarters and houses, and no stage reports a fault 186773ms
+ ✓ |layout| test/growth/s5ab/shared-line.test.ts (14 tests) 2736ms
+   ✓ the joined line (9)
+     ✓ no side of the joined line is shorter than a metre, wherever the later line's own points stand beside the joint 1808ms
+ ✓ |layout| test/growth/s5ab/spawn.test.ts (10 tests) 1014ms
+   ✓ mainRoadCount (1)
+     ✓ walled: the land law on the land inside the enceinte; unwalled: one per 450 m of boundary at CITY 854ms
+ ✓ |layout| test/growth/s5ab/stage1.test.ts (3 tests) 16554ms
+   ✓ S5a, k = 1 (3)
+     ✓ commits S3's trace byte for byte: every level digest equal to commitS3Slice's arena 4262ms
+     ✓ with a river band given: the same arena, the same water gates and strips, the same warnings 11326ms
+     ✓ S5 starts from stage 1 as S3 and S4 left it: S3's boundary, field and trace, S4's network, no S5b 964ms
+ ✓ |layout| test/growth/s5ab/site.test.ts (4 tests) 131360ms
+   ✓ the gate squares that folded against each other: the seeds commit S5 (relief-3000, CITY; C-0475 (1)) (4)
+     ✓ relief-3000 default seed 162: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 45661ms
+     ✓ relief-3000 default seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 18909ms
+     ✓ relief-3000 coarse seed 162: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 47437ms
+     ✓ relief-3000 coarse seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 19350ms
+
+ Test Files  6 passed (6)
+      Tests  60 passed (60)
+   Start at  02:41:50
+   Duration  480.81s (tests 99%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s16/near/chunk-004.json

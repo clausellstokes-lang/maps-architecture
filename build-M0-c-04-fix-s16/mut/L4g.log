@@ -1,0 +1,52 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 397878246 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=397878246 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/foot.test.ts (4 tests | 1 failed | 1 skipped) 7860ms
+   ❯ a walled stage: off the line its own wall will stand on (2)
+     × where the land outside is a neck of 45 m beside the edge the road goes through it all the same, and near its gate the foot is no bar 2866ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/foot.test.ts > a walled stage: off the line its own wall will stand on > where the land outside is a neck of 45 m beside the edge the road goes through it all the same, and near its gate the foot is no bar
+AssertionError: expected [ Array(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "held": true,
++     "route": "s5b:2/0/out",
++     "rung": "unserved",
++     "why": "no path",
++   },
++   {
++     "held": true,
++     "route": "s5b:2/0/out-frame",
++     "rung": "unserved",
++     "why": "no path",
++   },
++ ]
+
+ ❯ test/growth/s5ab/foot.test.ts:88:69
+     86|     expect(inFoot(state, st.roads[0], edge).filter((q) => gap(bearingO…
+     87|     // The search that found nothing is told nowhere: the road is serv…
+     88|     expect(state.report.rungs.filter((q) => q.rung === 'unserved')).to…
+       |                                                                     ^
+     89|     // Its gate's own first nodes stand in the foot: were they shut, n…
+     90|     expect(st.roads[0].nodes.map((v) => state.slice.lattice.points[v])…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 1 skipped (4)
+   Start at  01:02:18
+   Duration  12.89s (tests 62%, transform 32%, import 5%)
+
+  Transform  |layout| transforming modules took 4.07s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

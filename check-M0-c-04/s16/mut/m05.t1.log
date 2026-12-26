@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s16/mA
+
+ ❯ |layout| test/growth/s5ab/shared-line.test.ts (14 tests | 1 failed) 2470ms
+   ✓ the near stretches of a line (5)
+     ✓ 600 m at 40 m from the older wall: one stretch, read each 5 m; what lies on it and between it and that wall 24ms
+     ✓ two such places 100 m apart are one stretch, 400 m apart two 106ms
+     ✓ two such places with no neighbourhood between them are one: under 7 ha, or land that no gate of the older wall opens on; the town's own land never 33ms
+     ✓ a near place of 120 m is no stretch but a waist, named by its place and length; a line nowhere nearer than 160 m has neither, and one near all along is not shared 18ms
+     ✓ a corner of the older wall: the feet of a line that goes round it lie on one point, and a near place there is no shared one 33ms
+   ❯ the joined line (9)
+     ✓ one shared stretch: its points the older wall's to the cm, the later line's own elsewhere, both wedges 45 degrees or more, the seats' angles as read 41ms
+     ✓ no side of the joined line is shorter than a metre, wherever the later line's own points stand beside the joint 1798ms
+     ✓ either way round, and wherever the ring begins, the same line 95ms
+     ✓ past a corner of the older wall the seat is not the nearest point: from there the two walls' angles would not hold 4ms
+     ✓ where only a seat far back along the stretch is left, the side to it runs too flat between the walls, and there is no joint 36ms
+     ✓ no seat within 23 m of a gate of the older wall: with one 20 m from the best seat it moves, with one 25 m off it stays 94ms
+     × never past 30 m before a gate of the line's own: beyond the stretch the joint stands before it, and a stretch that reaches past it ends before it 176ms
+     · only what lies beside a stretch of the stage's edge is replaced
+     · a joint meets no road and keeps 15 m off every water; where every side is shut the line is not shared, and the reason names the place
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-line.test.ts > the joined line > never past 30 m before a gate of the line's own: beyond the stretch the joint stands before it, and a stretch that reaches past it ends before it
+AssertionError: expected 62536.66964269844 to be less than 55997.36232448439
+ ❯ test/growth/s5ab/shared-line.test.ts:218:25
+    216|     const gate = P(Math.round(a.x + t * (b.x - a.x)), Math.round(a.y +…
+    217|     expect(far([])).toBeGreaterThan(Math.hypot(gate.x, gate.y) - 2_000…
+    218|     expect(far([gate])).toBeLessThan(Math.hypot(gate.x, gate.y) - 2_99…
+       |                         ^
+    219|     // A gate the course set back on the stretch itself, 230 m from it…
+    220|     const wide = ring((d) => (d >= -39 && d <= 39 ? 53_000 : 70_000));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (14)
+   Start at  03:58:30
+   Duration  5.56s (transform 47%, tests 46%, import 7%)
+
+  Transform  |layout| transforming modules took 2.52s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s16/mut/m05.t1.json

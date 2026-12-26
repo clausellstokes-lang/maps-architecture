@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s14/tree/plat
+
+ ❯ |layout| test/growth/s5ab/boundary.test.ts (18 tests | 1 failed) 7049ms
+   ❯ stageBoundary (9)
+     × stage 1 is S3's contour: its threshold, its selection, its contour 2117ms
+     ✓ stage k ≥ 2: {T ≤ t_k} ∪ enclosure(k − 1) holds stages 1 … k's land within one cell and the enclosure 2099ms
+     ✓ a walled stage's boundary is rounded over the enclosure it is handed, and withPins lays the same set again 1278ms
+     ✓ an unwalled stage's boundary takes water by the reach it is asked with, and carries it to withPins; a dry town's is the same 882ms
+     ✓ the union keeps the stages nested where T stands higher than t_k inside the previous enclosure (a moat's case) 28ms
+     ✓ the union field: T held at 0 on the enclosure, unchanged elsewhere; null is T itself 186ms
+     ✓ a stage on a frame its land cannot fill is capped (the shortfall reported); one that adds no land folds 350ms
+     ✓ refuses a stage out of range and a stage k ≥ 2 without its enclosure 1ms
+     ✓ withPins keeps the selection and puts each pin (a contour vertex) in the outline 88ms
+   ✓ boundaryCrossings (2)
+     ✓ counts each crossing once, in way order then along the way, with its side, half-edge and bearing 1ms
+     ✓ a way through an outline vertex counts once; a way that only touches it counts 0ms
+   ✓ crossingsThrough: c counts a crossing, not a graze (§4.4 S5b; N-9, C-0452 (9)) (2)
+     ✓ a way tangent to the outline at a vertex of its own, or touching a corner from outside, is no crossing 2ms
+     ✓ every crossing is kept: through a side, through an outline vertex, at a way vertex on a side, at a run's end 1ms
+   ✓ insertOnOutline (1)
+     ✓ puts each point in on its side, in order along it, without doubling a vertex 1ms
+   ✓ squareGates (4)
+     ✓ a way square to the side: the vertices within the reach replaced by the two points on its normal 2ms
+     ✓ an oblique way: the wall crosses it square, the points along its normal in the outline's direction 0ms
+     ✓ stops at another gate and keeps the outline where squaring would make it touch itself 1ms
+     ✓ keeps the outline where a squaring would make it touch itself as the trace reads a touch, though it stays simple (C-0475 (1)) 1ms
+ ❯ |layout| test/growth/s5ab/growth.test.ts (13 tests | 4 failed) 109352ms
+   ❯ S5a / S5b on the CITY fixture (7)
+     × every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T) 25352ms
+     ✓ the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled 15088ms
+     ✓ the S5b roads: ways after S4's, a T junction on a standing way, an end at the frame, rows in the arena 4058ms
+     ✓ T is one field: stage 2 reads S3's field itself, stage 3 the field S5b re-settled, never a new one 15025ms
+     × pins the junction each S5b road leaves on seed 2 15320ms
+     ✓ each S5b road's op carries its way's lineage key (§6.3) 4622ms
+     ✓ is deterministic: the same seed grows the same stages, roads, gates and walls 8072ms
+   ✓ the steps and the Stage declarations (3)
+     ✓ s5bStage(k) then s5aStage(k) are runS5ab's steps: declared, S5, the town root's growth.mainroad stream 4521ms
+     ✓ a wall across every course: every destination unserved invalid, its faults named, no road committed 4109ms
+     ✓ a stage capped with nothing to add folds into the last stage with land, its quota with it 3884ms
+   ❯ S5a / S5b on the frames whose stages take the other branches (3)
+     × N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 4401ms
+     × a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, seed 3) 2986ms
+     ✓ a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (a made case) 1903ms
+ ✓ |layout| test/growth/s5ab/guards.test.ts (15 tests) 18ms

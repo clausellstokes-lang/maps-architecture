@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/m2/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 32215ms
+   ❯ a narrower river bounds a stage that would take no real piece beyond it (LINE 2) (4)
+     × relief-60 CITY 20 with a limit of 40: it bounds the first wall alone, behind 30 m of quay, and the later one takes a real piece beyond 5885ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a narrower river bounds a stage that would take no real piece beyond it (LINE 2) > relief-60 CITY 20 with a limit of 40: it bounds the first wall alone, behind 30 m of quay, and the later one takes a real piece beyond
+AssertionError: expected 42 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 42
+
+ ❯ test/siting/bank.test.ts:197:23
+    195|     expect(bank.rivers.map((r) => r.quayCm)).toEqual([3_000]);
+    196|     expect(bank.between).toBe(false);
+    197|     expect(beyond(s)).toBe(0);
+       |                       ^
+    198|     expect(median(quayOf(s))).toBeGreaterThan(2_900);
+    199|     // All the walled land together, over the open lattice: 28.8 ha be…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (31)
+   Start at  21:30:03
+   Duration  37.02s (tests 87%, transform 11%, import 2%)
+

@@ -1,0 +1,92 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s16/mB
+
+ ❯ |layout| test/growth/s5ab/later-roads.test.ts (14 tests | 1 failed) 32436ms
+   ✓ a walled stage owes its gates (§4.4 S5b; the floor a preference, 100 m from another gate never) (5)
+     ✓ where every place left stands within 100 m of an older road's crossing the pick is unserved, twin, and the wall one gate short 3207ms
+     ✓ a pick whose best places stand within 100 m of a crossing takes the first beyond, inside the floor, and none of them is a re-draw 1484ms
+     ✓ two picks where there is room for one: the second is twin to the gate this stage has laid 1524ms
+     ✓ a road into the stage starts from a standing road inside the edge: one that runs 12 m outside it serves no gate 1557ms
+     ✓ no road of a walled stage starts outside it: with its ring shut there is no pick 1506ms
+   ❯ an unwalled stage keeps the floor (§4.4 S5b) (4)
+     ✓ where every place left stands beside a road the rest is short: nothing nearer than the floor is picked 4077ms
+     ✓ with its ring shut its roads leave standing roads outside the edge and never enter the town 4286ms
+     ✓ a road that stays outside comes to its place by another way than it leaves: with one passage there it is unserved, not laid over itself 3787ms
+     × a re-draw is measured against the picks still to be laid, as against the crossings and the roads laid 3481ms
+   ✓ the re-draws (2)
+     ✓ each stands four lattice steps from every candidate routed before it, and the whole list is open: four neighbours fail for one reason 1451ms
+     ✓ a pick that fails three re-draws outside the floor tries three inside it on a walled stage, and keeps its first reason 720ms
+   ✓ what a place reaches is read without the bridges, for these roads take none (1)
+     ✓ a side of the town from which only a bridge leads to the frame has no place: short, not a pick that fails 4008ms
+   ✓ a later road leaves the map where it comes to it (c-03 S7: `frameEnds`) (2)
+     ✓ seed 43: its end is on the frame, and it runs at most 150 m within 60 m of it 687ms
+     ✓ seed 47: its end is on the frame, and it runs at most 150 m within 60 m of it 660ms
+ ✓ |layout| test/growth/s5ab/shared-line.test.ts (14 tests) 2246ms
+   ✓ the joined line (9)
+     ✓ no side of the joined line is shorter than a metre, wherever the later line's own points stand beside the joint 1508ms
+ ✓ |layout| test/growth/s5ab/foot.test.ts (4 tests) 314444ms
+   ✓ a walled stage: off the line its own wall will stand on (2)
+     ✓ the frame open only back along the wall: no point of the road beyond 80 m from its gate within 45 m of the edge, inside or out 3676ms
+     ✓ where the land outside is a neck of 45 m beside the edge the road goes through it all the same, and near its gate the foot is no bar 2427ms
+   ✓ a stage without a wall: off the last wall (1)
+     ✓ its ring shut, each road leaves a standing road outside and stays 45 m clear of the wall to the frame, from 260 m off it and round to its far side among them 7835ms
+   ✓ the river family (1)
+     ✓ river CITY 1 to 20: at most half of the metres at a wall's foot, and no more roads missing 300503ms
+ ✓ |layout| test/growth/s5ab/later-bank.test.ts (23 tests) 184089ms
+   ✓ a later walled stage grows on the same bank (LINE 1) (6)
+     ✓ a river of 60 m, town between the two walls: both edges on one bank, the second 30 m from it, the walls 150 m apart along the river 5625ms
+     ✓ the field is T's twin on the stage's own view: the same road set and 1/a, the quay its own, the held nodes open; T itself stays over every deck 5436ms
+     ✓ no town between: the first wall slid towards the bank, and the second edge passes between it and the water, metres clear of both 3241ms
+     ✓ river CITY 91 in M0's own place, its plaza too near the river for town between: both walls stand (the second edge came to 1.9 m of the first wall, and the trace was refused) 12987ms
+     ✓ stage 1 begins on the field its own level set was read from 2097ms
+     ✓ the later wall's course keeps 15 m off the river and off the wall before it 150 m where town is to stand between; by no river nothing is asked 12814ms
+   ✓ a later walled stage's gates by the river (LINE 2) (3)
+     ✓ no candidate of any pick ends on the quay, on five seeds 25277ms
+     ✓ the water is read on the stage's own contour: a first wall that stands off the river, a second that comes to it 10462ms
+   ✓ the quay is no land of the last stage (LINE 3) (6)
+     ✓ a town with one wall: its last stage, the second, keeps off that wall's quay the same way 2513ms
+     ✓ a bridge of 310 m gives the far bank no land, and the stage names its road and its length; one of 290 m does 9522ms
+     ✓ beyond a long bridge the far bank is land where another standing bridge of 300 m or less leads there, but not where one no road takes does 9967ms
+     ✓ S5d's top-up grows on the stage's own lattice: no quay by it either 6450ms
+   ✓ no river bounds the later walls: every stage as recorded (8)
+     ✓ flat CITY 1 12115ms
+     ✓ flat CITY 2 3761ms
+     ✓ flat CITY 3 14846ms
+     ✓ river CITY 1 16212ms
+     ✓ river CITY 2 3872ms
+     ✓ river CITY 3 17564ms
+     ✓ river CITY 4 4992ms
+     ✓ river CITY 5 4127ms
+ ✓ |layout| test/enceinte/joined.test.ts (3 tests) 7764ms
+   ✓ a wall laid on an older wall's line (3)
+     ✓ the older wall's water gates serve it: laid whole, no water gate of its own, both walls' rows on each gate's edge 4860ms
+     ✓ without the older line it is refused as today, before anything is written 2847ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-roads.test.ts > an unwalled stage keeps the floor (§4.4 S5b) > a re-draw is measured against the picks still to be laid, as against the crossings and the roads laid
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/growth/s5ab/later-roads.test.ts:248:35
+    246|     router.fail = (s) => s.pick === 0 && s.what === 'in' && router.mad…
+    247|     const st = step(state, 3);
+    248|     expect(small(st.picks[0].at)).toBe(true);
+       |                                   ^
+    249|     expect(st.picks.length).toBe(2);
+    250|     expect(other(st.picks[1].at)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 57 passed (58)
+   Start at  04:34:46
+   Duration  547.11s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s16/mut/m32.t2.json

@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s16/mB
+
+ ✓ |layout| test/growth/s5ab/shared-line.test.ts (14 tests) 2624ms
+   ✓ the joined line (9)
+     ✓ no side of the joined line is shorter than a metre, wherever the later line's own points stand beside the joint 1744ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  04:14:10
+   Duration  5.77s (tests 47%, transform 46%, import 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.57s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s16/mut/m29.t1.json

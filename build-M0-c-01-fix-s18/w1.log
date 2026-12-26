@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 11 skipped (12)
+   Start at  21:05:28
+   Duration  4.96s (transform 86%, import 12%, tests 2%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.11s · 86% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

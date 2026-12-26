@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1331232159 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1331232159 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/enceinte/joined.test.ts (3 tests | 1 failed) 9454ms
+   ❯ a wall laid on an older wall's line (3)
+     × without the older line it is refused as today, before anything is written 3529ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/joined.test.ts > a wall laid on an older wall's line > without the older line it is refused as today, before anything is written
+AssertionError: expected 'water: the committed wall edge 30000,…' to match /^water: the trace's side .* lies over…/
+
+- Expected:
+/^water: the trace's side .* lies over water or a reservation and is no water gate's course/
+
++ Received:
+"water: the committed wall edge 30000,-26626 → 34000,-26223 lies over water or a reservation and carries no wall_gate (§4.4 *Water and the waterfront*; N-54 (1))"
+
+ ❯ test/enceinte/joined.test.ts:41:34
+     39|     const { r, plat } = second((l) => l, false);
+     40|     expect(r).toMatchObject({ ok: false, code: 'E_INVARIANT' });
+     41|     expect(r.ok ? '' : r.detail).toMatch(/^water: the trace's side .* …
+       |                                  ^
+     42|     expect(edgesWith(plat, 'wall', 'enceinte:2')).toEqual([]);
+     43|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (3)
+   Start at  00:45:22
+   Duration  14.94s (tests 64%, transform 31%, import 4%)
+
+  Transform  |layout| transforming modules took 4.50s · 31% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

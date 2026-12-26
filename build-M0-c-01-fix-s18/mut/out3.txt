@@ -1,0 +1,1 @@
+L2m killed | the distance grid stops a square early | FAIL  |layout| test/siting/bank.test.ts > which rivers bound a town (LINE 2) > each distance to a bank is exact up to 300 m and Infinity beyond, and read again for the nodes that have moved

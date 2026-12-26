@@ -1,0 +1,16 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s16/mirror
+
+ ✓ |layout| test/enceinte/s5seeds.test.ts (26 tests | 22 skipped) 10563ms
+   ✓ F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) (26)
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 8: S1 – S5 commit, no bug 3857ms
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 12: S1 – S5 commit, no bug 3602ms
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 14: S1 – S5 commit, no bug 2701ms
+     ✓ the small river frame (testkit's SMALL_RIVER; S5 F-WALL, the core) — seed 6: S1 – S5 commit, no bug 401ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed | 22 skipped (26)
+   Start at  05:29:45
+   Duration  14.67s (tests 73%, transform 24%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s16/near10/s5-commits.json

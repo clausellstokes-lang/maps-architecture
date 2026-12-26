@@ -1,0 +1,88 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -355519926 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-355519926 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shared-towns.test.ts (14 tests | 1 failed | 10 skipped) 29601ms
+   ❯ two walls on one bank share one line (LINE 1) (4)
+     × what its course is asked: the crossings off the stretch, the plaza alone for a core, the river and the older wall in `apart`; where the walls stand 160 m apart, what it was asked before, and the same wall 3891ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-towns.test.ts > two walls on one bank share one line (LINE 1) > what its course is asked: the crossings off the stretch, the plaza alone for a core, the river and the older wall in `apart`; where the walls stand 160 m apart, what it was asked before, and the same wall
+AssertionError: expected [ 6, [ [ …(5) ] ], …(1) ] to deeply equal [ 6, [ [ …(5) ] ], [] ]
+
+- Expected
++ Received
+
+@@ -22,7 +22,53 @@
+          "x": -1172,
+          "y": -4490,
+        },
+      ],
+    ],
+-   [],
++   [
++     {
++       "body": "river:1",
++       "ring": [
++         {
++           "x": 26000,
++           "y": -152000,
++         },
++         {
++           "x": 32000,
++           "y": -152000,
++         },
++         {
++           "x": 32000,
++           "y": -150000,
++         },
++         {
++           "x": 32000,
++           "y": 0,
++         },
++         {
++           "x": 32000,
++           "y": 150000,
++         },
++         {
++           "x": 32000,
++           "y": 152000,
++         },
++         {
++           "x": 26000,
++           "y": 152000,
++         },
++         {
++           "x": 26000,
++           "y": 150000,
++         },
++         {
++           "x": 26000,
++           "y": 0,
++         },
++         {
++           "x": 26000,
++           "y": -150000,
++         },
++       ],
++     },
++   ],
+  ]
+
+ ❯ test/growth/s5ab/shared-towns.test.ts:129:59
+    127|     const mine = asked.at(-1) as CourseInput;
+    128|     const older = g.stages[0].wall ?? [];
+    129|     expect([mine.streets.length, mine.core, mine.waters]).toEqual([6, …
+       |                                                           ^
+    130|     expect(mine.apart?.map((x) => x.cm)).toEqual([1_500, 15_100]);
+    131|     expect(Math.max(...(mine.apart?.[1].ring ?? []).map((p) => ringDis…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed | 10 skipped (14)
+   Start at  00:56:14
+   Duration  33.65s (tests 88%, transform 10%, import 2%)
+

@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/m2/plat
+
+ ❯ |layout| test/siting/bank.test.ts (35 tests | 1 failed) 42756ms
+   ❯ a walled stage grows on its own bank behind a strip of quay (LINE 3) (12)
+     × no closed node is chosen, whatever reached it: not by a ring the stage keeps clear that stands on the quay 247ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a walled stage grows on its own bank behind a strip of quay (LINE 3) > no closed node is chosen, whatever reached it: not by a ring the stage keeps clear that stands on the quay
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/siting/bank.test.ts:304:62
+    302|     const { selected, filled } = selectNodes(field, t, [ring]);
+    303|     expect(filled).toBe(0);
+    304|     expect(selected.some((v, i) => v === 1 && room[i] <= 0)).toBe(fals…
+       |                                                              ^
+    305|   });
+    306|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (35)
+   Start at  21:53:42
+   Duration  47.46s (tests 90%, transform 8%, import 2%)
+

@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 207328068 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=207328068 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shared-line.test.ts (13 tests | 1 failed) 1741ms
+   ❯ the joined line (8)
+     × a joint meets no road and keeps 15 m off every water; where every side is shut the line is not shared, and the reason names the place 73ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-line.test.ts > the joined line > a joint meets no road and keeps 15 m off every water; where every side is shut the line is not shared, and the reason names the place
+AssertionError: expected [ { x: 31350, y: 24789 }, …(1) ] to not deeply equal [ { x: 31350, y: 24789 }, …(1) ]
+
+Compared values have no visual difference.
+
+ ❯ test/growth/s5ab/shared-line.test.ts:213:38
+    211|     const road = [polar(38_000, 39), P(Math.round(across.x), Math.roun…
+    212|     const byRoad = sideAt(join(MADE, { ways: [road] }), 'to');
+    213|     expect([byRoad.w, byRoad.p]).not.toEqual([w, p]);
+       |                                      ^
+    214|     const pond = [-1, 1].flatMap((i) => [-1, 1].map((j) => P(Math.roun…
+    215|     const byPond = sideAt(join(MADE, { waters: [pond] }), 'to');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  00:44:58
+   Duration  6.91s (transform 63%, tests 26%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.18s · 63% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

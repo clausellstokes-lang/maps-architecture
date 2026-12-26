@@ -1,0 +1,70 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 674899756 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=674899756 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/bank.test.ts (30 tests | 4 failed) 85929ms
+   ❯ a walled stage grows on its own bank behind a strip of quay (LINE 3) (9)
+     × a hairpin of the river that reaches into the town: its water between the town's two banks is not taken 319ms
+     × the slice hands on T over every deck as its own field, and the walled one with its level set, both on the lattice the roads lie on 8324ms
+   ❯ the gates by the river and the bridge's (LINE 4) (8)
+     × no land pick within 100 m of the river's line where another place is left; in a town all of whose edge lies so near they are made there 509ms
+     × river CITY 25 at 60 m and 20 at 45 m with their centres near the bank: one gate on the quay, the bridge's, and S4 lays the road over it 4984ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a walled stage grows on its own bank behind a strip of quay (LINE 3) > a hairpin of the river that reaches into the town: its water between the town's two banks is not taken
+AssertionError: expected 1861.1159422239136 to be greater than 2700
+ ❯ onItsBank test/siting/bank.test.ts:216:83
+    214|     expect(keepsClear(set.outline, [s.plaza.ring])).toBe(true);
+    215|     expect(beyond(s)).toBe(0);
+    216|     expect(Math.min(...along(set.outline).map((p) => toBank(s.bank as …
+       |                                                                                   ^
+    217|     const asked = Math.round((s.site.land.stagesHa[0] * HA_CM2) / s.la…
+    218|     expect(Math.abs(Math.round(set.landCm2 / s.lattice.cellAreaCm2) - …
+ ❯ test/siting/bank.test.ts:266:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a walled stage grows on its own bank behind a strip of quay (LINE 3) > the slice hands on T over every deck as its own field, and the walled one with its level set, both on the lattice the roads lie on
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/siting/bank.test.ts:288:3
+    286|   });
+    287|
+    288|   it('the slice hands on T over every deck as its own field, and the w…
+       |   ^
+    289|     const s = s3Slice(made());
+    290|     const [open, walled] = [s.field.lattice, s.levelSet.field.lattice];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > no land pick within 100 m of the river's line where another place is left; in a town all of whose edge lies so near they are made there
+AssertionError: expected 16892 to be less than 10000
+ ❯ test/siting/bank.test.ts:431:32
+    429|     const tiny = s3Slice(made({ ha: 3, x: 9_000 }));
+    430|     const rooms = pickCandidates(tiny.pickSet).map((v) => (tiny.pickSe…
+    431|     expect(Math.max(...rooms)).toBeLessThan(10_000);
+       |                                ^
+    432|     expect(pickCandidates(tiny.pickSet, 10_000)).toEqual(pickCandidate…
+    433|     expect(tiny.gates.length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > river CITY 25 at 60 m and 20 at 45 m with their centres near the bank: one gate on the quay, the bridge's, and S4 lays the road over it
+AssertionError: expected 8265.001607374692 to be greater than 10000
+ ❯ test/siting/bank.test.ts:485:119
+    483|       landAndBridge(s);
+    484|       const front = along(s.levelSet.contour.filter((_, i) => (s.level…
+    485|       for (const g of s.gates.slice(1)) expect(Math.min(...front.map((…
+       |                                                                                                                       ^
+    486|       expect(s4?.report.unserved).toEqual([]);
+    487|       expect(s4?.bridges.find((b) => b.id === bridge)?.state).toBe('bu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 26 passed (30)
+   Start at  20:33:58
+   Duration  89.68s (tests 96%, transform 3%, import 1%)
+

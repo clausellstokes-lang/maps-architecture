@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 78328ms
+   ❯ the gates by the river and the bridge's (LINE 4) (8)
+     × fewer gates where a tenth of the edge runs along the water: of those above two a quarter less; a requested number stands 1091ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > fewer gates where a tenth of the edge runs along the water: of those above two a quarter less; a requested number stands
+AssertionError: expected 1825 to be greater than or equal to 10000
+ ❯ landAndBridge test/siting/bank.test.ts:386:85
+    384|   }
+    385|   for (const g of s.gates) if (!(byBridge && g.ordinal === 0)) expect(…
+    386|   for (const p of s.picks) if (!(byBridge && p.ordinal === 0)) expect(…
+       |                                                                                     ^
+    387|   if (byBridge) {
+    388|     // S4 can lay the bridge's approaches, read back over the whole ro…
+ ❯ test/siting/bank.test.ts:409:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (31)
+   Start at  21:35:57
+   Duration  85.22s (tests 92%, transform 7%, import 1%)
+

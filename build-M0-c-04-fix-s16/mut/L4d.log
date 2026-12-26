@@ -1,0 +1,92 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -795952837 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-795952837 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/foot.test.ts (4 tests | 1 failed | 1 skipped) 3738ms
+   ❯ a walled stage: off the line its own wall will stand on (2)
+     × the frame open only back along the wall: no point of the road beyond 80 m from its gate within 45 m of the edge, inside or out 3735ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/foot.test.ts > a walled stage: off the line its own wall will stand on > the frame open only back along the wall: no point of the road beyond 80 m from its gate within 45 m of the edge, inside or out
+AssertionError: expected [ { x: -14669, y: 17644 }, …(12) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "x": -14669,
++     "y": 17644,
++   },
++   {
++     "x": -16269,
++     "y": 15631,
++   },
++   {
++     "x": -17756,
++     "y": 12743,
++   },
++   {
++     "x": -18472,
++     "y": 10766,
++   },
++   {
++     "x": -18924,
++     "y": 6936,
++   },
++   {
++     "x": -19851,
++     "y": 4202,
++   },
++   {
++     "x": -21230,
++     "y": 2103,
++   },
++   {
++     "x": -22871,
++     "y": -254,
++   },
++   {
++     "x": -23423,
++     "y": -2022,
++   },
++   {
++     "x": -22404,
++     "y": -3853,
++   },
++   {
++     "x": -23574,
++     "y": -6819,
++   },
++   {
++     "x": -22920,
++     "y": -8689,
++   },
++   {
++     "x": -21732,
++     "y": -10747,
++   },
++ ]
+
+ ❯ test/growth/s5ab/foot.test.ts:68:48
+     66|       expect([st.roads.length, st.unserved]).toEqual([1, []]);
+     67|       const edge = st.boundary.set.outline;
+     68|       expect(inFoot(state, st.roads[0], edge)).toEqual([]);
+       |                                                ^
+     69|       // As laid, smoothed: a hand's breadth of what the nodes keep.
+     70|       expect(Math.min(...along(st.roads[0].points).filter((q) => dist(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (4)
+   Start at  01:01:31
+   Duration  9.49s (transform 51%, tests 41%, import 8%)
+
+  Transform  |layout| transforming modules took 4.70s · 51% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

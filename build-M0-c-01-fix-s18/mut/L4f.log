@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 79305ms
+   ❯ the gates by the river and the bridge's (LINE 4) (8)
+     × river CITY 190 with a limit of 15, its first wall far from the river: gate 0 leads over the bridge the last wall comes to 4736ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > river CITY 190 with a limit of 15, its first wall far from the river: gate 0 leads over the bridge the last wall comes to
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ landAndBridge test/siting/bank.test.ts:382:49
+    380|     else {
+    381|       expect(over).toBe(0);
+    382|       expect(r.nodes.every((v) => room[v] > 0)).toBe(true);
+       |                                                 ^
+    383|     }
+    384|   }
+ ❯ test/siting/bank.test.ts:490:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 28 passed (31)
+   Start at  21:38:46
+   Duration  83.41s (tests 95%, transform 4%, import 1%)
+

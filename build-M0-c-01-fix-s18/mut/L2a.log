@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/bank.test.ts (35 tests | 1 failed) 3708ms
+   ❯ which rivers bound a town (LINE 2) (8)
+     × it is as wide as the deck the town reaches first, and that one width holds for all of it 1645ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > which rivers bound a town (LINE 2) > it is as wide as the deck the town reaches first, and that one width holds for all of it
+AssertionError: expected [ { widthM: 28, role: 'crossed' } ] to deeply equal [ { widthM: 45, role: 'wide' } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "role": "wide",
+-     "widthM": 45,
++     "role": "crossed",
++     "widthM": 28,
+    },
+  ]
+
+ ❯ test/siting/bank.test.ts:86:131
+     84|     const turned = [P(15_000, -HIGH), P(19_500, -HIGH), P(19_500, 25_0…
+     85|     const two = [deck(0, P(15_000, 60_000), P(17_800, 60_000)), deck(1…
+     86|     for (const plan of [two, [two[1], two[0]]]) expect(banksOf(made({ …
+       |                                                                                                                                   ^
+     87|   });
+     88|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (35)
+   Start at  21:53:42
+   Duration  8.23s (tests 46%, transform 44%, import 10%)
+
+  Transform  |layout| transforming modules took 3.53s · 44% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

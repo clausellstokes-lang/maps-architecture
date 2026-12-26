@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s14/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 742024883 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=742024883 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-bank.test.ts (21 tests | 1 failed | 18 skipped) 41628ms
+   ❯ a later walled stage's gates by the river (LINE 2) (3)
+     × the water is read on the stage's own contour: a first wall that stands off the river, a second that comes to it 10616ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > a later walled stage's gates by the river (LINE 2) > the water is read on the stage's own contour: a first wall that stands off the river, a second that comes to it
+AssertionError: expected 7 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 7
+
+ ❯ test/growth/s5ab/later-bank.test.ts:207:24
+    205|     const t2 = stage(h, 2);
+    206|     expect(t2.boundary.set.field.lattice.room).toBeDefined();
+    207|     expect(t2.count.n).toBe(8);
+       |                        ^
+    208|     expect(mainRoadCount(h.slice.site, 2, t2.boundary)).toEqual(t2.cou…
+    209|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 18 skipped (21)
+   Start at  22:41:56
+   Duration  45.58s (tests 92%, transform 7%, import 1%)
+

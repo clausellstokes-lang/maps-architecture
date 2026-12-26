@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1732951395 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1732951395 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shared-line.test.ts (13 tests | 1 failed) 152ms
+   ❯ the near stretches of a line (5)
+     × two such places 100 m apart are one stretch, 400 m apart two 81ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-line.test.ts > the near stretches of a line > two such places 100 m apart are one stretch, 400 m apart two
+AssertionError: expected [ { …(4) } ] to have a length of 2 but got 1
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/growth/s5ab/shared-line.test.ts:66:30
+     64|     expect(two.stretches.map((s) => Math.round(s.olderCm / 1_000))).to…
+     65|     const joined = join(later([[-60, -18], [18, 60]]));
+     66|     expect(joined.stretches).toHaveLength(2);
+       |                              ^
+     67|     // Between the two the later line stands as it did.
+     68|     expect(has(joined.line, polar(70_000, 0))).toBeGreaterThanOrEqual(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (13)
+   Start at  00:45:15
+   Duration  5.43s (transform 82%, import 14%, tests 3%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.25s · 82% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

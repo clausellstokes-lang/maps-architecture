@@ -1,0 +1,36 @@
+{"fix": "river", "seed": 1} | tree bugs []  | shared None | base bugs None  | ms 118751 None
+    counts tree/base: {'blocks': (1738, None), 'districts': (21, None), 'quarters': (41, None), 'lanes': (1828, None), 'ways': (164, None), 'gates': (14, None), 'enceintes': (2, None), 'junctions': (322, None)}
+{"fix": "river", "seed": 5} | tree bugs []  | shared None | base bugs None  | ms 160739 None
+    counts tree/base: {'blocks': (2277, None), 'districts': (24, None), 'quarters': (47, None), 'lanes': (2357, None), 'ways': (300, None), 'gates': (8, None), 'enceintes': (1, None), 'junctions': (605, None)}
+{"fix": "relief", "seed": 1} | tree bugs []  | shared {'st': [1074], 'why': None} | base bugs None  | ms 118185 None
+    counts tree/base: {'blocks': (1145, None), 'districts': (25, None), 'quarters': (49, None), 'lanes': (1204, None), 'ways': (200, None), 'gates': (11, None), 'enceintes': (2, None), 'junctions': (402, None)}
+{"fix": "relief", "seed": 5} | tree bugs []  | shared None | base bugs None  | ms 157405 None
+    counts tree/base: {'blocks': (2286, None), 'districts': (23, None), 'quarters': (45, None), 'lanes': (2332, None), 'ways': (307, None), 'gates': (8, None), 'enceintes': (1, None), 'junctions': (615, None)}
+{"centre": [60, 300], "fix": "river", "seed": 20, "widthM": 45} | tree bugs []  | shared {'st': [848], 'why': None} | base bugs None  | ms 136682 None
+    counts tree/base: {'blocks': (1751, None), 'districts': (22, None), 'quarters': (43, None), 'lanes': (1823, None), 'ways': (205, None), 'gates': (10, None), 'enceintes': (2, None), 'junctions': (423, None)}
+{"area": 400, "fix": "river", "seed": 3, "walled": 30} | tree bugs []  | shared {'st': [593], 'why': None} | base bugs None  | ms 16490 None
+    counts tree/base: {'blocks': (306, None), 'districts': (8, None), 'quarters': (15, None), 'lanes': (302, None), 'ways': (39, None), 'gates': (4, None), 'enceintes': (2, None), 'junctions': (76, None)}
+{"fix": "river", "seed": 2} | tree bugs []  | shared None | base bugs None  | ms 168404 None
+    counts tree/base: {'blocks': (2239, None), 'districts': (22, None), 'quarters': (43, None), 'lanes': (2311, None), 'ways': (306, None), 'gates': (8, None), 'enceintes': (1, None), 'junctions': (614, None)}
+{"fix": "river", "seed": 8} | tree bugs []  | shared {'st': [423], 'why': None} | base bugs None  | ms 131730 None
+    counts tree/base: {'blocks': (1824, None), 'districts': (22, None), 'quarters': (43, None), 'lanes': (1912, None), 'ways': (199, None), 'gates': (14, None), 'enceintes': (2, None), 'junctions': (398, None)}
+{"fix": "relief", "seed": 2} | tree bugs []  | shared None | base bugs None  | ms 165637 None
+    counts tree/base: {'blocks': (2268, None), 'districts': (23, None), 'quarters': (45, None), 'lanes': (2336, None), 'ways': (297, None), 'gates': (8, None), 'enceintes': (1, None), 'junctions': (601, None)}
+{"fix": "relief", "seed": 9} | tree bugs []  | shared None | base bugs None  | ms 129448 None
+    counts tree/base: {'blocks': (1822, None), 'districts': (22, None), 'quarters': (43, None), 'lanes': (1910, None), 'ways': (187, None), 'gates': (11, None), 'enceintes': (2, None), 'junctions': (374, None)}
+{"centre": [60, 300], "fix": "river", "seed": 25, "widthM": 45} | tree bugs []  | shared {'st': [], 'why': "E_INVARIANT laid: a gate's angle: the line's two sides at the gate -185959,-87148 meet at less than 10000 centidegrees"} | base bugs None  | ms 119451 None
+    counts tree/base: {'blocks': (1552, None), 'districts': (21, None), 'quarters': (41, None), 'lanes': (1613, None), 'ways': (191, None), 'gates': (11, None), 'enceintes': (2, None), 'junctions': (390, None)}
+{"fix": "flat", "seed": 16} | tree bugs []  | shared None | base bugs None  | ms 95423 None
+    counts tree/base: {'blocks': (1555, None), 'districts': (21, None), 'quarters': (41, None), 'lanes': (1643, None), 'ways': (155, None), 'gates': (13, None), 'enceintes': (2, None), 'junctions': (306, None)}
+{"fix": "river", "seed": 3} | tree bugs []  | shared None | base bugs None  | ms 158491 None
+    counts tree/base: {'blocks': (2193, None), 'districts': (23, None), 'quarters': (45, None), 'lanes': (2311, None), 'ways': (270, None), 'gates': (12, None), 'enceintes': (2, None), 'junctions': (544, None)}
+{"fix": "river", "seed": 62} | tree bugs []  | shared {'st': [2295], 'why': None} | base bugs None  | ms 140718 None
+    counts tree/base: {'blocks': (1732, None), 'districts': (22, None), 'quarters': (43, None), 'lanes': (1800, None), 'ways': (158, None), 'gates': (10, None), 'enceintes': (2, None), 'junctions': (320, None)}
+{"fix": "relief", "seed": 3} | tree bugs []  | shared None | base bugs None  | ms 155665 None
+    counts tree/base: {'blocks': (2160, None), 'districts': (23, None), 'quarters': (45, None), 'lanes': (2234, None), 'ways': (259, None), 'gates': (12, None), 'enceintes': (2, None), 'junctions': (525, None)}
+{"centre": [60, 300], "fix": "river", "seed": 9, "widthM": 45} | tree bugs []  | shared {'st': [794], 'why': None} | base bugs None  | ms 143952 None
+    counts tree/base: {'blocks': (1869, None), 'districts': (22, None), 'quarters': (43, None), 'lanes': (1941, None), 'ways': (212, None), 'gates': (10, None), 'enceintes': (2, None), 'junctions': (426, None)}
+{"fix": "relief", "river": "coarse", "seed": 20} | tree bugs []  | shared {'st': [], 'why': 'no clear side between the two walls at an end of the stretch about (19480, -41857)'} | base bugs None  | ms 143113 None
+    counts tree/base: {'blocks': (1775, None), 'districts': (22, None), 'quarters': (43, None), 'lanes': (1860, None), 'ways': (158, None), 'gates': (18, None), 'enceintes': (2, None), 'junctions': (315, None)}
+{"fix": "river", "rings": {"growth": 2, "walls": 2}, "seed": 203} | tree bugs []  | shared {'st': [607], 'why': None} | base bugs None  | ms 83416 None
+    counts tree/base: {'blocks': (1312, None), 'districts': (19, None), 'quarters': (37, None), 'lanes': (1381, None), 'ways': (78, None), 'gates': (14, None), 'enceintes': (2, None), 'junctions': (154, None)}

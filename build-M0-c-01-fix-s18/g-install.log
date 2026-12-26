@@ -1,0 +1,9 @@
+
+> plat-workspace@0.0.0 install:frozen /home/user/maps-architecture/plat
+> PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 corepack pnpm install --frozen-lockfile
+
+Scope: all 13 workspace projects
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 520ms using pnpm v10.34.6

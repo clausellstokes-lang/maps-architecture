@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/m2/plat
+
+ ❯ |layout| test/siting/bank.test.ts (35 tests | 1 failed) 81773ms
+   ❯ the gates by the river and the bridge's (LINE 4) (10)
+     × the nodes about a deck that no approach may pass are kept off from the start: two towns whose first wall stands far from the river have their bridge so 466ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > the nodes about a deck that no approach may pass are kept off from the start: two towns whose first wall stands far from the river have their bridge so
+AssertionError: expected 'none' not to be 'none' // Object.is equality
+ ❯ test/siting/bank.test.ts:519:49
+    517|     for (const seed of [6, 9]) {
+    518|       const s = s3Slice(made({ seed, x: 60_000, ha: 220, growth: 2.5, …
+    519|       expect(s.report.river?.gates?.bridge).not.toBe('none');
+       |                                                 ^
+    520|       landAndBridge(s);
+    521|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 passed (35)
+   Start at  21:55:50
+   Duration  86.17s (tests 95%, transform 4%, import 1%)
+

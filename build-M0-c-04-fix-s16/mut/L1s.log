@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -261100179 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-261100179 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shared-towns.test.ts (14 tests | 1 failed | 13 skipped) 2630ms
+   ❯ towns of the base's own families (5)
+     × a town of 30 ha whose larger edge would hold far more than was asked keeps its first one, the land by the older wall outside the later 2625ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-towns.test.ts > towns of the base's own families > a town of 30 ha whose larger edge would hold far more than was asked keeps its first one, the land by the older wall outside the later
+AssertionError: expected 0 to be greater than 0
+ ❯ test/growth/s5ab/shared-towns.test.ts:281:41
+    279|     const g = deriveToS5({ ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPR…
+    280|     const s2 = secondStage(g);
+    281|     expect(s2.shared?.stretches.length).toBeGreaterThan(0);
+       |                                         ^
+    282|     expect(s2.shared?.land.addedCm2).toBe(0);
+    283|     expect(s2.boundary.askedCm2).toBe(30 * HA_CM2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 skipped (14)
+   Start at  00:57:35
+   Duration  6.02s (transform 46%, tests 45%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.73s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

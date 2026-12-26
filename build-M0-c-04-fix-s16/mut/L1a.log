@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1740469856 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1740469856 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shared-towns.test.ts (14 tests | 1 failed | 10 skipped) 9258ms
+   ❯ two walls on one bank share one line (LINE 1) (4)
+     × the land inside the later wall is what was asked: the land between the walls' line and the river is added elsewhere, once, and the gates are counted on the land inside 4026ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-towns.test.ts > two walls on one bank share one line (LINE 1) > the land inside the later wall is what was asked: the land between the walls' line and the river is added elsewhere, once, and the gates are counted on the land inside
+AssertionError: expected 5412658.773651123 to be less than 2706329.386826371
+ ❯ test/growth/s5ab/shared-towns.test.ts:121:66
+    119|       const outside = landWhere(g, (p, i) => b.set.selected[i] === 1 &…
+    120|       expect(outside).toBeGreaterThan(2 * HA_CM2);
+    121|       expect(Math.abs(s2.count.measure - (b.landCm2 - outside))).toBeL…
+       |                                                                  ^
+    122|     }
+    123|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 10 skipped (14)
+   Start at  01:03:36
+   Duration  12.56s (tests 75%, transform 21%, import 4%)
+

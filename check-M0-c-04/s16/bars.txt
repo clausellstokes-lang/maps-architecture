@@ -1,0 +1,14 @@
+== base: 100 seeds, 662 violations, 100 seeds with one, threw [], shares a line []
+     334  way:#: its course ends at rim node #, not # at its bearing #, and no fallback is recorded
+     166  stage #: T as it stood differs from a full recompute at # nodes
+      99  the final T differs from a full recompute at # nodes
+      62  way:#: its course ends at node #, no rim node
+       1  stage #: the length N_k read, # cm, is not the boundary's # cm
+== tree: 100 seeds, 716 violations, 100 seeds with one, threw [], shares a line [16, 38]
+     387  way:#: its course ends at rim node #, not # at its bearing #, and no fallback is recorded
+     166  stage #: T as it stood differs from a full recompute at # nodes
+      99  the final T differs from a full recompute at # nodes
+      63  way:#: its course ends at node #, no rim node
+       1  stage #: the length N_k read, # cm, is not the boundary's # cm
+KINDS ON THE TREE THAT THE BASE HAS NOT: []
+KINDS GONE: []

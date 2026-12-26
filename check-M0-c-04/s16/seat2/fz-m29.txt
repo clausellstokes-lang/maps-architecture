@@ -1,0 +1,33 @@
+{
+ "line with 1 stretch(es)": 1612,
+ "same seats from another beginning": 1749,
+ "why: no clear side between the two walls at an end of the stretch about (…)": 828,
+ "seats within 30 m from another beginning": 184,
+ "why: the line runs near the older wall nowhere long enough": 217,
+ "line with 2 stretch(es)": 334,
+ "seats within 10 m from another beginning": 2,
+ "line with 3 stretch(es)": 8,
+ "ANOTHER COUNT FROM ANOTHER BEGINNING": 12,
+ "SEATS MOVED MORE THAN 30 m": 7,
+ "why: the seats of a stretch stand too near each other": 1
+}
+3015901684: begins at 249/8: 1 stretches for 2
+1469843512: begins at 321/55: the line runs near the older wall nowhere long enough
+3823854949: begins at 207/6: 1 stretches for 2
+1893086715: begins at 308/25: 2 stretches for 1
+2577974030: begins at 51/50: no clear side between the two walls at an end of the stretch about (-56134, -31837)
+3755381438: begins at 337/47: a seat moved 32 m
+1962615962: begins at 140/61: a seat moved 32 m
+125379229: begins at 162/44: 2 stretches for 1
+3345689976: begins at 58/12: a seat moved 66 m
+1199928653: begins at 212/60: a seat moved 59 m
+2274908822: begins at 112/15: no clear side between the two walls at an end of the stretch about (-7442, 42386)
+3755033901: begins at 309/70: 1 stretches for 2
+3018621209: begins at 159/23: 1 stretches for 2
+539666225: begins at 316/40: the line runs near the older wall nowhere long enough
+2155593319: begins at 13/25: a seat moved 36 m
+3541919702: begins at 231/61: 1 stretches for 2
+2022876627: begins at 208/12: the line runs near the older wall nowhere long enough
+978705557: begins at 296/1: a seat moved 645 m
+962335186: begins at 176/52: a seat moved 61 m
+19 faults in 3000 cases

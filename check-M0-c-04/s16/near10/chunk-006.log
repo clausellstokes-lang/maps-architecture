@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s16/mirror
+
+ ✓ |layout| test/enceinte/crossing.test.ts (16 tests) 834ms
+   ✓ the two towns' own inputs, frozen (relief-60 `coarse`, CITY; C-0567) (2)
+     ✓ seed 242, stage 1: four crossings, each clear, no side of the ring over the water 371ms
+     ✓ seed 239, stage 2: no vertex of the ring twice, every kept point on it, every crossing clear 311ms
+ ✓ |layout| test/enceinte/frame.test.ts (6 tests) 1089ms
+   ✓ the strips at the frame: a corridor cap on the border, and the frame refusal (2)
+     ✓ a frame-arc gate whose corridor's flat cap lies on the map border: every setback vertex inside the frame 649ms
+ ✓ |layout| test/enceinte/fwall.test.ts (18 tests) 3354ms
+   ✓ F-WALL's trace rung (C-0085, C-0650) (7)
+     ✓ a bent slot 2 m wide, lawful as given, that the smoothing makes touch itself: the union holds it, the gates on it 413ms
+   ✓ the repairs the overlay refused, stored (C-0650 line 5; relief-60, relief-3000 and river towns at CITY) (9)
+     ✓ relief-3000-coarse-2-city.t2 (579 points): the exact union gives a line, and simplified it is lawful 311ms
+     ✓ relief-60-coarse-10-city.t2 (664 points): the exact union gives a line, and simplified it is lawful 398ms
+     ✓ relief-60-default-1-city.t2 (807 points): the exact union gives a line, and simplified it is lawful 508ms
+     ✓ river-default-1-city.t2 (641 points): the exact union gives a line, and simplified it is lawful 397ms
+ ✓ |layout| test/enceinte/gatefloor.test.ts (4 tests) 14683ms
+   ✓ (c) property over the item's own seeds: no committed trace carries an angle under its gate's floor (C-0556) (2)
+     ✓ the small flat site, seeds 1 – 12, on its course and traced on its edge: every gate at or above its floor 10005ms
+     ✓ property: the smoothing with floors keeps every gate's floor, where the free smoothing breaks some (fast-check) 4597ms
+ ✓ |layout| test/enceinte/exact-lines.test.ts (12 tests) 109ms
+ ✓ |layout| test/enceinte/joined.test.ts (3 tests) 7600ms
+   ✓ a wall laid on an older wall's line (3)
+     ✓ the older wall's water gates serve it: laid whole, no water gate of its own, both walls' rows on each gate's edge 4819ms
+     ✓ without the older line it is refused as today, before anything is written 2724ms
+
+ Test Files  6 passed (6)
+      Tests  59 passed (59)
+   Start at  05:33:11
+   Duration  34.21s (tests 83%, transform 9%, import 8%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s16/near10/chunk-006.json

@@ -1,0 +1,64 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s16/mirror
+
+ ✓ |layout| test/districts/stage.test.ts (29 tests) 9089ms
+   ✓ containment 100 % by construction (§4.5; §5.3) (2)
+     ✓ every land point inside the perimeter lies on a district’s face, every point outside on the hinterland’s 1843ms
+   ✓ the edge test and the patch test (§4.5) (4)
+     ✓ every patch the grower held passed the patch test: area within the band’s top, compactness ≥ 0.5, no hole 496ms
+   ✓ F-WORK (C-0085), the edges of the input, determinism, the Stage (5)
+     ✓ a low grower.turns limit ends the grower by the leftover rule with work_cut; containment still 100 % 720ms
+   ✓ S6’s hand-over, read from its output (N-c1b-3, N-c1c-1, note 4) (4)
+     ✓ the arena key defaults to the ground arena: S6 with `key` omitted equals the keyed run, by runS6 and by the Stage 367ms
+     ✓ each district’s family reaches the quarter tree: one family for every kind gives the tree of no family penalty, not the shipped one 376ms
+   ✓ an outside region cut off from the frame is the hinterland’s (C-0245 (2); note 9) (1)
+     ✓ a primary ring road between the perimeter and the frame: every face it encloses outside the perimeter takes the hinterland’s id 382ms
+   ✓ a bare runS6 signs the perimeter’s buffer rung on its result (Q143 / N-s4c-3; the session’s ruling R11; C-0471) (3)
+     ✓ the bare result’s warnings are the batch’s own, entry for entry, followed by the one sign (N-s5c-3) 2877ms
+     ✓ on the buffer rung the bare result carries W_PERIMETER_BUFFER once; on the overlay it carries none 395ms
+ ❯ |layout| test/districts/walls.test.ts (4 tests | 1 failed) 72925ms
+   ❯ gate wards on two enceintes (C-0257; the g13 integration check’s B-1) (4)
+     × every gate ward sits within reach of its gate, on land met through compartments below the floor, behind its own wall and outside every inner enceinte; a gate with no free seat there, or beyond the limit, is dropped and reported 47992ms
+     ✓ two runs of one seed on two enceintes are identical (districts, typing, the report) 24602ms
+     ✓ the one-call form that cannot tell two enceintes apart, or a gate whose enceinte has no line, is refused 2ms
+     ✓ extramural (the typing’s relation): exactly the districts lying outside every wall line 327ms
+ ✓ |layout| test/enceinte/bandslack.test.ts (8 tests) 16472ms
+   ✓ the band under the insertion (C-0567) (4)
+     ✓ a way 20 cm beyond a side 39.9 m from its boundary: refused with the tag, committed with the slack, no side past the band 3099ms
+     ✓ the slack is the line's alone, the proof holds the whole band: a way moves the slack's own line past the smaller band and it commits 4897ms
+   ✓ stage 1's second try (`traceWithStrips`; C-0567) (4)
+     ✓ the round town with the way beside its wall commits, in two batches: the trace refused, then the trace again with its strips 3548ms
+     ✓ without the way: one batch, the line that of the trace alone 3421ms
+     ✓ the second try refused too: the first refusal is the answer 1408ms
+ ✓ |layout| test/districts/seeds.test.ts (4 tests) 104ms
+ ✓ |layout| test/districts/typing.test.ts (9 tests) 25ms
+ ✓ |layout| test/districts/quarters.test.ts (6 tests) 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/walls.test.ts > gate wards on two enceintes (C-0257; the g13 integration check’s B-1) > every gate ward sits within reach of its gate, on land met through compartments below the floor, behind its own wall and outside every inner enceinte; a gate with no free seat there, or beyond the limit, is dropped and reported
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/districts/walls.test.ts:103:34
+    101|         // behind its own wall and outside every inner enceinte: every…
+    102|         expect([...regionsOfOwner(t, ward.id)]).toEqual([own]);
+    103|         expect(ward.growthStage).toBe(t.growth.stages.filter((st) => s…
+       |                                  ^
+    104|         wardsOf[own] += 1;
+    105|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 59 passed (60)
+   Start at  05:31:23
+   Duration  107.42s (tests 92%, import 4%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s16/near10/chunk-004.json

@@ -1,0 +1,64 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s16/mB
+
+ ❯ |layout| test/growth/s5ab/shared-line.test.ts (14 tests | 1 failed) 1785ms
+   ✓ the near stretches of a line (5)
+     ✓ 600 m at 40 m from the older wall: one stretch, read each 5 m; what lies on it and between it and that wall 30ms
+     ✓ two such places 100 m apart are one stretch, 400 m apart two 100ms
+     ✓ two such places with no neighbourhood between them are one: under 7 ha, or land that no gate of the older wall opens on; the town's own land never 28ms
+     ✓ a near place of 120 m is no stretch but a waist, named by its place and length; a line nowhere nearer than 160 m has neither, and one near all along is not shared 15ms
+     ✓ a corner of the older wall: the feet of a line that goes round it lie on one point, and a near place there is no shared one 28ms
+   ❯ the joined line (9)
+     ✓ one shared stretch: its points the older wall's to the cm, the later line's own elsewhere, both wedges 45 degrees or more, the seats' angles as read 33ms
+     ✓ no side of the joined line is shorter than a metre, wherever the later line's own points stand beside the joint 1464ms
+     × either way round, and wherever the ring begins, the same line 83ms
+     · past a corner of the older wall the seat is not the nearest point: from there the two walls' angles would not hold
+     · where only a seat far back along the stretch is left, the side to it runs too flat between the walls, and there is no joint
+     · no seat within 23 m of a gate of the older wall: with one 20 m from the best seat it moves, with one 25 m off it stays
+     · never past 30 m before a gate of the line's own: beyond the stretch the joint stands before it, and a stretch that reaches past it ends before it
+     · only what lies beside a stretch of the stage's edge is replaced
+     · a joint meets no road and keeps 15 m off every water; where every side is shut the line is not shared, and the reason names the place
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-line.test.ts > the joined line > either way round, and wherever the ring begins, the same line
+AssertionError: expected [ { …(4) } ] to deeply equal [ { …(4) } ]
+
+- Expected
++ Received
+
+@@ -8,10 +8,10 @@
+      "to": {
+        "x": 30642,
+        "y": 25712,
+      },
+      "wedgesCdeg": [
+-       9639,
+-       9639,
++       9638,
++       9640,
+      ],
+    },
+  ]
+
+ ❯ test/growth/s5ab/shared-line.test.ts:166:122
+    164|     const want = join(MADE).stretches;
+    165|     expect(join([...MADE].reverse(), {}, [...OLDER].reverse()).stretch…
+    166|     expect(join([...MADE.slice(150), ...MADE.slice(0, 150)], {}, [...O…
+       |                                                                                                                          ^
+    167|   });
+    168|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (14)
+   Start at  04:12:15
+   Duration  5.00s (transform 54%, tests 37%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.63s · 54% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s16/mut/m04.t1.json

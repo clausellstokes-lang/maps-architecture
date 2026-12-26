@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/bank.test.ts (35 tests | 1 failed) 44140ms
+   ❯ a walled stage grows on its own bank behind a strip of quay (LINE 3) (12)
+     × in the rounding a closed node keeps its plain land share, held or not, though a brook runs near it 721ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a walled stage grows on its own bank behind a strip of quay (LINE 3) > in the rounding a closed node keeps its plain land share, held or not, though a brook runs near it
+AssertionError: expected 0.007352775467421615 to be 0.008020663089148974 // Object.is equality
+
+- Expected
++ Received
+
+- 0.008020663089148974
++ 0.007352775467421615
+
+ ❯ test/siting/bank.test.ts:320:24
+    318|     land.forEach((v, i) => {
+    319|       if (interior[i] !== 1 || (room?.[i] ?? 1) > 0) return;
+    320|       expect(share[i]).toBe(Math.max(0, v));
+       |                        ^
+    321|       if (all[i] < v) less += 1;
+    322|     });
+ ❯ test/siting/bank.test.ts:318:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 passed (35)
+   Start at  21:53:51
+   Duration  48.90s (tests 91%, transform 8%, import 1%)
+

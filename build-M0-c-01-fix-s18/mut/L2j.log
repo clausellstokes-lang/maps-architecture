@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 33945ms
+   ❯ a narrower river bounds a stage that would take no real piece beyond it (LINE 2) (4)
+     × relief-60 CITY 20 with a limit of 40: it bounds the first wall alone, behind 30 m of quay, and the later one takes a real piece beyond 6550ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a narrower river bounds a stage that would take no real piece beyond it (LINE 2) > relief-60 CITY 20 with a limit of 40: it bounds the first wall alone, behind 30 m of quay, and the later one takes a real piece beyond
+TypeError: Cannot read properties of null (reading 'rivers')
+ ❯ test/siting/bank.test.ts:195:17
+    193|     expect(s.bankLater).toBeNull();
+    194|     const bank = s.bank as Bank;
+    195|     expect(bank.rivers.map((r) => r.quayCm)).toEqual([3_000]);
+       |                 ^
+    196|     expect(bank.between).toBe(false);
+    197|     expect(beyond(s)).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (31)
+   Start at  21:28:17
+   Duration  38.86s (tests 88%, transform 10%, import 2%)
+

@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 204158718 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=204158718 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shared-towns.test.ts (14 tests | 1 failed | 13 skipped) 6696ms
+   ❯ one gate serves both walls where they are one (LINE 3) (1)
+     × the bridge's gate is among the gates of both, the older wall's by name; the later wall lays six of its own for the seven it owes, no two within 60 m 6689ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-towns.test.ts > one gate serves both walls where they are one (LINE 3) > the bridge's gate is among the gates of both, the older wall's by name; the later wall lays six of its own for the seven it owes, no two within 60 m
+AssertionError: expected [ 7, 3, false, 4 ] to deeply equal [ 7, 4, true, 3 ]
+
+- Expected
++ Received
+
+  [
+    7,
+-   4,
+-   true,
+    3,
++   false,
++   4,
+  ]
+
+ ❯ test/growth/s5ab/shared-towns.test.ts:237:106
+    235|     expect(both[0].way).toBe(over);
+    236|     // It counts among the crossings the stage's gates are owed agains…
+    237|     expect([s2.count.n, s2.crossings.length, s2.crossings.some((x) => …
+       |                                                                                                          ^
+    238|     expect([s2.gates.length, two.length]).toEqual([6, 7]);
+    239|     expect(s2.gates.map((q) => q.id)).toEqual([4, 5, 6, 7, 8, 9].map((…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 skipped (14)
+   Start at  01:00:09
+   Duration  10.94s (tests 62%, transform 32%, import 6%)
+
+  Transform  |layout| transforming modules took 3.40s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

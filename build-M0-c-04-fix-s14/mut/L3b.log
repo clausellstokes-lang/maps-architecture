@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s14/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 745250611 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=745250611 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-bank.test.ts (21 tests | 1 failed | 15 skipped) 7417ms
+   ❯ the quay is no land of the last stage (LINE 3) (6)
+     × the made town: no node of the stage between the wall and the river, town at the far end of the bridge, the land exact, what the wall holds still land 7402ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > the quay is no land of the last stage (LINE 3) > the made town: no node of the stage between the wall and the river, town at the far end of the bridge, the land exact, what the wall holds still land
+AssertionError: expected 0 to be greater than or equal to 0.5
+ ❯ test/growth/s5ab/later-bank.test.ts:232:72
+    230|     expect(quay.size).toBeGreaterThan(40);
+    231|     expect([...quay].filter((i) => b.set.selected[i] === 1)).toEqual([…
+    232|     expect(haOf(g, b.set.selected, (i) => bankOfTown(g).own[i] === 0))…
+       |                                                                        ^
+    233|     exactLand(g, b);
+    234|     expect(b.threshold.landCm2).toBe(b.set.landCm2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 skipped (21)
+   Start at  22:42:42
+   Duration  11.74s (tests 64%, transform 29%, import 6%)
+
+  Transform  |layout| transforming modules took 3.37s · 29% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,1075 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s16/snap4/plat
+
+ ✓ |layout| test/enceinte/words.test.ts (8 tests) 31787ms
+   ✓ every call of the enceinte asks for the exact engine (C-0650 line 2) (2)
+     ✓ a CITY town's S3 and its stage 2's wall: `buffer`, by the exact engine, from both of its places 24755ms
+     ✓ the bent slot: `booleans`, by the exact engine 448ms
+   ✓ a refusal keeps its own words (C-0650 line 5) (6)
+     ✓ the union: the engine's refusal comes out of S3 with its code and text; nothing of the wall stands 1543ms
+     ✓ the strips: the engine's refusal of either line comes out of S3 with its code and text 497ms
+     ✓ through S3: the course's strips refused by the engine, the reason told; the traced line's refused as well, S3's own answer 3075ms
+     ✓ the simplify: refused, the line goes on as it was, the refusal's code and text beside `skipped`, or beside the rung it ran in 1039ms
+stdout | test/growth/s5ab/bar-5.test.ts > the S5a / S5b bar on CITY seeds 81 – 100 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+81: 3.516 km/km², gates on primaries 1 of 13
+82: 3.735 km/km², gates on primaries 1 of 14
+83: 3.459 km/km², gates on primaries 1 of 12
+84: 3.383 km/km², gates on primaries 1 of 13
+85: 3.473 km/km², gates on primaries 1 of 8
+86: 3.465 km/km², gates on primaries 1 of 13
+87: 3.684 km/km², gates on primaries 1 of 13
+88: 3.504 km/km², gates on primaries 1 of 13
+89: 3.270 km/km², gates on primaries 1 of 13
+90: 3.217 km/km², gates on primaries 1 of 12
+91: 3.301 km/km², gates on primaries 1 of 12
+92: 3.225 km/km², gates on primaries 1 of 12
+93: 3.266 km/km², gates on primaries 1 of 12
+94: 3.658 km/km², gates on primaries 1 of 13
+95: 3.495 km/km², gates on primaries 1 of 8
+96: 3.618 km/km², gates on primaries 1 of 8
+97: 3.552 km/km², gates on primaries 1 of 8
+98: 3.412 km/km², gates on primaries 1 of 13
+99: 3.524 km/km², gates on primaries 1 of 13
+100: 3.446 km/km², gates on primaries 1 of 13
+
+ ❯ |layout| test/growth/s5ab/bar-5.test.ts (1 test | 1 failed) 273366ms
+   ❯ the S5a / S5b bar on CITY seeds 81 – 100 (1)
+     × nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 273364ms
+stdout | test/growth/s5ab/bar-2.test.ts > the S5a / S5b bar on CITY seeds 21 – 40 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+21: 3.305 km/km², gates on primaries 1 of 13
+22: 3.436 km/km², gates on primaries 1 of 8
+23: 3.483 km/km², gates on primaries 1 of 12
+24: 3.445 km/km², gates on primaries 1 of 13
+25: 3.617 km/km², gates on primaries 1 of 13
+26: 3.661 km/km², gates on primaries 1 of 8
+27: 3.465 km/km², gates on primaries 1 of 12
+28: 3.303 km/km², gates on primaries 1 of 13
+29: 3.542 km/km², gates on primaries 1 of 13
+30: 3.332 km/km², gates on primaries 1 of 12
+31: 3.198 km/km², gates on primaries 1 of 12
+32: 3.640 km/km², gates on primaries 1 of 13
+33: 3.438 km/km², gates on primaries 1 of 13
+34: 3.575 km/km², gates on primaries 1 of 8
+35: 3.357 km/km², gates on primaries 1 of 12
+36: 3.396 km/km², gates on primaries 1 of 13
+37: 3.210 km/km², gates on primaries 1 of 13
+38: 3.718 km/km², gates on primaries 1 of 13
+39: 3.580 km/km², gates on primaries 1 of 12
+40: 3.351 km/km², gates on primaries 1 of 13
+
+ ❯ |layout| test/growth/s5ab/bar-2.test.ts (1 test | 1 failed) 271808ms
+   ❯ the S5a / S5b bar on CITY seeds 21 – 40 (1)
+     × nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 271806ms
+stdout | test/growth/s5ab/bar-3.test.ts > the S5a / S5b bar on CITY seeds 41 – 60 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+41: 3.517 km/km², gates on primaries 1 of 8
+42: 3.641 km/km², gates on primaries 1 of 8
+43: 3.514 km/km², gates on primaries 1 of 12
+44: 3.576 km/km², gates on primaries 1 of 8
+45: 4.076 km/km², gates on primaries 1 of 14
+46: 3.411 km/km², gates on primaries 1 of 12
+47: 3.616 km/km², gates on primaries 1 of 8
+48: 3.199 km/km², gates on primaries 1 of 13
+49: 3.612 km/km², gates on primaries 1 of 13
+50: 3.765 km/km², gates on primaries 1 of 8
+51: 3.363 km/km², gates on primaries 1 of 13
+52: 3.550 km/km², gates on primaries 1 of 8
+53: 3.477 km/km², gates on primaries 1 of 14
+54: 3.485 km/km², gates on primaries 1 of 13
+55: 3.505 km/km², gates on primaries 1 of 14
+56: 3.589 km/km², gates on primaries 1 of 8
+57: 3.607 km/km², gates on primaries 1 of 8
+58: 3.753 km/km², gates on primaries 1 of 8
+59: 3.547 km/km², gates on primaries 1 of 8
+60: 3.361 km/km², gates on primaries 1 of 12
+
+ ❯ |layout| test/growth/s5ab/bar-3.test.ts (1 test | 1 failed) 246245ms
+   ❯ the S5a / S5b bar on CITY seeds 41 – 60 (1)
+     × nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 246244ms
+stdout | test/growth/s5ab/bar-4.test.ts > the S5a / S5b bar on CITY seeds 61 – 80 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+61: 3.561 km/km², gates on primaries 1 of 8
+62: 3.496 km/km², gates on primaries 1 of 14
+63: 3.141 km/km², gates on primaries 1 of 12
+64: 3.529 km/km², gates on primaries 1 of 12
+65: 3.690 km/km², gates on primaries 1 of 8
+66: 3.342 km/km², gates on primaries 1 of 12
+67: 3.861 km/km², gates on primaries 1 of 8
+68: 3.543 km/km², gates on primaries 1 of 14
+69: 3.845 km/km², gates on primaries 1 of 8
+70: 3.677 km/km², gates on primaries 1 of 8
+71: 3.495 km/km², gates on primaries 1 of 13
+72: 3.417 km/km², gates on primaries 1 of 12
+73: 3.576 km/km², gates on primaries 1 of 13
+74: 3.276 km/km², gates on primaries 1 of 13
+75: 3.394 km/km², gates on primaries 1 of 13
+76: 3.316 km/km², gates on primaries 1 of 8
+77: 3.504 km/km², gates on primaries 1 of 12
+78: 3.535 km/km², gates on primaries 1 of 8
+79: 3.398 km/km², gates on primaries 1 of 8
+80: 3.311 km/km², gates on primaries 1 of 12
+
+ ❯ |layout| test/growth/s5ab/bar-4.test.ts (1 test | 1 failed) 254682ms
+   ❯ the S5a / S5b bar on CITY seeds 61 – 80 (1)
+     × nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 254681ms
+stdout | test/growth/s5ab/bar-1.test.ts > the S5a / S5b bar on CITY seeds 1 – 20 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+1: 3.555 km/km², gates on primaries 1 of 14
+2: 3.386 km/km², gates on primaries 1 of 8
+3: 3.575 km/km², gates on primaries 1 of 12
+4: 3.677 km/km², gates on primaries 1 of 8
+5: 3.482 km/km², gates on primaries 1 of 8
+6: 3.376 km/km², gates on primaries 1 of 12
+7: 3.470 km/km², gates on primaries 1 of 12
+8: 3.422 km/km², gates on primaries 1 of 14
+9: 3.341 km/km², gates on primaries 1 of 12
+10: 3.713 km/km², gates on primaries 1 of 8
+11: 3.607 km/km², gates on primaries 1 of 8
+12: 3.600 km/km², gates on primaries 1 of 13
+13: 3.534 km/km², gates on primaries 1 of 13
+14: 3.574 km/km², gates on primaries 1 of 8
+15: 3.611 km/km², gates on primaries 1 of 13
+16: 3.576 km/km², gates on primaries 1 of 12
+17: 3.099 km/km², gates on primaries 1 of 12
+18: 3.749 km/km², gates on primaries 1 of 8
+19: 3.476 km/km², gates on primaries 1 of 13
+20: 3.550 km/km², gates on primaries 1 of 12
+
+ ❯ |layout| test/growth/s5ab/bar-1.test.ts (1 test | 1 failed) 312203ms
+   ❯ the S5a / S5b bar on CITY seeds 1 – 20 (1)
+     × nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 312202ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/bar-1.test.ts > the S5a / S5b bar on CITY seeds 1 – 20 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+AssertionError: §13.2 S5b statistics (descriptive):
+1: 3.555 km/km², gates on primaries 1 of 14
+2: 3.386 km/km², gates on primaries 1 of 8
+3: 3.575 km/km², gates on primaries 1 of 12
+4: 3.677 km/km², gates on primaries 1 of 8
+5: 3.482 km/km², gates on primaries 1 of 8
+6: 3.376 km/km², gates on primaries 1 of 12
+7: 3.470 km/km², gates on primaries 1 of 12
+8: 3.422 km/km², gates on primaries 1 of 14
+9: 3.341 km/km², gates on primaries 1 of 12
+10: 3.713 km/km², gates on primaries 1 of 8
+11: 3.607 km/km², gates on primaries 1 of 8
+12: 3.600 km/km², gates on primaries 1 of 13
+13: 3.534 km/km², gates on primaries 1 of 13
+14: 3.574 km/km², gates on primaries 1 of 8
+15: 3.611 km/km², gates on primaries 1 of 13
+16: 3.576 km/km², gates on primaries 1 of 12
+17: 3.099 km/km², gates on primaries 1 of 12
+18: 3.749 km/km², gates on primaries 1 of 8
+19: 3.476 km/km², gates on primaries 1 of 13
+20: 3.550 km/km², gates on primaries 1 of 12: expected [ …(162) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 1: stage 2: T as it stood differs from a full recompute at 32033 nodes",
++   "seed 1: way:12: its course ends at rim node 30606, not 31006 at its bearing 28874, and no fallback is recorded",
++   "seed 1: stage 3: T as it stood differs from a full recompute at 31404 nodes",
++   "seed 1: way:16: its course ends at rim node 40205, not 40604 at its bearing 30711, and no fallback is recorded",
++   "seed 1: way:17: its course ends at rim node 46176, not 46177 at its bearing 3728, and no fallback is recorded",
++   "seed 1: way:19: its course ends at rim node 16605, not 16204 at its bearing 25399, and no fallback is recorded",
++   "seed 1: the final T differs from a full recompute at 28584 nodes",
++   "seed 2: stage 2: T as it stood differs from a full recompute at 12315 nodes",
++   "seed 2: way:18: its course ends at rim node 27202, not 27002 at its bearing 8062, and no fallback is recorded",
++   "seed 2: way:19: its course ends at rim node 23006, not 22806 at its bearing 26990, and no fallback is recorded",
++   "seed 2: way:20: its course ends at rim node 77, not 85 at its bearing 18821, and no fallback is recorded",
++   "seed 2: way:21: its course ends at rim node 46139, not 46140 at its bearing 2323, and no fallback is recorded",
++   "seed 2: way:22: its course ends at rim node 42999, not 43199 at its bearing 31109, and no fallback is recorded",
++   "seed 2: way:24: its course ends at rim node 6600, not 6400 at its bearing 12560, and no fallback is recorded",
++   "seed 2: way:26: its course ends at rim node 46075, not 46074 at its bearing 34684, and no fallback is recorded",
++   "seed 2: the final T differs from a full recompute at 9082 nodes",
++   "seed 3: stage 2: T as it stood differs from a full recompute at 18689 nodes",
++   "seed 3: way:8: its course ends at node 39590, no rim node",
++   "seed 3: way:8: its course ends at rim node 39590, not 42393 at its bearing 5013, and no fallback is recorded",
++   "seed 3: stage 3: T as it stood differs from a full recompute at 20198 nodes",
++   "seed 3: way:15: its course ends at rim node 27597, not 27797 at its bearing 7931, and no fallback is recorded",
++   "seed 3: way:16: its course ends at rim node 26999, not 27199 at its bearing 28073, and no fallback is recorded",
++   "seed 3: way:18: its course ends at node 217, no rim node",
++   "seed 3: way:18: its course ends at rim node 217, not 0 at its bearing 22517, and no fallback is recorded",
++   "seed 3: way:19: its course ends at rim node 46105, not 46106 at its bearing 719, and no fallback is recorded",
++   "seed 3: way:20: its course ends at node 45962, no rim node",
++   "seed 3: way:20: its course ends at rim node 45962, not 46171 at its bearing 3751, and no fallback is recorded",
++   "seed 3: the final T differs from a full recompute at 16272 nodes",
++   "seed 4: stage 2: T as it stood differs from a full recompute at 24363 nodes",
++   "seed 4: way:17: its course ends at rim node 17794, not 17393 at its bearing 25684, and no fallback is recorded",
++   "seed 4: way:18: its course ends at node 581, no rim node",
++   "seed 4: way:18: its course ends at rim node 581, not 199 at its bearing 13502, and no fallback is recorded",
++   "seed 4: way:19: its course ends at node 35599, no rim node",
++   "seed 4: way:19: its course ends at rim node 35599, not 39996 at its bearing 5391, and no fallback is recorded",
++   "seed 4: way:25: its course ends at rim node 39997, not 40597 at its bearing 30720, and no fallback is recorded",
++   "seed 4: the final T differs from a full recompute at 23876 nodes",
++   "seed 5: stage 2: T as it stood differs from a full recompute at 18422 nodes",
++   "seed 5: stage 2: the length N_k read, 900016.8520383101 cm, is not the boundary's 854430.0349658179 cm",
++   "seed 5: way:16: its course ends at node 11192, no rim node",
++   "seed 5: way:16: its course ends at rim node 11192, not 8595 at its bearing 12253, and no fallback is recorded",
++   "seed 5: way:21: its course ends at node 379, no rim node",
++   "seed 5: way:21: its course ends at rim node 379, not 187 at its bearing 13881, and no fallback is recorded",
++   "seed 5: way:25: its course ends at rim node 16792, not 16392 at its bearing 10591, and no fallback is recorded",
++   "seed 5: the final T differs from a full recompute at 16834 nodes",
++   "seed 6: stage 2: T as it stood differs from a full recompute at 17704 nodes",
++   "seed 6: way:8: its course ends at rim node 24395, not 24595 at its bearing 27344, and no fallback is recorded",
++   "seed 6: way:10: its course ends at rim node 33192, not 34391 at its bearing 6466, and no fallback is recorded",
++   "seed 6: way:11: its course ends at rim node 35393, not 39392 at its bearing 30555, and no fallback is recorded",
++   "seed 6: stage 3: T as it stood differs from a full recompute at 16122 nodes",
++   "seed 6: way:19: its course ends at rim node 6402, not 6202 at its bearing 12650, and no fallback is recorded",
++   "seed 6: the final T differs from a full recompute at 16082 nodes",
++   "seed 7: stage 2: T as it stood differs from a full recompute at 27604 nodes",
++   "seed 7: way:8: its course ends at rim node 54, not 52 at its bearing 20512, and no fallback is recorded",
++   "seed 7: way:10: its course ends at rim node 15194, not 15394 at its bearing 10887, and no fallback is recorded",
++   "seed 7: stage 3: T as it stood differs from a full recompute at 25617 nodes",
++   "seed 7: way:14: its course ends at rim node 3595, not 3396 at its bearing 13022, and no fallback is recorded",
++   "seed 7: way:15: its course ends at rim node 46189, not 46191 at its bearing 4447, and no fallback is recorded",
++   "seed 7: way:16: its course ends at rim node 4196, not 3796 at its bearing 23036, and no fallback is recorded",
++   "seed 7: way:18: its course ends at rim node 31594, not 41395 at its bearing 30868, and no fallback is recorded",
++   "seed 7: the final T differs from a full recompute at 29237 nodes",
++   "seed 8: stage 2: T as it stood differs from a full recompute at 22543 nodes",
++   "seed 8: way:12: its course ends at node 25406, no rim node",
++   "seed 8: way:12: its course ends at rim node 25406, not 23005 at its bearing 27038, and no fallback is recorded",
++   "seed 8: stage 3: T as it stood differs from a full recompute at 22567 nodes",
++   "seed 8: way:15: its course ends at rim node 171, not 173 at its bearing 14361, and no fallback is recorded",
++   "seed 8: way:19: its course ends at rim node 10199, not 9398 at its bearing 23961, and no fallback is recorded",
++   "seed 8: way:21: its course ends at rim node 35600, not 35800 at its bearing 6174, and no fallback is recorded",
++   "seed 8: way:22: its course ends at rim node 24804, not 24604 at its bearing 27373, and no fallback is recorded",
++   "seed 8: the final T differs from a full recompute at 21503 nodes",
++   "seed 9: stage 2: T as it stood differs from a full recompute at 16050 nodes",
++   "seed 9: stage 3: T as it stood differs from a full recompute at 14317 nodes",
++   "seed 9: way:13: its course ends at node 45760, no rim node",
++   "seed 9: way:13: its course ends at rim node 45760, not 46168 at its bearing 3707, and no fallback is recorded",
++   "seed 9: way:17: its course ends at rim node 21402, not 21601 at its bearing 26707, and no fallback is recorded",
++   "seed 9: the final T differs from a full recompute at 13081 nodes",
++   "seed 10: stage 2: T as it stood differs from a full recompute at 16132 nodes",
++   "seed 10: way:16: its course ends at node 42996, no rim node",
++   "seed 10: way:16: its course ends at rim node 42996, not 44595 at its bearing 31327, and no fallback is recorded",
++   "seed 10: the final T differs from a full recompute at 16748 nodes",
++   "seed 11: stage 2: T as it stood differs from a full recompute at 21488 nodes",
++   "seed 11: way:16: its course ends at rim node 34201, not 34601 at its bearing 29652, and no fallback is recorded",
++   "seed 11: way:26: its course ends at rim node 42202, not 42002 at its bearing 30959, and no fallback is recorded",
++   "seed 11: the final T differs from a full recompute at 16684 nodes",
++   "seed 12: stage 2: T as it stood differs from a full recompute at 25339 nodes",
++   "seed 12: way:11: its course ends at rim node 13800, not 13600 at its bearing 11278, and no fallback is recorded",
++   "seed 12: way:12: its course ends at rim node 23805, not 23605 at its bearing 27172, and no fallback is recorded",
++   "seed 12: stage 3: T as it stood differs from a full recompute at 23202 nodes",
++   "seed 12: way:15: its course ends at rim node 18003, not 17802 at its bearing 25716, and no fallback is recorded",
++   "seed 12: way:20: its course ends at rim node 36603, not 36202 at its bearing 29967, and no fallback is recorded",
++   "seed 12: way:21: its course ends at node 256, no rim node",
++   "seed 12: way:21: its course ends at rim node 256, not 28 at its bearing 21542, and no fallback is recorded",
++   "seed 12: the final T differs from a full recompute at 23604 nodes",
++   "seed 13: stage 2: T as it stood differs from a full recompute at 39521 nodes",
++   "seed 13: way:10: its course ends at node 35601, no rim node",
++   "seed 13: way:10: its course ends at rim node 35601, not 40602 at its bearing 5341, and no fallback is recorded",
++   "seed 13: way:11: its course ends at rim node 2, not 0 at its bearing 22485, and no fallback is recorded",
++   "seed 13: stage 3: T as it stood differs from a full recompute at 34897 nodes",
++   "seed 13: way:13: its course ends at rim node 46162, not 46163 at its bearing 3157, and no fallback is recorded",
++   "seed 13: way:16: its course ends at rim node 24405, not 24006 at its bearing 8797, and no fallback is recorded",
++   "seed 13: way:18: its course ends at rim node 132, not 133 at its bearing 16179, and no fallback is recorded",
++   "seed 13: the final T differs from a full recompute at 34370 nodes",
++   "seed 14: stage 2: T as it stood differs from a full recompute at 15824 nodes",
++   "seed 14: way:20: its course ends at rim node 25208, not 25609 at its bearing 8437, and no fallback is recorded",
++   "seed 14: way:24: its course ends at rim node 44810, not 45409 at its bearing 4652, and no fallback is recorded",
++   "seed 14: the final T differs from a full recompute at 15331 nodes",
++   "seed 15: stage 2: T as it stood differs from a full recompute at 33944 nodes",
++   "seed 15: way:10: its course ends at rim node 25602, not 25402 at its bearing 27602, and no fallback is recorded",
++   "seed 15: stage 3: T as it stood differs from a full recompute at 33201 nodes",
++   "seed 15: way:13: its course ends at rim node 19404, not 9805 at its bearing 24041, and no fallback is recorded",
++   "seed 15: way:14: its course ends at rim node 1600, not 1400 at its bearing 13294, and no fallback is recorded",
++   "seed 15: way:15: its course ends at rim node 38601, not 39000 at its bearing 30402, and no fallback is recorded",
++   "seed 15: way:17: its course ends at rim node 27001, not 26801 at its bearing 8139, and no fallback is recorded",
++   "seed 15: way:21: its course ends at rim node 13404, not 5 at its bearing 22322, and no fallback is recorded",
++   "seed 15: the final T differs from a full recompute at 31567 nodes",
++   "seed 16: stage 2: land 22900959271.32475 vs asked 22000000000: more than one cell apart",
++   "seed 16: stage 2: T as it stood differs from a full recompute at 7485 nodes",
++   "seed 16: way:10: its course ends at node 45759, no rim node",
++   "seed 16: way:10: its course ends at rim node 45759, not 46168 at its bearing 3269, and no fallback is recorded",
++   "seed 16: way:12: its course ends at node 38811, no rim node",
++   "seed 16: way:12: its course ends at rim node 38811, not 40809 at its bearing 30714, and no fallback is recorded",
++   "seed 16: stage 2: 7 gates for 5 crossings, 0 grazes and 3 roads",
++   "seed 16: stage 2: 7 gates for max(N_k 8, c 5) and 0 grazes",
++   "seed 16: stage 2: the trace meets the previous wall",
++   "seed 16: stage 3: T as it stood differs from a full recompute at 7485 nodes",
++   "seed 16: way:14: its course ends at rim node 38809, not 39009 at its bearing 5584, and no fallback is recorded",
++   "seed 16: way:15: its course ends at rim node 106, not 107 at its bearing 17584, and no fallback is recorded",
++   "seed 16: way:20: its course ends at rim node 46179, not 46183 at its bearing 3866, and no fallback is recorded",
++   "seed 16: way:21: its course ends at rim node 3202, not 2403 at its bearing 13194, and no fallback is recorded",
++   "seed 16: the final T differs from a full recompute at 7211 nodes",
++   "seed 17: stage 2: T as it stood differs from a full recompute at 16320 nodes",
++   "seed 17: way:9: its course ends at node 380, no rim node",
++   "seed 17: way:9: its course ends at rim node 380, not 194 at its bearing 13656, and no fallback is recorded",
++   "seed 17: way:10: its course ends at rim node 4805, not 4203 at its bearing 23101, and no fallback is recorded",
++   "seed 17: way:11: its course ends at rim node 34012, not 34212 at its bearing 29560, and no fallback is recorded",
++   "seed 17: stage 3: T as it stood differs from a full recompute at 13770 nodes",
++   "seed 17: way:15: its course ends at rim node 10604, not 10804 at its bearing 11778, and no fallback is recorded",
++   "seed 17: way:22: its course ends at rim node 26615, not 22813 at its bearing 26985, and no fallback is recorded",
++   "seed 17: the final T differs from a full recompute at 14251 nodes",
++   "seed 18: stage 2: T as it stood differs from a full recompute at 27514 nodes",
++   "seed 18: way:20: its course ends at rim node 15602, not 10598 at its bearing 11850, and no fallback is recorded",
++   "seed 18: way:21: its course ends at node 45837, no rim node",
++   "seed 18: way:21: its course ends at rim node 45837, not 46025 at its bearing 32324, and no fallback is recorded",
++   "seed 18: way:23: its course ends at rim node 100, not 101 at its bearing 17890, and no fallback is recorded",
++   "seed 18: the final T differs from a full recompute at 26782 nodes",
++   "seed 19: stage 2: T as it stood differs from a full recompute at 28027 nodes",
++   "seed 19: way:10: its course ends at rim node 31799, not 31999 at its bearing 6895, and no fallback is recorded",
++   "seed 19: way:12: its course ends at node 316, no rim node",
++   "seed 19: way:12: its course ends at rim node 316, not 139 at its bearing 15850, and no fallback is recorded",
++   "seed 19: stage 3: T as it stood differs from a full recompute at 26497 nodes",
++   "seed 19: way:14: its course ends at rim node 1798, not 1397 at its bearing 22691, and no fallback is recorded",
++   "seed 19: way:21: its course ends at node 45954, no rim node",
++   "seed 19: way:21: its course ends at rim node 45954, not 46168 at its bearing 3466, and no fallback is recorded",
++   "seed 19: the final T differs from a full recompute at 26674 nodes",
++   "seed 20: stage 2: T as it stood differs from a full recompute at 27581 nodes",
++   "seed 20: way:9: its course ends at node 29806, no rim node",
++   "seed 20: way:9: its course ends at rim node 29806, not 33205 at its bearing 29406, and no fallback is recorded",
++   "seed 20: stage 3: T as it stood differs from a full recompute at 24123 nodes",
++   "seed 20: way:13: its course ends at rim node 45801, not 46001 at its bearing 31517, and no fallback is recorded",
++   "seed 20: way:15: its course ends at rim node 37, not 36 at its bearing 21220, and no fallback is recorded",
++   "seed 20: way:18: its course ends at rim node 30604, not 35003 at its bearing 29743, and no fallback is recorded",
++   "seed 20: way:19: its course ends at rim node 30802, not 30603 at its bearing 7206, and no fallback is recorded",
++   "seed 20: the final T differs from a full recompute at 22639 nodes",
++ ]
+
+ ❯ test/growth/s5ab/bar.ts:57:25
+     55|       console.log(text);
+     56|       writeBarRows(process.env.PLAT_S5B_ROWS, rows);
+     57|       expect(bad, text).toEqual([]);
+       |                         ^
+     58|     });
+     59|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/growth/s5ab/bar-2.test.ts > the S5a / S5b bar on CITY seeds 21 – 40 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+AssertionError: §13.2 S5b statistics (descriptive):
+21: 3.305 km/km², gates on primaries 1 of 13
+22: 3.436 km/km², gates on primaries 1 of 8
+23: 3.483 km/km², gates on primaries 1 of 12
+24: 3.445 km/km², gates on primaries 1 of 13
+25: 3.617 km/km², gates on primaries 1 of 13
+26: 3.661 km/km², gates on primaries 1 of 8
+27: 3.465 km/km², gates on primaries 1 of 12
+28: 3.303 km/km², gates on primaries 1 of 13
+29: 3.542 km/km², gates on primaries 1 of 13
+30: 3.332 km/km², gates on primaries 1 of 12
+31: 3.198 km/km², gates on primaries 1 of 12
+32: 3.640 km/km², gates on primaries 1 of 13
+33: 3.438 km/km², gates on primaries 1 of 13
+34: 3.575 km/km², gates on primaries 1 of 8
+35: 3.357 km/km², gates on primaries 1 of 12
+36: 3.396 km/km², gates on primaries 1 of 13
+37: 3.210 km/km², gates on primaries 1 of 13
+38: 3.718 km/km², gates on primaries 1 of 13
+39: 3.580 km/km², gates on primaries 1 of 12
+40: 3.351 km/km², gates on primaries 1 of 13: expected [ …(149) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 21: stage 2: T as it stood differs from a full recompute at 4432 nodes",
++   "seed 21: way:10: its course ends at rim node 13201, not 13001 at its bearing 11342, and no fallback is recorded",
++   "seed 21: way:11: its course ends at rim node 33005, not 33204 at its bearing 29372, and no fallback is recorded",
++   "seed 21: stage 3: T as it stood differs from a full recompute at 4353 nodes",
++   "seed 21: way:14: its course ends at rim node 44203, not 44603 at its bearing 31300, and no fallback is recorded",
++   "seed 21: way:15: its course ends at rim node 91, not 90 at its bearing 18516, and no fallback is recorded",
++   "seed 21: way:17: its course ends at rim node 3004, not 2804 at its bearing 22903, and no fallback is recorded",
++   "seed 21: way:22: its course ends at rim node 27603, not 31804 at its bearing 6965, and no fallback is recorded",
++   "seed 21: the final T differs from a full recompute at 3514 nodes",
++   "seed 22: stage 2: T as it stood differs from a full recompute at 31911 nodes",
++   "seed 22: way:17: its course ends at rim node 46047, not 46046 at its bearing 33180, and no fallback is recorded",
++   "seed 22: way:20: its course ends at rim node 27993, not 28193 at its bearing 28262, and no fallback is recorded",
++   "seed 22: way:22: its course ends at node 10196, no rim node",
++   "seed 22: way:22: its course ends at rim node 10196, not 8595 at its bearing 23811, and no fallback is recorded",
++   "seed 22: the final T differs from a full recompute at 31480 nodes",
++   "seed 23: stage 2: T as it stood differs from a full recompute at 23316 nodes",
++   "seed 23: stage 3: T as it stood differs from a full recompute at 23745 nodes",
++   "seed 23: way:13: its course ends at node 45981, no rim node",
++   "seed 23: way:13: its course ends at rim node 45981, not 46200 at its bearing 4119, and no fallback is recorded",
++   "seed 23: way:16: its course ends at rim node 15206, not 17406 at its bearing 25594, and no fallback is recorded",
++   "seed 23: way:17: its course ends at rim node 40, not 36 at its bearing 21209, and no fallback is recorded",
++   "seed 23: way:18: its course ends at rim node 23406, not 34606 at its bearing 29664, and no fallback is recorded",
++   "seed 23: the final T differs from a full recompute at 22449 nodes",
++   "seed 24: stage 2: T as it stood differs from a full recompute at 14700 nodes",
++   "seed 24: way:10: its course ends at rim node 19196, not 18996 at its bearing 10025, and no fallback is recorded",
++   "seed 24: stage 3: T as it stood differs from a full recompute at 12245 nodes",
++   "seed 24: way:14: its course ends at rim node 5597, not 5396 at its bearing 23263, and no fallback is recorded",
++   "seed 24: way:15: its course ends at rim node 28794, not 28994 at its bearing 28422, and no fallback is recorded",
++   "seed 24: way:18: its course ends at node 13595, no rim node",
++   "seed 24: way:18: its course ends at rim node 13595, not 10797 at its bearing 11789, and no fallback is recorded",
++   "seed 24: way:21: its course ends at rim node 36792, not 36992 at its bearing 5946, and no fallback is recorded",
++   "seed 24: the final T differs from a full recompute at 11230 nodes",
++   "seed 25: stage 2: T as it stood differs from a full recompute at 8273 nodes",
++   "seed 25: way:12: its course ends at rim node 36198, not 36398 at its bearing 29986, and no fallback is recorded",
++   "seed 25: stage 3: T as it stood differs from a full recompute at 8273 nodes",
++   "seed 25: way:13: its course ends at rim node 46095, not 46114 at its bearing 731, and no fallback is recorded",
++   "seed 25: way:16: its course ends at rim node 13597, not 13396 at its bearing 24745, and no fallback is recorded",
++   "seed 25: way:17: its course ends at rim node 33397, not 33597 at its bearing 6621, and no fallback is recorded",
++   "seed 25: way:18: its course ends at rim node 46007, not 46006 at its bearing 31639, and no fallback is recorded",
++   "seed 25: the final T differs from a full recompute at 6734 nodes",
++   "seed 26: stage 2: T as it stood differs from a full recompute at 15522 nodes",
++   "seed 26: way:16: its course ends at rim node 24195, not 23995 at its bearing 8826, and no fallback is recorded",
++   "seed 26: way:18: its course ends at rim node 6, not 4 at its bearing 22345, and no fallback is recorded",
++   "seed 26: way:22: its course ends at rim node 1000, not 800 at its bearing 13389, and no fallback is recorded",
++   "seed 26: way:23: its course ends at rim node 45797, not 45997 at its bearing 31463, and no fallback is recorded",
++   "seed 26: the final T differs from a full recompute at 16234 nodes",
++   "seed 27: stage 2: T as it stood differs from a full recompute at 8321 nodes",
++   "seed 27: way:10: its course ends at rim node 21804, not 23804 at its bearing 8817, and no fallback is recorded",
++   "seed 27: stage 3: T as it stood differs from a full recompute at 8321 nodes",
++   "seed 27: way:13: its course ends at rim node 25404, not 28600 at its bearing 28386, and no fallback is recorded",
++   "seed 27: way:14: its course ends at rim node 2200, not 1200 at its bearing 22666, and no fallback is recorded",
++   "seed 27: the final T differs from a full recompute at 8406 nodes",
++   "seed 28: stage 2: T as it stood differs from a full recompute at 14727 nodes",
++   "seed 28: way:12: its course ends at rim node 9400, not 9200 at its bearing 12123, and no fallback is recorded",
++   "seed 28: stage 3: T as it stood differs from a full recompute at 9409 nodes",
++   "seed 28: way:13: its course ends at rim node 46093, not 46091 at its bearing 34842, and no fallback is recorded",
++   "seed 28: way:16: its course ends at rim node 46111, not 46134 at its bearing 1246, and no fallback is recorded",
++   "seed 28: way:18: its course ends at rim node 17805, not 18405 at its bearing 10154, and no fallback is recorded",
++   "seed 28: way:19: its course ends at rim node 70, not 61 at its bearing 20111, and no fallback is recorded",
++   "seed 28: way:20: its course ends at rim node 17006, not 16806 at its bearing 25551, and no fallback is recorded",
++   "seed 28: the final T differs from a full recompute at 9668 nodes",
++   "seed 29: stage 2: T as it stood differs from a full recompute at 12547 nodes",
++   "seed 29: way:10: its course ends at rim node 29, not 28 at its bearing 21547, and no fallback is recorded",
++   "seed 29: way:12: its course ends at rim node 36409, not 36609 at its bearing 30032, and no fallback is recorded",
++   "seed 29: stage 3: T as it stood differs from a full recompute at 11915 nodes",
++   "seed 29: way:17: its course ends at rim node 29005, not 29205 at its bearing 28537, and no fallback is recorded",
++   "seed 29: way:20: its course ends at node 43604, no rim node",
++   "seed 29: way:20: its course ends at rim node 43604, not 45206 at its bearing 4677, and no fallback is recorded",
++   "seed 29: the final T differs from a full recompute at 10121 nodes",
++   "seed 30: stage 2: T as it stood differs from a full recompute at 34136 nodes",
++   "seed 30: way:10: its course ends at node 45921, no rim node",
++   "seed 30: way:10: its course ends at rim node 45921, not 46146 at its bearing 2571, and no fallback is recorded",
++   "seed 30: stage 3: T as it stood differs from a full recompute at 35231 nodes",
++   "seed 30: way:18: its course ends at rim node 141, not 179 at its bearing 14164, and no fallback is recorded",
++   "seed 30: way:19: its course ends at rim node 26394, not 26594 at its bearing 8194, and no fallback is recorded",
++   "seed 30: the final T differs from a full recompute at 35572 nodes",
++   "seed 31: stage 2: T as it stood differs from a full recompute at 23961 nodes",
++   "seed 31: way:9: its course ends at rim node 28598, not 28997 at its bearing 28467, and no fallback is recorded",
++   "seed 31: way:11: its course ends at rim node 11203, not 186 at its bearing 13923, and no fallback is recorded",
++   "seed 31: stage 3: T as it stood differs from a full recompute at 25569 nodes",
++   "seed 31: way:12: its course ends at rim node 45800, not 45999 at its bearing 31481, and no fallback is recorded",
++   "seed 31: way:14: its course ends at rim node 14804, not 8403 at its bearing 12290, and no fallback is recorded",
++   "seed 31: way:16: its course ends at rim node 17003, not 16803 at its bearing 25535, and no fallback is recorded",
++   "seed 31: way:17: its course ends at rim node 34595, not 34795 at its bearing 29656, and no fallback is recorded",
++   "seed 31: the final T differs from a full recompute at 24911 nodes",
++   "seed 32: stage 2: T as it stood differs from a full recompute at 9887 nodes",
++   "seed 32: stage 3: T as it stood differs from a full recompute at 9210 nodes",
++   "seed 32: way:13: its course ends at rim node 29989, not 29790 at its bearing 7401, and no fallback is recorded",
++   "seed 32: way:15: its course ends at rim node 7200, not 6999 at its bearing 23566, and no fallback is recorded",
++   "seed 32: way:18: its course ends at rim node 7800, not 7600 at its bearing 12415, and no fallback is recorded",
++   "seed 32: the final T differs from a full recompute at 8710 nodes",
++   "seed 33: stage 2: T as it stood differs from a full recompute at 25663 nodes",
++   "seed 33: way:10: its course ends at rim node 19408, not 19208 at its bearing 26095, and no fallback is recorded",
++   "seed 33: stage 3: T as it stood differs from a full recompute at 26641 nodes",
++   "seed 33: way:16: its course ends at rim node 12005, not 11805 at its bearing 11594, and no fallback is recorded",
++   "seed 33: way:17: its course ends at rim node 33208, not 33609 at its bearing 6554, and no fallback is recorded",
++   "seed 33: way:19: its course ends at rim node 46189, not 46163 at its bearing 2674, and no fallback is recorded",
++   "seed 33: the final T differs from a full recompute at 25106 nodes",
++   "seed 34: stage 2: T as it stood differs from a full recompute at 25268 nodes",
++   "seed 34: way:19: its course ends at node 45948, no rim node",
++   "seed 34: way:19: its course ends at rim node 45948, not 46158 at its bearing 2659, and no fallback is recorded",
++   "seed 34: way:22: its course ends at node 1996, no rim node",
++   "seed 34: way:22: its course ends at rim node 1996, not 199 at its bearing 13514, and no fallback is recorded",
++   "seed 34: way:23: its course ends at rim node 24007, not 24207 at its bearing 27284, and no fallback is recorded",
++   "seed 34: way:24: its course ends at rim node 10206, not 9805 at its bearing 24026, and no fallback is recorded",
++   "seed 34: the final T differs from a full recompute at 26201 nodes",
++   "seed 35: way:8: its course ends at node 45884, no rim node",
++   "seed 35: way:8: its course ends at rim node 45884, not 46077 at its bearing 35135, and no fallback is recorded",
++   "seed 35: way:9: its course ends at rim node 144, not 145 at its bearing 15553, and no fallback is recorded",
++   "seed 35: way:11: its course ends at rim node 26394, not 26194 at its bearing 8222, and no fallback is recorded",
++   "seed 35: way:13: its course ends at node 45830, no rim node",
++   "seed 35: way:13: its course ends at rim node 45830, not 46018 at its bearing 32332, and no fallback is recorded",
++   "seed 36: stage 2: T as it stood differs from a full recompute at 14297 nodes",
++   "seed 36: stage 3: T as it stood differs from a full recompute at 13900 nodes",
++   "seed 36: way:13: its course ends at rim node 19804, not 19604 at its bearing 26222, and no fallback is recorded",
++   "seed 36: way:18: its course ends at rim node 10002, not 10202 at its bearing 24077, and no fallback is recorded",
++   "seed 36: way:21: its course ends at rim node 46044, not 41596 at its bearing 30865, and no fallback is recorded",
++   "seed 36: way:23: its course ends at rim node 46104, not 46110 at its bearing 758, and no fallback is recorded",
++   "seed 36: the final T differs from a full recompute at 13200 nodes",
++   "seed 37: stage 2: T as it stood differs from a full recompute at 13118 nodes",
++   "seed 37: stage 3: T as it stood differs from a full recompute at 13162 nodes",
++   "seed 37: way:17: its course ends at rim node 9800, not 9600 at its bearing 12035, and no fallback is recorded",
++   "seed 37: way:18: its course ends at rim node 46155, not 44801 at its bearing 4730, and no fallback is recorded",
++   "seed 37: way:21: its course ends at rim node 25209, not 25609 at its bearing 8396, and no fallback is recorded",
++   "seed 37: the final T differs from a full recompute at 12457 nodes",
++   "seed 38: stage 2: T as it stood differs from a full recompute at 18886 nodes",
++   "seed 38: way:12: its course ends at rim node 11205, not 10806 at its bearing 11793, and no fallback is recorded",
++   "seed 38: way:13: its course ends at node 360, no rim node",
++   "seed 38: way:13: its course ends at rim node 360, not 176 at its bearing 14245, and no fallback is recorded",
++   "seed 38: stage 2: 7 gates for 6 crossings, 0 grazes and 2 roads",
++   "seed 38: stage 2: 7 gates for max(N_k 8, c 6) and 0 grazes",
++   "seed 38: stage 2: the trace meets the previous wall",
++   "seed 38: stage 3: T as it stood differs from a full recompute at 18830 nodes",
++   "seed 38: way:14: its course ends at rim node 8805, not 8404 at its bearing 23762, and no fallback is recorded",
++   "seed 38: way:16: its course ends at rim node 22004, not 21804 at its bearing 9363, and no fallback is recorded",
++   "seed 38: way:17: its course ends at node 45871, no rim node",
++   "seed 38: way:17: its course ends at rim node 45871, not 46056 at its bearing 33537, and no fallback is recorded",
++   "seed 38: way:18: its course ends at rim node 32, not 28 at its bearing 21552, and no fallback is recorded",
++   "seed 38: way:19: its course ends at rim node 35000, not 35200 at its bearing 29751, and no fallback is recorded",
++   "seed 38: the final T differs from a full recompute at 14864 nodes",
++   "seed 39: stage 2: T as it stood differs from a full recompute at 19332 nodes",
++   "seed 39: way:8: its course ends at rim node 24996, not 25396 at its bearing 27602, and no fallback is recorded",
++   "seed 39: stage 3: T as it stood differs from a full recompute at 15660 nodes",
++   "seed 39: the final T differs from a full recompute at 16132 nodes",
++   "seed 40: stage 2: T as it stood differs from a full recompute at 13167 nodes",
++   "seed 40: stage 3: T as it stood differs from a full recompute at 11808 nodes",
++   "seed 40: way:16: its course ends at rim node 2999, not 2599 at its bearing 22869, and no fallback is recorded",
++   "seed 40: way:18: its course ends at rim node 32407, not 34405 at its bearing 29590, and no fallback is recorded",
++   "seed 40: the final T differs from a full recompute at 11872 nodes",
++ ]
+
+ ❯ test/growth/s5ab/bar.ts:57:25
+     55|       console.log(text);
+     56|       writeBarRows(process.env.PLAT_S5B_ROWS, rows);
+     57|       expect(bad, text).toEqual([]);
+       |                         ^
+     58|     });
+     59|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/growth/s5ab/bar-3.test.ts > the S5a / S5b bar on CITY seeds 41 – 60 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+AssertionError: §13.2 S5b statistics (descriptive):
+41: 3.517 km/km², gates on primaries 1 of 8
+42: 3.641 km/km², gates on primaries 1 of 8
+43: 3.514 km/km², gates on primaries 1 of 12
+44: 3.576 km/km², gates on primaries 1 of 8
+45: 4.076 km/km², gates on primaries 1 of 14
+46: 3.411 km/km², gates on primaries 1 of 12
+47: 3.616 km/km², gates on primaries 1 of 8
+48: 3.199 km/km², gates on primaries 1 of 13
+49: 3.612 km/km², gates on primaries 1 of 13
+50: 3.765 km/km², gates on primaries 1 of 8
+51: 3.363 km/km², gates on primaries 1 of 13
+52: 3.550 km/km², gates on primaries 1 of 8
+53: 3.477 km/km², gates on primaries 1 of 14
+54: 3.485 km/km², gates on primaries 1 of 13
+55: 3.505 km/km², gates on primaries 1 of 14
+56: 3.589 km/km², gates on primaries 1 of 8
+57: 3.607 km/km², gates on primaries 1 of 8
+58: 3.753 km/km², gates on primaries 1 of 8
+59: 3.547 km/km², gates on primaries 1 of 8
+60: 3.361 km/km², gates on primaries 1 of 12: expected [ …(126) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 41: stage 2: T as it stood differs from a full recompute at 23634 nodes",
++   "seed 41: way:16: its course ends at rim node 37009, not 37809 at its bearing 5771, and no fallback is recorded",
++   "seed 41: way:17: its course ends at node 8808, no rim node",
++   "seed 41: way:17: its course ends at rim node 8808, not 7205 at its bearing 23601, and no fallback is recorded",
++   "seed 41: way:18: its course ends at rim node 46018, not 46017 at its bearing 31786, and no fallback is recorded",
++   "seed 41: way:24: its course ends at rim node 30410, not 29208 at its bearing 7548, and no fallback is recorded",
++   "seed 41: way:26: its course ends at rim node 46200, not 46202 at its bearing 4301, and no fallback is recorded",
++   "seed 41: the final T differs from a full recompute at 20736 nodes",
++   "seed 42: stage 2: T as it stood differs from a full recompute at 24361 nodes",
++   "seed 42: way:17: its course ends at rim node 43594, not 43394 at its bearing 31144, and no fallback is recorded",
++   "seed 42: way:18: its course ends at node 232, no rim node",
++   "seed 42: way:18: its course ends at rim node 232, not 0 at its bearing 22513, and no fallback is recorded",
++   "seed 42: way:22: its course ends at rim node 186, not 187 at its bearing 13892, and no fallback is recorded",
++   "seed 42: way:23: its course ends at rim node 35594, not 35994 at its bearing 6112, and no fallback is recorded",
++   "seed 42: the final T differs from a full recompute at 22116 nodes",
++   "seed 43: stage 2: T as it stood differs from a full recompute at 30595 nodes",
++   "seed 43: way:11: its course ends at node 316, no rim node",
++   "seed 43: way:11: its course ends at rim node 316, not 136 at its bearing 15969, and no fallback is recorded",
++   "seed 43: stage 3: T as it stood differs from a full recompute at 31009 nodes",
++   "seed 43: way:12: its course ends at rim node 14806, not 14606 at its bearing 11011, and no fallback is recorded",
++   "seed 43: way:13: its course ends at rim node 15, not 14 at its bearing 22027, and no fallback is recorded",
++   "seed 43: way:14: its course ends at rim node 19606, not 25808 at its bearing 8373, and no fallback is recorded",
++   "seed 43: way:16: its course ends at rim node 14406, not 400 at its bearing 13455, and no fallback is recorded",
++   "seed 43: the final T differs from a full recompute at 30607 nodes",
++   "seed 44: stage 2: T as it stood differs from a full recompute at 27179 nodes",
++   "seed 44: way:19: its course ends at node 336, no rim node",
++   "seed 44: way:19: its course ends at rim node 336, not 158 at its bearing 14989, and no fallback is recorded",
++   "seed 44: way:20: its course ends at rim node 28791, not 28991 at its bearing 7557, and no fallback is recorded",
++   "seed 44: way:23: its course ends at rim node 21392, not 20991 at its bearing 26486, and no fallback is recorded",
++   "seed 44: way:26: its course ends at rim node 14590, not 14390 at its bearing 11108, and no fallback is recorded",
++   "seed 44: the final T differs from a full recompute at 23803 nodes",
++   "seed 45: stage 2: T as it stood differs from a full recompute at 12475 nodes",
++   "seed 45: stage 3: T as it stood differs from a full recompute at 12438 nodes",
++   "seed 45: way:15: its course ends at node 29394, no rim node",
++   "seed 45: way:15: its course ends at rim node 29394, not 31397 at its bearing 28992, and no fallback is recorded",
++   "seed 45: way:19: its course ends at rim node 46165, not 46167 at its bearing 3501, and no fallback is recorded",
++   "seed 45: the final T differs from a full recompute at 12125 nodes",
++   "seed 46: stage 2: T as it stood differs from a full recompute at 14437 nodes",
++   "seed 46: way:8: its course ends at node 33398, no rim node",
++   "seed 46: way:8: its course ends at rim node 33398, not 35199 at its bearing 6247, and no fallback is recorded",
++   "seed 46: way:11: its course ends at rim node 1401, not 1001 at its bearing 22644, and no fallback is recorded",
++   "seed 46: stage 3: T as it stood differs from a full recompute at 10414 nodes",
++   "seed 46: way:12: its course ends at rim node 45406, not 45606 at its bearing 4596, and no fallback is recorded",
++   "seed 46: way:14: its course ends at rim node 30201, not 30401 at its bearing 28746, and no fallback is recorded",
++   "seed 46: way:16: its course ends at rim node 108, not 104 at its bearing 17733, and no fallback is recorded",
++   "seed 46: way:18: its course ends at rim node 34399, not 34599 at its bearing 6378, and no fallback is recorded",
++   "seed 46: way:19: its course ends at rim node 9004, not 9204 at its bearing 23918, and no fallback is recorded",
++   "seed 46: way:22: its course ends at rim node 25602, not 25401 at its bearing 27563, and no fallback is recorded",
++   "seed 46: the final T differs from a full recompute at 11469 nodes",
++   "seed 47: stage 2: T as it stood differs from a full recompute at 23982 nodes",
++   "seed 47: way:17: its course ends at rim node 33395, not 33595 at its bearing 29434, and no fallback is recorded",
++   "seed 47: way:25: its course ends at rim node 46111, not 46112 at its bearing 1094, and no fallback is recorded",
++   "seed 47: the final T differs from a full recompute at 23566 nodes",
++   "seed 48: stage 2: T as it stood differs from a full recompute at 12425 nodes",
++   "seed 48: stage 3: T as it stood differs from a full recompute at 11964 nodes",
++   "seed 48: way:13: its course ends at rim node 19997, not 19798 at its bearing 9819, and no fallback is recorded",
++   "seed 48: way:14: its course ends at rim node 34197, not 34397 at its bearing 29629, and no fallback is recorded",
++   "seed 48: way:18: its course ends at rim node 19598, not 12000 at its bearing 11605, and no fallback is recorded",
++   "seed 48: way:19: its course ends at rim node 14001, not 13800 at its bearing 24875, and no fallback is recorded",
++   "seed 48: the final T differs from a full recompute at 12186 nodes",
++   "seed 49: stage 2: T as it stood differs from a full recompute at 17290 nodes",
++   "seed 49: stage 3: T as it stood differs from a full recompute at 16730 nodes",
++   "seed 49: way:13: its course ends at rim node 46041, not 46040 at its bearing 33186, and no fallback is recorded",
++   "seed 49: the final T differs from a full recompute at 16831 nodes",
++   "seed 50: stage 2: T as it stood differs from a full recompute at 26675 nodes",
++   "seed 50: way:20: its course ends at rim node 27396, not 27596 at its bearing 7927, and no fallback is recorded",
++   "seed 50: the final T differs from a full recompute at 21912 nodes",
++   "seed 51: stage 2: T as it stood differs from a full recompute at 26631 nodes",
++   "seed 51: way:10: its course ends at rim node 21398, not 21198 at its bearing 9469, and no fallback is recorded",
++   "seed 51: stage 3: T as it stood differs from a full recompute at 25550 nodes",
++   "seed 51: way:13: its course ends at rim node 15399, not 15599 at its bearing 10829, and no fallback is recorded",
++   "seed 51: way:17: its course ends at rim node 13801, not 14001 at its bearing 24844, and no fallback is recorded",
++   "seed 51: way:22: its course ends at rim node 35201, not 40401 at its bearing 5328, and no fallback is recorded",
++   "seed 51: the final T differs from a full recompute at 26051 nodes",
++   "seed 52: stage 2: T as it stood differs from a full recompute at 17580 nodes",
++   "seed 52: way:17: its course ends at rim node 1000, not 600 at its bearing 22581, and no fallback is recorded",
++   "seed 52: way:20: its course ends at rim node 28193, not 28991 at its bearing 28447, and no fallback is recorded",
++   "seed 52: the final T differs from a full recompute at 14723 nodes",
++   "seed 53: stage 2: T as it stood differs from a full recompute at 23088 nodes",
++   "seed 53: way:12: its course ends at rim node 5002, not 4802 at its bearing 23206, and no fallback is recorded",
++   "seed 53: stage 3: T as it stood differs from a full recompute at 19145 nodes",
++   "seed 53: way:14: its course ends at rim node 35991, not 36392 at its bearing 6051, and no fallback is recorded",
++   "seed 53: way:15: its course ends at rim node 18197, not 17997 at its bearing 25802, and no fallback is recorded",
++   "seed 53: way:18: its course ends at rim node 46110, not 46109 at its bearing 694, and no fallback is recorded",
++   "seed 53: way:19: its course ends at rim node 40996, not 41196 at its bearing 30775, and no fallback is recorded",
++   "seed 53: the final T differs from a full recompute at 19231 nodes",
++   "seed 54: stage 2: T as it stood differs from a full recompute at 11472 nodes",
++   "seed 54: stage 3: T as it stood differs from a full recompute at 11086 nodes",
++   "seed 54: way:14: its course ends at rim node 22005, not 22205 at its bearing 26846, and no fallback is recorded",
++   "seed 54: way:15: its course ends at rim node 46158, not 46161 at its bearing 2623, and no fallback is recorded",
++   "seed 54: way:18: its course ends at rim node 163, not 164 at its bearing 14742, and no fallback is recorded",
++   "seed 54: way:20: its course ends at rim node 22806, not 28603 at its bearing 28347, and no fallback is recorded",
++   "seed 54: the final T differs from a full recompute at 9222 nodes",
++   "seed 55: stage 2: T as it stood differs from a full recompute at 26846 nodes",
++   "seed 55: way:13: its course ends at rim node 87, not 86 at its bearing 18796, and no fallback is recorded",
++   "seed 55: stage 3: T as it stood differs from a full recompute at 24981 nodes",
++   "seed 55: way:14: its course ends at rim node 19406, not 19005 at its bearing 25986, and no fallback is recorded",
++   "seed 55: way:19: its course ends at rim node 11007, not 11206 at its bearing 24306, and no fallback is recorded",
++   "seed 55: way:20: its course ends at rim node 22004, not 21805 at its bearing 9351, and no fallback is recorded",
++   "seed 55: the final T differs from a full recompute at 22893 nodes",
++   "seed 56: stage 2: T as it stood differs from a full recompute at 26249 nodes",
++   "seed 56: way:16: its course ends at rim node 13805, not 13605 at its bearing 11254, and no fallback is recorded",
++   "seed 56: way:17: its course ends at rim node 30802, not 31002 at its bearing 28934, and no fallback is recorded",
++   "seed 56: way:19: its course ends at rim node 39403, not 39603 at its bearing 5487, and no fallback is recorded",
++   "seed 56: way:20: its course ends at rim node 13404, not 1599 at its bearing 13299, and no fallback is recorded",
++   "seed 56: the final T differs from a full recompute at 24447 nodes",
++   "seed 57: stage 2: T as it stood differs from a full recompute at 12425 nodes",
++   "seed 57: way:18: its course ends at rim node 36600, not 36800 at its bearing 30051, and no fallback is recorded",
++   "seed 57: way:20: its course ends at rim node 6998, not 7199 at its bearing 12466, and no fallback is recorded",
++   "seed 57: the final T differs from a full recompute at 12210 nodes",
++   "seed 58: stage 2: T as it stood differs from a full recompute at 25243 nodes",
++   "seed 58: way:18: its course ends at rim node 37592, not 40988 at its bearing 5269, and no fallback is recorded",
++   "seed 58: way:19: its course ends at rim node 32396, not 32596 at its bearing 29253, and no fallback is recorded",
++   "seed 58: way:27: its course ends at rim node 13199, not 12999 at its bearing 11348, and no fallback is recorded",
++   "seed 58: the final T differs from a full recompute at 19336 nodes",
++   "seed 59: stage 2: T as it stood differs from a full recompute at 26821 nodes",
++   "seed 59: way:19: its course ends at rim node 20997, not 20797 at its bearing 9634, and no fallback is recorded",
++   "seed 59: way:22: its course ends at rim node 100, not 129 at its bearing 16355, and no fallback is recorded",
++   "seed 59: way:25: its course ends at rim node 23796, not 24196 at its bearing 27332, and no fallback is recorded",
++   "seed 59: the final T differs from a full recompute at 25402 nodes",
++   "seed 60: stage 2: T as it stood differs from a full recompute at 16916 nodes",
++   "seed 60: way:10: its course ends at rim node 40591, not 40790 at its bearing 30773, and no fallback is recorded",
++   "seed 60: stage 3: T as it stood differs from a full recompute at 16310 nodes",
++   "seed 60: way:16: its course ends at rim node 19193, not 6197 at its bearing 12638, and no fallback is recorded",
++   "seed 60: way:17: its course ends at rim node 2998, not 2798 at its bearing 22886, and no fallback is recorded",
++   "seed 60: the final T differs from a full recompute at 15251 nodes",
++ ]
+
+ ❯ test/growth/s5ab/bar.ts:57:25
+     55|       console.log(text);
+     56|       writeBarRows(process.env.PLAT_S5B_ROWS, rows);
+     57|       expect(bad, text).toEqual([]);
+       |                         ^
+     58|     });
+     59|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/growth/s5ab/bar-4.test.ts > the S5a / S5b bar on CITY seeds 61 – 80 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+AssertionError: §13.2 S5b statistics (descriptive):
+61: 3.561 km/km², gates on primaries 1 of 8
+62: 3.496 km/km², gates on primaries 1 of 14
+63: 3.141 km/km², gates on primaries 1 of 12
+64: 3.529 km/km², gates on primaries 1 of 12
+65: 3.690 km/km², gates on primaries 1 of 8
+66: 3.342 km/km², gates on primaries 1 of 12
+67: 3.861 km/km², gates on primaries 1 of 8
+68: 3.543 km/km², gates on primaries 1 of 14
+69: 3.845 km/km², gates on primaries 1 of 8
+70: 3.677 km/km², gates on primaries 1 of 8
+71: 3.495 km/km², gates on primaries 1 of 13
+72: 3.417 km/km², gates on primaries 1 of 12
+73: 3.576 km/km², gates on primaries 1 of 13
+74: 3.276 km/km², gates on primaries 1 of 13
+75: 3.394 km/km², gates on primaries 1 of 13
+76: 3.316 km/km², gates on primaries 1 of 8
+77: 3.504 km/km², gates on primaries 1 of 12
+78: 3.535 km/km², gates on primaries 1 of 8
+79: 3.398 km/km², gates on primaries 1 of 8
+80: 3.311 km/km², gates on primaries 1 of 12: expected [ …(141) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 61: stage 2: T as it stood differs from a full recompute at 27555 nodes",
++   "seed 61: way:17: its course ends at rim node 33596, not 33796 at its bearing 29466, and no fallback is recorded",
++   "seed 61: way:19: its course ends at rim node 6603, not 7403 at its bearing 12462, and no fallback is recorded",
++   "seed 61: the final T differs from a full recompute at 22695 nodes",
++   "seed 62: stage 2: T as it stood differs from a full recompute at 17077 nodes",
++   "seed 62: stage 3: T as it stood differs from a full recompute at 15294 nodes",
++   "seed 62: way:15: its course ends at node 584, no rim node",
++   "seed 62: way:15: its course ends at rim node 584, not 193 at its bearing 13709, and no fallback is recorded",
++   "seed 62: way:16: its course ends at rim node 20598, not 19596 at its bearing 26158, and no fallback is recorded",
++   "seed 62: way:17: its course ends at rim node 39998, not 40198 at its bearing 5409, and no fallback is recorded",
++   "seed 62: way:21: its course ends at rim node 37996, not 38196 at its bearing 30344, and no fallback is recorded",
++   "seed 62: the final T differs from a full recompute at 15185 nodes",
++   "seed 63: stage 2: T as it stood differs from a full recompute at 29061 nodes",
++   "seed 63: way:8: its course ends at rim node 3597, not 3397 at its bearing 13036, and no fallback is recorded",
++   "seed 63: stage 3: T as it stood differs from a full recompute at 24983 nodes",
++   "seed 63: way:13: its course ends at rim node 34590, not 34789 at its bearing 29684, and no fallback is recorded",
++   "seed 63: way:19: its course ends at rim node 27591, not 27791 at its bearing 28143, and no fallback is recorded",
++   "seed 63: the final T differs from a full recompute at 25377 nodes",
++   "seed 64: stage 2: T as it stood differs from a full recompute at 27241 nodes",
++   "seed 64: way:8: its course ends at rim node 11196, not 10996 at its bearing 11753, and no fallback is recorded",
++   "seed 64: stage 3: T as it stood differs from a full recompute at 23713 nodes",
++   "seed 64: way:12: its course ends at node 547, no rim node",
++   "seed 64: way:12: its course ends at rim node 547, not 169 at its bearing 14544, and no fallback is recorded",
++   "seed 64: way:14: its course ends at rim node 25997, not 25598 at its bearing 8363, and no fallback is recorded",
++   "seed 64: the final T differs from a full recompute at 24218 nodes",
++   "seed 65: stage 2: T as it stood differs from a full recompute at 29153 nodes",
++   "seed 65: way:21: its course ends at rim node 44, not 45 at its bearing 20846, and no fallback is recorded",
++   "seed 65: way:22: its course ends at rim node 34988, not 35787 at its bearing 29892, and no fallback is recorded",
++   "seed 65: the final T differs from a full recompute at 25760 nodes",
++   "seed 66: stage 2: T as it stood differs from a full recompute at 6000 nodes",
++   "seed 66: way:8: its course ends at rim node 27995, not 27796 at its bearing 7920, and no fallback is recorded",
++   "seed 66: way:10: its course ends at node 45971, no rim node",
++   "seed 66: way:10: its course ends at rim node 45971, not 46185 at its bearing 4271, and no fallback is recorded",
++   "seed 66: stage 3: T as it stood differs from a full recompute at 5517 nodes",
++   "seed 66: way:14: its course ends at rim node 30597, not 30796 at its bearing 28845, and no fallback is recorded",
++   "seed 66: way:16: its course ends at node 41192, no rim node",
++   "seed 66: way:16: its course ends at rim node 41192, not 44393 at its bearing 4749, and no fallback is recorded",
++   "seed 66: way:19: its course ends at rim node 8401, not 8201 at its bearing 12281, and no fallback is recorded",
++   "seed 66: the final T differs from a full recompute at 5194 nodes",
++   "seed 67: stage 2: T as it stood differs from a full recompute at 23272 nodes",
++   "seed 67: way:17: its course ends at rim node 40395, not 40795 at its bearing 5276, and no fallback is recorded",
++   "seed 67: way:18: its course ends at node 45646, no rim node",
++   "seed 67: way:18: its course ends at rim node 45646, not 46028 at its bearing 32583, and no fallback is recorded",
++   "seed 67: way:23: its course ends at rim node 16994, not 16794 at its bearing 10557, and no fallback is recorded",
++   "seed 67: the final T differs from a full recompute at 20669 nodes",
++   "seed 68: stage 2: T as it stood differs from a full recompute at 12646 nodes",
++   "seed 68: way:13: its course ends at rim node 45406, not 45606 at its bearing 31418, and no fallback is recorded",
++   "seed 68: stage 3: T as it stood differs from a full recompute at 12578 nodes",
++   "seed 68: way:14: its course ends at rim node 46046, not 46041 at its bearing 32687, and no fallback is recorded",
++   "seed 68: way:16: its course ends at rim node 23003, not 22803 at its bearing 9111, and no fallback is recorded",
++   "seed 68: way:20: its course ends at rim node 46106, not 46145 at its bearing 2122, and no fallback is recorded",
++   "seed 68: way:22: its course ends at rim node 2200, not 2000 at its bearing 22768, and no fallback is recorded",
++   "seed 68: the final T differs from a full recompute at 13771 nodes",
++   "seed 69: stage 2: T as it stood differs from a full recompute at 28520 nodes",
++   "seed 69: way:21: its course ends at rim node 8798, not 8599 at its bearing 12194, and no fallback is recorded",
++   "seed 69: way:23: its course ends at rim node 5401, not 4601 at its bearing 23134, and no fallback is recorded",
++   "seed 69: the final T differs from a full recompute at 20186 nodes",
++   "seed 70: stage 2: T as it stood differs from a full recompute at 11267 nodes",
++   "seed 70: way:17: its course ends at rim node 34203, not 34402 at its bearing 29625, and no fallback is recorded",
++   "seed 70: way:18: its course ends at node 45927, no rim node",
++   "seed 70: way:18: its course ends at rim node 45927, not 46137 at its bearing 2530, and no fallback is recorded",
++   "seed 70: way:22: its course ends at rim node 10204, not 10004 at its bearing 24105, and no fallback is recorded",
++   "seed 70: way:23: its course ends at rim node 100, not 122 at its bearing 16751, and no fallback is recorded",
++   "seed 70: the final T differs from a full recompute at 10212 nodes",
++   "seed 71: stage 2: T as it stood differs from a full recompute at 24330 nodes",
++   "seed 71: way:11: its course ends at rim node 19601, not 19401 at its bearing 9977, and no fallback is recorded",
++   "seed 71: stage 3: T as it stood differs from a full recompute at 23873 nodes",
++   "seed 71: way:14: its course ends at node 45965, no rim node",
++   "seed 71: way:20: its course ends at rim node 46067, not 46061 at its bearing 33890, and no fallback is recorded",
++   "seed 71: way:21: its course ends at rim node 46066, not 37607 at its bearing 30218, and no fallback is recorded",
++   "seed 71: the final T differs from a full recompute at 22033 nodes",
++   "seed 72: stage 2: T as it stood differs from a full recompute at 26076 nodes",
++   "seed 72: stage 3: T as it stood differs from a full recompute at 28156 nodes",
++   "seed 72: way:12: its course ends at rim node 43, not 42 at its bearing 20992, and no fallback is recorded",
++   "seed 72: way:15: its course ends at rim node 46102, not 46101 at its bearing 531, and no fallback is recorded",
++   "seed 72: way:16: its course ends at rim node 46002, not 46001 at its bearing 31803, and no fallback is recorded",
++   "seed 72: way:18: its course ends at node 376, no rim node",
++   "seed 72: way:18: its course ends at rim node 376, not 193 at its bearing 13684, and no fallback is recorded",
++   "seed 72: the final T differs from a full recompute at 27470 nodes",
++   "seed 73: stage 2: T as it stood differs from a full recompute at 16350 nodes",
++   "seed 73: way:11: its course ends at rim node 14004, not 13804 at its bearing 11238, and no fallback is recorded",
++   "seed 73: way:12: its course ends at rim node 17207, not 17006 at its bearing 25574, and no fallback is recorded",
++   "seed 73: stage 3: T as it stood differs from a full recompute at 17874 nodes",
++   "seed 73: way:18: its course ends at rim node 46126, not 46127 at its bearing 1379, and no fallback is recorded",
++   "seed 73: way:21: its course ends at rim node 45203, not 46202 at its bearing 4532, and no fallback is recorded",
++   "seed 73: the final T differs from a full recompute at 14726 nodes",
++   "seed 74: stage 2: T as it stood differs from a full recompute at 15088 nodes",
++   "seed 74: stage 3: T as it stood differs from a full recompute at 15896 nodes",
++   "seed 74: way:13: its course ends at rim node 137, not 141 at its bearing 15730, and no fallback is recorded",
++   "seed 74: way:14: its course ends at rim node 42209, not 42009 at its bearing 5077, and no fallback is recorded",
++   "seed 74: way:15: its course ends at rim node 19808, not 19608 at its bearing 26211, and no fallback is recorded",
++   "seed 74: way:20: its course ends at rim node 46180, not 46175 at its bearing 3473, and no fallback is recorded",
++   "seed 74: way:22: its course ends at rim node 14007, not 14207 at its bearing 24910, and no fallback is recorded",
++   "seed 74: way:23: its course ends at rim node 16, not 15 at its bearing 22027, and no fallback is recorded",
++   "seed 74: the final T differs from a full recompute at 15227 nodes",
++   "seed 75: stage 2: T as it stood differs from a full recompute at 11390 nodes",
++   "seed 75: stage 3: T as it stood differs from a full recompute at 11107 nodes",
++   "seed 75: way:13: its course ends at node 42598, no rim node",
++   "seed 75: way:14: its course ends at rim node 17592, not 17392 at its bearing 25666, and no fallback is recorded",
++   "seed 75: way:15: its course ends at rim node 148, not 149 at its bearing 15385, and no fallback is recorded",
++   "seed 75: way:17: its course ends at node 45960, no rim node",
++   "seed 75: way:17: its course ends at rim node 45960, not 46171 at its bearing 3560, and no fallback is recorded",
++   "seed 75: way:20: its course ends at rim node 24594, not 24394 at its bearing 27315, and no fallback is recorded",
++   "seed 75: way:21: its course ends at rim node 9795, not 9595 at its bearing 24027, and no fallback is recorded",
++   "seed 75: way:23: its course ends at rim node 12595, not 12395 at its bearing 11478, and no fallback is recorded",
++   "seed 75: the final T differs from a full recompute at 10755 nodes",
++   "seed 76: stage 2: T as it stood differs from a full recompute at 27895 nodes",
++   "seed 76: way:19: its course ends at rim node 13604, not 3403 at its bearing 13048, and no fallback is recorded",
++   "seed 76: way:21: its course ends at rim node 46117, not 46118 at its bearing 1076, and no fallback is recorded",
++   "seed 76: way:25: its course ends at rim node 34602, not 40597 at its bearing 30685, and no fallback is recorded",
++   "seed 76: the final T differs from a full recompute at 25939 nodes",
++   "seed 77: stage 2: T as it stood differs from a full recompute at 7195 nodes",
++   "seed 77: way:8: its course ends at node 45952, no rim node",
++   "seed 77: way:8: its course ends at rim node 45952, not 46164 at its bearing 3000, and no fallback is recorded",
++   "seed 77: way:10: its course ends at rim node 36006, not 36206 at its bearing 29929, and no fallback is recorded",
++   "seed 77: way:11: its course ends at node 11598, no rim node",
++   "seed 77: way:11: its course ends at rim node 11598, not 9399 at its bearing 12102, and no fallback is recorded",
++   "seed 77: stage 3: T as it stood differs from a full recompute at 5093 nodes",
++   "seed 77: way:13: its course ends at rim node 30804, not 37803 at its bearing 5790, and no fallback is recorded",
++   "seed 77: way:15: its course ends at node 45819, no rim node",
++   "seed 77: way:15: its course ends at rim node 45819, not 46009 at its bearing 31573, and no fallback is recorded",
++   "seed 77: way:16: its course ends at rim node 600, not 400 at its bearing 13442, and no fallback is recorded",
++   "seed 77: way:19: its course ends at rim node 26804, not 27004 at its bearing 28024, and no fallback is recorded",
++   "seed 77: the final T differs from a full recompute at 4767 nodes",
++   "seed 78: stage 2: T as it stood differs from a full recompute at 24639 nodes",
++   "seed 78: way:19: its course ends at node 11593, no rim node",
++   "seed 78: way:19: its course ends at rim node 11593, not 8596 at its bearing 12242, and no fallback is recorded",
++   "seed 78: way:21: its course ends at rim node 46122, not 46121 at its bearing 1639, and no fallback is recorded",
++   "seed 78: way:24: its course ends at rim node 41189, not 40989 at its bearing 5235, and no fallback is recorded",
++   "seed 78: the final T differs from a full recompute at 19788 nodes",
++   "seed 79: stage 2: T as it stood differs from a full recompute at 31278 nodes",
++   "seed 79: way:18: its course ends at rim node 35205, not 35405 at its bearing 6197, and no fallback is recorded",
++   "seed 79: way:21: its course ends at rim node 39205, not 46007 at its bearing 31622, and no fallback is recorded",
++   "seed 79: the final T differs from a full recompute at 27130 nodes",
++   "seed 80: stage 2: T as it stood differs from a full recompute at 13294 nodes",
++   "seed 80: way:10: its course ends at rim node 31601, not 31801 at its bearing 29068, and no fallback is recorded",
++   "seed 80: stage 3: T as it stood differs from a full recompute at 11980 nodes",
++   "seed 80: way:12: its course ends at node 432, no rim node",
++   "seed 80: way:12: its course ends at rim node 432, not 23 at its bearing 21748, and no fallback is recorded",
++   "seed 80: way:19: its course ends at rim node 11598, not 11999 at its bearing 11620, and no fallback is recorded",
++   "seed 80: the final T differs from a full recompute at 12008 nodes",
++ ]
+
+ ❯ test/growth/s5ab/bar.ts:57:25
+     55|       console.log(text);
+     56|       writeBarRows(process.env.PLAT_S5B_ROWS, rows);
+     57|       expect(bad, text).toEqual([]);
+       |                         ^
+     58|     });
+     59|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/growth/s5ab/bar-5.test.ts > the S5a / S5b bar on CITY seeds 81 – 100 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+AssertionError: §13.2 S5b statistics (descriptive):
+81: 3.516 km/km², gates on primaries 1 of 13
+82: 3.735 km/km², gates on primaries 1 of 14
+83: 3.459 km/km², gates on primaries 1 of 12
+84: 3.383 km/km², gates on primaries 1 of 13
+85: 3.473 km/km², gates on primaries 1 of 8
+86: 3.465 km/km², gates on primaries 1 of 13
+87: 3.684 km/km², gates on primaries 1 of 13
+88: 3.504 km/km², gates on primaries 1 of 13
+89: 3.270 km/km², gates on primaries 1 of 13
+90: 3.217 km/km², gates on primaries 1 of 12
+91: 3.301 km/km², gates on primaries 1 of 12
+92: 3.225 km/km², gates on primaries 1 of 12
+93: 3.266 km/km², gates on primaries 1 of 12
+94: 3.658 km/km², gates on primaries 1 of 13
+95: 3.495 km/km², gates on primaries 1 of 8
+96: 3.618 km/km², gates on primaries 1 of 8
+97: 3.552 km/km², gates on primaries 1 of 8
+98: 3.412 km/km², gates on primaries 1 of 13
+99: 3.524 km/km², gates on primaries 1 of 13
+100: 3.446 km/km², gates on primaries 1 of 13: expected [ …(145) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 81: stage 2: T as it stood differs from a full recompute at 23639 nodes",
++   "seed 81: way:11: its course ends at rim node 21596, not 21396 at its bearing 9431, and no fallback is recorded",
++   "seed 81: stage 3: T as it stood differs from a full recompute at 22949 nodes",
++   "seed 81: way:16: its course ends at rim node 46012, not 46006 at its bearing 31690, and no fallback is recorded",
++   "seed 81: way:21: its course ends at rim node 13196, not 131 at its bearing 16283, and no fallback is recorded",
++   "seed 81: the final T differs from a full recompute at 22834 nodes",
++   "seed 82: stage 2: T as it stood differs from a full recompute at 17742 nodes",
++   "seed 82: way:12: its course ends at rim node 46140, not 46141 at its bearing 2444, and no fallback is recorded",
++   "seed 82: stage 3: T as it stood differs from a full recompute at 16703 nodes",
++   "seed 82: way:18: its course ends at node 45772, no rim node",
++   "seed 82: the final T differs from a full recompute at 15593 nodes",
++   "seed 83: stage 2: T as it stood differs from a full recompute at 20366 nodes",
++   "seed 83: way:11: its course ends at rim node 9800, not 9600 at its bearing 12035, and no fallback is recorded",
++   "seed 83: stage 3: T as it stood differs from a full recompute at 18019 nodes",
++   "seed 83: way:12: its course ends at rim node 37006, not 37206 at its bearing 5883, and no fallback is recorded",
++   "seed 83: way:18: its course ends at rim node 15201, not 15001 at its bearing 10897, and no fallback is recorded",
++   "seed 83: way:20: its course ends at rim node 32806, not 29405 at its bearing 7475, and no fallback is recorded",
++   "seed 83: the final T differs from a full recompute at 22921 nodes",
++   "seed 84: stage 2: T as it stood differs from a full recompute at 17816 nodes",
++   "seed 84: way:10: its course ends at rim node 44008, not 44208 at its bearing 4784, and no fallback is recorded",
++   "seed 84: way:11: its course ends at rim node 46011, not 46010 at its bearing 31489, and no fallback is recorded",
++   "seed 84: stage 3: T as it stood differs from a full recompute at 18916 nodes",
++   "seed 84: the final T differs from a full recompute at 17326 nodes",
++   "seed 85: stage 2: T as it stood differs from a full recompute at 24395 nodes",
++   "seed 85: way:16: its course ends at rim node 12395, not 12195 at its bearing 24524, and no fallback is recorded",
++   "seed 85: way:21: its course ends at rim node 38998, not 46184 at its bearing 3892, and no fallback is recorded",
++   "seed 85: way:22: its course ends at rim node 20196, not 20395 at its bearing 26340, and no fallback is recorded",
++   "seed 85: way:26: its course ends at rim node 14394, not 14194 at its bearing 11117, and no fallback is recorded",
++   "seed 85: the final T differs from a full recompute at 21333 nodes",
++   "seed 86: stage 2: T as it stood differs from a full recompute at 15260 nodes",
++   "seed 86: way:12: its course ends at rim node 6203, not 6003 at its bearing 12648, and no fallback is recorded",
++   "seed 86: stage 3: T as it stood differs from a full recompute at 11938 nodes",
++   "seed 86: way:18: its course ends at rim node 33198, not 39997 at its bearing 5376, and no fallback is recorded",
++   "seed 86: the final T differs from a full recompute at 11423 nodes",
++   "seed 87: stage 2: T as it stood differs from a full recompute at 18220 nodes",
++   "seed 87: way:11: its course ends at rim node 32397, not 32798 at its bearing 6789, and no fallback is recorded",
++   "seed 87: way:12: its course ends at rim node 11397, not 11197 at its bearing 24281, and no fallback is recorded",
++   "seed 87: way:13: its course ends at node 320, no rim node",
++   "seed 87: way:13: its course ends at rim node 320, not 137 at its bearing 15958, and no fallback is recorded",
++   "seed 87: stage 3: T as it stood differs from a full recompute at 18919 nodes",
++   "seed 87: way:18: its course ends at rim node 36998, not 37197 at its bearing 30161, and no fallback is recorded",
++   "seed 87: way:19: its course ends at rim node 17796, not 20394 at its bearing 26366, and no fallback is recorded",
++   "seed 87: the final T differs from a full recompute at 14855 nodes",
++   "seed 88: stage 2: T as it stood differs from a full recompute at 4708 nodes",
++   "seed 88: stage 3: T as it stood differs from a full recompute at 4708 nodes",
++   "seed 88: way:15: its course ends at node 254, no rim node",
++   "seed 88: way:15: its course ends at rim node 254, not 43 at its bearing 20903, and no fallback is recorded",
++   "seed 88: way:16: its course ends at rim node 18806, not 18605 at its bearing 25936, and no fallback is recorded",
++   "seed 88: way:17: its course ends at rim node 46031, not 37811 at its bearing 30253, and no fallback is recorded",
++   "seed 88: way:18: its course ends at rim node 46183, not 38211 at its bearing 5687, and no fallback is recorded",
++   "seed 88: way:20: its course ends at rim node 46147, not 46149 at its bearing 1960, and no fallback is recorded",
++   "seed 88: the final T differs from a full recompute at 4284 nodes",
++   "seed 89: stage 2: T as it stood differs from a full recompute at 10463 nodes",
++   "seed 89: way:10: its course ends at rim node 181, not 185 at its bearing 13976, and no fallback is recorded",
++   "seed 89: way:12: its course ends at rim node 37999, not 37800 at its bearing 5811, and no fallback is recorded",
++   "seed 89: stage 3: T as it stood differs from a full recompute at 15557 nodes",
++   "seed 89: way:16: its course ends at rim node 13400, not 11598 at its bearing 11682, and no fallback is recorded",
++   "seed 89: way:20: its course ends at rim node 46172, not 46173 at its bearing 3544, and no fallback is recorded",
++   "seed 89: way:23: its course ends at rim node 140, not 141 at its bearing 15777, and no fallback is recorded",
++   "seed 89: the final T differs from a full recompute at 15304 nodes",
++   "seed 90: stage 2: T as it stood differs from a full recompute at 4475 nodes",
++   "seed 90: way:8: its course ends at node 45876, no rim node",
++   "seed 90: way:8: its course ends at rim node 45876, not 46061 at its bearing 33709, and no fallback is recorded",
++   "seed 90: stage 3: T as it stood differs from a full recompute at 3338 nodes",
++   "seed 90: way:12: its course ends at rim node 36602, not 46011 at its bearing 31715, and no fallback is recorded",
++   "seed 90: way:14: its course ends at rim node 31403, not 31604 at its bearing 6997, and no fallback is recorded",
++   "seed 90: way:15: its course ends at rim node 7201, not 7002 at its bearing 12519, and no fallback is recorded",
++   "seed 90: way:16: its course ends at rim node 18004, not 17804 at its bearing 25745, and no fallback is recorded",
++   "seed 90: way:19: its course ends at node 45873, no rim node",
++   "seed 90: way:19: its course ends at rim node 45873, not 46058 at its bearing 33575, and no fallback is recorded",
++   "seed 90: way:21: its course ends at rim node 132, not 133 at its bearing 16189, and no fallback is recorded",
++   "seed 90: the final T differs from a full recompute at 3396 nodes",
++   "seed 91: stage 2: T as it stood differs from a full recompute at 25403 nodes",
++   "seed 91: way:8: its course ends at node 245, no rim node",
++   "seed 91: way:8: its course ends at rim node 245, not 38 at its bearing 21160, and no fallback is recorded",
++   "seed 91: way:10: its course ends at rim node 40193, not 41194 at its bearing 30846, and no fallback is recorded",
++   "seed 91: stage 3: T as it stood differs from a full recompute at 19833 nodes",
++   "seed 91: way:16: its course ends at rim node 33396, not 33795 at its bearing 29484, and no fallback is recorded",
++   "seed 91: way:20: its course ends at rim node 46041, not 46040 at its bearing 33188, and no fallback is recorded",
++   "seed 91: the final T differs from a full recompute at 18219 nodes",
++   "seed 92: stage 2: T as it stood differs from a full recompute at 12761 nodes",
++   "seed 92: way:8: its course ends at rim node 24407, not 24207 at its bearing 27331, and no fallback is recorded",
++   "seed 92: way:11: its course ends at rim node 40607, not 40806 at its bearing 30742, and no fallback is recorded",
++   "seed 92: stage 3: T as it stood differs from a full recompute at 10286 nodes",
++   "seed 92: way:13: its course ends at rim node 187, not 188 at its bearing 13855, and no fallback is recorded",
++   "seed 92: way:16: its course ends at rim node 10604, not 3 at its bearing 22379, and no fallback is recorded",
++   "seed 92: way:17: its course ends at rim node 19610, not 19810 at its bearing 26205, and no fallback is recorded",
++   "seed 92: way:19: its course ends at rim node 24006, not 23807 at its bearing 8853, and no fallback is recorded",
++   "seed 92: way:21: its course ends at rim node 37006, not 37206 at its bearing 5880, and no fallback is recorded",
++   "seed 92: the final T differs from a full recompute at 9837 nodes",
++   "seed 93: stage 2: T as it stood differs from a full recompute at 23198 nodes",
++   "seed 93: way:10: its course ends at rim node 26003, not 26203 at its bearing 27799, and no fallback is recorded",
++   "seed 93: way:11: its course ends at rim node 40198, not 40398 at its bearing 5373, and no fallback is recorded",
++   "seed 93: stage 3: T as it stood differs from a full recompute at 23018 nodes",
++   "seed 93: way:14: its course ends at rim node 10203, not 10003 at its bearing 11952, and no fallback is recorded",
++   "seed 93: way:15: its course ends at rim node 35400, not 35600 at its bearing 29832, and no fallback is recorded",
++   "seed 93: way:17: its course ends at rim node 46104, not 46105 at its bearing 536, and no fallback is recorded",
++   "seed 93: way:20: its course ends at node 5604, no rim node",
++   "seed 93: way:20: its course ends at rim node 5604, not 3602 at its bearing 22999, and no fallback is recorded",
++   "seed 93: the final T differs from a full recompute at 22908 nodes",
++   "seed 94: stage 2: T as it stood differs from a full recompute at 21486 nodes",
++   "seed 94: stage 3: T as it stood differs from a full recompute at 19841 nodes",
++   "seed 94: way:19: its course ends at node 45652, no rim node",
++   "seed 94: way:19: its course ends at rim node 45652, not 46081 at its bearing 34487, and no fallback is recorded",
++   "seed 94: way:20: its course ends at rim node 16601, not 16401 at its bearing 10640, and no fallback is recorded",
++   "seed 94: the final T differs from a full recompute at 19405 nodes",
++   "seed 95: stage 2: T as it stood differs from a full recompute at 8274 nodes",
++   "seed 95: way:22: its course ends at rim node 42600, not 42800 at its bearing 4967, and no fallback is recorded",
++   "seed 95: the final T differs from a full recompute at 7525 nodes",
++   "seed 96: stage 2: T as it stood differs from a full recompute at 5250 nodes",
++   "seed 96: the final T differs from a full recompute at 4874 nodes",
++   "seed 97: stage 2: T as it stood differs from a full recompute at 18961 nodes",
++   "seed 97: way:19: its course ends at rim node 31194, not 22792 at its bearing 9123, and no fallback is recorded",
++   "seed 97: way:20: its course ends at rim node 131, not 133 at its bearing 16133, and no fallback is recorded",
++   "seed 97: way:21: its course ends at rim node 1397, not 1197 at its bearing 22662, and no fallback is recorded",
++   "seed 97: way:23: its course ends at rim node 7594, not 7194 at its bearing 12455, and no fallback is recorded",
++   "seed 97: way:25: its course ends at rim node 30795, not 37192 at its bearing 30114, and no fallback is recorded",
++   "seed 97: the final T differs from a full recompute at 18039 nodes",
++   "seed 98: stage 2: T as it stood differs from a full recompute at 20620 nodes",
++   "seed 98: way:10: its course ends at node 566, no rim node",
++   "seed 98: way:10: its course ends at rim node 566, not 184 at its bearing 13993, and no fallback is recorded",
++   "seed 98: stage 3: T as it stood differs from a full recompute at 20653 nodes",
++   "seed 98: way:14: its course ends at rim node 799, not 199 at its bearing 13507, and no fallback is recorded",
++   "seed 98: way:15: its course ends at rim node 45806, not 46206 at its bearing 4520, and no fallback is recorded",
++   "seed 98: way:20: its course ends at rim node 16392, not 23798 at its bearing 8807, and no fallback is recorded",
++   "seed 98: way:21: its course ends at node 45836, no rim node",
++   "seed 98: way:21: its course ends at rim node 45836, not 46023 at its bearing 32010, and no fallback is recorded",
++   "seed 98: the final T differs from a full recompute at 19103 nodes",
++   "seed 99: stage 2: T as it stood differs from a full recompute at 30044 nodes",
++   "seed 99: way:12: its course ends at node 45802, no rim node",
++   "seed 99: way:12: its course ends at rim node 45802, not 45990 at its bearing 31496, and no fallback is recorded",
++   "seed 99: stage 3: T as it stood differs from a full recompute at 26643 nodes",
++   "seed 99: way:13: its course ends at rim node 43987, not 44387 at its bearing 4762, and no fallback is recorded",
++   "seed 99: way:14: its course ends at rim node 13787, not 13587 at its bearing 11240, and no fallback is recorded",
++   "seed 99: way:19: its course ends at rim node 46157, not 46147 at its bearing 3000, and no fallback is recorded",
++   "seed 99: way:21: its course ends at rim node 4396, not 4796 at its bearing 12833, and no fallback is recorded",
++   "seed 99: way:22: its course ends at rim node 38191, not 37991 at its bearing 30300, and no fallback is recorded",
++   "seed 99: the final T differs from a full recompute at 25824 nodes",
++   "seed 100: stage 2: T as it stood differs from a full recompute at 20965 nodes",
++   "seed 100: way:11: its course ends at rim node 2000, not 1801 at its bearing 13267, and no fallback is recorded",
++   "seed 100: stage 3: T as it stood differs from a full recompute at 19843 nodes",
++   "seed 100: way:17: its course ends at rim node 38603, not 35802 at its bearing 29885, and no fallback is recorded",
++   "seed 100: way:19: its course ends at node 338, no rim node",
++   "seed 100: way:19: its course ends at rim node 338, not 146 at its bearing 15530, and no fallback is recorded",
++   "seed 100: the final T differs from a full recompute at 19154 nodes",
++ ]
+
+ ❯ test/growth/s5ab/bar.ts:57:25
+     55|       console.log(text);
+     56|       writeBarRows(process.env.PLAT_S5B_ROWS, rows);
+     57|       expect(bad, text).toEqual([]);
+       |                         ^
+     58|     });
+     59|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  5 failed | 1 passed (6)
+      Tests  5 failed | 8 passed (13)
+   Start at  01:01:02
+   Duration  1401.19s (tests 99%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s16/near10/chunk-009.json

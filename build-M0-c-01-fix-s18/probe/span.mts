@@ -1,0 +1,8 @@
+import { L, Sup } from './made.mts'; const { P, EVEN, smallSite } = Sup; const REACH = 15_000;
+const bk = (l: any, ch: any, i: number, d: number): number => { let v = i; do v = l.adjacency[6 * v + d]; while (v !== -1 && l.water[v] === 1); return v !== -1 && l.interior[v] === 1 && ch[v] === 1 ? v : -1; };
+const between = (l: any, ch: any, i: number): boolean => [0, 1, 2].some((d) => { const [p, q] = [bk(l, ch, i, d), bk(l, ch, i, d + 3)]; return p !== -1 && q !== -1 && Math.hypot(l.points[p].x - l.points[q].x, l.points[p].y - l.points[q].y) <= 2 * REACH; });
+const half = (l: any, ch: any, i: number): boolean => { let a = 0; let m = 0; l.points.forEach((p: any, j: number) => { const w = REACH ** 2 - (p.x - l.points[i].x) ** 2 - (p.y - l.points[i].y) ** 2; if (w <= 0 || l.interior[j] !== 1 || l.water[j] === 1) return; a += w; if (ch[j] === 1) m += w; }); return a > 0 && 2 * m >= a; };
+for (const [w, xs] of [[10_000, [14_000, 18_000, 22_000, 26_000]], [20_000, [8_000, 14_000, 18_000]]] as const) for (const x0 of xs) for (const seed of [3, 4, 5]) {
+  const s = L.s3Slice(smallSite(seed, { frameAreaHa: 900, walledHa: 100, rings: { walls: 1 }, tables: EVEN, water: { faces: [[P(x0, -200_000), P(x0 + w, -200_000), P(x0 + w, 200_000), P(x0, 200_000)]], decks: [{ id: 'bridge:0', a: P(x0, 0), b: P(x0 + w, 0) }] } }), { requestedN: 3 });
+  const l = s.field.lattice; const plain = L.levelSet(s.field, s.threshold.t).selected; const wet = l.points.map((_: any, i: number) => i).filter((i: number) => l.water[i] === 1 && plain[i] === 1); const sp = wet.filter((i: number) => between(l, plain, i)); const want = sp.filter((i: number) => half(l, plain, i)); console.log(w, x0, seed, s.report.river.rivers[0].role, wet.length, sp.length, want.length);
+}

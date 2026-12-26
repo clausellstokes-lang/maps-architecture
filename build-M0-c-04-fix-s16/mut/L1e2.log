@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2119493948 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2119493948 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shared-line.test.ts (13 tests | 1 failed) 1428ms
+   ❯ the joined line (8)
+     × either way round, and wherever the ring begins, the same line 98ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-line.test.ts > the joined line > either way round, and wherever the ring begins, the same line
+AssertionError: expected [ { …(4) } ] to deeply equal [ { …(4) } ]
+
+- Expected
++ Received
+
+@@ -8,10 +8,10 @@
+      "to": {
+        "x": 30642,
+        "y": 25712,
+      },
+      "wedgesCdeg": [
+-       9639,
+-       9639,
++       9638,
++       9640,
+      ],
+    },
+  ]
+
+ ❯ test/growth/s5ab/shared-line.test.ts:149:122
+    147|     const want = join(MADE).stretches;
+    148|     expect(join([...MADE].reverse(), {}, [...OLDER].reverse()).stretch…
+    149|     expect(join([...MADE.slice(150), ...MADE.slice(0, 150)], {}, [...O…
+       |                                                                                                                          ^
+    150|   });
+    151|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (13)
+   Start at  00:43:46
+   Duration  7.06s (transform 68%, tests 21%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.62s · 68% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

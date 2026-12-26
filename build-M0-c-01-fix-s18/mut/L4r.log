@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/bank.test.ts (35 tests | 1 failed) 93504ms
+   ❯ the gates by the river and the bridge's (LINE 4) (10)
+     × river CITY 151: a deck whose dry node on the far bank lies round a corner of the shore is no bridge for the gate, for S4 would give the road up as wet 4847ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > river CITY 151: a deck whose dry node on the far bank lies round a corner of the shore is no bridge for the gate, for S4 would give the road up as wet
+AssertionError: expected [ 'gate:0/out' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "gate:0/out",
++ ]
+
+ ❯ test/siting/bank.test.ts:555:33
+    553|     expect(bugs).toEqual([]);
+    554|     expect(slice?.report.river?.rivers[0].role).toBe('wide');
+    555|     expect(s4?.report.unserved).toEqual([]);
+       |                                 ^
+    556|     expect(s4?.routes).toHaveLength(2 * (slice?.gates.length ?? 0));
+    557|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 32 passed (35)
+   Start at  21:54:41
+   Duration  98.26s (tests 95%, transform 4%, import 1%)
+

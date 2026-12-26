@@ -1,0 +1,56 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/siting/span-water.test.ts (9 tests | 1 failed) 3628ms
+   ❯ an unwalled stage takes the water between its own banks and no other (C-0602) (9)
+     × a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 282ms
+ ❯ |layout| test/siting/wide.test.ts (12 tests | 2 failed) 164725ms
+   ❯ a course at 30 degrees to an axis is straight (C-0604) (3)
+     × the deck rule's re-solve keeps the six directions: no middle node in its course 314ms
+   ❯ the lattice the roads lie on (C-0604) (6)
+     × a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small 1600ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/span-water.test.ts > an unwalled stage takes the water between its own banks and no other (C-0602) > a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside
+AssertionError: expected 230 to be greater than 230
+ ❯ test/siting/span-water.test.ts:74:49
+     72|       expect(wetNodes(L, set.selected)).toEqual(want);
+     73|       expect(wet.length).toBeGreaterThan(spanned.length);
+     74|       if (width > 6_000) expect(spanned.length).toBeGreaterThan(want.l…
+       |                                                 ^
+     75|       expect(wetIn(L, set.selected)).toBeGreaterThan(20);
+     76|       expect(wetIn(L, set.selected)).toBeLessThan(wetIn(L, plain.selec…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > a course at 30 degrees to an axis is straight (C-0604) > the deck rule's re-solve keeps the six directions: no middle node in its course
+AssertionError: expected 5 to be greater than 5
+ ❯ test/siting/wide.test.ts:151:46
+    149|     const off = resolveOffDecks(L, pick, new Uint8Array(L.points.lengt…
+    150|     expect(off.routes[0].middles).toEqual([]);
+    151|     expect(s.solvedRoutes[0].middles.length).toBeGreaterThan(5);
+       |                                              ^
+    152|   });
+    153| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > the lattice the roads lie on (C-0604) > a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small
+AssertionError: expected 1 to be less than or equal to 0.69
+ ❯ test/siting/wide.test.ts:265:20
+    263|       });
+    264|       // Only a triangle keeps one that may move: a few in a hundred a…
+    265|       expect(stay).toBeLessThanOrEqual(0.03 * may.size);
+       |                    ^
+    266|       // The line was read before: the slice's own is the level set of…
+    267|       const set = levelSet(solvedField(s), s.threshold.t, { keepClear:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  3 failed | 80 passed (83)
+   Start at  20:56:02
+   Duration  205.34s (tests 98%, transform 2%)
+

@@ -1,0 +1,1 @@
+[{"fix": "river", "seed": 1}, {"fix": "river", "seed": 5}, {"fix": "relief", "seed": 1}, {"fix": "relief", "seed": 5}, {"fix": "river", "seed": 20, "centre": [60, 300], "widthM": 45}, {"fix": "river", "seed": 3, "area": 400, "walled": 30}]

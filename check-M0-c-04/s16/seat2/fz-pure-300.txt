@@ -1,0 +1,15 @@
+{
+ "line with 1 stretch(es)": 167,
+ "same seats from another beginning": 173,
+ "why: no clear side between the two walls at an end of the stretch about (…)": 86,
+ "why: the line runs near the older wall nowhere long enough": 17,
+ "line with 2 stretch(es)": 28,
+ "why: the seats of a stretch stand too near each other": 1,
+ "seats within 30 m from another beginning": 21,
+ "line with 3 stretch(es)": 1,
+ "ANOTHER COUNT FROM ANOTHER BEGINNING": 1,
+ "SEATS MOVED MORE THAN 30 m": 1
+}
+1069239783: begins at 212/58: 1 stretches for 2
+3932891205: begins at 192/47: a seat moved 33 m
+2 faults in 300 cases

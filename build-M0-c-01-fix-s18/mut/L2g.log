@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 10000ms
+   ❯ a narrower river bounds a stage that would take no real piece beyond it (LINE 2) (4)
+     × or where all of it lies within 100 m of the river, however long it is 577ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a narrower river bounds a stage that would take no real piece beyond it (LINE 2) > or where all of it lies within 100 m of the river, however long it is
+AssertionError: expected [ 'crossed', 'wide' ] to deeply equal [ 'piece', 'wide' ]
+
+- Expected
++ Received
+
+  [
+-   "piece",
++   "crossed",
+    "wide",
+  ]
+
+ ❯ test/siting/bank.test.ts:169:47
+    167|     // 220 ha; the river 400 m east, and behind 80 m of land a lake no…
+    168|     const { report, bank } = banksOf(made({ w: 2_000, limit: 40, x: 40…
+    169|     expect(report?.rivers.map((r) => r.role)).toEqual(['piece', 'wide'…
+       |                                               ^
+    170|     expect(report?.rivers[0].ha).toBeGreaterThan(8);
+    171|     expect(report?.rivers[0].depthM).toBeLessThan(100);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (31)
+   Start at  21:28:01
+   Duration  14.78s (tests 69%, transform 27%, import 4%)
+
+  Transform  |layout| transforming modules took 3.96s · 27% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

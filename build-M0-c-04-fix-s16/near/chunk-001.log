@@ -1,0 +1,585 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s16/snap6/plat
+
+ ❯ |layout| test/growth/s5ab/later-bank.test.ts (23 tests | 5 failed) 206935ms
+   ❯ a later walled stage grows on the same bank (LINE 1) (6)
+     ✓ a river of 60 m, town between the two walls: both edges on one bank, the second 30 m from it, the walls 150 m apart along the river 7641ms
+     ✓ the field is T's twin on the stage's own view: the same road set and 1/a, the quay its own, the held nodes open; T itself stays over every deck 6459ms
+     ✓ no town between: the first wall slid towards the bank, and the second edge passes between it and the water, metres clear of both 4085ms
+     ✓ river CITY 91 in M0's own place, its plaza too near the river for town between: both walls stand (the second edge came to 1.9 m of the first wall, and the trace was refused) 14490ms
+     ✓ stage 1 begins on the field its own level set was read from 2416ms
+     × the later wall's course keeps 15 m off the river and off the wall before it 150 m, or 23 m where no town is to stand between; by no river nothing is asked 9774ms
+   ✓ a later walled stage's gates by the river (LINE 2) (3)
+     ✓ the made town: seven gates for eight, one on the river's side and that one the bridge's; every road laid there ends on its own bank's frame 1ms
+     ✓ no candidate of any pick ends on the quay, on five seeds 26615ms
+     ✓ the water is read on the stage's own contour: a first wall that stands off the river, a second that comes to it 10928ms
+   ✓ the quay is no land of the last stage (LINE 3) (6)
+     ✓ the made town: no node of the stage between the wall and the river, town at the far end of the bridge, the land exact, what the wall holds still land 130ms
+     ✓ a town with one wall: its last stage, the second, keeps off that wall's quay the same way 2324ms
+     ✓ a pocket between the wall and a suburb beyond the river, with the quay and the water in it, is not filled; one of plain ground is 89ms
+     ✓ a bridge of 310 m gives the far bank no land, and the stage names its road and its length; one of 290 m does 10630ms
+     ✓ beyond a long bridge the far bank is land where another standing bridge of 300 m or less leads there, but not where one no road takes does 9952ms
+     ✓ S5d's top-up grows on the stage's own lattice: no quay by it either 7865ms
+   ❯ no river bounds the later walls: every stage as recorded on the tree before the round (8)
+     × flat CITY 1 15337ms
+     ✓ flat CITY 2 3888ms
+     × flat CITY 3 17353ms
+     × river CITY 1 20474ms
+     ✓ river CITY 2 5109ms
+     × river CITY 3 21238ms
+     ✓ river CITY 4 5616ms
+     ✓ river CITY 5 4518ms
+ ❯ |layout| test/growth/s5ab/later-course.test.ts (14 tests | 5 failed) 197050ms
+   ❯ a later wall is laid by its course (§4.4 S5a *Trace*) (8)
+     ✓ on the small flat site: a gate for each crossing of the edge, on the line and on its road; two batches, the plan and the wall 3452ms
+     ✓ over a river: the water crossings handed on are the course's, a water gate at each 6759ms
+     × relief-60 at the test size, seed 17: one road crosses the laid wall once more off its gate, counted and no gate 4008ms
+     × relief-3000 at CITY, seed 12: the road that crosses it once more has no gate on this wall 39324ms
+     ✓ relief-60 at the test size, seed 36: a road that crosses the line as handed on, and the wall as the insertion laid it nowhere 3240ms
+     ✓ relief-60 at the test size, seed 37: a road that ends along the wall passes it nowhere 4280ms
+     × relief-3000 at CITY, seed 1: a road runs 2.8 m along the wall into its gate, and is not counted 29992ms
+     × relief-3000 at CITY, seed 29: a road the insertion laid along the wall for 11 m passes it nowhere 35152ms
+   ❯ where the course is not taken the stage is traced on its edge (6)
+     ✓ the course's own reason: every gate within the snap of its road's crossing of the edge, no laid line handed on 3698ms
+     ✓ the strips of the laid line refused: nothing of it stays, the arena digest for digest the one with the course switched off 9075ms
+     ✓ the trace of the laid line refused: nothing of it stays, the arena digest for digest the one with the course switched off 6803ms
+     ✓ a road that does not cross the line at its own gate: by name, no laid line tried 2964ms
+     × two gates of one road that find the same crossing, relief-3000 at CITY, seed 11: a gate each, on the edge 31121ms
+     ✓ the plain trace's second try is a batch of its own, made only where the insertion moved the first past the band (C-0567) 17179ms
+ ✓ |layout| test/growth/s5ab/guards.test.ts (15 tests) 20ms
+ ❯ |layout| test/growth/s5ab/held.test.ts (8 tests | 3 failed) 95562ms
+   ❯ the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) (8)
+     × relief-60 default at the test size, seed 12: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone crosses that wall) 4917ms
+     × the small river frame, seed 9: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone crosses that wall) 449ms
+     ✓ relief-60 default at CITY, seed 156: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone comes nearer to it) 14912ms
+     × RIVER at the test size, seed 2: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone comes nearer to it) 2723ms
+     ✓ relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 20971ms
+     ✓ relief-60 default seed 84 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 20335ms
+     ✓ relief-60 default seed 156 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 15958ms
+     ✓ relief-60 default seed 162 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 15296ms
+ ❯ |layout| test/growth/s5ab/held-unit.test.ts (2 tests | 1 failed) 2953ms
+   ❯ what the held enclosure takes (N-49, N-60; C-0475 (2)) (2)
+     × every dry node inside the standing wall or its clearance that T reaches, and no dry node it does not 1759ms
+     ✓ the water along which the wall runs: the next edge holds the wall in the river, not its dry bank alone 1192ms
+ ❯ |layout| test/growth/s5ab/held-coarse.test.ts (16 tests | 1 failed) 369530ms
+   ❯ towns whose second wall was refused for its edge commit S5 (C-0475 (2); N-92) (16)
+     ✓ relief-60 coarse seed 88: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 18678ms
+     ✓ relief-60 coarse seed 178: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 19244ms
+     ✓ relief-60 coarse seed 188: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 14308ms
+     ✓ relief-60 coarse seed 196: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 36897ms
+     × relief-60 coarse seed 197: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 41010ms
+     ✓ relief-60 coarse seed 1: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 24954ms
+     ✓ relief-60 coarse seed 239: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 18708ms
+     ✓ relief-60 default seed 1: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 25218ms
+     ✓ relief-60 default seed 11: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 14535ms
+     ✓ relief-60 default seed 12: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 17330ms
+     ✓ relief-60 default seed 15: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 27526ms
+     ✓ relief-60 default seed 23: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 15350ms
+     ✓ relief-60 default seed 42: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 18634ms
+     ✓ relief-60 default seed 44: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 34306ms
+     ✓ relief-60 default seed 47: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 17733ms
+     ✓ river default seed 239: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 25084ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/held-coarse.test.ts > towns whose second wall was refused for its edge commit S5 (C-0475 (2); N-92) > relief-60 coarse seed 197: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course
+TypeError: .toMatch() expects to receive a string, but got object
+ ❯ test/growth/s5ab/held-coarse.test.ts:33:68
+     31|       expect(roundBreaks(d.growth)).toEqual([]);
+     32|       const course = d.growth.stages[1].trace?.traced.report.course;
+     33|       if (config === 'coarse' && seed === 197) expect(course?.why).toM…
+       |                                                                    ^
+     34|       else expect(course).toMatchObject({ laid: true, why: null });
+     35|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/held-unit.test.ts > what the held enclosure takes (N-49, N-60; C-0475 (2)) > every dry node inside the standing wall or its clearance that T reaches, and no dry node it does not
+AssertionError: expected [ { x: 26078, y: -19312 }, …(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "x": 26078,
++     "y": -19312,
++   },
++   {
++     "x": 26470,
++     "y": -18204,
++   },
++ ]
+
+ ❯ test/growth/s5ab/held-unit.test.ts:64:61
+     62|       expect(b.field.T[u], String(u)).toBe(held ? 0 : T[u]);
+     63|     }
+     64|     expect(ring.filter((p) => !insideOf(b.set.outline, p))).toEqual([]…
+       |                                                             ^
+     65|   });
+     66|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > relief-60 default at the test size, seed 12: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone crosses that wall)
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > the small river frame, seed 9: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone crosses that wall)
+AssertionError: expected 0 to be greater than 0
+ ❯ test/growth/s5ab/held.test.ts:85:56
+     83|       expect(defectOf(b.set.outline, [line])).toBeNull();
+     84|       const without = against(line, over(by === 'wet' ? heldSet(state,…
+     85|       if (alone === 'crosses') expect(without.outside).toBeGreaterThan…
+       |                                                        ^
+     86|       else expect(now.near - without.near).toBeGreaterThan(800);
+     87|       // The land is exact as before: the enclosure's land is stage 1'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > RIVER at the test size, seed 2: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone comes nearer to it)
+AssertionError: expected undefined to be 15000 // Object.is equality
+
+- Expected:
+15000
+
++ Received:
+undefined
+
+ ❯ test/growth/s5ab/held.test.ts:78:30
+     76|       const b = m.value.boundary;
+     77|       // The boundary is rounded, over the held set as stated here: th…
+     78|       expect(b.roundReachCm).toBe(REACH_CM);
+       |                              ^
+     79|       expect(differing(b.held ?? new Uint8Array(0), heldSet(state, fie…
+     80|       const now = against(line, b.set.outline);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > a later walled stage grows on the same bank (LINE 1) > the later wall's course keeps 15 m off the river and off the wall before it 150 m, or 23 m where no town is to stand between; by no river nothing is asked
+AssertionError: expected [] to deeply equal [ [ { …(2) }, …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     {
+-       "cm": 1500,
+-       "ring": [
+-         {
+-           "x": 26000,
+-           "y": -152000,
+-         },
+-         {
+-           "x": 32000,
+-           "y": -152000,
+-         },
+-         {
+-           "x": 32000,
+-           "y": 152000,
+-         },
+-         {
+-           "x": 26000,
+-           "y": 152000,
+-         },
+-       ],
+-     },
+-     {
+-       "cm": 2300,
+-       "ring": [
+-         {
+-           "x": -27019,
+-           "y": -59317,
+-         },
+-         {
+-           "x": -20072,
+-           "y": -60126,
+-         },
+-         {
+-           "x": -13107,
+-           "y": -60283,
+-         },
+-         {
+-           "x": -6116,
+-           "y": -59774,
+-         },
+-         {
+-           "x": 1318,
+-           "y": -58093,
+-         },
+-         {
+-           "x": 8679,
+-           "y": -56429,
+-         },
+-         {
+-           "x": 14548,
+-           "y": -53743,
+-         },
+-         {
+-           "x": 19727,
+-           "y": -49633,
+-         },
+-         {
+-           "x": 21858,
+-           "y": -46134,
+-         },
+-         {
+-           "x": 23266,
+-           "y": -39668,
+-         },
+-         {
+-           "x": 23504,
+-           "y": -33200,
+-         },
+-         {
+-           "x": 23343,
+-           "y": -26731,
+-         },
+-         {
+-           "x": 23148,
+-           "y": -20262,
+-         },
+-         {
+-           "x": 23029,
+-           "y": -13794,
+-         },
+-         {
+-           "x": 22979,
+-           "y": -7325,
+-         },
+-         {
+-           "x": 22973,
+-           "y": -3475,
+-         },
+-         {
+-           "x": 22967,
+-           "y": 375,
+-         },
+-         {
+-           "x": 22961,
+-           "y": 4225,
+-         },
+-         {
+-           "x": 22955,
+-           "y": 8075,
+-         },
+-         {
+-           "x": 22956,
+-           "y": 14654,
+-         },
+-         {
+-           "x": 22987,
+-           "y": 21233,
+-         },
+-         {
+-           "x": 23100,
+-           "y": 27812,
+-         },
+-         {
+-           "x": 23360,
+-           "y": 34390,
+-         },
+-         {
+-           "x": 23753,
+-           "y": 40969,
+-         },
+-         {
+-           "x": 24002,
+-           "y": 47548,
+-         },
+-         {
+-           "x": 23273,
+-           "y": 54127,
+-         },
+-         {
+-           "x": 20559,
+-           "y": 59098,
+-         },
+-         {
+-           "x": 16688,
+-           "y": 61824,
+-         },
+-         {
+-           "x": 10230,
+-           "y": 62847,
+-         },
+-         {
+-           "x": 2946,
+-           "y": 60708,
+-         },
+-         {
+-           "x": -4391,
+-           "y": 58553,
+-         },
+-         {
+-           "x": -10392,
+-           "y": 55023,
+-         },
+-         {
+-           "x": -15920,
+-           "y": 50794,
+-         },
+-         {
+-           "x": -21259,
+-           "y": 46342,
+-         },
+-         {
+-           "x": -26612,
+-           "y": 41919,
+-         },
+-         {
+-           "x": -32040,
+-           "y": 37577,
+-         },
+-         {
+-           "x": -37526,
+-           "y": 33315,
+-         },
+-         {
+-           "x": -43139,
+-           "y": 29214,
+-         },
+-         {
+-           "x": -48968,
+-           "y": 25482,
+-         },
+-         {
+-           "x": -55054,
+-           "y": 22280,
+-         },
+-         {
+-           "x": -61337,
+-           "y": 19303,
+-         },
+-         {
+-           "x": -67403,
+-           "y": 15778,
+-         },
+-         {
+-           "x": -72144,
+-           "y": 10645,
+-         },
+-         {
+-           "x": -74002,
+-           "y": 4514,
+-         },
+-         {
+-           "x": -72821,
+-           "y": -1911,
+-         },
+-         {
+-           "x": -72114,
+-           "y": -5761,
+-         },
+-         {
+-           "x": -71407,
+-           "y": -9610,
+-         },
+-         {
+-           "x": -68283,
+-           "y": -15872,
+-         },
+-         {
+-           "x": -64770,
+-           "y": -21851,
+-         },
+-         {
+-           "x": -61397,
+-           "y": -27946,
+-         },
+-         {
+-           "x": -58166,
+-           "y": -34144,
+-         },
+-         {
+-           "x": -54719,
+-           "y": -40219,
+-         },
+-         {
+-           "x": -50667,
+-           "y": -45818,
+-         },
+-         {
+-           "x": -45755,
+-           "y": -50720,
+-         },
+-         {
+-           "x": -40049,
+-           "y": -54694,
+-         },
+-         {
+-           "x": -33734,
+-           "y": -57567,
+-         },
+-       ],
+-     },
+-   ],
+- ]
++ []
+
+ ❯ test/growth/s5ab/later-bank.test.ts:185:41
+    183|     const g = town();
+    184|     stage(g, 2);
+    185|     expect(asked.map((c) => c.apart)).toEqual([[{ ring: bankOfTown(g).…
+       |                                         ^
+    186|     asked.splice(0);
+    187|     const dry = town({ limit: 100 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > no river bounds the later walls: every stage as recorded on the tree before the round > flat CITY 1
+AssertionError: expected [ '626138cf016affdb', …(1) ] to deeply equal [ 'f6c707af89d54fef', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "f6c707af89d54fef",
+-   "e673fe915e52bec1",
++   "626138cf016affdb",
++   "704eccbb16ee1865",
+  ]
+
+ ❯ test/growth/s5ab/later-bank.test.ts:392:19
+    390|         return digestOfStage(s);
+    391|       });
+    392|       expect(got).toEqual(digests);
+       |                   ^
+    393|     });
+    394|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > no river bounds the later walls: every stage as recorded on the tree before the round > flat CITY 3
+AssertionError: expected [ '4fe53bb74a26a26a', …(1) ] to deeply equal [ '1972a9c6282ef2cf', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "1972a9c6282ef2cf",
+-   "a50192d323968d8a",
++   "4fe53bb74a26a26a",
++   "17631b482853aa23",
+  ]
+
+ ❯ test/growth/s5ab/later-bank.test.ts:392:19
+    390|         return digestOfStage(s);
+    391|       });
+    392|       expect(got).toEqual(digests);
+       |                   ^
+    393|     });
+    394|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > no river bounds the later walls: every stage as recorded on the tree before the round > river CITY 1
+AssertionError: expected [ 'ba25db8135f7fe73', …(1) ] to deeply equal [ 'c7eb3a913950815b', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "c7eb3a913950815b",
+-   "75cdea0fae274a15",
++   "ba25db8135f7fe73",
++   "08fbc34845b37d64",
+  ]
+
+ ❯ test/growth/s5ab/later-bank.test.ts:392:19
+    390|         return digestOfStage(s);
+    391|       });
+    392|       expect(got).toEqual(digests);
+       |                   ^
+    393|     });
+    394|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > no river bounds the later walls: every stage as recorded on the tree before the round > river CITY 3
+AssertionError: expected [ 'dd22f26d8bfc81f9', …(1) ] to deeply equal [ 'd0b5ec5f53c30af1', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "d0b5ec5f53c30af1",
+-   "e224f6fe049887d7",
++   "dd22f26d8bfc81f9",
++   "f21bc145d3b723fc",
+  ]
+
+ ❯ test/growth/s5ab/later-bank.test.ts:392:19
+    390|         return digestOfStage(s);
+    391|       });
+    392|       expect(got).toEqual(digests);
+       |                   ^
+    393|     });
+    394|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-course.test.ts > a later wall is laid by its course (§4.4 S5a *Trace*) > relief-60 at the test size, seed 17: one road crosses the laid wall once more off its gate, counted and no gate
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/growth/s5ab/later-course.test.ts:159:77
+    157|       expect(mainRoadsStep(state, 2, mainRoadStream(state.slice)).ok).…
+    158|       onItsCourse(state, asked(state), state.nextGateOrdinal);
+    159|       expect(state.stages[1].trace?.traced.report.course?.furtherCross…
+       |                                                                             ^
+    160|     });
+    161|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-course.test.ts > a later wall is laid by its course (§4.4 S5a *Trace*) > relief-3000 at CITY, seed 12: the road that crosses it once more has no gate on this wall
+ FAIL  |layout| test/growth/s5ab/later-course.test.ts > a later wall is laid by its course (§4.4 S5a *Trace*) > relief-3000 at CITY, seed 1: a road runs 2.8 m along the wall into its gate, and is not counted
+ FAIL  |layout| test/growth/s5ab/later-course.test.ts > a later wall is laid by its course (§4.4 S5a *Trace*) > relief-3000 at CITY, seed 29: a road the insertion laid along the wall for 11 m passes it nowhere
+TypeError: Cannot read properties of undefined (reading 'held')
+ ❯ onItsCourse test/growth/s5ab/later-course.test.ts:101:81
+     99|   if (tr === null) throw new Error('later-course.test: no trace');
+    100|   const course = seen.courses[0];
+    101|   expect(tr.traced.report.course).toEqual({ laid: true, why: null, hel…
+       |                                                                                 ^
+    102|   const plat = state.kernel.plat(GROUND);
+    103|   const ways = roleEdges(plat, 'way');
+ ❯ test/growth/s5ab/later-course.test.ts:158:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-course.test.ts > where the course is not taken the stage is traced on its edge > two gates of one road that find the same crossing, relief-3000 at CITY, seed 11: a gate each, on the edge
+AssertionError: expected { laid: true, why: null, …(2) } to match object { laid: false, …(1) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "laid": false,
+-   "why": "two gates find the same crossing of their street with the line",
++   "laid": true,
++   "why": null,
+  }
+
+ ❯ test/growth/s5ab/later-course.test.ts:220:44
+    218|     const xs = asked(state);
+    219|     const st = traced(state);
+    220|     expect(st.trace?.traced.report.course).toMatchObject({ laid: false…
+       |                                            ^
+    221|     expect(new Set(xs.map((x) => x.way)).size).toBeLessThan(xs.length);
+    222|     const places = st.gates.filter((g) => g.kind === 'main').map((g) =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+
+ Test Files  5 failed | 1 passed (6)
+      Tests  15 failed | 63 passed (78)
+   Start at  01:26:23
+   Duration  879.83s (tests 99%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s16/near/chunk-001.json

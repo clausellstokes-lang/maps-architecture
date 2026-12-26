@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -992441210 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-992441210 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/bank.test.ts (30 tests | 2 failed) 72953ms
+   ❯ the gates by the river and the bridge's (LINE 4) (8)
+     × no land pick within 100 m of the river's line where another place is left; in a town all of whose edge lies so near they are made there 431ms
+     × river CITY 25 at 60 m and 20 at 45 m with their centres near the bank: one gate on the quay, the bridge's, and S4 lays the road over it 4708ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > no land pick within 100 m of the river's line where another place is left; in a town all of whose edge lies so near they are made there
+AssertionError: expected 11264 to be less than 10000
+ ❯ test/siting/bank.test.ts:439:32
+    437|     const tiny = s3Slice(made({ ha: 1, x: 8_000 }), { requestedN: 3 });
+    438|     const rooms = pickCandidates(tiny.pickSet).map((v) => (tiny.pickSe…
+    439|     expect(Math.max(...rooms)).toBeLessThan(10_000);
+       |                                ^
+    440|     expect(pickCandidates(tiny.pickSet, 10_000)).toEqual(pickCandidate…
+    441|     expect(tiny.picks.length).toBeGreaterThan(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > river CITY 25 at 60 m and 20 at 45 m with their centres near the bank: one gate on the quay, the bridge's, and S4 lays the road over it
+AssertionError: expected 9332.054971976966 to be greater than 10000
+ ❯ test/siting/bank.test.ts:493:119
+    491|       landAndBridge(s);
+    492|       const front = s.levelSet.contour.filter((_, i) => (s.levelSet.fi…
+    493|       for (const g of s.gates.slice(1)) expect(Math.min(...front.map((…
+       |                                                                                                                       ^
+    494|       expect(s4?.report.unserved).toEqual([]);
+    495|       expect(s4?.bridges.find((b) => b.id === bridge)?.state).toBe('bu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 28 passed (30)
+   Start at  20:35:52
+   Duration  76.24s (tests 96%, transform 3%, import 1%)
+

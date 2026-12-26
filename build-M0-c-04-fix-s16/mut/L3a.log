@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1912747866 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1912747866 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shared-towns.test.ts (14 tests | 1 failed | 13 skipped) 7008ms
+   ❯ one gate serves both walls where they are one (LINE 3) (1)
+     × the bridge's gate is among the gates of both, the older wall's by name; the later wall lays six of its own for the seven it owes, no two within 60 m 6965ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-towns.test.ts > one gate serves both walls where they are one (LINE 3) > the bridge's gate is among the gates of both, the older wall's by name; the later wall lays six of its own for the seven it owes, no two within 60 m
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/growth/s5ab/shared-towns.test.ts:232:18
+    230|     const both = one.filter((q) => two.includes(q));
+    231|     expect(one.map((q) => q.id)).toEqual(g.stages[0].gates.map((q) => …
+    232|     expect(both).toHaveLength(1);
+       |                  ^
+    233|     expect(both[0].enceinte).toBe('enceinte:1');
+    234|     const over = g.ways.find((w) => w.bridge !== undefined)?.id;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 skipped (14)
+   Start at  00:59:57
+   Duration  11.25s (tests 63%, transform 31%, import 6%)
+
+  Transform  |layout| transforming modules took 3.41s · 31% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

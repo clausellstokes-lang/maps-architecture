@@ -1,0 +1,149 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s16/mirror
+
+ ❯ |layout| test/enceinte/strips.test.ts (17 tests | 2 failed) 11967ms
+   ✓ the strips (C-0033) (7)
+     ✓ seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1015ms
+     ✓ seed 3: the strips end at each gate's corridor — none enters it, each reaches it 17ms
+     ✓ seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 882ms
+     ✓ seed 5: the strips end at each gate's corridor — none enters it, each reaches it 41ms
+     ✓ the setback lines are L1 chains carrying the structural setback role on the enceinte; a strip cannot be merged away 7ms
+     ✓ reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line 637ms
+     ✓ a sealed town (N = 0): each strip is one ring face, the setback lines closed 544ms
+   ✓ the strips at the map border and from the arena alone (3)
+     ✓ a capped boundary near the border (EP-20's too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate's corridor 225ms
+     ✓ a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border) 494ms
+     ✓ layStrips reads its stops from the arena when none are given: each main gate's way along the trace's normal 549ms
+   ✓ the stops given merge with the arena's (Q27) (1)
+     ✓ a gate the given stops leave out is stopped all the same, its way read from the arena at the given stops' half-width; a given stop keeps its own path 564ms
+   ✓ the wall is a barrier (§4.6): kerb(F) beside the wall stops at the strip (2)
+     ✓ the town face's kerb meets no strip and keeps the inner setback distance from the wall outside the gates' corridors 56ms
+     ✓ a synthetic L1 lane planned through the strip is refused by the barrier; one inside the town is admitted 30ms
+   ❯ steep towns: one corridor a road (Q244, Q280; C-0567) (3)
+     ✓ seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round) 2718ms
+     × seed 1: no line loose, 3 inner and 4 outer strips round three gates (742 m loose in 7 runs before round S8, 1 inner and 5 outer strips) 1829ms
+     × seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report 2310ms
+   ✓ a pocket outside the wall (C-0650) (1)
+     ✓ wider than twice the strip it has a setback line of its own, on the outer side: the strip ends there and the pocket's middle is nobody's 42ms
+ ✓ |layout| test/enceinte/trace.test.ts (18 tests) 9736ms
+   ✓ §4.2 S3 (9)'s test on the CITY flat fixture (2)
+     ✓ seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 2321ms
+     ✓ seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 1980ms
+   ✓ §4.2 S3 (9)'s band held on every side, measured from the arena (C-0232; check B-1) (2)
+     ✓ a trace that cannot keep the band is refused E_INVARIANT `band`, nothing committed: a round boundary of 600 m radius across a river 600 m wide, whose chord runs 80 m inside it (a crossing's chord stands for nothing) 324ms
+   ✓ the committed trace (§4.4 S5a (3): a mandatory L1 chain carrying wall, gate vertices carrying their gate) (3)
+     ✓ inserts one closed mandatory chain carrying only wall on the enceinte, at L1 781ms
+     ✓ every wall edge is an L1 edge carrying wall on the enceinte (no wall_gate without a water gate); the chain is one closed run 692ms
+   ✓ the line of a stage no course lies on: smooth and simplify on the flat fixture (§4.4 S5a (3)) (2)
+     ✓ the CITY fixture stands on its course and nothing else ran; its edge alone gives 3 pinned smoothing passes, no rung, and no free vertex below 20 m or 100° 750ms
+     ✓ reads the smoothing passes and the simplify's minimum segment from walls.json (a changed cell changes the trace) 383ms
+   ✓ the registered strategy and its staged branches (§4.12; §4b) (4)
+     ✓ commits the trace and its strips in S5a's one batch (§4.1's S5 row, k = 1; C-0650) after S3's 716ms
+   ✓ determinism (1)
+     ✓ the same slice committed twice on fresh arenas gives the same arena, edge for edge 1054ms
+ ❯ |layout| test/enceinte/water.test.ts (17 tests | 1 failed) 8454ms
+   ❯ the water gate on a synthetic river (C-0087) (7)
+     ✓ seed 1: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged 3455ms
+     ✓ seed 1: the trace crosses the water only at its water gates, each once, the wall's edge between the banks lying across the water 8ms
+     ✓ seed 1: the strips end at the banks — no strip face lies in the water 6ms
+     ✓ seed 5: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged 4325ms
+     × seed 5: the trace crosses the water only at its water gates, each once, the wall's edge between the banks lying across the water 12ms
+     ✓ seed 5: the strips end at the banks — no strip face lies in the water 12ms
+     ✓ waterGates(trace, water, k) reads the water through the façade: one gate per crossing, in trace order 2ms
+   ✓ crossings and grazes (C-0226 (7)) (3)
+     ✓ a boundary crossing the river bank to bank makes one crossing per passage, its bank points on the two banks, the chord across 1ms
+     ✓ a boundary dipping into the water and back to the same bank is a graze: no gate, the trace follows the shore 1ms
+     ✓ a main gate standing in the water keeps the boundary's own course between the banks (no chord across it) 0ms
+   ✓ the chord in the water, tested exactly (N-10): no ring side crossed, the islands among them (3)
+     ✓ a land spit 5 cm wide across the chord between two of its nine-tenths samples: the chord is not taken 2ms
+     ✓ an island under the chord, above the course: the chord crosses the hole's ring and is not taken; the same river without the island takes it 1ms
+     ✓ waterRings reads a water face's holes (its islands) through the façade 10ms
+   ✓ a crossing whose chord would leave the water (C-0226 (7); §2.2 rule 7) (2)
+     ✓ crossWater: the oblique crossing takes no chord and keeps the boundary's own course between its banks; the square crossing takes the chord 1ms
+     ✓ through the strategy: the oblique crossing is routed along its banks to a clear chord and commits, each water gate one wall_gate edge (C-0324; was refused E_INVARIANT `water` under C-0300) 608ms
+   ✓ the generated lifecycle stamp is @plat/model's one builder (Q87, c-02's copy; m-01 S1's L30) (2)
+     ✓ generated(epoch) deep-equals generatedLifecycle(epoch) at epoch 0 and a later epoch, a fresh object per call 1ms
+     ✓ an unlawful epoch is refused as the builder refuses it (the same RangeError) 1ms
+ ✓ |layout| test/enceinte/ways.test.ts (9 tests) 488ms
+ ✓ |layout| test/enceinte/simplify.test.ts (8 tests) 3649ms
+   ✓ the trace's simplify and its refusals (5)
+     ✓ removes the spike's tip (interior angle 90° < 100°) when nothing refuses it 465ms
+     ✓ a removal that would make the trace touch itself is refused: with a notch reaching up under the spike, the tip stands and the trace stays simple 1093ms
+     ✓ a removal that would enter a reservation (the core) is refused 407ms
+     ✓ a removal that would cross the water is refused 396ms
+     ✓ a pinned vertex is never removed: a gate on the spike's tip 463ms
+   ✓ the simplify held within the band (C-0226 (4), C-0232 (1)) (1)
+     ✓ a side of its input that leaves the band is not the simplify's to repair: it returns null (the line then refused), never a result with that side 819ms
+ ✓ |layout| test/enceinte/siteseeds.test.ts (3 tests) 353ms
+   ✓ PLAT_SITE_SEEDS (N-72; C-0567) (3)
+     ✓ no test file of the folder but support.ts holds the process environment 349ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) > seed 1: no line loose, 3 inner and 4 outer strips round three gates (742 m loose in 7 runs before round S8, 1 inner and 5 outer strips)
+AssertionError: expected { inner: 3, outer: 2 } to deeply equal { inner: 3, outer: 4 }
+
+- Expected
++ Received
+
+  {
+    "inner": 3,
+-   "outer": 4,
++   "outer": 2,
+  }
+
+ ❯ test/enceinte/strips.test.ts:423:26
+    421|     const { strips, warnings } = throughS3(1);
+    422|     expect(strips.loose).toEqual([]);
+    423|     expect(strips.faces).toEqual({ inner: 3, outer: 4 });
+       |                          ^
+    424|     expect(warnings).not.toHaveProperty('W_SETBACK_LOOSE');
+    425|   }, 300_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) > seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/enceinte/strips.test.ts:429:26
+    427|   it('seed 3: a tip where the line meets a road at a sharp angle is in…
+    428|     const { strips, warnings } = throughS3(3);
+    429|     expect(strips.loose).toHaveLength(1);
+       |                          ^
+    430|     expect(strips.loose[0].lengthCm).toBeLessThan(100);
+    431|     expect(warnings).not.toHaveProperty('W_SETBACK_LOOSE');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/enceinte/water.test.ts > the water gate on a synthetic river (C-0087) > seed 5: the trace crosses the water only at its water gates, each once, the wall's edge between the banks lying across the water
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/enceinte/water.test.ts:92:23
+     90|       for (const e of across) {
+     91|         const gates = e.rows.filter((r) => r.role === 'wall_gate');
+     92|         expect(gates).toHaveLength(1);
+       |                       ^
+     93|       }
+     94|       for (const g of c.commit.waterGates) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  3 failed | 69 passed (72)
+   Start at  05:35:54
+   Duration  42.28s (tests 83%, transform 9%, import 7%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s16/near10/chunk-008.json

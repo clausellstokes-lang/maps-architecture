@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (62 tests | 1 failed | 58 skipped) 4677ms
+   ❯ a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) (4)
+     × an edge that stands nearer than asked: the wall keeps what the edge keeps, less half a metre, and a course is given 1199ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) > an edge that stands nearer than asked: the wall keeps what the edge keeps, less half a metre, and a course is given
+AssertionError: expected 0 to be greater than 495.5962836277764
+ ❯ test/enceinte/course.test.ts:564:113
+    562|     expect(own).toBeGreaterThan(300);
+    563|     expect(between(laid(input(edge, GATES, { height: rises })).line, b…
+    564|     expect(between(laid(input(edge, GATES, { height: rises, apart: [{ …
+       |                                                                                                                 ^
+    565|   });
+    566|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 58 skipped (62)
+   Start at  21:50:56
+   Duration  11.90s (transform 53%, tests 40%, import 6%)
+
+  Transform  |layout| transforming modules took 6.20s · 53% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

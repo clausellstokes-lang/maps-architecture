@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 7097ms
+   ❯ which rivers bound a town (LINE 2) (8)
+     × one the last wall does not come to bounds nothing: the town as with no limit at all, its road over that river too 669ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > which rivers bound a town (LINE 2) > one the last wall does not come to bounds nothing: the town as with no limit at all, its road over that river too
+AssertionError: expected 'df28e8a16461ae48' to be '4bafd30a43ba03de' // Object.is equality
+
+Expected: "4bafd30a43ba03de"
+Received: "df28e8a16461ae48"
+
+ ❯ test/siting/bank.test.ts:125:27
+    123|     const far = s3Slice(made({ x: 90_000 }));
+    124|     expect([far.bank, far.bankLater, far.report.river?.rivers[0].role]…
+    125|     expect(digestOf(far)).toBe(digestOf(s3Slice(unbounded(made({ x: 90…
+       |                           ^
+    126|     expect(far.routes.some((r) => r.nodes.some((v) => far.lattice.poin…
+    127|     // With another in reach that one alone bounds, and the far one ke…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (31)
+   Start at  21:28:57
+   Duration  11.90s (tests 60%, transform 34%, import 5%)
+
+  Transform  |layout| transforming modules took 3.96s · 34% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

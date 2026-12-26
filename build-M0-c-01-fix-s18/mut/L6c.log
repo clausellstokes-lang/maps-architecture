@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (62 tests | 1 failed | 58 skipped) 4350ms
+   ❯ a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) (4)
+     × an edge 30 m behind a waving bank: 15 m at the least, on level ground and on ground that rises 10 m to the bank; without it 3 m and none 4325ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) > an edge 30 m behind a waving bank: 15 m at the least, on level ground and on ground that rises 10 m to the bank; without it 3 m and none
+AssertionError: expected 658.3501469166029 to be greater than 1490
+ ❯ test/enceinte/course.test.ts:553:37
+    551|       expect(between(laid(input(edge, GATES, { height })).line, bank))…
+    552|       const c = laid(input(edge, GATES, { height, apart: [{ ring: bank…
+    553|       expect(between(c.line, bank)).toBeGreaterThan(1_490);
+       |                                     ^
+    554|       for (const g of c.gates) expect(c.line.some((p) => same(p, g))).…
+    555|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 58 skipped (62)
+   Start at  21:51:09
+   Duration  10.72s (transform 52%, tests 41%, import 7%)
+
+  Transform  |layout| transforming modules took 5.43s · 52% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

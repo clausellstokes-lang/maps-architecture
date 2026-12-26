@@ -1,0 +1,1320 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s16/snap6/plat
+
+ ❯ |layout| test/enceinte/laid.test.ts (32 tests | 2 failed) 44540ms
+   ✓ traceBase takes a laid line as it is (7)
+     ✓ point for point, sides of 8 m and corners among them; the report says that nothing else ran 274ms
+     ✓ refused: a line that touches itself, one through the core, one that leaves the core outside 19ms
+     ✓ refused: a gate whose two sides meet at less than 100 degrees; at 101 it stands, and the angle is the gate's alone 108ms
+     ✓ refused: a side past 40 m of the edge — measured from the edge handed over, never from the line 259ms
+     ✓ a side 0.8 m long at 39.95 m from the edge keeps the band: where the bound clears nothing the side is measured 121ms
+     ✓ refused: a side over water that is no crossing handed over; with its crossing the same line has its water gate 154ms
+     ✓ refused: a gate that is no point of the line (read back once the batch has committed: the caller's batch undoes it) 51ms
+   ❯ stage 1 on its course (`traceWithStrips`) (10)
+     ✓ flat 1: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street 4136ms
+     ✓ flat 1: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told 7633ms
+     × river 13: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street 6155ms
+     ✓ river 13: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told 13768ms
+     ✓ trace and strips are one batch, each form of the line a batch of its own; the slice given is not written 3561ms
+     ✓ a course whose gate its street does not cross, or whose gate stands off its route, is not taken 1504ms
+     ✓ a street that crosses the line off every gate is counted, once a place, and is no ground to fall back 727ms
+     ✓ the insertion's refusal of the laid line is the reason, its code and its text 932ms
+     ✓ its numbers are walls.json's, its clearance the outer strip's width 1897ms
+     ✓ on a cone the line leaves the edge for the ground above it and keeps the band, every gate on it 1085ms
+   ❯ the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) (12)
+     × seed 1: no vertex of the wall nearer to it than the outer strip's width 266ms
+     ✓ seed 2: no vertex of the wall nearer to it than the outer strip's width 231ms
+     ✓ seed 3: no vertex of the wall nearer to it than the outer strip's width 132ms
+     ✓ seed 4: no vertex of the wall nearer to it than the outer strip's width 236ms
+     ✓ seed 5: no vertex of the wall nearer to it than the outer strip's width 168ms
+     ✓ seed 6: no vertex of the wall nearer to it than the outer strip's width 134ms
+     ✓ seed 7: no vertex of the wall nearer to it than the outer strip's width 105ms
+     ✓ seed 8: no vertex of the wall nearer to it than the outer strip's width 146ms
+     ✓ seed 9: no vertex of the wall nearer to it than the outer strip's width 175ms
+     ✓ seed 10: no vertex of the wall nearer to it than the outer strip's width 228ms
+     ✓ seed 11: no vertex of the wall nearer to it than the outer strip's width 186ms
+     ✓ seed 3675333415: no vertex of the wall nearer to it than the outer strip's width 140ms
+   ✓ the parts (3)
+     ✓ partsOfBatch: a part's refusal, passed on, undoes every part; a declared batch inside is refused; reads and writes are the kernel's 5ms
+     ✓ streetCrossings: the passages from one side to the other, a corner met counted once, a touch not at all 1ms
+     ✓ streetAbout: 150 m each way at the least where the street is so long, the whole of it where it is not 0ms
+ ✓ |layout| test/enceinte/trace.test.ts (18 tests) 10713ms
+   ✓ §4.2 S3 (9)'s test on the CITY flat fixture (2)
+     ✓ seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 2907ms
+     ✓ seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 2121ms
+   ✓ §4.2 S3 (9)'s band held on every side, measured from the arena (C-0232; check B-1) (2)
+     ✓ a trace that cannot keep the band is refused E_INVARIANT `band`, nothing committed: a round boundary of 600 m radius across a river 600 m wide, whose chord runs 80 m inside it (a crossing's chord stands for nothing) 303ms
+   ✓ the committed trace (§4.4 S5a (3): a mandatory L1 chain carrying wall, gate vertices carrying their gate) (3)
+     ✓ inserts one closed mandatory chain carrying only wall on the enceinte, at L1 764ms
+     ✓ every wall edge is an L1 edge carrying wall on the enceinte (no wall_gate without a water gate); the chain is one closed run 594ms
+   ✓ the line of a stage no course lies on: smooth and simplify on the flat fixture (§4.4 S5a (3)) (2)
+     ✓ the CITY fixture stands on its course and nothing else ran; its edge alone gives 3 pinned smoothing passes, no rung, and no free vertex below 20 m or 100° 834ms
+     ✓ reads the smoothing passes and the simplify's minimum segment from walls.json (a changed cell changes the trace) 452ms
+   ✓ the registered strategy and its staged branches (§4.12; §4b) (4)
+     ✓ commits the trace and its strips in S5a's one batch (§4.1's S5 row, k = 1; C-0650) after S3's 856ms
+   ✓ determinism (1)
+     ✓ the same slice committed twice on fresh arenas gives the same arena, edge for edge 1054ms
+ ❯ |layout| test/growth/s5ab/boundary.test.ts (18 tests | 1 failed) 3986ms
+   ❯ stageBoundary (9)
+     × stage 1 is S3's contour: its threshold, its selection, its contour 1209ms
+     ✓ stage k ≥ 2: {T ≤ t_k} ∪ enclosure(k − 1) holds stages 1 … k's land within one cell and the enclosure 1121ms
+     ✓ a walled stage's boundary is rounded over the enclosure it is handed, and withPins lays the same set again 686ms
+     ✓ an unwalled stage's boundary takes water by the reach it is asked with, and carries it to withPins; a dry town's is the same 512ms
+     ✓ the union keeps the stages nested where T stands higher than t_k inside the previous enclosure (a moat's case) 31ms
+     ✓ the union field: T held at 0 on the enclosure, unchanged elsewhere; null is T itself 155ms
+     ✓ a stage on a frame its land cannot fill is capped (the shortfall reported); one that adds no land folds 213ms
+     ✓ refuses a stage out of range and a stage k ≥ 2 without its enclosure 0ms
+     ✓ withPins keeps the selection and puts each pin (a contour vertex) in the outline 49ms
+   ✓ boundaryCrossings (2)
+     ✓ counts each crossing once, in way order then along the way, with its side, half-edge and bearing 1ms
+     ✓ a way through an outline vertex counts once; a way that only touches it counts 0ms
+   ✓ crossingsThrough: c counts a crossing, not a graze (§4.4 S5b; N-9, C-0452 (9)) (2)
+     ✓ a way tangent to the outline at a vertex of its own, or touching a corner from outside, is no crossing 1ms
+     ✓ every crossing is kept: through a side, through an outline vertex, at a way vertex on a side, at a run's end 1ms
+   ✓ insertOnOutline (1)
+     ✓ puts each point in on its side, in order along it, without doubling a vertex 0ms
+   ✓ squareGates (4)
+     ✓ a way square to the side: the vertices within the reach replaced by the two points on its normal 1ms
+     ✓ an oblique way: the wall crosses it square, the points along its normal in the outline's direction 0ms
+     ✓ stops at another gate and keeps the outline where squaring would make it touch itself 0ms
+     ✓ keeps the outline where a squaring would make it touch itself as the trace reads a touch, though it stays simple (C-0475 (1)) 1ms
+ ❯ |layout| test/growth/s5ab/growth.test.ts (13 tests | 5 failed) 90981ms
+   ❯ S5a / S5b on the CITY fixture (7)
+     × every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T) 18965ms
+     × the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled 11399ms
+     ✓ the S5b roads: ways after S4's, a T junction on a standing way, an end at the frame, rows in the arena 4585ms
+     ✓ T is one field: stage 2 reads S3's field itself, stage 3 the field S5b re-settled, never a new one 13295ms
+     × pins the junction each S5b road leaves on seed 2 10807ms
+     ✓ each S5b road's op carries its way's lineage key (§6.3) 3652ms
+     ✓ is deterministic: the same seed grows the same stages, roads, gates and walls 7487ms
+   ✓ the steps and the Stage declarations (3)
+     ✓ s5bStage(k) then s5aStage(k) are runS5ab's steps: declared, S5, the town root's growth.mainroad stream 4425ms
+     ✓ a wall across every course: every destination unserved invalid, its faults named, no road committed 3380ms
+     ✓ a stage capped with nothing to add folds into the last stage with land, its quota with it 4598ms
+   ❯ S5a / S5b on the frames whose stages take the other branches (3)
+     × N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 2852ms
+     × a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, seed 3) 3718ms
+     ✓ a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (a made case) 1810ms
+ ✓ |layout| test/enceinte/joined.test.ts (3 tests) 9277ms
+   ✓ a wall laid on an older wall's line (3)
+     ✓ the older wall's water gates serve it: laid whole, no water gate of its own, both walls' rows on each gate's edge 5695ms
+     ✓ without the older line it is refused as today, before anything is written 3515ms
+ ✓ |layout| test/growth/s5ab/foot.test.ts (4 tests) 372975ms
+   ✓ a walled stage: off the line its own wall will stand on (2)
+     ✓ the frame open only back along the wall: no point of the road beyond 80 m from its gate within 45 m of the edge, inside or out 4946ms
+     ✓ where the land outside is a neck of 45 m beside the edge the road goes through it all the same, and near its gate the foot is no bar 3382ms
+   ✓ a stage without a wall: off the last wall (1)
+     ✓ its ring shut, each road leaves a standing road outside and stays 45 m clear of the wall to the frame, from 260 m off it and round to its far side among them 9794ms
+   ✓ the river family (1)
+     ✓ river CITY 1 to 20: at most half of the metres at a wall's foot, and no more roads missing 354850ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > stage 1 on its course (`traceWithStrips`) > river 13: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street
+AssertionError: expected 4 to be greater than 4
+ ❯ test/enceinte/laid.test.ts:181:36
+    179|       const key = (q: LatticePoint): string => `${String(q.x)},${Strin…
+    180|       const edges = edgesOf(t.plat).filter((e) => e.rows.some((r) => r…
+    181|       expect(t.slice.gates.length).toBeGreaterThan(4);
+       |                                    ^
+    182|       t.slice.gates.forEach((g, i) => {
+    183|         expect(t.slice.gateSites[i].at).toEqual(g.at);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) > seed 1: no vertex of the wall nearer to it than the outer strip's width
+AssertionError: expected { laid: false, …(3) } to match object { laid: true }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "laid": true,
++   "laid": false,
+  }
+
+ ❯ test/enceinte/laid.test.ts:332:45
+    330|     it(`seed ${String(seed)}: no vertex of the wall nearer to it than …
+    331|       const t = derived(EP20, seed, 'S3');
+    332|       expect(t.commit.traced.report.course).toMatchObject({ laid: true…
+       |                                             ^
+    333|       const frame = t.slice.site.frameRing;
+    334|       for (const q of closedChain(t.plat, WALL)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/boundary.test.ts > stageBoundary > stage 1 is S3's contour: its threshold, its selection, its contour
+AssertionError: expected [ { x: -43708, y: -54030 }, …(349) ] to deeply equal [ { x: -43708, y: -54030 }, …(349) ]
+
+- Expected
++ Received
+
+@@ -2,36 +2,36 @@
+    {
+      "x": -43708,
+      "y": -54030,
+    },
+    {
+-     "x": -43442,
+-     "y": -54047,
++     "x": -43453,
++     "y": -54024,
+    },
+    {
+-     "x": -42449,
+-     "y": -54128,
++     "x": -42675,
++     "y": -54053,
+    },
+    {
+-     "x": -41261,
+-     "y": -54237,
++     "x": -41293,
++     "y": -54177,
+    },
+    {
+-     "x": -40923,
+-     "y": -54253,
++     "x": -40896,
++     "y": -54196,
+    },
+    {
+-     "x": -39886,
+-     "y": -54282,
++     "x": -39710,
++     "y": -54238,
+    },
+    {
+-     "x": -38910,
+-     "y": -54313,
++     "x": -38899,
++     "y": -54277,
+    },
+    {
+-     "x": -38650,
+-     "y": -54317,
++     "x": -38669,
++     "y": -54282,
+    },
+    {
+      "x": -36540,
+      "y": -54359,
+    },
+@@ -102,43 +102,43 @@
+    {
+      "x": -15528,
+      "y": -55363,
+    },
+    {
+-     "x": -14365,
+-     "y": -55405,
++     "x": -14367,
++     "y": -55410,
+    },
+    {
+-     "x": -12945,
+-     "y": -55453,
++     "x": -12941,
++     "y": -55461,
+    },
+    {
+-     "x": -12284,
+-     "y": -55462,
++     "x": -12294,
++     "y": -55472,
+    },
+    {
+-     "x": -10556,
+-     "y": -55450,
++     "x": -10546,
++     "y": -55469,
+    },
+    {
+-     "x": -9827,
+-     "y": -55395,
++     "x": -9843,
++     "y": -55415,
+    },
+    {
+-     "x": -8115,
+-     "y": -55252,
++     "x": -8109,
++     "y": -55267,
+    },
+    {
+-     "x": -6606,
+-     "y": -55010,
++     "x": -6615,
++     "y": -55025,
+    },
+    {
+-     "x": -5908,
+-     "y": -54876,
++     "x": -5902,
++     "y": -54886,
+    },
+    {
+-     "x": -4170,
++     "x": -4140,
+      "y": -54410,
+    },
+    {
+      "x": -3867,
+      "y": -54157,
+@@ -150,144 +150,144 @@
+    {
+      "x": -1540,
+      "y": -53453,
+    },
+    {
+-     "x": -1094,
+-     "y": -53268,
++     "x": -1093,
++     "y": -53267,
+    },
+    {
+      "x": 252,
+-     "y": -52714,
++     "y": -52713,
+    },
+    {
+-     "x": 2264,
+-     "y": -51692,
++     "x": 2256,
++     "y": -51693,
+    },
+    {
+      "x": 2485,
+      "y": -51478,
+    },
+    {
+-     "x": 2719,
+-     "y": -51446,
++     "x": 2723,
++     "y": -51440,
+    },
+    {
+-     "x": 3939,
+-     "y": -50710,
++     "x": 3937,
++     "y": -50706,
+    },
+    {
+-     "x": 5355,
+-     "y": -49794,
++     "x": 5344,
++     "y": -49796,
+    },
+    {
+-     "x": 6081,
+-     "y": -49325,
++     "x": 6078,
++     "y": -49321,
+    },
+    {
+-     "x": 6845,
+-     "y": -48821,
++     "x": 6852,
++     "y": -48809,
+    },
+    {
+-     "x": 8089,
+-     "y": -48011,
++     "x": 8085,
++     "y": -48002,
+    },
+    {
+-     "x": 9146,
++     "x": 9132,
+      "y": -47308,
+    },
+    {
+-     "x": 9545,
+-     "y": -47044,
++     "x": 9540,
++     "y": -47037,
+    },
+    {
+-     "x": 10150,
+-     "y": -46669,
++     "x": 10159,
++     "y": -46653,
+    },
+    {
+-     "x": 11497,
+-     "y": -45839,
++     "x": 11491,
++     "y": -45827,
+    },
+    {
+-     "x": 12784,
++     "x": 12763,
+      "y": -45073,
+    },
+    {
+-     "x": 13482,
+-     "y": -44665,
++     "x": 13473,
++     "y": -44653,
+    },
+    {
+-     "x": 14500,
+-     "y": -44115,
++     "x": 14521,
++     "y": -44089,
+    },
+    {
+-     "x": 15620,
+-     "y": -43512,
++     "x": 15614,
++     "y": -43501,
+    },
+    {
+-     "x": 16358,
+-     "y": -43085,
++     "x": 16329,
++     "y": -43083,
+    },
+    {
+-     "x": 17031,
+-     "y": -42690,
++     "x": 17026,
++     "y": -42675,
+    },
+    {
+-     "x": 17828,
+-     "y": -42283,
++     "x": 17848,
++     "y": -42258,
+    },
+    {
+-     "x": 18802,
+-     "y": -41776,
++     "x": 18793,
++     "y": -41767,
+    },
+    {
+-     "x": 20085,
+-     "y": -41050,
++     "x": 20049,
++     "y": -41058,
+    },
+    {
+-     "x": 20742,
+-     "y": -40682,
++     "x": 20737,
++     "y": -40674,
+    },
+    {
+-     "x": 21191,
+-     "y": -40432,
++     "x": 21203,
++     "y": -40415,
+    },
+    {
+-     "x": 22505,
+-     "y": -39727,
++     "x": 22501,
++     "y": -39722,
+    },
+    {
+-     "x": 24050,
+-     "y": -38821,
++     "x": 24038,
++     "y": -38824,
+    },
+    {
+-     "x": 25051,
+-     "y": -38239,
++     "x": 25049,
++     "y": -38237,
+    },
+    {
+-     "x": 25507,
+-     "y": -37953,
++     "x": 25508,
++     "y": -37950,
+    },
+    {
+      "x": 26215,
+      "y": -37529,
+    },
+    {
+      "x": 26947,
+      "y": -36999,
+    },
+    {
+-     "x": 28065,
+-     "y": -36156,
++     "x": 28066,
++     "y": -36157,
+    },
+    {
+-     "x": 29412,
++     "x": 29413,
+      "y": -34802,
+    },
+    {
+-     "x": 29859,
+-     "y": -34329,
++     "x": 29860,
++     "y": -34330,
+    },
+    {
+      "x": 31030,
+      "y": -32414,
+    },
+@@ -362,63 +362,63 @@
+    {
+      "x": 41598,
+      "y": -17434,
+    },
+    {
+-     "x": 42261,
+-     "y": -16874,
++     "x": 42264,
++     "y": -16877,
+    },
+    {
+-     "x": 43530,
+-     "y": -16025,
++     "x": 43506,
++     "y": -16068,
+    },
+    {
+-     "x": 43878,
+-     "y": -15788,
++     "x": 43894,
++     "y": -15810,
+    },
+    {
+-     "x": 44161,
++     "x": 44218,
+      "y": -15625,
+    },
+    {
+-     "x": 45921,
+-     "y": -14585,
++     "x": 45930,
++     "y": -14609,
+    },
+    {
+-     "x": 47574,
+-     "y": -13618,
++     "x": 47551,
++     "y": -13655,
+    },
+    {
+      "x": 47904,
+      "y": -13508,
+    },
+    {
+-     "x": 48166,
+-     "y": -13257,
++     "x": 48206,
++     "y": -13253,
+    },
+    {
+-     "x": 49642,
+-     "y": -12304,
++     "x": 49650,
++     "y": -12317,
+    },
+    {
+-     "x": 50949,
+-     "y": -11408,
++     "x": 50940,
++     "y": -11428,
+    },
+    {
+-     "x": 51472,
+-     "y": -11048,
++     "x": 51476,
++     "y": -11058,
+    },
+    {
+-     "x": 51979,
++     "x": 51992,
+      "y": -10653,
+    },
+    {
+-     "x": 53141,
+-     "y": -9722,
++     "x": 53144,
++     "y": -9726,
+    },
+    {
+-     "x": 54575,
++     "x": 54574,
+      "y": -8417,
+    },
+    {
+      "x": 54734,
+      "y": -8215,
+@@ -430,99 +430,99 @@
+    {
+      "x": 56106,
+      "y": -6442,
+    },
+    {
+-     "x": 56500,
+-     "y": -6111,
++     "x": 56513,
++     "y": -6078,
+    },
+    {
+-     "x": 57475,
+-     "y": -4649,
++     "x": 57469,
++     "y": -4637,
+    },
+    {
+-     "x": 57687,
+-     "y": -4291,
++     "x": 57673,
++     "y": -4288,
+    },
+    {
+-     "x": 58361,
+-     "y": -2856,
++     "x": 58294,
++     "y": -2937,
+    },
+    {
+      "x": 58367,
+      "y": -2460,
+    },
+    {
+      "x": 58472,
+      "y": -2271,
+    },
+    {
+-     "x": 59216,
+-     "y": -43,
++     "x": 59183,
++     "y": -42,
+    },
+    {
+-     "x": 59329,
+-     "y": 675,
++     "x": 59301,
++     "y": 710,
+    },
+    {
+-     "x": 59501,
+-     "y": 1868,
++     "x": 59467,
++     "y": 1865,
+    },
+    {
+-     "x": 59533,
+-     "y": 3299,
++     "x": 59495,
++     "y": 3248,
+    },
+    {
+-     "x": 59577,
+-     "y": 4356,
++     "x": 59541,
++     "y": 4359,
+    },
+    {
+-     "x": 59446,
+-     "y": 5734,
++     "x": 59400,
++     "y": 5816,
+    },
+    {
+-     "x": 59358,
+-     "y": 6722,
++     "x": 59324,
++     "y": 6731,
+    },
+    {
+-     "x": 59239,
+-     "y": 7453,
++     "x": 59218,
++     "y": 7423,
+    },
+    {
+-     "x": 59072,
++     "x": 59057,
+      "y": 8465,
+    },
+    {
+-     "x": 58612,
+-     "y": 10495,
++     "x": 58604,
++     "y": 10482,
+    },
+    {
+-     "x": 58492,
+-     "y": 11015,
++     "x": 58489,
++     "y": 11014,
+    },
+    {
+-     "x": 58219,
+-     "y": 12005,
++     "x": 58212,
++     "y": 12014,
+    },
+    {
+-     "x": 58031,
++     "x": 58027,
+      "y": 12682,
+    },
+    {
+-     "x": 57884,
+-     "y": 13264,
++     "x": 57882,
++     "y": 13257,
+    },
+    {
+-     "x": 57402,
++     "x": 57407,
+      "y": 15291,
+    },
+    {
+-     "x": 57137,
+-     "y": 16739,
++     "x": 57148,
++     "y": 16752,
+    },
+    {
+-     "x": 56978,
++     "x": 56988,
+      "y": 17464,
+    },
+    {
+      "x": 56773,
+      "y": 19031,
+@@ -562,40 +562,40 @@
+    {
+      "x": 56704,
+      "y": 28207,
+    },
+    {
+-     "x": 56839,
+-     "y": 29340,
++     "x": 56819,
++     "y": 29314,
+    },
+    {
+-     "x": 56959,
+-     "y": 30270,
++     "x": 56929,
++     "y": 30274,
+    },
+    {
+-     "x": 57084,
+-     "y": 30998,
++     "x": 57061,
++     "y": 31045,
+    },
+    {
+-     "x": 57384,
+-     "y": 32711,
++     "x": 57348,
++     "y": 32708,
+    },
+    {
+-     "x": 57742,
+-     "y": 34325,
++     "x": 57726,
++     "y": 34306,
+    },
+    {
+      "x": 57588,
+      "y": 34512,
+    },
+    {
+      "x": 57742,
+      "y": 34748,
+    },
+    {
+-     "x": 58190,
+-     "y": 36145,
++     "x": 58269,
++     "y": 36598,
+    },
+    {
+      "x": 58495,
+      "y": 36653,
+    },
+@@ -606,27 +606,27 @@
+    {
+      "x": 58502,
+      "y": 37006,
+    },
+    {
+-     "x": 58801,
+-     "y": 38613,
++     "x": 58781,
++     "y": 38614,
+    },
+    {
+-     "x": 59111,
+-     "y": 40613,
++     "x": 59104,
++     "y": 40626,
+    },
+    {
+-     "x": 59237,
++     "x": 59232,
+      "y": 41304,
+    },
+    {
+-     "x": 59263,
+-     "y": 41892,
++     "x": 59260,
++     "y": 41888,
+    },
+    {
+-     "x": 59282,
++     "x": 59285,
+      "y": 43153,
+    },
+    {
+      "x": 59133,
+      "y": 45366,
+@@ -638,72 +638,72 @@
+    {
+      "x": 59092,
+      "y": 45816,
+    },
+    {
+-     "x": 58367,
+-     "y": 47807,
++     "x": 58382,
++     "y": 47802,
+    },
+    {
+-     "x": 58107,
+-     "y": 48477,
++     "x": 58116,
++     "y": 48489,
+    },
+    {
+-     "x": 57351,
+-     "y": 49753,
++     "x": 57371,
++     "y": 49750,
+    },
+    {
+-     "x": 56562,
+-     "y": 50815,
++     "x": 56570,
++     "y": 50829,
+    },
+    {
+-     "x": 55614,
+-     "y": 51794,
++     "x": 55634,
++     "y": 51798,
+    },
+    {
+-     "x": 55088,
+-     "y": 52282,
++     "x": 55097,
++     "y": 52296,
+    },
+    {
+-     "x": 53767,
+-     "y": 53181,
++     "x": 53745,
++     "y": 53220,
+    },
+    {
+-     "x": 53221,
+-     "y": 53585,
++     "x": 53227,
++     "y": 53604,
+    },
+    {
+-     "x": 51957,
+-     "y": 54182,
++     "x": 52033,
++     "y": 54167,
+    },
+    {
+-     "x": 51061,
+-     "y": 54604,
++     "x": 51075,
++     "y": 54619,
+    },
+    {
+-     "x": 50621,
+-     "y": 54734,
++     "x": 50603,
++     "y": 54759,
+    },
+    {
+-     "x": 49298,
+-     "y": 55137,
++     "x": 49304,
++     "y": 55159,
+    },
+    {
+-     "x": 48294,
+-     "y": 55355,
++     "x": 48279,
++     "y": 55385,
+    },
+    {
+-     "x": 47310,
+-     "y": 55565,
++     "x": 47324,
++     "y": 55594,
+    },
+    {
+-     "x": 45334,
+-     "y": 55906,
++     "x": 45317,
++     "y": 55928,
+    },
+    {
+-     "x": 44618,
+-     "y": 56023,
++     "x": 44622,
++     "y": 56041,
+    },
+    {
+      "x": 43173,
+      "y": 56301,
+    },
+@@ -922,96 +922,96 @@
+    {
+      "x": -17247,
+      "y": 51328,
+    },
+    {
+-     "x": -17524,
+-     "y": 51256,
++     "x": -17527,
++     "y": 51252,
+    },
+    {
+-     "x": -19210,
+-     "y": 50682,
++     "x": -19201,
++     "y": 50667,
+    },
+    {
+      "x": -21031,
+      "y": 50101,
+    },
+    {
+      "x": -21321,
+      "y": 50118,
+    },
+    {
+-     "x": -21438,
+-     "y": 49892,
++     "x": -21380,
++     "y": 49894,
+    },
+    {
+-     "x": -23103,
+-     "y": 49274,
++     "x": -23094,
++     "y": 49257,
+    },
+    {
+-     "x": -24297,
+-     "y": 48856,
++     "x": -24324,
++     "y": 48826,
+    },
+    {
+-     "x": -25566,
+-     "y": 48408,
++     "x": -25560,
++     "y": 48394,
+    },
+    {
+-     "x": -26931,
+-     "y": 47871,
++     "x": -26936,
++     "y": 47857,
+    },
+    {
+-     "x": -27233,
+-     "y": 47759,
++     "x": -27227,
++     "y": 47751,
+    },
+    {
+-     "x": -27598,
+-     "y": 47606,
++     "x": -27580,
++     "y": 47604,
+    },
+    {
+      "x": -29661,
+      "y": 46791,
+    },
+    {
+-     "x": -30774,
+-     "y": 46256,
++     "x": -30773,
++     "y": 46259,
+    },
+    {
+-     "x": -31137,
+-     "y": 46083,
++     "x": -31140,
++     "y": 46087,
+    },
+    {
+-     "x": -31840,
+-     "y": 45680,
++     "x": -31854,
++     "y": 45679,
+    },
+    {
+-     "x": -33655,
+-     "y": 44637,
++     "x": -33661,
++     "y": 44646,
+    },
+    {
+-     "x": -35211,
+-     "y": 43538,
++     "x": -35200,
++     "y": 43560,
+    },
+    {
+      "x": -35431,
+      "y": 43493,
+    },
+    {
+      "x": -35558,
+      "y": 43286,
+    },
+    {
+-     "x": -36863,
+-     "y": 42140,
++     "x": -36867,
++     "y": 42146,
+    },
+    {
+-     "x": -37732,
++     "x": -37734,
+      "y": 41222,
+    },
+    {
+-     "x": -38309,
+-     "y": 40582,
++     "x": -38310,
++     "y": 40583,
+    },
+    {
+      "x": -39546,
+      "y": 39064,
+    },
+@@ -1294,109 +1294,109 @@
+    {
+      "x": -62664,
+      "y": -34599,
+    },
+    {
+-     "x": -62564,
+-     "y": -34823,
++     "x": -62576,
++     "y": -34839,
+    },
+    {
+-     "x": -62630,
+-     "y": -36734,
++     "x": -62651,
++     "y": -36729,
+    },
+    {
+-     "x": -62445,
+-     "y": -38465,
++     "x": -62472,
++     "y": -38426,
+    },
+    {
+      "x": -62534,
+      "y": -38775,
+    },
+    {
+      "x": -62416,
+      "y": -38992,
+    },
+    {
+-     "x": -62032,
+-     "y": -40928,
++     "x": -62055,
++     "y": -40935,
+    },
+    {
+-     "x": -61844,
+-     "y": -41555,
++     "x": -61861,
++     "y": -41588,
+    },
+    {
+-     "x": -61321,
+-     "y": -43100,
++     "x": -61343,
++     "y": -43098,
+    },
+    {
+-     "x": -60647,
+-     "y": -44631,
++     "x": -60658,
++     "y": -44647,
+    },
+    {
+-     "x": -60224,
+-     "y": -45368,
++     "x": -60240,
++     "y": -45370,
+    },
+    {
+-     "x": -59537,
+-     "y": -46467,
++     "x": -59544,
++     "y": -46477,
+    },
+    {
+-     "x": -58394,
+-     "y": -47959,
++     "x": -58403,
++     "y": -47958,
+    },
+    {
+-     "x": -57967,
+-     "y": -48450,
++     "x": -57970,
++     "y": -48455,
+    },
+    {
+-     "x": -56944,
++     "x": -56942,
+      "y": -49418,
+    },
+    {
+-     "x": -56371,
+-     "y": -49962,
++     "x": -56369,
++     "y": -49958,
+    },
+    {
+-     "x": -55726,
+-     "y": -50429,
++     "x": -55732,
++     "y": -50414,
+    },
+    {
+-     "x": -54639,
+-     "y": -51217,
++     "x": -54630,
++     "y": -51206,
+    },
+    {
+-     "x": -53599,
+-     "y": -51770,
++     "x": -53561,
++     "y": -51767,
+    },
+    {
+-     "x": -52967,
+-     "y": -52108,
++     "x": -52961,
++     "y": -52084,
+    },
+    {
+-     "x": -52564,
+-     "y": -52247,
++     "x": -52584,
++     "y": -52214,
+    },
+    {
+-     "x": -50373,
+-     "y": -53029,
++     "x": -50358,
++     "y": -53001,
+    },
+    {
+-     "x": -49082,
+-     "y": -53297,
++     "x": -49100,
++     "y": -53254,
+    },
+    {
+-     "x": -48398,
+-     "y": -53447,
++     "x": -48374,
++     "y": -53411,
+    },
+    {
+-     "x": -45976,
+-     "y": -53774,
++     "x": -46010,
++     "y": -53723,
+    },
+    {
+-     "x": -45722,
+-     "y": -53785,
++     "x": -45714,
++     "y": -53759,
+    },
+    {
+-     "x": -44791,
+-     "y": -53901,
++     "x": -44576,
++     "y": -53874,
+    },
+  ]
+
+ ❯ test/growth/s5ab/boundary.test.ts:46:27
+     44|     expect(b.landCm2).toBe(s.threshold.landCm2);
+     45|     expect([...b.set.selected]).toEqual([...s.levelSet.selected]);
+     46|     expect(b.set.contour).toEqual(s.levelSet.contour);
+       |                           ^
+     47|     expect(b.enclosureCm2).toBe(0);
+     48|     expect(b.folded).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the CITY fixture > every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T)
+AssertionError: expected [ …(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 1: stage 2: T as it stood differs from a full recompute at 32033 nodes",
++   "seed 1: way:12: its course ends at rim node 30606, not 31006 at its bearing 28874, and no fallback is recorded",
++   "seed 1: stage 3: T as it stood differs from a full recompute at 31404 nodes",
++   "seed 1: way:16: its course ends at rim node 40205, not 40604 at its bearing 30711, and no fallback is recorded",
++   "seed 1: way:17: its course ends at rim node 46176, not 46177 at its bearing 3728, and no fallback is recorded",
++   "seed 1: way:19: its course ends at rim node 16605, not 16204 at its bearing 25399, and no fallback is recorded",
++   "seed 1: the final T differs from a full recompute at 28584 nodes",
++ ]
+
+ ❯ test/growth/s5ab/growth.test.ts:30:71
+     28| describe('S5a / S5b on the CITY fixture', () => {
+     29|   it('every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on t…
+     30|     for (const seed of [1, 2, 3]) expect(violations(cityGrown(seed))).…
+       |                                                                       ^
+     31|   });
+     32|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the CITY fixture > the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled
+AssertionError: expected 7 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 7
+
+ ❯ test/growth/s5ab/growth.test.ts:44:24
+     42|     if (s1.boundary !== null) expect(withPins(s1.boundary, []).set.sel…
+     43|     // Stage 2: N_2 = 8 by the land law on 220 ha, c = 7 (S4's seven a…
+     44|     expect(s2.count.n).toBe(8);
+       |                        ^
+     45|     expect(s2.crossings.length).toBe(7);
+     46|     expect(s2.roads.length).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the CITY fixture > pins the junction each S5b road leaves on seed 2
+AssertionError: expected [ 'way:14 way:7 -53423,-50782', …(6) ] to deeply equal [ 'way:14 way:7 -54733,-47690', …(6) ]
+
+- Expected
++ Received
+
+  [
+-   "way:14 way:7 -54733,-47690",
+-   "way:15 way:1 -62529,78528",
+-   "way:16 way:14 -10182,-77901",
+-   "way:17 way:11 103296,-4382",
+-   "way:18 way:5 75140,68647",
+-   "way:19 way:9 11603,98713",
+-   "way:20 way:1 -62529,78528",
++   "way:14 way:7 -53423,-50782",
++   "way:15 way:7 -76641,-52048",
++   "way:16 way:5 55343,43716",
++   "way:17 way:11 -7005,76018",
++   "way:18 way:13 79168,-15559",
++   "way:19 way:7 -79093,-52145",
++   "way:20 way:13 79168,-15559",
+  ]
+
+ ❯ test/growth/s5ab/growth.test.ts:141:17
+    139|     const g = cityGrown(2, TWO);
+    140|     const got = g.growth.stages.flatMap((s) => s.roads.map((r) => `${r…
+    141|     expect(got).toEqual(FROM_SEED_2);
+       |                 ^
+    142|   });
+    143|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1)
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 1: stage 2: T as it stood differs from a full recompute at 9051 nodes",
++   "seed 1: stage 3: T as it stood differs from a full recompute at 9051 nodes",
++   "seed 1: way:10: its course ends at rim node 8041, not 8160 at its bearing 26971, and no fallback is recorded",
++   "seed 1: the final T differs from a full recompute at 8733 nodes",
++ ]
+
+ ❯ test/growth/s5ab/growth.test.ts:294:27
+    292|   it('N_k ≤ c: a walled stage whose arterials already cross it as ofte…
+    293|     const g = grow(flatFixture(1, { frameAreaHa: 900, walledHa: 90, ..…
+    294|     expect(violations(g)).toEqual([]);
+       |                           ^
+    295|     const s2 = g.growth.stages[1];
+    296|     expect(s2.walled).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, seed 3)
+AssertionError: expected [ …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 3: stage 2: the last wall does not lie inside its edge",
++   "seed 3: stage 2: T as it stood differs from a full recompute at 1009 nodes",
++   "seed 3: stage 3: T as it stood differs from a full recompute at 1009 nodes",
++   "seed 3: stage 3: 4 primaries added for N_k 14 − c 8 (unserved [{\"stage\":3,\"pick\":4,\"why\":\"inner\"}])",
++   "seed 3: way:15: its destination (21357, -76268) is no outside node of a crossed edge",
++   "seed 3: the final T differs from a full recompute at 1009 nodes",
++ ]
+
+ ❯ test/growth/s5ab/growth.test.ts:304:27
+    302|   it('a capped stage that still adds land runs S5b and reports the des…
+    303|     const g = grow(flatFixture(3, { frameAreaHa: 240, ...TWO }));
+    304|     expect(violations(g)).toEqual([]);
+       |                           ^
+    305|     const s3 = g.growth.stages[2];
+    306|     expect(s3.boundary?.capped).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  8 failed | 80 passed (88)
+   Start at  01:26:23
+   Duration  540.57s (tests 99%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s16/near/chunk-000.json

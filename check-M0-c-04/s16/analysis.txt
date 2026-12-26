@@ -1,0 +1,240 @@
+
+================ THE BUILDER'S 227 TOWNS: 227 towns (tree), 227 (base), 227 (fall-back), 227 (foot off)
+REFUSED on base: 5 of 227
+    river 13 at 110 m, centre moved | S5 E_INVARIANT 
+    relief 25 at 110 m, centre moved | S3 E_INVARIANT 
+    relief 25 at 45 m, centre moved | S5 E_INVARIANT 
+    relief 15 at 110 m, centre moved | S5 E_SELF_INTERSECT 
+    river 38 at 60 m, centre moved | S5 E_SELF_INTERSECT 
+REFUSED on tree: 3 of 227
+    river 13 at 110 m, centre moved | S5 E_INVARIANT 
+    relief 25 at 110 m, centre moved | S3 E_INVARIANT 
+    relief 25 at 45 m, centre moved | S5 E_INVARIANT 
+REFUSED on fall-back: 3 of 227
+    river 13 at 110 m, centre moved | S5 E_INVARIANT 
+    relief 25 at 110 m, centre moved | S3 E_INVARIANT 
+    relief 25 at 45 m, centre moved | S5 E_INVARIANT 
+REFUSED on foot off: 3 of 227
+    river 13 at 110 m, centre moved | S5 E_INVARIANT 
+    relief 25 at 110 m, centre moved | S3 E_INVARIANT 
+    relief 25 at 45 m, centre moved | S5 E_INVARIANT 
+ROADS LEFT OUT over the 222 towns laid on both sides (missing = unserved + short; roads laid; unserved; short): base (88, 2193, 71, 17), tree (110, 2147, 93, 17), fall-back (109, 2148, 92, 17), foot off (108, 2146, 92, 16), foot in walled stages alone (116, 2141, 99, 17) over 222 towns, no second pass (81, 2158, 63, 18) over 222 towns
+   at CITY size (153 towns): base (88, 2055, 71, 17), tree (108, 2005, 92, 16)
+   unserved by (side, walled stage, why): {('base', False, 'inner'): 5, ('base', False, 'invalid'): 26, ('base', False, 'outer'): 38, ('base', True, 'outer'): 2, ('tree', False, 'inner'): 5, ('tree', False, 'invalid'): 35, ('tree', False, 'outer'): 52, ('tree', True, 'outer'): 1}
+   LOST by the round, stage by stage: 34; WON: 12; net 22. Of the lost, served by a fall-back a stage (the stage asked again with no foot, the run with fewer unserved kept): 1; served with the foot never read: 12
+   | relief 12 at 110 m, centre moved [foot in walled stages alone 1; no second pass 0] | stage 3 (last) | n 22>24 c 9>10 picks 13>14 short 0>0 unserved 0>1 | pick 12 outer | lost 1 | missing with the fall-back 1, with no foot 1 | the fall-back serves 0 | [{'k': 3, 'withFoot': 1, 'without': 1}]
+   | relief 1 [foot in walled stages alone 2; no second pass 2] | stage 3 (last) | n 21>20 c 13>9 picks 8>10 short 0>1 unserved 0>1 | pick 8 invalid/obstacle (outside) | lost 2 | missing with the fall-back 2, with no foot 0 | the fall-back serves 0 | [{'k': 3, 'withFoot': 1, 'without': 1}]
+   | river 23 at 60 m, centre moved [foot in walled stages alone 2; no second pass 0] | stage 3 (last) | n 20>19 c 11>11 picks 9>8 short 0>0 unserved 1>2 | pick 6 invalid/way; pick 7 invalid/way | lost 1 | missing with the fall-back 2, with no foot 0 | the fall-back serves 0 | [{'k': 3, 'withFoot': 2, 'without': 2}]
+   | river 20 at 25 m, centre moved [foot in walled stages alone 1; no second pass 0] | stage 3 (last) | n 26>25 c 9>9 picks 17>16 short 0>0 unserved 0>1 | pick 15 outer (outside) | lost 1 | missing with the fall-back 1, with no foot 1 | the fall-back serves 0 | [{'k': 3, 'withFoot': 1, 'without': 1}]
+   | river 23 at 25 m, centre moved [foot in walled stages alone 1; no second pass 0] | stage 3 (last) | n 20>20 c 11>11 picks 9>9 short 0>0 unserved 0>1 | pick 7 invalid/obstacle (outside) | lost 1 | missing with the fall-back 1, with no foot 0 | the fall-back serves 0 | [{'k': 3, 'withFoot': 1, 'without': 1}]
+   | relief 1 at 45 m, centre moved [foot in walled stages alone 5; no second pass 0] | stage 3 (last) | n 24>24 c 7>9 picks 17>15 short 0>0 unserved 4>5 | pick 7 outer (outside); pick 9 outer; pick 10 outer (outside); pick 13 outer; pick 14 outer (outside) | lost 1 | missing with the fall-back 5, with no foot 5 | the fall-back serves 0 | [{'k': 3, 'withFoot': 5, 'without': 5}]
+   | river 62 [foot in walled stages alone 5; no second pass 0] | stage 3 (last) | n 26>26 c 9>10 picks 17>16 short 0>0 unserved 0>4 | pick 5 outer; pick 11 outer; pick 14 outer; pick 15 outer (outside) | lost 4 | missing with the fall-back 4, with no foot 6 | the fall-back serves 0 | [{'k': 3, 'withFoot': 4, 'without': 5}]
+   | relief 12 at 45 m, centre moved [foot in walled stages alone 3; no second pass 0] | stage 3 (last) | n 23>22 c 13>11 picks 10>11 short 0>0 unserved 0>3 | pick 2 outer; pick 5 outer; pick 6 outer | lost 3 | missing with the fall-back 3, with no foot 3 | the fall-back serves 0 | [{'k': 3, 'withFoot': 3, 'without': 3}]
+   | relief 13 at 45 m, centre moved [foot in walled stages alone 4; no second pass 2] | stage 3 (last) | n 24>25 c 7>7 picks 17>18 short 0>0 unserved 3>4 | pick 5 outer; pick 12 outer (outside); pick 14 outer; pick 15 inner (outside) | lost 1 | missing with the fall-back 4, with no foot 5 | the fall-back serves 0 | [{'k': 3, 'withFoot': 4, 'without': 4}]
+   | river 38 at 110 m, centre moved [foot in walled stages alone 1; no second pass 3] | stage 3 (last) | n 23>24 c 7>7 picks 16>17 short 0>0 unserved 0>2 | pick 9 outer (outside); pick 16 invalid/self (outside) | lost 2 | missing with the fall-back 1, with no foot 1 | the fall-back serves 1 | [{'k': 3, 'withFoot': 2, 'without': 1}]
+   | river 9 at 25 m, centre moved [foot in walled stages alone 2; no second pass 2] | stage 3 (last) | n 19>18 c 8>8 picks 11>10 short 0>0 unserved 0>2 | pick 5 invalid/way; pick 8 invalid/way | lost 2 | missing with the fall-back 2, with no foot 0 | the fall-back serves 0 | [{'k': 3, 'withFoot': 2, 'without': 2}]
+   | river 20 at 45 m, centre moved [foot in walled stages alone 1; no second pass 1] | stage 3 (last) | n 22>21 c 7>8 picks 15>13 short 0>0 unserved 0>1 | pick 11 invalid/outline | lost 1 | missing with the fall-back 1, with no foot 1 | the fall-back serves 0 | [{'k': 3, 'withFoot': 1, 'without': 1}]
+   | river 46 (6 ha on 30) [foot in walled stages alone 1; no second pass 1] | stage 2 (walled) | n 2>2 c 1>1 picks 1>0 short 0>1 unserved 0>0 |  | lost 1 | missing with the fall-back 1, with no foot 1 | the fall-back serves 0 | []
+   | river 139 (30 ha on 400) [foot in walled stages alone 1; no second pass 1] | stage 3 (last) | n 7>6 c 6>4 picks 1>2 short 0>0 unserved 0>1 | pick 1 outer (outside) | lost 1 | missing with the fall-back 1, with no foot 1 | the fall-back serves 0 | [{'k': 3, 'withFoot': 1, 'without': 1}]
+   | relief 1 at 110 m, centre moved [foot in walled stages alone 6; no second pass 0] | stage 3 (last) | n 26>25 c 9>6 picks 17>19 short 0>0 unserved 1>6 | pick 10 outer (outside); pick 13 invalid/way (outside); pick 14 outer; pick 16 invalid/obstacle (outside); pick 17 outer; pick 18 invalid/outline | lost 5 | missing with the fall-back 6, with no foot 3 | the fall-back serves 0 | [{'k': 3, 'withFoot': 6, 'without': 6}]
+   | river 13 at 45 m, centre moved [foot in walled stages alone 1; no second pass 0] | stage 3 (last) | n 19>18 c 9>10 picks 10>8 short 0>0 unserved 0>1 | pick 5 invalid/way (outside) | lost 1 | missing with the fall-back 1, with no foot 0 | the fall-back serves 0 | [{'k': 3, 'withFoot': 1, 'without': 1}]
+   | relief 20 at 110 m, centre moved [foot in walled stages alone 4; no second pass 0] | stage 3 (last) | n 25>25 c 9>7 picks 16>18 short 0>0 unserved 0>4 | pick 6 invalid/self (outside); pick 9 outer; pick 15 outer; pick 16 outer | lost 4 | missing with the fall-back 4, with no foot 4 | the fall-back serves 0 | [{'k': 3, 'withFoot': 4, 'without': 4}]
+   | river 25 at 110 m, centre moved [foot in walled stages alone 4; no second pass 2] | stage 3 (last) | n 21>21 c 7>7 picks 14>14 short 0>0 unserved 3>4 | pick 9 outer; pick 10 outer; pick 11 invalid/obstacle (outside); pick 12 invalid/obstacle (outside) | lost 1 | missing with the fall-back 4, with no foot 2 | the fall-back serves 0 | [{'k': 3, 'withFoot': 4, 'without': 4}]
+   | relief 62 [foot in walled stages alone 2; no second pass 2] | stage 3 (last) | n 24>24 c 8>11 picks 16>13 short 0>0 unserved 1>2 | pick 11 inner (outside); pick 12 outer | lost 1 | missing with the fall-back 2, with no foot 2 | the fall-back serves 0 | [{'k': 3, 'withFoot': 2, 'without': 2}]
+FOOT on base: 15752 m within 15 m of a wall and over 60 m from a gate; 91454 m within 40 m and over 80 m from a gate; of 5323766 m of later main road; route.nodes 22586616; worst town (1040, 'relief 12 at 45 m, centre moved')
+FOOT on tree: 4622 m within 15 m of a wall and over 60 m from a gate; 47710 m within 40 m and over 80 m from a gate; of 5253004 m of later main road; route.nodes 34796553; worst town (472, 'river 29 at 25 m, centre moved')
+FOOT on fall-back: 4768 m within 15 m of a wall and over 60 m from a gate; 48396 m within 40 m and over 80 m from a gate; of 5254598 m of later main road; route.nodes 41808296; worst town (472, 'river 29 at 25 m, centre moved')
+FOOT on foot off: 13312 m within 15 m of a wall and over 60 m from a gate; 83952 m within 40 m and over 80 m from a gate; of 5247500 m of later main road; route.nodes 23857757; worst town (936, 'relief 9 at 45 m, centre moved')
+TWO WALLS: 161 towns on the tree, 161 on the base; at CITY 112
+  CITY: 112 two-walled; a `shared` record 80; share a line 73; all near 0; waists alone 4; KEEP TWO LINES where a stretch was read 3; on the base 76 ran nearer than 150 m over more than 200 m
+     two lines: river 25 at 25 m, centre moved | E_INVARIANT laid: a gate's angle: the line's two sides at the gate -226005,183277 meet at less than 10000 centidegrees | course [False, "E_INVARIANT laid: a gate's angle: the line's two sides at the gate -226005,183277 meet at less than 10000 centidegrees", 0] | least 743 nearOff 1988
+     two lines: river 25 at 45 m, centre moved | E_INVARIANT laid: a gate's angle: the line's two sides at the gate -185959,-87148 meet at less than 10000 centidegrees | course [False, "E_INVARIANT laid: a gate's angle: the line's two sides at the gate -185959,-87148 meet at less than 10000 centidegrees", 0] | least 605 nearOff 1992
+     two lines: relief 8 | the line runs near the older wall nowhere long enough | course [True, None, 0] | least 15194 nearOff 0
+     shared 423 to 2725 m; wedges 70 to 129 degrees; land held / asked 0.9662 to 1.0087; outside 3 %: [('river 8', 0.9662, 'added 0')]
+     stretch as laid against both walls' edges (bothM - stretches), worst: 0 m; walls not one closed run each: []
+     pieces between the walls: 113; least wide land 29.3 ha (relief 1); under 7 ha or without a gate in or out: 0 []
+     on the base: 117 pieces, under 7 ha or gateless 4
+     gates of the later wall within 60 m of another gate: [('river 25 at 25 m, centre moved', 1), ('river 25 at 45 m, centre moved', 1)]; base [('relief 3 at 45 m, centre moved', 1), ('relief 12 at 110 m, centre moved', 1), ('relief 16 at 110 m, centre moved', 1), ('relief 17 at 45 m, centre moved', 1), ('river 31 at 45 m, centre moved', 1), ('river 38 at 25 m, centre moved', 1), ('relief 1', 1), ('river 9 at 45 m, centre moved', 1), ('relief 13 at 110 m, centre moved', 1), ('relief 15 at 45 m, centre moved', 1), ('river 20 at 60 m, centre moved', 1), ('river 23 at 60 m, centre moved', 1), ('river 31 at 110 m, centre moved', 1), ('river 33 at 45 m, centre moved', 1), ('river 1 at 45 m, centre moved', 1), ('river 9 at 110 m, centre moved', 1), ('river 20 at 25 m, centre moved', 1), ('river 23 at 25 m, centre moved', 1), ('river 25 at 60 m, centre moved', 1), ('river 29 at 60 m, centre moved', 1), ('river 33 at 110 m, centre moved', 1), ('relief 1 at 45 m, centre moved', 1), ('relief 9 at 110 m, centre moved', 1), ('river 12 at 25 m, centre moved', 1), ('river 13 at 60 m, centre moved', 1), ('river 16 at 45 m, centre moved', 1), ('relief 20 at 45 m, centre moved', 1), ('relief 23 at 45 m, centre moved', 1), ('river 25 at 25 m, centre moved', 1), ('river 31', 1), ('river 62', 1), ('relief 12 at 45 m, centre moved', 1), ('river 13 at 25 m, centre moved', 1), ('relief 16 at 45 m, centre moved', 1), ('relief 29 at 45 m, centre moved', 1), ('river 31 at 60 m, centre moved', 1), ('river 38 at 45 m, centre moved', 1), ('relief 3 at 110 m, centre moved', 1), ('river 9 at 60 m, centre moved', 1), ('relief 13 at 45 m, centre moved', 1), ('relief 15', 1), ('relief 17 at 110 m, centre moved', 1), ('river 23', 1), ('river 31 at 25 m, centre moved', 1), ('river 33 at 60 m, centre moved', 1), ('river 38 at 110 m, centre moved', 1), ('river 1 at 60 m, centre moved', 1), ('relief 12', 1), ('river 20 at 45 m, centre moved', 1), ('river 23 at 45 m, centre moved', 1), ('river 33 at 25 m, centre moved', 1), ('relief 84', 1), ('river 91', 1), ('river 1 at 25 m, centre moved', 1), ('relief 9 at 45 m, centre moved', 1), ('river 12 at 45 m, centre moved', 1), ('river 16 at 60 m, centre moved', 1), ('river 20 at 110 m, centre moved', 1), ('river 23 at 110 m, centre moved', 1), ('river 25 at 45 m, centre moved', 1), ('river 29 at 45 m, centre moved', 1), ('relief 1 at 110 m, centre moved', 1), ('river 12 at 110 m, centre moved', 1), ('river 13 at 45 m, centre moved', 1), ('river 16 at 110 m, centre moved', 1), ('relief 20 at 110 m, centre moved', 1), ('relief 23 at 110 m, centre moved', 1), ('river 25 at 110 m, centre moved', 1), ('river 29 at 110 m, centre moved', 1), ('relief 31', 1), ('relief 62', 1)]
+     loose strip runs (m): tree [0.5, 0.5, 0.6, 0.7, 0.9, 1.1, 1.5, 5.5]; least distance between the walls off the shared line: [(111, 'relief 12'), (134, 'river 38 at 45 m, centre moved'), (136, 'relief 20 at 45 m, centre moved'), (149, 'relief 15'), (157, 'river 25 at 60 m, centre moved'), (162, 'river 33 at 25 m, centre moved')]
+     second walls not on their course: tree 2
+         ('river 25 at 25 m, centre moved', [False, "E_INVARIANT laid: a gate's angle: the line's two sides at the gate -226005,183277 meet at less than 10000 centidegrees", 0])
+         ('river 25 at 45 m, centre moved', [False, "E_INVARIANT laid: a gate's angle: the line's two sides at the gate -185959,-87148 meet at less than 10000 centidegrees", 0])
+     second walls not on their course: base 7
+         ('river 33 at 45 m, centre moved', [False, 'E_INVARIANT water: the committed wall edge -67295,61710 → -67359,61641 lies over water or a reservation and carries no wall_gate (§4.4 *Water and the waterfront*; N-54 (1))', 0])
+         ('river 1 at 45 m, centre moved', [False, 'over water', 0])
+         ('relief 16 at 45 m, centre moved', [False, 'E_INVARIANT water: the committed wall edge 75023,100642 → 74938,100622 lies over water or a reservation and carries no wall_gate (§4.4 *Water and the waterfront*; N-54 (1))', 0])
+         ('river 38 at 110 m, centre moved', [False, 'E_INVARIANT band: the inserted trace is not one closed run (§4.2 S3 (9); C-0232)', 0])
+         ('river 1 at 25 m, centre moved', [False, 'E_INVARIANT water: the committed wall edge -100627,-84749 → -100532,-84694 lies over water or a reservation and carries no wall_gate (§4.4 *Water and the waterfront*; N-54 (1))', 0])
+         ('river 23 at 110 m, centre moved', [False, 'over water', 0])
+         ('river 25 at 110 m, centre moved', [False, 'E_INVARIANT band: the inserted trace is not one closed run (§4.2 S3 (9); C-0232)', 0])
+     roads through the later wall off every gate (furtherCrossings): tree [('river 20 at 60 m, centre moved', 2), ('river 23 at 25 m, centre moved', 2), ('relief 17 at 110 m, centre moved', 3)]; base [('river 20 at 60 m, centre moved', 1), ('relief 23 at 45 m, centre moved', 2)]
+  small: 49 two-walled; a `shared` record 49; share a line 20; all near 28; waists alone 0; KEEP TWO LINES where a stretch was read 1; on the base 49 ran nearer than 150 m over more than 200 m
+     two lines: river 114 (30 ha on 400) | the line runs near the older wall nowhere long enough | course [True, None, 0] | least 9487 nearOff 730
+     shared 193 to 1139 m; wedges 69 to 94 degrees; land held / asked 0.4727 to 1.1745; outside 3 %: [('river 141 (30 ha on 400)', 0.4727, 'added 0'), ('river 37 (30 ha on 400)', 0.516, 'added 0'), ('river 3 (30 ha on 400)', 0.5286, 'added 0'), ('river 13 (30 ha on 400)', 0.5377, 'added 0'), ('river 9 (30 ha on 400)', 0.5431, 'added 0'), ('river 17 (30 ha on 400)', 0.5575, 'added 0'), ('river 15 (30 ha on 400)', 0.5611, 'added 0'), ('river 66 (30 ha on 400)', 0.5629, 'added 0'), ('river 109 (30 ha on 400)', 0.5737, 'added 0'), ('river 7 (30 ha on 400)', 0.5737, 'added 0'), ('river 1 (30 ha on 400)', 0.6351, 'added 0'), ('river 12 (30 ha on 400)', 0.6423, 'added 0'), ('river 64 (30 ha on 400)', 0.8209, 'added 0'), ('river 23 (30 ha on 400)', 0.8949, 'added 0'), ('river 91 (30 ha on 400)', 0.9328, 'added 0'), ('river 139 (30 ha on 400)', 0.9671, 'added 6.12'), ('river 8 (30 ha on 400)', 1.0374, 'added 13.26'), ('river 89 (30 ha on 400)', 1.1745, 'added 11.04')]
+     stretch as laid against both walls' edges (bothM - stretches), worst: 0 m; walls not one closed run each: []
+     pieces between the walls: 24; least wide land 4 ha (river 37 (30 ha on 400)); under 7 ha or without a gate in or out: 5 [('river 37 (30 ha on 400)', [4, 1, 1]), ('river 109 (30 ha on 400)', [4.5, 1, 1]), ('river 1 (30 ha on 400)', [4.4, 1, 1]), ('river 15 (30 ha on 400)', [5.6, 1, 1]), ('river 141 (30 ha on 400)', [5.8, 1, 2])]
+     on the base: 33 pieces, under 7 ha or gateless 13
+     gates of the later wall within 60 m of another gate: [('river 7 (6 ha on 30)', 1), ('river 68 (6 ha on 30)', 1), ('river 15 (6 ha on 30)', 2), ('river 84 (6 ha on 30)', 1), ('river 13 (6 ha on 30)', 2), ('river 100 (6 ha on 30)', 1), ('river 127 (6 ha on 30)', 1), ('river 87 (6 ha on 30)', 1), ('river 8 (6 ha on 30)', 1), ('river 55 (30 ha on 400)', 1), ('river 35 (6 ha on 30)', 1), ('river 114 (6 ha on 30)', 2), ('river 32 (6 ha on 30)', 2), ('river 89 (6 ha on 30)', 1), ('river 121 (6 ha on 30)', 1)]; base [('river 7 (6 ha on 30)', 1), ('river 68 (6 ha on 30)', 1), ('river 15 (6 ha on 30)', 2), ('river 84 (6 ha on 30)', 1), ('river 13 (6 ha on 30)', 2), ('river 100 (6 ha on 30)', 1), ('river 127 (6 ha on 30)', 1), ('river 1 (30 ha on 400)', 1), ('river 6 (30 ha on 400)', 1), ('river 87 (6 ha on 30)', 1), ('river 8 (6 ha on 30)', 1), ('river 55 (30 ha on 400)', 1), ('river 35 (6 ha on 30)', 1), ('river 114 (6 ha on 30)', 2), ('river 32 (6 ha on 30)', 2), ('river 101 (30 ha on 400)', 1), ('river 89 (6 ha on 30)', 1), ('river 121 (6 ha on 30)', 1)]
+     loose strip runs (m): tree [0.5]; least distance between the walls off the shared line: [(180, 'river 66 (30 ha on 400)'), (182, 'river 9 (30 ha on 400)'), (184, 'river 8 (30 ha on 400)'), (185, 'river 3 (30 ha on 400)'), (186, 'river 101 (30 ha on 400)'), (186, 'river 37 (30 ha on 400)')]
+     second walls not on their course: tree 0
+     second walls not on their course: base 0
+     roads through the later wall off every gate (furtherCrossings): tree []; base [('river 89 (30 ha on 400)', 1)]
+COURSES THAT NAME WATER: 5
+     ('base', 'river 33 at 45 m, centre moved', [False, 'E_INVARIANT water: the committed wall edge -67295,61710 → -67359,61641 lies over water or a reservation and carries no wall_gate (§4.4 *Water and the waterfront*; N-54 (1))', 0])
+     ('base', 'river 1 at 45 m, centre moved', [False, 'over water', 0])
+     ('base', 'relief 16 at 45 m, centre moved', [False, 'E_INVARIANT water: the committed wall edge 75023,100642 → 74938,100622 lies over water or a reservation and carries no wall_gate (§4.4 *Water and the waterfront*; N-54 (1))', 0])
+     ('base', 'river 1 at 25 m, centre moved', [False, 'E_INVARIANT water: the committed wall edge -100627,-84749 → -100532,-84694 lies over water or a reservation and carries no wall_gate (§4.4 *Water and the waterfront*; N-54 (1))', 0])
+     ('base', 'river 23 at 110 m, centre moved', [False, 'over water', 0])
+DIGEST the base's: 68 of 222; of the towns with one wall 48 of 61; of two-walled towns with no `shared` record 11 of 32
+THE SECOND PASS (read + edge again + read), ms a town, 165 towns: worst [(297, 'relief 84'), (240, 'river 1 at 60 m, centre moved'), (233, 'river 33 at 45 m, centre moved'), (217, 'relief 15 at 45 m, centre moved')], median (56, 'river 91 (30 ha on 400)')
+ms a town: tree 6159, base 6913
+
+================ THE SECOND PASS (tree against the tree without it), two-walled towns
+   relief 3 at 45 m, centre moved: without the second pass held/asked 0.9799; with it 0.9917 (added 2.17 ha)  
+   relief 12 at 110 m, centre moved: without the second pass held/asked 0.9679; with it 0.9836 (added 3.52 ha)  
+   relief 16 at 110 m, centre moved: without the second pass held/asked 0.9981; with it 1.0087 (added 2.81 ha)  
+   relief 17 at 45 m, centre moved: without the second pass held/asked 0.979; with it 0.9954 (added 3.57 ha)  
+   relief 29 at 110 m, centre moved: without the second pass held/asked 0.9841; with it 0.9959 (added 2.87 ha)  
+   river 31 at 45 m, centre moved: without the second pass held/asked 0.9809; with it 0.992 (added 2.6 ha)  
+   river 38 at 25 m, centre moved: without the second pass held/asked 0.9841; with it 0.9981 (added 2.87 ha)  
+   river 8: without the second pass held/asked 0.9662; with it 0.9662 (added 0 ha)  
+   river 3 (30 ha on 400): without the second pass held/asked 0.5286; with it 0.5286 (added 0 ha)  
+   relief 1: without the second pass held/asked 0.9932; with it 1.005 (added 2.81 ha)  
+   river 9 at 45 m, centre moved: without the second pass held/asked 0.9851; with it 0.9967 (added 2.27 ha)  
+   relief 13 at 110 m, centre moved: without the second pass held/asked 0.9699; with it 0.9758 (added 1.68 ha)  
+   relief 15 at 45 m, centre moved: without the second pass held/asked 0.9937; with it 1.0004 (added 1.68 ha)  
+   river 17 (30 ha on 400): without the second pass held/asked 0.5575; with it 0.5575 (added 0 ha)  
+   river 20 at 60 m, centre moved: without the second pass held/asked 0.9726; with it 0.9863 (added 3.19 ha)  
+   river 23 at 60 m, centre moved: without the second pass held/asked 0.9858; with it 1.0006 (added 3.14 ha)  
+   river 31 at 110 m, centre moved: without the second pass held/asked 0.9856; with it 0.9952 (added 2.27 ha)  
+   river 33 at 45 m, centre moved: without the second pass held/asked 0.992; with it 1.0018 (added 2.11 ha)  
+   river 37 (30 ha on 400): without the second pass held/asked 0.516; with it 0.516 (added 0 ha)  
+   river 114 (30 ha on 400): without the second pass held/asked 0.9039; with it 1.0843 (added 3.3 ha) FALLS BACK WITH IT the line runs near the older wall nowhere long enough
+   river 1 at 45 m, centre moved: without the second pass held/asked 0.9802; with it 0.9969 (added 4.49 ha)  
+   river 9 at 110 m, centre moved: without the second pass held/asked 0.9871; with it 0.9969 (added 2.11 ha)  
+   river 12 at 60 m, centre moved: without the second pass held/asked 0.994; with it 1.0058 (added 2.38 ha)  
+   river 20 at 25 m, centre moved: without the second pass held/asked 0.9814; with it 0.9885 (added 1.57 ha)  
+   river 23 at 25 m, centre moved: without the second pass held/asked 0.9858; with it 1.0006 (added 2.6 ha)  
+   river 25 at 60 m, centre moved: without the second pass held/asked 0.9834; with it 0.9964 (added 2.98 ha)  
+   river 29 at 60 m, centre moved: without the second pass held/asked 0.9858; with it 0.9952 (added 2.54 ha)  
+   river 33 at 110 m, centre moved: without the second pass held/asked 0.994; with it 1.0036 (added 1.95 ha)  
+   river 66 (30 ha on 400): without the second pass held/asked 0.5629; with it 0.5629 (added 0 ha)  
+   river 109 (30 ha on 400): without the second pass held/asked 0.5737; with it 0.5737 (added 0 ha)  
+   river 9 (30 ha on 400): without the second pass held/asked 0.5431; with it 0.5431 (added 0 ha)  
+   relief 1 at 45 m, centre moved: without the second pass held/asked 0.9829; with it 1.0077 (added 5.79 ha)  
+   relief 9 at 110 m, centre moved: without the second pass held/asked 0.9962; with it 1.0018 (added 1.3 ha)  
+   river 12 at 25 m, centre moved: without the second pass held/asked 0.9883; with it 0.9996 (added 2.27 ha)  
+   river 13 at 60 m, centre moved: without the second pass held/asked 0.9792; with it 0.9893 (added 2.76 ha)  
+   river 16 at 45 m, centre moved: without the second pass held/asked 0.9856; with it 0.9957 (added 2.27 ha)  
+   relief 20 at 45 m, centre moved: without the second pass held/asked 0.9713; with it 0.9772 (added 1.46 ha)  
+   relief 23 at 45 m, centre moved: without the second pass held/asked 0.9868; with it 0.9979 (added 2 ha)  
+   river 25 at 25 m, centre moved: without the second pass held/asked 0.9812; with it 1.0127 (added 3.63 ha) FALLS BACK WITH IT E_INVARIANT laid: a gate's angle: the line's two sides at the gate -226005,183277 meet at less than 10000 centidegrees
+   river 29 at 25 m, centre moved: without the second pass held/asked 0.9853; with it 0.9942 (added 2.06 ha)  
+   river 31: without the second pass held/asked 0.9898; with it 1.0001 (added 1.84 ha)  
+   river 62: without the second pass held/asked 0.9428; with it 1.0008 (added 12.18 ha)  
+   river 89 (30 ha on 400): without the second pass held/asked 0.6315; with it 1.1745 (added 11.04 ha)  
+   river 7 (30 ha on 400): without the second pass held/asked 0.5737; with it 0.5737 (added 0 ha)  
+   river 1 (30 ha on 400): without the second pass held/asked 0.6351; with it 0.6351 (added 0 ha)  
+   river 6 (30 ha on 400): without the second pass held/asked 0.9147; with it 0.9923 (added 2.06 ha)  
+   relief 12 at 45 m, centre moved: without the second pass held/asked 0.869; with it 0.977 (added 29.07 ha)  
+   river 13 at 25 m, centre moved: without the second pass held/asked 0.9804; with it 0.9903 (added 2.33 ha)  
+   relief 16 at 45 m, centre moved: without the second pass held/asked 0.994; with it 1.0011 (added 3.09 ha)  
+   river 23 (30 ha on 400): without the second pass held/asked 0.8949; with it 0.8949 (added 0 ha)  
+   relief 29 at 45 m, centre moved: without the second pass held/asked 0.9885; with it 1.0028 (added 2.76 ha)  
+   river 31 at 60 m, centre moved: without the second pass held/asked 0.9767; with it 0.9873 (added 2.22 ha)  
+   river 38 at 45 m, centre moved: without the second pass held/asked 0.9826; with it 0.9991 (added 3.3 ha)  
+   river 15 (30 ha on 400): without the second pass held/asked 0.5611; with it 0.5611 (added 0 ha)  
+   relief 3 at 110 m, centre moved: without the second pass held/asked 0.9758; with it 0.9996 (added 4.6 ha)  
+   river 9 at 60 m, centre moved: without the second pass held/asked 0.9871; with it 0.9932 (added 1.62 ha)  
+   river 12 (30 ha on 400): without the second pass held/asked 0.6423; with it 0.6423 (added 0 ha)  
+   relief 13 at 45 m, centre moved: without the second pass held/asked 0.9701; with it 0.9782 (added 1.89 ha)  
+   relief 15: without the second pass held/asked 0.9772; with it 0.9895 (added 2.11 ha)  
+   relief 17 at 110 m, centre moved: without the second pass held/asked 0.9767; with it 0.9967 (added 4.6 ha)  
+   river 23: without the second pass held/asked 0.9873; with it 0.9986 (added 3.14 ha)  
+   river 31 at 25 m, centre moved: without the second pass held/asked 0.9758; with it 0.9863 (added 2.49 ha)  
+   river 33 at 60 m, centre moved: without the second pass held/asked 0.9922; with it 1.0001 (added 2 ha)  
+   river 38 at 110 m, centre moved: without the second pass held/asked 0.9777; with it 0.9925 (added 3.03 ha)  
+   river 141 (30 ha on 400): without the second pass held/asked 0.4727; with it 0.4727 (added 0 ha)  
+   river 13 (30 ha on 400): without the second pass held/asked 0.5377; with it 0.5377 (added 0 ha)  
+   river 1 at 60 m, centre moved: without the second pass held/asked 0.977; with it 0.9974 (added 4.49 ha)  
+   relief 12: without the second pass held/asked 0.9807; with it 0.9858 (added 1.62 ha)  
+   relief 15 at 110 m, centre moved: without the second pass held/asked 0.9947; with it 1.0013 (added 1.52 ha)  
+   river 20 at 45 m, centre moved: without the second pass held/asked 0.978; with it 0.9873 (added 1.89 ha)  
+   river 23 at 45 m, centre moved: without the second pass held/asked 0.9849; with it 0.9979 (added 2.87 ha)  
+   river 33 at 25 m, centre moved: without the second pass held/asked 0.9945; with it 1.0021 (added 1.62 ha)  
+   relief 84: without the second pass held/asked 0.9585; with it 0.9836 (added 4.55 ha)  
+   river 91: without the second pass held/asked 0.9888; with it 1.0001 (added 2.71 ha)  
+   river 139 (30 ha on 400): without the second pass held/asked 0.7686; with it 0.9671 (added 6.12 ha)  
+   river 1 at 25 m, centre moved: without the second pass held/asked 0.9799; with it 0.9979 (added 4.44 ha)  
+   relief 9 at 45 m, centre moved: without the second pass held/asked 0.9932; with it 1.0031 (added 1.95 ha)  
+   river 12 at 45 m, centre moved: without the second pass held/asked 0.9935; with it 1.0033 (added 2.22 ha)  
+   river 16 at 60 m, centre moved: without the second pass held/asked 0.9863; with it 0.9977 (added 2.22 ha)  
+   river 20 at 110 m, centre moved: without the second pass held/asked 0.9863; with it 0.9935 (added 1.57 ha)  
+   river 23 at 110 m, centre moved: without the second pass held/asked 0.9917; with it 1.0006 (added 1.73 ha)  
+   river 25 at 45 m, centre moved: without the second pass held/asked 0.9831; with it 1.0097 (added 3.52 ha) FALLS BACK WITH IT E_INVARIANT laid: a gate's angle: the line's two sides at the gate -185959,-87148 meet at less than 10000 centidegrees
+   river 29 at 45 m, centre moved: without the second pass held/asked 0.9841; with it 0.9981 (added 2.76 ha)  
+   river 64 (30 ha on 400): without the second pass held/asked 0.8209; with it 0.8209 (added 0 ha)  
+   river 91 (30 ha on 400): without the second pass held/asked 0.9328; with it 0.9328 (added 0 ha)  
+   river 101 (30 ha on 400): without the second pass held/asked 0.8408; with it 0.9833 (added 4.98 ha)  
+   river 8 (30 ha on 400): without the second pass held/asked 0.534; with it 1.0374 (added 13.26 ha)  
+   relief 1 at 110 m, centre moved: without the second pass held/asked 0.978; with it 1.0085 (added 5.85 ha)  
+   river 12 at 110 m, centre moved: without the second pass held/asked 0.9895; with it 1.0048 (added 2.98 ha)  
+   river 13 at 45 m, centre moved: without the second pass held/asked 0.9809; with it 0.9925 (added 2.76 ha)  
+   river 16 at 110 m, centre moved: without the second pass held/asked 0.9885; with it 1.0006 (added 2.65 ha)  
+   relief 20 at 110 m, centre moved: without the second pass held/asked 0.9671; with it 0.9743 (added 2 ha)  
+   relief 23 at 110 m, centre moved: without the second pass held/asked 0.9895; with it 0.9994 (added 2.27 ha)  
+   river 25 at 110 m, centre moved: without the second pass held/asked 0.9802; with it 0.9927 (added 3.52 ha)  
+   river 29 at 110 m, centre moved: without the second pass held/asked 0.9905; with it 0.9991 (added 2.92 ha)  
+   relief 31: without the second pass held/asked 0.9871; with it 0.9932 (added 1.41 ha)  
+   river 38 at 60 m, centre moved: without the second pass held/asked 0.9822; with it 0.9942 (added 3.57 ha)  
+   relief 62: without the second pass held/asked 0.9403; with it 0.99 (added 10.18 ha)  
+   relief 8: without the second pass held/asked 0.9425; with it 1.0636 (added 13.96 ha) FALLS BACK WITH IT the line runs near the older wall nowhere long enough
+
+================ THE CHECK'S OWN 188 TOWNS: 188 towns (tree), 188 (base)
+REFUSED on base: 1 of 188
+    relief 303 growth 4 | S5 E_SELF_INTERSECT 
+REFUSED on tree: 0 of 188
+ROADS LEFT OUT over the 187 towns laid on both sides (missing = unserved + short; roads laid; unserved; short): base (39, 2252, 36, 3), tree (35, 2234, 32, 3)
+   at CITY size (187 towns): base (39, 2252, 36, 3), tree (35, 2234, 32, 3)
+   unserved by (side, walled stage, why): {('base', False, 'inner'): 1, ('base', False, 'invalid'): 25, ('base', False, 'outer'): 9, ('base', True, 'invalid'): 1, ('tree', False, 'invalid'): 18, ('tree', False, 'outer'): 13, ('tree', True, 'invalid'): 1}
+   LOST by the round, stage by stage: 6; WON: 10; net -4. Of the lost, served by a fall-back a stage (the stage asked again with no foot, the run with fewer unserved kept): 0; served with the foot never read: 0
+   | relief 215 [] | stage 3 (last) | n 19>23 c 7>9 picks 12>14 short 0>0 unserved 0>1 | pick 6 outer | lost 1 | missing with the fall-back None, with no foot None | the fall-back serves 0 | []
+   | river 215 at 110 m, centre moved [] | stage 3 (last) | n 22>22 c 7>8 picks 15>14 short 0>0 unserved 0>1 | pick 13 outer | lost 1 | missing with the fall-back None, with no foot None | the fall-back serves 0 | []
+   | river 202 growth 2 [] | stage 3 (last) | n 15>15 c 8>8 picks 7>7 short 0>0 unserved 0>1 | pick 4 outer (outside) | lost 1 | missing with the fall-back None, with no foot None | the fall-back serves 0 | []
+   | relief 20 coarse [] | stage 3 (last) | n 19>19 c 8>8 picks 10>10 short 1>1 unserved 0>3 | pick 6 outer; pick 7 invalid/way; pick 8 outer | lost 3 | missing with the fall-back None, with no foot None | the fall-back serves 0 | []
+FOOT on base: 9418 m within 15 m of a wall and over 60 m from a gate; 81204 m within 40 m and over 80 m from a gate; of 5970318 m of later main road; route.nodes 24991440; worst town (850, 'relief 215')
+FOOT on tree: 1094 m within 15 m of a wall and over 60 m from a gate; 50578 m within 40 m and over 80 m from a gate; of 5921030 m of later main road; route.nodes 28476570; worst town (196, 'relief 239 coarse growth 1.6')
+TWO WALLS: 146 towns on the tree, 146 on the base; at CITY 146
+  CITY: 146 two-walled; a `shared` record 35; share a line 28; all near 0; waists alone 5; KEEP TWO LINES where a stretch was read 2; on the base 34 ran nearer than 150 m over more than 200 m
+     two lines: river 239 | no clear side between the two walls at an end of the stretch about (32728, -839) | course [True, None, 2] | least 1496 nearOff 558
+     two lines: relief 20 coarse | no clear side between the two walls at an end of the stretch about (19480, -41857) | course [True, None, 0] | least 4395 nearOff 376
+     shared 330 to 2129 m; wedges 81 to 96 degrees; land held / asked 0.9329 to 1.025; outside 3 %: [('relief 178 coarse growth 1.6', 0.9329, 'added 0'), ('flat 8', 0.9349, 'added 0')]
+     stretch as laid against both walls' edges (bothM - stretches), worst: 0 m; walls not one closed run each: []
+     pieces between the walls: 147; least wide land 16.6 ha (relief 178 coarse growth 1.6); under 7 ha or without a gate in or out: 0 []
+     on the base: 151 pieces, under 7 ha or gateless 3
+     gates of the later wall within 60 m of another gate: []; base [('relief 203', 1), ('relief 224', 1), ('relief 203 coarse', 1), ('relief 224 coarse', 1), ('relief 239 coarse growth 1.6', 1), ('river 215 at 45 m, centre moved', 1), ('river 215 at 110 m, centre moved', 1), ('relief 203 at 45 m, centre moved', 1), ('relief 209 at 45 m, centre moved', 1), ('relief 239 coarse', 1), ('river 207 at 45 m, centre moved', 1), ('river 207 at 110 m, centre moved', 1), ('relief 207 at 45 m, centre moved', 1), ('relief 303 growth 2', 1), ('relief 303 growth 3', 1), ('river 224', 1), ('relief 178 coarse growth 1.6', 1), ('river 208 at 45 m, centre moved', 1), ('river 211 at 45 m, centre moved', 1), ('river 208 at 110 m, centre moved', 1), ('river 211 at 110 m, centre moved', 1), ('relief 208 at 45 m, centre moved', 1), ('relief 211 at 45 m, centre moved', 1)]
+     loose strip runs (m): tree [0.3, 0.3, 0.3, 0.3, 0.3, 0.4, 0.6]; least distance between the walls off the shared line: [(166, 'relief 209 at 45 m, centre moved'), (172, 'river 208 at 110 m, centre moved'), (179, 'relief 208 at 45 m, centre moved'), (181, 'river 215 at 110 m, centre moved'), (184, 'relief 207 at 45 m, centre moved'), (184, 'river 215 at 45 m, centre moved')]
+     second walls not on their course: tree 0
+     second walls not on their course: base 4
+         ('relief 224', [False, 'over water', 0])
+         ('relief 239 coarse', [False, 'E_INVARIANT water: the committed wall edge -12024,-10295 → -11929,-10229 lies over water or a reservation and carries no wall_gate (§4.4 *Water and the waterfront*; N-54 (1))', 0])
+         ('relief 207 at 45 m, centre moved', [False, 'E_INVARIANT water: the committed wall edge -60817,90128 → -60858,90038 lies over water or a reservation and carries no wall_gate (§4.4 *Water and the waterfront*; N-54 (1))', 0])
+         ('river 211 at 110 m, centre moved', [False, 'over water', 0])
+     roads through the later wall off every gate (furtherCrossings): tree [('river 239', 2)]; base [('flat 6', 1), ('river 239', 2)]
+  small: 0 two-walled; a `shared` record 0; share a line 0; all near 0; waists alone 0; KEEP TWO LINES where a stretch was read 0; on the base 0 ran nearer than 150 m over more than 200 m
+     pieces between the walls: 0; least wide land None ha (); under 7 ha or without a gate in or out: 0 []
+     on the base: 0 pieces, under 7 ha or gateless 0
+     gates of the later wall within 60 m of another gate: []; base []
+     loose strip runs (m): tree []; least distance between the walls off the shared line: []
+     second walls not on their course: tree 0
+     second walls not on their course: base 0
+     roads through the later wall off every gate (furtherCrossings): tree []; base []
+COURSES THAT NAME WATER: 4
+     ('base', 'relief 224', [False, 'over water', 0])
+     ('base', 'relief 239 coarse', [False, 'E_INVARIANT water: the committed wall edge -12024,-10295 → -11929,-10229 lies over water or a reservation and carries no wall_gate (§4.4 *Water and the waterfront*; N-54 (1))', 0])
+     ('base', 'relief 207 at 45 m, centre moved', [False, 'E_INVARIANT water: the committed wall edge -60817,90128 → -60858,90038 lies over water or a reservation and carries no wall_gate (§4.4 *Water and the waterfront*; N-54 (1))', 0])
+     ('base', 'river 211 at 110 m, centre moved', [False, 'over water', 0])
+DIGEST the base's: 91 of 187; of the towns with one wall 41 of 41; of two-walled towns with no `shared` record 49 of 111
+ms a town: tree 7686, base 7661
+
+REPEAT: digests equal 15 of 15 []

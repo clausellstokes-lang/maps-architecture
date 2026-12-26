@@ -1,0 +1,6 @@
+import { L, town } from './town.mts';
+const d = (p: any, a: any, b: any): number => { const ex = b.x - a.x; const ey = b.y - a.y; const t = Math.max(0, Math.min(1, ((p.x - a.x) * ex + (p.y - a.y) * ey) / (ex * ex + ey * ey || 1))); return Math.hypot(p.x - a.x - t * ex, p.y - a.y - t * ey); };
+const toRing = (p: any, r: any[]): number => { let m = Infinity; for (let i = 0; i < r.length; i += 1) m = Math.min(m, d(p, r[i], r[(i + 1) % r.length])); return m; };
+const t = town({ fix: 'river', seed: 109, area: 400, walled: 30, upTo: 'S5' }); const g = t.out.model.data.get('s5.growth'); const e = g.stages[1].boundary.set.outline; const w = g.stages[0].wall; const rs = g.slice.bankLater.rivers.map((r: any) => r.ring);
+const by = (l: any[]) => Math.min(...l.filter((p: any) => Math.min(...rs.map((r: any) => toRing(p, r))) < 6000).map((p: any) => toRing(p, w)));
+console.log('edge2 to wall1 by river', by(e), 'edge1 to edge2 by river', Math.min(...e.filter((p: any) => Math.min(...rs.map((r: any) => toRing(p, r))) < 6000).map((p: any) => toRing(p, g.slice.levelSet.outline))), 'wall2', by(g.stages[1].wall), g.stages[0].trace, t.commit?.traced.report.course, g.stages[1].trace.traced.report.course);

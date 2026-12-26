@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -355438652 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-355438652 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shared-line.test.ts (13 tests | 1 failed) 268ms
+   ❯ the near stretches of a line (5)
+     × two such places with no neighbourhood between them are one: under 7 ha, or land that no gate of the older wall opens on; the town's own land never 34ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-line.test.ts > the near stretches of a line > two such places with no neighbourhood between them are one: under 7 ha, or land that no gate of the older wall opens on; the town's own land never
+AssertionError: expected [ 2, 2 ] to deeply equal [ 1, 1 ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   1,
++   2,
++   2,
+  ]
+
+ ❯ test/growth/s5ab/shared-line.test.ts:79:62
+     77|     const count = (l: readonly LatticePoint[], gates: XY[]): number =>…
+     78|     expect([count(wide, []), count(wide, [inIt, behind]), count(wide, …
+     79|     expect([count(small, []), count(small, [inIt, behind])]).toEqual([…
+       |                                                              ^
+     80|     // With no gate behind either, the land there is the town's all th…
+     81|     const [s] = readNear(wide, OLDER, D, [polar(40_000, 40)]).stretche…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (13)
+   Start at  00:44:11
+   Duration  5.95s (transform 82%, import 12%, tests 5%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.70s · 82% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

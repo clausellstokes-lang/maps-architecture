@@ -1,0 +1,120 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -328054569 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-328054569 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shared-towns.test.ts (14 tests | 1 failed | 10 skipped) 26090ms
+   ❯ two walls on one bank share one line (LINE 1) (4)
+     × no place of a later road on the stretch nor within 60 m of its ends, and none of the stage's roads between it and the older wall 8493ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-towns.test.ts > two walls on one bank share one line (LINE 1) > no place of a later road on the stretch nor within 60 m of its ends, and none of the stage's roads between it and the older wall
+AssertionError: expected [ { …(4) }, { …(4) }, …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "at": {
++       "x": -4554,
++       "y": -35090,
++     },
++     "bearingCdeg": 18739,
++     "edge": [
++       6410,
++       6290,
++     ],
++     "outside": false,
++   },
++   {
++     "at": {
++       "x": -3284,
++       "y": -35835,
++     },
++     "bearingCdeg": 18524,
++     "edge": [
++       6411,
++       6290,
++     ],
++     "outside": false,
++   },
++   {
++     "at": {
++       "x": -5021,
++       "y": -34825,
++     },
++     "bearingCdeg": 18820,
++     "edge": [
++       6410,
++       6289,
++     ],
++     "outside": false,
++   },
++   {
++     "at": {
++       "x": -1261,
++       "y": -36980,
++     },
++     "bearingCdeg": 18195,
++     "edge": [
++       6291,
++       6171,
++     ],
++     "outside": false,
++   },
++   {
++     "at": {
++       "x": -817,
++       "y": -37230,
++     },
++     "bearingCdeg": 18126,
++     "edge": [
++       6291,
++       6172,
++     ],
++     "outside": false,
++   },
++   {
++     "at": {
++       "x": -33152,
++       "y": -10811,
++     },
++     "bearingCdeg": 25194,
++     "edge": [
++       7720,
++       7719,
++     ],
++     "outside": false,
++   },
++   {
++     "at": {
++       "x": -35559,
++       "y": -8819,
++     },
++     "bearingCdeg": 25607,
++     "edge": [
++       7839,
++       7838,
++     ],
++     "outside": false,
++   },
++ ]
+
+ ❯ test/growth/s5ab/shared-towns.test.ts:137:92
+    135|       expect(near.stretches).toHaveLength(1);
+    136|       expect(s2.picks.length).toBeGreaterThan(0);
+    137|       for (const p of s2.picks) expect(p.alternatives.filter((c) => ne…
+       |                                                                                            ^
+    138|       const { points } = g.slice.lattice;
+    139|       for (const r of s2.roads) expect(r.nodes.filter((v) => near.betw…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 10 skipped (14)
+   Start at  01:04:19
+   Duration  29.38s (tests 89%, transform 9%, import 2%)
+

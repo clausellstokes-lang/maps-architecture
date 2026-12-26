@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 85130ms
+   ❯ the gates by the river and the bridge's (LINE 4) (8)
+     × river CITY 190 with a limit of 15, its first wall far from the river: gate 0 leads over the bridge the last wall comes to 4550ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > river CITY 190 with a limit of 15, its first wall far from the river: gate 0 leads over the bridge the last wall comes to
+AssertionError: expected 'none' to be 'bridge:19' // Object.is equality
+
+Expected: "bridge:19"
+Received: "none"
+
+ ❯ test/siting/bank.test.ts:489:43
+    487|     expect(s.site.land.regimes).toHaveLength(3);
+    488|     expect(toBank(bank, s.gates[0].at)).toBeGreaterThan(15_000);
+    489|     expect(s.report.river?.gates?.bridge).toBe('bridge:19');
+       |                                           ^
+    490|     landAndBridge(s);
+    491|     // Its road comes to the river at the front of all the walled land…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 28 passed (31)
+   Start at  21:40:11
+   Duration  89.48s (tests 95%, transform 4%, import 1%)
+

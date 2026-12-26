@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1163653451 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1163653451 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shared-line.test.ts (14 tests | 1 failed) 372ms
+   ❯ the joined line (9)
+     × no side of the joined line is shorter than a metre, wherever the later line's own points stand beside the joint 121ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-line.test.ts > the joined line > no side of the joined line is shorter than a metre, wherever the later line's own points stand beside the joint
+AssertionError: expected 91.35097153287424 to be greater than 100
+ ❯ test/growth/s5ab/shared-line.test.ts:152:113
+    150|       const { line } = join(cut);
+    151|       const n = line.length;
+    152|       expect(Math.min(...line.map((p, j) => Math.hypot(p.x - line[(j +…
+       |                                                                                                                 ^
+    153|     }
+    154|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (14)
+   Start at  00:51:15
+   Duration  3.77s (transform 75%, import 13%, tests 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.73s · 75% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

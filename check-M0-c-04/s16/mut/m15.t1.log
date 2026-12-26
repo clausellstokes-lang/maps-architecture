@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s16/mB
+
+ ❯ |layout| test/growth/s5ab/foot.test.ts (4 tests | 1 failed) 12845ms
+   ✓ a walled stage: off the line its own wall will stand on (2)
+     ✓ the frame open only back along the wall: no point of the road beyond 80 m from its gate within 45 m of the edge, inside or out 3506ms
+     ✓ where the land outside is a neck of 45 m beside the edge the road goes through it all the same, and near its gate the foot is no bar 2386ms
+   ❯ a stage without a wall: off the last wall (1)
+     × its ring shut, each road leaves a standing road outside and stays 45 m clear of the wall to the frame, from 260 m off it and round to its far side among them 6943ms
+   ↓ the river family (1)
+     · river CITY 1 to 20: at most half of the metres at a wall's foot, and no more roads missing
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/foot.test.ts > a stage without a wall: off the last wall > its ring shut, each road leaves a standing road outside and stays 45 m clear of the wall to the frame, from 260 m off it and round to its far side among them
+AssertionError: expected 0 to be greater than 20
+ ❯ test/growth/s5ab/foot.test.ts:115:23
+    113|     }
+    114|     // The stage's own edge, on which no wall will stand, is no line t…
+    115|     expect(byTheEdge).toBeGreaterThan(20);
+       |                       ^
+    116|   });
+    117| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (4)
+   Start at  04:53:15
+   Duration  15.85s (tests 82%, transform 16%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s16/mut/m15.t1.json
