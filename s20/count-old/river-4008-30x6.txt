@@ -1,0 +1,1 @@
+river 4008 0 j2 0.7s {"S1":210,"S3":508,"S4":0,"S5":0} walls  S3 E_SELF_INTERSECT F-WALL: the trace crosses the core after the union-simplify rung on the smoothed boundary (core); the later rungs are notBuilt('M1') (§5.2; C-0085)

@@ -1,0 +1,22 @@
+L1 7 ha made 0.7 ha | RED: by 150 m over 700 m: it crosses today, and keeps to its own bank with the law 911ms | 13s
+L1 the depth not asked | RED: 7.8 ha that are nowhere 100 m from the river go; seven metres deeper they stay 20ms | 17s
+L1 the depth read at the corners alone | RED: a piece of 9.8 ha whose straight side stands 231 m from the water is none of them, though no corner of the edge there is 100 m off 18ms | 19s
+L1 the tenth left out | RED: a river that lies straight at x 300: the 6.3 ha beyond it are a tenth of the 62, and the wall keeps them to the byte 19ms | 11s
+L1 the older wall not asked | RED: six crossings today, two with the law: the piece of 5.9 ha stays, for the walk past it comes nearer to the first wall than the edge does 1998ms | 32s
+L1 the river's width not granted | RED: six crossings today, two with the law: the piece of 5.9 ha stays, for the walk past it comes nearer to the first wall than the edge does 2047ms | 30s
+L1 a point free to jump the river | RED: by 35 m over 400 m: it crosses today, and keeps to its own bank with the law 2110ms | 24s
+L1 the bank not in shores | RED: by 35 m over 400 m: it crosses today, and keeps to its own bank with the law 1326ms | 16s
+L1 all or nothing | RED: no course without both: the less goes, the greater stays 1263ms | 18s
+L1 the largest first | RED: two small ones, 0.9 and 5.9 ha: both go 16ms | 13s
+L1 the plaza not asked | RED: land that holds the plaza is never such a piece 23ms | 17s
+L1 asked without wallsApartCm | RED: by 25 m over 300 m: it crosses today, and keeps to its own bank with the law 641ms | 10s
+L1 a course with a gate left taken | green | 77s
+L2 cuts at one place not merged | RED: a corner on the line: a touch where the street stays on one side, a passage where it goes on to the other 9ms | 5s
+L2 (a) not asked | RED: a corner on the line: a touch where the street stays on one side, a passage where it goes on to the other 13ms | 7s
+L2 the touch taken as today | RED: the nearest it passes through at, not the touch, though that is nearer 15ms | 7s
+L2 a touch by the length of street between | RED: a street that comes back 59 cm out touches it at both places, one that comes back 61 cm out passes through at both 22ms | 7s
+L2 60 cm made 0 | RED: a street that comes back 59 cm out touches it at both places, one that comes back 61 cm out passes through at both 13ms | 7s
+L2 the way's corners alone | RED: a straight street across a bend of the wall is 7 m from it between the two cuts: it passes through at both 8ms | 6s
+L2 the farthest cut taken | RED: the nearest it passes through at, not the touch, though that is nearer 10ms | 7s
+L2 the reach not asked | RED: the touch, where the passage lies out of reach, or in the water, or there is none 7ms | 6s
+L2 a touch refused where there is no other cut | RED: the touch, where the passage lies out of reach, or in the water, or there is none 6ms | 6s
