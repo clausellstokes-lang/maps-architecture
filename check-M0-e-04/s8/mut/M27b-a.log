@@ -1,0 +1,20 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-e-04/s8/m0
+
+ ✓ |layout| test/districts/ribbon.test.ts (21 tests) 3177ms
+   ✓ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (8)
+     ✓ the boundary itself, its collinear vertices merged, clipped to the frame, with no overlay and no offset 401ms
+     ✓ the same boundary round no ribbon keeps the cell’s 50 m, whatever walls stand; `ribbon` false and an empty `loose` are nothing 466ms
+   ✓ LINE 2: the law counts the land inside the last wall (7)
+     ✓ a suburb of 30 ha or of 90 in faces of 1 ha takes none of the seeds and ends in districts of the band’s top and floor at most 359ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  01:37:46
+   Duration  6.90s (tests 47%, transform 44%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.97s · 44% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-04/s8/mut/M27b-a.json

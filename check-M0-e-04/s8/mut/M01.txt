@@ -1,0 +1,9 @@
+M01	KILLED	first	8 red	L1: the 50 m kept round a ribbon
+  red: ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge the boundary itself, its collinear vertices merged, clipped to the frame, with no overlay and no offset
+  red: ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge two loose rings, 1 ha and 0.4 ha: every face in them a district’s, a main road parting the first in two, a lane not the second
+  red: ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge a part under 1 000 m² beside the wall is the hinterland’s, by the grower’s own compartments; one above it is a district
+  red: ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge a ribbon the river crosses gives its two banks to two districts
+  red: ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge two districts that meet across such a part alone are no neighbours in the quarters’ tree
+  red: ribbon.test.ts > LINE 2: the law counts the land inside the last wall three strips: three districts beside N_d, N_d inside; the law, the band and every seed read off the 100 ha the wall holds
+  red: ribbon.test.ts > LINE 2: the law counts the land inside the last wall a suburb of 30 ha or of 90 in faces of 1 ha takes none of the seeds and ends in districts of the band’s top and floor at most
+  red: ribbon.test.ts > LINE 2: the law counts the land inside the last wall a ribbon with no wall line given, and a last stage that is none, count every district and all the land

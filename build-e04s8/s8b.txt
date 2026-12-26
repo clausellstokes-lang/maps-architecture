@@ -1,0 +1,6 @@
+relief3000 13 rings=drawn s8=1
+relief3000 49 rings=drawn coarse=1 s8=1
+relief3000 3 rings=drawn s8=1
+relief3000 6 rings=drawn s8=1
+relief3000 8 rings=drawn s8=1
+relief3000 100 rings=drawn coarse=1 s8=1

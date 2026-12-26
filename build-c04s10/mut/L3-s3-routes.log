@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s10/2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1419351480 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1419351480 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-towns.test.ts (10 tests | 1 failed | 9 skipped) 25896ms
+   ❯ later stages of whole towns (M0-c-04 S9) (10)
+     × river CITY 9: the last edge stands more than 200 m beyond the last wall along the main roads alone, and not up the river (603 m once), nor where S3 saw a road and none was laid 25882ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-towns.test.ts > later stages of whole towns (M0-c-04 S9) > river CITY 9: the last edge stands more than 200 m beyond the last wall along the main roads alone, and not up the river (603 m once), nor where S3 saw a road and none was laid
+AssertionError: expected 74974.8011131919 to be less than or equal to 25000
+ ❯ test/growth/s5ab/later-towns.test.ts:45:95
+     43|     const far = edge.filter((p) => !insideOf(wall, p) && ringDist(p, w…
+     44|     expect(far.length).toBeGreaterThan(100);
+     45|     expect(Math.max(...far.map((p) => Math.min(...roads.map(([a, b]) =…
+       |                                                                                               ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  19:50:46
+   Duration  31.61s (tests 83%, transform 14%, import 3%)
+

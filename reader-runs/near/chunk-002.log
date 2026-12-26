@@ -1,0 +1,819 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/reader/plat
+
+ ❯ |layout| test/districts/walls.test.ts (4 tests | 1 failed) 109391ms
+   ❯ gate wards on two enceintes (C-0257; the g13 integration check’s B-1) (4)
+     × every gate ward sits within reach of its gate, on land met through compartments below the floor, behind its own wall and outside every inner enceinte; a gate with no free seat there, or beyond the limit, is dropped and reported 73226ms
+     ✓ two runs of one seed on two enceintes are identical (districts, typing, the report) 35859ms
+     ✓ the one-call form that cannot tell two enceintes apart, or a gate whose enceinte has no line, is refused 9ms
+     ✓ extramural (the typing’s relation): exactly the districts lying outside every wall line 294ms
+ ✓ |layout| test/districts/typing.test.ts (9 tests) 11ms
+stdout | test/growth/s5ab/bar-2.test.ts > the S5a / S5b bar on CITY seeds 21 – 40 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+21: 3.533 km/km², gates on primaries 1 of 13
+22: 3.575 km/km², gates on primaries 1 of 8
+23: 3.416 km/km², gates on primaries 1 of 12
+24: 3.359 km/km², gates on primaries 1 of 13
+25: 3.317 km/km², gates on primaries 1 of 13
+26: 3.499 km/km², gates on primaries 1 of 8
+27: 3.286 km/km², gates on primaries 1 of 12
+28: 3.512 km/km², gates on primaries 1 of 13
+29: 3.288 km/km², gates on primaries 1 of 13
+30: 3.437 km/km², gates on primaries 1 of 12
+31: 3.328 km/km², gates on primaries 1 of 12
+32: 3.300 km/km², gates on primaries 1 of 13
+33: 3.302 km/km², gates on primaries 1 of 13
+34: 3.913 km/km², gates on primaries 1 of 8
+35: 3.523 km/km², gates on primaries 1 of 12
+36: 3.253 km/km², gates on primaries 1 of 13
+37: 3.413 km/km², gates on primaries 1 of 13
+38: 3.521 km/km², gates on primaries 1 of 14
+39: 3.216 km/km², gates on primaries 1 of 12
+40: 3.590 km/km², gates on primaries 1 of 13
+
+ ❯ |layout| test/growth/s5ab/bar-2.test.ts (1 test | 1 failed) 405330ms
+   ❯ the S5a / S5b bar on CITY seeds 21 – 40 (1)
+     × nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 405328ms
+stdout | test/growth/s5ab/bar-3.test.ts > the S5a / S5b bar on CITY seeds 41 – 60 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+41: 3.805 km/km², gates on primaries 1 of 8
+42: 3.683 km/km², gates on primaries 1 of 8
+43: 3.611 km/km², gates on primaries 1 of 12
+44: 3.869 km/km², gates on primaries 1 of 8
+45: 3.751 km/km², gates on primaries 1 of 14
+46: 3.589 km/km², gates on primaries 1 of 12
+47: 3.434 km/km², gates on primaries 1 of 8
+48: 3.015 km/km², gates on primaries 1 of 13
+49: 3.522 km/km², gates on primaries 1 of 13
+50: 3.402 km/km², gates on primaries 1 of 8
+51: 3.611 km/km², gates on primaries 1 of 13
+52: 3.895 km/km², gates on primaries 1 of 8
+53: 3.788 km/km², gates on primaries 1 of 14
+54: 3.185 km/km², gates on primaries 1 of 13
+55: 3.841 km/km², gates on primaries 1 of 14
+56: 3.745 km/km², gates on primaries 1 of 8
+57: 3.961 km/km², gates on primaries 1 of 8
+58: 3.771 km/km², gates on primaries 1 of 8
+59: 3.566 km/km², gates on primaries 1 of 8
+60: 3.237 km/km², gates on primaries 1 of 12
+
+ ❯ |layout| test/growth/s5ab/bar-3.test.ts (1 test | 1 failed) 292405ms
+   ❯ the S5a / S5b bar on CITY seeds 41 – 60 (1)
+     × nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 292403ms
+stdout | test/growth/s5ab/bar-4.test.ts > the S5a / S5b bar on CITY seeds 61 – 80 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+61: 3.386 km/km², gates on primaries 1 of 8
+62: 3.686 km/km², gates on primaries 1 of 14
+63: 3.039 km/km², gates on primaries 1 of 12
+64: 3.218 km/km², gates on primaries 1 of 12
+65: 3.586 km/km², gates on primaries 1 of 8
+66: 3.190 km/km², gates on primaries 1 of 12
+67: 3.667 km/km², gates on primaries 1 of 8
+68: 3.376 km/km², gates on primaries 1 of 14
+69: 3.572 km/km², gates on primaries 1 of 8
+70: 3.728 km/km², gates on primaries 1 of 8
+71: 3.720 km/km², gates on primaries 1 of 13
+72: 3.188 km/km², gates on primaries 1 of 12
+73: 3.619 km/km², gates on primaries 1 of 13
+74: 3.480 km/km², gates on primaries 1 of 13
+75: 3.602 km/km², gates on primaries 1 of 13
+76: 3.424 km/km², gates on primaries 1 of 8
+77: 3.216 km/km², gates on primaries 1 of 12
+78: 3.870 km/km², gates on primaries 1 of 8
+79: 3.561 km/km², gates on primaries 1 of 8
+80: 3.497 km/km², gates on primaries 1 of 12
+
+ ❯ |layout| test/growth/s5ab/bar-4.test.ts (1 test | 1 failed) 308618ms
+   ❯ the S5a / S5b bar on CITY seeds 61 – 80 (1)
+     × nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 308616ms
+stdout | test/growth/s5ab/bar-1.test.ts > the S5a / S5b bar on CITY seeds 1 – 20 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+1: 3.570 km/km², gates on primaries 1 of 14
+2: 3.717 km/km², gates on primaries 1 of 8
+3: 3.773 km/km², gates on primaries 1 of 12
+4: 3.855 km/km², gates on primaries 1 of 8
+5: 3.820 km/km², gates on primaries 1 of 8
+6: 3.420 km/km², gates on primaries 1 of 12
+7: 3.333 km/km², gates on primaries 1 of 12
+8: 3.600 km/km², gates on primaries 1 of 14
+9: 3.506 km/km², gates on primaries 1 of 12
+10: 3.676 km/km², gates on primaries 1 of 8
+11: 3.918 km/km², gates on primaries 1 of 8
+12: 3.362 km/km², gates on primaries 1 of 13
+13: 3.284 km/km², gates on primaries 1 of 13
+14: 3.965 km/km², gates on primaries 1 of 8
+15: 3.599 km/km², gates on primaries 1 of 13
+16: 3.325 km/km², gates on primaries 1 of 13
+17: 3.108 km/km², gates on primaries 1 of 12
+18: 3.497 km/km², gates on primaries 1 of 8
+19: 3.542 km/km², gates on primaries 1 of 13
+20: 3.195 km/km², gates on primaries 1 of 12
+
+ ❯ |layout| test/growth/s5ab/bar-1.test.ts (1 test | 1 failed) 364701ms
+   ❯ the S5a / S5b bar on CITY seeds 1 – 20 (1)
+     × nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 364697ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/walls.test.ts > gate wards on two enceintes (C-0257; the g13 integration check’s B-1) > every gate ward sits within reach of its gate, on land met through compartments below the floor, behind its own wall and outside every inner enceinte; a gate with no free seat there, or beyond the limit, is dropped and reported
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/districts/walls.test.ts:103:34
+    101|         // behind its own wall and outside every inner enceinte: every…
+    102|         expect([...regionsOfOwner(t, ward.id)]).toEqual([own]);
+    103|         expect(ward.growthStage).toBe(t.growth.stages.filter((st) => s…
+       |                                  ^
+    104|         wardsOf[own] += 1;
+    105|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/growth/s5ab/bar-1.test.ts > the S5a / S5b bar on CITY seeds 1 – 20 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+AssertionError: §13.2 S5b statistics (descriptive):
+1: 3.570 km/km², gates on primaries 1 of 14
+2: 3.717 km/km², gates on primaries 1 of 8
+3: 3.773 km/km², gates on primaries 1 of 12
+4: 3.855 km/km², gates on primaries 1 of 8
+5: 3.820 km/km², gates on primaries 1 of 8
+6: 3.420 km/km², gates on primaries 1 of 12
+7: 3.333 km/km², gates on primaries 1 of 12
+8: 3.600 km/km², gates on primaries 1 of 14
+9: 3.506 km/km², gates on primaries 1 of 12
+10: 3.676 km/km², gates on primaries 1 of 8
+11: 3.918 km/km², gates on primaries 1 of 8
+12: 3.362 km/km², gates on primaries 1 of 13
+13: 3.284 km/km², gates on primaries 1 of 13
+14: 3.965 km/km², gates on primaries 1 of 8
+15: 3.599 km/km², gates on primaries 1 of 13
+16: 3.325 km/km², gates on primaries 1 of 13
+17: 3.108 km/km², gates on primaries 1 of 12
+18: 3.497 km/km², gates on primaries 1 of 8
+19: 3.542 km/km², gates on primaries 1 of 13
+20: 3.195 km/km², gates on primaries 1 of 12: expected [ …(130) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 1: stage 3: T as it stood differs from a full recompute at 46189 nodes",
++   "seed 1: stage 3: the length N_k read, 568986.674414244 cm, is not the boundary's 1069549.246537788 cm",
++   "seed 1: way:14: its course does not pass its destination",
++   "seed 1: way:15: its course does not pass its destination",
++   "seed 1: way:16: its course does not pass its destination",
++   "seed 1: way:17: its course does not pass its destination",
++   "seed 1: way:18: its course does not pass its destination",
++   "seed 2: stage 2: T as it stood differs from a full recompute at 46185 nodes",
++   "seed 2: stage 2: the length N_k read, 559368.0246308668 cm, is not the boundary's 1340376.126179631 cm",
++   "seed 2: way:18: its course does not pass its destination",
++   "seed 2: way:19: its course does not pass its destination",
++   "seed 3: stage 3: T as it stood differs from a full recompute at 46178 nodes",
++   "seed 3: stage 3: the length N_k read, 579338.6770610448 cm, is not the boundary's 1412330.718255597 cm",
++   "seed 3: way:12: its course does not pass its destination",
++   "seed 3: way:13: its course does not pass its destination",
++   "seed 3: way:15: its course does not pass its destination",
++   "seed 3: way:16: its course does not pass its destination",
++   "seed 4: stage 2: T as it stood differs from a full recompute at 46190 nodes",
++   "seed 4: stage 2: the length N_k read, 600734.203653438 cm, is not the boundary's 1308747.3893597606 cm",
++   "seed 4: way:16: its course does not pass its destination",
++   "seed 4: way:17: its course does not pass its destination",
++   "seed 4: way:18: its course does not pass its destination",
++   "seed 4: way:19: its course does not pass its destination",
++   "seed 4: way:20: its course does not pass its destination",
++   "seed 5: stage 2: T as it stood differs from a full recompute at 46176 nodes",
++   "seed 5: stage 2: the length N_k read, 566251.42516746 cm, is not the boundary's 1540559.8399987128 cm",
++   "seed 5: way:16: its course does not pass its destination",
++   "seed 5: way:17: its course does not pass its destination",
++   "seed 5: way:18: its course does not pass its destination",
++   "seed 5: way:19: its course does not pass its destination",
++   "seed 6: stage 3: T as it stood differs from a full recompute at 46177 nodes",
++   "seed 6: stage 3: the length N_k read, 565400.3079856647 cm, is not the boundary's 1316052.6470595896 cm",
++   "seed 6: way:12: its course does not pass its destination",
++   "seed 6: way:13: its course does not pass its destination",
++   "seed 6: way:14: its course does not pass its destination",
++   "seed 6: way:15: its course does not pass its destination",
++   "seed 6: way:16: its course does not pass its destination",
++   "seed 7: stage 3: T as it stood differs from a full recompute at 46180 nodes",
++   "seed 7: stage 3: the length N_k read, 556076.0833058745 cm, is not the boundary's 1047687.8196523434 cm",
++   "seed 7: way:12: its course does not pass its destination",
++   "seed 7: way:13: its course does not pass its destination",
++   "seed 7: way:14: its course does not pass its destination",
++   "seed 7: way:15: its course does not pass its destination",
++   "seed 8: stage 3: T as it stood differs from a full recompute at 46187 nodes",
++   "seed 8: stage 3: the length N_k read, 567055.0610847623 cm, is not the boundary's 1066117.3014034799 cm",
++   "seed 8: stage 3: c recorded 8 vs 10 crossings of the standing ways with the boundary as picked",
++   "seed 8: way:14: its course does not pass its destination",
++   "seed 8: way:15: its course does not pass its destination",
++   "seed 8: way:16: its course does not pass its destination",
++   "seed 8: way:17: its course does not pass its destination",
++   "seed 8: way:18: its course does not pass its destination",
++   "seed 9: stage 3: T as it stood differs from a full recompute at 46175 nodes",
++   "seed 9: stage 3: the length N_k read, 563975.8272391466 cm, is not the boundary's 1258110.8297987236 cm",
++   "seed 9: way:12: its course does not pass its destination",
++   "seed 9: way:14: its course does not pass its destination",
++   "seed 9: way:15: its course does not pass its destination",
++   "seed 9: way:16: its course does not pass its destination",
++   "seed 10: stage 2: T as it stood differs from a full recompute at 46183 nodes",
++   "seed 10: stage 2: the length N_k read, 568788.5440610299 cm, is not the boundary's 1300816.681797449 cm",
++   "seed 10: stage 2: c recorded 8 vs 10 crossings of the standing ways with the boundary as picked",
++   "seed 10: way:16: its course does not pass its destination",
++   "seed 10: way:17: its course does not pass its destination",
++   "seed 10: way:18: its course does not pass its destination",
++   "seed 10: way:19: its course does not pass its destination",
++   "seed 10: way:20: its course does not pass its destination",
++   "seed 11: stage 2: T as it stood differs from a full recompute at 46191 nodes",
++   "seed 11: stage 2: the length N_k read, 562660.3844614222 cm, is not the boundary's 1381675.2353965407 cm",
++   "seed 11: stage 2: c recorded 8 vs 10 crossings of the standing ways with the boundary as picked",
++   "seed 11: way:16: its course does not pass its destination",
++   "seed 11: way:17: its course does not pass its destination",
++   "seed 11: way:18: its course does not pass its destination",
++   "seed 11: way:20: its course does not pass its destination",
++   "seed 12: stage 3: T as it stood differs from a full recompute at 46186 nodes",
++   "seed 12: stage 3: the length N_k read, 560016.3520234158 cm, is not the boundary's 928150.4715589331 cm",
++   "seed 12: way:14: its course does not pass its destination",
++   "seed 12: way:15: its course does not pass its destination",
++   "seed 12: way:16: its course does not pass its destination",
++   "seed 12: way:17: its course does not pass its destination",
++   "seed 13: stage 3: T as it stood differs from a full recompute at 46185 nodes",
++   "seed 13: stage 3: the length N_k read, 563144.6324832662 cm, is not the boundary's 903957.5562749058 cm",
++   "seed 13: way:13: its course does not pass its destination",
++   "seed 13: way:14: its course does not pass its destination",
++   "seed 13: way:15: its course does not pass its destination",
++   "seed 13: way:16: its course does not pass its destination",
++   "seed 13: way:17: its course does not pass its destination",
++   "seed 14: stage 2: T as it stood differs from a full recompute at 46199 nodes",
++   "seed 14: stage 2: the length N_k read, 561265.6481749285 cm, is not the boundary's 1429839.7566483996 cm",
++   "seed 14: way:16: its course does not pass its destination",
++   "seed 14: way:17: its course does not pass its destination",
++   "seed 14: way:18: its course does not pass its destination",
++   "seed 14: way:19: its course does not pass its destination",
++   "seed 15: stage 3: T as it stood differs from a full recompute at 46182 nodes",
++   "seed 15: stage 3: the length N_k read, 577167.7250545407 cm, is not the boundary's 1147830.9891332998 cm",
++   "seed 15: way:13: its course does not pass its destination",
++   "seed 15: way:15: its course does not pass its destination",
++   "seed 15: way:16: its course does not pass its destination",
++   "seed 15: way:17: its course does not pass its destination",
++   "seed 16: stage 3: T as it stood differs from a full recompute at 46192 nodes",
++   "seed 16: stage 3: the length N_k read, 594159.8183082127 cm, is not the boundary's 1017924.6020053895 cm",
++   "seed 16: way:13: its course does not pass its destination",
++   "seed 16: way:14: its course does not pass its destination",
++   "seed 16: way:15: its course does not pass its destination",
++   "seed 16: way:16: its course does not pass its destination",
++   "seed 16: way:17: its course does not pass its destination",
++   "seed 17: stage 3: T as it stood differs from a full recompute at 46197 nodes",
++   "seed 17: stage 3: the length N_k read, 568673.1499202452 cm, is not the boundary's 1374398.2138611043 cm",
++   "seed 17: way:12: its course does not pass its destination",
++   "seed 17: way:13: its course does not pass its destination",
++   "seed 17: way:14: its course does not pass its destination",
++   "seed 17: way:16: its course does not pass its destination",
++   "seed 18: stage 2: T as it stood differs from a full recompute at 46187 nodes",
++   "seed 18: stage 2: the length N_k read, 576732.4583927565 cm, is not the boundary's 833426.1404858078 cm",
++   "seed 18: way:17: its course does not pass its destination",
++   "seed 18: way:18: its course does not pass its destination",
++   "seed 18: way:19: its course does not pass its destination",
++   "seed 18: way:20: its course does not pass its destination",
++   "seed 18: way:21: its course does not pass its destination",
++   "seed 19: stage 3: T as it stood differs from a full recompute at 46185 nodes",
++   "seed 19: stage 3: the length N_k read, 548763.7277247614 cm, is not the boundary's 1215737.5731541223 cm",
++   "seed 19: way:13: its course does not pass its destination",
++   "seed 19: way:14: its course does not pass its destination",
++   "seed 19: way:15: its course does not pass its destination",
++   "seed 19: way:16: its course does not pass its destination",
++   "seed 20: stage 3: T as it stood differs from a full recompute at 46188 nodes",
++   "seed 20: stage 3: the length N_k read, 575129.5756741823 cm, is not the boundary's 1049201.6591357763 cm",
++   "seed 20: way:12: its course does not pass its destination",
++   "seed 20: way:13: its course does not pass its destination",
++   "seed 20: way:14: its course does not pass its destination",
++   "seed 20: way:15: its course does not pass its destination",
++   "seed 20: way:16: its course does not pass its destination",
++ ]
+
+ ❯ test/growth/s5ab/bar.ts:57:25
+     55|       console.log(text);
+     56|       writeBarRows(process.env.PLAT_S5B_ROWS, rows);
+     57|       expect(bad, text).toEqual([]);
+       |                         ^
+     58|     });
+     59|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/growth/s5ab/bar-2.test.ts > the S5a / S5b bar on CITY seeds 21 – 40 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+AssertionError: §13.2 S5b statistics (descriptive):
+21: 3.533 km/km², gates on primaries 1 of 13
+22: 3.575 km/km², gates on primaries 1 of 8
+23: 3.416 km/km², gates on primaries 1 of 12
+24: 3.359 km/km², gates on primaries 1 of 13
+25: 3.317 km/km², gates on primaries 1 of 13
+26: 3.499 km/km², gates on primaries 1 of 8
+27: 3.286 km/km², gates on primaries 1 of 12
+28: 3.512 km/km², gates on primaries 1 of 13
+29: 3.288 km/km², gates on primaries 1 of 13
+30: 3.437 km/km², gates on primaries 1 of 12
+31: 3.328 km/km², gates on primaries 1 of 12
+32: 3.300 km/km², gates on primaries 1 of 13
+33: 3.302 km/km², gates on primaries 1 of 13
+34: 3.913 km/km², gates on primaries 1 of 8
+35: 3.523 km/km², gates on primaries 1 of 12
+36: 3.253 km/km², gates on primaries 1 of 13
+37: 3.413 km/km², gates on primaries 1 of 13
+38: 3.521 km/km², gates on primaries 1 of 14
+39: 3.216 km/km², gates on primaries 1 of 12
+40: 3.590 km/km², gates on primaries 1 of 13: expected [ …(129) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 21: stage 3: T as it stood differs from a full recompute at 46185 nodes",
++   "seed 21: stage 3: the length N_k read, 562302.1157476266 cm, is not the boundary's 1417212.4394964583 cm",
++   "seed 21: way:13: its course does not pass its destination",
++   "seed 21: way:14: its course does not pass its destination",
++   "seed 21: way:16: its course does not pass its destination",
++   "seed 22: stage 2: T as it stood differs from a full recompute at 46187 nodes",
++   "seed 22: stage 2: the length N_k read, 556642.5147481052 cm, is not the boundary's 1387708.2421521202 cm",
++   "seed 22: way:16: its course does not pass its destination",
++   "seed 22: way:17: its course does not pass its destination",
++   "seed 22: way:18: its course does not pass its destination",
++   "seed 22: way:19: its course does not pass its destination",
++   "seed 23: stage 3: T as it stood differs from a full recompute at 46197 nodes",
++   "seed 23: stage 3: the length N_k read, 586828.8907545917 cm, is not the boundary's 889554.5180849847 cm",
++   "seed 23: stage 3: c recorded 8 vs 10 crossings of the standing ways with the boundary as picked",
++   "seed 23: way:12: its course does not pass its destination",
++   "seed 23: way:13: its course does not pass its destination",
++   "seed 23: way:14: its course does not pass its destination",
++   "seed 23: way:15: its course does not pass its destination",
++   "seed 23: way:16: its course does not pass its destination",
++   "seed 24: stage 3: T as it stood differs from a full recompute at 46181 nodes",
++   "seed 24: stage 3: the length N_k read, 564216.7731509224 cm, is not the boundary's 1117117.8256337568 cm",
++   "seed 24: way:13: its course does not pass its destination",
++   "seed 24: way:14: its course does not pass its destination",
++   "seed 24: way:15: its course does not pass its destination",
++   "seed 24: way:16: its course does not pass its destination",
++   "seed 24: way:17: its course does not pass its destination",
++   "seed 25: stage 3: T as it stood differs from a full recompute at 46190 nodes",
++   "seed 25: stage 3: the length N_k read, 588127.5669398097 cm, is not the boundary's 882466.620071518 cm",
++   "seed 25: way:13: its course does not pass its destination",
++   "seed 25: way:14: its course does not pass its destination",
++   "seed 25: way:15: its course does not pass its destination",
++   "seed 25: way:16: its course does not pass its destination",
++   "seed 25: way:17: its course does not pass its destination",
++   "seed 26: stage 2: T as it stood differs from a full recompute at 46182 nodes",
++   "seed 26: stage 2: the length N_k read, 585634.8746318215 cm, is not the boundary's 873073.6047271641 cm",
++   "seed 26: way:16: its course does not pass its destination",
++   "seed 26: way:17: its course does not pass its destination",
++   "seed 26: way:18: its course does not pass its destination",
++   "seed 26: way:19: its course does not pass its destination",
++   "seed 26: way:20: its course does not pass its destination",
++   "seed 27: stage 3: T as it stood differs from a full recompute at 46188 nodes",
++   "seed 27: stage 3: the length N_k read, 584829.2667753669 cm, is not the boundary's 872558.6355954197 cm",
++   "seed 27: way:12: its course does not pass its destination",
++   "seed 27: way:13: its course does not pass its destination",
++   "seed 27: way:14: its course does not pass its destination",
++   "seed 27: way:15: its course does not pass its destination",
++   "seed 27: way:16: its course does not pass its destination",
++   "seed 28: stage 3: T as it stood differs from a full recompute at 46199 nodes",
++   "seed 28: stage 3: the length N_k read, 562900.5342890507 cm, is not the boundary's 1029444.3644775505 cm",
++   "seed 28: way:13: its course does not pass its destination",
++   "seed 28: way:14: its course does not pass its destination",
++   "seed 28: way:15: its course does not pass its destination",
++   "seed 28: way:16: its course does not pass its destination",
++   "seed 28: way:17: its course does not pass its destination",
++   "seed 29: stage 3: T as it stood differs from a full recompute at 46194 nodes",
++   "seed 29: stage 3: the length N_k read, 577628.71055315 cm, is not the boundary's 853303.4684061969 cm",
++   "seed 29: way:13: its course does not pass its destination",
++   "seed 29: way:14: its course does not pass its destination",
++   "seed 29: way:15: its course does not pass its destination",
++   "seed 29: way:16: its course does not pass its destination",
++   "seed 29: way:17: its course does not pass its destination",
++   "seed 30: stage 3: T as it stood differs from a full recompute at 46186 nodes",
++   "seed 30: stage 3: the length N_k read, 573661.094747411 cm, is not the boundary's 1356769.5979345934 cm",
++   "seed 30: way:12: its course does not pass its destination",
++   "seed 30: way:13: its course does not pass its destination",
++   "seed 30: way:14: its course does not pass its destination",
++   "seed 30: way:16: its course does not pass its destination",
++   "seed 31: stage 3: T as it stood differs from a full recompute at 46186 nodes",
++   "seed 31: stage 3: the length N_k read, 562646.8801380048 cm, is not the boundary's 1408355.4057012596 cm",
++   "seed 31: way:12: its course does not pass its destination",
++   "seed 31: way:13: its course does not pass its destination",
++   "seed 31: way:14: its course does not pass its destination",
++   "seed 31: way:15: its course does not pass its destination",
++   "seed 31: way:16: its course does not pass its destination",
++   "seed 32: stage 3: T as it stood differs from a full recompute at 46181 nodes",
++   "seed 32: stage 3: the length N_k read, 562291.2176893067 cm, is not the boundary's 863026.6451138548 cm",
++   "seed 32: way:14: its course does not pass its destination",
++   "seed 32: way:15: its course does not pass its destination",
++   "seed 32: way:16: its course does not pass its destination",
++   "seed 33: stage 3: T as it stood differs from a full recompute at 46200 nodes",
++   "seed 33: stage 3: the length N_k read, 575299.5690349352 cm, is not the boundary's 1150452.4135259853 cm",
++   "seed 33: way:13: its course does not pass its destination",
++   "seed 33: way:14: its course does not pass its destination",
++   "seed 33: way:15: its course does not pass its destination",
++   "seed 33: way:16: its course does not pass its destination",
++   "seed 33: way:17: its course does not pass its destination",
++   "seed 34: stage 2: T as it stood differs from a full recompute at 46196 nodes",
++   "seed 34: stage 2: the length N_k read, 563796.4003053245 cm, is not the boundary's 1206898.610591877 cm",
++   "seed 34: way:17: its course does not pass its destination",
++   "seed 34: way:18: its course does not pass its destination",
++   "seed 34: way:19: its course does not pass its destination",
++   "seed 34: way:20: its course does not pass its destination",
++   "seed 34: way:21: its course does not pass its destination",
++   "seed 35: stage 3: T as it stood differs from a full recompute at 46178 nodes",
++   "seed 35: stage 3: the length N_k read, 573236.1936565404 cm, is not the boundary's 1321419.6365725251 cm",
++   "seed 35: way:12: its course does not pass its destination",
++   "seed 35: way:13: its course does not pass its destination",
++   "seed 35: way:14: its course does not pass its destination",
++   "seed 35: way:15: its course does not pass its destination",
++   "seed 35: way:16: its course does not pass its destination",
++   "seed 36: stage 3: T as it stood differs from a full recompute at 46183 nodes",
++   "seed 36: stage 3: the length N_k read, 557811.0188595143 cm, is not the boundary's 1222831.528765665 cm",
++   "seed 36: way:13: its course does not pass its destination",
++   "seed 36: way:15: its course does not pass its destination",
++   "seed 37: stage 3: T as it stood differs from a full recompute at 46188 nodes",
++   "seed 37: stage 3: the length N_k read, 537805.726475565 cm, is not the boundary's 1144377.0150699972 cm",
++   "seed 37: way:13: its course does not pass its destination",
++   "seed 37: way:14: its course does not pass its destination",
++   "seed 37: way:15: its course does not pass its destination",
++   "seed 37: way:16: its course does not pass its destination",
++   "seed 38: stage 3: T as it stood differs from a full recompute at 46187 nodes",
++   "seed 38: stage 3: the length N_k read, 568992.8168505593 cm, is not the boundary's 1137955.0869777554 cm",
++   "seed 38: way:14: its course does not pass its destination",
++   "seed 38: way:15: its course does not pass its destination",
++   "seed 38: way:16: its course does not pass its destination",
++   "seed 38: way:17: its course does not pass its destination",
++   "seed 39: stage 3: T as it stood differs from a full recompute at 46185 nodes",
++   "seed 39: stage 3: the length N_k read, 553057.291199878 cm, is not the boundary's 815588.8030587838 cm",
++   "seed 39: way:12: its course does not pass its destination",
++   "seed 39: way:13: its course does not pass its destination",
++   "seed 39: way:14: its course does not pass its destination",
++   "seed 39: way:15: its course does not pass its destination",
++   "seed 40: stage 3: T as it stood differs from a full recompute at 46189 nodes",
++   "seed 40: stage 3: the length N_k read, 580185.8826494607 cm, is not the boundary's 1326707.3825675522 cm",
++   "seed 40: way:13: its course does not pass its destination",
++   "seed 40: way:14: its course does not pass its destination",
++   "seed 40: way:15: its course does not pass its destination",
++   "seed 40: way:16: its course does not pass its destination",
++   "seed 40: way:17: its course does not pass its destination",
++ ]
+
+ ❯ test/growth/s5ab/bar.ts:57:25
+     55|       console.log(text);
+     56|       writeBarRows(process.env.PLAT_S5B_ROWS, rows);
+     57|       expect(bad, text).toEqual([]);
+       |                         ^
+     58|     });
+     59|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/growth/s5ab/bar-3.test.ts > the S5a / S5b bar on CITY seeds 41 – 60 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+AssertionError: §13.2 S5b statistics (descriptive):
+41: 3.805 km/km², gates on primaries 1 of 8
+42: 3.683 km/km², gates on primaries 1 of 8
+43: 3.611 km/km², gates on primaries 1 of 12
+44: 3.869 km/km², gates on primaries 1 of 8
+45: 3.751 km/km², gates on primaries 1 of 14
+46: 3.589 km/km², gates on primaries 1 of 12
+47: 3.434 km/km², gates on primaries 1 of 8
+48: 3.015 km/km², gates on primaries 1 of 13
+49: 3.522 km/km², gates on primaries 1 of 13
+50: 3.402 km/km², gates on primaries 1 of 8
+51: 3.611 km/km², gates on primaries 1 of 13
+52: 3.895 km/km², gates on primaries 1 of 8
+53: 3.788 km/km², gates on primaries 1 of 14
+54: 3.185 km/km², gates on primaries 1 of 13
+55: 3.841 km/km², gates on primaries 1 of 14
+56: 3.745 km/km², gates on primaries 1 of 8
+57: 3.961 km/km², gates on primaries 1 of 8
+58: 3.771 km/km², gates on primaries 1 of 8
+59: 3.566 km/km², gates on primaries 1 of 8
+60: 3.237 km/km², gates on primaries 1 of 12: expected [ …(131) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 41: stage 2: T as it stood differs from a full recompute at 46196 nodes",
++   "seed 41: stage 2: the length N_k read, 556028.9598838466 cm, is not the boundary's 1467820.005122277 cm",
++   "seed 41: way:16: its course does not pass its destination",
++   "seed 41: way:17: its course does not pass its destination",
++   "seed 41: way:18: its course does not pass its destination",
++   "seed 41: way:19: its course does not pass its destination",
++   "seed 42: stage 2: T as it stood differs from a full recompute at 46183 nodes",
++   "seed 42: stage 2: the length N_k read, 561302.4388923753 cm, is not the boundary's 1089783.015374907 cm",
++   "seed 42: way:16: its course does not pass its destination",
++   "seed 42: way:17: its course does not pass its destination",
++   "seed 42: way:18: its course does not pass its destination",
++   "seed 42: way:19: its course does not pass its destination",
++   "seed 43: stage 3: T as it stood differs from a full recompute at 46189 nodes",
++   "seed 43: stage 3: the length N_k read, 578224.3033253708 cm, is not the boundary's 1320178.306078458 cm",
++   "seed 43: stage 3: c recorded 8 vs 14 crossings of the standing ways with the boundary as picked",
++   "seed 43: way:12: its course does not pass its destination",
++   "seed 43: way:13: its course does not pass its destination",
++   "seed 43: way:14: its course does not pass its destination",
++   "seed 43: way:16: its course does not pass its destination",
++   "seed 44: stage 2: T as it stood differs from a full recompute at 46183 nodes",
++   "seed 44: stage 2: the length N_k read, 590724.6398844551 cm, is not the boundary's 1314383.1936653638 cm",
++   "seed 44: way:17: its course does not pass its destination",
++   "seed 44: way:19: its course does not pass its destination",
++   "seed 44: way:20: its course does not pass its destination",
++   "seed 45: stage 3: T as it stood differs from a full recompute at 46185 nodes",
++   "seed 45: stage 3: the length N_k read, 602397.1341115953 cm, is not the boundary's 1023416.7659604654 cm",
++   "seed 45: way:14: its course does not pass its destination",
++   "seed 45: way:15: its course does not pass its destination",
++   "seed 45: way:16: its course does not pass its destination",
++   "seed 45: way:17: its course does not pass its destination",
++   "seed 45: way:18: its course does not pass its destination",
++   "seed 46: stage 3: T as it stood differs from a full recompute at 46194 nodes",
++   "seed 46: stage 3: the length N_k read, 571009.2817247781 cm, is not the boundary's 1328111.9426093365 cm",
++   "seed 46: way:12: its course does not pass its destination",
++   "seed 46: way:13: its course does not pass its destination",
++   "seed 46: way:14: its course does not pass its destination",
++   "seed 46: way:15: its course does not pass its destination",
++   "seed 46: way:16: its course does not pass its destination",
++   "seed 47: stage 2: T as it stood differs from a full recompute at 46174 nodes",
++   "seed 47: stage 2: the length N_k read, 563781.7833707791 cm, is not the boundary's 1101343.197534128 cm",
++   "seed 47: way:16: its course does not pass its destination",
++   "seed 47: way:17: its course does not pass its destination",
++   "seed 47: way:18: its course does not pass its destination",
++   "seed 47: way:19: its course does not pass its destination",
++   "seed 47: way:20: its course does not pass its destination",
++   "seed 48: stage 3: T as it stood differs from a full recompute at 46182 nodes",
++   "seed 48: stage 3: the length N_k read, 557250.9380378496 cm, is not the boundary's 1280773.1243821646 cm",
++   "seed 48: stage 3: c recorded 8 vs 10 crossings of the standing ways with the boundary as picked",
++   "seed 48: way:13: its course does not pass its destination",
++   "seed 48: way:14: its course does not pass its destination",
++   "seed 48: way:15: its course does not pass its destination",
++   "seed 49: stage 3: T as it stood differs from a full recompute at 46181 nodes",
++   "seed 49: stage 3: the length N_k read, 579488.2364357279 cm, is not the boundary's 903882.9630891395 cm",
++   "seed 49: way:13: its course does not pass its destination",
++   "seed 49: way:14: its course does not pass its destination",
++   "seed 49: way:15: its course does not pass its destination",
++   "seed 49: way:16: its course does not pass its destination",
++   "seed 49: way:17: its course does not pass its destination",
++   "seed 50: stage 2: T as it stood differs from a full recompute at 46186 nodes",
++   "seed 50: stage 2: the length N_k read, 565542.8722751236 cm, is not the boundary's 769003.7621493556 cm",
++   "seed 50: way:16: its course does not pass its destination",
++   "seed 50: way:17: its course does not pass its destination",
++   "seed 50: way:18: its course does not pass its destination",
++   "seed 50: way:19: its course does not pass its destination",
++   "seed 50: way:20: its course does not pass its destination",
++   "seed 51: stage 3: T as it stood differs from a full recompute at 46188 nodes",
++   "seed 51: stage 3: the length N_k read, 566471.0820402259 cm, is not the boundary's 1399257.5196142953 cm",
++   "seed 51: way:14: its course does not pass its destination",
++   "seed 51: way:15: its course does not pass its destination",
++   "seed 51: way:16: its course does not pass its destination",
++   "seed 51: way:17: its course does not pass its destination",
++   "seed 52: stage 2: T as it stood differs from a full recompute at 46167 nodes",
++   "seed 52: stage 2: the length N_k read, 582510.6084013499 cm, is not the boundary's 1538356.8363370325 cm",
++   "seed 52: way:17: its course does not pass its destination",
++   "seed 52: way:18: its course does not pass its destination",
++   "seed 52: way:19: its course does not pass its destination",
++   "seed 52: way:20: its course does not pass its destination",
++   "seed 52: way:21: its course does not pass its destination",
++   "seed 53: stage 3: T as it stood differs from a full recompute at 46186 nodes",
++   "seed 53: stage 3: the length N_k read, 557838.6462284416 cm, is not the boundary's 1550458.9424379638 cm",
++   "seed 53: way:15: its course does not pass its destination",
++   "seed 53: way:16: its course does not pass its destination",
++   "seed 53: way:17: its course does not pass its destination",
++   "seed 54: stage 3: T as it stood differs from a full recompute at 46199 nodes",
++   "seed 54: stage 3: the length N_k read, 561854.9109783777 cm, is not the boundary's 934979.9394604048 cm",
++   "seed 54: stage 3: c recorded 8 vs 10 crossings of the standing ways with the boundary as picked",
++   "seed 54: way:13: its course does not pass its destination",
++   "seed 54: way:14: its course does not pass its destination",
++   "seed 54: way:15: its course does not pass its destination",
++   "seed 54: way:16: its course does not pass its destination",
++   "seed 55: stage 3: T as it stood differs from a full recompute at 46181 nodes",
++   "seed 55: stage 3: the length N_k read, 564669.2950910575 cm, is not the boundary's 1610560.8958509373 cm",
++   "seed 55: way:14: its course does not pass its destination",
++   "seed 55: way:15: its course does not pass its destination",
++   "seed 55: way:16: its course does not pass its destination",
++   "seed 55: way:18: its course does not pass its destination",
++   "seed 56: stage 2: T as it stood differs from a full recompute at 46191 nodes",
++   "seed 56: stage 2: the length N_k read, 562190.3229422362 cm, is not the boundary's 1055056.9539025861 cm",
++   "seed 56: stage 2: c recorded 8 vs 12 crossings of the standing ways with the boundary as picked",
++   "seed 56: way:16: its course does not pass its destination",
++   "seed 56: way:17: its course does not pass its destination",
++   "seed 56: way:18: its course does not pass its destination",
++   "seed 56: way:19: its course does not pass its destination",
++   "seed 57: stage 2: T as it stood differs from a full recompute at 46187 nodes",
++   "seed 57: stage 2: the length N_k read, 566427.4180180903 cm, is not the boundary's 1217119.980922855 cm",
++   "seed 57: stage 2: c recorded 8 vs 9 crossings of the standing ways with the boundary as picked",
++   "seed 57: way:17: its course does not pass its destination",
++   "seed 57: way:18: its course does not pass its destination",
++   "seed 57: way:19: its course does not pass its destination",
++   "seed 57: way:20: its course does not pass its destination",
++   "seed 57: way:21: its course does not pass its destination",
++   "seed 58: stage 2: T as it stood differs from a full recompute at 46171 nodes",
++   "seed 58: stage 2: the length N_k read, 571599.9734760475 cm, is not the boundary's 1341645.013182196 cm",
++   "seed 58: way:16: its course does not pass its destination",
++   "seed 58: way:17: its course does not pass its destination",
++   "seed 58: way:18: its course does not pass its destination",
++   "seed 58: way:19: its course does not pass its destination",
++   "seed 58: way:20: its course does not pass its destination",
++   "seed 59: stage 2: T as it stood differs from a full recompute at 46186 nodes",
++   "seed 59: stage 2: the length N_k read, 576922.6947753439 cm, is not the boundary's 1254612.560834639 cm",
++   "seed 59: way:16: its course does not pass its destination",
++   "seed 59: way:17: its course does not pass its destination",
++   "seed 59: way:18: its course does not pass its destination",
++   "seed 59: way:20: its course does not pass its destination",
++   "seed 60: stage 3: T as it stood differs from a full recompute at 46171 nodes",
++   "seed 60: stage 3: the length N_k read, 567870.794518929 cm, is not the boundary's 1088798.2716052495 cm",
++   "seed 60: way:12: its course does not pass its destination",
++   "seed 60: way:13: its course does not pass its destination",
++   "seed 60: way:14: its course does not pass its destination",
++   "seed 60: way:15: its course does not pass its destination",
++   "seed 60: way:16: its course does not pass its destination",
++ ]
+
+ ❯ test/growth/s5ab/bar.ts:57:25
+     55|       console.log(text);
+     56|       writeBarRows(process.env.PLAT_S5B_ROWS, rows);
+     57|       expect(bad, text).toEqual([]);
+       |                         ^
+     58|     });
+     59|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/growth/s5ab/bar-4.test.ts > the S5a / S5b bar on CITY seeds 61 – 80 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+AssertionError: §13.2 S5b statistics (descriptive):
+61: 3.386 km/km², gates on primaries 1 of 8
+62: 3.686 km/km², gates on primaries 1 of 14
+63: 3.039 km/km², gates on primaries 1 of 12
+64: 3.218 km/km², gates on primaries 1 of 12
+65: 3.586 km/km², gates on primaries 1 of 8
+66: 3.190 km/km², gates on primaries 1 of 12
+67: 3.667 km/km², gates on primaries 1 of 8
+68: 3.376 km/km², gates on primaries 1 of 14
+69: 3.572 km/km², gates on primaries 1 of 8
+70: 3.728 km/km², gates on primaries 1 of 8
+71: 3.720 km/km², gates on primaries 1 of 13
+72: 3.188 km/km², gates on primaries 1 of 12
+73: 3.619 km/km², gates on primaries 1 of 13
+74: 3.480 km/km², gates on primaries 1 of 13
+75: 3.602 km/km², gates on primaries 1 of 13
+76: 3.424 km/km², gates on primaries 1 of 8
+77: 3.216 km/km², gates on primaries 1 of 12
+78: 3.870 km/km², gates on primaries 1 of 8
+79: 3.561 km/km², gates on primaries 1 of 8
+80: 3.497 km/km², gates on primaries 1 of 12: expected [ …(126) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 61: stage 2: T as it stood differs from a full recompute at 46178 nodes",
++   "seed 61: stage 2: the length N_k read, 571287.731161792 cm, is not the boundary's 1152887.1807626598 cm",
++   "seed 61: stage 2: c recorded 8 vs 10 crossings of the standing ways with the boundary as picked",
++   "seed 61: way:16: its course does not pass its destination",
++   "seed 61: way:17: its course does not pass its destination",
++   "seed 61: way:18: its course does not pass its destination",
++   "seed 61: way:19: its course does not pass its destination",
++   "seed 61: way:20: its course does not pass its destination",
++   "seed 62: stage 3: T as it stood differs from a full recompute at 46188 nodes",
++   "seed 62: stage 3: the length N_k read, 568585.0512826681 cm, is not the boundary's 1052838.5866111058 cm",
++   "seed 62: way:14: its course does not pass its destination",
++   "seed 62: way:15: its course does not pass its destination",
++   "seed 62: way:16: its course does not pass its destination",
++   "seed 62: way:17: its course does not pass its destination",
++   "seed 62: way:18: its course does not pass its destination",
++   "seed 63: stage 3: T as it stood differs from a full recompute at 46175 nodes",
++   "seed 63: stage 3: the length N_k read, 561464.4691047854 cm, is not the boundary's 1066871.1439732884 cm",
++   "seed 63: stage 3: c recorded 8 vs 10 crossings of the standing ways with the boundary as picked",
++   "seed 63: way:12: its course does not pass its destination",
++   "seed 63: way:14: its course does not pass its destination",
++   "seed 63: way:15: its course does not pass its destination",
++   "seed 64: stage 3: T as it stood differs from a full recompute at 46186 nodes",
++   "seed 64: stage 3: the length N_k read, 552348.0308477457 cm, is not the boundary's 1204185.8577432986 cm",
++   "seed 64: stage 3: c recorded 8 vs 10 crossings of the standing ways with the boundary as picked",
++   "seed 64: way:12: its course does not pass its destination",
++   "seed 64: way:13: its course does not pass its destination",
++   "seed 64: way:15: its course does not pass its destination",
++   "seed 65: stage 2: T as it stood differs from a full recompute at 46168 nodes",
++   "seed 65: stage 2: the length N_k read, 561902.8179255293 cm, is not the boundary's 943769.598839082 cm",
++   "seed 65: way:17: its course does not pass its destination",
++   "seed 65: way:18: its course does not pass its destination",
++   "seed 65: way:19: its course does not pass its destination",
++   "seed 66: stage 3: T as it stood differs from a full recompute at 46181 nodes",
++   "seed 66: stage 3: the length N_k read, 578872.4706210758 cm, is not the boundary's 946692.0196121639 cm",
++   "seed 66: way:12: its course does not pass its destination",
++   "seed 66: way:13: its course does not pass its destination",
++   "seed 66: way:14: its course does not pass its destination",
++   "seed 66: way:15: its course does not pass its destination",
++   "seed 66: way:16: its course does not pass its destination",
++   "seed 67: stage 2: T as it stood differs from a full recompute at 46185 nodes",
++   "seed 67: stage 2: the length N_k read, 572997.3129221336 cm, is not the boundary's 930612.8268842115 cm",
++   "seed 67: way:17: its course does not pass its destination",
++   "seed 67: way:18: its course does not pass its destination",
++   "seed 67: way:19: its course does not pass its destination",
++   "seed 67: way:20: its course does not pass its destination",
++   "seed 67: way:21: its course does not pass its destination",
++   "seed 68: stage 3: T as it stood differs from a full recompute at 46195 nodes",
++   "seed 68: stage 3: the length N_k read, 557525.1714845996 cm, is not the boundary's 1215624.8801088172 cm",
++   "seed 68: way:14: its course does not pass its destination",
++   "seed 68: way:15: its course does not pass its destination",
++   "seed 68: way:16: its course does not pass its destination",
++   "seed 68: way:17: its course does not pass its destination",
++   "seed 69: stage 2: T as it stood differs from a full recompute at 46185 nodes",
++   "seed 69: stage 2: the length N_k read, 566409.7872707341 cm, is not the boundary's 899964.6060160907 cm",
++   "seed 69: way:17: its course does not pass its destination",
++   "seed 69: way:18: its course does not pass its destination",
++   "seed 69: way:19: its course does not pass its destination",
++   "seed 69: way:20: its course does not pass its destination",
++   "seed 69: way:21: its course does not pass its destination",
++   "seed 70: stage 2: T as it stood differs from a full recompute at 46173 nodes",
++   "seed 70: stage 2: the length N_k read, 571793.4584023145 cm, is not the boundary's 1140359.420385096 cm",
++   "seed 70: way:16: its course does not pass its destination",
++   "seed 70: way:17: its course does not pass its destination",
++   "seed 70: way:18: its course does not pass its destination",
++   "seed 70: way:19: its course does not pass its destination",
++   "seed 71: stage 3: T as it stood differs from a full recompute at 46184 nodes",
++   "seed 71: stage 3: the length N_k read, 556566.4408351913 cm, is not the boundary's 1278115.1229090814 cm",
++   "seed 71: way:14: its course does not pass its destination",
++   "seed 71: way:15: its course does not pass its destination",
++   "seed 71: way:16: its course does not pass its destination",
++   "seed 71: way:17: its course does not pass its destination",
++   "seed 72: stage 3: T as it stood differs from a full recompute at 46178 nodes",
++   "seed 72: stage 3: the length N_k read, 552579.3948547374 cm, is not the boundary's 987689.0941598602 cm",
++   "seed 72: way:12: its course does not pass its destination",
++   "seed 72: way:13: its course does not pass its destination",
++   "seed 72: way:14: its course does not pass its destination",
++   "seed 72: way:15: its course does not pass its destination",
++   "seed 73: stage 3: T as it stood differs from a full recompute at 46185 nodes",
++   "seed 73: stage 3: the length N_k read, 562957.0174782072 cm, is not the boundary's 1095379.7293464693 cm",
++   "seed 73: way:13: its course does not pass its destination",
++   "seed 73: way:14: its course does not pass its destination",
++   "seed 73: way:15: its course does not pass its destination",
++   "seed 73: way:16: its course does not pass its destination",
++   "seed 73: way:17: its course does not pass its destination",
++   "seed 74: stage 3: T as it stood differs from a full recompute at 46192 nodes",
++   "seed 74: stage 3: the length N_k read, 563464.3313995673 cm, is not the boundary's 1476176.9186722396 cm",
++   "seed 74: way:13: its course does not pass its destination",
++   "seed 74: way:14: its course does not pass its destination",
++   "seed 74: way:15: its course does not pass its destination",
++   "seed 74: way:16: its course does not pass its destination",
++   "seed 74: way:17: its course does not pass its destination",
++   "seed 75: stage 3: T as it stood differs from a full recompute at 46186 nodes",
++   "seed 75: stage 3: the length N_k read, 566074.5669508721 cm, is not the boundary's 1331951.2019141247 cm",
++   "seed 75: way:14: its course does not pass its destination",
++   "seed 75: way:16: its course does not pass its destination",
++   "seed 76: stage 2: T as it stood differs from a full recompute at 46185 nodes",
++   "seed 76: stage 2: the length N_k read, 569068.4856823881 cm, is not the boundary's 1163885.1911900702 cm",
++   "seed 76: way:16: its course does not pass its destination",
++   "seed 76: way:17: its course does not pass its destination",
++   "seed 76: way:18: its course does not pass its destination",
++   "seed 77: stage 3: T as it stood differs from a full recompute at 46193 nodes",
++   "seed 77: stage 3: the length N_k read, 586967.1554769332 cm, is not the boundary's 1047145.1864751908 cm",
++   "seed 77: way:12: its course does not pass its destination",
++   "seed 77: way:13: its course does not pass its destination",
++   "seed 77: way:14: its course does not pass its destination",
++   "seed 77: way:15: its course does not pass its destination",
++   "seed 77: way:16: its course does not pass its destination",
++   "seed 78: stage 2: T as it stood differs from a full recompute at 46176 nodes",
++   "seed 78: stage 2: the length N_k read, 572390.8864633233 cm, is not the boundary's 1438115.011260547 cm",
++   "seed 78: way:16: its course does not pass its destination",
++   "seed 78: way:17: its course does not pass its destination",
++   "seed 78: way:18: its course does not pass its destination",
++   "seed 78: way:19: its course does not pass its destination",
++   "seed 78: way:20: its course does not pass its destination",
++   "seed 79: stage 2: T as it stood differs from a full recompute at 46192 nodes",
++   "seed 79: stage 2: the length N_k read, 567709.988060723 cm, is not the boundary's 1272553.3169548337 cm",
++   "seed 79: stage 2: c recorded 8 vs 10 crossings of the standing ways with the boundary as picked",
++   "seed 79: way:18: its course does not pass its destination",
++   "seed 79: way:19: its course does not pass its destination",
++   "seed 79: way:20: its course does not pass its destination",
++   "seed 80: stage 3: T as it stood differs from a full recompute at 46190 nodes",
++   "seed 80: stage 3: the length N_k read, 560703.103018949 cm, is not the boundary's 1350098.560884952 cm",
++   "seed 80: way:12: its course does not pass its destination",
++   "seed 80: way:13: its course does not pass its destination",
++   "seed 80: way:14: its course does not pass its destination",
++   "seed 80: way:15: its course does not pass its destination",
++ ]
+
+ ❯ test/growth/s5ab/bar.ts:57:25
+     55|       console.log(text);
+     56|       writeBarRows(process.env.PLAT_S5B_ROWS, rows);
+     57|       expect(bad, text).toEqual([]);
+       |                         ^
+     58|     });
+     59|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  5 failed | 1 passed (6)
+      Tests  5 failed | 12 passed (17)
+   Start at  17:24:59
+   Duration  1490.68s (tests 99%)
+
+JSON report written to /home/user/maps-scratch/waves/reader-runs/near/chunk-002.json

@@ -1,0 +1,3 @@
+flat 1 rings=drawn
+flat 3 rings=drawn
+river 9 rings=drawn

@@ -1,0 +1,203 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-e-04/s8/m0
+
+ ❯ |layout| test/districts/ribbon.test.ts (21 tests | 7 failed) 3374ms
+   ❯ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (8)
+     ✓ the boundary itself, its collinear vertices merged, clipped to the frame, with no overlay and no offset 450ms
+     ✓ with no offset a boundary that is no simple ring gives the outline of its region or is refused, never itself (C-0458’s reading) 150ms
+     ✓ the same boundary round no ribbon keeps the cell’s 50 m, whatever walls stand; `ribbon` false and an empty `loose` are nothing 549ms
+     × two loose rings, 1 ha and 0.4 ha: every face in them a district’s, a main road parting the first in two, a lane not the second 357ms
+     × a part under 1 000 m² beside the wall is the hinterland’s, by the grower’s own compartments; one above it is a district 129ms
+     × a small part inside the wall is no scrap of these: it stays the town’s 136ms
+     ✓ a ribbon the river crosses gives its two banks to two districts 113ms
+     ✓ two districts that meet across such a part alone are no neighbours in the quarters’ tree 104ms
+   ❯ LINE 2: the law counts the land inside the last wall (7)
+     × three strips: three districts beside N_d, N_d inside; the law, the band and every seed read off the 100 ha the wall holds 99ms
+     × a suburb of 30 ha or of 90 in faces of 1 ha takes none of the seeds and ends in districts of the band’s top and floor at most 147ms
+     × of two walls the last one is read; the land between them is counted 125ms
+     ✓ a ribbon with no wall line given, and a last stage that is none, count every district and all the land 316ms
+     ✓ a bridgehead outside the last wall seeds no ward across it and is named among the dropped, in the features’ order; one inside, or on the line, stands 296ms
+     × the wards’ limit is a third of the law’s number inside the wall, however much land lies outside 196ms
+     ✓ a row of plots 20 m deep behind the wall’s strip stands as a district of its own 101ms
+   ✓ the districts beside N_d in the grower (4)
+     ✓ the floor’s stop reads the districts inside alone: three strips more let none of them go 23ms
+     ✓ small ones outside go together although the stop has come, never across the wall 12ms
+     ✓ the count step counts none of them and moves none of them 14ms
+     ✓ in a loose ring the two sides of a main road stay two; elsewhere they go together 12ms
+   ✓ the scraps outside the last wall (2)
+     ✓ a face 331 m by 20 clear of the wall’s line is none, at that line it is one; inside the wall both are 26ms
+     ✓ a face 331 m by 42 at the wall’s line, a lane inside over its whole length, is none and stands on its own; inside the wall the lane counts 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge > two loose rings, 1 ha and 0.4 ha: every face in them a district’s, a main road parting the first in two, a lane not the second
+AssertionError: expected [ 12, 12, 110.4 ] to deeply equal [ 12, 12, 109 ]
+
+- Expected
++ Received
+
+  [
+    12,
+    12,
+-   109,
++   110.4,
+  ]
+
+ ❯ test/districts/ribbon.test.ts:140:69
+    138|     expect(s.outside.length).toBe(6);
+    139|     const b = sides(bare);
+    140|     expect([s.inside.length, t.out.report.nd, t.out.report.landHa]).to…
+       |                                                                     ^
+    141|     expect(b.outside.length).toBe(3);
+    142|     expect(t.out.report.unowned).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge > a part under 1 000 m² beside the wall is the hinterland’s, by the grower’s own compartments; one above it is a district
+AssertionError: expected [ +0, 3, 101.16 ] to deeply equal [ +0, 3, 100 ]
+
+- Expected
++ Received
+
+  [
+    0,
+    3,
+-   100,
++   101.16,
+  ]
+
+ ❯ test/districts/ribbon.test.ts:162:84
+    160|     expect(t.out.report.leftOpen.parts).toBe(4);
+    161|     expect(Math.round(t.out.report.leftOpen.areaCm2 / 1e4)).toBe(900 +…
+    162|     expect([t.out.report.unowned, t.out.report.apart.length, t.out.rep…
+       |                                                                                    ^
+    163|     for (const [x, y] of [[1015, 65], [1015, 355], [1015, 375], [1050,…
+    164|     // the seam between the last scrap and the district beside it, alo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge > a small part inside the wall is no scrap of these: it stays the town’s
+AssertionError: expected [ +0, +0, 109 ] to deeply equal [ +0, +0, 100 ]
+
+- Expected
++ Received
+
+  [
+    0,
+    0,
+-   100,
++   109,
+  ]
+
+ ❯ test/districts/ribbon.test.ts:173:86
+    171|     // 800 m² in the lower left corner, the wall on two sides and a ma…
+    172|     const t = made({ ...THREE, lines: [...(THREE.lines ?? []), { pts: …
+    173|     expect([t.out.report.leftOpen.parts, t.out.report.unowned, t.out.r…
+       |                                                                                      ^
+    174|     expect(t.out.districts.map((d) => d.id)).toContain(at(t, 20, 10));
+    175|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 2: the law counts the land inside the last wall > three strips: three districts beside N_d, N_d inside; the law, the band and every seed read off the 100 ha the wall holds
+AssertionError: expected [ 109, 12, …(1) ] to deeply equal [ Array(3) ]
+
+- Expected
++ Received
+
+  [
+-   100,
+-   11,
++   109,
++   12,
+    [
+-     4.545454545454546,
+-     13.636363636363637,
++     4.541666666666667,
++     13.625,
+    ],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:205:73
+    203|     const s = sides(t);
+    204|     const law = countLaw(100);
+    205|     expect([t.out.report.landHa, t.out.report.nd, t.out.report.bandHa]…
+       |                                                                         ^
+    206|     expect([t.out.report.apart.length, s.outside.length, t.out.report.…
+    207|     expect(Math.abs(s.inside.length - law.n)).toBeLessThanOrEqual(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 2: the law counts the land inside the last wall > a suburb of 30 ha or of 90 in faces of 1 ha takes none of the seeds and ends in districts of the band’s top and floor at most
+AssertionError: expected [ 130, 13, 13, +0 ] to deeply equal [ 100, 11, 11, +0 ]
+
+- Expected
++ Received
+
+  [
+-   100,
+-   11,
+-   11,
++   130,
++   13,
++   13,
+    0,
+  ]
+
+ ❯ test/districts/ribbon.test.ts:222:52
+    220|       const s = sides(t);
+    221|       const r = t.out.report;
+    222|       expect([r.landHa, r.nd, r.seeds, r.unowned]).toEqual([100, 11, 1…
+       |                                                    ^
+    223|       expect(Math.abs(s.inside.length - 11)).toBeLessThanOrEqual(1);
+    224|       expect(Math.round(s.outside.reduce((sum, id) => sum + s.areaCm2(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 2: the law counts the land inside the last wall > of two walls the last one is read; the land between them is counted
+AssertionError: expected [ 109, 3 ] to deeply equal [ 100, 3 ]
+
+- Expected
++ Received
+
+  [
+-   100,
++   109,
+    3,
+  ]
+
+ ❯ test/districts/ribbon.test.ts:233:62
+    231|   it('of two walls the last one is read; the land between them is coun…
+    232|     const t = made({ ...THREE, innerWall: true });
+    233|     expect([t.out.report.landHa, t.out.report.apart.length]).toEqual([…
+       |                                                              ^
+    234|     expect(Math.abs(sides(t).inside.length - 11)).toBeLessThanOrEqual(…
+    235|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 2: the law counts the land inside the last wall > the wards’ limit is a third of the law’s number inside the wall, however much land lies outside
+AssertionError: expected 5 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 5
+
+ ❯ test/districts/ribbon.test.ts:261:75
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 14 passed (21)
+   Start at  01:35:15
+   Duration  7.13s (tests 48%, transform 43%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.02s · 43% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-04/s8/mut/M14-a.json

@@ -1,0 +1,26 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/planner/ends.test.ts (22 tests) 258ms
+ ✓ |layout| test/infill/planner/corner.test.ts (15 tests) 637ms
+ ✓ |layout| test/infill/plan/write.test.ts (9 tests) 6797ms
+   ✓ S8's output made of the plan is the arena ladder's (line 1) (6)
+     ✓ two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2773ms
+     ✓ two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1914ms
+     ✓ the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1270ms
+   ✓ the layout's own two tests beside the kernel's proof (line 2) (3)
+     ✓ the lane a refusal belongs to: by the row set of the edge named; for a piece of a standing edge, and for the commit's row, the lane that ends on a point named 383ms
+ ✓ |layout| test/infill/planner/fillet.test.ts (9 tests) 480ms
+ ✓ |layout| test/infill/planner/determinism.test.ts (12 tests) 122ms
+ ✓ |layout| test/infill/planner/faceset.test.ts (8 tests) 470ms
+
+ Test Files  6 passed (6)
+      Tests  75 passed (75)
+   Start at  00:25:54
+   Duration  16.09s (tests 58%, transform 27%, import 14%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.08s · 27% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-e04s8/six/chunk-020.json

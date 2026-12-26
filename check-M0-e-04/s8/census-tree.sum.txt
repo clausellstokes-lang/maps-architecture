@@ -1,0 +1,20 @@
+425 records
+threw: []
+refused or bug: 3
+   flat 8 area=240 | ['S5 E_SELF_INTERSECT'] | ['S5 E_SELF_INTERSECT F-WALL: the trace crosses the core after the union-simplify rung on the smoothed boundary ']
+   river 1 area=240 | ['S5 E_SELF_INTERSECT'] | ['S5 E_SELF_INTERSECT F-WALL: the trace crosses the core after the union-simplify rung on the smoothed boundary ']
+   river 8 area=240 | ['S5 E_SELF_INTERSECT'] | ['S5 E_SELF_INTERSECT F-WALL: the trace crosses the core after the union-simplify rung on the smoothed boundary ']
+reach S6: 422  ribbon: 422  not ribbon: []
+S6 warnings: []
+unowned>0: []  landNoOwnerInPerim>0: []
+twoSided>0: []  noFace>0: []  workCut: []
+inside not within one of nd: [('river 2 test=1', 4, 6)]
+apart != outside: []
+districts != inside+outside: []
+least district outside (m2): min 1012  under 1000: []
+perimeter is the boundary on ribbon towns: 422 of 422  not: []
+non-ribbon perimeter distance (cm): []
+hinterland land inside the perimeter != leftOpen: [] 0
+hinterland inside the last wall and the perimeter (m2) > 0: [('flat 13', 1), ('flat 15 area=400', 1), ('flat 20 area=240', 1), ('flat 5', 2), ('river 7 area=300', 1)]
+leftOpen parts median, most: 3.0 31  most ha: 0.573
+dropped seeds towns: 422

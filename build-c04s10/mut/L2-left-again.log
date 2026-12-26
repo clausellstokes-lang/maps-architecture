@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s10/2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2128350109 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2128350109 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-fork.test.ts (8 tests | 1 failed | 6 skipped) 2994ms
+   ❯ a town with one main road (2)
+     × that offers one vertex out in the open, nearest to two lattice nodes: the first of two roads leaves there, the second does not 2982ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-fork.test.ts > a town with one main road > that offers one vertex out in the open, nearest to two lattice nodes: the first of two roads leaves there, the second does not
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ test/growth/s5ab/later-fork.test.ts:182:77
+    180|     expect([st.count.n, st.crossings.length, st.picks.length]).toEqual…
+    181|     expect(st.roads[0]).toMatchObject({ forked: true, from: { way: 'wa…
+    182|     expect(st.roads.filter((r) => keyOf(r.from.at) === keyOf(only)).le…
+       |                                                                             ^
+    183|     expect(st.roads.slice(1).filter((r) => r.forked)).toEqual([]);
+    184|     expect(st.roads.length + st.unserved.length).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (8)
+   Start at  19:39:31
+   Duration  8.53s (transform 51%, tests 36%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.28s · 51% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

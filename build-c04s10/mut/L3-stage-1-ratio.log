@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s10/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1049153387 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1049153387 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/ribbon.test.ts (24 tests | 1 failed | 23 skipped) 7950ms
+   ❯ the last stage of flat towns (5)
+     × with one wall it is the second stage, along the gate roads as well, and its boundary says so with other pins too 7893ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/ribbon.test.ts > the last stage of flat towns > with one wall it is the second stage, along the gate roads as well, and its boundary says so with other pins too
+AssertionError: expected 0.7978339350180506 to be greater than or equal to 0.9
+ ❯ test/growth/s5ab/ribbon.test.ts:215:32
+    213|     if (b === null) throw new Error('ribbon.test: no second stage');
+    214|     expect([state.stages.length, b.ribbon, withPins(b, []).ribbon]).to…
+    215|     expect(besideRoads(state)).toBeGreaterThanOrEqual(0.9);
+       |                                ^
+    216|     // Its field is its own: T stands as S4's roads and this stage's m…
+    217|     expect([b.source.a, state.field.a]).toEqual([4, 1.3]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 skipped (24)
+   Start at  19:50:36
+   Duration  14.14s (tests 57%, transform 36%, import 6%)
+
+  Transform  |layout| transforming modules took 5.07s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

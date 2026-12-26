@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s8/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1318485337 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1318485337 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (19 tests | 1 failed) 1410ms
+   ❯ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (6)
+     × a part under 1 000 m² beside the wall is the hinterland’s, by the grower’s own compartments; one above it is a district 137ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge > a part under 1 000 m² beside the wall is the hinterland’s, by the grower’s own compartments; one above it is a district
+AssertionError: (1015, 65): expected null to be 'hinterland:fmfc8b22mckbw' // Object.is equality
+
+- Expected:
+"hinterland:fmfc8b22mckbw"
+
++ Received:
+null
+
+ ❯ test/districts/ribbon.test.ts:142:131
+    140|     expect(Math.round(t.out.report.leftOpen.areaCm2 / 1e4)).toBe(900 +…
+    141|     expect([t.out.report.unowned, t.out.report.apart.length, t.out.rep…
+    142|     for (const [x, y] of [[1015, 65], [1015, 355], [1015, 375], [1050,…
+       |                                                                                                                                   ^
+    143|     // the seam between the last scrap and the district beside it, alo…
+    144|     const big = at(t, 1050, 500) as Id;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (19)
+   Start at  21:54:42
+   Duration  5.47s (transform 62%, tests 27%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.27s · 62% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s8/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1848975479 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1848975479 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (19 tests | 1 failed) 1310ms
+   ❯ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (6)
+     × two loose rings, 1 ha and 0.4 ha: every face in them a district’s, a main road parting the first in two, a lane not the second 304ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge > two loose rings, 1 ha and 0.4 ha: every face in them a district’s, a main road parting the first in two, a lane not the second
+AssertionError: expected [ 12, 12, 110.4 ] to deeply equal [ 12, 12, 109 ]
+
+- Expected
++ Received
+
+  [
+    12,
+    12,
+-   109,
++   110.4,
+  ]
+
+ ❯ test/districts/ribbon.test.ts:119:69
+    117|     expect(s.outside.length).toBe(6);
+    118|     const b = sides(bare);
+    119|     expect([s.inside.length, t.out.report.nd, t.out.report.landHa]).to…
+       |                                                                     ^
+    120|     expect(b.outside.length).toBe(3);
+    121|     expect(t.out.report.unowned).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (19)
+   Start at  21:55:42
+   Duration  5.31s (transform 63%, tests 26%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.18s · 63% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

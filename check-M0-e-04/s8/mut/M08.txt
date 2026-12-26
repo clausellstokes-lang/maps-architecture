@@ -1,0 +1,2 @@
+M08	KILLED	first	1 red	L1: the quarters tree meets across an open part
+  red: ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge two districts that meet across such a part alone are no neighbours in the quarters’ tree

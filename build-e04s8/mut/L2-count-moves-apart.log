@@ -1,0 +1,53 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s8/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1292858043 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1292858043 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (20 tests | 1 failed) 3108ms
+   ❯ the districts beside N_d in the grower (4)
+     × the count step counts none of them and moves none of them 32ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > the districts beside N_d in the grower > the count step counts none of them and moves none of them
+AssertionError: expected [ [ 4, 5 ], [ 6, 5 ], [ +0, 1 ], …(1) ] to deeply equal [ [ +0, 1 ], [ 2, 3 ] ]
+
+- Expected
++ Received
+
+@@ -1,7 +1,15 @@
+  [
+    [
++     4,
++     5,
++   ],
++   [
++     6,
++     5,
++   ],
++   [
+      0,
+      1,
+    ],
+    [
+      2,
+
+ ❯ test/districts/ribbon.test.ts:297:75
+    295|     expect(pairs(row([300, 310, 100, 110, 120], 3, 1, open).r)).toEqua…
+    296|     // four inside at N_d 1: two merges, each of the smallest pair ins…
+    297|     expect(pairs(row([300, 310, 320, 330, 100, 110, 120], 3, 1, open).…
+       |                                                                           ^
+    298|     // nor does one of them take a district in, were there no wall bet…
+    299|     expect(pairs(row([300, 310, 320, 100], 1, 1, open, false).r)).toEq…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (20)
+   Start at  22:04:53
+   Duration  7.34s (transform 48%, tests 43%, import 8%)
+
+  Transform  |layout| transforming modules took 3.46s · 48% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

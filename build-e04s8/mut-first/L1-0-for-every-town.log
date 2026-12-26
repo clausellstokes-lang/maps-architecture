@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s8/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1483356510 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1483356510 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (19 tests | 1 failed) 652ms
+   ❯ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (6)
+     × the same boundary round no ribbon keeps the cell’s 50 m, whatever walls stand; `ribbon` false and an empty `loose` are nothing 225ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge > the same boundary round no ribbon keeps the cell’s 50 m, whatever walls stand; `ribbon` false and an empty `loose` are nothing
+AssertionError: expected 5000 to be less than or equal to 5
+ ❯ test/districts/ribbon.test.ts:76:87
+     74|   it('the same boundary round no ribbon keeps the cell’s 50 m, whateve…
+     75|     const t = made({ ...THREE, plain: true });
+     76|     for (const q of t.out.perimeter) expect(Math.abs(ringDist(t.bounda…
+       |                                                                                       ^
+     77|     expect([t.out.report.apart, t.out.report.leftOpen]).toEqual([[], {…
+     78|     const u = made({ ...THREE, plain: true }, { ribbon: false, loose: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (19)
+   Start at  21:52:32
+   Duration  5.45s (transform 75%, tests 12%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.93s · 75% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s8/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -788126874 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-788126874 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (19 tests | 1 failed) 1297ms
+   ❯ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (6)
+     × a part under 1 000 m² beside the wall is the hinterland’s, by the grower’s own compartments; one above it is a district 154ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge > a part under 1 000 m² beside the wall is the hinterland’s, by the grower’s own compartments; one above it is a district
+AssertionError: district:68nj555embmh1 lies on one side of the last wall: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ sides test/districts/ribbon.test.ts:40:93
+
+ ❯ test/districts/ribbon.test.ts:137:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (19)
+   Start at  21:55:01
+   Duration  5.66s (transform 65%, tests 24%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.55s · 65% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,65 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s10/2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2072780552 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2072780552 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/ribbon.test.ts (24 tests | 1 failed | 17 skipped) 2424ms
+   ❯ a gate road that takes a bridge right behind its gate (7)
+     × over a river of 20 m the land follows it to the far bank, in one ring 2377ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/ribbon.test.ts > a gate road that takes a bridge right behind its gate > over a river of 20 m the land follows it to the far bank, in one ring
+AssertionError: expected [ 618124.7374136939, …(46084) ] to deeply equal [ 618124.7374136939, …(46084) ]
+
+- Expected
++ Received
+
+@@ -22873,11 +22873,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   Infinity,
++   5624.944999394987,
+    3124.9449993949866,
+    3124.9449993949866,
+    3749.9449993949866,
+    4374.944999394987,
+    4999.944999394987,
+@@ -23272,11 +23272,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   Infinity,
++   5624.944999394987,
+    3124.9449993949866,
+    3124.9449993949866,
+    3749.9449993949866,
+    4374.944999394987,
+    4999.944999394987,
+
+ ❯ ribbonLaid test/growth/s5ab/ribbon.test.ts:63:24
+     61|   const T: Field = { lattice: g.lattice, T: new Float64Array(g.lattice…
+     62|   const field = ribbonField(T, g.town, roads.map((nodes) => ({ nodes }…
+     63|   expect([...field.T]).toEqual([...ribbonOf(g.lattice, g.town, roads.m…
+       |                        ^
+     64|   expect(field.a).toBe(a);
+     65|   const b = stageBoundary(field, 2, { stagesHa: [landOf(T, g.town) / H…
+ ❯ over test/growth/s5ab/ribbon.test.ts:138:40
+ ❯ test/growth/s5ab/ribbon.test.ts:144:51
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 skipped (24)
+   Start at  19:51:18
+   Duration  6.79s (transform 49%, tests 37%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.23s · 49% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,2 @@
+M23	KILLED	first	1 red	L2: the predicate read against the first wall
+  red: ribbon.test.ts > LINE 2: the law counts the land inside the last wall of two walls the last one is read; the land between them is counted

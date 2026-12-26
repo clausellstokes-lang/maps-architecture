@@ -1,0 +1,21 @@
+// p27.mts <plat root>: (a) the count step and a loose ring's districts, `alone` over the second and third cell only;
+// (b) with no offset a boundary that leaves the frame. The checker's own; prints what the code gives.
+const root = process.argv[2];
+const L = await import(`${root}/packages/layout/src/index.ts`);
+const PM = await import(`${root}/packages/layout/src/districts/perimeter.ts`);
+const T = await import(`${root}/packages/layout/test/districts/support.ts`);
+const K = await import(`${root}/packages/kernel/src/index.ts`);
+const M = await import(`${root}/packages/model/src/index.ts`);
+const stream = (lineage: any, turn: number) => K.createRng().stream(K.entityKey([1, 2, 3, 4], M.lineageHash({ arena: T.GROUND, unit: lineage, stage: K.STAGES.S6, epoch: 0, index: turn, reroll: 0 }), T.GROUND), K.STAGES.S6, K.CONCERNS['district.seed'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
+const a = T.rectArena([0, 600, 700, 810], [0, 100], () => 'primary');
+const g = T.graphOf(a);
+const cells = [0, 1, 2].map((i) => T.cell(a, g, i, 0));
+const seeds = cells.map((f, i) => ({ order: i, kind: 'remainder', face: f, lineage: L.textLineage(`seed:${String(i)}`), rate: 1 }));
+const run = (alone?: (i: number) => boolean) => L.grow(seeds, { graph: g, claimable: T.claimableOf(g) }, stream, { bandCm2: [0, 9 * T.HA], compactnessMin: 0, turnLimit: 100_000, leftoverRate: 1, scrapWidthCm: 0, count: 1, ...(alone === undefined ? {} : { alone }) }).merges.map((m: any) => [m.from, m.into]);
+console.log(JSON.stringify({ cells, faces: g.faces.length, none: run(), aloneAsTheTestHasIt: run((i) => i > 0), aloneOnCells12: run((i) => i === cells[1] || i === cells[2]) }));
+const k = T.madeTown({ strips: [] }).k;
+const P = T.P;
+const frame = [P(0, 0), P(10_000, 0), P(10_000, 10_000), P(0, 10_000)];
+const r = PM.settlementPerimeterRung([P(2000, 2000), P(14_000, 2000), P(14_000, 8000), P(2000, 8000)], k, { offsetCm: 0, frame });
+console.log(JSON.stringify(r.ok ? { ring: r.value.ring.map((q: any) => [q.x, q.y]), rung: r.value.rung } : { code: r.code }));
+process.exit(0);

@@ -1,0 +1,2 @@
+M22	KILLED	first	1 red	L2: the wards limit taken from the whole land
+  red: ribbon.test.ts > LINE 2: the law counts the land inside the last wall the wards’ limit is a third of the law’s number inside the wall, however much land lies outside

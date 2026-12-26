@@ -1,0 +1,2 @@
+M24b	KILLED	first	1 red	L2: apart given to a ribbon town without a wall line
+  red: ribbon.test.ts > LINE 2: the law counts the land inside the last wall a ribbon with no wall line given, and a last stage that is none, count every district and all the land

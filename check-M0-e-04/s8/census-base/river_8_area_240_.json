@@ -1,0 +1,1 @@
+{"name":"river 8 area=240","bugs":["S5 E_SELF_INTERSECT"],"refusals":["S5 E_SELF_INTERSECT F-WALL: the trace crosses the core after the union-simplify rung on the smoothed boundary (core); the later rungs are notBuilt('M1') (§5.2; C-0085)"],"s6warn":{}}

@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/enceinte/bend.test.ts (14 tests | 1 failed) 30210ms
+   ❯ the base RIVER fixture at seed 2, 900 ha, 30 ha walled (Q40; the replay of M0-x-02 s2 finding (b)) (1)
+     × runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 and gate:w3, each one chord from shore to shore, and S6 and S8 run 12192ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/bend.test.ts > the base RIVER fixture at seed 2, 900 ha, 30 ha walled (Q40; the replay of M0-x-02 s2 finding (b)) > runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 and gate:w3, each one chord from shore to shore, and S6 and S8 run
+AssertionError: gate:w2: expected [ { h: 3206, level: 1, …(3) }, …(1) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ test/enceinte/bend.test.ts:363:24
+    361|       }
+    362|       const gated = edgesWith(plat, 'wall_gate', g);
+    363|       expect(gated, g).toHaveLength(1);
+       |                        ^
+    364|       expect([k2(gated[0].a), k2(gated[0].b)].sort(), g).toEqual([k2(e…
+    365|       expect(rings.some((w) => wetAlong(w, gated[0].a, gated[0].b)), g…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  00:30:44
+   Duration  34.19s (tests 89%, transform 9%, import 2%)
+

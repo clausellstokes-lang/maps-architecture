@@ -1,0 +1,368 @@
+diff -ru /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/test/districts/integration.test.ts /home/user/maps-architecture/plat/packages/layout/test/districts/integration.test.ts
+--- /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/test/districts/integration.test.ts	2026-12-25 09:04:57.398981438 +0000
++++ /home/user/maps-architecture/plat/packages/layout/test/districts/integration.test.ts	2026-12-25 21:48:47.728976539 +0000
+@@ -134,8 +134,8 @@
+ });
+ 
+ describe('S6 on the river fixture: the water clause and the water seeds (§4.5; C-0245 (3), (4); note 2)', () => {
+-  it('river at seed 2 (900 ha, 30 ha walled): no district holds both sides of a shore or bank; one riverbank seed per river; both deck ends of each built arterial bridge seed', { timeout: 900_000 }, () => {
+-    const RIVER: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 30 };
++  it('river at seed 2 (900 ha, 30 ha walled in two walls): no district holds both sides of a shore or bank; one riverbank seed per river; both deck ends of each built arterial bridge seed', { timeout: 900_000 }, () => {
++    const RIVER: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 30, rings: { walls: 2, growth: 1.6 } };
+     // seed 2: the town reaches the river's banks and S4 builds a primary bridge (at seed 5 the town's land touches no
+     // bank: the riverbank feature is dropped and reported, C-0245 (4))
+     const r = runBase(RIVER, 2, { kind: 'all' });
+@@ -176,6 +176,7 @@
+       expect(l !== null && ids.has(l) && l === o).toBe(false);
+     }
+     expect(waterEdges).toBeGreaterThan(100);
+-    expect(besideDistrict).toBeGreaterThan(100);
++    // the river inside the walls and where the ribbons cross it: no strip of town runs along it outside (S8)
++    expect(besideDistrict).toBeGreaterThan(50);
+   });
+ });
+Only in /home/user/maps-architecture/plat/packages/layout/test/districts: loose-check.test.ts
+diff -ru /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/test/districts/q133.test.ts /home/user/maps-architecture/plat/packages/layout/test/districts/q133.test.ts
+--- /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/test/districts/q133.test.ts	2026-12-25 09:04:57.398981438 +0000
++++ /home/user/maps-architecture/plat/packages/layout/test/districts/q133.test.ts	2026-12-25 21:45:37.953682214 +0000
+@@ -13,7 +13,7 @@
+ import { STAGES, type LatticePoint } from '@plat/kernel';
+ import type { Seed } from '@plat/model';
+ import { describe, expect, it } from 'vitest';
+-import { baseArena, createRegistry, FLAT_BLUEPRINT, isSumRing, OVERLAY_TOLERANCE_CM, registerBase, run, simpleCcw, type S6Output } from '../../src/index.js';
++import { baseArena, createRegistry, FLAT_BLUEPRINT, isSumRing, mergeCollinear, OVERLAY_TOLERANCE_CM, registerBase, run, simpleCcw, type GrowthState, type S6Output } from '../../src/index.js';
+ import { settlementPerimeterRung } from '../../src/districts/perimeter.js';
+ import { W_PERIMETER_BUFFER } from '../../src/districts/stage.js';
+ import { insidePoly, kernel, ringDist } from './support.js';
+@@ -92,7 +92,7 @@
+ });
+ 
+ /** The flat CITY fixture at `seed` through S6 on the base pipeline (the integrated run's stages, S8 dropped). */
+-function deriveThroughS6(seed: number): { bugs: string[]; s6: S6Output | undefined; warnings: Record<string, number> } {
++function deriveThroughS6(seed: number): { bugs: string[]; s6: S6Output | undefined; edge: readonly LatticePoint[]; warnings: Record<string, number> } {
+   const registry = createRegistry();
+   registerBase(registry);
+   const product = registry.products.get('base');
+@@ -101,12 +101,14 @@
+   if (i8 >= 0) product.stages.splice(i8, 1);
+   const out = run(registry, { ...FLAT_BLUEPRINT, seed: seed as Seed }, { kind: 'all' }, { arenas: () => [baseArena(FLAT_BLUEPRINT)] });
+   const entry = out.report.stages.find((s) => s.name === 'S6');
+-  return { bugs: out.report.bugs.map((b) => `${b.stage}:${b.cls}`), s6: out.model.data.get('s6') as S6Output | undefined, warnings: entry?.warnings ?? {} };
++  const growth = out.model.data.get('s5.growth') as GrowthState | undefined;
++  const last = growth?.stages[growth.lastWithLand - 1].boundary;
++  return { bugs: out.report.bugs.map((b) => `${b.stage}:${b.cls}`), s6: out.model.data.get('s6') as S6Output | undefined, edge: last?.ribbon === true ? last.set.outline : [], warnings: entry?.warnings ?? {} };
+ }
+ 
+ describe('Q133: the long run’s eight seeds derive through S6 and commit (the base pipeline, S8 dropped)', () => {
+   const SEEDS = [73, 195, 243, 253, 310, 476, 751, 999];
+-  it(`seeds ${SEEDS.join(' ')}: no bug, S6's districts hold every coarse face inside a simple perimeter; the buffer rung reported where it stood`, { timeout: 900_000 }, () => {
++  it(`seeds ${SEEDS.join(' ')}: no bug, S6's districts hold every coarse face inside a simple perimeter; which is the last stage's own edge`, { timeout: 900_000 }, () => {
+     const buffered: number[] = [];
+     for (const seed of SEEDS) {
+       const d = deriveThroughS6(seed);
+@@ -114,16 +116,18 @@
+       const s6 = d.s6;
+       expect(s6, `seed ${String(seed)}`).toBeDefined();
+       if (s6 === undefined) continue;
+-      // the count law on the integrated run (Q217): N_d ± 1
+-      expect(Math.abs(s6.districts.length - s6.report.nd), `seed ${String(seed)}: ${String(s6.districts.length)}`).toBeLessThanOrEqual(1);
++      // the count law on the integrated run (Q217): N_d ± 1 inside the last wall, the districts outside it beside them (S8)
++      expect(Math.abs(s6.districts.length - s6.report.apart.length - s6.report.nd), `seed ${String(seed)}: ${String(s6.districts.length)}`).toBeLessThanOrEqual(1);
+       expect(s6.report.unowned, `seed ${String(seed)}`).toBe(0);
+       expect(s6.report.landHa, `seed ${String(seed)}`).toBeGreaterThan(200);
+       expect(simpleCcw(s6.perimeter), `seed ${String(seed)}`).toBe(true);
++      expect(s6.perimeter, `seed ${String(seed)}`).toEqual(mergeCollinear(d.edge));
+       const w = d.warnings[W_PERIMETER_BUFFER] ?? 0;
+       expect(w === 0 || w === 1, `seed ${String(seed)}`).toBe(true);
+       if (w === 1) buffered.push(seed);
+     }
+-    // class A's seeds left the buffer rung with M0-a-08 S6 (on the tree of round S4 it held every seed but 195)
+-    expect(buffered).toEqual([253, 476]);
++    // every one of the eight ends in a ribbon outside its wall since M0-c-04 S10, whose edge is the perimeter itself: no
++    // offset is made, so no rung stands (the captured inputs above keep the rungs)
++    expect(buffered).toEqual([]);
+   });
+ });
+diff -ru /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/test/districts/q217.test.ts /home/user/maps-architecture/plat/packages/layout/test/districts/q217.test.ts
+--- /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/test/districts/q217.test.ts	2026-12-25 09:04:57.398981438 +0000
++++ /home/user/maps-architecture/plat/packages/layout/test/districts/q217.test.ts	2026-12-25 21:36:59.332369438 +0000
+@@ -353,13 +353,16 @@
+ 
+ describe('the bars on real towns (M0-c-04’s three stages, two enceintes; §16 M0 (e))', () => {
+   for (const s of [1, 2, 3]) {
+-    it(`growthRun seed ${String(s)}: |L − N_d| ≤ 1, the wards’ median below the town’s, no face unowned`, { timeout: 300_000 }, () => {
++    it(`growthRun seed ${String(s)}: |L − N_d| ≤ 1 inside the last wall, the wards’ median below the town’s, no face unowned`, { timeout: 300_000 }, () => {
+       const o = s6Run(growthRun(s).input);
+-      expect(Math.abs(o.districts.length - o.report.nd), `${String(o.districts.length)} against ${String(o.report.nd)}`).toBeLessThanOrEqual(1);
++      const apart = new Set(o.report.apart);
++      const inside = o.districts.length - apart.size;
++      expect(apart.size).toBeGreaterThan(0);
++      expect(Math.abs(inside - o.report.nd), `${String(inside)} against ${String(o.report.nd)}`).toBeLessThanOrEqual(1);
+       const alive = o.grow.grown.filter((d) => d.mergedInto < 0);
+       const wards = alive.filter((d) => d.seed.kind === 'gate').map((d) => d.areaCm2);
+       expect(wards.length).toBe(wardLimit(o.report.nd));
+-      expect(median(wards)).toBeLessThan(median(alive.map((d) => d.areaCm2)));
++      expect(median(wards)).toBeLessThan(median(alive.filter((d) => !apart.has(d.seed.order)).map((d) => d.areaCm2)));
+       expect(o.report.unowned).toBe(0);
+     });
+   }
+Only in /home/user/maps-architecture/plat/packages/layout/test/districts: ribbon-towns.test.ts
+Only in /home/user/maps-architecture/plat/packages/layout/test/districts: ribbon.test.ts
+diff -ru /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/test/districts/support.ts /home/user/maps-architecture/plat/packages/layout/test/districts/support.ts
+--- /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/test/districts/support.ts	2026-12-25 09:04:57.398981438 +0000
++++ /home/user/maps-architecture/plat/packages/layout/test/districts/support.ts	2026-12-25 21:33:09.922195914 +0000
+@@ -10,8 +10,8 @@
+ // (`s6Run`), a bare ground arena's kernel (`kernel`), the grid's face graph and cell index (`graphOf`, `cell`,
+ // `claimableOf`), the hectare (`HA`), one more chain on a built arena (`layChain`: an arterial ring, a river bank) and
+ // the run's tables carrying a variant of S6's own table (`withS6`, `s6With`), S6's merges read back against the arena
+-// (`growersOwn`, `innerEdges`) and the seats a ward may take (`landTaken`, `wardSeatsOf`); `cityRun` takes S1's land owner like
+-// `town`.
++// (`growersOwn`, `innerEdges`), the seats a ward may take (`landTaken`, `wardSeatsOf`) and a made town whose last stage is a
++// ribbon (`madeTown`); `cityRun` takes S1's land owner like `town`.
+ import {
+   attachIndex,
+   createKernel,
+@@ -488,7 +488,7 @@
+  * The flat CITY fixture at `seed` through S3's commits, S4 and M0-c-04's `runS5ab` (stage 1 walled, stage 2 walled, stage
+  * 3 open on the flat fixture), S5c's stand-in grid (`gridM`, 0: none) over the last outline clear of every wall, the
+  * plaza and every gate (cityRun's recipe over every enceinte), and S6's input as the composer reads c-04's state:
+- * the last stage with land's outline, each stage's outline, the ways, the sited features over the plaza and every
++ * the last stage with land's outline and whether it is a ribbon, each stage's outline, the ways, the sited features over the plaza and every
+  * stage's gates with every enceinte's wall line (`walls`, C-0257).
+  */
+ export function growthRun(seed: number, gridM = 150): GrowthRun {
+@@ -591,6 +591,7 @@
+     seedKey: seedKey(seed),
+     rung: 'CITY',
+     boundary,
++    ...(last.ribbon === true ? { ribbon: true } : {}),
+     frame: site.frameRing,
+     stageBoundaries: outlines,
+     ways,
+@@ -711,6 +712,115 @@
+   return g.faces.map((f) => f.side !== 'margin' && f.owner === null && !f.water);
+ }
+ 
++// ---- a made ribbon town (round S8): a square wall, land outside it along its gate roads ----------------------------------
++
++/** Land outside the made town's wall, against one of its sides (metres; the wall's square is [0, 1000]²): from `at` along the side, `along` long, `out` deep. */
++export interface MadeStrip {
++  readonly side: 'S' | 'E' | 'N' | 'W';
++  readonly at: number;
++  readonly along: number;
++  readonly out: number;
++}
++
++/** One line laid in the made town, in metres. */
++export interface MadeLine {
++  readonly pts: readonly (readonly [number, number])[];
++  readonly class: Way['class'];
++}
++
++/** What the made ribbon town is made of. */
++export interface MadeOptions {
++  readonly strips: readonly MadeStrip[];
++  /** The ways outside the wall. */
++  readonly lines?: readonly MadeLine[];
++  /** Rings beside the boundary (S6's `loose`), counter-clockwise, in metres. */
++  readonly loose?: readonly (readonly (readonly [number, number])[])[];
++  /** An outer wall strip this deep (m) round the square, owned by `wall_strip:0-outer`, its outer line a `setback`. */
++  readonly outerStripM?: number;
++  /** A second, inner wall: the square [250, 750]². */
++  readonly innerWall?: boolean;
++  /** The last stage is no ribbon, though the boundary is the same (S6's `ribbon` absent). */
++  readonly plain?: boolean;
++}
++
++export interface MadeTown {
++  readonly plat: Plat;
++  readonly k: Kernel;
++  readonly ways: Way[];
++  readonly boundary: LatticePoint[];
++  readonly loose: LatticePoint[][];
++  readonly walls: WallLine[];
++  readonly input: S6Input;
++}
++
++/** A point of a wall side's own frame (u along the side from its lower or left end, v out of the wall), in metres. */
++function onSide(side: MadeStrip['side'], u: number, v: number): readonly [number, number] {
++  if (side === 'S') return [u, -v];
++  if (side === 'N') return [u, 1000 + v];
++  return side === 'E' ? [1000 + v, u] : [-v, u];
++}
++
++/**
++ * The made ribbon town: a wall round a square of 100 ha cut by `secondary` streets into cells of 1 ha, in a border of 5 km,
++ * its last boundary the square with the strips against it — an edge the town's own chains carry wherever no strip stands.
++ * The strips' inner ends lie on the wall (with `outerStripM`, on the strip's setback line, across which they are joined to it).
++ */
++export function madeTown(o: MadeOptions): MadeTown {
++  const M = (pts: readonly (readonly [number, number])[]): LatticePoint[] => pts.map(([x, y]) => P(x * 100, y * 100));
++  const { plat, k } = ringArena(5000, []);
++  const square = (a: number, b: number): LatticePoint[] => M([[a, a], [b, a], [b, b], [a, b]]);
++  const walls: WallLine[] = [...(o.innerWall === true ? [{ enceinte: 'enceinte:0', line: square(250, 750) }] : []), { enceinte: 'enceinte:1', line: square(0, 1000) }];
++  for (const w of walls) layChain(k, w.line as LatticePoint[], [{ role: 'wall', entity: w.enceinte }], { closed: true });
++  const s = o.outerStripM ?? 0;
++  if (s > 0) {
++    layChain(k, square(-s, 1000 + s), [{ role: 'setback', entity: 'enceinte:1' }], { closed: true });
++    const r = k.tx(spec(1, STAGES.S3), (ov) => {
++      const loc = k.geom.pointLocate(GROUND, 1, P(50_000, (-s * 100) / 2));
++      return loc.on === 'face' ? k.geom.setOwner(ov, [loc.face], 'wall_strip:0-outer') : err('E_INVARIANT', 'support: no strip face');
++    });
++    if (!r.ok) throw new Error(`support: the strip's owner was refused: ${r.code} ${r.detail}`);
++  }
++  const ways: Way[] = [];
++  const way = (pts: readonly (readonly [number, number])[], cls: Way['class']): void => {
++    const id = `way:${String(ways.length)}`;
++    layChain(k, M(pts), [{ role: 'way', entity: id }]);
++    ways.push(wayRecord(id, cls));
++  };
++  for (let i = 1; i < 10; i += 1) {
++    way([[i * 100, 0], [i * 100, 1000]], 'secondary');
++    way([[0, i * 100], [1000, i * 100]], 'secondary');
++  }
++  for (const l of o.lines ?? []) way(l.pts, l.class);
++  // the boundary, counter-clockwise from the lower left corner: each side's strips in the side's walking order
++  const ring: (readonly [number, number])[] = [];
++  for (const side of ['S', 'E', 'N', 'W'] as const) {
++    const back = side === 'N' || side === 'W';
++    ring.push(onSide(side, back ? 1000 + s : -s, s));
++    const own = o.strips.filter((x) => x.side === side).sort((a, b) => (back ? b.at - a.at : a.at - b.at));
++    for (const x of own) {
++      const [u0, u1] = back ? [x.at + x.along, x.at] : [x.at, x.at + x.along];
++      ring.push(onSide(side, u0, s), onSide(side, u0, s + x.out), onSide(side, u1, s + x.out), onSide(side, u1, s));
++    }
++  }
++  const boundary = M(ring);
++  const loose = (o.loose ?? []).map(M);
++  const input: S6Input = {
++    kernel: k,
++    key: GROUND,
++    seedKey: seedKey(5),
++    rung: 'CITY',
++    boundary,
++    ...(o.plain === true ? {} : { ribbon: true }),
++    ...(loose.length === 0 ? {} : { loose }),
++    frame: M([[-2500, -2500], [2500, -2500], [2500, 2500], [-2500, 2500]]),
++    stageBoundaries: [...walls.map((w) => w.line as LatticePoint[]), boundary],
++    ways,
++    features: [],
++    walls,
++  };
++  return { plat, k, ways, boundary, loose, walls, input };
++}
++
+ // ---- readers of the committed arena (its own tables, never the code under test) ----------------------------------------
+ 
+ /** One live edge pair at L1 or coarser: its ends, its rows, and the L1 faces on its two sides (−1: none). */
+diff -ru /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/test/districts/walls.test.ts /home/user/maps-architecture/plat/packages/layout/test/districts/walls.test.ts
+--- /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/test/districts/walls.test.ts	2026-12-25 09:04:57.398981438 +0000
++++ /home/user/maps-architecture/plat/packages/layout/test/districts/walls.test.ts	2026-12-25 21:46:58.735810579 +0000
+@@ -100,7 +100,11 @@
+         expect(ownerOfL1(t.plat, seat)).toBe(ward.id);
+         // behind its own wall and outside every inner enceinte: every edge it holds (off the lines) lies in its region
+         expect([...regionsOfOwner(t, ward.id)]).toEqual([own]);
+-        expect(ward.growthStage).toBe(t.growth.stages.filter((st) => st.wall !== null)[own].k);
++        // its stage: the first whose edge holds its seat's centroid (the wall runs up to 38 m beside that edge, so a seat just
++        // outside the inner wall may still be the inner stage's)
++        const c = g.faces.find((f) => f.face === seat)?.centroid as { x: number; y: number };
++        expect(ward.growthStage).toBe(t.growth.stages.findIndex((st) => st.boundary !== null && insidePoly(st.boundary.set.outline, c)) + 1);
++        expect(ward.growthStage).toBeLessThanOrEqual(t.growth.stages.filter((st) => st.wall !== null)[own].k);
+         wardsOf[own] += 1;
+       }
+       // the limit is reached
+diff -ru /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/test/pipeline/base/run.test.ts /home/user/maps-architecture/plat/packages/layout/test/pipeline/base/run.test.ts
+--- /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/test/pipeline/base/run.test.ts	2026-12-25 18:31:23.153326740 +0000
++++ /home/user/maps-architecture/plat/packages/layout/test/pipeline/base/run.test.ts	2026-12-25 21:45:37.953265394 +0000
+@@ -328,6 +328,13 @@
+     const last = state.stages[state.lastWithLand - 1].boundary;
+     expect(last).not.toBeNull();
+     expect(inp.boundary).toEqual(last?.set.outline);
++    // S6 is told of a ribbon by the last boundary's own word, and of nothing else (M0-e-04 S8)
++    expect(inp.ribbon).toBe(last?.ribbon === true ? true : undefined);
++    for (const ribbon of [true, false]) {
++      const stages = state.stages.map((st, i) => (i !== state.lastWithLand - 1 || st.boundary === null ? st : { ...st, boundary: ribbon ? { ...st.boundary, ribbon } : (({ ribbon: _own, ...plain }) => plain)(st.boundary) }));
++      const told = baseS6Input({ bp: { ...FLAT, seed: 1 }, slice, commit, state: { ...state, stages }, water: { bodies: [], bridges: [] }, terrain: slice.site.terrain }, r.model.kernel, ctx);
++      expect(told.ok && told.value.ribbon).toBe(ribbon ? true : undefined);
++    }
+     expect(inp.stageBoundaries).toHaveLength(state.stages.length);
+     state.stages.forEach((st, i) => {
+       if (st.boundary !== null) expect(inp.stageBoundaries?.[i]).toEqual(st.boundary.set.outline);
+@@ -423,21 +430,21 @@
+     const classes = new Map((r.model.data.get('ways') as Way[]).map((w) => [w.id, w.class]));
+     const built = bridges.filter((b) => b.state === 'built');
+     expect(built.map((b) => [b.id, b.way, classes.get(b.way ?? '')])).toEqual([
+-      ['bridge:18', 'way:6', 'primary'],
+-      ['bridge:19', 'way:0', 'through'],
++      ['bridge:18', 'way:12', 'primary'],
++      ['bridge:19', 'way:4', 'through'],
+     ]);
+     const s6 = r.model.data.get('s6') as S6Output;
+     // gates and deck ends share at most N_d ÷ 3 wards, the smallest seats first (C-0565): a deck end left out stands in
+     // the report's list, so none is lost on the way
+-    expect(s6.grow.grown.filter((g) => g.seed.kind === 'bridgehead').map((g) => g.seed.feature)).toEqual(['bridge:19/end:1']);
+-    expect(s6.report.seedsDropped.filter((d) => d.startsWith('bridge:'))).toEqual(['bridge:18/end:0', 'bridge:18/end:1', 'bridge:19/end:0']);
++    expect(s6.grow.grown.filter((g) => g.seed.kind === 'bridgehead').map((g) => g.seed.feature)).toEqual(['bridge:19/end:0']);
++    expect(s6.report.seedsDropped.filter((d) => d.startsWith('bridge:'))).toEqual(['bridge:18/end:0', 'bridge:18/end:1', 'bridge:19/end:1']);
+   });
+ });
+ 
+ describe("S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.5 *Grower*; C-0267, refining C-0264 (5))", () => {
+-  it('river at seed 11: S4 builds bridge:17 on a through way, both deck ends reach S6 as bridgeheads and one grows its ward; withholding S4’s bridges moves S6 and only S6', { timeout: 900_000 }, () => {
+-    // both runs leave S8 out: nothing of it is read here
+-    const runOn = (withBridges: boolean): ReturnType<typeof run> => {
++  it('river at seed 11: S4 builds bridge:16 on a through way outside the last wall, both deck ends reach S6 as bridgeheads and stand among those left out; where one grows a ward, withholding S4’s bridges moves S6 and only S6', { timeout: 900_000 }, () => {
++    // every run leaves S8 out: nothing of it is read here
++    const runOn = (withBridges: boolean, bp: BaseBlueprint = RIVER, seed = 11): ReturnType<typeof run> => {
+       const registry = createRegistry();
+       registerBase(registry);
+       const stages = registry.products.get('base')?.stages ?? [];
+@@ -458,7 +465,7 @@
+           },
+         };
+       }
+-      return run(registry, { ...RIVER, seed: 11 } as never, { kind: 'all' }, { arenas: () => [baseArena(RIVER)] });
++      return run(registry, { ...bp, seed } as never, { kind: 'all' }, { arenas: () => [baseArena(bp)] });
+     };
+     const r = runOn(true);
+     expect(r.report.bugs).toEqual([]);
+@@ -468,23 +475,31 @@
+     expect(s1.water.bridges.every((b) => b.state === 'site')).toBe(true);
+     const bridges = r.model.data.get('bridges') as Bridge[];
+     expect(bridges.map((b) => b.id)).toEqual(s1.water.bridges.map((b) => b.id));
+-    expect(bridges.filter((b) => b.state === 'built').map((b) => [b.id, b.way])).toEqual([['bridge:17', 'way:1']]);
+-    expect((r.model.data.get('ways') as Way[]).find((w) => w.id === 'way:1')?.class).toBe('through');
+-    // both deck ends of the built bridge reach S6: one grows its ward, the other stands in the report's list (C-0565)
++    expect(bridges.filter((b) => b.state === 'built').map((b) => [b.id, b.way])).toEqual([['bridge:16', 'way:5']]);
++    expect((r.model.data.get('ways') as Way[]).find((w) => w.id === 'way:5')?.class).toBe('through');
++    // both deck ends of the built bridge reach S6: they stand outside the last wall, where the last stage is a ribbon and no
++    // seed of the law's is set, so both are in the report's list (M0-e-04 S8)
+     const s6 = r.model.data.get('s6') as S6Output;
+     const heads = (o: S6Output): (string | undefined)[] => o.grow.grown.filter((g) => g.seed.kind === 'bridgehead').map((g) => g.seed.feature);
+     const left = (o: S6Output): readonly string[] => o.report.seedsDropped.filter((d) => d.startsWith('bridge:'));
+-    expect([heads(s6), left(s6)]).toEqual([['bridge:17/end:0'], ['bridge:17/end:1']]);
++    expect([heads(s6), left(s6)]).toEqual([[], ['bridge:16/end:0', 'bridge:16/end:1']]);
+     // the same run with S6 given no `bridges` key: S1's sites stand in (C-0267's fallback), so no bridgehead is sited
+     const w = runOn(false);
+     expect(w.report.bugs).toEqual([]);
+     for (const s of ['S1', 'S3', 'S4', 'S5']) expect(w.model.stageRoots.get(s), s).toEqual(r.model.stageRoots.get(s));
+     const s6w = w.model.data.get('s6') as S6Output;
+     expect([heads(s6w), left(s6w)]).toEqual([[], []]);
+-    // the ward's seed goes to the remainder: the law's number of seeds, with the bridge or without
+-    expect(s6w.report.seeds).toBe(s6.report.seeds);
+-    expect(canonicalText(w.model.data.get('districts'))).not.toBe(canonicalText(r.model.data.get('districts')));
+-    expect(w.model.stageRoots.get('S6')).not.toEqual(r.model.stageRoots.get('S6'));
++    // no deck end took a seed: the town is the same with the bridge or without
++    expect(canonicalText(w.model.data.get('districts'))).toBe(canonicalText(r.model.data.get('districts')));
++    // where one grows its ward (the case above) the seed goes to the remainder: the law's number of seeds, another town
++    const south: BaseBlueprint = { ...RIVER_BLUEPRINT, site: { ...RIVER_BLUEPRINT.site, river: { inflowBearingCdeg: 18_000, mouth: 'none' } } };
++    const [a, b] = [runOn(true, south, 5), runOn(false, south, 5)];
++    const [s6a, s6b] = [a, b].map((x) => x.model.data.get('s6') as S6Output);
++    expect([heads(s6a), heads(s6b), left(s6b)]).toEqual([['bridge:19/end:0'], [], []]);
++    expect(s6b.report.seeds).toBe(s6a.report.seeds);
++    for (const s of ['S1', 'S3', 'S4', 'S5']) expect(b.model.stageRoots.get(s), s).toEqual(a.model.stageRoots.get(s));
++    expect(canonicalText(b.model.data.get('districts'))).not.toBe(canonicalText(a.model.data.get('districts')));
++    expect(b.model.stageRoots.get('S6')).not.toEqual(a.model.stageRoots.get('S6'));
+   });
+ });
+ 

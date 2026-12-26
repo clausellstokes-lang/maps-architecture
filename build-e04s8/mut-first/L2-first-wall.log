@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s8/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 969507726 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=969507726 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (19 tests | 1 failed) 2516ms
+   ❯ LINE 2: the law counts the land inside the last wall (7)
+     × of two walls the last one is read; the land between them is counted 177ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 2: the law counts the land inside the last wall > of two walls the last one is read; the land between them is counted
+AssertionError: expected [ 25, 15 ] to deeply equal [ 100, 3 ]
+
+- Expected
++ Received
+
+  [
+-   100,
+-   3,
++   25,
++   15,
+  ]
+
+ ❯ test/districts/ribbon.test.ts:205:62
+    203|   it('of two walls the last one is read; the land between them is coun…
+    204|     const t = made({ ...THREE, innerWall: true });
+    205|     expect([t.out.report.landHa, t.out.report.apart.length]).toEqual([…
+       |                                                              ^
+    206|     expect(Math.abs(sides(t).inside.length - 11)).toBeLessThanOrEqual(…
+    207|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (19)
+   Start at  21:57:34
+   Duration  7.61s (transform 58%, tests 34%, import 8%)
+
+  Transform  |layout| transforming modules took 4.26s · 58% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

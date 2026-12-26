@@ -1,0 +1,6 @@
+
+> plat-workspace@0.0.0 landed /home/user/maps-architecture/plat
+> node tools/landed/landed.mjs -- build-M0-e-04-notes --lane build/M0-e-04-fix-s8 --wave flow-7 --owns plat/docs/build/checks/M0-e-04-notes.md
+
+landed note: 1920 changed path(s) since flow-7 claimed by no owns of build-M0-e-04-notes (another seat's — or yours outside your owns, which fails your check): plat/README.md, plat/THIRD-PARTY-NOTICES.txt, plat/bench/manifest.json, plat/bench/src/baselines-check/index.ts, plat/bench/src/bentcut-ng/cells.ts, plat/bench/src/bentcut-ng/flatten.ts, plat/bench/src/bentcut-ng/frame.ts, plat/bench/src/bentcut-ng/index.ts, plat/bench/src/bentcut-ng/ngruns.ts, plat/bench/src/bentcut-ng/pool.ts, plat/bench/src/bentcut-ng/report.ts, plat/bench/src/bentcut-ng/tbars.ts, …
+landed build-M0-e-04-notes (lane build/M0-e-04-fix-s8, against flow-7): 1 created, 0 changed, 0 unchanged, 0 deleted; appends: CLEAN-ROOM.md L-0523, L-0718, L-0756, L-0924, L-0961, L-1331; docs/build/choices.md C-0360, C-0458, C-0471, C-0548, C-0565, C-0791 → plat/docs/build/landed/build-M0-e-04-notes.json

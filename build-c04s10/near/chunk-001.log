@@ -1,0 +1,122 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/growth.test.ts (13 tests) 138040ms
+   ✓ S5a / S5b on the CITY fixture (7)
+     ✓ every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T) 43586ms
+     ✓ the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled 18924ms
+     ✓ T is one field: stage 1 stands on S3's, stage 2 reads it as made anew of S4's roads, S5b re-settles that one, never a new one; the ribbon's own is another 16266ms
+     ✓ pins the junction each S5b road leaves on seed 2 18724ms
+     ✓ each S5b road's op carries its way's lineage key (§6.3) 4715ms
+     ✓ is deterministic: the same seed grows the same stages, roads, gates and walls 9669ms
+   ✓ the steps and the Stage declarations (3)
+     ✓ s5bStage(k) then s5aStage(k) are runS5ab's steps: declared, S5, the town root's growth.mainroad stream 4163ms
+     ✓ a wall across every course: every destination unserved invalid, its faults named, no road committed 4675ms
+     ✓ a stage capped with nothing to add folds into the last stage with land, its quota with it 5753ms
+   ✓ S5a / S5b on the frames whose stages take the other branches (3)
+     ✓ N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 4922ms
+     ✓ a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2) 4563ms
+     ✓ a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (a made case) 2052ms
+ ✓ |layout| test/growth/s5ab/field-anew.test.ts (2 tests) 14483ms
+   ✓ the field T as S5 begins (2)
+     ✓ a road beyond its gate laid elsewhere: the second stage's edge bulges along the new course, and not along the old 11814ms
+     ✓ no course laid again: S3's own field to the last bit, with a pull and without 2666ms
+ ✓ |layout| test/growth/s5ab/guards.test.ts (16 tests) 16ms
+ ❯ |layout| test/growth/s5ab/held.test.ts (8 tests | 4 failed) 122133ms
+   ❯ the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) (8)
+     × relief-60 default at the test size, seed 12: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone crosses that wall) 4296ms
+     × the small river frame, seed 9: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone crosses that wall) 409ms
+     × relief-60 default at CITY, seed 156: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone comes nearer to it) 9191ms
+     × RIVER at the test size, seed 2: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone comes nearer to it) 2561ms
+     ✓ relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 26290ms
+     ✓ relief-60 default seed 84 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 28168ms
+     ✓ relief-60 default seed 156 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 26841ms
+     ✓ relief-60 default seed 162 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 24375ms
+ ✓ |layout| test/growth/s5ab/held-unit.test.ts (2 tests) 3048ms
+   ✓ what the held enclosure takes (N-49, N-60; C-0475 (2)) (2)
+     ✓ every dry node inside the standing wall or its clearance that T reaches, and no dry node it does not 1805ms
+     ✓ the water along which the wall runs: the next edge holds the wall in the river, not its dry bank alone 1240ms
+ ❯ |layout| test/growth/s5ab/held-coarse.test.ts (16 tests | 1 failed) 487321ms
+   ❯ towns whose second wall was refused for its edge commit S5 (C-0475 (2); N-92) (16)
+     ✓ relief-60 coarse seed 88: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 30430ms
+     ✓ relief-60 coarse seed 178: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 27437ms
+     ✓ relief-60 coarse seed 188: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 27365ms
+     ✓ relief-60 coarse seed 196: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 46188ms
+     × relief-60 coarse seed 197: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 35556ms
+     ✓ relief-60 coarse seed 1: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 37274ms
+     ✓ relief-60 coarse seed 239: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 29724ms
+     ✓ relief-60 default seed 1: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 31365ms
+     ✓ relief-60 default seed 11: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 23703ms
+     ✓ relief-60 default seed 12: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 25631ms
+     ✓ relief-60 default seed 15: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 28977ms
+     ✓ relief-60 default seed 23: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 27256ms
+     ✓ relief-60 default seed 42: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 23864ms
+     ✓ relief-60 default seed 44: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 39092ms
+     ✓ relief-60 default seed 47: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 24637ms
+     ✓ river default seed 239: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 28815ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/held-coarse.test.ts > towns whose second wall was refused for its edge commit S5 (C-0475 (2); N-92) > relief-60 coarse seed 197: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course
+TypeError: .toMatch() expects to receive a string, but got object
+ ❯ test/growth/s5ab/held-coarse.test.ts:32:68
+     30|       expect(roundBreaks(d.growth)).toEqual([]);
+     31|       const course = d.growth.stages[1].trace?.traced.report.course;
+     32|       if (config === 'coarse' && seed === 197) expect(course?.why).toM…
+       |                                                                    ^
+     33|       else expect(course).toMatchObject({ laid: true, why: null });
+     34|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > relief-60 default at the test size, seed 12: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone crosses that wall)
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > the small river frame, seed 9: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone crosses that wall)
+AssertionError: expected 0 to be greater than 0
+ ❯ test/growth/s5ab/held.test.ts:85:56
+     83|       expect(defectOf(b.set.outline, [line])).toBeNull();
+     84|       const without = against(line, over(by === 'wet' ? heldSet(state,…
+     85|       if (alone === 'crosses') expect(without.outside).toBeGreaterThan…
+       |                                                        ^
+     86|       else expect(now.near - without.near).toBeGreaterThan(800);
+     87|       // The land is exact as before: the enclosure's land is stage 1'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > relief-60 default at CITY, seed 156: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone comes nearer to it)
+AssertionError: expected 601.6715933408498 to be greater than 800
+ ❯ test/growth/s5ab/held.test.ts:86:44
+     84|       const without = against(line, over(by === 'wet' ? heldSet(state,…
+     85|       if (alone === 'crosses') expect(without.outside).toBeGreaterThan…
+     86|       else expect(now.near - without.near).toBeGreaterThan(800);
+       |                                            ^
+     87|       // The land is exact as before: the enclosure's land is stage 1'…
+     88|       expect(b.enclosureCm2).toBe(landOf(state.field, selection));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > RIVER at the test size, seed 2: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone comes nearer to it)
+AssertionError: expected undefined to be 15000 // Object.is equality
+
+- Expected:
+15000
+
++ Received:
+undefined
+
+ ❯ test/growth/s5ab/held.test.ts:78:30
+     76|       const b = m.value.boundary;
+     77|       // The boundary is rounded, over the held set as stated here: th…
+     78|       expect(b.roundReachCm).toBe(REACH_CM);
+       |                              ^
+     79|       expect(differing(b.held ?? new Uint8Array(0), heldSet(state, fie…
+     80|       const now = against(line, b.set.outline);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  5 failed | 52 passed (57)
+   Start at  19:59:11
+   Duration  773.08s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-c04s10/near/chunk-001.json

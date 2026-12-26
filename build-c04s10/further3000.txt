@@ -1,0 +1,11 @@
+relief3000 2 true 1 null way:8 no gate
+relief3000 7 false 3 the street of gate 8 (way:1) does not cross the line at its own gate 
+relief3000 8 true 1 null way:9 no gate
+relief3000 11 false 3 E_INVARIANT laid: a gate's angle: the line's two sides at the gate 99981,-17358 meet at less than 10000 centidegrees 
+relief3000 15 true 1 null way:11 no gate
+relief3000 33 false 3 E_INVARIANT laid: a gate's angle: the line's two sides at the gate -52846,-61042 meet at less than 10000 centidegrees 
+relief3000 37 false 2 two gates find the same crossing of their street with the line 
+relief3000 39 false 1 two gates find the same crossing of their street with the line 
+relief3000 41 false 2 E_INVARIANT laid: a gate's angle: the line's two sides at the gate -49756,-62363 meet at less than 10000 centidegrees 
+relief3000 43 false 1 E_INVARIANT laid: a gate's angle: the line's two sides at the gate 6200,-80356 meet at less than 10000 centidegrees 
+done

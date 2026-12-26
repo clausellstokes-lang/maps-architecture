@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/pipeline/core/runner.test.ts (52 tests) 707ms
+
+ Test Files  1 passed (1)
+      Tests  52 passed (52)
+   Start at  00:26:25
+   Duration  5.86s (transform 75%, tests 12%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.26s · 75% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-e04s8/six/chunk-024.json

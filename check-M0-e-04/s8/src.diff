@@ -1,0 +1,541 @@
+diff -ru /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/src/districts/faces.ts /home/user/maps-architecture/plat/packages/layout/src/districts/faces.ts
+--- /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/src/districts/faces.ts	2026-12-25 09:04:57.391628954 +0000
++++ /home/user/maps-architecture/plat/packages/layout/src/districts/faces.ts	2026-12-25 21:29:20.461800731 +0000
+@@ -187,7 +187,8 @@
+   return f.side === side && !f.water && (f.owner === null || isS1LandOwner(f.owner));
+ }
+ 
+-function edgeLength(p: Plat, h: HalfEdgeId): number {
++/** An edge's length (cm), from its half-edge. */
++export function edgeLength(p: Plat, h: HalfEdgeId): number {
+   const O = p.halfEdges.origin;
+   const a = O[h];
+   const b = O[h ^ 1];
+diff -ru /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/src/districts/grow.ts /home/user/maps-architecture/plat/packages/layout/src/districts/grow.ts
+--- /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/src/districts/grow.ts	2026-12-25 09:04:57.392402706 +0000
++++ /home/user/maps-architecture/plat/packages/layout/src/districts/grow.ts	2026-12-25 22:01:58.643818916 +0000
+@@ -28,6 +28,12 @@
+ //     a street merge, the smallest union within the band's top first, one with a district of rate < 1 after the others,
+ //     one past the top last; the smaller goes into the larger, a feature's district survives (Q217 (4)). A district
+ //     none of these takes stays, and is reported when below the floor;
++//   * with `apart` given (a town whose last stage is a ribbon outside its wall), a district whose seed face it holds stands
++//     beside N_d: neither the floor's stop nor the count step counts it, and the count step moves none; below the floor it
++//     merges with an apart neighbour as any small one, whatever the stop says. Its scraps are thinner than
++//     `apartScrapWidthCm` where no face of it meets the wall's line (else `scrapWidthCm`, as inside), its edge read as its own
++//     outline: a way that ends inside one of its faces is no edge of it. A district seeded in a loose ring (`alone`)
++//     goes across no street, so a main road through the ring leaves one on each hand;
+ //   * F-WORK (C-0085): when grower.turns reaches its limit, growth stops and the leftover rule assigns every face still
+ //     unowned without turns — each connected run of them one district, a face joining a run only when every edge it
+ //     shares with the run's faces passes the edge test (the grower's own rule), so no run holds a barrier between two of
+@@ -37,7 +43,7 @@
+ //     shares with passes the edge test (the same rule); with none it stays unowned and counted (C-0245 (21)).
+ import type { Stream } from '@plat/kernel';
+ import type { Id } from '@plat/model';
+-import { BARRIER, boundaryLoops, EDGE_TEST_BARRIERS, faceLineage, hullCompactness, type FaceGraph, type FaceLink } from './faces.js';
++import { BARRIER, boundaryLoops, EDGE_TEST_BARRIERS, edgeLength, faceLineage, hullCompactness, type FaceGraph, type FaceLink } from './faces.js';
+ import type { GrowResult, GrowSeed, Grown, MergeRecord, ScrapRecord, SeedKind, TurnRecord } from './types.js';
+ 
+ /** The faces a grower may claim: the graph and, per face, whether it is claimable (`s6Takes(f, 'inside')`, C-0265). */
+@@ -63,6 +69,12 @@
+   readonly count?: number;
+   /** With `count`: a small district thinner than this (2 × area ÷ perimeter, cm) is a scrap (`s6.scrap.widthM`; default none). */
+   readonly scrapWidthCm?: number;
++  /** With `count`: the faces outside the last wall of a ribbon town; a district seeded on one stands beside N_d (default: none does). */
++  readonly apart?: (i: number) => boolean;
++  /** With `apart`: the scrap's width of an apart district that meets no wall line (`s6.scrap.apartWidthM`; default `scrapWidthCm`). */
++  readonly apartScrapWidthCm?: number;
++  /** With `count`: the faces of the loose rings; a district seeded on one merges across no street (default: every one may). */
++  readonly alone?: (i: number) => boolean;
+   /** With `count`: the wall strip that owns face i, or null (`stripOwnerOf`; default none is a strip's). */
+   readonly stripOf?: (i: number) => Id | null;
+   /** The barrier bits a seed kind may cross (§4.5: "unless the seed kind allows it"); default none. */
+@@ -279,7 +291,24 @@
+   const alive = (): Grown[] => grown.filter((d) => d.mergedInto < 0);
+   /** A remainder or leftover district: the only ones that cross a street, are scraps or merge in the count step. */
+   const plain = (d: Grown): boolean => (d.seed.kind === 'remainder' || d.seed.kind === 'leftover') && d.seed.rate >= 1;
+-  const isScrap = (d: Grown): boolean => opts.count !== undefined && plain(d) && d.areaCm2 < floor && 2 * d.areaCm2 < width * d.perimeterCm;
++  const isApart = (d: Grown): boolean => opts.apart?.(d.seed.face) ?? false;
++  const isAlone = (d: Grown): boolean => opts.alone?.(d.seed.face) ?? false;
++  /** The length of the edges with face i on both sides, each side once: a way that ends inside it. */
++  const spurCm = (i: number): number => {
++    let sum = 0;
++    for (const ring of g.rings[i]) {
++      for (const h of ring) if (g.halfFace.get(h ^ 1) === i) sum += edgeLength(g.plat, h);
++    }
++    return sum;
++  };
++  const meetsWall = (d: Grown): boolean => d.faces.some((i) => (g.ringBarriers[i] & BARRIER.WALL_LINE) !== 0);
++  /** Is `d` thinner than a scrap's width? An apart district by its own width and outline (see the module comment). */
++  const thin = (d: Grown): boolean => {
++    if (!isApart(d)) return 2 * d.areaCm2 < width * d.perimeterCm;
++    const least = meetsWall(d) ? width : (opts.apartScrapWidthCm ?? width);
++    return 2 * d.areaCm2 < least * d.faces.reduce((sum, i) => sum - spurCm(i), d.perimeterCm);
++  };
++  const isScrap = (d: Grown): boolean => opts.count !== undefined && plain(d) && d.areaCm2 < floor && thin(d);
+   /** Every district `d` meets: the boundary they share and the union of its barrier bits. */
+   const meets = (d: Grown): Map<number, Meeting> => {
+     const out = new Map<number, Meeting>();
+@@ -341,7 +370,7 @@
+       return true;
+     }
+     if (opts.count === undefined || !plain(d)) return false;
+-    const street = holeless(d, met.filter((m) => (m.barriers & refused & ~BARRIER.ARTERIAL) === 0));
++    const street = isAlone(d) ? undefined : holeless(d, met.filter((m) => (m.barriers & refused & ~BARRIER.ARTERIAL) === 0));
+     if (street !== undefined) {
+       merge(d, street, 'street');
+       return true;
+@@ -364,20 +393,22 @@
+   // One walk: the smallest first; when one goes, the list, the scraps and the stop's count are read again.
+   for (;;) {
+     const standing = alive();
+-    const solid = standing.filter((d) => !isScrap(d)).length;
++    const solid = standing.filter((d) => !isApart(d) && !isScrap(d)).length;
+     const small = standing.filter((d) => d.seed.rate >= 1 && d.areaCm2 < floor).sort((a, b) => a.areaCm2 - b.areaCm2 || a.seed.order - b.seed.order);
+     const stopped = opts.count !== undefined && solid <= opts.count - 1;
+-    if (!small.some((d) => (!stopped || isScrap(d)) && goes(d))) break;
++    if (!small.some((d) => (!stopped || isApart(d) || isScrap(d)) && goes(d))) break;
+   }
+-  // The count step: beyond N_d + 1 one pair merges at a time.
+-  while (opts.count !== undefined && alive().length > opts.count + 1) {
++  // The count step: beyond N_d + 1 one pair merges at a time, the districts beside N_d neither counted nor moved.
++  const counted = (): Grown[] => alive().filter((d) => !isApart(d));
++  while (opts.count !== undefined && counted().length > opts.count + 1) {
+     let best: { from: Grown; m: Meeting; rank: number; unionCm2: number } | null = null;
+-    for (const d of alive()) {
+-      if (!plain(d)) continue;
++    for (const d of counted()) {
++      if (!plain(d) || isAlone(d)) continue;
+       const refused = blocked(d.seed.kind) & ~BARRIER.ARTERIAL;
+       for (const m of [...meets(d).values()].sort((a, b) => a.order - b.order)) {
+         if ((m.barriers & refused) !== 0) continue;
+         const t = byOrder.get(m.order) as Grown;
++        if (isApart(t) || isAlone(t)) continue;
+         const unionCm2 = d.areaCm2 + t.areaCm2;
+         const rank = unionCm2 > top ? 2 : t.seed.rate < 1 ? 1 : 0;
+         if (best !== null && (rank > best.rank || (rank === best.rank && unionCm2 >= best.unionCm2))) continue;
+diff -ru /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/src/districts/perimeter.ts /home/user/maps-architecture/plat/packages/layout/src/districts/perimeter.ts
+--- /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/src/districts/perimeter.ts	2026-12-25 09:04:57.392402706 +0000
++++ /home/user/maps-architecture/plat/packages/layout/src/districts/perimeter.ts	2026-12-25 22:16:42.427827693 +0000
+@@ -1,5 +1,6 @@
+ // The settlement perimeter (M0-e-04; §4.5 *Perimeter and margin band*; §4.1's S6 row): the last stage's boundary
+-// offset outward by the ribbon regime's block-depth band top (50 m, `district.perimeter.offsetM`) and rounded — the
++// offset outward by the ribbon regime's block-depth band top (50 m, `district.perimeter.offsetM`; nothing where that stage is
++// itself a ribbon outside a wall, which holds that depth: `offsetCm` 0, the boundary itself) and rounded — the
+ // boundary's Minkowski sum with a disc of the offset, so every convex corner becomes an arc of the offset's radius
+ // (C-0245 (1)) — clipped to the frame where it would leave it (the map border closes it there). The sum is built as the
+ // boundary's convolution curve with the disc (each edge offset outward; at a convex vertex the arc from one offset
+@@ -79,7 +80,8 @@
+  * checks. It costs about five overlays, so it is a rung, never the first construction (Q133: the overlay refuses an
+  * interior swallowtail fold of the full convolution at a concave bay narrower than the offset, or leaves a sliver past
+  * its tolerance; the buffer's arcs never fold there). A ring no rung stands is refused with the overlay's code and
+- * text, the buffer rung's refusal appended.
++ * text, the buffer rung's refusal appended. With an offset of 0 no rung is asked: the ring is the boundary itself, and of
++ * one that is no simple ring the outline its region has (`regionRing`), else a refusal.
+  */
+ export function settlementPerimeterRung(boundary: readonly LatticePoint[], k: Kernel, opts: PerimeterOptions = {}): KernelResult<{ ring: LatticePoint[]; rung: PerimeterRung }> {
+   if (boundary.length < 3 || area2(boundary as LatticePoint[]) <= 0) return err('E_DEGENERATE', 'settlementPerimeter: the boundary is no counter-clockwise ring of area above zero');
+@@ -89,6 +91,12 @@
+   const b = mergeCollinear(boundary);
+   let ring: LatticePoint[] = b;
+   let rung: PerimeterRung = 'none';
++  if (offsetCm === 0 && !simpleCcw(b)) {
++    // no lawful boundary: its region's own ring, where it has one, and no ring that is none is returned
++    const own = regionRing(b);
++    if (own === null) return err('E_INVARIANT', 'settlementPerimeter: the boundary is no simple counter-clockwise ring, and with no offset it has no outline to stand for it');
++    ring = own;
++  }
+   if (offsetCm > 0) {
+     const raw = convolution(b, offsetCm, 'miter');
+     if (raw === null) return err('E_DEGENERATE', 'settlementPerimeter: the boundary has fewer than three distinct points');
+@@ -161,6 +169,27 @@
+   return lobes.every((l) => simpleCcw(l)) ? lobes : null;
+ }
+ 
++/**
++ * The outline a boundary that is no simple ring stands for with no offset (M0-e-04 S8), or null: its lobes (`regionLoops`),
++ * less those another one holds — a ring given twice round is itself once, a loop turned inward nothing. One that is left is
++ * the outline; lobes that lie side by side and meet at points alone are the boundary as it stands, its repeats dropped, for
++ * it walks round each of them once. Any other (an antenna, a clockwise lobe, lobes that cross) has none.
++ */
++function regionRing(ring: readonly LatticePoint[]): LatticePoint[] | null {
++  const lobes = regionLoops(ring);
++  if (lobes === null) return null;
++  const sides = (r: readonly LatticePoint[]): [LatticePoint, LatticePoint][] => r.map((p, i) => [p, r[i + 1 === r.length ? 0 : i + 1]]);
++  const on = (r: readonly LatticePoint[], q: LatticePoint): boolean => sides(r).some(([a, c]) => distToSegment2(q, a, c) === 0);
++  const turn = (a: LatticePoint, c: LatticePoint, q: LatticePoint): number => Math.sign(orient2d(a.x, a.y, c.x, c.y, q.x, q.y));
++  const cross = (l: readonly LatticePoint[], m: readonly LatticePoint[]): boolean =>
++    sides(l).some(([a, c]) => sides(m).some(([p, q]) => turn(a, c, p) * turn(a, c, q) < 0 && turn(p, q, a) * turn(p, q, c) < 0));
++  const holds = (m: readonly LatticePoint[], l: readonly LatticePoint[]): boolean => l.every((q) => on(m, q) || insideRing(m, q)) && !cross(l, m);
++  const own = lobes.filter((l, i) => !lobes.some((m, j) => j !== i && holds(m, l) && (j < i || !holds(l, m))));
++  if (own.length === 1) return own[0];
++  const beside = own.every((l, i) => own.every((m, j) => j === i || (!cross(l, m) && l.every((q) => on(m, q) || !insideRing(m, q)))));
++  return own.length === lobes.length && beside ? withoutRepeats(ring) : null;
++}
++
+ /** The ring with its consecutive repeated vertices dropped (cyclically): the same point set, every edge of length > 0. */
+ function withoutRepeats(ring: readonly LatticePoint[]): LatticePoint[] {
+   const out: LatticePoint[] = [];
+diff -ru /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/src/districts/s6.json /home/user/maps-architecture/plat/packages/layout/src/districts/s6.json
+--- /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/src/districts/s6.json	2026-12-25 09:04:57.392402706 +0000
++++ /home/user/maps-architecture/plat/packages/layout/src/districts/s6.json	2026-12-25 22:01:58.635806302 +0000
+@@ -7,7 +7,11 @@
+       "minBarrierClass": {"value": "primary", "unit": "none", "provenance": "architecture 2026-09-25", "calibratable": false, "note": "the edge test: no arterial of class >= primary (§4.5)"}
+     },
+     "scrap": {
+-      "widthM": {"value": 20, "unit": "m", "provenance": "own", "calibratable": true, "note": "Q217: a remainder or leftover district below the band's floor with 2 x area / perimeter under this is a scrap; for a long ribbon the measure is its width, for a square HALF its side, so a 39 m square is a scrap. On 31 CITY towns the scraps end at 18.2 m and the next compartment is 37 m"}
++      "widthM": {"value": 20, "unit": "m", "provenance": "own", "calibratable": true, "note": "Q217: a remainder or leftover district below the band's floor with 2 x area / perimeter under this is a scrap; for a long ribbon the measure is its width, for a square HALF its side, so a 39 m square is a scrap. On 31 CITY towns the scraps end at 18.2 m and the next compartment is 37 m"},
++      "apartWidthM": {"value": 10, "unit": "m", "provenance": "own", "calibratable": true}
++    },
++    "open": {
++      "leastM2": {"value": 1000, "unit": "m2", "provenance": "own", "calibratable": true}
+     },
+     "ward": {
+       "reachM": {"value": 100, "unit": "m", "provenance": "own", "calibratable": true, "note": "Q217 (refines C-0257 (1)): the seat of a gate's or bridgehead's ward lies within this of the gate's vertex or the deck end"}
+diff -ru /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/src/districts/seeds.ts /home/user/maps-architecture/plat/packages/layout/src/districts/seeds.ts
+--- /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/src/districts/seeds.ts	2026-12-25 09:04:57.392402706 +0000
++++ /home/user/maps-architecture/plat/packages/layout/src/districts/seeds.ts	2026-12-25 21:29:20.462722478 +0000
+@@ -56,7 +56,7 @@
+ }
+ 
+ /** The squared distance of a point to a closed ring's edges (siting's `distToSegment2` per side). */
+-function ringDist2(ring: readonly XY[], p: XY): number {
++export function ringDist2(ring: readonly XY[], p: XY): number {
+   let best = Infinity;
+   for (let i = 0; i < ring.length; i += 1) {
+     const d = distToSegment2(p, ring[i], ring[i + 1 === ring.length ? 0 : i + 1]);
+diff -ru /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/src/districts/stage.ts /home/user/maps-architecture/plat/packages/layout/src/districts/stage.ts
+--- /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/src/districts/stage.ts	2026-12-25 09:04:57.392402706 +0000
++++ /home/user/maps-architecture/plat/packages/layout/src/districts/stage.ts	2026-12-25 21:29:38.164916027 +0000
+@@ -4,11 +4,14 @@
+ // One L1 callback batch, built from the arena it runs on (`s6Batch`, so M0-d-08's harness runs it on any slot
+ // assignment):
+ //   1. the perimeter (`settlementPerimeter`, a value computed before the batch) inserted as a closed chain carrying
+-//      `district_bound` on the hinterland pseudo-district's id;
++//      `district_bound` on the hinterland pseudo-district's id, and each loose ring (`S6Input.loose`) as one of its own;
+ //   2. the coarse-face graph read in canonical order (./faces.ts); the land A = the claimable faces (`s6Takes`: inside
+ //      the perimeter, not water, and unowned before S6 or owned by an S1 land component `land:<n>` — C-0265, N-51; a
+ //      reservation's and the wall strips' faces keep their owner);
+-//      N_d and the band by the count law (C-0245 (16));
++//      N_d and the band by the count law (C-0245 (16)). In a RIBBON TOWN — its last stage with land unwalled and outside a
++//      wall (`S6Input.ribbon`), which is its own perimeter, with no offset — A is the land inside the last wall alone, and
++//      the seeds stand there; the land outside is the leftover rule's, its districts beside N_d (`S6Report.apart`), and a part
++//      of it too small for a district is left to the hinterland (`S6Report.leftOpen`);
+ //   3. the seeds (./seeds.ts) and the grower (./grow.ts), its turns on `district.seed` keyed by (the seed lineage, the
+ //      turn), grower.turns charged against its law (F-WORK); the gates' and bridgeheads' wards limited and seated on
+ //      real land, the floor's merge, the scraps and the count step held to N_d (Q217);
+@@ -75,7 +78,7 @@
+ import { settlementPerimeterRung } from './perimeter.js';
+ import { quarterTree, type QuarterAdjacency } from './quarters.js';
+ import { seamEdges, seamRuns } from './seams.js';
+-import { faceInRing, placeSeeds } from './seeds.js';
++import { compartments, faceInRing, placeSeeds, ringDist2, SIDE_DECISIVE_CM } from './seeds.js';
+ import { districtCells, mergeCells, minBarrierClass, rosterBuildings, s6TableIn, typingCells } from './table.js';
+ import { typeDistricts, type TypingDistrict } from './typing.js';
+ import type { Grown, S6Output, S6Report, SeedFeature, WallLine, XY } from './types.js';
+@@ -104,6 +107,19 @@
+   readonly rung: BaseRung;
+   /** The last stage's boundary (counter-clockwise lattice ring): the perimeter is offset from it. */
+   readonly boundary: readonly LatticePoint[];
++  /**
++   * The last stage with land is unwalled and has a wall before it (a ribbon along the gate roads, M0-c-04's
++   * `StageBoundary.ribbon`): its boundary is the perimeter itself, with no offset, and with a wall line in `walls` the count
++   * law reads the land inside the last of them alone. Absent or false: the perimeter lies the cell's offset out, the law reads
++   * all the land.
++   */
++  readonly ribbon?: boolean;
++  /**
++   * Rings of land beside the last stage's boundary, each counter-clockwise, simple, clear of the boundary and of each other:
++   * what lies in one is the town's, what lies between them the hinterland's. The land on each side of a main road in one is
++   * a district of its own, however small.
++   */
++  readonly loose?: readonly (readonly LatticePoint[])[];
+   /** The frame rectangle (counter-clockwise): the perimeter is clipped to it. */
+   readonly frame?: readonly LatticePoint[];
+   /** Each growth stage's boundary, k = 1 … K: a district's growthStage is the first that holds its seed face. */
+@@ -120,7 +136,7 @@
+    */
+   readonly wall?: readonly LatticePoint[];
+   /**
+-   * Every enceinte's wall line (each walled growth stage's, C-0257): a district is `extramural` when its seed face lies
++   * Every enceinte's wall line (each walled growth stage's, in stage order, C-0257): a district is `extramural` when its seed face lies
+    * outside every wall line given (`walls` and `wall`).
+    */
+   readonly walls?: readonly WallLine[];
+@@ -222,6 +238,12 @@
+   return out;
+ }
+ 
++/** Does a feature's point lie outside `wall`, farther from the line than a face's side is read at (a bridgehead on the far bank)? */
++function standsOutside(f: SeedFeature, wall: readonly XY[]): boolean {
++  const a = f.anchor;
++  return a.kind === 'point' && !insideRing(wall, a.at) && ringDist2(wall, a.at) > SIDE_DECISIVE_CM * SIDE_DECISIVE_CM;
++}
++
+ /** The batch's work limit (§5.1 (5)): the insert counters' laws over the arena's live vertices (and the perimeter's, twice) and twice its L1 faces. */
+ export function s6WorkLimit(p: Plat, perimeterPoints: number, wl: WorkLimitsTable = loadWorkLimits()): number {
+   let faces = 0;
+@@ -259,6 +281,7 @@
+   // the synthetic demand table, the edge test's class and the roster's B: the run's `s6` when its tables carry one
+   const s6t = s6TableIn(tables);
+   const turnLimit = input.turnLimit ?? growerTurnLimit(p, wl);
++  const loose = input.loose ?? [];
+   const spec: KernelTx = {
+     key,
+     level: 1,
+@@ -268,7 +291,7 @@
+     batch: { kind: 'stage', stage: S6 },
+     stage: S6,
+     rederivesFrom: S6,
+-    workLimit: s6WorkLimit(p, perimeter.length, wl),
++    workLimit: s6WorkLimit(p, loose.reduce((n, r) => n + r.length, perimeter.length), wl),
+   };
+   const fn = (o: Overlay): KernelResult<S6Output> => {
+     const rng = createRng();
+@@ -282,6 +305,10 @@
+     const hinterland = mintOne('hinterland', null, HINTERLAND_INDEX).id;
+     const per = insertChain(o, perimeter, [{ role: 'district_bound', entity: hinterland }], 'mandatory', { closed: true });
+     if (!per.ok) return err(per.code, `S6: the perimeter: ${per.detail}`);
++    for (const ring of loose) {
++      const l = insertChain(o, ring, [{ role: 'district_bound', entity: hinterland }], 'mandatory', { closed: true });
++      if (!l.ok) return err(l.code, `S6: a loose ring: ${l.detail}`);
++    }
+     // 2. The graph and the land.
+     const ways = new Map(input.ways.map((w) => [w.id, w]));
+     let g: FaceGraph;
+@@ -290,16 +317,36 @@
+     } catch (e) {
+       return err('E_INVARIANT', (e as Error).message);
+     }
++    const small = mergeCells(s6t);
+     const claimable = g.faces.map((f) => s6Takes(f, 'inside'));
++    // a ribbon town: the land outside its last wall, less the parts too small for a district, which are the hinterland's
++    const lastWall = input.ribbon === true ? input.walls?.at(-1)?.line : undefined;
++    const beyond = g.faces.map((_, i) => lastWall !== undefined && claimable[i] && !faceInRing(g, i, lastWall));
++    const open = g.faces.map(() => false);
++    const leftOpen = { parts: 0, areaCm2: 0 };
++    for (const part of compartments(g, beyond)) {
++      const areaCm2 = part.reduce((sum, i) => sum + g.faces[i].areaCm2, 0);
++      if (areaCm2 >= small.openLeastCm2) continue;
++      leftOpen.parts += 1;
++      leftOpen.areaCm2 += areaCm2;
++      for (const i of part) {
++        open[i] = true;
++        claimable[i] = false;
++      }
++    }
++    // the count law's land, where every one of the N_d seeds stands: all of it, in a ribbon town what the last wall holds
++    const counted = claimable.map((c, i) => c && !beyond[i]);
+     let landCm2 = 0;
+     g.faces.forEach((f, i) => {
+-      if (claimable[i]) landCm2 += f.areaCm2;
++      if (counted[i]) landCm2 += f.areaCm2;
+     });
+     const landHa = landCm2 / HA_CM2;
+     const law = countLaw(landHa, cells);
+     // 3. Seeds and growth.
+-    const small = mergeCells(s6t);
+-    const placed = placeSeeds(g, claimable, input.features, law.n, cells.rate, law.bandHa[0] * HA_CM2, { reachCm: small.wardReachCm, limit: wardLimit(law.n, cells) });
++    // a feature whose point lies outside a ribbon town's last wall has no place among them: no seed is set across the wall
++    const inside = lastWall === undefined ? input.features : input.features.filter((f) => !standsOutside(f, lastWall));
++    const placed = placeSeeds(g, counted, inside, law.n, cells.rate, law.bandHa[0] * HA_CM2, { reachCm: small.wardReachCm, limit: wardLimit(law.n, cells) });
++    const dropped = lastWall === undefined ? placed.dropped : input.features.filter((f) => !inside.includes(f) || placed.dropped.includes(f.id)).map((f) => f.id);
+     const turnStream = (lineage: Readonly<LineageHash>, turn: number) => {
+       const tl = lineageHash({ arena: key, unit: lineage, stage: S6, epoch, index: turn, reroll });
+       return rng.stream(entityKey(input.seedKey, tl, key), S6, CONCERNS['district.seed'], { reroll, attempt: 0, epoch, salt: 0 });
+@@ -312,6 +359,8 @@
+       count: law.n,
+       scrapWidthCm: small.scrapWidthCm,
+       stripOf: (i) => stripOwnerOf(g.faces[i]),
++      ...(lastWall === undefined ? {} : { apart: (i: number) => beyond[i], apartScrapWidthCm: small.apartScrapWidthCm }),
++      ...(loose.length === 0 ? {} : { alone: (i: number) => loose.some((ring) => faceInRing(g, i, ring)) }),
+     });
+     const alive = grown.grown.filter((d) => d.mergedInto < 0);
+     const grownOf = new Map(grown.grown.map((d) => [d.seed.order, d]));
+@@ -333,7 +382,7 @@
+       scraps[s.acrossWall ? 'acrossWall' : 'toStrips'] += 1;
+       scraps[s.acrossWall ? 'acrossWallFaces' : 'faces'] += faces.length;
+     }
+-    const outside = g.faces.filter((f) => s6Takes(f, 'outside')).map((f) => f.face);
++    const outside = g.faces.filter((f, i) => open[i] || s6Takes(f, 'outside')).map((f) => f.face);
+     if (outside.length > 0) {
+       const own = setOwner(o, outside, hinterland);
+       if (!own.ok) return err(own.code, `S6: the hinterland's owner: ${own.detail}`);
+@@ -344,7 +393,7 @@
+     const districtIds = new Set([...ids.values()].map((x) => x.id));
+     const sideOf = (i: number): Id | null => {
+       if (sideIdx[i] >= 0) return (ids.get(sideIdx[i]) as { id: Id }).id;
+-      return s6Takes(g.faces[i], 'outside') ? hinterland : null;
++      return open[i] || s6Takes(g.faces[i], 'outside') ? hinterland : null;
+     };
+     const runs = seamRuns(g, sideOf, (id) => districtIds.has(id));
+     const seamRun = townLineage(key, epoch, SEAM_RUN_INDEX, reroll);
+@@ -408,7 +457,7 @@
+         return;
+       }
+       // A face no district holds (a wall strip, water, a reservation): the districts around it meet across it.
+-      if (f.side === 'outside' && !f.water) return;
++      if (open[i] || (f.side === 'outside' && !f.water)) return;
+       const around = [...new Set([...g.links[i].keys()].filter((j) => sideIdx[j] >= 0).map((j) => leafOf.get(sideIdx[j]) as number))].sort((a, b) => a - b);
+       const sep = f.water || (g.ringBarriers[i] & (BARRIER.WALL | BARRIER.WATER)) !== 0;
+       for (let x = 0; x < around.length; x += 1) for (let y = x + 1; y < around.length; y += 1) addAdj(around[x], around[y], sep);
+@@ -466,12 +515,14 @@
+       nd: law.n,
+       bandHa: law.bandHa,
+       seeds: placed.seeds.length,
+-      seedsDropped: placed.dropped,
++      seedsDropped: dropped,
+       leftovers: grown.leftovers.length,
+       merges: grown.merges.length,
+       belowFloor: grown.belowFloor.length,
+       nq,
+       districts: L,
++      apart: alive.filter((d) => beyond[d.seed.face]).map((d) => d.seed.order).sort((a, b) => a - b),
++      leftOpen,
+       unowned,
+       scraps,
+     };
+@@ -515,7 +566,7 @@
+ /** `runS6`, the perimeter's buffer rung written to `sink` (the stage's report) as `W_PERIMETER_BUFFER`. */
+ function runS6Reporting(input: S6Input, sink?: { warning(code: string, count?: number): void }): KernelResult<S6Output> {
+   const key = input.key ?? GROUND_KEY;
+-  const per = settlementPerimeterRung(input.boundary, input.kernel, { ...(input.frame === undefined ? {} : { frame: input.frame }), ...(input.tables === undefined ? {} : { tables: input.tables }) });
++  const per = settlementPerimeterRung(input.boundary, input.kernel, { ...(input.ribbon === true ? { offsetCm: 0 } : {}), ...(input.frame === undefined ? {} : { frame: input.frame }), ...(input.tables === undefined ? {} : { tables: input.tables }) });
+   if (!per.ok) return err(per.code, per.detail);
+   if (per.value.rung === 'buffer') sink?.warning(W_PERIMETER_BUFFER);
+   const b = s6Batch(input.kernel.plat(key), input, per.value.ring);
+diff -ru /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/src/districts/table.ts /home/user/maps-architecture/plat/packages/layout/src/districts/table.ts
+--- /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/src/districts/table.ts	2026-12-25 09:04:57.392402706 +0000
++++ /home/user/maps-architecture/plat/packages/layout/src/districts/table.ts	2026-12-25 22:01:58.639776885 +0000
+@@ -1,6 +1,6 @@
+ // S6's cells (M0-e-04; §4.5; C-0035, C-0245): the design's laws and rates are `district.json`'s (M0-s-02's table:
+ // `district.growthRate`, the count law, the patch test's compactness, the perimeter's offset, the quarter law and its
+-// two penalties); the edge test's class, the scraps' width, the wards' reach, the typing stand-in's synthetic demand table and the synthetic roster's
++// two penalties); the edge test's class, the scraps' widths, the least land outside a wall that is a district's, the wards' reach, the typing stand-in's synthetic demand table and the synthetic roster's
+ // building count are this folder's own table `s6.json`, checked by @plat/tables' `parseTable` like every table
+ // (unit, provenance, calibratable on every cell). No rate or law constant is written in code. S6 reads `s6` from the
+ // run's TableView when the view carries one (a calibration's or a test's variant handed in through the run's tables),
+@@ -85,9 +85,14 @@
+   return t.str('edge', 'minBarrierClass');
+ }
+ 
+-/** S6's own cells of the small districts and the wards' seats (Q217), in cm. */
+-export function mergeCells(t: Table = s6Table()): { readonly scrapWidthCm: number; readonly wardReachCm: number } {
+-  return { scrapWidthCm: t.num('scrap', 'widthM') * 100, wardReachCm: t.num('ward', 'reachM') * 100 };
++/**
++ * S6's own cells of the small districts and the wards' seats (Q217), in cm. Two hold outside a ribbon town's last wall alone
++ * (./stage.ts): `scrap.apartWidthM`, the scrap's width there where no face of the district meets the wall's line — a row of
++ * plots one plot deep along the wall is no scrap, at 20 m two rows of river CITY 9 were —, and `open.leastM2`, under which a
++ * part of that land is no district's (`openLeastCm2`, cm²).
++ */
++export function mergeCells(t: Table = s6Table()): { readonly scrapWidthCm: number; readonly wardReachCm: number; readonly apartScrapWidthCm: number; readonly openLeastCm2: number } {
++  return { scrapWidthCm: t.num('scrap', 'widthM') * 100, wardReachCm: t.num('ward', 'reachM') * 100, apartScrapWidthCm: t.num('scrap', 'apartWidthM') * 100, openLeastCm2: t.num('open', 'leastM2') * 10_000 };
+ }
+ 
+ /** The synthetic roster's building count B at a rung (§4.5's N_q; C-0035). */
+diff -ru /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/src/districts/types.ts /home/user/maps-architecture/plat/packages/layout/src/districts/types.ts
+--- /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/src/districts/types.ts	2026-12-25 09:04:57.392402706 +0000
++++ /home/user/maps-architecture/plat/packages/layout/src/districts/types.ts	2026-12-25 21:29:20.461949062 +0000
+@@ -156,20 +156,28 @@
+   readonly work: { readonly 'grower.turns': number; readonly limit: number };
+   /** F-WORK's rung (C-0085): 'work_cut' with the count when grower.turns was reached. */
+   readonly workCut: { readonly code: 'work_cut'; readonly count: number; readonly limit: number } | null;
+-  /** The settlement's land A (ha), N_d and the band (ha). */
++  /** The land A of the count law (ha), N_d and the band (ha): the settlement's, in a ribbon town the land inside its last wall. */
+   readonly landHa: number;
+   readonly nd: number;
+   readonly bandHa: readonly [number, number];
+   readonly seeds: number;
+-  /** Sited features not seeded: no claimable face left, no seat within the wards' reach, or beyond the wards' limit. */
++  /** Sited features not seeded: no claimable face left, no seat within the wards' reach, beyond the wards' limit, or outside a ribbon town's last wall. */
+   readonly seedsDropped: readonly Id[];
+   readonly leftovers: number;
+   readonly merges: number;
+   readonly belowFloor: number;
+   /** N_q and L (§4.5 *Quarters*). */
+   readonly nq: number;
++  /** Every district that stands, those of `apart` among them. */
+   readonly districts: number;
+-  /** Coarse faces inside the perimeter that neither a district holds nor a strip took (0: containment by construction). */
++  /**
++   * A ribbon town's districts outside its last wall, those of the loose rings among them, beside N_d: their seed orders,
++   * ascending. Empty in every other town.
++   */
++  readonly apart: readonly number[];
++  /** A ribbon town's land outside its last wall in parts too small for a district (`s6.open.leastM2`), left to the hinterland: how many parts, their area. */
++  readonly leftOpen: { readonly parts: number; readonly areaCm2: number };
++  /** Coarse faces inside the perimeter that neither a district holds nor a strip took, but for those of `leftOpen` (0: containment by construction). */
+   readonly unowned: number;
+   /**
+    * The scraps given to a wall strip of their own side and their faces; and, apart from them, those given to a strip
+diff -ru /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/src/pipeline/base.ts /home/user/maps-architecture/plat/packages/layout/src/pipeline/base.ts
+--- /home/user/maps-scratch/waves/build-e04s8/base-plat/packages/layout/src/pipeline/base.ts	2026-12-25 18:31:23.117326738 +0000
++++ /home/user/maps-architecture/plat/packages/layout/src/pipeline/base.ts	2026-12-25 21:36:59.332809721 +0000
+@@ -706,8 +706,11 @@
+   readonly resources?: SiteResources;
+ }
+ 
+-/** The stages' outlines k = 1 … K (a folded stage's is the stage before's), the last with land's, and the wall lines. */
+-function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: LatticePoint[][]; boundary: LatticePoint[]; walls: WallLine[] } | null {
++/**
++ * The stages' outlines k = 1 … K (a folded stage's is the stage before's), the last with land's and whether that one is a
++ * ribbon outside a wall, and the wall lines.
++ */
++function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: LatticePoint[][]; boundary: LatticePoint[]; ribbon: boolean; walls: WallLine[] } | null {
+   const outlines: LatticePoint[][] = [];
+   for (const st of state.stages) {
+     if (st.boundary !== null) outlines.push(st.boundary.set.outline.slice());
+@@ -716,7 +719,7 @@
+   const last = state.stages[state.lastWithLand - 1]?.boundary ?? null;
+   if (last === null) return null;
+   const walls: WallLine[] = state.stages.filter((st) => st.wall !== null).map((st) => ({ enceinte: st.trace === null ? commit.enceinte.id : st.trace.enceinte.id, line: (st.wall as LatticePoint[]).slice() }));
+-  return { outlines, boundary: last.set.outline.slice(), walls };
++  return { outlines, boundary: last.set.outline.slice(), ribbon: last.ribbon === true, walls };
+ }
+ 
+ /**
+@@ -743,6 +746,7 @@
+     reroll: ctx.streamOpts(CONCERNS['district.seed'], TOWN_ROOT).reroll,
+     rung: input.slice.site.rung,
+     boundary: o.boundary,
++    ...(o.ribbon ? { ribbon: true } : {}),
+     frame: input.slice.site.frameRing,
+     stageBoundaries: o.outlines,
+     ways,
+@@ -811,13 +815,14 @@
+ }
+ 
+ /**
+- * The L1 land faces under S5's last boundary that S6 left unclaimed (x-04 note 8; C-0443 (4)): live, no water (the face
+- * or its L0 parent a water body's), owned by no one or still by an S1 land component (`land:<n>`), with a point inside
+- * the boundary. Every other owner — a reservation, a wall strip, a district — is land S6 took or keeps by rule, so the
++ * The L1 land faces under S5's last boundary, or in a loose ring S6 was given (`S6Input.loose`), that S6 left unclaimed
++ * (x-04 note 8; C-0443 (4)): live, no water (the face or its L0 parent a water body's), owned by no one or still by an S1
++ * land component (`land:<n>`), with a point inside the boundary or the ring. Every other owner — a reservation, a wall
++ * strip, a district, or the hinterland for a scrap outside a ribbon town's wall — is land S6 took or keeps by rule, so the
+  * count is the land under the boundary, less the water, the reservations and the strips, that no district holds. The
+- * boundary lies inside S6's perimeter, so on every lawful run it is 0.
++ * boundary lies inside S6's perimeter, or is it, so on every lawful run it is 0.
+  */
+-function landLeftUnder(p: Plat, boundary: readonly LatticePoint[], water: WaterSet): number {
++function landLeftUnder(p: Plat, boundary: readonly LatticePoint[], water: WaterSet, loose: readonly (readonly LatticePoint[])[] = []): number {
+   const bodies = new Set<number>();
+   for (const b of water.bodies) {
+     const h = handleOf(p, b.id);
+@@ -833,7 +838,7 @@
+     const parent = F1.parent[f];
+     if (parent >= 0 && bodies.has(F0.owner[parent])) continue;
+     const q = insidePoint(p, f);
+-    if (q !== null && insideRing(boundary, q)) left += 1;
++    if (q !== null && [boundary, ...loose].some((ring) => insideRing(ring, q))) left += 1;
+   }
+   return left;
+ }
+@@ -876,7 +881,7 @@
+       // The soft check (x-04 note 8; C-0443 (4)): S6's land holds all the land under S5's last boundary less the water,
+       // the reservations and the strips. A part left unclaimed fails safe — the districts S6 made stand — and is
+       // counted, one W_LAND_UNCLAIMED per face left, never silent.
+-      const left = landLeftUnder(k.plat(GROUND), s6in.value.boundary, input.water);
++      const left = landLeftUnder(k.plat(GROUND), s6in.value.boundary, input.water, s6in.value.loose);
+       if (left > 0) ctx.report.warning(W_LAND_UNCLAIMED, left);
+       // The second half (§4.5; C-0255 (12)): pass 1 after typing, over the arena S6 left.
+       const p = k.plat(GROUND);

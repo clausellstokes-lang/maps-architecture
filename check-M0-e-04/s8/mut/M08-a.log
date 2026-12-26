@@ -1,0 +1,62 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-e-04/s8/m0
+
+ ❯ |layout| test/districts/ribbon.test.ts (21 tests | 1 failed) 2953ms
+   ❯ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (8)
+     ✓ the boundary itself, its collinear vertices merged, clipped to the frame, with no overlay and no offset 324ms
+     ✓ with no offset a boundary that is no simple ring gives the outline of its region or is refused, never itself (C-0458’s reading) 103ms
+     ✓ the same boundary round no ribbon keeps the cell’s 50 m, whatever walls stand; `ribbon` false and an empty `loose` are nothing 397ms
+     ✓ two loose rings, 1 ha and 0.4 ha: every face in them a district’s, a main road parting the first in two, a lane not the second 257ms
+     ✓ a part under 1 000 m² beside the wall is the hinterland’s, by the grower’s own compartments; one above it is a district 129ms
+     ✓ a small part inside the wall is no scrap of these: it stays the town’s 110ms
+     ✓ a ribbon the river crosses gives its two banks to two districts 124ms
+     × two districts that meet across such a part alone are no neighbours in the quarters’ tree 99ms
+   ✓ LINE 2: the law counts the land inside the last wall (7)
+     ✓ three strips: three districts beside N_d, N_d inside; the law, the band and every seed read off the 100 ha the wall holds 99ms
+     ✓ a suburb of 30 ha or of 90 in faces of 1 ha takes none of the seeds and ends in districts of the band’s top and floor at most 335ms
+     ✓ of two walls the last one is read; the land between them is counted 124ms
+     ✓ a ribbon with no wall line given, and a last stage that is none, count every district and all the land 248ms
+     ✓ a bridgehead outside the last wall seeds no ward across it and is named among the dropped, in the features’ order; one inside, or on the line, stands 255ms
+     ✓ the wards’ limit is a third of the law’s number inside the wall, however much land lies outside 153ms
+     ✓ a row of plots 20 m deep behind the wall’s strip stands as a district of its own 102ms
+   ✓ the districts beside N_d in the grower (4)
+     ✓ the floor’s stop reads the districts inside alone: three strips more let none of them go 13ms
+     ✓ small ones outside go together although the stop has come, never across the wall 9ms
+     ✓ the count step counts none of them and moves none of them 15ms
+     ✓ in a loose ring the two sides of a main road stay two; elsewhere they go together 13ms
+   ✓ the scraps outside the last wall (2)
+     ✓ a face 331 m by 20 clear of the wall’s line is none, at that line it is one; inside the wall both are 17ms
+     ✓ a face 331 m by 42 at the wall’s line, a lane inside over its whole length, is none and stands on its own; inside the wall the lane counts 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge > two districts that meet across such a part alone are no neighbours in the quarters’ tree
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/districts/ribbon.test.ts:196:110
+    194|     expect(new Set(pair).size).toBe(2);
+    195|     // neighbours they would be the first two to merge: the cheapest p…
+    196|     expect(t.out.quarters.some((q) => q.members.length === 2 && pair.e…
+       |                                                                                                              ^
+    197|   });
+    198| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 20 passed (21)
+   Start at  01:25:36
+   Duration  6.22s (tests 49%, transform 42%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.57s · 42% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-04/s8/mut/M08-a.json

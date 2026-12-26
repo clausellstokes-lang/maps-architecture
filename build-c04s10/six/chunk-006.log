@@ -1,0 +1,104 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/enceinte/laid.test.ts (32 tests | 2 failed) 43902ms
+   ✓ traceBase takes a laid line as it is (7)
+     ✓ point for point, sides of 8 m and corners among them; the report says that nothing else ran 251ms
+     ✓ refused: a line that touches itself, one through the core, one that leaves the core outside 13ms
+     ✓ refused: a gate whose two sides meet at less than 100 degrees; at 101 it stands, and the angle is the gate's alone 91ms
+     ✓ refused: a side past 40 m of the edge — measured from the edge handed over, never from the line 220ms
+     ✓ a side 0.8 m long at 39.95 m from the edge keeps the band: where the bound clears nothing the side is measured 109ms
+     ✓ refused: a side over water that is no crossing handed over; with its crossing the same line has its water gate 111ms
+     ✓ refused: a gate that is no point of the line (read back once the batch has committed: the caller's batch undoes it) 41ms
+   ❯ stage 1 on its course (`traceWithStrips`) (10)
+     ✓ flat 1: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street 3682ms
+     ✓ flat 1: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told 8343ms
+     × river 13: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street 5217ms
+     ✓ river 13: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told 12568ms
+     ✓ trace and strips are one batch, each form of the line a batch of its own; the slice given is not written 4103ms
+     ✓ a course whose gate its street does not cross, or whose gate stands off its route, is not taken 1794ms
+     ✓ a street that crosses the line off every gate is counted, once a place, and is no ground to fall back 833ms
+     ✓ the insertion's refusal of the laid line is the reason, its code and its text 912ms
+     ✓ its numbers are walls.json's, its clearance the outer strip's width 1920ms
+     ✓ on a cone the line leaves the edge for the ground above it and keeps the band, every gate on it 1335ms
+   ❯ the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) (12)
+     × seed 1: no vertex of the wall nearer to it than the outer strip's width 308ms
+     ✓ seed 2: no vertex of the wall nearer to it than the outer strip's width 220ms
+     ✓ seed 3: no vertex of the wall nearer to it than the outer strip's width 126ms
+     ✓ seed 4: no vertex of the wall nearer to it than the outer strip's width 263ms
+     ✓ seed 5: no vertex of the wall nearer to it than the outer strip's width 189ms
+     ✓ seed 6: no vertex of the wall nearer to it than the outer strip's width 145ms
+     ✓ seed 7: no vertex of the wall nearer to it than the outer strip's width 117ms
+     ✓ seed 8: no vertex of the wall nearer to it than the outer strip's width 156ms
+     ✓ seed 9: no vertex of the wall nearer to it than the outer strip's width 182ms
+     ✓ seed 10: no vertex of the wall nearer to it than the outer strip's width 250ms
+     ✓ seed 11: no vertex of the wall nearer to it than the outer strip's width 225ms
+     ✓ seed 3675333415: no vertex of the wall nearer to it than the outer strip's width 168ms
+   ✓ the parts (3)
+     ✓ partsOfBatch: a part's refusal, passed on, undoes every part; a declared batch inside is refused; reads and writes are the kernel's 5ms
+     ✓ streetCrossings: the passages from one side to the other, a corner met counted once, a touch not at all 0ms
+     ✓ streetAbout: 150 m each way at the least where the street is so long, the whole of it where it is not 0ms
+ ✓ |layout| test/enceinte/frame.test.ts (6 tests) 1356ms
+   ✓ the strips at the frame: a corridor cap on the border, and the frame refusal (2)
+     ✓ a frame-arc gate whose corridor's flat cap lies on the map border: every setback vertex inside the frame 925ms
+ ✓ |layout| test/enceinte/fwall.test.ts (18 tests) 4500ms
+   ✓ F-WALL's trace rung (C-0085, C-0650) (7)
+     ✓ a bent slot 2 m wide, lawful as given, that the smoothing makes touch itself: the union holds it, the gates on it 562ms
+   ✓ the repairs the overlay refused, stored (C-0650 line 5; relief-60, relief-3000 and river towns at CITY) (9)
+     ✓ relief-3000-coarse-2-city.t2 (579 points): the exact union gives a line, and simplified it is lawful 406ms
+     ✓ relief-60-coarse-10-city.t2 (664 points): the exact union gives a line, and simplified it is lawful 516ms
+     ✓ relief-60-default-1-city.t2 (807 points): the exact union gives a line, and simplified it is lawful 663ms
+     ✓ relief-60-default-11-city.t2 (330 points): the exact union gives a line, and simplified it is lawful 321ms
+     ✓ river-default-1-city.t2 (641 points): the exact union gives a line, and simplified it is lawful 502ms
+     ✓ river-default-12-city.t1 (483 points): the exact union gives a line, and simplified it is lawful 338ms
+     ✓ river-default-5-city.t1 (495 points): the exact union gives a line, and simplified it is lawful 338ms
+ ✓ |layout| test/enceinte/gatefloor.test.ts (4 tests) 19750ms
+   ✓ (c) property over the item's own seeds: no committed trace carries an angle under its gate's floor (C-0556) (2)
+     ✓ the small flat site, seeds 1 – 12, on its course and traced on its edge: every gate at or above its floor 13441ms
+     ✓ property: the smoothing with floors keeps every gate's floor, where the free smoothing breaks some (fast-check) 6222ms
+ ✓ |layout| test/enceinte/oneroad.test.ts (14 tests) 1196ms
+ ✓ |layout| test/enceinte/exact-lines.test.ts (12 tests) 113ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > stage 1 on its course (`traceWithStrips`) > river 13: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street
+AssertionError: expected 0 to be greater than 0
+ ❯ test/enceinte/laid.test.ts:194:59
+    192|         expect(far.some((q) => !insideRing(wall, q)), `gate ${String(g…
+    193|       });
+    194|       if (seed === 13) expect(t.commit.waterGates.length).toBeGreaterT…
+       |                                                           ^
+    195|     }, 120_000);
+    196|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) > seed 1: no vertex of the wall nearer to it than the outer strip's width
+AssertionError: expected { laid: false, …(3) } to match object { laid: true }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "laid": true,
++   "laid": false,
+  }
+
+ ❯ test/enceinte/laid.test.ts:332:45
+    330|     it(`seed ${String(seed)}: no vertex of the wall nearer to it than …
+    331|       const t = derived(EP20, seed, 'S3');
+    332|       expect(t.commit.traced.report.course).toMatchObject({ laid: true…
+       |                                             ^
+    333|       const frame = t.slice.site.frameRing;
+    334|       for (const q of closedChain(t.plat, WALL)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 84 passed (86)
+   Start at  20:44:18
+   Duration  78.10s (tests 92%, transform 4%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/build-c04s10/six/chunk-006.json

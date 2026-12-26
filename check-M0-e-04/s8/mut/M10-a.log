@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-e-04/s8/m0
+
+ ❯ |layout| test/districts/loose-check.test.ts (1 test | 1 failed) 8981ms
+   ❯ land in a loose ring that S6 left unclaimed is counted like land under the boundary (1)
+     × no ring, a ring off the map, a ring round the whole frame: 0, 0, every face of the open ground 8980ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/loose-check.test.ts > land in a loose ring that S6 left unclaimed is counted like land under the boundary > no ring, a ring off the map, a ring round the whole frame: 0, 0, every face of the open ground
+AssertionError: expected 0 to be greater than 5
+ ❯ test/districts/loose-check.test.ts:51:34
+     49|     expect(counted(undefined)).toBe(0);
+     50|     expect(counted([square(10_000_000)])).toBe(0);
+     51|     expect(counted([square(0)])).toBeGreaterThan(5);
+       |                                  ^
+     52|     expect(counted([square(10_000_000), square(0)])).toBeGreaterThan(5…
+     53|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  01:34:27
+   Duration  12.67s (tests 72%, transform 22%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-04/s8/mut/M10-a.json

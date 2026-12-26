@@ -1,0 +1,72 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 344886067 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=344886067 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/pipeline/base/run.test.ts (20 tests | 4 failed) 159740ms
+   ❯ the registered M0 stages run in §4.1's order through the façade with their declared op forms (here-bar) (2)
+     × flat: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form 11478ms
+     × river: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form 11355ms
+   ❯ S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) (2)
+     × river at seed 5 with a second S1 site built on S4’s through way: the bridgehead features come in the order the bridges reach S6, and follow it reversed 10230ms
+   ❯ S3's commits take S1's water: a stage-1 trace across the river gates it (C-0087; C-0264 (3)) (1)
+     × river from the north at seed 1: the trace crosses the river and S3 commits its water gates on S1’s river body 12799ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > the registered M0 stages run in §4.1's order through the façade with their declared op forms (here-bar) > flat: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form
+ FAIL  |layout| test/pipeline/base/run.test.ts > the registered M0 stages run in §4.1's order through the façade with their declared op forms (here-bar) > river: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/pipeline/base/run.test.ts:152:75
+    150|       expect(K).toBeGreaterThanOrEqual(3);
+    151|       expect(s5.some((b) => b.k === 2 && b.sub === 'S5b' && b.committe…
+    152|       expect(s5.some((b) => b.k === 1 && b.sub === 'S5c' && b.committe…
+       |                                                                           ^
+    153|       expect(Math.max(...s5.map((b) => b.k))).toBe(K);
+    154|       // Every batch in its sub-stage's declared form — S5a's excepted…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) > river at seed 5 with a second S1 site built on S4’s through way: the bridgehead features come in the order the bridges reach S6, and follow it reversed
+AssertionError: expected undefined to be 'bridge:8' // Object.is equality
+
+- Expected:
+"bridge:8"
+
++ Received:
+undefined
+
+ ❯ test/pipeline/base/run.test.ts:386:23
+    384|     const bridges = r.model.data.get('bridges') as Bridge[];
+    385|     const built = bridges.find((b) => b.state === 'built');
+    386|     expect(built?.id).toBe('bridge:8');
+       |                       ^
+    387|     if (built === undefined) return;
+    388|     // a second crossing site S1 laid, made built on the same through …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S3's commits take S1's water: a stage-1 trace across the river gates it (C-0087; C-0264 (3)) > river from the north at seed 1: the trace crosses the river and S3 commits its water gates on S1’s river body
+AssertionError: expected 0 to be greater than 0
+ ❯ test/pipeline/base/run.test.ts:564:38
+    562|     const commit = r.model.data.get('s3.commit') as S3Commit;
+    563|     const bodies = (r.model.data.get('water') as { bodies: { id: strin…
+    564|     expect(commit.waterGates.length).toBeGreaterThan(0);
+       |                                      ^
+    565|     for (const g of commit.waterGates) {
+    566|       expect(bodies).toContain(g.body);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  4 failed | 25 passed (29)
+   Start at  21:45:38
+   Duration  356.15s (tests 98%, transform 1%)
+

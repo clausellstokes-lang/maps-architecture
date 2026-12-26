@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s10/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1218097017 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1218097017 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-fork.test.ts (8 tests | 1 failed | 6 skipped) 2870ms
+   ❯ a town with one main road (2)
+     × that offers one vertex out in the open, nearest to two lattice nodes: the first of two roads leaves there, the second does not 2858ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-fork.test.ts > a town with one main road > that offers one vertex out in the open, nearest to two lattice nodes: the first of two roads leaves there, the second does not
+AssertionError: expected { way: { id: 'way:2', …(9) }, …(8) } to match object { forked: true, from: { …(2) } }
+(24 matching properties omitted from actual)
+
+- Expected
++ Received
+
+@@ -1,7 +1,7 @@
+  {
+-   "forked": true,
++   "forked": false,
+    "from": {
+      "at": {
+        "x": 95000,
+        "y": 0,
+      },
+
+ ❯ test/growth/s5ab/later-fork.test.ts:181:25
+    179|     const st = step(state);
+    180|     expect([st.count.n, st.crossings.length, st.picks.length]).toEqual…
+    181|     expect(st.roads[0]).toMatchObject({ forked: true, from: { way: 'wa…
+       |                         ^
+    182|     expect(st.roads.filter((r) => keyOf(r.from.at) === keyOf(only)).le…
+    183|     expect(st.roads.slice(1).filter((r) => r.forked)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (8)
+   Start at  19:45:31
+   Duration  8.52s (transform 50%, tests 35%, import 15%)
+
+  Transform  |layout| transforming modules took 4.12s · 50% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

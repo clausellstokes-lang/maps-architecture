@@ -1,0 +1,2 @@
+M11	KILLED	first	1 red	L1 (ruling 2): with no offset an unlawful ring is returned as it is
+  red: ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge with no offset a boundary that is no simple ring gives the outline of its region or is refused, never itself (C-0458’s reading)

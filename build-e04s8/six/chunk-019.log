@@ -1,0 +1,74 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/plan/ladder.test.ts (14 tests) 5653ms
+   ✓ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2839ms
+     ✓ Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 631ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 528ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 411ms
+ ✓ |layout| test/infill/plan/commit.test.ts (16 tests) 18634ms
+   ✓ a plan refused is made again without its lane (line 2) (4)
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, alone 765ms
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three 751ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, alone 324ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three 514ms
+   ✓ today's form at the end (line 2) (4)
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone 1635ms
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three 1524ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, alone 854ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, in a group of three 1110ms
+   ✓ what a grouped run hands on (line 1) (4)
+     ✓ two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, as the arena's ladder cuts 479ms
+     ✓ two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, with every switch on 454ms
+     ✓ today's form cuts the first of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 3394ms
+     ✓ today's form cuts the second of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 4324ms
+   ✓ a record the door refuses (2)
+     ✓ after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, alone 865ms
+     ✓ after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, in a group of three 1029ms
+   ✓ the bar list (ladder.ts) (1)
+     ✓ a try on a barred chain, laid either way round, is charged as a candidate and refused `barred`; the lane in its place takes its id 370ms
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1217ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1003ms
+ ✓ |layout| test/infill/plan/groups.test.ts (10 tests) 9715ms
+   ✓ districts in groups (line 2) (6)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 624ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 497ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2297ms
+     ✓ a district planned again after a refusal keeps them too (round S12, line 2) 2810ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 3380ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 290ms
+ ❯ |layout| test/infill/plan/judge.test.ts (6 tests | 1 failed) 145ms
+   ✓ a landing on a lane the face walks twice (Q290) (4)
+     ✓ down at 25 m: 60 and 25 m wide 6ms
+     ✓ down at 10 m: a child 10 m wide, refused 1ms
+     ✓ up at 25 m: today's first walk is the right one 1ms
+     ✓ each width is the short side of the part the cut makes of the face 93ms
+   ❯ each judgement is its original to the bit (2)
+     × the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 42ms
+     ✓ a flat ring has no short side, a ring without area no circle 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/judge.test.ts > each judgement is its original to the bit > the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test
+AssertionError: split: expected 1 to be greater than 10
+ ❯ test/infill/plan/judge.test.ts:107:60
+    105|       }),
+    106|     );
+    107|     for (const [k, n] of Object.entries(met)) expect(n, k).toBeGreater…
+       |                                                            ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 66 passed (67)
+   Start at  00:25:39
+   Duration  45.04s (tests 81%, transform 11%, import 8%)
+
+JSON report written to /home/user/maps-scratch/waves/build-e04s8/six/chunk-019.json

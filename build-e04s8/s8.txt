@@ -1,0 +1,6 @@
+flat 1 rings=drawn s8=1
+flat 4 rings=drawn s8=1
+flat 9 rings=drawn s8=1
+river 9 rings=drawn s8=1
+relief60 58 rings=drawn s8=1
+relief3000 1 rings=drawn s8=1

@@ -1,0 +1,62 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-e-04/s8/m0
+
+ ❯ |layout| test/districts/ribbon.test.ts (21 tests | 1 failed) 3284ms
+   ✓ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (8)
+     ✓ the boundary itself, its collinear vertices merged, clipped to the frame, with no overlay and no offset 399ms
+     ✓ with no offset a boundary that is no simple ring gives the outline of its region or is refused, never itself (C-0458’s reading) 136ms
+     ✓ the same boundary round no ribbon keeps the cell’s 50 m, whatever walls stand; `ribbon` false and an empty `loose` are nothing 503ms
+     ✓ two loose rings, 1 ha and 0.4 ha: every face in them a district’s, a main road parting the first in two, a lane not the second 279ms
+     ✓ a part under 1 000 m² beside the wall is the hinterland’s, by the grower’s own compartments; one above it is a district 115ms
+     ✓ a small part inside the wall is no scrap of these: it stays the town’s 118ms
+     ✓ a ribbon the river crosses gives its two banks to two districts 106ms
+     ✓ two districts that meet across such a part alone are no neighbours in the quarters’ tree 94ms
+   ✓ LINE 2: the law counts the land inside the last wall (7)
+     ✓ three strips: three districts beside N_d, N_d inside; the law, the band and every seed read off the 100 ha the wall holds 95ms
+     ✓ a suburb of 30 ha or of 90 in faces of 1 ha takes none of the seeds and ends in districts of the band’s top and floor at most 366ms
+     ✓ of two walls the last one is read; the land between them is counted 108ms
+     ✓ a ribbon with no wall line given, and a last stage that is none, count every district and all the land 264ms
+     ✓ a bridgehead outside the last wall seeds no ward across it and is named among the dropped, in the features’ order; one inside, or on the line, stands 311ms
+     ✓ the wards’ limit is a third of the law’s number inside the wall, however much land lies outside 171ms
+     ✓ a row of plots 20 m deep behind the wall’s strip stands as a district of its own 107ms
+   ✓ the districts beside N_d in the grower (4)
+     ✓ the floor’s stop reads the districts inside alone: three strips more let none of them go 13ms
+     ✓ small ones outside go together although the stop has come, never across the wall 11ms
+     ✓ the count step counts none of them and moves none of them 14ms
+     ✓ in a loose ring the two sides of a main road stay two; elsewhere they go together 11ms
+   ❯ the scraps outside the last wall (2)
+     ✓ a face 331 m by 20 clear of the wall’s line is none, at that line it is one; inside the wall both are 27ms
+     × a face 331 m by 42 at the wall’s line, a lane inside over its whole length, is none and stands on its own; inside the wall the lane counts 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > the scraps outside the last wall > a face 331 m by 42 at the wall’s line, a lane inside over its whole length, is none and stands on its own; inside the wall the lane counts
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/districts/ribbon.test.ts:363:21
+    361|   it('a face 331 m by 42 at the wall’s line, a lane inside over its wh…
+    362|     const x = plots(42, 'wall', true, true);
+    363|     expect(gone(x)).toBe(false);
+       |                     ^
+    364|     expect([x.r.grown[0].mergedInto, x.r.belowFloor]).toEqual([-1, [0]…
+    365|     // 19.8 m wide with the lane's two sides counted, 37 m without
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 20 passed (21)
+   Start at  01:36:26
+   Duration  7.15s (tests 47%, transform 44%, import 8%)
+
+  Transform  |layout| transforming modules took 3.06s · 44% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-04/s8/mut/M21-a.json

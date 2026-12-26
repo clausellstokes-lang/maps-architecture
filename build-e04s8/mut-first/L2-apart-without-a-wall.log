@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s8/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1435560986 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1435560986 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (19 tests | 1 failed) 2782ms
+   ❯ LINE 2: the law counts the land inside the last wall (7)
+     × a ribbon with no wall line given, and a last stage that is none, count every district and all the land 127ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 2: the law counts the land inside the last wall > a ribbon with no wall line given, and a last stage that is none, count every district and all the land
+AssertionError: expected [ +0, [ +0, 50, 51, 104 ], +0 ] to deeply equal [ 109, [], +0 ]
+
+- Expected
++ Received
+
+  [
+-   109,
+-   [],
++   0,
++   [
++     0,
++     50,
++     51,
++     104,
++   ],
+    0,
+  ]
+
+ ❯ test/districts/ribbon.test.ts:211:93
+    209|   it('a ribbon with no wall line given, and a last stage that is none,…
+    210|     const bare = made(THREE, { walls: [] });
+    211|     expect([bare.out.report.landHa, bare.out.report.apart, bare.out.re…
+       |                                                                                             ^
+    212|     expect(bare.out.perimeter).toEqual(mergeCollinear(bare.boundary));
+    213|     const plain = made({ ...THREE, plain: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (19)
+   Start at  21:57:43
+   Duration  7.65s (transform 54%, tests 37%, import 8%)
+
+  Transform  |layout| transforming modules took 4.06s · 54% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

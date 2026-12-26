@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/pipeline/core/runner.test.ts (52 tests) 803ms
+ ✓ |testkit| test/layout/districts/collinear-chain.test.ts (3 tests) 3984ms
+   ✓ S6 on a boundary with collinear vertices (N-56 (2)) (3)
+     ✓ seed 1165799859: the collinear kind is taken — S6 commits the clean outline’s perimeter 1866ms
+     ✓ a natural outline with two collinear vertices (seed 322): S6 commits the merged outline 1145ms
+     ✓ self-touching 2191303060 absorbed: the ring walks round its two lobes; coincident 2708765650 (the ring given twice) absorbed as the ring once 968ms
+ ✓ |testkit| test/layout/districts/renumber.test.ts (2 tests) 3103ms
+   ✓ S6’s batch through the issue-order harness (M0-d-08) (2)
+     ✓ commits bit for bit alike: fresh, again, slots reversed, slots renumbered 1919ms
+     ✓ every grower’s turns reproduce under a slot renumbering: the same turn log, seeds, districts and seams 1181ms
+
+ Test Files  3 passed (3)
+      Tests  57 passed (57)
+   Start at  01:24:34
+   Duration  16.06s (tests 51%, transform 38%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.90s · 67% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+  Transform  |testkit| transforming modules took 2.98s · 26% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-04/s8/near/chunk-005.json

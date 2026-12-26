@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s10/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -619919719 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-619919719 draws the same cases (Q96, C-0057)
+
+ Test Files  1 passed (1)
+      Tests  3 passed | 5 skipped (8)
+   Start at  19:40:33
+   Duration  172.53s (tests 98%, transform 2%, import 1%)
+
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s10/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -505295148 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-505295148 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-fork.test.ts (11 tests | 1 failed | 9 skipped) 6139ms
+   ❯ the price of the way along the standing road (2)
+     × is read at the cheapest edge of its node, along which the road was laid: dear ground across it changes nothing 2829ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-fork.test.ts > the price of the way along the standing road > is read at the cheapest edge of its node, along which the road was laid: dear ground across it changes nothing
+AssertionError: expected 80000 to be 100000 // Object.is equality
+
+- Expected
++ Received
+
+- 100000
++ 80000
+
+ ❯ test/growth/s5ab/later-fork.test.ts:269:32
+    267|       });
+    268|     };
+    269|     expect(leaves(75, across)).toBe(leaves(75));
+       |                                ^
+    270|   });
+    271| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 9 skipped (11)
+   Start at  19:56:15
+   Duration  11.01s (tests 57%, transform 35%, import 8%)
+
+  Transform  |layout| transforming modules took 3.75s · 35% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

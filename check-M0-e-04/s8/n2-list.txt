@@ -1,0 +1,6 @@
+relief60 58 rings=drawn
+relief60 67 rings=drawn
+relief60 38 test=1
+flat 41 rings=drawn
+river 11 rings=drawn
+flat 3 rings=drawn

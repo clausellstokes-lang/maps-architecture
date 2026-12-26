@@ -1,0 +1,2 @@
+M25a	KILLED	first	1 red	L2: a feature outside the wall seeds a ward across it
+  red: ribbon.test.ts > LINE 2: the law counts the land inside the last wall a bridgehead outside the last wall seeds no ward across it and is named among the dropped, in the features’ order; one inside, or on the line, stands

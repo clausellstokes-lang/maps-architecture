@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s8/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1343567373 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1343567373 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/loose-check.test.ts (1 test | 1 failed) 8661ms
+   ❯ land in a loose ring that S6 left unclaimed is counted like land under the boundary (1)
+     × no ring, a ring off the map, a ring round the whole frame: 0, 0, every face of the open ground 8651ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/loose-check.test.ts > land in a loose ring that S6 left unclaimed is counted like land under the boundary > no ring, a ring off the map, a ring round the whole frame: 0, 0, every face of the open ground
+AssertionError: expected 0 to be greater than 5
+ ❯ test/districts/loose-check.test.ts:51:34
+     49|     expect(counted(undefined)).toBe(0);
+     50|     expect(counted([square(10_000_000)])).toBe(0);
+     51|     expect(counted([square(0)])).toBeGreaterThan(5);
+       |                                  ^
+     52|     expect(counted([square(10_000_000), square(0)])).toBeGreaterThan(5…
+     53|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  21:55:21
+   Duration  12.75s (tests 69%, transform 26%, import 4%)
+
+  Transform  |layout| transforming modules took 3.31s · 26% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

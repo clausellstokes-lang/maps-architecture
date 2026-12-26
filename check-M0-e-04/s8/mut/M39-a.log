@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-e-04/s8/m0
+
+ ✓ |layout| test/districts/ribbon.test.ts (21 tests) 3144ms
+   ✓ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (8)
+     ✓ the boundary itself, its collinear vertices merged, clipped to the frame, with no overlay and no offset 391ms
+     ✓ the same boundary round no ribbon keeps the cell’s 50 m, whatever walls stand; `ribbon` false and an empty `loose` are nothing 410ms
+   ✓ LINE 2: the law counts the land inside the last wall (7)
+     ✓ a suburb of 30 ha or of 90 in faces of 1 ha takes none of the seeds and ends in districts of the band’s top and floor at most 358ms
+ ✓ |layout| test/districts/perimeter.test.ts (31 tests) 30704ms
+   ✓ the perimeter: the boundary offset outward by 50 m and rounded (§4.5) (6)
+     ✓ equals §3.4’s buffer of the closed ring united with the boundary (the synthetic towns’ last boundaries) 2147ms
+   ✓ the perimeter is the Minkowski sum on sharp reflex corners (C-0245 (1); the first check’s B-1) (6)
+     ✓ ribbon-finger seed 7 and notched-star seed 9: the mitred curve, folds cut, is simple yet no sum — the check refuses it, the perimeter holds the land 1180ms
+     ✓ on generated notched stars and ribbon fingers, point by point: the land and every point within 50 m inside, none beyond it 11684ms
+     ✓ agrees with §3.4’s buffer form on them: the two regions differ by at most a 10 cm strip along the perimeter 9661ms
+   ✓ the overlay’s ring is held to simplicity before the sum check (note 15) (1)
+     ✓ an overlay handing back a ring that retraces an edge is never returned: the buffer rung stands, or with its ring retraced too the perimeter is refused E_INVARIANT 771ms
+   ✓ the buffer rung: where the overlay of the full convolution fails, §3.4’s buffer form stands, checked (Q133; C-0458) (5)
+     ✓ the overlay refused (Q133 A): the buffer’s ring of the boundary united with it stands — the sum by its check, the reference form’s region 759ms
+     ✓ a boundary pinched at a vertex it visits twice into counter-clockwise lobes (x-06’s self-touching plant) takes the rung, read as the lobes’ union; an antenna or a clockwise lobe keeps the overlay’s refusal 309ms
+   ✓ the sum check’s halving is bounded: a piece budget per ring edge, a typed refusal when it is spent (Q141 / N-s4-2; C-0471) (3)
+     ✓ the ridge ring lies in the overlay’s shell (its bottom sampled each metre); split every 50 m it passes; as one edge its halving spends the budget and the check does not pass it 695ms
+     ✓ settlementPerimeter refuses the ridge ring E_WORK_LIMIT on the overlay and on the buffer rung, the texts pinned verbatim; the split ring stands on the overlay 1048ms
+     ✓ where both rungs refuse, the overlay’s code leads and the detail carries both: one unproven, the other no sum, either way round (N-s5c-5) 1153ms
+
+ Test Files  2 passed (2)
+      Tests  52 passed (52)
+   Start at  01:49:07
+   Duration  38.06s (tests 90%, transform 8%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-04/s8/mut/M39-a.json

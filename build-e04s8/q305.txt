@@ -1,0 +1,22 @@
+relief3000 1 rings=drawn
+relief3000 2 rings=drawn
+relief3000 3 rings=drawn
+relief3000 4 rings=drawn
+relief3000 5 rings=drawn
+relief3000 6 rings=drawn
+relief3000 7 rings=drawn
+relief3000 8 rings=drawn
+relief3000 9 rings=drawn
+relief3000 10 rings=drawn
+relief3000 11 rings=drawn
+relief3000 12 rings=drawn
+relief3000 13 rings=drawn
+relief3000 14 rings=drawn
+relief3000 15 rings=drawn
+relief3000 16 rings=drawn
+relief3000 17 rings=drawn
+relief3000 18 rings=drawn
+relief3000 19 rings=drawn
+relief3000 20 rings=drawn
+relief3000 49 rings=drawn coarse=1
+relief3000 100 rings=drawn coarse=1

@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s8/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -140151351 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-140151351 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (19 tests | 1 failed) 2880ms
+   ❯ the scraps outside the last wall (2)
+     × a face 331 m by 42 at the wall’s line, a lane inside over its whole length, is none and stands on its own; inside the wall the lane counts 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > the scraps outside the last wall > a face 331 m by 42 at the wall’s line, a lane inside over its whole length, is none and stands on its own; inside the wall the lane counts
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/districts/ribbon.test.ts:335:50
+    333|     expect((2 * areaCm2) / perimeterCm).toBeCloseTo(1977.5, 0);
+    334|     expect(gone(plots(42, 'wall', false, false))).toBe(false);
+    335|     expect(gone(plots(42, 'wall', true, false))).toBe(true);
+       |                                                  ^
+    336|   });
+    337| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  21:57:18
+   Duration  6.77s (transform 47%, tests 44%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.11s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

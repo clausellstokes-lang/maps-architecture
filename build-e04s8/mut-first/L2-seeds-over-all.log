@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s8/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1104257491 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1104257491 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (19 tests | 1 failed) 1855ms
+   ❯ LINE 2: the law counts the land inside the last wall (7)
+     × a suburb of 30 ha or of 90 in faces of 1 ha takes none of the seeds and ends in districts of the band’s top and floor at most 120ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 2: the law counts the land inside the last wall > a suburb of 30 ha or of 90 in faces of 1 ha takes none of the seeds and ends in districts of the band’s top and floor at most
+AssertionError: expected 2 to be less than or equal to 1
+ ❯ test/districts/ribbon.test.ts:195:46
+    193|       const r = t.out.report;
+    194|       expect([r.landHa, r.nd, r.seeds, r.unowned]).toEqual([100, 11, 1…
+    195|       expect(Math.abs(s.inside.length - 11)).toBeLessThanOrEqual(1);
+       |                                              ^
+    196|       expect(Math.round(s.outside.reduce((sum, id) => sum + s.areaCm2(…
+    197|       for (const id of s.outside) expect(s.areaCm2(id) / HA).toBeLessT…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (19)
+   Start at  21:55:35
+   Duration  6.28s (transform 59%, tests 30%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.61s · 59% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

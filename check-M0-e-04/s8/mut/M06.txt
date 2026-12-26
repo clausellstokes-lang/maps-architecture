@@ -1,0 +1,2 @@
+M06	KILLED	first	1 red	L1: the open parts do not take the hinterland id
+  red: ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge a part under 1 000 m² beside the wall is the hinterland’s, by the grower’s own compartments; one above it is a district

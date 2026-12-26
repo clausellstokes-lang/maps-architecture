@@ -1,0 +1,286 @@
+flat 10 rib w1 in 16 nd 16 out 12 136.66 land 138.78 open 4 inwall 0.3571 q305 144 51 ms 32243 
+flat 10 area=240 rib w1 in 16 nd 16 out 3 3.51 land 3.95 open 23 inwall 0.0438 q305 93 14 ms 3632 
+flat 10 area=300 rib w1 in 16 nd 16 out 7 60.91 land 63.76 open 12 inwall 0.0078 q305 173 27 ms 4903 
+flat 10 area=400 rib w1 in 15 nd 16 out 10 133.2 land 138.78 open 6 inwall 0 q305 138 14 ms 4709 
+flat 11 rib w1 in 16 nd 16 out 12 135.27 land 136.78 open 0 inwall 0.5728 q305 224 56 ms 48971 
+flat 12 rib w2 in 16 nd 16 out 10 87.58 land 89.15 open 0 inwall 0.2305 q305 135 53 ms 37371 
+flat 13 rib w2 in 15 nd 16 out 10 79.23 land 80.49 open 0 inwall 0.6985 q305 132 46 ms 16880 
+flat 14 rib w1 in 17 nd 16 out 14 136.82 land 139.11 open 1 inwall 0.2695 q305 216 43 ms 11626 
+flat 15 rib w2 in 17 nd 16 out 13 117.14 land 120.27 open 0 inwall 0.1646 q305 191 65 ms 13555 
+flat 16 rib w2 in 16 nd 16 out 10 82.85 land 84.71 open 1 inwall 0.1825 q305 140 59 ms 11802 
+flat 17 rib w2 in 16 nd 16 out 14 167.93 land 170.66 open 2 inwall 0.5053 q305 115 37 ms 13299 
+flat 18 rib w1 in 16 nd 16 out 9 78.52 land 80.16 open 0 inwall 0.6196 q305 186 59 ms 6904 
+flat 19 rib w2 in 16 nd 16 out 11 116.19 land 120.27 open 1 inwall 0.1143 q305 141 42 ms 13596 
+flat 1 rib w2 in 16 nd 16 out 11 103.17 land 105.22 open 1 inwall 0.3644 q305 157 49 ms 10997 
+flat 1 area=240 rib w2 in 15 nd 16 out 2 3.16 land 3.84 open 10 inwall 0.1524 q305 84 12 ms 3559 
+flat 1 area=300 rib w2 in 16 nd 16 out 4 58.75 land 62.35 open 3 inwall 0.0583 q305 180 24 ms 3897 BIGOUT27.2
+flat 1 area=400 rib w2 in 16 nd 16 out 7 101.08 land 105.22 open 1 inwall 0.099 q305 133 29 ms 4448 
+flat 20 rib w2 in 17 nd 16 out 11 109.98 land 112.75 open 1 inwall 0.3669 q305 166 64 ms 12414 
+flat 21 rib w2 in 15 nd 16 out 12 162.47 land 165.95 open 4 inwall 0.1983 q305 200 75 ms 13109 
+flat 22 rib w1 in 15 nd 16 out 15 165.7 land 167.9 open 1 inwall 0.4135 q305 165 51 ms 7955 BIGOUT27.0
+flat 23 rib w2 in 15 nd 16 out 8 77.29 land 80.11 open 0 inwall 0.1403 q305 97 25 ms 11134 
+flat 24 rib w2 in 15 nd 16 out 12 117.71 land 120.65 open 2 inwall 0.1716 q305 111 22 ms 13616 
+flat 2 rib w1 in 15 nd 16 out 14 163.95 land 166.55 open 1 inwall 0.5934 q305 216 41 ms 7425 BIGOUT28.4
+flat 2 area=240 rib w1 in 15 nd 16 out 2 3.54 land 3.68 open 24 inwall 0.0379 q305 90 12 ms 2774 
+flat 2 area=300 rib w1 in 15 nd 16 out 6 57.5 land 62.25 open 8 inwall 0.0295 q305 159 20 ms 3239 
+flat 2 area=400 rib w1 in 15 nd 16 out 9 157.71 land 163.9 open 5 inwall 0.021 q305 167 17 ms 3588 BIGOUT27.7
+flat 3 rib w2 in 16 nd 16 out 12 166.81 land 171.36 open 2 inwall 0.0492 q305 112 25 ms 12041 
+flat 3 area=240 rib w2 in 16 nd 16 out 2 2.87 land 3.68 open 8 inwall 0.1865 q305 78 11 ms 3169 
+flat 3 area=300 rib w2 in 15 nd 16 out 5 59.54 land 62.35 open 9 inwall 0.3269 q305 115 16 ms 3857 
+flat 3 area=400 rib w2 in 15 nd 16 out 10 157.35 land 163.41 open 2 inwall 0.0535 q305 129 19 ms 4352 
+flat 41 rings=drawn rib w1 in 15 nd 16 out 16 175.88 land 177.54 open 2 inwall 0.4199 q305 143 38 ms 7434 
+flat 42 rings=drawn rib w1 in 16 nd 16 out 11 107.47 land 107.93 open 0 inwall 0.639 q305 101 16 ms 7076 
+flat 43 rings=drawn rib w2 in 15 nd 16 out 15 166.56 land 171.64 open 2 inwall 0.1848 q305 141 49 ms 9476 
+flat 44 rings=drawn rib w1 in 15 nd 16 out 10 136.37 land 138.19 open 1 inwall 0.44 q305 145 36 ms 6092 
+flat 45 rings=drawn rib w2 in 17 nd 16 out 11 95.18 land 97.05 open 2 inwall 0.2277 q305 144 51 ms 8653 
+flat 46 rings=drawn rib w2 in 17 nd 16 out 11 122.09 land 125.25 open 0 inwall 0.1459 q305 135 31 ms 10614 
+flat 47 rings=drawn rib w1 in 15 nd 16 out 12 132.34 land 134.45 open 0 inwall 0.4485 q305 163 48 ms 5987 
+flat 48 rings=drawn rib w2 in 15 nd 16 out 14 173.4 land 177.59 open 2 inwall 0.2527 q305 107 22 ms 28669 
+flat 49 rings=drawn rib w2 in 15 nd 16 out 8 74.8 land 75.4 open 1 inwall 0.4127 q305 177 47 ms 8892 
+flat 4 rib w1 in 15 nd 16 out 11 123.66 land 126.28 open 0 inwall 0.2548 q305 140 41 ms 7106 
+flat 4 area=240 rib w1 in 16 nd 16 out 4 3.12 land 4.17 open 22 inwall 0.074 q305 92 13 ms 3454 
+flat 4 area=300 rib w1 in 15 nd 16 out 5 60.5 land 62.35 open 12 inwall 0.0075 q305 125 14 ms 5500 
+flat 4 area=400 rib w1 in 15 nd 16 out 10 120.31 land 126.28 open 4 inwall 0.0012 q305 147 18 ms 5503 
+flat 50 rings=drawn rib w1 in 15 nd 16 out 9 74.37 land 75.02 open 1 inwall 0.3447 q305 275 77 ms 5452 
+flat 51 rings=drawn rib w2 in 16 nd 16 out 12 144.52 land 146.95 open 0 inwall 0.1891 q305 108 29 ms 10398 
+flat 52 rings=drawn rib w1 in 15 nd 16 out 11 162.35 land 164.76 open 1 inwall 0.5166 q305 200 51 ms 6745 
+flat 53 rings=drawn rib w2 in 15 nd 16 out 15 164.08 land 167.31 open 1 inwall 0.2073 q305 87 13 ms 10946 
+flat 54 rings=drawn rib w2 in 17 nd 16 out 9 90.3 land 93.1 open 2 inwall 0.2814 q305 155 35 ms 10129 
+flat 55 rings=drawn rib w2 in 17 nd 16 out 12 170.05 land 173.21 open 3 inwall 0.2998 q305 87 15 ms 9872 
+flat 56 rings=drawn rib w1 in 16 nd 16 out 10 95.32 land 96.78 open 0 inwall 0.777 q305 173 33 ms 5784 
+flat 57 rings=drawn rib w1 in 17 nd 16 out 12 123.42 land 125.09 open 0 inwall 0.3919 q305 174 52 ms 6083 
+flat 58 rings=drawn rib w1 in 16 nd 16 out 13 131.12 land 132.29 open 0 inwall 0.3568 q305 120 19 ms 6541 
+flat 59 rings=drawn rib w1 in 16 nd 16 out 13 147.86 land 149.44 open 1 inwall 0.3724 q305 140 34 ms 6002 
+flat 5 rib w1 in 17 nd 16 out 14 169.07 land 172.5 open 0 inwall 0.223 q305 110 20 ms 8807 
+flat 5 area=240 rib w1 in 16 nd 16 out 2 2.6 land 3.63 open 22 inwall 0.105 q305 94 18 ms 3919 
+flat 5 area=300 rib w1 in 16 nd 16 out 5 59.25 land 62.84 open 15 inwall 0.0523 q305 182 35 ms 4452 
+flat 5 area=400 rib w1 in 16 nd 16 out 9 155.73 land 163.14 open 1 inwall None q305 138 14 ms 5152 BIGOUT29.4
+flat 60 rings=drawn rib w2 in 17 nd 16 out 10 96.1 land 98.35 open 1 inwall 0.4183 q305 188 66 ms 9016 
+flat 61 rings=drawn rib w1 in 15 nd 16 out 12 156.27 land 160.59 open 0 inwall 0.1762 q305 160 29 ms 6528 
+flat 62 rings=drawn rib w2 in 15 nd 16 out 10 85.28 land 86.49 open 1 inwall 0.2248 q305 138 34 ms 10678 
+flat 63 rings=drawn rib w2 in 16 nd 16 out 13 137.6 land 140.84 open 1 inwall 0.2483 q305 95 20 ms 10556 
+flat 64 rings=drawn rib w2 in 17 nd 16 out 13 138.86 land 142.08 open 0 inwall 0.5697 q305 89 17 ms 10408 
+flat 65 rings=drawn rib w1 in 15 nd 16 out 10 94.67 land 95.91 open 0 inwall 0.4784 q305 116 22 ms 6203 
+flat 66 rings=drawn rib w2 in 17 nd 16 out 8 82.25 land 83.52 open 3 inwall 0.4303 q305 111 43 ms 9182 
+flat 67 rings=drawn rib w1 in 15 nd 16 out 10 86.44 land 88.33 open 5 inwall 0.4642 q305 153 53 ms 5230 
+flat 68 rings=drawn rib w2 in 16 nd 16 out 12 142 land 144.63 open 1 inwall 0.1565 q305 171 50 ms 10395 BIGOUT27.3
+flat 69 rings=drawn rib w1 in 17 nd 16 out 10 81.05 land 82.11 open 0 inwall 0.35 q305 149 51 ms 7202 
+flat 6 rib w2 in 15 nd 16 out 14 152.97 land 156.97 open 3 inwall 0.3022 q305 197 56 ms 9223 
+flat 6 area=240 rib w2 in 15 nd 16 out 1 3.41 land 4.06 open 6 inwall 0.2064 q305 83 12 ms 4541 
+flat 6 area=300 rib w2 in 15 nd 16 out 4 57.83 land 62.84 open 1 inwall 0.1243 q305 137 23 ms 5788 
+flat 6 area=400 rib w2 in 15 nd 16 out 9 150.99 land 156.97 open 0 inwall 0.0023 q305 123 19 ms 5192 BIGOUT28.5
+flat 70 rings=drawn rib w1 in 16 nd 16 out 12 116.17 land 118.16 open 1 inwall 0.3473 q305 253 58 ms 7691 
+flat 71 rings=drawn rib w2 in 16 nd 16 out 10 125.43 land 128.06 open 0 inwall 0.2626 q305 115 29 ms 12372 
+flat 72 rings=drawn rib w2 in 15 nd 16 out 9 88.1 land 90.07 open 0 inwall 0.4986 q305 124 31 ms 10788 
+flat 73 rings=drawn rib w2 in 15 nd 16 out 10 91.69 land 93.31 open 1 inwall 0.3049 q305 187 56 ms 8357 
+flat 74 rings=drawn rib w2 in 16 nd 16 out 17 175.35 land 179.38 open 0 inwall 0.1466 q305 126 33 ms 9756 
+flat 75 rings=drawn rib w2 in 16 nd 16 out 13 146.7 land 149.23 open 0 inwall 0.1131 q305 109 24 ms 10289 
+flat 76 rings=drawn rib w1 in 16 nd 16 out 11 137.01 land 139.48 open 0 inwall 0.4057 q305 204 72 ms 7777 
+flat 77 rings=drawn rib w2 in 16 nd 16 out 12 108.03 land 110.31 open 1 inwall 0.2657 q305 175 44 ms 11390 
+flat 78 rings=drawn rib w1 in 15 nd 16 out 12 145.33 land 147.06 open 3 inwall 0.4273 q305 209 51 ms 7750 
+flat 79 rings=drawn rib w1 in 15 nd 16 out 13 134.95 land 136.89 open 1 inwall 0.4478 q305 147 62 ms 7151 
+flat 7 rib w2 in 15 nd 16 out 10 101.53 land 103.98 open 1 inwall 0.1992 q305 164 33 ms 11515 
+flat 7 area=240 rib w2 in 17 nd 16 out 2 3.45 land 4.22 open 5 inwall 0.1889 q305 86 13 ms 4833 
+flat 7 area=300 rib w2 in 16 nd 16 out 5 58.37 land 63.44 open 6 inwall 0.0411 q305 156 25 ms 6284 
+flat 7 area=400 rib w2 in 15 nd 16 out 9 99.44 land 103.98 open 0 inwall 0.1019 q305 113 15 ms 6483 
+flat 80 rings=drawn rib w2 in 17 nd 16 out 12 161.12 land 164.76 open 0 inwall 0.1657 q305 89 15 ms 13521 
+flat 8 rib w2 in 17 nd 16 out 12 114.17 land 116.59 open 1 inwall 0.1726 q305 114 26 ms 16655 
+flat 8 area=240 NO S6 ['S5 E_SELF_INTERSECT'] None []
+flat 8 area=300 rib w2 in 16 nd 16 out 4 58.67 land 62.3 open 5 inwall 0.1211 q305 159 22 ms 6075 
+flat 8 area=400 rib w2 in 17 nd 16 out 12 111 land 116.59 open 3 inwall 0.0856 q305 161 25 ms 6189 
+flat 9 rib w2 in 17 nd 16 out 11 121.72 land 124.6 open 2 inwall 0.185 q305 98 21 ms 12114 
+flat 9 area=240 rib w2 in 17 nd 16 out 2 3.18 land 3.9 open 12 inwall 0.1088 q305 88 14 ms 4483 
+flat 9 area=300 rib w2 in 15 nd 16 out 5 58.36 land 62.84 open 2 inwall 0.075 q305 118 13 ms 6173 
+flat 9 area=400 rib w2 in 15 nd 16 out 10 120.13 land 124.6 open 2 inwall 0.107 q305 135 20 ms 6818 
+relief3000 100 rings=drawn coarse=1 rib w2 in 15 nd 16 out 7 128.33 land 129.09 open 15 inwall None q305 158 27 ms 37978 BIGOUT27.2
+relief3000 10 rib w2 in 15 nd 16 out 4 28.06 land 29.99 open 7 inwall None q305 154 44 ms 34508 
+relief3000 10 rings=drawn rib w1 in 15 nd 16 out 11 137.85 land 138.78 open 19 inwall None q305 141 22 ms 13915 
+relief3000 11 rib w2 in 15 nd 16 out 5 28.36 land 29.99 open 4 inwall 0.0599 q305 209 54 ms 33535 
+relief3000 11 rings=drawn rib w1 in 15 nd 16 out 7 136.97 land 136.78 open 19 inwall None q305 85 27 ms 15427 
+relief3000 12 rib w2 in 15 nd 16 out 5 29.7 land 29.99 open 8 inwall 0.0002 q305 167 52 ms 46271 
+relief3000 12 rings=drawn rib w2 in 15 nd 16 out 7 86.73 land 89.15 open 1 inwall 0.0481 q305 124 19 ms 22927 
+relief3000 13 rib w2 in 17 nd 16 out 6 32.25 land 29.99 open 8 inwall None q305 326 47 ms 42087 
+relief3000 13 rings=drawn rib w2 in 15 nd 16 out 8 77.86 land 80.49 open 13 inwall None q305 550 53 ms 35940 
+relief3000 14 rib w2 in 17 nd 16 out 7 28.67 land 29.99 open 13 inwall None q305 332 53 ms 33660 
+relief3000 14 rings=drawn rib w1 in 15 nd 16 out 9 138.86 land 139.11 open 14 inwall 0.0011 q305 146 65 ms 13316 
+relief3000 15 rib w2 in 15 nd 16 out 2 29.06 land 29.99 open 15 inwall 0.0011 q305 88 18 ms 24005 
+relief3000 15 rings=drawn rib w2 in 17 nd 16 out 12 121.29 land 120.27 open 10 inwall None q305 256 29 ms 21946 
+relief3000 16 rings=drawn rib w2 in 15 nd 16 out 6 84.68 land 84.71 open 18 inwall None q305 95 18 ms 32039 BIGOUT31.8
+relief3000 17 rings=drawn rib w2 in 15 nd 16 out 10 171.07 land 170.66 open 2 inwall None q305 138 25 ms 25003 BIGOUT26.6
+relief3000 18 rings=drawn rib w1 in 15 nd 16 out 7 78.36 land 80.16 open 12 inwall 0.0001 q305 90 31 ms 13201 
+relief3000 19 rings=drawn rib w2 in 15 nd 16 out 7 119.28 land 120.27 open 13 inwall 0.1663 q305 161 52 ms 26432 
+relief3000 1 rib w2 in 17 nd 16 out 7 28.97 land 29.99 open 9 inwall None q305 280 44 ms 20368 
+relief3000 1 rings=drawn rib w2 in 15 nd 16 out 7 105.2 land 105.22 open 14 inwall 0.0069 q305 233 46 ms 23726 BIGOUT27.6
+relief3000 20 rings=drawn rib w2 in 15 nd 16 out 8 109.14 land 112.75 open 1 inwall 0.0217 q305 241 45 ms 33314 WARDS
+relief3000 2 rib w2 in 17 nd 16 out 5 28.58 land 29.99 open 13 inwall None q305 165 35 ms 22169 
+relief3000 2 rings=drawn rib w1 in 15 nd 16 out 10 166.28 land 166.55 open 8 inwall None q305 57 20 ms 13981 WARDS
+relief3000 3 rib w2 in 15 nd 16 out 2 28.62 land 29.99 open 21 inwall None q305 148 19 ms 22503 
+relief3000 3 rings=drawn rib w2 in 15 nd 16 out 8 172.82 land 171.36 open 20 inwall 0.0004 q305 302 67 ms 25161 BIGOUT26.0
+relief3000 49 rings=drawn coarse=1 rib w2 in 15 nd 16 out 5 74.46 land 75.4 open 20 inwall None q305 423 96 ms 29910 
+relief3000 4 rib w2 in 17 nd 16 out 6 29.45 land 29.99 open 21 inwall 0.0008 q305 211 43 ms 28218 
+relief3000 4 rings=drawn rib w1 in 15 nd 16 out 8 126.02 land 126.28 open 19 inwall None q305 164 41 ms 13019 
+relief3000 5 rib w2 in 15 nd 16 out 4 28.45 land 29.99 open 26 inwall 0.0006 q305 325 78 ms 19894 WARDS
+relief3000 5 rings=drawn rib w1 in 15 nd 16 out 10 174.04 land 172.5 open 21 inwall None q305 108 26 ms 15338 WARDS BIGOUT34.8
+relief3000 6 rib w2 in 17 nd 16 out 4 30.29 land 29.99 open 4 inwall None q305 168 38 ms 26967 
+relief3000 6 rings=drawn rib w2 in 15 nd 16 out 13 155.86 land 156.97 open 3 inwall None q305 329 37 ms 29116 BIGOUT27.1
+relief3000 7 rib w2 in 16 nd 16 out 3 28.66 land 29.99 open 6 inwall 0.0574 q305 324 88 ms 51728 
+relief3000 7 rings=drawn rib w2 in 15 nd 16 out 7 101.13 land 103.98 open 10 inwall 0 q305 125 51 ms 26985 
+relief3000 8 rib w2 in 16 nd 16 out 2 29.02 land 29.99 open 20 inwall 0.4823 q305 111 22 ms 41305 
+relief3000 8 rings=drawn rib w2 in 15 nd 16 out 10 116.53 land 116.59 open 22 inwall None q305 288 61 ms 31613 
+relief3000 9 rib w2 in 15 nd 16 out 4 31.55 land 29.99 open 3 inwall None q305 60 18 ms 20973 
+relief3000 9 rings=drawn rib w2 in 15 nd 16 out 11 123.92 land 124.6 open 6 inwall None q305 140 40 ms 23736 
+relief60 10 rings=drawn rib w1 in 16 nd 16 out 12 138.32 land 138.78 open 6 inwall 0.4494 q305 169 44 ms 16739 
+relief60 10 test=1 rib w2 in 5 nd 5 out 4 4.44 land 4.11 open 2 inwall 0.4107 q305 95 61 ms 4612 
+relief60 11 rings=drawn rib w1 in 16 nd 16 out 12 134.63 land 136.78 open 3 inwall 1.4131 q305 153 59 ms 18955 
+relief60 11 test=1 rib w2 in 5 nd 5 out 4 4.58 land 4.11 open 0 inwall 0.4154 q305 50 19 ms 7178 WARDS
+relief60 12 rings=drawn rib w2 in 17 nd 16 out 9 86.63 land 89.15 open 5 inwall 0.4923 q305 209 53 ms 28046 
+relief60 12 test=1 rib w2 in 7 nd 6 out 4 4.17 land 4.11 open 2 inwall 1.2311 q305 81 25 ms 7423 WARDS
+relief60 13 rings=drawn rib w2 in 17 nd 16 out 9 78.47 land 80.49 open 5 inwall 1.1884 q305 124 40 ms 31851 
+relief60 13 test=1 rib w2 in 6 nd 6 out 4 3.38 land 4.11 open 3 inwall 0.8959 q305 126 50 ms 6432 WARDS
+relief60 14 rings=drawn rib w1 in 15 nd 16 out 14 137.03 land 139.11 open 9 inwall 0.2429 q305 252 52 ms 13636 
+relief60 14 test=1 rib w2 in 6 nd 5 out 4 3.99 land 4.11 open 1 inwall 0.1148 q305 61 21 ms 5252 
+relief60 15 rings=drawn rib w2 in 16 nd 16 out 13 117.86 land 120.27 open 9 inwall 0.4559 q305 87 14 ms 21771 WARDS
+relief60 15 test=1 rib w2 in 5 nd 5 out 4 3.94 land 4.11 open 1 inwall 0.3455 q305 50 19 ms 4771 
+relief60 16 rings=drawn rib w2 in 15 nd 16 out 11 81.74 land 84.71 open 6 inwall 0.9439 q305 225 59 ms 17593 
+relief60 16 test=1 rib w2 in 5 nd 5 out 4 3.96 land 4.11 open 0 inwall 0.3645 q305 50 14 ms 5527 
+relief60 17 rings=drawn rib w2 in 17 nd 16 out 14 165.91 land 170.66 open 7 inwall 0.5893 q305 129 35 ms 17229 
+relief60 17 test=1 rib w2 in 6 nd 5 out 4 4.56 land 4.11 open 1 inwall 0.4284 q305 51 13 ms 5991 
+relief60 18 rings=drawn rib w1 in 17 nd 16 out 9 79.34 land 80.16 open 1 inwall 0.7065 q305 98 14 ms 11329 
+relief60 18 test=1 rib w2 in 5 nd 5 out 4 4.35 land 4.11 open 4 inwall 0.1449 q305 138 46 ms 5053 
+relief60 19 rings=drawn rib w2 in 16 nd 16 out 11 116.16 land 120.27 open 6 inwall 0.5362 q305 108 17 ms 14633 
+relief60 19 test=1 rib w2 in 5 nd 5 out 4 4.26 land 4.11 open 5 inwall 0.0665 q305 100 48 ms 6171 
+relief60 1 rings=drawn rib w2 in 16 nd 16 out 10 101.71 land 105.22 open 10 inwall 0.3957 q305 122 46 ms 21113 
+relief60 1 test=1 rib w2 in 5 nd 5 out 4 4.13 land 4.11 open 1 inwall 0.5435 q305 54 20 ms 5460 
+relief60 20 rings=drawn rib w2 in 15 nd 16 out 12 109.42 land 112.75 open 8 inwall 0.3838 q305 81 16 ms 20343 
+relief60 20 test=1 rib w2 in 5 nd 5 out 4 4.58 land 4.11 open 3 inwall 0.1078 q305 88 29 ms 5117 WARDS
+relief60 21 rings=drawn rib w2 in 16 nd 16 out 12 161.26 land 165.95 open 1 inwall 0.5152 q305 100 19 ms 17555 
+relief60 21 test=1 rib w2 in 5 nd 5 out 4 4.34 land 4.11 open 2 inwall 0.5238 q305 86 35 ms 4313 WARDS
+relief60 22 rings=drawn rib w1 in 16 nd 16 out 13 165.44 land 167.9 open 2 inwall 0.8148 q305 89 14 ms 10646 
+relief60 22 test=1 rib w2 in 5 nd 5 out 4 3.93 land 4.11 open 0 inwall 0.3784 q305 49 15 ms 5541 WARDS
+relief60 23 test=1 rib w2 in 6 nd 5 out 4 3.84 land 4.11 open 4 inwall 0.4634 q305 72 21 ms 11930 
+relief60 24 test=1 rib w2 in 5 nd 5 out 4 3.78 land 4.11 open 4 inwall 0.1631 q305 95 52 ms 4662 WARDS
+relief60 25 test=1 rib w2 in 5 nd 5 out 4 4.2 land 4.11 open 3 inwall 0.0645 q305 77 45 ms 4913 
+relief60 26 test=1 rib w2 in 5 nd 5 out 4 4.63 land 4.11 open 5 inwall 0.142 q305 99 25 ms 5026 WARDS
+relief60 27 test=1 rib w2 in 5 nd 6 out 4 3.71 land 4.11 open 1 inwall 0.6248 q305 66 26 ms 5504 
+relief60 28 test=1 rib w2 in 5 nd 5 out 4 4.56 land 4.11 open 1 inwall 0.1322 q305 42 12 ms 5139 WARDS
+relief60 29 test=1 rib w2 in 6 nd 5 out 4 4.52 land 4.11 open 0 inwall 0.3045 q305 70 30 ms 5575 
+relief60 2 rings=drawn rib w1 in 17 nd 16 out 14 162.3 land 166.55 open 3 inwall 1.0689 q305 113 22 ms 10223 BIGOUT28.2
+relief60 2 test=1 rib w2 in 5 nd 5 out 4 3.48 land 4.11 open 1 inwall 0.0034 q305 45 13 ms 6729 WARDS
+relief60 30 test=1 rib w2 in 5 nd 5 out 4 4.21 land 4.11 open 4 inwall 0.09 q305 48 19 ms 6675 
+relief60 31 test=1 rib w2 in 5 nd 5 out 4 4.46 land 4.11 open 3 inwall 0.1239 q305 61 14 ms 6156 WARDS
+relief60 32 test=1 rib w2 in 5 nd 5 out 4 4.42 land 4.11 open 0 inwall 0.8486 q305 62 15 ms 5925 
+relief60 33 test=1 rib w2 in 6 nd 5 out 4 4.55 land 4.11 open 2 inwall 1.1379 q305 49 15 ms 5221 
+relief60 34 test=1 rib w2 in 5 nd 5 out 4 4.52 land 4.11 open 3 inwall 0.1413 q305 43 12 ms 7122 WARDS
+relief60 35 test=1 rib w2 in 5 nd 5 out 4 4.53 land 4.11 open 1 inwall 0.2107 q305 63 30 ms 5211 
+relief60 36 test=1 rib w2 in 5 nd 5 out 4 4.17 land 4.11 open 8 inwall 0.1739 q305 107 35 ms 4872 WARDS
+relief60 37 test=1 rib w2 in 5 nd 5 out 4 4.27 land 4.11 open 4 inwall 0.0957 q305 110 63 ms 5999 WARDS
+relief60 38 test=1 rib w2 in 7 nd 6 out 4 3.44 land 4.11 open 2 inwall 1.5 q305 47 17 ms 7591 
+relief60 39 test=1 rib w2 in 5 nd 5 out 4 4.27 land 4.11 open 3 inwall 0.2069 q305 42 12 ms 4295 WARDS
+relief60 3 rings=drawn rib w2 in 15 nd 16 out 12 167.25 land 171.36 open 4 inwall 0.0671 q305 118 27 ms 17285 
+relief60 3 test=1 rib w2 in 5 nd 5 out 4 4.23 land 4.11 open 0 inwall 0.0733 q305 50 16 ms 4486 WARDS
+relief60 40 test=1 rib w2 in 5 nd 5 out 3 3.85 land 4.11 open 3 inwall 0.3138 q305 67 28 ms 3531 
+relief60 41 rings=drawn rib w1 in 17 nd 16 out 17 176.11 land 177.54 open 6 inwall 0.2728 q305 169 31 ms 8454 
+relief60 42 rings=drawn rib w1 in 16 nd 16 out 11 105.21 land 107.93 open 0 inwall 0.0329 q305 122 22 ms 13472 
+relief60 43 rings=drawn rib w2 in 15 nd 16 out 13 166.91 land 171.64 open 3 inwall 0.3856 q305 157 33 ms 23948 
+relief60 44 rings=drawn rib w1 in 15 nd 16 out 10 136.45 land 138.19 open 6 inwall 0.7825 q305 66 17 ms 15577 
+relief60 45 rings=drawn rib w2 in 17 nd 16 out 10 94.98 land 97.05 open 6 inwall 0.4895 q305 100 17 ms 12314 
+relief60 46 rings=drawn rib w2 in 16 nd 16 out 10 119.88 land 125.25 open 1 inwall 1.1173 q305 107 41 ms 10798 
+relief60 47 rings=drawn rib w1 in 16 nd 16 out 11 131.11 land 134.45 open 3 inwall 0.6154 q305 172 43 ms 9643 
+relief60 48 rings=drawn rib w2 in 15 nd 16 out 14 173.71 land 177.59 open 4 inwall 0.6015 q305 119 31 ms 11834 
+relief60 49 rings=drawn rib w2 in 16 nd 16 out 8 75.31 land 75.4 open 5 inwall 0.2824 q305 148 42 ms 10206 
+relief60 4 rings=drawn rib w1 in 15 nd 16 out 12 123.66 land 126.28 open 2 inwall 1.0734 q305 199 50 ms 8826 
+relief60 4 test=1 rib w2 in 6 nd 5 out 4 3.85 land 4.11 open 3 inwall 0.3258 q305 200 102 ms 5621 
+relief60 50 rings=drawn rib w1 in 17 nd 16 out 9 74.1 land 75.02 open 4 inwall 1.0341 q305 263 66 ms 8525 
+relief60 51 rings=drawn rib w2 in 16 nd 16 out 11 144.12 land 146.95 open 3 inwall 0.842 q305 208 47 ms 12576 BIGOUT26.2
+relief60 52 rings=drawn rib w1 in 16 nd 16 out 12 161.42 land 164.76 open 1 inwall 0.3346 q305 231 66 ms 7384 
+relief60 53 rings=drawn rib w2 in 17 nd 16 out 15 163.69 land 167.31 open 2 inwall 0.4792 q305 104 23 ms 13474 
+relief60 54 rings=drawn rib w2 in 16 nd 16 out 10 91.42 land 93.1 open 9 inwall 0.6182 q305 168 43 ms 15928 
+relief60 55 rings=drawn rib w2 in 16 nd 16 out 14 168.93 land 173.21 open 3 inwall 0.387 q305 173 43 ms 10794 
+relief60 56 rings=drawn rib w1 in 15 nd 16 out 10 95.48 land 96.78 open 2 inwall 0.9981 q305 152 36 ms 7812 
+relief60 57 rings=drawn rib w1 in 15 nd 16 out 12 123.16 land 125.09 open 3 inwall 1.0643 q305 164 61 ms 7387 
+relief60 58 rings=drawn rib w1 in 15 nd 16 out 13 128.76 land 132.29 open 0 inwall 1.8007 q305 238 65 ms 8297 
+relief60 59 rings=drawn rib w1 in 15 nd 16 out 12 147.98 land 149.44 open 6 inwall 0.2393 q305 163 36 ms 12233 
+relief60 5 rings=drawn rib w1 in 16 nd 16 out 15 168.93 land 172.5 open 1 inwall 0.4486 q305 260 53 ms 8225 
+relief60 5 test=1 rib w2 in 5 nd 5 out 3 3.93 land 4.11 open 2 inwall 0.0741 q305 46 14 ms 5951 
+relief60 60 rings=drawn rib w2 in 15 nd 16 out 9 96.44 land 98.35 open 9 inwall 0.2969 q305 99 23 ms 12947 
+relief60 61 rings=drawn rib w1 in 16 nd 16 out 14 159.56 land 160.59 open 3 inwall 0.0583 q305 115 28 ms 9415 
+relief60 62 rings=drawn rib w2 in 17 nd 16 out 11 83.59 land 86.49 open 2 inwall 0.6571 q305 88 18 ms 16854 
+relief60 63 rings=drawn rib w2 in 16 nd 16 out 15 138.73 land 140.84 open 8 inwall 0.6002 q305 100 17 ms 13672 
+relief60 64 rings=drawn rib w2 in 17 nd 16 out 13 138.72 land 142.08 open 5 inwall 0.746 q305 216 44 ms 19148 
+relief60 65 rings=drawn rib w1 in 15 nd 16 out 10 94.79 land 95.91 open 1 inwall 1.1508 q305 120 31 ms 7776 
+relief60 66 rings=drawn rib w2 in 15 nd 16 out 8 81.69 land 83.52 open 4 inwall 0.6254 q305 99 23 ms 11171 
+relief60 67 rings=drawn rib w1 in 15 nd 16 out 9 86.27 land 88.33 open 12 inwall 1.5722 q305 161 30 ms 9115 WARDS
+relief60 68 rings=drawn rib w2 in 16 nd 16 out 13 141.84 land 144.63 open 5 inwall 0.4796 q305 157 49 ms 31142 
+relief60 69 rings=drawn rib w1 in 15 nd 16 out 7 77.75 land 82.11 open 9 inwall 0.3066 q305 282 45 ms 10639 
+relief60 6 rings=drawn rib w2 in 17 nd 16 out 13 153.12 land 156.97 open 4 inwall 0.3743 q305 114 29 ms 13640 
+relief60 6 test=1 rib w2 in 4 nd 5 out 4 4.2 land 4.11 open 0 inwall 0.6588 q305 78 44 ms 5546 WARDS
+relief60 70 rings=drawn rib w1 in 17 nd 16 out 12 116.57 land 118.16 open 6 inwall 0.7759 q305 140 40 ms 8891 
+relief60 71 rings=drawn rib w2 in 15 nd 16 out 9 124.04 land 128.06 open 4 inwall 1.0047 q305 142 47 ms 13411 
+relief60 72 rings=drawn rib w2 in 17 nd 16 out 9 88.15 land 90.07 open 9 inwall 0.5652 q305 157 38 ms 11185 
+relief60 73 rings=drawn rib w2 in 15 nd 16 out 11 91.57 land 93.31 open 4 inwall 0.6501 q305 200 65 ms 10891 
+relief60 74 rings=drawn rib w2 in 16 nd 16 out 11 176.9 land 179.38 open 8 inwall 0.1422 q305 99 21 ms 23791 
+relief60 75 rings=drawn rib w2 in 17 nd 16 out 13 146.87 land 149.23 open 8 inwall 0.4428 q305 139 39 ms 16748 
+relief60 76 rings=drawn rib w1 in 17 nd 16 out 11 138.57 land 139.48 open 5 inwall 0.0884 q305 147 33 ms 11940 
+relief60 77 rings=drawn rib w2 in 15 nd 16 out 10 110.95 land 110.31 open 5 inwall 0.0533 q305 117 44 ms 15018 
+relief60 78 rings=drawn rib w1 in 17 nd 16 out 12 145.01 land 147.06 open 2 inwall 0.9222 q305 179 46 ms 9069 
+relief60 79 rings=drawn rib w1 in 16 nd 16 out 12 133.34 land 136.89 open 2 inwall 1.2735 q305 174 50 ms 31689 
+relief60 7 rings=drawn rib w2 in 15 nd 16 out 11 102.21 land 103.98 open 2 inwall 0.7092 q305 239 65 ms 16983 
+relief60 7 test=1 rib w2 in 5 nd 5 out 4 3.54 land 4.11 open 2 inwall 0.457 q305 64 16 ms 4526 WARDS
+relief60 80 rings=drawn rib w2 in 17 nd 16 out 12 161.71 land 164.76 open 3 inwall 0.4729 q305 138 33 ms 12622 
+relief60 8 rings=drawn rib w2 in 15 nd 16 out 11 112.43 land 116.59 open 3 inwall 0.8555 q305 203 57 ms 17378 
+relief60 8 test=1 rib w2 in 5 nd 5 out 4 4.59 land 4.11 open 1 inwall 0.0953 q305 69 29 ms 5220 
+relief60 9 rings=drawn rib w2 in 15 nd 16 out 10 122.18 land 124.6 open 9 inwall 0.2688 q305 129 45 ms 14280 
+relief60 9 test=1 rib w2 in 5 nd 5 out 4 4.26 land 4.11 open 2 inwall 0.474 q305 44 12 ms 5598 
+river 10 rib w1 in 16 nd 16 out 13 138.04 land 138.78 open 0 inwall 0.3784 q305 114 24 ms 7977 
+river 10 area=240 rib w1 in 15 nd 16 out 4 0.83 land 1.41 open 20 inwall 0.0983 q305 89 18 ms 7815 
+river 10 area=300 rib w1 in 16 nd 16 out 6 49.11 land 52.77 open 12 inwall 0.1016 q305 124 15 ms 6259 
+river 10 area=400 rib w1 in 16 nd 16 out 9 133.8 land 138.78 open 4 inwall 0.0088 q305 147 25 ms 5373 
+river 11 rib w1 in 15 nd 16 out 12 134.3 land 136.78 open 1 inwall 0.326 q305 97 18 ms 16024 
+river 12 rib w2 in 17 nd 16 out 10 87.31 land 89.15 open 2 inwall 0.3865 q305 140 47 ms 19321 
+river 13 rib w2 in 17 nd 16 out 10 78.84 land 80.49 open 1 inwall 1.0568 q305 154 40 ms 24042 
+river 14 rib w1 in 16 nd 16 out 14 137.29 land 139.11 open 3 inwall 0.3886 q305 175 36 ms 13095 
+river 15 rib w2 in 15 nd 16 out 12 118.52 land 120.27 open 1 inwall 0.2829 q305 89 16 ms 14465 
+river 16 rib w2 in 15 nd 16 out 10 83.16 land 84.71 open 5 inwall 0.191 q305 117 25 ms 16935 
+river 17 rib w2 in 16 nd 16 out 14 167.7 land 170.66 open 4 inwall 0.3522 q305 92 29 ms 15148 
+river 18 rib w1 in 16 nd 16 out 9 79.16 land 80.16 open 3 inwall 0.5177 q305 194 70 ms 9609 
+river 19 rib w2 in 16 nd 16 out 11 117.86 land 120.27 open 6 inwall 0.3842 q305 100 24 ms 13846 
+river 1 rib w2 in 17 nd 16 out 10 101.83 land 105.22 open 0 inwall 0.0931 q305 98 18 ms 15066 
+river 1 area=240 NO S6 ['S5 E_SELF_INTERSECT'] None []
+river 1 area=300 rib w2 in 17 nd 16 out 6 54.17 land 58.29 open 7 inwall 0.111 q305 125 15 ms 6141 
+river 1 area=400 rib w2 in 17 nd 16 out 7 99.27 land 105.22 open 3 inwall 0.0943 q305 147 24 ms 6197 
+river 20 rib w2 in 16 nd 16 out 11 109.91 land 112.75 open 6 inwall 0.8434 q305 77 12 ms 18681 
+river 21 rib w2 in 16 nd 16 out 14 162.95 land 165.95 open 0 inwall 0.5187 q305 93 16 ms 17310 
+river 22 rib w1 in 16 nd 16 out 14 165.28 land 167.9 open 0 inwall 0.8102 q305 156 61 ms 10328 
+river 23 rib w2 in 16 nd 16 out 8 77.35 land 80.11 open 6 inwall 0.3737 q305 227 84 ms 19079 
+river 2 rib w1 in 15 nd 16 out 15 163.26 land 166.55 open 0 inwall 0.661 q305 125 26 ms 9080 
+river 2 area=240 rib w1 in 16 nd 16 out 1 0.15 land 0.6 open 29 inwall 0.3756 q305 95 13 ms 3215 
+river 2 area=300 rib w1 in 15 nd 16 out 3 52.08 land 58.19 open 10 inwall 0.0211 q305 185 30 ms 3704 BIGOUT27.9
+river 2 area=400 rib w1 in 15 nd 16 out 10 151.06 land 158.92 open 7 inwall 0.0149 q305 148 17 ms 4657 
+river 3 rib w2 in 15 nd 16 out 13 168.06 land 171.36 open 2 inwall 0.0502 q305 125 32 ms 14439 
+river 3 area=240 rib w2 in 15 nd 16 out 3 3.32 land 3.68 open 8 inwall 0.1843 q305 85 12 ms 3641 
+river 3 area=300 rib w2 in 15 nd 16 out 4 60.14 land 62.35 open 7 inwall 0.2614 q305 159 22 ms 5318 BIGOUT28.8
+river 3 area=400 rib w2 in 15 nd 16 out 10 158.39 land 163.41 open 3 inwall 0.0043 q305 141 19 ms 8093 
+river 4 rib w1 in 15 nd 16 out 13 124.63 land 126.28 open 1 inwall 0.4126 q305 161 58 ms 8710 
+river 4 area=240 rib w1 in 16 nd 16 out 2 2.91 land 3.14 open 31 inwall 0.1247 q305 76 13 ms 4989 
+river 4 area=300 rib w1 in 16 nd 16 out 5 39.96 land 42.6 open 15 inwall 0.0905 q305 104 14 ms 5420 
+river 4 area=400 rib w1 in 15 nd 16 out 12 120.17 land 126.28 open 4 inwall 0.1248 q305 175 34 ms 6629 
+river 5 rib w1 in 16 nd 16 out 13 168.94 land 172.5 open 0 inwall 0.6431 q305 329 76 ms 9914 
+river 5 area=240 rib w1 in 16 nd 16 out 2 1.5 land 1.62 open 13 inwall 0.037 q305 73 13 ms 5180 
+river 5 area=300 rib w1 in 15 nd 16 out 6 56.45 land 58.89 open 11 inwall 0.0232 q305 147 23 ms 5862 
+river 5 area=400 rib w1 in 15 nd 16 out 8 145.9 land 153.07 open 2 inwall 0.0043 q305 153 22 ms 6174 BIGOUT43.6
+river 6 rib w2 in 17 nd 16 out 14 153.34 land 156.97 open 7 inwall 0.1775 q305 227 42 ms 11015 
+river 6 area=240 rib w2 in 17 nd 16 out 1 1.1 land 1.57 open 11 inwall 0.418 q305 76 12 ms 6443 WARDS
+river 6 area=300 rib w2 in 17 nd 16 out 5 53.73 land 59.65 open 6 inwall 0.2917 q305 161 22 ms 7448 
+river 6 area=400 rib w2 in 17 nd 16 out 11 150.6 land 156.97 open 2 inwall 0.0011 q305 153 27 ms 8217 BIGOUT31.4
+river 7 rib w2 in 15 nd 16 out 11 101.63 land 103.98 open 3 inwall 0.3261 q305 227 70 ms 16531 
+river 7 area=240 rib w2 in 16 nd 16 out 3 3.31 land 4.22 open 9 inwall 0.1813 q305 122 24 ms 4748 
+river 7 area=300 rib w2 in 17 nd 16 out 5 57.36 land 63.44 open 6 inwall 0.0983 q305 194 33 ms 6532 
+river 7 area=400 rib w2 in 17 nd 16 out 8 98.08 land 103.98 open 4 inwall 0.174 q305 138 16 ms 7632 
+river 8 rib w2 in 17 nd 16 out 11 113.01 land 116.59 open 2 inwall 0.1741 q305 102 21 ms 19288 
+river 8 area=240 NO S6 ['S5 E_SELF_INTERSECT'] None []
+river 8 area=300 rib w2 in 16 nd 16 out 5 58.54 land 62.3 open 2 inwall 0.2985 q305 169 17 ms 5940 
+river 8 area=400 rib w2 in 15 nd 16 out 9 111.77 land 116.59 open 4 inwall 0.0567 q305 160 19 ms 6442 BIGOUT27.7
+river 9 rib w2 in 16 nd 16 out 11 121.26 land 124.6 open 7 inwall 0.0684 q305 115 24 ms 12937 
+river 9 area=240 rib w2 in 17 nd 16 out 2 1.39 land 1.73 open 13 inwall 0.2636 q305 95 15 ms 6435 
+river 9 area=300 rib w2 in 16 nd 16 out 5 58.92 land 62.84 open 7 inwall 0.0207 q305 120 13 ms 5967 
+river 9 area=400 rib w2 in 17 nd 16 out 10 120.45 land 124.6 open 3 inwall 0.1153 q305 124 21 ms 6286 

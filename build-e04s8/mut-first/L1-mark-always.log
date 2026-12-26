@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s8/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 337153080 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=337153080 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/pipeline/base/run.test.ts (20 tests | 1 failed | 19 skipped) 12351ms
+   ❯ S3's planned water and S6's input are composed from what S1 and S5 committed (C-0264 (3), (5)) (2)
+     × flat: S6's input is S5's last boundary with land, every stage's outline, the walls, the gates, the ways and the town root's reroll 12335ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S3's planned water and S6's input are composed from what S1 and S5 committed (C-0264 (3), (5)) > flat: S6's input is S5's last boundary with land, every stage's outline, the walls, the gates, the ways and the town root's reroll
+AssertionError: expected true to be undefined // Object.is equality
+
+- Expected:
+undefined
+
++ Received:
+true
+
+ ❯ test/pipeline/base/run.test.ts:336:44
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 skipped (20)
+   Start at  21:53:51
+   Duration  16.37s (tests 76%, transform 20%, import 4%)
+

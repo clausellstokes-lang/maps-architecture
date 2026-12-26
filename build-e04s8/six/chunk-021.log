@@ -1,0 +1,19 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/planner/tau.test.ts (15 tests) 242ms
+ ✓ |layout| test/infill/planner/sides.test.ts (15 tests) 93ms
+ ✓ |layout| test/infill/planner/holed.test.ts (8 tests) 158ms
+ ✓ |layout| test/infill/planner/start.test.ts (30 tests) 488ms
+ ✓ |layout| test/pipeline/base/door.test.ts (2 tests) 8210ms
+   ✓ the base's `onBatch` sees the runner's batch door as it sees the façade (Q39; M0-x-02 notes 31, 33) (2)
+     ✓ a batch through the door and one through the façade are listed once each, in order, with equal fields; a refused batch and one that wrote nothing read committed false by either way 5944ms
+     ✓ a declared batch (an ops list) reads the form declared through the door as through the façade 2258ms
+ ✓ |layout| test/infill/planner/frame.test.ts (7 tests) 20ms
+
+ Test Files  6 passed (6)
+      Tests  77 passed (77)
+   Start at  00:25:58
+   Duration  16.13s (tests 60%, transform 24%, import 14%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-e04s8/six/chunk-021.json

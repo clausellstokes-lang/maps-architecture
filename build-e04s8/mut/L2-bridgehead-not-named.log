@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s8/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -198078426 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-198078426 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (20 tests | 1 failed) 2885ms
+   ❯ LINE 2: the law counts the land inside the last wall (7)
+     × a bridgehead outside the last wall seeds no ward across it and is named among the dropped, in the features’ order; one inside, or on the line, stands 138ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 2: the law counts the land inside the last wall > a bridgehead outside the last wall seeds no ward across it and is named among the dropped, in the features’ order; one inside, or on the line, stands
+AssertionError: expected [] to deeply equal [ 'bridge:0/end:0', 'bridge:1/end:0' ]
+
+- Expected
++ Received
+
+- [
+-   "bridge:0/end:0",
+-   "bridge:1/end:0",
+- ]
++ []
+
+ ❯ test/districts/ribbon.test.ts:231:39
+    229|     const heads = t.out.grow.grown.filter((d) => d.seed.kind === 'brid…
+    230|     expect(heads).toEqual(['bridge:0/end:1', 'bridge:1/end:1']);
+    231|     expect(t.out.report.seedsDropped).toEqual(['bridge:0/end:0', 'brid…
+       |                                       ^
+    232|     // round no ribbon the land outside is the town's like any other, …
+    233|     const p = made({ ...THREE, plain: true }, { features: far.slice(0,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (20)
+   Start at  22:07:03
+   Duration  7.35s (transform 50%, tests 41%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.55s · 50% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

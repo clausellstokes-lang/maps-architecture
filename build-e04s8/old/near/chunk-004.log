@@ -1,0 +1,102 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/pipeline/base/watermask.test.ts (9 tests) 17491ms
+   ✓ the water mask by rows, on hand-built water (5)
+     ✓ equals it on star-shaped lakes with an island, every vertex on the half-cell lattice 3429ms
+   ✓ the water mask by rows, on the registered S1's water (4)
+     ✓ the river on plain ground, seed 1: the same array, no point located, one walk a face 2666ms
+     ✓ the river with an estuary, seed 2: the same array, no point located, one walk a face 2513ms
+     ✓ the river on rolling ground, seed 1: the same array, no point located, one walk a face 2633ms
+     ✓ the river and a tributary on hilly ground, seed 3: the same array, no point located, one walk a face 6153ms
+ ✓ |layout| test/pipeline/base/view.test.ts (3 tests) 37003ms
+   ✓ the base reads the run's one tables view (Q99, J480; x-04 S2, C-0464) (3)
+     ✓ runBase with no view: the arena, S6 and its sited features read the registered view the runner gives the stages 23503ms
+     ✓ runBase handed a view: the arena, S6 and its sited features read that very view 13490ms
+ ❯ |testkit| test/layout/districts/collinear-chain.test.ts (3 tests | 3 failed) 3193ms
+   ❯ S6 on a boundary with collinear vertices (N-56 (2)) (3)
+     × seed 1165799859: the collinear kind is taken — S6 commits the clean outline’s perimeter 1921ms
+     × a natural outline with a collinear vertex (seed 103): S6 commits the merged outline’s perimeter — the shift the round makes, by rule 866ms
+     × self-touching 2191303060 was the collinear defect (its outline carries two collinear vertices): now absorbed; coincident 2708765650 (the ring given twice) absorbed on the buffer rung since round S4 404ms
+ ✓ |testkit| test/layout/districts/renumber.test.ts (2 tests) 2948ms
+   ✓ S6’s batch through the issue-order harness (M0-d-08) (2)
+     ✓ commits bit for bit alike: fresh, again, slots reversed, slots renumbered 1736ms
+     ✓ every grower’s turns reproduce under a slot renumbering: the same turn log, seeds, districts and seams 1210ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/layout/districts/collinear-chain.test.ts > S6 on a boundary with collinear vertices (N-56 (2)) > seed 1165799859: the collinear kind is taken — S6 commits the clean outline’s perimeter
+AssertionError: expected [ 34, 46 ] to deeply equal [ 31, 42 ]
+
+- Expected
++ Received
+
+  [
+-   31,
+-   42,
++   34,
++   46,
+  ]
+
+ ❯ test/layout/districts/collinear-chain.test.ts:34:19
+     32|       },
+     33|     });
+     34|     expect(sizes).toEqual([31, 42]);
+       |                   ^
+     35|     expect(simple).toBe(true);
+     36|     for (const run of [clean, planted]) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |testkit| test/layout/districts/collinear-chain.test.ts > S6 on a boundary with collinear vertices (N-56 (2)) > a natural outline with a collinear vertex (seed 103): S6 commits the merged outline’s perimeter — the shift the round makes, by rule
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/layout/districts/collinear-chain.test.ts:77:18
+     75|       },
+     76|     });
+     77|     expect(coll).toBe(1);
+       |                  ^
+     78|     const a = natural.model.data.get('s6') as S6Output | undefined;
+     79|     const b = merged.model.data.get('s6') as S6Output | undefined;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |testkit| test/layout/districts/collinear-chain.test.ts > S6 on a boundary with collinear vertices (N-56 (2)) > self-touching 2191303060 was the collinear defect (its outline carries two collinear vertices): now absorbed; coincident 2708765650 (the ring given twice) absorbed on the buffer rung since round S4
+AssertionError: expected [ +0, false ] to deeply equal [ 2, false ]
+
+- Expected
++ Received
+
+  [
+-   2,
++   0,
+    false,
+  ]
+
+ ❯ test/layout/districts/collinear-chain.test.ts:112:34
+    110|     };
+    111|     const st = plant(2191303060, 'self-touching');
+    112|     expect([st.coll, st.simple]).toEqual([2, false]);
+       |                                  ^
+    113|     const ref = st.run.refusals.get('S6');
+    114|     expect(ref === undefined ? 'none' : `${ref.code} ${ref.detail}`).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  3 failed | 14 passed (17)
+   Start at  22:13:41
+   Duration  72.89s (tests 84%, transform 12%, import 4%)
+
+  Transform  |testkit| transforming modules took 3.88s · 34% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-e04s8/near/chunk-004.json

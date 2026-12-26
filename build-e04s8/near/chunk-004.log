@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/pipeline/base/view.test.ts (3 tests) 25273ms
+   ✓ the base reads the run's one tables view (Q99, J480; x-04 S2, C-0464) (3)
+     ✓ runBase with no view: the arena, S6 and its sited features read the registered view the runner gives the stages 14260ms
+     ✓ runBase handed a view: the arena, S6 and its sited features read that very view 11004ms
+ ✓ |layout| test/pipeline/base/watermask.test.ts (9 tests) 14971ms
+   ✓ the water mask by rows, on hand-built water (5)
+     ✓ equals it on star-shaped lakes with an island, every vertex on the half-cell lattice 2873ms
+   ✓ the water mask by rows, on the registered S1's water (4)
+     ✓ the river on plain ground, seed 1: the same array, no point located, one walk a face 2000ms
+     ✓ the river with an estuary, seed 2: the same array, no point located, one walk a face 2171ms
+     ✓ the river on rolling ground, seed 1: the same array, no point located, one walk a face 2469ms
+     ✓ the river and a tributary on hilly ground, seed 3: the same array, no point located, one walk a face 5386ms
+ ✓ |testkit| test/layout/districts/collinear-chain.test.ts (3 tests) 3624ms
+   ✓ S6 on a boundary with collinear vertices (N-56 (2)) (3)
+     ✓ seed 1165799859: the collinear kind is taken — S6 commits the clean outline’s perimeter 1804ms
+     ✓ a natural outline with two collinear vertices (seed 322): S6 commits the merged outline 1070ms
+     ✓ self-touching 2191303060 absorbed: the ring walks round its two lobes; coincident 2708765650 (the ring given twice) absorbed as the ring once 747ms
+ ✓ |testkit| test/layout/districts/renumber.test.ts (2 tests) 2814ms
+   ✓ S6’s batch through the issue-order harness (M0-d-08) (2)
+     ✓ commits bit for bit alike: fresh, again, slots reversed, slots renumbered 1737ms
+     ✓ every grower’s turns reproduce under a slot renumbering: the same turn log, seeds, districts and seams 1075ms
+
+ Test Files  4 passed (4)
+      Tests  17 passed (17)
+   Start at  22:34:28
+   Duration  56.33s (tests 84%, transform 12%, import 4%)
+
+  Transform  |testkit| transforming modules took 3.20s · 30% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-e04s8/near/chunk-004.json

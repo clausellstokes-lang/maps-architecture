@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/districts/walls.test.ts (4 tests) 77466ms
+   ✓ gate wards on two enceintes (C-0257; the g13 integration check’s B-1) (4)
+     ✓ every gate ward sits within reach of its gate, on land met through compartments below the floor, behind its own wall and outside every inner enceinte; a gate with no free seat there, or beyond the limit, is dropped and reported 52221ms
+     ✓ two runs of one seed on two enceintes are identical (districts, typing, the report) 24905ms
+     ✓ extramural (the typing’s relation): exactly the districts lying outside every wall line 332ms
+ ✓ |layout| test/pipeline/base/door.test.ts (2 tests) 10336ms
+   ✓ the base's `onBatch` sees the runner's batch door as it sees the façade (Q39; M0-x-02 notes 31, 33) (2)
+     ✓ a batch through the door and one through the façade are listed once each, in order, with equal fields; a refused batch and one that wrote nothing read committed false by either way 7917ms
+     ✓ a declared batch (an ops list) reads the form declared through the door as through the façade 2413ms
+ ✓ |layout| test/districts/stage.test.ts (29 tests) 13892ms
+   ✓ containment 100 % by construction (§4.5; §5.3) (2)
+     ✓ every land point inside the perimeter lies on a district’s face, every point outside on the hinterland’s 2821ms
+   ✓ the edge test and the patch test (§4.5) (4)
+     ✓ every patch the grower held passed the patch test: area within the band’s top, compactness ≥ 0.5, no hole 674ms
+   ✓ F-WORK (C-0085), the edges of the input, determinism, the Stage (5)
+     ✓ a low grower.turns limit ends the grower by the leftover rule with work_cut; containment still 100 % 844ms
+     ✓ two runs of one seed are identical (districts, seams, quarters, typing, the turn log) 309ms
+     ✓ the Stage: id S6, callback form, district.seed and district.type, the town its lineage unit; inputsOf checks its record 325ms
+   ✓ S6’s hand-over, read from its output (N-c1b-3, N-c1c-1, note 4) (4)
+     ✓ the arena key defaults to the ground arena: S6 with `key` omitted equals the keyed run, by runS6 and by the Stage 532ms
+     ✓ each district’s family reaches the quarter tree: one family for every kind gives the tree of no family penalty, not the shipped one 603ms
+     ✓ the run’s tables carry S6’s own table: an `s6` whose edge test starts at secondary stops growth at every grid street 419ms
+   ✓ an outside region cut off from the frame is the hinterland’s (C-0245 (2); note 9) (1)
+     ✓ a primary ring road between the perimeter and the frame: every face it encloses outside the perimeter takes the hinterland’s id 609ms
+   ✓ a bare runS6 signs the perimeter’s buffer rung on its result (Q143 / N-s4c-3; the session’s ruling R11; C-0471) (3)
+     ✓ the bare result’s warnings are the batch’s own, entry for entry, followed by the one sign (N-s5c-3) 4940ms
+     ✓ on the buffer rung the bare result carries W_PERIMETER_BUFFER once; on the overlay it carries none 733ms
+     ✓ the Stage writes it to the stage’s report, once, and leaves its result’s warnings the batch’s (the runner counts those as §3.1’s kernel warnings) 360ms
+ ✓ |layout| test/districts/ribbon.test.ts (20 tests) 4202ms
+   ✓ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (7)
+     ✓ the boundary itself, its collinear vertices merged, clipped to the frame, with no overlay and no offset 527ms
+     ✓ the same boundary round no ribbon keeps the cell’s 50 m, whatever walls stand; `ribbon` false and an empty `loose` are nothing 665ms
+     ✓ two loose rings, 1 ha and 0.4 ha: every face in them a district’s, a main road parting the first in two, a lane not the second 335ms
+   ✓ LINE 2: the law counts the land inside the last wall (7)
+     ✓ a suburb of 30 ha or of 90 in faces of 1 ha takes none of the seeds and ends in districts of the band’s top and floor at most 442ms
+     ✓ a ribbon with no wall line given, and a last stage that is none, count every district and all the land 350ms
+     ✓ a bridgehead outside the last wall seeds no ward across it and is named among the dropped, in the features’ order; one inside, or on the line, stands 361ms
+ ✓ |layout| test/districts/seeds.test.ts (4 tests) 184ms
+ ✓ |layout| test/districts/typing.test.ts (9 tests) 11ms
+
+ Test Files  6 passed (6)
+      Tests  68 passed (68)
+   Start at  22:08:50
+   Duration  116.28s (tests 92%, transform 5%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-e04s8/near/chunk-002.json

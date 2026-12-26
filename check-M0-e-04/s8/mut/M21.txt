@@ -1,0 +1,2 @@
+M21	KILLED	first	1 red	L2: the lane inside a row counted in its edge
+  red: ribbon.test.ts > the scraps outside the last wall a face 331 m by 42 at the wall’s line, a lane inside over its whole length, is none and stands on its own; inside the wall the lane counts

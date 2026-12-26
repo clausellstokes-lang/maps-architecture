@@ -1,0 +1,74 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/ribbon.test.ts (25 tests) 173013ms
+   ✓ the land along one gate road on even ground (5)
+     ✓ is a wedge along it, 4.6 to 5.2 times as long as half its width at a = 4, and nothing lies along the wall beyond it 986ms
+     ✓ is half a hexagon round the gate at a = 1: no more than 1.3 times as long as half its width 659ms
+     ✓ two gate roads 200 m apart share one ribbon 302ms
+     ✓ where no road leaves the town there is no land, and the stage folds 348ms
+   ✓ a gate road that takes a bridge right behind its gate (7)
+     ✓ over a river of 20 m the land follows it to the far bank, in one ring 1377ms
+     ✓ over a river of 40 m the land follows it to the far bank, in one ring 1233ms
+     ✓ over a river of 80 m the land follows it to the far bank, in one ring 1283ms
+     ✓ over a river of 150 m the land follows it to the far bank, in one ring 1170ms
+     ✓ over a river of 250 m the land follows it to the far bank, in one ring 1139ms
+     ✓ the same bridge with the road on this bank leaves the far bank empty 541ms
+     ✓ a road that runs 250 m along the quay to its bridge has most of its land over there, and the rest on the quay 313ms
+   ✓ the last stage of flat towns (5)
+     ✓ CITY 1, its own walls and 30 ha outside: nine tenths of that land within 100 m of a main road 19498ms
+     ✓ CITY 7, its own walls and 30 ha outside: nine tenths of that land within 100 m of a main road 14887ms
+     ✓ CITY 101, its own walls and 30 ha outside: nine tenths of that land within 100 m of a main road 16250ms
+     ✓ with one wall it is the second stage, along the gate roads as well, and its boundary says so with other pins too 4033ms
+     ✓ where no wall stands before it the stage grows over T, its count and its crossings read on its own edge 4030ms
+   ✓ how many main roads a ribbon gets (§4.4 S5b) (8)
+     ✓ is read off the edge before it: the same count and the same crossings at a = 4 and a = 1.3, whose outlines are not the same 36217ms
+     ✓ flat CITY 1 with its side streets: the crossings are the last wall's main gates 20708ms
+     ✓ flat CITY 2 with its side streets: the crossings are the last wall's main gates 5837ms
+     ✓ flat CITY 3 with its side streets: the crossings are the last wall's main gates 18631ms
+     ✓ flat CITY 4 with its side streets: the crossings are the last wall's main gates 6385ms
+     ✓ a street and its road beyond the gate that meet on that edge itself are one crossing 1254ms
+     ✓ two walls: the trace of the second and S3's first field are not touched by the ribbon 15651ms
+ ✓ |layout| test/growth/s5ab/site.test.ts (4 tests) 149631ms
+   ✓ the gate squares that folded against each other: the seeds commit S5 (relief-3000, CITY; C-0475 (1)) (4)
+     ✓ relief-3000 default seed 162: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 56030ms
+     ✓ relief-3000 default seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 20411ms
+     ✓ relief-3000 coarse seed 162: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 54916ms
+     ✓ relief-3000 coarse seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 18270ms
+ ✓ |layout| test/growth/s5ab/span.test.ts (15 tests) 20918ms
+   ✓ S5a: a stage boundary crossing a bridge's span (N-54 (3)) (15)
+     ✓ the gate is the bridgehead on the stage's side, the span stays one edge between its deck ends 2302ms
+     ✓ a refused trace leaves the arena as it found it: no gate split, the span whole, the version unchanged 1157ms
+     ✓ a boundary crossing the span twice (no single deck end on the stage's side) is refused, nothing written 828ms
+     ✓ a finger of the boundary across the span with neither deck end inside is refused, named verbatim, nothing written (carried: the trace beneath a deck is M3a's) 909ms
+     ✓ a crossing in the water off every span is refused, nothing written 760ms
+     ✓ a trace whose wall crosses a span over the water is refused in its own batch by the chord proof, nothing written 1017ms
+     ✓ a trace whose wall would put a vertex on a span is refused in its own batch by the span proof, nothing written (the pond withheld: a caller's miss) 991ms
+     ✓ an outline crossing the dry approach edge 3 m before the bridgehead: the gate split at the crossing, the strips off the pond, the span whole 1646ms
+     ✓ an outline crossing the way 20 m before the bridge: the strips end at the banks, none in the pond 1617ms
+     ✓ the trace makes one callback batch and the strips one, after the gate plan; nothing else is opened 1519ms
+     ✓ two gates at one bridgehead are refused, named, nothing written 814ms
+     ✓ a crossing 20 cm from the far deck end gates at that deck end (the vertex snap first), the span whole 1508ms
+     ✓ a crossing 40 cm from a way vertex takes that vertex as its gate; nothing split beside it 1616ms
+     ✓ a stage-3 trace over the water after stage 2's water gates commits with the lowest free ones, gate:w2 and gate:w3 2729ms
+     ✓ strips that would break a span are refused in their own batch, no setback line written (a line over the deck planted beside theirs) 1494ms
+ ✓ |layout| test/growth/s5ab/second-try.test.ts (5 tests) 8630ms
+   ✓ a later stage's second try (C-0567) (5)
+     ✓ the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips' 2059ms
+     ✓ nothing beside the wall: the strategy runs once 1857ms
+     ✓ a trace refused for another reason is not tried again 1178ms
+     ✓ the second try refused too: the first refusal is the answer 1166ms
+     ✓ a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14)) 2368ms
+ ✓ |layout| test/growth/s5ab/resettle.test.ts (5 tests) 3578ms
+   ✓ resettleT (5)
+     ✓ equals a full recompute over the extended road set, lowering exactly the nodes whose T falls (60 road sets) 3478ms
+ ✓ |layout| test/growth/s5ab/spawn.test.ts (10 tests) 1182ms
+   ✓ mainRoadCount (1)
+     ✓ walled: the land law on the land inside the enceinte; unwalled: one per 450 m of boundary at CITY 1036ms
+
+ Test Files  6 passed (6)
+      Tests  64 passed (64)
+   Start at  00:17:18
+   Duration  366.77s (tests 98%, import 1%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-e04s8/six/chunk-011.json

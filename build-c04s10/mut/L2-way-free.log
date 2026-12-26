@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s10/2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1221674038 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1221674038 draws the same cases (Q96, C-0057)
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 6 skipped (8)
+   Start at  19:39:41
+   Duration  10.49s (tests 47%, transform 42%, import 10%)
+
+  Transform  |layout| transforming modules took 4.30s · 42% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s10/2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 665217191 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=665217191 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-fork.test.ts (8 tests | 1 failed | 5 skipped) 174853ms
+   ❯ the last roads of flat towns (3)
+     × on even ground, CITY 1 to 8: each parts from its road by 50 to 100 degrees, 74 in the middle, and lies along its long steps' lines 97083ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-fork.test.ts > the last roads of flat towns > on even ground, CITY 1 to 8: each parts from its road by 50 to 100 degrees, 74 in the middle, and lies along its long steps' lines
+AssertionError: 62 63 65 67 67 69 70 71 71 71 72 72 74 75 80 83 84 85 85 86 87 87 88 89 92 92 93 95 97 98 99 104: expected 104.26223018317589 to be less than or equal to 100
+ ❯ test/growth/s5ab/later-fork.test.ts:290:45
+    288|     expect(angles.length, text).toBeGreaterThanOrEqual(28);
+    289|     expect(angles[0], text).toBeGreaterThanOrEqual(50);
+    290|     expect(angles[angles.length - 1], text).toBeLessThanOrEqual(100);
+       |                                             ^
+    291|     expect(Math.abs(angles[angles.length >> 1] - 74), text).toBeLessTh…
+    292|     // A course through the middle nodes of its long steps, and not th…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 5 skipped (8)
+   Start at  19:39:52
+   Duration  180.42s (tests 97%, transform 2%, import 1%)
+

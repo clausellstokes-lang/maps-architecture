@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s10/2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1255930470 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1255930470 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/ribbon.test.ts (24 tests | 1 failed | 20 skipped) 34127ms
+   ❯ how many main roads a ribbon gets (§4.4 S5b) (7)
+     × flat CITY 2 with its side streets: the crossings are the last wall's main gates 7578ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/ribbon.test.ts > how many main roads a ribbon gets (§4.4 S5b) > flat CITY 2 with its side streets: the crossings are the last wall's main gates
+AssertionError: expected 10 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 10
+
+ ❯ test/growth/s5ab/ribbon.test.ts:260:37
+    258|       const [wall, last] = stages.slice(-2);
+    259|       expect(ways.filter((w) => w.class !== 'primary' && w.class !== '…
+    260|       expect(last.crossings.length).toBe(wall.gates.filter((g) => g.ki…
+       |                                     ^
+    261|       expect(last.crossings.length).toBe(8);
+    262|       expect([12, 13]).toContain(last.count.n);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 20 skipped (24)
+   Start at  19:51:26
+   Duration  38.96s (tests 88%, transform 10%, import 2%)
+

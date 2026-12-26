@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-e04s8/base-plat
+
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  00:29:55
+   Duration  43.49s (tests 92%, transform 6%, import 1%)
+

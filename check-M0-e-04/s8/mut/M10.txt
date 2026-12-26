@@ -1,0 +1,2 @@
+M10	KILLED	first	1 red	L1: landLeftUnder passes a loose ring by
+  red: loose-check.test.ts > land in a loose ring that S6 left unclaimed is counted like land under the boundary no ring, a ring off the map, a ring round the whole frame: 0, 0, every face of the open ground

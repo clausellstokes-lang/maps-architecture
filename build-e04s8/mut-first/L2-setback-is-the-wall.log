@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s8/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1929952878 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1929952878 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (19 tests | 1 failed) 3783ms
+   ❯ LINE 2: the law counts the land inside the last wall (7)
+     × a row of plots 20 m deep behind the wall’s strip stands as a district of its own 150ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 2: the law counts the land inside the last wall > a row of plots 20 m deep behind the wall’s strip stands as a district of its own
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/districts/ribbon.test.ts:240:39
+    238|     const row: MadeOptions = { strips: [{ side: 'E', at: 300, along: 3…
+    239|     const t = made(row);
+    240|     expect(t.out.report.apart.length).toBe(1);
+       |                                       ^
+    241|     expect(t.out.report.scraps.toStrips).toBe(0);
+    242|     expect(t.out.districts.map((d) => d.id)).toContain(at(t, 1020, 450…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (19)
+   Start at  21:56:52
+   Duration  8.74s (transform 48%, tests 44%, import 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.10s · 48% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

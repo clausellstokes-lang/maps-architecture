@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s8/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -782910188 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-782910188 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (19 tests | 1 failed) 3087ms
+   ❯ the districts beside N_d in the grower (4)
+     × small ones outside go together although the stop has come, never across the wall 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > the districts beside N_d in the grower > small ones outside go together although the stop has come, never across the wall
+AssertionError: expected [] to deeply equal [ [ 2, 3 ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     2,
+-     3,
+-   ],
+- ]
++ []
+
+ ❯ test/districts/ribbon.test.ts:280:54
+    278|
+    279|   it('small ones outside go together although the stop has come, never…
+    280|     expect(pairs(row([600, 610, 100, 110], 2, 5).r)).toEqual([[2, 3]]);
+       |                                                      ^
+    281|     // one alone outside keeps to itself below the floor
+    282|     const alone = row([600, 610, 100], 1, 5).r;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (19)
+   Start at  21:55:48
+   Duration  7.21s (transform 47%, tests 44%, import 8%)
+
+  Transform  |layout| transforming modules took 3.34s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

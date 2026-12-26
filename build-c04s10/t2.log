@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1953278187 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1953278187 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/ribbon.test.ts (24 tests | 1 failed) 202685ms
+   ❯ a gate road that takes a bridge right behind its gate (7)
+     × a road that runs 250 m along the quay to its bridge has most of its land over there, and the rest on the quay 426ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/ribbon.test.ts > a gate road that takes a bridge right behind its gate > a road that runs 250 m along the quay to its bridge has most of its land over there, and the rest on the quay
+AssertionError: expected 15.859090206802533 to be less than or equal to 15.5
+ ❯ test/growth/s5ab/ribbon.test.ts:179:28
+    177|     const far = own.filter((p) => p.x > g.beyondCm).length / own.lengt…
+    178|     expect(hectares * far).toBeGreaterThanOrEqual(13);
+    179|     expect(hectares * far).toBeLessThanOrEqual(15.5);
+       |                            ^
+    180|   });
+    181| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+   Start at  18:53:50
+   Duration  207.86s (tests 98%, transform 2%)
+

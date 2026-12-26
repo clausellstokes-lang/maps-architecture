@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s10/2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1533564246 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1533564246 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/field-anew.test.ts (2 tests | 1 failed) 14292ms
+   ❯ the field T as S5 begins (2)
+     × a road beyond its gate laid elsewhere: the second stage's edge bulges along the new course, and not along the old 14277ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/field-anew.test.ts > the field T as S5 begins > a road beyond its gate laid elsewhere: the second stage's edge bulges along the new course, and not along the old
+AssertionError: expected 0 to be greater than 2000
+ ❯ test/growth/s5ab/field-anew.test.ts:72:34
+     70|     const [oldBefore, newBefore] = [reachAt(here, onOld), reachAt(begi…
+     71|     const [oldAfter, newAfter] = [reachAt(begins(baseRun(site), laid),…
+     72|     expect(newAfter - newBefore).toBeGreaterThan(2_000);
+       |                                  ^
+     73|     expect(oldBefore - oldAfter).toBeGreaterThan(2_000);
+     74|     // Stage 1 keeps S3's field, edge, gates and wall.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (2)
+   Start at  19:39:11
+   Duration  19.24s (tests 75%, transform 22%, import 3%)
+

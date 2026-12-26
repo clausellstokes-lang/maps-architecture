@@ -1,0 +1,81 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-e-04/s8/m0
+
+ ❯ |layout| test/districts/ribbon.test.ts (21 tests | 2 failed) 3533ms
+   ✓ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (8)
+     ✓ the boundary itself, its collinear vertices merged, clipped to the frame, with no overlay and no offset 435ms
+     ✓ with no offset a boundary that is no simple ring gives the outline of its region or is refused, never itself (C-0458’s reading) 126ms
+     ✓ the same boundary round no ribbon keeps the cell’s 50 m, whatever walls stand; `ribbon` false and an empty `loose` are nothing 586ms
+     ✓ two loose rings, 1 ha and 0.4 ha: every face in them a district’s, a main road parting the first in two, a lane not the second 313ms
+     ✓ a part under 1 000 m² beside the wall is the hinterland’s, by the grower’s own compartments; one above it is a district 133ms
+     ✓ a small part inside the wall is no scrap of these: it stays the town’s 115ms
+     ✓ a ribbon the river crosses gives its two banks to two districts 116ms
+     ✓ two districts that meet across such a part alone are no neighbours in the quarters’ tree 99ms
+   ❯ LINE 2: the law counts the land inside the last wall (7)
+     ✓ three strips: three districts beside N_d, N_d inside; the law, the band and every seed read off the 100 ha the wall holds 100ms
+     ✓ a suburb of 30 ha or of 90 in faces of 1 ha takes none of the seeds and ends in districts of the band’s top and floor at most 377ms
+     ✓ of two walls the last one is read; the land between them is counted 118ms
+     ✓ a ribbon with no wall line given, and a last stage that is none, count every district and all the land 307ms
+     ✓ a bridgehead outside the last wall seeds no ward across it and is named among the dropped, in the features’ order; one inside, or on the line, stands 321ms
+     ✓ the wards’ limit is a third of the law’s number inside the wall, however much land lies outside 167ms
+     × a row of plots 20 m deep behind the wall’s strip stands as a district of its own 109ms
+   ✓ the districts beside N_d in the grower (4)
+     ✓ the floor’s stop reads the districts inside alone: three strips more let none of them go 33ms
+     ✓ small ones outside go together although the stop has come, never across the wall 14ms
+     ✓ the count step counts none of them and moves none of them 18ms
+     ✓ in a loose ring the two sides of a main road stay two; elsewhere they go together 16ms
+   ❯ the scraps outside the last wall (2)
+     × a face 331 m by 20 clear of the wall’s line is none, at that line it is one; inside the wall both are 5ms
+     ✓ a face 331 m by 42 at the wall’s line, a lane inside over its whole length, is none and stands on its own; inside the wall the lane counts 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 2: the law counts the land inside the last wall > a row of plots 20 m deep behind the wall’s strip stands as a district of its own
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/districts/ribbon.test.ts:268:39
+    266|     const row: MadeOptions = { strips: [{ side: 'E', at: 300, along: 3…
+    267|     const t = made(row);
+    268|     expect(t.out.report.apart.length).toBe(1);
+       |                                       ^
+    269|     expect(t.out.report.scraps.toStrips).toBe(0);
+    270|     expect(t.out.districts.map((d) => d.id)).toContain(at(t, 1020, 450…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > the scraps outside the last wall > a face 331 m by 20 clear of the wall’s line is none, at that line it is one; inside the wall both are
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/districts/ribbon.test.ts:354:53
+    352|   it('a face 331 m by 20 clear of the wall’s line is none, at that lin…
+    353|     expect([mergeCells().scrapWidthCm, mergeCells().apartScrapWidthCm]…
+    354|     expect(gone(plots(20, 'setback', false, true))).toBe(false);
+       |                                                     ^
+    355|     expect(gone(plots(20, 'wall', false, true))).toBe(true);
+    356|     expect([gone(plots(20, 'setback', false, false)), gone(plots(20, '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 19 passed (21)
+   Start at  01:36:08
+   Duration  7.50s (tests 48%, transform 43%, import 8%)
+
+  Transform  |layout| transforming modules took 3.13s · 43% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-04/s8/mut/M19-a.json
