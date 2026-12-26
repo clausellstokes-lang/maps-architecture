@@ -20,12 +20,12 @@
 | HN | session_01FE9mEwEYDEbjQkYi2cyUUs | `wip/child-c05s11` | M0-c-05 S11 landed 06:39Z (572fb75dc, no check yet); S12 in trial (coarse faces, open ends), one check over both |
 | HO | session_01FE9mEvBQQnZRbAqve43KPn | `wip/child-c01s21` | M0-c-01 S21 builds on eb6b5101b (its count byte-equal to the trial, tests being written), then its check; beside it the trial and text of M0-c-01 S25: steep ground (Q401), streets side by side (Q382), every deck usable (Q406) |
 | HP | session_01FE9mEvcfwPNJgQpwtN6LuB | `wip/child-c02s20` | M0-c-02 S20 (the wall's own line), trial on wip/j3-ahead, then waits for the build's base |
-| HQ | session_01FE9mEx5dSjvQGh7geaR8Nz | `wip/child-fault-sheet` | the fault sheet and the lookers, 300 towns on wip/j3-ahead |
+| HQ | session_01FE9mEx5dSjvQGh7geaR8Nz | `wip/child-fault-sheet` | lays the 300 towns whole on wip/whole-ahead-4 @ 7883faf45 since 07:00Z (S17 and S23 ahead, the block cutter) and compares with its first sheet; the last repeat comes on the last tree |
 | HR | session_01FE9mEwUuuEuCSRMtoJA3Qj | `wip/child-a05s24` | the text of M0-a-05 S24 on GN's S22 |
 | HT | session_01FE9mEtneuPTVMrSPULWAt5 | `wip/child-b03s14` | M0-b-03 S14 (no block longer than 160 m, pieces no cut takes, blocks without a street), trial first on wip/whole-ahead |
 | HS | session_01FE9mEwUFi1DhE5zqKdteTj | `wip/child-c04s23` | M0-c-04 S23: five lines in the tree, 42 mutants dead, the three folders at 10 runs since 06:54Z, then notes, records, LANDED; S25 after it with five lines (the second edge tried with the shared stretch held; flat CITY 8; checks-mend.diff; relief-60 17), one check over both |
 | HU | session_01FE9mEtRFJJBnJwNrxD4MdJ | `wip/child-a09s23` | M0-a-09 S23 bound 06:36Z (seven lines, no map moves), builds on a97cd8a53; M0-a-09 S28 and M0-a-08 S9 have their text accepted and wait for the tree with S22, S23 and the cutter switch |
-| HV | session_01FE9mEsYGCJhRiZJ9o8yPx6 | `wip/child-c04s8` | first M0-c-03 S12 (main roads along the map's edge, the half in backbone/stage.ts; built now on 73647546b; NEXT 16), then M0-c-04 S8 (the half in growth/mainRoads.ts, Q302, Q375, Q381, Q384, Q394, Q399, Q402, Q403, Q135), built when the seat sends BOUND with the tree that holds S17, S23 and S12 |
+| HV | session_01FE9mEsYGCJhRiZJ9o8yPx6 | `wip/child-c04s8` | M0-c-03 S12 bound 06:57Z (237 towns: 152 runs along the edge to 6), builds on 73647546b; M0-c-04 S8 tried on wip/whole-ahead-3 |
 | HW | session_01FE9mEtqvs6aWNtmitdjsBL | `wip/child-c03s13` | M0-c-03 S13 (the main road at its gate, its bridge and the square: Q397, Q404): trial, text, second reader, then built when the seat sends BOUND |
 | HX | session_01FE9mEvDe6sDvJCBaPUWmrK | `wip/child-e02s7` | M0-e-02 S7 bound 06:41Z (Q400, three lines), builds on 74d1cbdc4; beside it the trials of S8: side rivers (Q411), the bends' length by the width (Q413, count first, bound after I have read it); one check over both legs |
 

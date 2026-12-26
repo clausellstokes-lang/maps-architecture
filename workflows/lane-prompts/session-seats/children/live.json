@@ -1168,7 +1168,7 @@
    "session": "session_01FE9mEx5dSjvQGh7geaR8Nz",
    "branch": "wip/child-fault-sheet",
    "created": "2026-12-26T03:26Z",
-   "round": "the fault sheet and the lookers, 300 towns on wip/j3-ahead",
+   "round": "lays the 300 towns whole on wip/whole-ahead-4 @ 7883faf45 since 07:00Z (S17 and S23 ahead, the block cutter) and compares with its first sheet; the last repeat comes on the last tree",
    "lanes": [
     "docs/whole-towns"
    ],
@@ -1178,7 +1178,7 @@
    "class": 1,
    "plain": "what is still wrong on 300 whole towns, with fresh eyes",
    "launch": "workflows/lane-prompts/session-seats/children/launches/hq.md",
-   "state": "handed back 05:37Z: 300 whole towns, every one with a map (docs/validation/whole-towns-2026-12-26/, tools/session/towns/); waits for the hash of the tree with S17, S23, S9+S10, S21, S20, S12, S14, S8 and S13 for the repeat of the same 300 towns"
+   "before": "handed back 05:37Z: 300 whole towns, every one with a map (docs/validation/whole-towns-2026-12-26/, tools/session/towns/); waits for the hash of the tree with S17, S23, S9+S10, S21, S20, S12, S14, S8 and S13 for the repeat of the same 300 towns"
   },
   {
    "letter": "HR",
@@ -1253,7 +1253,7 @@
    "session": "session_01FE9mEsYGCJhRiZJ9o8yPx6",
    "branch": "wip/child-c04s8",
    "created": "2026-12-26T05:33Z",
-   "round": "first M0-c-03 S12 (main roads along the map's edge, the half in backbone/stage.ts; built now on 73647546b; NEXT 16), then M0-c-04 S8 (the half in growth/mainRoads.ts, Q302, Q375, Q381, Q384, Q394, Q399, Q402, Q403, Q135), built when the seat sends BOUND with the tree that holds S17, S23 and S12",
+   "round": "M0-c-03 S12 bound 06:57Z (237 towns: 152 runs along the edge to 6), builds on 73647546b; M0-c-04 S8 tried on wip/whole-ahead-3",
    "lanes": [
     "build/M0-c-03-fix-s12",
     "check/M0-c-03-close-s12",

@@ -3,7 +3,7 @@
 **SEAT IN CHARGE:** the session that has pushed to `claude/youthful-rubin-nvkvm0` since 2026-12-22.
 *(The seat that takes over writes its own line here, with the time, and pushes it before anything else. A session that wakes up later and finds another seat named here lands nothing, pushes nothing, tells its children to stop, and ends.)*
 
-**State of this file: 2026-12-26 06:52Z.** Where it and another document differ, this file rules; where it and newer commits differ, the commits do.
+**State of this file: 2026-12-26 07:00Z.** Where it and another document differ, this file rules; where it and newer commits differ, the commits do.
 
 ## 1. What you take over
 
@@ -93,6 +93,7 @@ Write to them in plain words: no ids, no file names, no jargon; short; what was 
 | HG | 1 | main roads side by side become one; every gate finds its way | `wip/child-c04s17` | 260b53dd8 (wip/j3-ahead); the join is the seat's, on eb6b5101b | NEXT 24; L-1600, C-0960 on; notes N-220 on | M0-c-04 S17, four lines, builds since 05:08Z on 260b53dd8; NEXT 24; its folder docs/validation/side-by-side-2026-12-26 or as its branch names it; it also sends a count of main roads along the map's edge (Q392) |
 | HN | 1 | what is left of the side streets | `wip/child-c05s11` | bd8386643 (wip/wall-joined-3) | NEXT 13; its block goes on from L-1840, C-1080 | S11 (seven lines) builds since 05:06Z, build only; S12's trial beside it (causes-s10.tsv on wip/child-e04s9), then its build on S11's landed tree, then one closing check over both. launches/hn.md, rulings-2026-12-26.md |
 | HO | 1 | the market square on dry ground, a road over every bounding river, gates | `wip/child-c01s21` | eb6b5101b (wip/wall-joined-3) | NEXT 22 for S21, 26 for S25; L-1880, C-1100 on; S25 L-1890, C-1108 on | launches/ho.md; the bound text is entry M0-c-01 S21 in specs.json on wip/child-c01s21 @ 1cd2dba73 / S25: the order of 06:32Z in launches/rulings-2026-12-26.md |
+| HQ | 1 | what is still wrong on 300 whole towns, with fresh eyes | `wip/child-fault-sheet` | 2be3e1e61; its towns on 260b53dd8 (wip/j3-ahead) |  | launches/hq.md; docs/validation/whole-towns-2026-12-26/brief.md |
 | HS | 1 | two walls that come close become one line; no houses where no road goes | `wip/child-c04s23` | eb6b5101b (wip/wall-joined-3, with S20) | NEXT 26; L-2080, C-1200 on | M0-c-04 S23, five lines, STEP 0 confirmed 05:41Z (40df5876c on its branch), building; ground outside that no road reaches: none over 0.1 ha left; NEXT 25 |
 | HT | 1 | the block cutter: no block longer than 160 m, no large piece left whole | `wip/child-b03s14` | ec282daf6 (wip/child-b03s13, S13 as built) | NEXT 18; L-2120, C-1220 on | launches/ht.md; trial first on wip/whole-ahead @ 5c2905ac4, docs/validation/s8-switch-2026-12-25/s14/; the build stands on S13 when its check has passed / LINE D (parts S8 does not record) and the sentences of doubt 28: orders of 06:32Z and 06:35Z |
 | HV | 1 | main roads that run along the edge of the map, and what is left of the last ring of growth | `wip/child-c04s8` | trial on 260b53dd8 with the source of M0-c-04 S17 on top | S12: NEXT 16, L-2200, C-1260 on; S8: NEXT 28, L-2210, C-1268 on | launches/hv.md (launch-spec.md); folder docs/validation/last-stage-2026-12-26/ on its branch / since 06:30Z without Q399, Q394 (a), Q403 (a), which went to HE |
@@ -117,6 +118,8 @@ Write to them in plain words: no ids, no file names, no jargon; short; what was 
 `wip/whole-ahead-2` @ e380add04 = `wip/wall-joined-3` @ 7e56dc1b9 with BOTH rounds of the block cutter's switch (M0-s-02 S2, M0-b-03 S13 @ ec282daf6): the newest tree with every piece built so far, for trials and whole towns; its known reds: `reds-whole-ahead-2.txt`. It never lands. How it is made: a merge tried with `git merge-tree --merge-base=05d5250c8`, the eight files that conflict settled by `tools/session/seat/s13join.py` and by hand.
 
 `wip/whole-ahead-3` @ 23751bfeb = 74d1cbdc4 with M0-c-05 S11 and the sources of M0-c-04 S17 and S23 as they stood at 06:32Z: for the trials of M0-c-04 S18 and S8 and of M0-c-01 S25; it never lands.
+
+`wip/whole-ahead-4` @ 7883faf45 = that tree merged with `wip/whole-ahead-2`: every piece built so far, the block cutter included, for whole towns S1 to S8 (child HQ lays its 300 towns on it since 07:00Z, an early look before the last repeat); it never lands. Made by `git merge` of the two, one conflict (CLEAN-ROOM.md, `bothrows.py`).
 
 `wip/road-ends-base` @ 73647546b = eb6b5101b with M0-c-03 S8 as built: the base of children HW, HX and of HV's M0-c-03 S12; it never lands.
 
