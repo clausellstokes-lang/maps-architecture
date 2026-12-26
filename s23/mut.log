@@ -1,0 +1,23 @@
+1a KILLED × main 3 no 4319 and widened 7 nos 571, 796, 1265 commit on the construction's reading 735ms
+1a-on KILLED × routeVertex: a vertex of F's route, and nothing beside it: a tip 1 cm from it, or on the boundary between two of them, still dangles 15ms
+1b KILLED × main 3 no 4319 and widened 7 nos 571, 796, 1265 commit on the construction's reading 578ms
+1c-len KILLED × main 3 no 4319 and widened 7 nos 571, 796, 1265 commit on the construction's reading 544ms
+1c-out KILLED × only along the kerb's own run: where the outline leaves F's boundary before a vertex holds, nothing is slid 23ms
+1c-drop KILLED × the piece's vertices nearer the contact than the new end are dropped, never the last of them 18ms
+1c-width KILLED × the piece's vertices nearer the contact than the new end are dropped, never the last of them 48ms
+1c-first SURVIVED 
+1-judge KILLED × 4319's end stands at (259, 0) on either reading, 130 cm along the frame from its contact (129, 0); 379's at (594, 487): each on the outline's own edge, within its width
+2 KILLED × four networks whose thin kerb folds, on the exact read: the face is all road, `wholeBand`, not one built block 34ms
+3-plant KILLED × no source of packages/kernel/src/arr declares one of the names 288ms
+4-second KILLED × every operation the population sent to the second rung: the run's own, and the four bandUnions of other seeds 4ms
+4-first KILLED × widened 20261112 no 362, widened 3 no 636, main 3 nos 379 and 4319 commit on rung 1, the first two with no closing 196ms
+4-undo KILLED × every operation the population sent to the second rung: the run's own, and the four bandUnions of other seeds 4ms
+4-undo-plant KILLED × every operation the population sent to the second rung: the run's own, and the four bandUnions of other seeds 9ms
+4-kerb KILLED × (vi) the exact read on every face of line 8's fixtures and of the corpus; unswitched, the construction's 19ms
+4-kerb-refusal KILLED × (vi) where the exact read refuses, the construction's read; where both do, the construction's refusal verbatim 20ms
+5 KILLED × a chain beside an edge of F: 1.4 cm off carries it, 2 cm off carries nothing and touches nothing 13ms
+6-dist KILLED × a folded way (reading (e)), four networks whole, two of them with no leg within attractCm of another point of the way: the arena holds one run with a free end at the dr
+6-seed KILLED × no property of the folder is handed a size without a seed 6ms
+6-family SURVIVED 
+7-strict KILLED × straightAt: the place along the line of a point within the hot pixel of it, strictly between its ends; else null 6ms
+7-round KILLED × its end is flat on either way: the three quarters it meets at the vertex alone, by hand; every face by the oracle 58ms

@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > main unswitched at seed 20261112: 100 networks served the construction in one run, the exact read beside every read
+LADDER main 20261112 unswitched: 100 networks, 100 committed; reads rung 1 / 2 / both refused 0 / 193 / 0; operations 0 / 183 / 0, doomed 0; engine runs 183 of 183 operations, at most 1; second rungs against the copy 0, problems 0; faces 193: exact 189, within 1 cm 0, within the bound 4, beyond 0; difference pieces 5, faces with one not thin 0, wider than the bound 0; mixed faces 0; refused by cause {}; Q90's class 0; exact reads refused beside a served one 0; closings {"along":2}
+
+stdout | test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > widened unswitched at seed 20261112: 100 networks served the construction in one run, the exact read beside every read
+LADDER widened 20261112 unswitched: 100 networks, 99 committed; reads rung 1 / 2 / both refused 0 / 276 / 1; operations 0 / 198 / 1, doomed 0; engine runs 199 of 199 operations, at most 1; second rungs against the copy 0, problems 0; faces 273: exact 248, within 1 cm 7, within the bound 18, beyond 0; difference pieces 30, faces with one not thin 1, wider than the bound 0; mixed faces 0; refused by cause {"kerb: UNLAID_DEEP, no-route":1,"corridorUnion: UNLAID_DEEP, no-route":1}; Q90's class 0; exact reads refused beside a served one 0; closings {}
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed | 2 skipped (6)
+   Start at  07:30:02
+   Duration  22.61s (tests 91%, transform 7%, import 1%)
+

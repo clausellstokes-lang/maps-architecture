@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat
+
+ ❯ |kernel| test/arr/bands/hardening-s23.test.ts (18 tests | 1 failed) 1392ms
+   ❯ LINE 1: the fold comes before the slide (1)
+     × a piece within attractCm of F's boundary folds though its contact could slide; one that leaves it slides 16ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (18)
+   Start at  07:15:34
+   Duration  3.04s (tests 48%, transform 44%, import 7%, setup 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/hardening-s23.test.ts > LINE 1: the fold comes before the slide > a piece within attractCm of F's boundary folds though its contact could slide; one that leaves it slides
+AssertionError: 20: expected [ 'slid' ] to deeply equal [ 'folded' ]
+
+- Expected
++ Received
+
+  [
+-   "folded",
++   "slid",
+  ]
+
+ ❯ test/arr/bands/hardening-s23.test.ts:173:61
+    171|       );
+    172|       expect(r.ok ? '' : r.detail).toBe('');
+    173|       expect(bandClosings(p).map((c) => c.kind), String(y)).toEqual([w…
+       |                                                             ^
+    174|       if (want === 'slid') expect(bandClosings(p)[0]).toMatchObject({ …
+    175|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

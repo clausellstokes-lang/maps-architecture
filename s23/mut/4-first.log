@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat
+
+ ❯ |kernel| test/arr/bands/hardening-s23.test.ts (18 tests | 1 failed) 803ms
+   ❯ LINE 1: a tip on F's own route is closed, a contact no vertex can stand at is slid (Q329) (5)
+     × widened 20261112 no 362, widened 3 no 636, main 3 nos 379 and 4319 commit on rung 1, the first two with no closing 163ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (18)
+   Start at  07:23:45
+   Duration  2.41s (transform 54%, tests 35%, import 9%, setup 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/hardening-s23.test.ts > LINE 1: a tip on F's own route is closed, a contact no vertex can stand at is slid (Q329) > widened 20261112 no 362, widened 3 no 636, main 3 nos 379 and 4319 commit on rung 1, the first two with no closing
+AssertionError: 379: expected [ 1, [] ] to deeply equal [ 1, [ 'slid' ] ]
+
+- Expected
++ Received
+
+  [
+    1,
+-   [
+-     "slid",
+-   ],
++   [],
+  ]
+
+ ❯ test/arr/bands/hardening-s23.test.ts:77:60
+     75|     for (const [key, kinds] of [['362', []], ['636', []], ['379', ['sl…
+     76|       const o = run(key, 'ladder');
+     77|       expect([o.rung, o.closings.map((c) => c.kind)], key).toEqual([1,…
+       |                                                            ^
+     78|     }
+     79|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

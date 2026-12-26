@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat
+
+ ❯ |kernel| test/arr/bands/hardening-s23.test.ts (17 tests | 1 failed) 1982ms
+   ❯ LINE 1: routeVertex and slidContact by hand (5)
+     × only along the kerb's own run: where the outline leaves F's boundary before a vertex holds, nothing is slid 23ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (17)
+   Start at  07:05:54
+   Duration  3.95s (tests 53%, transform 37%, import 9%, setup 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/hardening-s23.test.ts > LINE 1: routeVertex and slidContact by hand > only along the kerb's own run: where the outline leaves F's boundary before a vertex holds, nothing is slid
+AssertionError: expected { at: { x: 519, y: +0 }, from: +0 } to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+{
+  "at": {
+    "x": 519,
+    "y": 0,
+  },
+  "from": 0,
+}
+
+ ❯ test/arr/bands/hardening-s23.test.ts:156:69
+    154|   it('only along the kerb\'s own run: where the outline leaves F\'s bo…
+    155|     // the run ends at (300, 0): past it F's boundary bounds a band, a…
+    156|     expect(slide([[129, 0], [300, 0], [4000, 190]], [[4000, 190]])).to…
+       |                                                                     ^
+    157|   });
+    158| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

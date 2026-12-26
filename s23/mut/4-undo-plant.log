@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat
+
+ ❯ |kernel| test/arr/bands/ladder.test.ts (11 tests | 1 failed) 2882ms
+   ❯ LINE 4 (i): the second rung is the construction's operation, on the arena the first found (4)
+     × a planted first-rung refusal: draw 1109 of seed 20261011, and draw 72, whose construction closes an end along the run and reads its face again 114ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (11)
+   Start at  07:23:40
+   Duration  4.75s (tests 63%, transform 31%, import 5%, setup 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/ladder.test.ts > LINE 4 (i): the second rung is the construction's operation, on the arena the first found > a planted first-rung refusal: draw 1109 of seed 20261011, and draw 72, whose construction closes an end along the run and reads its face again
+AssertionError: 1109: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "the arena before the second rung is not the arena before the first",
++   "the second rung's result is not the construction's operation: ok {\"band\":[\"33,0 273,0 41,887 9,1200\",\"33,0 9,1200 0,1285 0,939\",\"9,1200 0,1631 0,1285\"],\"strips\":[\"33,0 273,0 41,887 9,1200\",\"9,1200 0,1631 0,1285\"],\"wedges\":[\"33,0 9,1200 0,1285 0,939\"],\"blocks\":[\"273,0 0,1631 9,1200 41,887\",\"273,0 4000,0 4000,4000 0,4000 0,1631\"],\"whole\":[],\"wholeBand\":[\"0,0 33, / ok {\"band\":[\"15,887 0,1631 0,939\",\"33,0 15,887 0,939\",\"33,0 272,0 15,887\"],\"strips\":[\"15,887 0,1631 0,939\",\"33,0 272,0 15,887\"],\"wedges\":[\"33,0 15,887 0,939\"],\"blocks\":[\"272,0 4000,0 4000,4000 0,4000 0,1631 15,887\"],\"whole\":[],\"wholeBand\":[\"0,0 33,0 0,939\"]} [{\"code\":\"W_PLACED\",\"count\":1,\"at\":{\"x\":0",
++   "the arena after the second rung is not the copy's",
++   "the closings differ",
++ ]
+
+ ❯ test/arr/bands/ladder.test.ts:99:32
+     97|     for (const [name, chords, closings] of [['1109', DRAW_1109, []], […
+     98|       const s = secondRungProblems(() => network(chords), 'corridorUni…
+     99|       expect(s.problems, name).toEqual([]);
+       |                                ^
+    100|       expect([s.rung, s.closings], name).toEqual([2, closings]);
+    101|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

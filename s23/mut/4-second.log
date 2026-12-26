@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat
+
+ ❯ |kernel| test/arr/bands/ladder.test.ts (11 tests | 1 failed) 4008ms
+   ❯ LINE 4 (i): the second rung is the construction's operation, on the arena the first found (4)
+     × notes row 267: the second rung looks at its along closings again (`offRead`), as the unswitched operation does: an end whose run vertex the kerb no longer holds is pinned first 529ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (11)
+   Start at  07:23:29
+   Duration  6.19s (tests 67%, transform 29%, import 3%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/ladder.test.ts > LINE 4 (i): the second rung is the construction's operation, on the arena the first found > notes row 267: the second rung looks at its along closings again (`offRead`), as the unswitched operation does: an end whose run vertex the kerb no longer holds is pinned first
+AssertionError: expected [ true, [ +0, +0, 1 ], +0 ] to deeply equal [ true, [ +0, +0, 1 ], 1 ]
+
+- Expected
++ Received
+
+@@ -3,7 +3,7 @@
+    [
+      0,
+      0,
+      1,
+    ],
+-   1,
++   0,
+  ]
+
+ ❯ test/arr/bands/ladder.test.ts:124:36
+    122|     const log = openLadderLog(p) as LadderLog;
+    123|     const r = tx(p, spec(2, AT_S9), (o) => ladderCore(o as OpenTx, fac…
+    124|     expect([r.ok, log.ops, looks]).toEqual([true, [0, 0, 1], 1]);
+       |                                    ^
+    125|     healthy(p);
+    126|     expect(bandClosings(p).map((q) => q.kind)).toEqual(['folded']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

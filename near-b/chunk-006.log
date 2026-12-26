@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/proto-wt/plat
+
+stdout | test/kernel/arr-bands/harness.test.ts > arr-bands judge: ours held to the hard ring checks on every case (Q84; M0-k-03 N1) > an unattracted case: an invalid ours that passes compareSplit against the oracle fails the verdict
+arr-bands/op: 1 cases — drawn 1 (unattracted 1, share 1.000; attracted 0); passed 1 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"fam":1}; guard 1
+
+stdout | test/kernel/arr-bands/harness.test.ts > arr-bands judge: ours held to the hard ring checks on every case (Q84; M0-k-03 N1) > the control: a valid ours of the same region passes the judge and the verdict
+arr-bands/op: 1 cases — drawn 1 (unattracted 1, share 1.000; attracted 0); passed 1 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"fam":1}; guard 1
+
+ ✓ |testkit| test/kernel/arr-bands/harness.test.ts (7 tests) 48ms
+ ✓ |testkit| test/kernel/arr-bands/representation.test.ts (2 tests) 5844ms
+   ✓ kerb and corridorUnion read the geometry and the ids, never the representation (§3.3, C-0207 (5), C-0230) (2)
+     ✓ the integration check’s repros: the same kerb and the same S9 commit on the loaded and start-re-drawn copies 1041ms
+     ✓ M0-k-02’s M0 constructive set at seeds 0 and 1: no arena’s band ops tell its copies apart 4801ms
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  06:02:03
+   Duration  11.26s (tests 54%, transform 36%, import 9%, setup 1%)
+
+  Transform  |testkit| transforming modules took 3.94s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/near-b/chunk-006.json

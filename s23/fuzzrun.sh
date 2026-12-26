@@ -1,0 +1,3 @@
+cd /home/user/maps-scratch/waves/s23/new/plat || exit 1
+cp /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat/packages/kernel/test/arr/bands/*.ts /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat/packages/kernel/test/arr/bands/*.json packages/kernel/test/arr/bands/
+for f in main widened; do ( PLAT_S22_OUT=/home/user/maps-scratch/waves/s23/fuzzout corepack pnpm exec vitest run --project kernel --silent=false --maxWorkers=1 packages/kernel/test/arr/bands/ladderfuzz.test.ts -t "$f ladder" > /home/user/maps-scratch/waves/s23/fuzzout/$f.log 2>&1; echo $? > /home/user/maps-scratch/waves/s23/fuzzout/$f.rc ) & done; wait

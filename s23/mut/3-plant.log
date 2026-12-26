@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat
+
+ ❯ |kernel| test/arr/bands/gone.test.ts (2 tests | 1 failed) 295ms
+   ❯ LINE 3: the lay, its view, the read ladder and the read observer are gone (2)
+     × no source of packages/kernel/src/arr declares one of the names 288ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (2)
+   Start at  07:06:52
+   Duration  921ms (import 45%, tests 38%, transform 12%, setup 3%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/gone.test.ts > LINE 3: the lay, its view, the read ladder and the read observer are gone > no source of packages/kernel/src/arr declares one of the names
+AssertionError: expected [ 'kerb.ts:2321 ladderRead' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "kerb.ts:2321 ladderRead",
++ ]
+
+ ❯ test/arr/bands/gone.test.ts:31:58
+     29|     expect(files).toEqual(expect.arrayContaining(['bandUnion.ts', 'cor…
+     30|     const all = files.map((f) => ({ f, text: readFileSync(new URL(f, A…
+     31|     expect(all.flatMap(({ f, text }) => found(f, text))).toEqual([]);
+       |                                                          ^
+     32|     // the scan reads the files: the two that held them declare what s…
+     33|     const names = (f: string): string[] => declared(f, all.find((x) =>…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

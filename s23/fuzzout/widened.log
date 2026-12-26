@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/s23/new/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 427292103 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=427292103 draws the same cases (Q96, C-0057)
+stdout | test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > widened ladder at seed 20261112: 2000 networks
+LADDER widened 20261112 ladder: 2000 networks, 2000 committed; reads rung 1 / 2 / both refused 5675 / 0 / 0; operations 4000 / 0 / 0, doomed 0; engine runs 4000 of 4000 operations, at most 1; second rungs against the copy 0, problems 0; faces 5675: exact 2133, within 1 cm 91, within the bound 3345, beyond 106; difference pieces 7393, faces with one not thin 334, wider than the bound 0; mixed faces 0; refused by cause {}; Q90's class 0; exact reads refused beside a served one 0; closings {"along":5,"folded":1}
+
+ ❯ |kernel| test/arr/bands/ladderfuzz.test.ts (6 tests | 1 failed | 5 skipped) 319871ms
+   ❯ LINE 6 (A): the B-FUZZ bands population on the ladder (6)
+     × widened ladder at seed 20261112: 2000 networks 319869ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > widened ladder at seed 20261112: 2000 networks
+AssertionError: expected [] to deeply equal [ [ 362, 'kerb', 3 ], …(1) ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     362,
+-     "kerb",
+-     3,
+-   ],
+-   [
+-     362,
+-     "corridorUnion",
+-     null,
+-   ],
+- ]
++ []
+
+ ❯ test/arr/bands/ladderfuzz.test.ts:130:64
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  06:56:38
+   Duration  321.75s (tests 99%)
+

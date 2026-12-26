@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat
+
+ ❯ |kernel| test/arr/bands/hardening-s23.test.ts (17 tests | 1 failed) 1459ms
+   ❯ LINE 2: a face in which nothing was written is whole or band by its area inside the kerb (4)
+     × four networks whose thin kerb folds, on the exact read: the face is all road, `wholeBand`, not one built block 34ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (17)
+   Start at  07:06:48
+   Duration  3.10s (tests 50%, transform 42%, import 8%, setup 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/hardening-s23.test.ts > LINE 2: a face in which nothing was written is whole or band by its area inside the kerb > four networks whose thin kerb folds, on the exact read: the face is all road, `wholeBand`, not one built block
+AssertionError: 190: expected [ true, false ] to deeply equal [ false, true ]
+
+- Expected
++ Received
+
+  [
+-   false,
+    true,
++   false,
+  ]
+
+ ❯ test/arr/bands/hardening-s23.test.ts:186:85
+    184|       const kerb = readIn(o.p, 1, (t) => exactRead(t, face, widthsOf(o…
+    185|       expect(o.rung, key).toBe(1);
+    186|       expect([o.value.whole.includes(face), o.value.wholeBand.includes…
+       |                                                                                     ^
+    187|       expect(kerb.ok && kerb.value.kerb.length > 0, `${key}: a kerb wa…
+    188|       if (kerb.ok) expect(kerbShare(o.p, face, kerb.value.kerb), key).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

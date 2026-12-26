@@ -1,0 +1,77 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > main ladder at seed 20261112: 10000 networks
+LADDER main 20261112 ladder: 10000 networks, 10000 committed; reads rung 1 / 2 / both refused 23007 / 0 / 0; operations 18704 / 0 / 0, doomed 0; engine runs 18704 of 18704 operations, at most 1; second rungs against the copy 0, problems 0; faces 23007: exact 13382, within 1 cm 579, within the bound 8668, beyond 378; difference pieces 13866, faces with one not thin 233, wider than the bound 2; mixed faces 0; refused by cause {"bandUnion: other: E_INVARIANT an L3 batch wrote the L2 index (insert of face 5 (L2)) outside its promotions and demotions":1}; Q90's class 0; exact reads refused beside a served one 0; closings {"along":30,"folded":17,"pinned":2}
+
+ ❯ |kernel| test/arr/bands/ladderfuzz.test.ts (6 tests | 1 failed | 5 skipped) 570489ms
+   ❯ LINE 6 (A): the B-FUZZ bands population on the ladder (6)
+     × main ladder at seed 20261112: 10000 networks 570487ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > main ladder at seed 20261112: 10000 networks
+AssertionError: expected [ { index: 7988, …(7) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "cause": "other: E_INVARIANT an L3 batch wrote the L2 index (insert of face 5 (L2)) outside its promotions and demotions",
++     "cls": "own",
++     "detail": "E_INVARIANT an L3 batch wrote the L2 index (insert of face 5 (L2)) outside its promotions and demotions",
++     "evidence": "no replay",
++     "first": null,
++     "index": 7988,
++     "input": [
++       {
++         "a": 14264,
++         "b": 28,
++         "ends": "square",
++         "hw": 7,
++         "knots": null,
++       },
++       {
++         "a": 6867,
++         "b": 8319,
++         "ends": "square",
++         "hw": 446,
++         "knots": [
++           473,
++           377,
++         ],
++       },
++       {
++         "a": 9600,
++         "b": 12,
++         "ends": "square",
++         "hw": 442,
++         "knots": [
++           227,
++           559,
++         ],
++       },
++     ],
++     "op": "bandUnion",
++   },
++ ]
+
+ ❯ classed test/arr/bands/ladderfuzz.test.ts:121:101
+    119|         // asserted last, so that all else is judged first: queue row …
+    120|         // taken back, a false alarm of the debug build; not this item…
+    121|         const classed = (): void => expect(acc.refused.filter((r) => r…
+       |                                                                                                     ^
+    122|         if (seed !== SEED) return classed();
+    123|         // no network the base commits is refused, and per operation n…
+ ❯ test/arr/bands/ladderfuzz.test.ts:139:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  07:30:02
+   Duration  572.60s (tests 100%)
+

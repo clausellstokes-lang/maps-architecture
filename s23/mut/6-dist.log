@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat
+
+ ❯ |kernel| test/arr/bands/derived.test.ts (65 tests | 1 failed | 64 skipped) 5584ms
+   ❯ line 9: derived.test.ts — the exact kerb on the test’s own S8-style cuts, judged by the definition oracle, the construction relation and the key (13)
+     × a folded way (reading (e)), four networks whole, two of them with no leg within attractCm of another point of the way: the arena holds one run with a free end at the drawn bend, the oracle reads that run, and every read of the exact kerb agrees with it 5571ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 64 skipped (65)
+   Start at  07:07:14
+   Duration  7.45s (tests 77%, transform 20%, import 3%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/derived.test.ts > line 9: derived.test.ts — the exact kerb on the test’s own S8-style cuts, judged by the definition oracle, the construction relation and the key > a folded way (reading (e)), four networks whole, two of them with no leg within attractCm of another point of the way: the arena holds one run with a free end at the drawn bend, the oracle reads that run, and every read of the exact kerb agrees with it
+AssertionError: seed 300 no 3: expected [] to deeply equal [ 'way:way:1' ]
+
+- Expected
++ Received
+
+- [
+-   "way:way:1",
+- ]
++ []
+
+ ❯ test/arr/bands/derived.test.ts:2501:32
+    2499|       const fig = newFigures();
+    2500|       const n = wayNet(q.ways);
+    2501|       expect(n.folded, q.name).toEqual(WANT[q.name].folded);
+       |                                ^
+    2502|       const chain = n.chains.find((c) => c.key === n.folded[0]);
+    2503|       expect(xy(chain?.points ?? []), q.name).toEqual(WANT[q.name].sto…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat
+
+ ❯ |kernel| test/arr/bands/ladder.test.ts (11 tests | 1 failed) 796ms
+   ❯ LINE 4 (i): the second rung is the construction's operation, on the arena the first found (4)
+     × every operation the population sent to the second rung: the run's own, and the four bandUnions of other seeds 770ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (11)
+   Start at  07:23:36
+   Duration  2.43s (transform 53%, tests 35%, import 11%, setup 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/ladder.test.ts > LINE 4 (i): the second rung is the construction's operation, on the arena the first found > every operation the population sent to the second rung: the run's own, and the four bandUnions of other seeds
+AssertionError: main 931 bandUnion: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "the arena before the second rung is not the arena before the first",
++ ]
+
+ ❯ test/arr/bands/ladder.test.ts:86:68
+     84|     for (const c of [...RUNGS.second.filter((q) => q.op !== 'kerb'), .…
+     85|       const s = secondRungProblems(built(c), c.op as OpName);
+     86|       expect(s.problems, `${c.family} ${String(c.index)} ${c.op}`).toE…
+       |                                                                    ^
+     87|       expect(s.rung, `${c.family} ${String(c.index)} ${c.op}`).toBe(2);
+     88|       // the first rung's refusal is the insertion's, never the engine…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

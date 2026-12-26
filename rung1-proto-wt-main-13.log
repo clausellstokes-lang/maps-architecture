@@ -1,0 +1,3 @@
+{"family":"main","seed":13,"nets":10000,"reads":22770,"readRefused":0,"corr":[1,9999,0],"band":[0,8736,1],"s":71}
+   8297 corridorUnion 0 E_INVARIANT insert: no route from (0, 1557) to (0, 3903) keeps clearance (§3.10) within the fidelity bound (N-43); class E (notBuilt #2, M4): the design route's farthest vertex (0, 3903), 574.0 cm off
+   9735 bandUnion 2 E_INVARIANT insert: no route from (49, 41) to (0, 3717) keeps clearance (§3.10) within the fidelity bound (N-43); class E (notBuilt #2, M4): the design route's farthest vertex (0, 3717), 297.0 cm off

@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat
+
+ ❯ |kernel| test/arr/bands/derived.test.ts (65 tests | 1 failed | 64 skipped) 60ms
+   ❯ round S23, LINE 7 (notes row 184): a lane that lands ON the crossing vertex of two ways of other entities (1)
+     × its end is flat on either way: the three quarters it meets at the vertex alone, by hand; every face by the oracle 58ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 64 skipped (65)
+   Start at  07:07:32
+   Duration  1.87s (transform 82%, import 12%, tests 4%, setup 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/derived.test.ts > round S23, LINE 7 (notes row 184): a lane that lands ON the crossing vertex of two ways of other entities > its end is flat on either way: the three quarters it meets at the vertex alone, by hand; every face by the oracle
+AssertionError: 500,3500: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "0,2000 1884,2000 1913,2050 2000,2000 2000,4000 0,4000",
++   "0,2000 1884,2000 1913,2050 1939,2079 1974,2097 2000,2098 2000,4000 0,4000",
+  ]
+
+ ❯ test/arr/bands/derived.test.ts:2227:65
+    2225|     for (const [at, ring] of want) {
+    2226|       const ex = exactRegionOfFace(p, faceAtXY(p, at), ws);
+    2227|       expect(ex.ok ? T(ex.value.region) : ex.detail, at.join()).toEqua…
+       |                                                                 ^
+    2228|     }
+    2229|     expect(liveL1(p).length).toBe(5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

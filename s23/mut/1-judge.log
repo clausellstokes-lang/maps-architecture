@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat
+
+ ❯ |kernel| test/arr/bands/hardening-s23.test.ts (17 tests | 1 failed) 1127ms
+   ❯ LINE 1: a tip on F's own route is closed, a contact no vertex can stand at is slid (Q329) (5)
+     × 4319's end stands at (259, 0) on either reading, 130 cm along the frame from its contact (129, 0); 379's at (594, 487): each on the outline's own edge, within its width 213ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (17)
+   Start at  07:06:45
+   Duration  2.61s (tests 45%, transform 45%, import 8%, setup 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/hardening-s23.test.ts > LINE 1: a tip on F's own route is closed, a contact no vertex can stand at is slid (Q329) > 4319's end stands at (259, 0) on either reading, 130 cm along the frame from its contact (129, 0); 379's at (594, 487): each on the outline's own edge, within its width
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face 0 piece 0 end 1 contact (129, 0) pin (259, 0): pinned 130.00 cm off its contact",
++ ]
+
+ ❯ test/arr/bands/hardening-s23.test.ts:87:54
+     85|       expect(o.closings[0]).toMatchObject({ contact: { x: 129, y: 0 } …
+     86|       expect(edgesWithRole(o.p, 'kerb').some((e) => /(^|[^\d-])259,0([…
+     87|       expect(closingsBeyond(o.closings, () => null)).toEqual([]);
+       |                                                      ^
+     88|     }
+     89|     const b = run('379', 'ladder');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

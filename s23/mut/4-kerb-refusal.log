@@ -1,0 +1,59 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat
+
+ ❯ |kernel| test/arr/bands/exactread.test.ts (8 tests | 1 failed) 1745ms
+   ❯ LINE 3 of round S23: what `kerb` serves on a switched arena (2)
+     × (vi) where the exact read refuses, the construction's read; where both do, the construction's refusal verbatim 13ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  07:23:52
+   Duration  3.46s (tests 53%, transform 40%, import 6%, setup 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/exactread.test.ts > LINE 3 of round S23: what `kerb` serves on a switched arena > (vi) where the exact read refuses, the construction's read; where both do, the construction's refusal verbatim
+AssertionError: expected { ok: false, …(2) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "value": [
+-     [
+-       {
+-         "x": 1050,
+-         "y": 1050,
+-       },
+-       {
+-         "x": 2950,
+-         "y": 1050,
+-       },
+-       {
+-         "x": 2950,
+-         "y": 2950,
+-       },
+-       {
+-         "x": 1050,
+-         "y": 2950,
+-       },
+-     ],
+-   ],
+-   "warnings": [],
++   "code": "E_DEGENERATE",
++   "detail": "planted 0",
++   "ok": false,
+  }
+
+ ❯ test/arr/bands/exactread.test.ts:246:22
+    244|     setServedMode(b.p, 'ladder');
+    245|     // the exact read's one part refused; then the construction's too
+    246|     expect(serve(1)).toEqual(base);
+       |                      ^
+    247|     expect(serve(2)).toMatchObject({ ok: false, code: 'E_DEGENERATE', …
+    248|     setServedMode(b.p, null);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

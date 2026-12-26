@@ -1,0 +1,75 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat
+
+ ❯ |kernel| test/arr/bands/exactread.test.ts (8 tests | 1 failed) 1011ms
+   ❯ LINE 3 of round S23: what `kerb` serves on a switched arena (2)
+     × (vi) the exact read on every face of line 8's fixtures and of the corpus; unswitched, the construction's 30ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (8)
+   Start at  07:23:48
+   Duration  2.63s (transform 49%, tests 42%, import 9%, setup 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/exactread.test.ts > LINE 3 of round S23: what `kerb` serves on a switched arena > (vi) the exact read on every face of line 8's fixtures and of the corpus; unswitched, the construction's
+AssertionError: half face 0: expected { ok: true, …(2) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+@@ -5,24 +5,37 @@
+        {
+          "x": 0,
+          "y": 243,
+        },
+        {
+-         "x": 1858,
+-         "y": 2101,
++         "x": 1857,
++         "y": 2100,
+        },
+        {
+          "x": 29,
+          "y": 3929,
+        },
+        {
++         "x": 0,
++         "y": 3962,
++       },
++     ],
++   ],
++   "warnings": [
++     {
++       "at": {
+          "x": 8,
+          "y": 3962,
+        },
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
+      {
++       "at": {
+          "x": 0,
+          "y": 4000,
++       },
++       "code": "W_STRETCH_SHARED",
++       "count": 2,
+      },
+-     ],
+    ],
+-   "warnings": [],
+  }
+
+ ❯ look test/arr/bands/exactread.test.ts:223:46
+    221|         setServedMode(b.p, null);
+    222|         const [u, c] = readIn(b.p, 1, (o) => [kerb(o, f, b.ws), readKe…
+    223|         expect(k, `${at} face ${String(f)}`).toEqual(x.ok ? { ok: true…
+       |                                              ^
+    224|         expect(u, `${at} face ${String(f)}`).toEqual(c.ok ? { ok: true…
+    225|         if (text(k) !== text(u)) differ += 1;
+ ❯ test/arr/bands/exactread.test.ts:228:59
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

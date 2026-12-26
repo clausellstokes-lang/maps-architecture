@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat
+
+ ❯ |testkit| test/kernel/arr-bands/harness.test.ts (9 tests | 1 failed) 50ms
+   ❯ L10 (ii): every agreement property of the folder draws the same cases every time (2)
+     × no property of the folder is handed a size without a seed 6ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  07:07:23
+   Duration  2.23s (transform 80%, import 15%, tests 2%, setup 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/kernel/arr-bands/harness.test.ts > L10 (ii): every agreement property of the folder draws the same cases every time > no property of the folder is handed a size without a seed
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+  [
+    "bandParams('corridorUnion'),",
+-   "bandParams('deadEnd', runs),",
++   "{ numRuns: runs },",
+    "bandParams('widened', runs),",
+    "bandParams('tileRings'),",
+  ]
+
+ ❯ test/kernel/arr-bands/harness.test.ts:143:99
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

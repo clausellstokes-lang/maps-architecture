@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat
+
+ ❯ |kernel| test/arr/bands/derived.test.ts (65 tests | 1 failed | 63 skipped) 21ms
+   ❯ round S23, LINE 5 (Q295): an edge spine is read within two hot pixels, for F's vertex and the route's are both rounded (1)
+     × a chain beside an edge of F: 1.4 cm off carries it, 2 cm off carries nothing and touches nothing 13ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 63 skipped (65)
+   Start at  07:07:12
+   Duration  2.01s (transform 85%, import 12%, setup 1%, tests 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/derived.test.ts > round S23, LINE 5 (Q295): an edge spine is read within two hot pixels, for F's vertex and the route's are both rounded > a chain beside an edge of F: 1.4 cm off carries it, 2 cm off carries nothing and touches nothing
+AssertionError: expected [ [ 1, +0 ], [ 1, +0 ], [ +0, +0 ] ] to deeply equal [ [ 1, +0 ], [ 1, +0 ], [ 1, +0 ] ]
+
+- Expected
++ Received
+
+@@ -6,9 +6,9 @@
+    [
+      1,
+      0,
+    ],
+    [
+-     1,
++     0,
+      0,
+    ],
+  ]
+
+ ❯ test/arr/bands/derived.test.ts:2297:47
+    2295|       return [s.edge.length, s.touching.length];
+    2296|     };
+    2297|     expect([read(0), read(-0.7), read(-1.4)]).toEqual([[1, 0], [1, 0],…
+       |                                               ^
+    2298|     expect([read(-1.5), read(-2)]).toEqual([[0, 0], [0, 0]]);
+    2299|     // a contact at a vertex alone keeps the one pixel: the chain ends…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

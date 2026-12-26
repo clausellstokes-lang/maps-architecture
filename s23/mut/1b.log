@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat
+
+ ❯ |kernel| test/arr/bands/hardening-s23.test.ts (17 tests | 1 failed) 621ms
+   ❯ LINE 1: a tip on F's own route is closed, a contact no vertex can stand at is slid (Q329) (5)
+     × main 3 no 4319 and widened 7 nos 571, 796, 1265 commit on the construction's reading 578ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (17)
+   Start at  07:05:47
+   Duration  2.48s (transform 57%, tests 28%, import 14%, setup 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/hardening-s23.test.ts > LINE 1: a tip on F's own route is closed, a contact no vertex can stand at is slid (Q329) > main 3 no 4319 and widened 7 nos 571, 796, 1265 commit on the construction's reading
+Error: 4319: refused E_INVARIANT outline: piece 0 of the face 0 ends on a dangling tip at (129, 36), off the face's boundary (N-57 (2))
+ ❯ run test/arr/bands/hardening-s23.test.ts:60:20
+     58|     r = runOp(p, faces, table, 'bandUnion');
+     59|   }
+     60|   if (!r.ok) throw new Error(`${key}: refused ${r.code} ${r.detail}`);
+       |                    ^
+     61|   const level = op === 'corridorUnion' ? 2 : 3;
+     62|   healthy(p);
+ ❯ test/arr/bands/hardening-s23.test.ts:71:62
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

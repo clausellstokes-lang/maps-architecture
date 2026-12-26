@@ -1,0 +1,7523 @@
+{
+ "networks": 10000,
+ "committed": 10000,
+ "faces": 23007,
+ "reads": [
+  0,
+  23007,
+  0
+ ],
+ "ops": [
+  0,
+  18704,
+  0
+ ],
+ "doomed": 0,
+ "same": 13382,
+ "within1": 579,
+ "within": 8668,
+ "beyond": 378,
+ "pieces": 13866,
+ "refused": [
+  {
+   "index": 7988,
+   "op": "bandUnion",
+   "cls": "own",
+   "cause": "other: E_INVARIANT an L3 batch wrote the L2 index (insert of face 5 (L2)) outside its promotions and demotions",
+   "detail": "E_INVARIANT an L3 batch wrote the L2 index (insert of face 5 (L2)) outside its promotions and demotions",
+   "evidence": "no replay",
+   "first": null,
+   "input": [
+    {
+     "a": 14264,
+     "b": 28,
+     "hw": 7,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 6867,
+     "b": 8319,
+     "hw": 446,
+     "knots": [
+      473,
+      377
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 9600,
+     "b": 12,
+     "hw": 442,
+     "knots": [
+      227,
+      559
+     ],
+     "ends": "square"
+    }
+   ]
+  }
+ ],
+ "second": [],
+ "mixed": [],
+ "thick": [
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": null,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 29,
+   "input": [
+    {
+     "a": 7393,
+     "b": 59,
+     "hw": 24,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 15644,
+     "b": 12994,
+     "hw": 13,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 8301,
+     "b": 0,
+     "hw": 567,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 69.71,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 72,
+   "input": [
+    {
+     "a": 5130,
+     "b": 8036,
+     "hw": 5,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 5817,
+     "b": 15,
+     "hw": 4,
+     "knots": [
+      387,
+      530
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 14960,
+     "b": 23,
+     "hw": 218,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.2,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 126,
+   "input": [
+    {
+     "a": 1906,
+     "b": 8015,
+     "hw": 203,
+     "knots": [
+      210,
+      20
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 5313,
+     "b": 9026,
+     "hw": 17,
+     "knots": [
+      67,
+      493
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 6,
+   "read": 1,
+   "commit": 1,
+   "cm": 32.24,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 133,
+   "input": [
+    {
+     "a": 3172,
+     "b": 13907,
+     "hw": 178,
+     "knots": [
+      127,
+      219
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 12383,
+     "b": 3065,
+     "hw": 226,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 15725,
+     "b": 10472,
+     "hw": 247,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 33.01,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 142,
+   "input": [
+    {
+     "a": 6091,
+     "b": 1,
+     "hw": 280,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 12750,
+     "b": 2258,
+     "hw": 33,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 3351,
+     "b": 7979,
+     "hw": 236,
+     "knots": [
+      32,
+      24
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.99,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 145,
+   "input": [
+    {
+     "a": 13567,
+     "b": 32,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 5050,
+     "b": 9842,
+     "hw": 183,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 9683,
+     "b": 7983,
+     "hw": 575,
+     "knots": [
+      432,
+      197
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 6,
+   "read": 1,
+   "commit": 1,
+   "cm": 32.18,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 153,
+   "input": [
+    {
+     "a": 1124,
+     "b": 7974,
+     "hw": 419,
+     "knots": [
+      32,
+      8
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 4895,
+     "b": 8421,
+     "hw": 1,
+     "knots": [
+      357,
+      491
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 7332,
+     "b": 24,
+     "hw": 12,
+     "knots": [
+      47,
+      368
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.4,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 228,
+   "input": [
+    {
+     "a": 7261,
+     "b": 1,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.92,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 248,
+   "input": [
+    {
+     "a": 6974,
+     "b": 408,
+     "hw": 4,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 4412,
+     "b": 1,
+     "hw": 5,
+     "knots": [
+      130,
+      14
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 6,
+     "b": 8007,
+     "hw": 4,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.03,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 327,
+   "input": [
+    {
+     "a": 10371,
+     "b": 14121,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 11120,
+     "b": 50,
+     "hw": 68,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 12182,
+     "b": 8005,
+     "hw": 15,
+     "knots": [
+      366,
+      509
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 31.2,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 355,
+   "input": [
+    {
+     "a": 6324,
+     "b": 5,
+     "hw": 263,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 7329,
+     "b": 5,
+     "hw": 31,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 74.65,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 388,
+   "input": [
+    {
+     "a": 15335,
+     "b": 8006,
+     "hw": 115,
+     "knots": [
+      315,
+      215
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 6338,
+     "b": 44,
+     "hw": 109,
+     "knots": [
+      133,
+      271
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.65,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 408,
+   "input": [
+    {
+     "a": 4061,
+     "b": 11609,
+     "hw": 480,
+     "knots": [
+      30,
+      308
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 29,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 430,
+   "input": [
+    {
+     "a": 12170,
+     "b": 3111,
+     "hw": 376,
+     "knots": [
+      502,
+      377
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 13093,
+     "b": 17,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.83,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 441,
+   "input": [
+    {
+     "a": 7778,
+     "b": 15529,
+     "hw": 30,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.83,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 441,
+   "input": [
+    {
+     "a": 7778,
+     "b": 15529,
+     "hw": 30,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 32.5,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 470,
+   "input": [
+    {
+     "a": 7649,
+     "b": 39,
+     "hw": 200,
+     "knots": [
+      32,
+      240
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 4069,
+     "b": 57,
+     "hw": 133,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 10803,
+     "b": 8194,
+     "hw": 8,
+     "knots": [
+      99,
+      92
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 34.35,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 512,
+   "input": [
+    {
+     "a": 1465,
+     "b": 13631,
+     "hw": 34,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 40.5,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 519,
+   "input": [
+    {
+     "a": 9254,
+     "b": 54,
+     "hw": 34,
+     "knots": [
+      23,
+      141
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 13159,
+     "b": 7,
+     "hw": 254,
+     "knots": [
+      369,
+      14
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 33.45,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 634,
+   "input": [
+    {
+     "a": 1099,
+     "b": 13,
+     "hw": 30,
+     "knots": [
+      589,
+      11
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 15991,
+     "b": 8036,
+     "hw": 24,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 14466,
+     "b": 7984,
+     "hw": 12,
+     "knots": [
+      109,
+      8
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 27.54,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 678,
+   "input": [
+    {
+     "a": 721,
+     "b": 7966,
+     "hw": 231,
+     "knots": [
+      339,
+      497
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 3634,
+     "b": 12197,
+     "hw": 28,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 1227,
+     "b": 41,
+     "hw": 1,
+     "knots": [
+      218,
+      224
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 43.38,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 723,
+   "input": [
+    {
+     "a": 7906,
+     "b": 14540,
+     "hw": 3,
+     "knots": [
+      24,
+      196
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.1,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 755,
+   "input": [
+    {
+     "a": 14821,
+     "b": 3,
+     "hw": 20,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 5811,
+     "b": 2885,
+     "hw": 14,
+     "knots": [
+      29,
+      37
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 4,
+   "read": 1,
+   "commit": 1,
+   "cm": 32.35,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 772,
+   "input": [
+    {
+     "a": 5055,
+     "b": 11462,
+     "hw": 18,
+     "knots": [
+      472,
+      379
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 9688,
+     "b": 25,
+     "hw": 4,
+     "knots": [
+      177,
+      104
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 6561,
+     "b": 40,
+     "hw": 17,
+     "knots": [
+      393,
+      7
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.96,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 796,
+   "input": [
+    {
+     "a": 2873,
+     "b": 11,
+     "hw": 85,
+     "knots": [
+      67,
+      87
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 6596,
+     "b": 1619,
+     "hw": 22,
+     "knots": [
+      29,
+      105
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 193.04,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 829,
+   "input": [
+    {
+     "a": 9066,
+     "b": 4,
+     "hw": 20,
+     "knots": [
+      545,
+      587
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 15655,
+     "b": 7998,
+     "hw": 110,
+     "knots": [
+      16,
+      189
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 37.86,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 853,
+   "input": [
+    {
+     "a": 14041,
+     "b": 3644,
+     "hw": 2,
+     "knots": [
+      119,
+      22
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 10623,
+     "b": 8006,
+     "hw": 474,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 31.97,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 988,
+   "input": [
+    {
+     "a": 15051,
+     "b": 8038,
+     "hw": 32,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 4779,
+     "b": 8022,
+     "hw": 13,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 5,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.24,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 1025,
+   "input": [
+    {
+     "a": 15563,
+     "b": 6964,
+     "hw": 28,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 9646,
+     "b": 21,
+     "hw": 327,
+     "knots": [
+      104,
+      207
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 13108,
+     "b": 4379,
+     "hw": 22,
+     "knots": [
+      490,
+      483
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 1063,
+   "input": [
+    {
+     "a": 8028,
+     "b": 15894,
+     "hw": 29,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 10109,
+     "b": 7965,
+     "hw": 288,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.6,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 1169,
+   "input": [
+    {
+     "a": 4445,
+     "b": 8032,
+     "hw": 28,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 10140,
+     "b": 41,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 5115,
+     "b": 15998,
+     "hw": 438,
+     "knots": [
+      515,
+      103
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.11,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 1209,
+   "input": [
+    {
+     "a": 3169,
+     "b": 7998,
+     "hw": 61,
+     "knots": [
+      541,
+      265
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 7702,
+     "b": 2349,
+     "hw": 23,
+     "knots": [
+      403,
+      28
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 2709,
+     "b": 58,
+     "hw": 83,
+     "knots": [
+      353,
+      7
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.79,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 1227,
+   "input": [
+    {
+     "a": 1885,
+     "b": 6,
+     "hw": 10,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 13451,
+     "b": 8009,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.84,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 1269,
+   "input": [
+    {
+     "a": 15528,
+     "b": 9727,
+     "hw": 29,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 6632,
+     "b": 7984,
+     "hw": 227,
+     "knots": [
+      137,
+      436
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 3,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.75,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 1282,
+   "input": [
+    {
+     "a": 7383,
+     "b": 23,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 4241,
+     "b": 8001,
+     "hw": 1,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 11672,
+     "b": 35,
+     "hw": 355,
+     "knots": [
+      190,
+      131
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 38.75,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 1375,
+   "input": [
+    {
+     "a": 5000,
+     "b": 1530,
+     "hw": 3,
+     "knots": [
+      58,
+      465
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 10369,
+     "b": 7985,
+     "hw": 28,
+     "knots": [
+      113,
+      11
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 15230,
+     "b": 7837,
+     "hw": 381,
+     "knots": [
+      36,
+      88
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.21,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 1417,
+   "input": [
+    {
+     "a": 3380,
+     "b": 8034,
+     "hw": 215,
+     "knots": [
+      536,
+      551
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 779,
+     "b": 8031,
+     "hw": 440,
+     "knots": [
+      313,
+      539
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 1551,
+     "b": 7996,
+     "hw": 28,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.21,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 1432,
+   "input": [
+    {
+     "a": 15034,
+     "b": 8031,
+     "hw": 29,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 5042,
+     "b": 5174,
+     "hw": 17,
+     "knots": [
+      580,
+      278
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 8289,
+     "b": 20,
+     "hw": 30,
+     "knots": [
+      59,
+      294
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.2,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 1432,
+   "input": [
+    {
+     "a": 15034,
+     "b": 8031,
+     "hw": 29,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 5042,
+     "b": 5174,
+     "hw": 17,
+     "knots": [
+      580,
+      278
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 8289,
+     "b": 20,
+     "hw": 30,
+     "knots": [
+      59,
+      294
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.78,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 1451,
+   "input": [
+    {
+     "a": 10155,
+     "b": 2071,
+     "hw": 4,
+     "knots": [
+      105,
+      279
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 1377,
+     "b": 18,
+     "hw": 421,
+     "knots": [
+      574,
+      79
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 6533,
+     "b": 35,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 3,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.76,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 1451,
+   "input": [
+    {
+     "a": 10155,
+     "b": 2071,
+     "hw": 4,
+     "knots": [
+      105,
+      279
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 1377,
+     "b": 18,
+     "hw": 421,
+     "knots": [
+      574,
+      79
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 6533,
+     "b": 35,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.49,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 1473,
+   "input": [
+    {
+     "a": 14133,
+     "b": 7998,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 9751,
+     "b": 7975,
+     "hw": 149,
+     "knots": [
+      261,
+      440
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 5,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.97,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 1487,
+   "input": [
+    {
+     "a": 507,
+     "b": 8027,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 4506,
+     "b": 50,
+     "hw": 9,
+     "knots": [
+      362,
+      90
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 4692,
+     "b": 9868,
+     "hw": 332,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 42.68,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 1544,
+   "input": [
+    {
+     "a": 8171,
+     "b": 27,
+     "hw": 16,
+     "knots": [
+      24,
+      168
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 4,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.77,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 1557,
+   "input": [
+    {
+     "a": 14816,
+     "b": 7977,
+     "hw": 115,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 12111,
+     "b": 4194,
+     "hw": 4,
+     "knots": [
+      467,
+      497
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 7207,
+     "b": 55,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 5,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.75,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 1557,
+   "input": [
+    {
+     "a": 14816,
+     "b": 7977,
+     "hw": 115,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 12111,
+     "b": 4194,
+     "hw": 4,
+     "knots": [
+      467,
+      497
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 7207,
+     "b": 55,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 3,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.22,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 1692,
+   "input": [
+    {
+     "a": 15260,
+     "b": 57,
+     "hw": 288,
+     "knots": [
+      163,
+      408
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 6928,
+     "b": 10406,
+     "hw": 28,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 9941,
+     "b": 60,
+     "hw": 38,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 1718,
+   "input": [
+    {
+     "a": 11459,
+     "b": 8713,
+     "hw": 94,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 13006,
+     "b": 3252,
+     "hw": 29,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 9583,
+     "b": 2,
+     "hw": 359,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 36.85,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 1830,
+   "input": [
+    {
+     "a": 12483,
+     "b": 7972,
+     "hw": 22,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 8083,
+     "b": 23,
+     "hw": 30,
+     "knots": [
+      31,
+      588
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 3,
+   "read": 1,
+   "commit": 1,
+   "cm": 31.72,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 1906,
+   "input": [
+    {
+     "a": 6178,
+     "b": 28,
+     "hw": 567,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 6577,
+     "b": 35,
+     "hw": 532,
+     "knots": [
+      32,
+      447
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 12762,
+     "b": 3859,
+     "hw": 169,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 27.27,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 2002,
+   "input": [
+    {
+     "a": 1798,
+     "b": 8027,
+     "hw": 27,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 12268,
+     "b": 18,
+     "hw": 296,
+     "knots": [
+      561,
+      126
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 27.27,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 2002,
+   "input": [
+    {
+     "a": 1798,
+     "b": 8027,
+     "hw": 27,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 12268,
+     "b": 18,
+     "hw": 296,
+     "knots": [
+      561,
+      126
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.39,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 2057,
+   "input": [
+    {
+     "a": 14946,
+     "b": 7978,
+     "hw": 141,
+     "knots": [
+      31,
+      517
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 9673,
+     "b": 310,
+     "hw": 475,
+     "knots": [
+      504,
+      345
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.81,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 2136,
+   "input": [
+    {
+     "a": 11,
+     "b": 9369,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 13837,
+     "b": 9,
+     "hw": 22,
+     "knots": [
+      164,
+      567
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 33.28,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 2178,
+   "input": [
+    {
+     "a": 6642,
+     "b": 3,
+     "hw": 33,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 15994,
+     "b": 59,
+     "hw": 361,
+     "knots": [
+      298,
+      528
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 33.02,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 2220,
+   "input": [
+    {
+     "a": 14786,
+     "b": 7990,
+     "hw": 33,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.77,
+   "pieces": 6,
+   "thick": 1,
+   "wide": 0,
+   "index": 2261,
+   "input": [
+    {
+     "a": 3611,
+     "b": 48,
+     "hw": 382,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 8326,
+     "b": 7967,
+     "hw": 11,
+     "knots": [
+      190,
+      194
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 6739,
+     "b": 48,
+     "hw": 174,
+     "knots": [
+      180,
+      31
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 97.94,
+   "pieces": 4,
+   "thick": 1,
+   "wide": 0,
+   "index": 2290,
+   "input": [
+    {
+     "a": 12461,
+     "b": 39,
+     "hw": 106,
+     "knots": [
+      170,
+      52
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 4366,
+     "b": 224,
+     "hw": 150,
+     "knots": [
+      87,
+      126
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 11535,
+     "b": 8016,
+     "hw": 2,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.99,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 2425,
+   "input": [
+    {
+     "a": 12089,
+     "b": 36,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 14425,
+     "b": 40,
+     "hw": 344,
+     "knots": [
+      131,
+      235
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 36.09,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 2481,
+   "input": [
+    {
+     "a": 8327,
+     "b": 58,
+     "hw": 36,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 36.03,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 2527,
+   "input": [
+    {
+     "a": 97,
+     "b": 8019,
+     "hw": 8,
+     "knots": [
+      36,
+      23
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 33.28,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 2541,
+   "input": [
+    {
+     "a": 11760,
+     "b": 2747,
+     "hw": 33,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 1681,
+     "b": 23,
+     "hw": 561,
+     "knots": [
+      102,
+      359
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 5359,
+     "b": 8003,
+     "hw": 12,
+     "knots": [
+      246,
+      14
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 33.65,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 2541,
+   "input": [
+    {
+     "a": 11760,
+     "b": 2747,
+     "hw": 33,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 1681,
+     "b": 23,
+     "hw": 561,
+     "knots": [
+      102,
+      359
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 5359,
+     "b": 8003,
+     "hw": 12,
+     "knots": [
+      246,
+      14
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 3,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.99,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 2701,
+   "input": [
+    {
+     "a": 5675,
+     "b": 8028,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 15198,
+     "b": 8032,
+     "hw": 1,
+     "knots": [
+      444,
+      5
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 12341,
+     "b": 2326,
+     "hw": 275,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.57,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 2732,
+   "input": [
+    {
+     "a": 5880,
+     "b": 2897,
+     "hw": 324,
+     "knots": [
+      5,
+      401
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 1380,
+     "b": 36,
+     "hw": 17,
+     "knots": [
+      595,
+      392
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 14932,
+     "b": 7997,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 4,
+   "read": 1,
+   "commit": 1,
+   "cm": 32.44,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 2903,
+   "input": [
+    {
+     "a": 8317,
+     "b": 60,
+     "hw": 21,
+     "knots": [
+      33,
+      209
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 10625,
+     "b": 1,
+     "hw": 6,
+     "knots": [
+      169,
+      199
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 5253,
+     "b": 12098,
+     "hw": 327,
+     "knots": [
+      267,
+      145
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 32.19,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 2909,
+   "input": [
+    {
+     "a": 10460,
+     "b": 9506,
+     "hw": 291,
+     "knots": [
+      352,
+      321
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 15072,
+     "b": 8011,
+     "hw": 276,
+     "knots": [
+      134,
+      331
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 15988,
+     "b": 5588,
+     "hw": 9,
+     "knots": [
+      14,
+      358
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 27.8,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 2982,
+   "input": [
+    {
+     "a": 6694,
+     "b": 7961,
+     "hw": 24,
+     "knots": [
+      316,
+      140
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 6700,
+     "b": 9715,
+     "hw": 28,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 15658,
+     "b": 2748,
+     "hw": 20,
+     "knots": [
+      86,
+      600
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.17,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 3036,
+   "input": [
+    {
+     "a": 6100,
+     "b": 11509,
+     "hw": 28,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.65,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 3109,
+   "input": [
+    {
+     "a": 12457,
+     "b": 48,
+     "hw": 594,
+     "knots": [
+      29,
+      506
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 27.73,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 3195,
+   "input": [
+    {
+     "a": 9425,
+     "b": 7990,
+     "hw": 501,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 1589,
+     "b": 8015,
+     "hw": 232,
+     "knots": [
+      28,
+      250
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 32.49,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 3266,
+   "input": [
+    {
+     "a": 4452,
+     "b": 7989,
+     "hw": 382,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 15530,
+     "b": 9040,
+     "hw": 17,
+     "knots": [
+      402,
+      32
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.83,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 3299,
+   "input": [
+    {
+     "a": 14432,
+     "b": 7995,
+     "hw": 440,
+     "knots": [
+      214,
+      190
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 2607,
+     "b": 13862,
+     "hw": 30,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.89,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 3394,
+   "input": [
+    {
+     "a": 7863,
+     "b": 39,
+     "hw": 26,
+     "knots": [
+      10,
+      512
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 1534,
+     "b": 7969,
+     "hw": 8,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": null,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 1,
+   "index": 3395,
+   "input": [
+    {
+     "a": 5672,
+     "b": 7984,
+     "hw": 18,
+     "knots": [
+      119,
+      47
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 15515,
+     "b": 7994,
+     "hw": 17,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 7228,
+     "b": 42,
+     "hw": 383,
+     "knots": [
+      526,
+      373
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 3,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.77,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 3396,
+   "input": [
+    {
+     "a": 5428,
+     "b": 22,
+     "hw": 419,
+     "knots": [
+      29,
+      8
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 3429,
+     "b": 9417,
+     "hw": 31,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 8829,
+     "b": 13589,
+     "hw": 8,
+     "knots": [
+      544,
+      100
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 40.87,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 3468,
+   "input": [
+    {
+     "a": 8999,
+     "b": 7978,
+     "hw": 542,
+     "knots": [
+      316,
+      403
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 7385,
+     "b": 6,
+     "hw": 344,
+     "knots": [
+      38,
+      208
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 30,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 3490,
+   "input": [
+    {
+     "a": 734,
+     "b": 1593,
+     "hw": 8,
+     "knots": [
+      369,
+      525
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 8780,
+     "b": 4764,
+     "hw": 502,
+     "knots": [
+      57,
+      468
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 13381,
+     "b": 22,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 33.14,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 3528,
+   "input": [
+    {
+     "a": 1298,
+     "b": 3197,
+     "hw": 221,
+     "knots": [
+      526,
+      402
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 15872,
+     "b": 8019,
+     "hw": 486,
+     "knots": [
+      33,
+      414
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.4,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 3544,
+   "input": [
+    {
+     "a": 7297,
+     "b": 21,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 33.71,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 3637,
+   "input": [
+    {
+     "a": 3,
+     "b": 8003,
+     "hw": 174,
+     "knots": [
+      465,
+      9
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 3174,
+     "b": 8011,
+     "hw": 17,
+     "knots": [
+      325,
+      13
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 12643,
+     "b": 14892,
+     "hw": 132,
+     "knots": [
+      399,
+      62
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.38,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 3811,
+   "input": [
+    {
+     "a": 2240,
+     "b": 8019,
+     "hw": 162,
+     "knots": [
+      92,
+      336
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 739,
+     "b": 27,
+     "hw": 76,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 15801,
+     "b": 7983,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.17,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 3837,
+   "input": [
+    {
+     "a": 164,
+     "b": 7963,
+     "hw": 29,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 3211,
+     "b": 4585,
+     "hw": 12,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 32.19,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 3840,
+   "input": [
+    {
+     "a": 7391,
+     "b": 7996,
+     "hw": 2,
+     "knots": [
+      275,
+      110
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 15290,
+     "b": 8028,
+     "hw": 256,
+     "knots": [
+      431,
+      33
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 6025,
+     "b": 8674,
+     "hw": 138,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 43.9,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 3846,
+   "input": [
+    {
+     "a": 9158,
+     "b": 59,
+     "hw": 8,
+     "knots": [
+      23,
+      317
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.99,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 3916,
+   "input": [
+    {
+     "a": 12947,
+     "b": 43,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.53,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 4002,
+   "input": [
+    {
+     "a": 6273,
+     "b": 22,
+     "hw": 395,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 15924,
+     "b": 24,
+     "hw": 59,
+     "knots": [
+      229,
+      82
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 6929,
+     "b": 57,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.15,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 4101,
+   "input": [
+    {
+     "a": 9284,
+     "b": 21,
+     "hw": 301,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 6407,
+     "b": 7394,
+     "hw": 28,
+     "knots": [
+      194,
+      483
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 14464,
+     "b": 7989,
+     "hw": 29,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.23,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 4111,
+   "input": [
+    {
+     "a": 13433,
+     "b": 9939,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.07,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 4242,
+   "input": [
+    {
+     "a": 7951,
+     "b": 8005,
+     "hw": 126,
+     "knots": [
+      559,
+      58
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 10453,
+     "b": 8014,
+     "hw": 27,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 15402,
+     "b": 8003,
+     "hw": 29,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.01,
+   "pieces": 4,
+   "thick": 1,
+   "wide": 0,
+   "index": 4320,
+   "input": [
+    {
+     "a": 6630,
+     "b": 2542,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 10072,
+     "b": 14901,
+     "hw": 29,
+     "knots": [
+      66,
+      280
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 31.84,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 4399,
+   "input": [
+    {
+     "a": 6083,
+     "b": 1486,
+     "hw": 1,
+     "knots": [
+      50,
+      42
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.04,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 4429,
+   "input": [
+    {
+     "a": 15008,
+     "b": 58,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.94,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 4434,
+   "input": [
+    {
+     "a": 15994,
+     "b": 8131,
+     "hw": 119,
+     "knots": [
+      356,
+      247
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 6094,
+     "b": 8034,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 6995,
+     "b": 4,
+     "hw": 81,
+     "knots": [
+      443,
+      351
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 31.07,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 4468,
+   "input": [
+    {
+     "a": 5897,
+     "b": 35,
+     "hw": 9,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 1100,
+     "b": 7982,
+     "hw": 291,
+     "knots": [
+      150,
+      522
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 621,
+     "b": 8023,
+     "hw": 31,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 4,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.87,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 4468,
+   "input": [
+    {
+     "a": 5897,
+     "b": 35,
+     "hw": 9,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 1100,
+     "b": 7982,
+     "hw": 291,
+     "knots": [
+      150,
+      522
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 621,
+     "b": 8023,
+     "hw": 31,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 5,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.92,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 4468,
+   "input": [
+    {
+     "a": 5897,
+     "b": 35,
+     "hw": 9,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 1100,
+     "b": 7982,
+     "hw": 291,
+     "knots": [
+      150,
+      522
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 621,
+     "b": 8023,
+     "hw": 31,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 3,
+   "read": 1,
+   "commit": 1,
+   "cm": 37.92,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 4510,
+   "input": [
+    {
+     "a": 15737,
+     "b": 7960,
+     "hw": 591,
+     "knots": [
+      353,
+      524
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 7043,
+     "b": 29,
+     "hw": 38,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 1030,
+     "b": 8030,
+     "hw": 3,
+     "knots": [
+      568,
+      455
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 42.77,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 4546,
+   "input": [
+    {
+     "a": 15721,
+     "b": 57,
+     "hw": 483,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 14793,
+     "b": 8039,
+     "hw": 28,
+     "knots": [
+      513,
+      43
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 30,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 4560,
+   "input": [
+    {
+     "a": 10634,
+     "b": 4554,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.04,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 4567,
+   "input": [
+    {
+     "a": 8627,
+     "b": 15623,
+     "hw": 9,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 12,
+     "b": 10661,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.07,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 4567,
+   "input": [
+    {
+     "a": 8627,
+     "b": 15623,
+     "hw": 9,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 12,
+     "b": 10661,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 37.44,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 4603,
+   "input": [
+    {
+     "a": 15769,
+     "b": 5100,
+     "hw": 25,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 8448,
+     "b": 56,
+     "hw": 28,
+     "knots": [
+      373,
+      39
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 3481,
+     "b": 46,
+     "hw": 250,
+     "knots": [
+      27,
+      407
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 3,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.98,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 4721,
+   "input": [
+    {
+     "a": 2638,
+     "b": 14109,
+     "hw": 261,
+     "knots": [
+      393,
+      446
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 7917,
+     "b": 51,
+     "hw": 7,
+     "knots": [
+      29,
+      14
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 8378,
+     "b": 42,
+     "hw": 4,
+     "knots": [
+      171,
+      250
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 36.16,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 4765,
+   "input": [
+    {
+     "a": 13415,
+     "b": 3229,
+     "hw": 47,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 5911,
+     "b": 7996,
+     "hw": 19,
+     "knots": [
+      362,
+      259
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 31.03,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 4794,
+   "input": [
+    {
+     "a": 8337,
+     "b": 7991,
+     "hw": 68,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 642,
+     "b": 7987,
+     "hw": 15,
+     "knots": [
+      31,
+      593
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.05,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 4936,
+   "input": [
+    {
+     "a": 6878,
+     "b": 53,
+     "hw": 25,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 9498,
+     "b": 13861,
+     "hw": 16,
+     "knots": [
+      219,
+      54
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 9268,
+     "b": 697,
+     "hw": 29,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 4,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.51,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 4936,
+   "input": [
+    {
+     "a": 6878,
+     "b": 53,
+     "hw": 25,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 9498,
+     "b": 13861,
+     "hw": 16,
+     "knots": [
+      219,
+      54
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 9268,
+     "b": 697,
+     "hw": 29,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 27.76,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 4990,
+   "input": [
+    {
+     "a": 12051,
+     "b": 4755,
+     "hw": 28,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 9195,
+     "b": 42,
+     "hw": 269,
+     "knots": [
+      158,
+      154
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 27.2,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 5015,
+   "input": [
+    {
+     "a": 3242,
+     "b": 11154,
+     "hw": 1,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 5220,
+     "b": 41,
+     "hw": 27,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 41.1,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 5024,
+   "input": [
+    {
+     "a": 10059,
+     "b": 5771,
+     "hw": 9,
+     "knots": [
+      37,
+      180
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 39.37,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 5038,
+   "input": [
+    {
+     "a": 7603,
+     "b": 5090,
+     "hw": 11,
+     "knots": [
+      455,
+      287
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 14147,
+     "b": 52,
+     "hw": 538,
+     "knots": [
+      308,
+      52
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 1980,
+     "b": 12052,
+     "hw": 21,
+     "knots": [
+      240,
+      19
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.73,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 5057,
+   "input": [
+    {
+     "a": 463,
+     "b": 7,
+     "hw": 5,
+     "knots": [
+      272,
+      101
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 14089,
+     "b": 2071,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 32.64,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 5154,
+   "input": [
+    {
+     "a": 7279,
+     "b": 30,
+     "hw": 33,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 14564,
+     "b": 6668,
+     "hw": 180,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 3402,
+     "b": 57,
+     "hw": 234,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 32.65,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 5154,
+   "input": [
+    {
+     "a": 7279,
+     "b": 30,
+     "hw": 33,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 14564,
+     "b": 6668,
+     "hw": 180,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 3402,
+     "b": 57,
+     "hw": 234,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 27.78,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 5170,
+   "input": [
+    {
+     "a": 6219,
+     "b": 15,
+     "hw": 28,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 27.8,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 5198,
+   "input": [
+    {
+     "a": 14895,
+     "b": 8130,
+     "hw": 28,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 39.92,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 5246,
+   "input": [
+    {
+     "a": 6979,
+     "b": 32,
+     "hw": 31,
+     "knots": [
+      227,
+      40
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 29,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 5287,
+   "input": [
+    {
+     "a": 1890,
+     "b": 14172,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.97,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 5339,
+   "input": [
+    {
+     "a": 8588,
+     "b": 491,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.97,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 5339,
+   "input": [
+    {
+     "a": 8588,
+     "b": 491,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 85.6,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 5397,
+   "input": [
+    {
+     "a": 12396,
+     "b": 3598,
+     "hw": 87,
+     "knots": [
+      222,
+      261
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 13505,
+     "b": 11793,
+     "hw": 224,
+     "knots": [
+      552,
+      112
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 11598,
+     "b": 7993,
+     "hw": 18,
+     "knots": [
+      75,
+      344
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 3,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.94,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 5403,
+   "input": [
+    {
+     "a": 15064,
+     "b": 39,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 11225,
+     "b": 4677,
+     "hw": 6,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 7792,
+     "b": 49,
+     "hw": 28,
+     "knots": [
+      555,
+      296
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 42.65,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 5511,
+   "input": [
+    {
+     "a": 1006,
+     "b": 5393,
+     "hw": 12,
+     "knots": [
+      43,
+      352
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 9782,
+     "b": 14,
+     "hw": 23,
+     "knots": [
+      355,
+      330
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.05,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 5571,
+   "input": [
+    {
+     "a": 7817,
+     "b": 13898,
+     "hw": 149,
+     "knots": [
+      411,
+      29
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 56,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 5592,
+   "input": [
+    {
+     "a": 8335,
+     "b": 14113,
+     "hw": 518,
+     "knots": [
+      347,
+      30
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 11694,
+     "b": 8011,
+     "hw": 4,
+     "knots": [
+      241,
+      88
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.46,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 5666,
+   "input": [
+    {
+     "a": 3811,
+     "b": 9477,
+     "hw": 28,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 14552,
+     "b": 8007,
+     "hw": 2,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 1163,
+     "b": 10419,
+     "hw": 255,
+     "knots": [
+      14,
+      595
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 5,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.45,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 5666,
+   "input": [
+    {
+     "a": 3811,
+     "b": 9477,
+     "hw": 28,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 14552,
+     "b": 8007,
+     "hw": 2,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 1163,
+     "b": 10419,
+     "hw": 255,
+     "knots": [
+      14,
+      595
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 36.6,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 5831,
+   "input": [
+    {
+     "a": 7,
+     "b": 7978,
+     "hw": 29,
+     "knots": [
+      225,
+      7
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 4032,
+     "b": 8022,
+     "hw": 302,
+     "knots": [
+      279,
+      85
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.02,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 5853,
+   "input": [
+    {
+     "a": 1350,
+     "b": 14047,
+     "hw": 28,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 13971,
+     "b": 15515,
+     "hw": 13,
+     "knots": [
+      470,
+      392
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.61,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 5898,
+   "input": [
+    {
+     "a": 7105,
+     "b": 49,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 31.64,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 5933,
+   "input": [
+    {
+     "a": 15384,
+     "b": 7991,
+     "hw": 447,
+     "knots": [
+      32,
+      539
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 1189,
+     "b": 4,
+     "hw": 303,
+     "knots": [
+      212,
+      390
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 8459,
+     "b": 14729,
+     "hw": 17,
+     "knots": [
+      422,
+      260
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 35.37,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6031,
+   "input": [
+    {
+     "a": 7137,
+     "b": 43,
+     "hw": 347,
+     "knots": [
+      36,
+      582
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 15992,
+     "b": 20,
+     "hw": 38,
+     "knots": [
+      598,
+      495
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 31.13,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 6052,
+   "input": [
+    {
+     "a": 1767,
+     "b": 8036,
+     "hw": 124,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 2188,
+     "b": 7988,
+     "hw": 10,
+     "knots": [
+      182,
+      21
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 13790,
+     "b": 8029,
+     "hw": 31,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 27.2,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 6071,
+   "input": [
+    {
+     "a": 5601,
+     "b": 8703,
+     "hw": 27,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 6179,
+     "b": 56,
+     "hw": 22,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 32.02,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6071,
+   "input": [
+    {
+     "a": 5601,
+     "b": 8703,
+     "hw": 27,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 6179,
+     "b": 56,
+     "hw": 22,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 31.32,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6071,
+   "input": [
+    {
+     "a": 5601,
+     "b": 8703,
+     "hw": 27,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 6179,
+     "b": 56,
+     "hw": 22,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.52,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 6091,
+   "input": [
+    {
+     "a": 4695,
+     "b": 8030,
+     "hw": 522,
+     "knots": [
+      29,
+      580
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 432,
+     "b": 10631,
+     "hw": 8,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.98,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6124,
+   "input": [
+    {
+     "a": 10810,
+     "b": 22,
+     "hw": 22,
+     "knots": [
+      98,
+      445
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 13019,
+     "b": 6409,
+     "hw": 11,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 6586,
+     "b": 13838,
+     "hw": 30,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 5,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.49,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6124,
+   "input": [
+    {
+     "a": 10810,
+     "b": 22,
+     "hw": 22,
+     "knots": [
+      98,
+      445
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 13019,
+     "b": 6409,
+     "hw": 11,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 6586,
+     "b": 13838,
+     "hw": 30,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.88,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6139,
+   "input": [
+    {
+     "a": 5254,
+     "b": 14,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 312,
+     "b": 7962,
+     "hw": 8,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 122,
+     "b": 15960,
+     "hw": 13,
+     "knots": [
+      385,
+      92
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.18,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6139,
+   "input": [
+    {
+     "a": 5254,
+     "b": 14,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 312,
+     "b": 7962,
+     "hw": 8,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 122,
+     "b": 15960,
+     "hw": 13,
+     "knots": [
+      385,
+      92
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.65,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6180,
+   "input": [
+    {
+     "a": 5243,
+     "b": 53,
+     "hw": 415,
+     "knots": [
+      103,
+      7
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 2348,
+     "b": 7994,
+     "hw": 306,
+     "knots": [
+      328,
+      173
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 8288,
+     "b": 15972,
+     "hw": 543,
+     "knots": [
+      230,
+      257
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.79,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6225,
+   "input": [
+    {
+     "a": 14275,
+     "b": 8028,
+     "hw": 30,
+     "knots": [
+      545,
+      30
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 10928,
+     "b": 46,
+     "hw": 344,
+     "knots": [
+      27,
+      241
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 5794,
+     "b": 3814,
+     "hw": 16,
+     "knots": [
+      150,
+      526
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 3,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.95,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6352,
+   "input": [
+    {
+     "a": 6200,
+     "b": 10233,
+     "hw": 21,
+     "knots": [
+      31,
+      86
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 936,
+     "b": 13883,
+     "hw": 133,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 2888,
+     "b": 8016,
+     "hw": 4,
+     "knots": [
+      384,
+      208
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.29,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6372,
+   "input": [
+    {
+     "a": 13219,
+     "b": 1603,
+     "hw": 111,
+     "knots": [
+      12,
+      403
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 9372,
+     "b": 8021,
+     "hw": 513,
+     "knots": [
+      580,
+      31
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.96,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6374,
+   "input": [
+    {
+     "a": 6270,
+     "b": 36,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 232,
+     "b": 8023,
+     "hw": 25,
+     "knots": [
+      304,
+      574
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.76,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6386,
+   "input": [
+    {
+     "a": 7823,
+     "b": 6,
+     "hw": 4,
+     "knots": [
+      518,
+      262
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 14500,
+     "b": 8032,
+     "hw": 7,
+     "knots": [
+      59,
+      410
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 6871,
+     "b": 4568,
+     "hw": 394,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 37.01,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 6487,
+   "input": [
+    {
+     "a": 7007,
+     "b": 7993,
+     "hw": 17,
+     "knots": [
+      5,
+      360
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 15219,
+     "b": 8038,
+     "hw": 37,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 12536,
+     "b": 0,
+     "hw": 3,
+     "knots": [
+      400,
+      600
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.46,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6495,
+   "input": [
+    {
+     "a": 15990,
+     "b": 7997,
+     "hw": 38,
+     "knots": [
+      28,
+      243
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 13781,
+     "b": 7961,
+     "hw": 30,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 12,
+     "b": 5,
+     "hw": 23,
+     "knots": [
+      489,
+      561
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 33,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 6527,
+   "input": [
+    {
+     "a": 14773,
+     "b": 37,
+     "hw": 202,
+     "knots": [
+      574,
+      479
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 11285,
+     "b": 4899,
+     "hw": 18,
+     "knots": [
+      453,
+      33
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 14274,
+     "b": 8432,
+     "hw": 5,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": null,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6544,
+   "input": [
+    {
+     "a": 7493,
+     "b": 1195,
+     "hw": 296,
+     "knots": [
+      409,
+      521
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 1732,
+     "b": 8019,
+     "hw": 13,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 12021,
+     "b": 28,
+     "hw": 19,
+     "knots": [
+      449,
+      69
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 34.87,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6552,
+   "input": [
+    {
+     "a": 5861,
+     "b": 2,
+     "hw": 25,
+     "knots": [
+      594,
+      13
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 32.97,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6572,
+   "input": [
+    {
+     "a": 11921,
+     "b": 55,
+     "hw": 30,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 5436,
+     "b": 8030,
+     "hw": 527,
+     "knots": [
+      33,
+      71
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 1712,
+     "b": 36,
+     "hw": 22,
+     "knots": [
+      376,
+      484
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 415.23,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6626,
+   "input": [
+    {
+     "a": 5280,
+     "b": 8032,
+     "hw": 3,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 9460,
+     "b": 7987,
+     "hw": 230,
+     "knots": [
+      592,
+      414
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.83,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6635,
+   "input": [
+    {
+     "a": 9217,
+     "b": 8032,
+     "hw": 373,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 574,
+     "b": 8033,
+     "hw": 30,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 36.57,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 6640,
+   "input": [
+    {
+     "a": 14782,
+     "b": 8027,
+     "hw": 92,
+     "knots": [
+      48,
+      37
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 42.72,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6663,
+   "input": [
+    {
+     "a": 760,
+     "b": 60,
+     "hw": 16,
+     "knots": [
+      529,
+      346
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 15725,
+     "b": 8033,
+     "hw": 3,
+     "knots": [
+      38,
+      215
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 13162,
+     "b": 14977,
+     "hw": 160,
+     "knots": [
+      583,
+      105
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 38.01,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6697,
+   "input": [
+    {
+     "a": 14564,
+     "b": 12399,
+     "hw": 5,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 6478,
+     "b": 8038,
+     "hw": 23,
+     "knots": [
+      368,
+      227
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 14861,
+     "b": 7961,
+     "hw": 38,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 37.32,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6723,
+   "input": [
+    {
+     "a": 3078,
+     "b": 7974,
+     "hw": 27,
+     "knots": [
+      14,
+      111
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 10600,
+     "b": 2780,
+     "hw": 26,
+     "knots": [
+      29,
+      394
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 32.46,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6727,
+   "input": [
+    {
+     "a": 6753,
+     "b": 22,
+     "hw": 489,
+     "knots": [
+      509,
+      14
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 33.02,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 6732,
+   "input": [
+    {
+     "a": 9977,
+     "b": 7967,
+     "hw": 17,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 8915,
+     "b": 31,
+     "hw": 19,
+     "knots": [
+      344,
+      410
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 3,
+   "read": 1,
+   "commit": 1,
+   "cm": 32.01,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6760,
+   "input": [
+    {
+     "a": 13469,
+     "b": 58,
+     "hw": 32,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 9957,
+     "b": 14979,
+     "hw": 6,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 32.98,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6874,
+   "input": [
+    {
+     "a": 977,
+     "b": 31,
+     "hw": 25,
+     "knots": [
+      315,
+      190
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 13946,
+     "b": 16,
+     "hw": 19,
+     "knots": [
+      33,
+      68
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 13240,
+     "b": 39,
+     "hw": 17,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 31.99,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 6917,
+   "input": [
+    {
+     "a": 11065,
+     "b": 8007,
+     "hw": 183,
+     "knots": [
+      551,
+      189
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 3981,
+     "b": 12514,
+     "hw": 498,
+     "knots": [
+      229,
+      486
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 6676,
+     "b": 8015,
+     "hw": 32,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 36.68,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 6922,
+   "input": [
+    {
+     "a": 736,
+     "b": 15345,
+     "hw": 485,
+     "knots": [
+      22,
+      85
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 10660,
+     "b": 8008,
+     "hw": 19,
+     "knots": [
+      501,
+      358
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 5,
+   "read": 1,
+   "commit": 1,
+   "cm": 32.57,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 7015,
+   "input": [
+    {
+     "a": 5462,
+     "b": 26,
+     "hw": 1,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 15503,
+     "b": 7986,
+     "hw": 69,
+     "knots": [
+      78,
+      342
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 12448,
+     "b": 3150,
+     "hw": 464,
+     "knots": [
+      126,
+      49
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 39.75,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 7255,
+   "input": [
+    {
+     "a": 434,
+     "b": 3,
+     "hw": 425,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 5929,
+     "b": 19,
+     "hw": 13,
+     "knots": [
+      389,
+      398
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 15171,
+     "b": 7968,
+     "hw": 486,
+     "knots": [
+      122,
+      40
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.01,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 7456,
+   "input": [
+    {
+     "a": 7719,
+     "b": 8034,
+     "hw": 28,
+     "knots": [
+      588,
+      586
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 8144,
+     "b": 4395,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 7244,
+     "b": 7962,
+     "hw": 14,
+     "knots": [
+      285,
+      442
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.84,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 7492,
+   "input": [
+    {
+     "a": 7949,
+     "b": 8037,
+     "hw": 141,
+     "knots": [
+      127,
+      213
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 6505,
+     "b": 56,
+     "hw": 29,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 30,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 7528,
+   "input": [
+    {
+     "a": 4655,
+     "b": 12,
+     "hw": 18,
+     "knots": [
+      111,
+      345
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 4402,
+     "b": 10607,
+     "hw": 30,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 30,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 7528,
+   "input": [
+    {
+     "a": 4655,
+     "b": 12,
+     "hw": 18,
+     "knots": [
+      111,
+      345
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 4402,
+     "b": 10607,
+     "hw": 30,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 150.71,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 7616,
+   "input": [
+    {
+     "a": 731,
+     "b": 8001,
+     "hw": 266,
+     "knots": [
+      214,
+      427
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 10936,
+     "b": 8,
+     "hw": 202,
+     "knots": [
+      148,
+      491
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 5259,
+     "b": 7964,
+     "hw": 27,
+     "knots": [
+      141,
+      96
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 40.09,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 7650,
+   "input": [
+    {
+     "a": 8259,
+     "b": 14496,
+     "hw": 317,
+     "knots": [
+      26,
+      88
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 7317,
+     "b": 57,
+     "hw": 2,
+     "knots": [
+      35,
+      222
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 41.16,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 7672,
+   "input": [
+    {
+     "a": 7384,
+     "b": 20,
+     "hw": 25,
+     "knots": [
+      19,
+      586
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.9,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 7682,
+   "input": [
+    {
+     "a": 1470,
+     "b": 11350,
+     "hw": 23,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 11378,
+     "b": 4,
+     "hw": 3,
+     "knots": [
+      420,
+      261
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 12230,
+     "b": 6,
+     "hw": 323,
+     "knots": [
+      30,
+      212
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.24,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 7698,
+   "input": [
+    {
+     "a": 5669,
+     "b": 60,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 7119,
+     "b": 163,
+     "hw": 46,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 13620,
+     "b": 42,
+     "hw": 26,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 1165.65,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 1,
+   "index": 7793,
+   "input": [
+    {
+     "a": 11068,
+     "b": 47,
+     "hw": 461,
+     "knots": [
+      401,
+      205
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 13668,
+     "b": 31,
+     "hw": 16,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 12118,
+     "b": 8011,
+     "hw": 429,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.04,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 7846,
+   "input": [
+    {
+     "a": 12934,
+     "b": 2201,
+     "hw": 182,
+     "knots": [
+      111,
+      595
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 5284,
+     "b": 14,
+     "hw": 8,
+     "knots": [
+      592,
+      9
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 27.59,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 7864,
+   "input": [
+    {
+     "a": 15766,
+     "b": 8036,
+     "hw": 27,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 1198,
+     "b": 1166,
+     "hw": 4,
+     "knots": [
+      263,
+      441
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 31.14,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 7875,
+   "input": [
+    {
+     "a": 10390,
+     "b": 13469,
+     "hw": 31,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 7254,
+     "b": 7965,
+     "hw": 222,
+     "knots": [
+      174,
+      592
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 12612,
+     "b": 11046,
+     "hw": 231,
+     "knots": [
+      412,
+      333
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 34.73,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 7881,
+   "input": [
+    {
+     "a": 2797,
+     "b": 11865,
+     "hw": 13,
+     "knots": [
+      32,
+      381
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 3806,
+     "b": 7962,
+     "hw": 8,
+     "knots": [
+      5,
+      342
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 32.27,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 7889,
+   "input": [
+    {
+     "a": 6489,
+     "b": 7981,
+     "hw": 307,
+     "knots": [
+      196,
+      519
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 3945,
+     "b": 11,
+     "hw": 432,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 5052,
+     "b": 8038,
+     "hw": 96,
+     "knots": [
+      33,
+      591
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.01,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 7900,
+   "input": [
+    {
+     "a": 10386,
+     "b": 6393,
+     "hw": 28,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 27.59,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 8004,
+   "input": [
+    {
+     "a": 10823,
+     "b": 13127,
+     "hw": 27,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 15787,
+     "b": 7983,
+     "hw": 11,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.43,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 8046,
+   "input": [
+    {
+     "a": 13134,
+     "b": 3506,
+     "hw": 28,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 1939,
+     "b": 259,
+     "hw": 83,
+     "knots": [
+      226,
+      107
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.84,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 8125,
+   "input": [
+    {
+     "a": 11413,
+     "b": 2009,
+     "hw": 10,
+     "knots": [
+      29,
+      81
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.48,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 8160,
+   "input": [
+    {
+     "a": 6947,
+     "b": 1455,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 34.93,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 8195,
+   "input": [
+    {
+     "a": 10441,
+     "b": 6937,
+     "hw": 16,
+     "knots": [
+      23,
+      27
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 13724,
+     "b": 9345,
+     "hw": 34,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 3,
+   "read": 1,
+   "commit": 1,
+   "cm": 35.85,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 8195,
+   "input": [
+    {
+     "a": 10441,
+     "b": 6937,
+     "hw": 16,
+     "knots": [
+      23,
+      27
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 13724,
+     "b": 9345,
+     "hw": 34,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.56,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 8249,
+   "input": [
+    {
+     "a": 4703,
+     "b": 30,
+     "hw": 98,
+     "knots": [
+      487,
+      67
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 4129,
+     "b": 14383,
+     "hw": 332,
+     "knots": [
+      160,
+      29
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 14225,
+     "b": 60,
+     "hw": 5,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 5,
+   "read": 1,
+   "commit": 1,
+   "cm": 32.81,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 8271,
+   "input": [
+    {
+     "a": 4569,
+     "b": 8037,
+     "hw": 520,
+     "knots": [
+      33,
+      323
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 7594,
+     "b": 36,
+     "hw": 15,
+     "knots": [
+      295,
+      262
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 552,
+     "b": 15938,
+     "hw": 17,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 31.87,
+   "pieces": 2,
+   "thick": 2,
+   "wide": 0,
+   "index": 8301,
+   "input": [
+    {
+     "a": 6262,
+     "b": 9474,
+     "hw": 329,
+     "knots": [
+      29,
+      50
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 4635,
+     "b": 13549,
+     "hw": 564,
+     "knots": [
+      58,
+      472
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 36.84,
+   "pieces": 4,
+   "thick": 1,
+   "wide": 0,
+   "index": 8302,
+   "input": [
+    {
+     "a": 6026,
+     "b": 3151,
+     "hw": 292,
+     "knots": [
+      515,
+      411
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 12248,
+     "b": 27,
+     "hw": 511,
+     "knots": [
+      23,
+      243
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 3746,
+     "b": 4488,
+     "hw": 24,
+     "knots": [
+      29,
+      121
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 33.01,
+   "pieces": 4,
+   "thick": 1,
+   "wide": 0,
+   "index": 8401,
+   "input": [
+    {
+     "a": 813,
+     "b": 14853,
+     "hw": 33,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 12841,
+     "b": 7982,
+     "hw": 513,
+     "knots": [
+      550,
+      527
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.78,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 8403,
+   "input": [
+    {
+     "a": 14958,
+     "b": 9415,
+     "hw": 308,
+     "knots": [
+      29,
+      513
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 35.79,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 8404,
+   "input": [
+    {
+     "a": 1714,
+     "b": 15558,
+     "hw": 29,
+     "knots": [
+      51,
+      122
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 8,
+     "b": 43,
+     "hw": 5,
+     "knots": [
+      271,
+      544
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 8886,
+     "b": 7978,
+     "hw": 3,
+     "knots": [
+      401,
+      459
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 33.84,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 8405,
+   "input": [
+    {
+     "a": 5963,
+     "b": 25,
+     "hw": 504,
+     "knots": [
+      87,
+      20
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 35.51,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 8434,
+   "input": [
+    {
+     "a": 4292,
+     "b": 2869,
+     "hw": 25,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 13738,
+     "b": 3389,
+     "hw": 29,
+     "knots": [
+      420,
+      233
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 9555,
+     "b": 8032,
+     "hw": 29,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 27.66,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 8617,
+   "input": [
+    {
+     "a": 4163,
+     "b": 7980,
+     "hw": 18,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 14050,
+     "b": 1657,
+     "hw": 28,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.41,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 8642,
+   "input": [
+    {
+     "a": 12803,
+     "b": 10879,
+     "hw": 30,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 6516,
+     "b": 7963,
+     "hw": 21,
+     "knots": [
+      596,
+      308
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 66,
+     "b": 8015,
+     "hw": 115,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.3,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 8658,
+   "input": [
+    {
+     "a": 3023,
+     "b": 14137,
+     "hw": 28,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 6216,
+     "b": 7984,
+     "hw": 6,
+     "knots": [
+      34,
+      561
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 13162,
+     "b": 1,
+     "hw": 352,
+     "knots": [
+      546,
+      297
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 31.39,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 8676,
+   "input": [
+    {
+     "a": 2488,
+     "b": 14385,
+     "hw": 28,
+     "knots": [
+      12,
+      515
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 6302,
+     "b": 8021,
+     "hw": 460,
+     "knots": [
+      464,
+      330
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 37.01,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 8713,
+   "input": [
+    {
+     "a": 10238,
+     "b": 47,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 7901,
+     "b": 47,
+     "hw": 5,
+     "knots": [
+      98,
+      35
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 12798,
+     "b": 15,
+     "hw": 138,
+     "knots": [
+      465,
+      483
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 29,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 8718,
+   "input": [
+    {
+     "a": 1,
+     "b": 1665,
+     "hw": 13,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 6714,
+     "b": 7,
+     "hw": 3,
+     "knots": [
+      557,
+      573
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 12532,
+     "b": 1,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 33.05,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 8732,
+   "input": [
+    {
+     "a": 13881,
+     "b": 1882,
+     "hw": 24,
+     "knots": [
+      335,
+      33
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.22,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 8758,
+   "input": [
+    {
+     "a": 5648,
+     "b": 17,
+     "hw": 29,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.38,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 8784,
+   "input": [
+    {
+     "a": 8538,
+     "b": 14837,
+     "hw": 28,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 8665,
+     "b": 37,
+     "hw": 100,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 12356,
+     "b": 7982,
+     "hw": 361,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.96,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 8859,
+   "input": [
+    {
+     "a": 7910,
+     "b": 58,
+     "hw": 336,
+     "knots": [
+      119,
+      458
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 5980,
+     "b": 60,
+     "hw": 30,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 12514,
+     "b": 12793,
+     "hw": 3,
+     "knots": [
+      497,
+      213
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.71,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 8929,
+   "input": [
+    {
+     "a": 4483,
+     "b": 20,
+     "hw": 8,
+     "knots": [
+      133,
+      13
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.65,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 8951,
+   "input": [
+    {
+     "a": 13226,
+     "b": 3050,
+     "hw": 480,
+     "knots": [
+      289,
+      30
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 11505,
+     "b": 46,
+     "hw": 23,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 60.44,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 8996,
+   "input": [
+    {
+     "a": 1090,
+     "b": 7963,
+     "hw": 4,
+     "knots": [
+      473,
+      136
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 5620,
+     "b": 8017,
+     "hw": 350,
+     "knots": [
+      425,
+      219
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 4134,
+     "b": 53,
+     "hw": 19,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.9,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 9013,
+   "input": [
+    {
+     "a": 13931,
+     "b": 7996,
+     "hw": 241,
+     "knots": [
+      29,
+      377
+     ],
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 4,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.15,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 9056,
+   "input": [
+    {
+     "a": 10948,
+     "b": 13926,
+     "hw": 569,
+     "knots": [
+      394,
+      394
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 13598,
+     "b": 7998,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 10578,
+     "b": 39,
+     "hw": 18,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 34.67,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 9072,
+   "input": [
+    {
+     "a": 14746,
+     "b": 7200,
+     "hw": 14,
+     "knots": [
+      8,
+      232
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 6600,
+     "b": 6,
+     "hw": 35,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 10422,
+     "b": 8020,
+     "hw": 25,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 3,
+   "read": 1,
+   "commit": 1,
+   "cm": 35.24,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 9100,
+   "input": [
+    {
+     "a": 2936,
+     "b": 2994,
+     "hw": 28,
+     "knots": [
+      520,
+      370
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 9299,
+     "b": 45,
+     "hw": 150,
+     "knots": [
+      479,
+      206
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 7855,
+     "b": 15827,
+     "hw": 177,
+     "knots": [
+      35,
+      318
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.65,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 9129,
+   "input": [
+    {
+     "a": 14184,
+     "b": 8008,
+     "hw": 29,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.01,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 9165,
+   "input": [
+    {
+     "a": 5860,
+     "b": 8037,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.85,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 0,
+   "index": 9348,
+   "input": [
+    {
+     "a": 6337,
+     "b": 31,
+     "hw": 16,
+     "knots": [
+      419,
+      30
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 14471,
+     "b": 8039,
+     "hw": 373,
+     "knots": [
+      230,
+      348
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 4737,
+     "b": 7984,
+     "hw": 30,
+     "knots": [
+      45,
+      103
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 40.41,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 9387,
+   "input": [
+    {
+     "a": 8843,
+     "b": 34,
+     "hw": 597,
+     "knots": [
+      22,
+      173
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 71,
+     "b": 1512,
+     "hw": 344,
+     "knots": [
+      499,
+      198
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 2,
+   "read": 1,
+   "commit": 1,
+   "cm": 27.65,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 9423,
+   "input": [
+    {
+     "a": 7731,
+     "b": 38,
+     "hw": 447,
+     "knots": [
+      65,
+      405
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 2609,
+     "b": 15196,
+     "hw": 27,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.15,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 9453,
+   "input": [
+    {
+     "a": 10594,
+     "b": 51,
+     "hw": 251,
+     "knots": [
+      120,
+      438
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 6284,
+     "b": 10,
+     "hw": 29,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 5552,
+     "b": 17,
+     "hw": 4,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.92,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 9475,
+   "input": [
+    {
+     "a": 9447,
+     "b": 8030,
+     "hw": 26,
+     "knots": [
+      33,
+      61
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 2136,
+     "b": 7992,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 30,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 9478,
+   "input": [
+    {
+     "a": 7557,
+     "b": 8030,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.52,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 9512,
+   "input": [
+    {
+     "a": 15804,
+     "b": 6707,
+     "hw": 2,
+     "knots": [
+      407,
+      30
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 1386,
+     "b": 3,
+     "hw": 28,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.46,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 9611,
+   "input": [
+    {
+     "a": 280,
+     "b": 15992,
+     "hw": 533,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 9203,
+     "b": 4299,
+     "hw": 28,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.6,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 9642,
+   "input": [
+    {
+     "a": 13541,
+     "b": 10865,
+     "hw": 29,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 30.02,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 9700,
+   "input": [
+    {
+     "a": 6250,
+     "b": 50,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 8220,
+     "b": 10522,
+     "hw": 30,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 28.31,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 9712,
+   "input": [
+    {
+     "a": 6016,
+     "b": 9,
+     "hw": 157,
+     "knots": [
+      279,
+      222
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 1530,
+     "b": 8011,
+     "hw": 22,
+     "knots": [
+      221,
+      10
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 6653,
+     "b": 8027,
+     "hw": 28,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 34.13,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 9786,
+   "input": [
+    {
+     "a": 13576,
+     "b": 15996,
+     "hw": 4,
+     "knots": [
+      339,
+      185
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 6530,
+     "b": 1,
+     "hw": 34,
+     "knots": null,
+     "ends": "square"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 31.28,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 9799,
+   "input": [
+    {
+     "a": 8298,
+     "b": 51,
+     "hw": 389,
+     "knots": [
+      20,
+      75
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 34.15,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 0,
+   "index": 9844,
+   "input": [
+    {
+     "a": 0,
+     "b": 36,
+     "hw": 164,
+     "knots": [
+      5,
+      13
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 15575,
+     "b": 7967,
+     "hw": 29,
+     "knots": [
+      10,
+      570
+     ],
+     "ends": "round"
+    },
+    {
+     "a": 6,
+     "b": 8038,
+     "hw": 29,
+     "knots": [
+      234,
+      379
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 0,
+   "read": 1,
+   "commit": 1,
+   "cm": 29.71,
+   "pieces": 2,
+   "thick": 1,
+   "wide": 0,
+   "index": 9889,
+   "input": [
+    {
+     "a": 11862,
+     "b": 11,
+     "hw": 20,
+     "knots": [
+      588,
+      144
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 361,
+     "b": 7992,
+     "hw": 30,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  }
+ ],
+ "wide": [
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": null,
+   "pieces": 1,
+   "thick": 1,
+   "wide": 1,
+   "index": 3395,
+   "input": [
+    {
+     "a": 5672,
+     "b": 7984,
+     "hw": 18,
+     "knots": [
+      119,
+      47
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 15515,
+     "b": 7994,
+     "hw": 17,
+     "knots": null,
+     "ends": "square"
+    },
+    {
+     "a": 7228,
+     "b": 42,
+     "hw": 383,
+     "knots": [
+      526,
+      373
+     ],
+     "ends": "round"
+    }
+   ]
+  },
+  {
+   "face": 1,
+   "read": 1,
+   "commit": 1,
+   "cm": 1165.65,
+   "pieces": 3,
+   "thick": 1,
+   "wide": 1,
+   "index": 7793,
+   "input": [
+    {
+     "a": 11068,
+     "b": 47,
+     "hw": 461,
+     "knots": [
+      401,
+      205
+     ],
+     "ends": "square"
+    },
+    {
+     "a": 13668,
+     "b": 31,
+     "hw": 16,
+     "knots": null,
+     "ends": "round"
+    },
+    {
+     "a": 12118,
+     "b": 8011,
+     "hw": 429,
+     "knots": null,
+     "ends": "round"
+    }
+   ]
+  }
+ ],
+ "secondChecked": 0,
+ "operations": 18704,
+ "runs": 18704,
+ "mostRuns": 1,
+ "problems": [],
+ "exactRefused": 0,
+ "closings": {
+  "along": 30,
+  "folded": 17,
+  "pinned": 2
+ },
+ "plantCm": 0
+}

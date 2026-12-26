@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-09-fix-s23/plat
+
+ ❯ |kernel| test/arr/bands/hardening-s23.test.ts (17 tests | 1 failed) 2506ms
+   ❯ LINE 1: routeVertex and slidContact by hand (5)
+     × the piece's vertices nearer the contact than the new end are dropped, never the last of them 18ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (17)
+   Start at  07:05:59
+   Duration  4.63s (tests 57%, transform 34%, import 7%, setup 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/hardening-s23.test.ts > LINE 1: routeVertex and slidContact by hand > the piece's vertices nearer the contact than the new end are dropped, never the last of them
+AssertionError: expected null to deeply equal { at: { x: 519, y: +0 }, from: 2 }
+
+- Expected:
+{
+  "at": {
+    "x": 519,
+    "y": 0,
+  },
+  "from": 2,
+}
+
++ Received:
+null
+
+ ❯ test/arr/bands/hardening-s23.test.ts:142:60
+    140|
+    141|   it('the piece\'s vertices nearer the contact than the new end are dr…
+    142|     expect(slide(TIP, [[160, 1], [300, 10], [4000, 190]])).toEqual({ a…
+       |                                                            ^
+    143|     // the last one nearer than any place that holds: nothing is left …
+    144|     expect(slide(TIP, [[160, 1], [300, 10]])).toBe(null);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

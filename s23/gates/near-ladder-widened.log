@@ -1,0 +1,12 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > widened ladder at seed 20261112: 2000 networks
+LADDER widened 20261112 ladder: 2000 networks, 2000 committed; reads rung 1 / 2 / both refused 5675 / 0 / 0; operations 4000 / 0 / 0, doomed 0; engine runs 4000 of 4000 operations, at most 1; second rungs against the copy 0, problems 0; faces 5675: exact 2133, within 1 cm 91, within the bound 3345, beyond 106; difference pieces 7393, faces with one not thin 334, wider than the bound 0; mixed faces 0; refused by cause {}; Q90's class 0; exact reads refused beside a served one 0; closings {"along":5,"folded":1}
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 5 skipped (6)
+   Start at  07:30:02
+   Duration  270.94s (tests 99%, transform 1%)
+
