@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/holes.test.ts (8 tests) 1434ms
+   ✓ a deep block holding a hole: its spine never slits (N-52 (4), C-0288) (2)
+     ✓ over holed lands that stop as one deep block (two lengths, two depths, two holes, four seeds): ways agree with the blocks 1330ms
+ ✓ |layout| test/infill/fabric/live-subset.test.ts (10 tests | 1 skipped) 14479ms
+   ✓ S8 beside retired live entries: the subset mint lists each entry once (F1 of check M0-d-05a S2; J741): the ladder on the arena (5)
+     ✓ (P-a) beside its own entities marked retired: S8 commits, every lineage kept, every address the old one with ~1, equal to the whole-list mint 1705ms
+     ✓ (P-b) the same with each old address’s ~1 held under a foreign lineage: every address ~2, every lineage kept, equal to the whole-list mint 1361ms
+     ✓ (P-c) every one-record mint of those runs is handed no entry and no id twice, in the order of the first reach — the dup chain, then the ~k chain — and some are handed a retired entry 6739ms
+     ✓ (P-d) the further shapes: a retired entry holding the natural’s ~1, a dup-chain survivor holding the reached address’s ~1 — every address ~2, equal to the whole-list mint 3052ms
+   ✓ S8 beside retired live entries: the subset mint lists each entry once (F1 of check M0-d-05a S2; J741): the registered fabric (5)
+     ✓ (P-a) beside its own entities marked retired: S8 commits, every lineage kept, every address the old one with ~1, equal to the whole-list mint 396ms
+     ✓ (P-b) the same with each old address’s ~1 held under a foreign lineage: every address ~2, every lineage kept, equal to the whole-list mint 486ms
+     ✓ (P-d) the further shapes: a retired entry holding the natural’s ~1, a dup-chain survivor holding the reached address’s ~1 — every address ~2, equal to the whole-list mint 729ms
+ ✓ |layout| test/infill/fabric/ladder.test.ts (19 tests) 18ms
+ ✓ |layout| test/infill/fabric/needle.test.ts (15 tests) 4167ms
+   ✓ a child whose kerb cannot be read refuses the cut, under its own cause (queue row Q199) (2)
+     ✓ the cut is refused ‘kerb-unread’, its lane, junctions and portals out of the arena; a later rung cuts the face, and the run commits what the fault-free one does 3976ms
+ ✓ |layout| test/infill/fabric/partSeeds.test.ts (6 tests) 380ms
+ ✓ |layout| test/infill/fabric/mint.test.ts (7 tests) 1714ms
+   ✓ the run’s mint against a live list that already holds the run’s own identities (queue row Q70) (4)
+     ✓ a third time beside both earlier runs (the lineages of dup 0 and dup 1 both taken): every entity walks the dup chain on to a free one 400ms
+   ✓ a run that takes a lane out again mints exactly what the whole-list mint gives (queue row Q70, NO-SHIFT) (1)
+     ✓ the needle wedge: a take-out then a re-mint at the same index; every identity, lane and block equal to the run whose every mint reads the whole live list 463ms
+
+ Test Files  6 passed (6)
+      Tests  64 passed | 1 skipped (65)
+   Start at  07:51:47
+   Duration  36.01s (tests 63%, import 22%, transform 14%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/M0-b-03/s14/near10/chunk-003.json

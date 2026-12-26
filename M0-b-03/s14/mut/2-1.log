@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/long.test.ts (13 tests | 2 failed) 1848ms
+   ❯ a long face is cut across, and between two streets where it can be (line 2) (8)
+     × one direction decides, the face's own box's: under 45 degrees from its long side a cut runs along it, at 45 it does not 5ms
+     × not the working axis: on a hillside that axis stands 40 degrees off the long side, and a cut across is still one across 3ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 29 passed (31)
+   Start at  07:44:23
+   Duration  6.95s (transform 55%, tests 30%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.71s · 55% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1657771430 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1657771430 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a long face is cut across, and between two streets where it can be (line 2) > one direction decides, the face's own box's: under 45 degrees from its long side a cut runs along it, at 45 it does not
+TypeError: Cannot read properties of undefined (reading 'x')
+ ❯ lengthwise src/infill/plan/ladder.ts:335:23
+    333|   const x = q.x - p.x;
+    334|   const y = q.y - p.y;
+    335|   const d = x * major.x + y * major.y;
+       |                       ^
+    336|   return 2 * d * d > x * x + y * y;
+    337| }
+ ❯ alongAt test/infill/plan/long.test.ts:125:14
+ ❯ test/infill/plan/long.test.ts:128:60
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a long face is cut across, and between two streets where it can be (line 2) > not the working axis: on a hillside that axis stands 40 degrees off the long side, and a cut across is still one across
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/infill/plan/long.test.ts:145:60
+    143|     // One that leans toward the turned axis, 60 degrees off the long …
+    144|     const from = { x: 15_000, y: 0 };
+    145|     expect(lengthwise(from, { x: 15_500, y: 866 }, frame)).toBe(false);
+       |                                                            ^
+    146|     expect(lengthwise(from, { x: 15_866, y: -500 }, frame)).toBe(true);
+    147|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

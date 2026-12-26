@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/sweep.test.ts (11 tests | 1 failed) 3095ms
+   ❯ a face the ladder gave up is cut from another place (8)
+     × refused at every place, at one for its arrival alone: that cut once more, ending square 35ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  07:46:31
+   Duration  6.85s (tests 46%, transform 45%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.04s · 45% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1847917762 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1847917762 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/sweep.test.ts > a face the ladder gave up is cut from another place > refused at every place, at one for its arrival alone: that cut once more, ending square
+AssertionError: expected Set{ 'court', 'stop' } to deeply equal Set{ 'stop' }
+
+- Expected
++ Received
+
+  Set {
++   "court",
+    "stop",
+  }
+
+ ❯ test/infill/plan/sweep.test.ts:91:29
+     89|     expect(how(planOf(starFixture(95), TODAY, REAR)).filter((x) => x =…
+     90|     const p = planOf(starFixture(95), AT_THE_SWITCH, REAR);
+     91|     expect(new Set(how(p))).toEqual(new Set(['stop']));
+       |                             ^
+     92|     const last = swept(p).filter((r) => r.outcome === 'cut').at(-1);
+     93|     const lines = swept(p).filter((r) => r.face === last?.face);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

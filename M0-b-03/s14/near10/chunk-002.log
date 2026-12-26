@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/batchDoor.test.ts (10 tests) 13090ms
+   ✓ S8’s district batches go through the runner’s batch door (queue row Q39, RL3) (8)
+     ✓ with a floor for `block` injected the row reads pass, counted once per committed district batch; the batches’ kernel work is charged under cut.kernelCalls: the registered fabric 1008ms
+     ✓ with a floor for `block` injected the row reads pass, counted once per committed district batch; the batches’ kernel work is charged under cut.kernelCalls: the ladder on the arena 2922ms
+     ✓ with a floor no block meets every district is refused with the kernel’s code, nothing of it committed, and the row reads failed (M0-x-02’s note 32): the registered fabric 1118ms
+     ✓ with a floor no block meets every district is refused with the kernel’s code, nothing of it committed, and the row reads failed (M0-x-02’s note 32): the ladder on the arena 812ms
+     ✓ the map is the one the façade gives: equal roots, lanes, blocks, portals and records; the door’s faces alone carry S8’s rank 382ms
+     ✓ the base run: S8’s blocks carry S8’s rank and every committed district batch counts one evaluation of the row 5156ms
+   ✓ a district the door refuses leaves the shared width map as it was (notes N-19, on the door’s way) (2)
+     ✓ a door that runs the batch’s callback and then refuses: every width of the refused run gone, the entries and their order kept: the registered fabric 759ms
+     ✓ a door that runs the batch’s callback and then refuses: every width of the refused run gone, the entries and their order kept: the ladder on the arena 545ms
+ ✓ |layout| test/infill/fabric/deep.test.ts (6 tests) 531ms
+   ✓ the deep test: 0.6 × the band’s plot depth (N-27, E12) (3)
+     ✓ chooses the treatment by the shares and the reach by the weights, cumulatively; a spine treatment is open 443ms
+ ✓ |layout| test/infill/fabric/holedStars.test.ts (3 tests) 727ms
+   ✓ a holed face whose plan is refused E_NOT_TWO_CROSSINGS ends its ladder (queue row Q92 (a)) (2)
+     ✓ the shipped cells: ‘flatten’ and ‘far run’ are both met on faces with a hole; each such face ends cut, slit or, within rung (d)’s bound, a court; none stands unresolved, no district is refused 373ms
+ ✓ |layout| test/infill/fabric/continuation.test.ts (4 tests) 1076ms
+   ✓ step 10 through S8: a crossroads at an interior junction (notes N-6) (2)
+     ✓ collinear (B due north): the antenna’s cut continues across L at J — admitted, a lane ends at J 431ms
+     ✓ 9° off the arrival (beyond 6°, inside 12° and 60°): refused continuation-angle, and the face is cut by a later rung 313ms
+ ✓ |layout| test/infill/fabric/fwork.test.ts (6 tests) 502ms
+   ✓ F-WORK on cut.recursionDepth (C-0085) (4)
+     ✓ cuts fewer faces than the unlimited run, with every block still recorded 341ms
+ ✓ |layout| test/infill/fabric/cells.test.ts (3 tests) 530ms
+   ✓ S8 refuses an unreadable cut cell instead of standing in a constant (notes N-12) (3)
+     ✓ the shipped cells read as numbers: the same fixture runs 430ms
+
+ Test Files  6 passed (6)
+      Tests  32 passed (32)
+   Start at  07:51:34
+   Duration  26.43s (tests 65%, transform 19%, import 16%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/M0-b-03/s14/near10/chunk-002.json

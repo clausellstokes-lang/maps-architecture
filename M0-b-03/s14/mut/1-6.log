@@ -1,0 +1,138 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/long.test.ts (13 tests | 4 failed) 2133ms
+   ❯ a face that is narrow enough for a block and too long (line 1) (5)
+     × 300 m x 11 m, thinner than the floor: no cut divides it, and it is an ordinary block that tells of nothing 75ms
+     × its interior is drawn as any block's: a court drawn for a deep one is no residue 277ms
+     × rung (c) has the midpoint's foot alone, whatever the area, and the ends of its slide are not squared 38ms
+     × a work limit that halts the ladder on it leaves it an ordinary block, and the halt stays told 12ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 27 passed (31)
+   Start at  07:42:42
+   Duration  8.47s (transform 56%, tests 30%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.55s · 56% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -372350434 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-372350434 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a face that is narrow enough for a block and too long (line 1) > 300 m x 11 m, thinner than the floor: no cut divides it, and it is an ordinary block that tells of nothing
+AssertionError: expected { …(20) } to deeply equal { …(20) }
+
+- Expected
++ Received
+
+@@ -20,13 +20,13 @@
+      "kernelCalls": 4480,
+      "recursionDepth": 28,
+    },
+    "p": 0.5754654058555687,
+    "remnants": [],
+-   "residueAreaCm2": 0,
+-   "residueShare": 0,
+-   "residueSoftExceeded": false,
++   "residueAreaCm2": 14700000,
++   "residueShare": 1,
++   "residueSoftExceeded": true,
+    "rungs": [
+      {
+        "attempt": 0,
+        "face": "face:242h2km49qfs4",
+        "key": "S8/cut.t@face:242h2km49qfs4",
+
+ ❯ asTheArena test/infill/plan/long.test.ts:29:20
+     27|   const p = planOf(make(), {}, REAR);
+     28|   const a = onTheArena(make(), REAR);
+     29|   expect(p.report).toEqual(a.infill.report.districts[0]);
+       |                    ^
+     30|   expect(p.blockFaces.map((b) => [b.block, b.kerb, b.how, b.stop])).to…
+     31|   return p;
+ ❯ test/infill/plan/long.test.ts:47:72
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a face that is narrow enough for a block and too long (line 1) > its interior is drawn as any block's: a court drawn for a deep one is no residue
+AssertionError: expected [ 82320000, [] ] to deeply equal [ +0, [] ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   82320000,
+    [],
+  ]
+
+ ❯ test/infill/plan/long.test.ts:66:102
+     64|         expect(p.blockFaces).toMatchObject([{ how: 'stop' }]);
+     65|         expect(p.blocks).toMatchObject([{ depthClass: 'deep', interior…
+     66|         expect([p.report.residueAreaCm2, rungsOf(p).filter((r) => /^(d…
+       |                                                                                                      ^
+     67|       }
+     68|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a face that is narrow enough for a block and too long (line 1) > rung (c) has the midpoint's foot alone, whatever the area, and the ends of its slide are not squared
+AssertionError: expected { …(20) } to deeply equal { …(20) }
+
+- Expected
++ Received
+
+@@ -20,13 +20,13 @@
+      "kernelCalls": 4928,
+      "recursionDepth": 32,
+    },
+    "p": 0.5754654058555687,
+    "remnants": [],
+-   "residueAreaCm2": 0,
+-   "residueShare": 0,
+-   "residueSoftExceeded": false,
++   "residueAreaCm2": 35046000,
++   "residueShare": 1,
++   "residueSoftExceeded": true,
+    "rungs": [
+      {
+        "attempt": 0,
+        "face": "face:242h2km49qfs4",
+        "key": "S8/cut.t@face:242h2km49qfs4",
+
+ ❯ asTheArena test/infill/plan/long.test.ts:29:20
+     27|   const p = planOf(make(), {}, REAR);
+     28|   const a = onTheArena(make(), REAR);
+     29|   expect(p.report).toEqual(a.infill.report.districts[0]);
+       |                    ^
+     30|   expect(p.blockFaces.map((b) => [b.block, b.kerb, b.how, b.stop])).to…
+     31|   return p;
+ ❯ test/infill/plan/long.test.ts:74:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a face that is narrow enough for a block and too long (line 1) > a work limit that halts the ladder on it leaves it an ordinary block, and the halt stays told
+AssertionError: expected [ 14700000, {} ] to deeply equal [ +0, {} ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   14700000,
+    {},
+  ]
+
+ ❯ holds test/infill/plan/long.test.ts:96:60
+     94|       expect(p.report.faces.map((x) => x.outcome)).toEqual(['block']);
+     95|       expect(p.report.rungs.filter((r) => ['d', 'work', 'unresolved'].…
+     96|       expect([p.report.residueAreaCm2, p.report.warnings]).toEqual([0,…
+       |                                                            ^
+     97|     };
+     98|     // Five tries before the sweep, ten in it: halted at the first, am…
+ ❯ test/infill/plan/long.test.ts:104:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

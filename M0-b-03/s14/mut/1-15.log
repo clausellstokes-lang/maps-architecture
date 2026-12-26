@@ -1,0 +1,144 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/planner/tau.test.ts (18 tests | 3 failed) 275ms
+   ❯ the longest a block may be (§4.6 step 1; Q390) (3)
+     × 23 m x 160 m is a block and one centimetre more is cut, at every draw; under a parity preset both are blocks 12ms
+     × along the face's own smallest box, whatever its turn 9ms
+     × takes no draw and moves none: a face over the length has the stop draw it had, and then the draws of any cut 3ms
+ ❯ |tables| test/data/tables.test.ts (40 tests | 2 failed) 110ms
+   ❯ the cells of version 2 (C-0780) (5)
+     × cut.json, version 2 still: the longest finished block, the programme's own and an option (C-1220; Q390) 15ms
+   ❯ the hand-over law over the shipped tables (C-0416) (2)
+     × holds every shipped table to it: a handed-over table equals its version-1 copy at its golden version and keeps the law past it 3ms
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  5 failed | 66 passed (71)
+   Start at  07:44:10
+   Duration  11.76s (transform 60%, tests 25%, import 14%, setup 1%)
+
+  Transform  |tables| transforming modules took 2.23s · 79% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+  Transform  |layout| transforming modules took 4.52s · 54% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -915716836 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-915716836 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |tables| test/data/tables.test.ts > the cells of version 2 (C-0780) > cut.json, version 2 still: the longest finished block, the programme's own and an option (C-1220; Q390)
+AssertionError: expected { value: 170, unit: 'm', …(3) } to deeply equal { value: 160, unit: 'm', …(3) }
+
+- Expected
++ Received
+
+@@ -4,7 +4,7 @@
+      "mode": "option",
+      "over": "both",
+    },
+    "provenance": "own",
+    "unit": "m",
+-   "value": 160,
++   "value": 170,
+  }
+
+ ❯ test/data/tables.test.ts:375:37
+    373|     const t = loadTable('cut');
+    374|     expect(t.version).toBe(2);
+    375|     expect(t.cell('stop', 'longM')).toEqual({ value: 160, unit: 'm', p…
+       |                                     ^
+    376|   });
+    377| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |tables| test/data/tables.test.ts > the hand-over law over the shipped tables (C-0416) > holds every shipped table to it: a handed-over table equals its version-1 copy at its golden version and keeps the law past it
+AssertionError: cut: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "cut/stop/longM: one of the item's own cells changed",
++ ]
+
+ ❯ test/data/tables.test.ts:536:39
+    534|     for (const id of TABLE_IDS) {
+    535|       const t = loadTable(id);
+    536|       expect(handOverProblems(t), id).toEqual([]);
+       |                                       ^
+    537|       if (V1[id] !== undefined && atGolden(t)) expect(rawTable(id), `$…
+    538|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/infill/planner/tau.test.ts > the longest a block may be (§4.6 step 1; Q390) > 23 m x 160 m is a block and one centimetre more is cut, at every draw; under a parity preset both are blocks
+AssertionError: expected [ 17000, Infinity ] to deeply equal [ 16000, Infinity ]
+
+- Expected
++ Received
+
+  [
+-   16000,
++   17000,
+    Infinity,
+  ]
+
+ ❯ test/infill/planner/tau.test.ts:122:69
+    120|
+    121|   it('23 m x 160 m is a block and one centimetre more is cut, at every…
+    122|     expect([cutCells().longCm, cutCells(undefined, 'MFCG').longCm]).to…
+       |                                                                     ^
+    123|     expect([blocks(rect(16_000, 2300)), blocks(rect(16_001, 2300))]).t…
+    124|     expect([blocks(rect(16_000, 2300), 'MFCG'), blocks(rect(16_001, 23…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/infill/planner/tau.test.ts > the longest a block may be (§4.6 step 1; Q390) > along the face's own smallest box, whatever its turn
+AssertionError: expected [ 40, 40 ] to deeply equal [ 40, +0 ]
+
+- Expected
++ Received
+
+  [
+    40,
+-   0,
++   40,
+  ]
+
+ ❯ test/infill/planner/tau.test.ts:130:62
+    128|     // 16 000 x 2 300 and 16 005 x 2 300 on the axes of a 3:4:5 triang…
+    129|     const turned = (w: number): ReturnType<typeof rect> => ({ rings: […
+    130|     expect([blocks(turned(16_000)), blocks(turned(16_005))]).toEqual([…
+       |                                                              ^
+    131|   });
+    132|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/infill/planner/tau.test.ts > the longest a block may be (§4.6 step 1; Q390) > takes no draw and moves none: a face over the length has the stop draw it had, and then the draws of any cut
+AssertionError: expected [ 'cut.stop' ] to deeply equal [ 'cut.stop', 'cut.t', 'cut.t' ]
+
+- Expected
++ Received
+
+  [
+    "cut.stop",
+-   "cut.t",
+-   "cut.t",
+  ]
+
+ ❯ test/infill/planner/tau.test.ts:140:85
+    138|       expect(over.value.minorCm).toBeLessThan(over.value.stop.tauCm);
+    139|       expect(at.value.draws.map((d) => d.concern)).toEqual(['cut.stop'…
+    140|       expect(over.value.draws.map((d) => d.concern).filter((c) => c !=…
+       |                                                                                     ^
+    141|     }
+    142|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+

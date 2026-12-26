@@ -1,0 +1,6 @@
+base-wt 1 river-6.cap ms 6986 cpu 8657 blocks 1196 lanes 1253 dead 318 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":108}
+d-wt 1 river-6.cap ms 7324 cpu 9205 blocks 1241 lanes 1305 dead 350 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":114}
+d-wt 2 river-6.cap ms 7265 cpu 9288 blocks 1241 lanes 1305 dead 350 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":114}
+base-wt 2 river-6.cap ms 6843 cpu 8619 blocks 1196 lanes 1253 dead 318 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":108}
+base-wt 3 river-6.cap ms 7402 cpu 8946 blocks 1196 lanes 1253 dead 318 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":108}
+d-wt 3 river-6.cap ms 7248 cpu 9206 blocks 1241 lanes 1305 dead 350 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":114}

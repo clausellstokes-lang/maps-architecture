@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/remnants.test.ts (15 tests | 1 failed) 1323ms
+   ❯ every part of a face at the floor is a block of its own (`everyPart`) (10)
+     × a part under the floor takes no rank, though it is the larger: the one at the floor is the first after the face 22ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 28 passed (29)
+   Start at  07:51:04
+   Duration  9.71s (tests 55%, transform 34%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.24s · 34% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1407206543 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1407206543 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/remnants.test.ts > every part of a face at the floor is a block of its own (`everyPart`) > a part under the floor takes no rank, though it is the larger: the one at the floor is the first after the face
+AssertionError: expected 'block:53fekp1et73cs' to be 'block:133dtb0ry6bze' // Object.is equality
+
+Expected: "block:133dtb0ry6bze"
+Received: "block:53fekp1et73cs"
+
+ ❯ test/infill/plan/remnants.test.ts:122:35
+    120|     const p = now(f);
+    121|     expect([m2(p), p.report.remnants.map((x) => Math.round(x.areaCm2 /…
+    122|     expect(p.blockFaces[1].block).toBe(addressOf('block', keyed(rootOf…
+       |                                   ^
+    123|   });
+    124|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

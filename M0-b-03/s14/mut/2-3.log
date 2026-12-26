@@ -1,0 +1,250 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/long.test.ts (13 tests | 11 failed) 1610ms
+   ❯ a face that is narrow enough for a block and too long (line 1) (5)
+     × 300 m x 30 m between streets: two lanes, three blocks, none longer than 160 m, no residue 115ms
+     × 300 m x 11 m, thinner than the floor: no cut divides it, and it is an ordinary block that tells of nothing 69ms
+     × rung (c) has the midpoint's foot alone, whatever the area, and the ends of its slide are not squared 26ms
+     × a work limit that halts the ladder on it leaves it an ordinary block, and the halt stays told 20ms
+   ❯ a long face is cut across, and between two streets where it can be (line 2) (8)
+     × one direction decides, the face's own box's: under 45 degrees from its long side a cut runs along it, at 45 it does not 1ms
+     × not the working axis: on a hillside that axis stands 40 degrees off the long side, and a cut across is still one across 1ms
+     × a street on the south side alone: every cut waits or is refused as lengthwise, and the first that waited stands, square across 10ms
+     × a street on the north side alone: every cut waits or is refused as lengthwise, and the first that waited stands, square across 10ms
+     × those that wait are tried in their order, each once, and with none that stands the face is a block 10ms
+     × a planned lane that waited is told of as any other 10ms
+     × streets on the south, the east and the eastern half of the north: the cut on the bare half waits, and the next, between two streets, stands 27ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  11 failed | 20 passed (31)
+   Start at  07:44:38
+   Duration  7.16s (transform 58%, tests 26%, import 14%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.00s · 58% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1918989618 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1918989618 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a face that is narrow enough for a block and too long (line 1) > 300 m x 30 m between streets: two lanes, three blocks, none longer than 160 m, no residue
+AssertionError: expected [ 'long', 'long', 'long' ] to deeply equal [ 'long', 'block', 'long', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "long",
+-   "block",
++   "long",
+    "long",
+-   "block",
+-   "block",
+  ]
+
+ ❯ test/infill/plan/long.test.ts:37:22
+     35|   it('300 m x 30 m between streets: two lanes, three blocks, none long…
+     36|     const p = planOf(strip(30_000, 3000), AT_THE_SWITCH, REAR);
+     37|     expect(stops(p)).toEqual(['long', 'block', 'long', 'block', 'block…
+       |                      ^
+     38|     for (const s of p.report.stops) expect(s.minorCm).toBeLessThan(s.t…
+     39|     expect(p.lanes).toHaveLength(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a face that is narrow enough for a block and too long (line 1) > 300 m x 11 m, thinner than the floor: no cut divides it, and it is an ordinary block that tells of nothing
+AssertionError: expected 'a refused lengthwise' to match /^[abc] refused width/
+
+- Expected:
+/^[abc] refused width/
+
++ Received:
+"a refused lengthwise"
+
+ ❯ test/infill/plan/long.test.ts:53:51
+     51|       expect(p.report.faces).toMatchObject([{ outcome: 'block', facesA…
+     52|       expect(p.report.rungs.length).toBeGreaterThan(4);
+     53|       for (const line of rungsOf(p)) expect(line).toMatch(/^[abc] refu…
+       |                                                   ^
+     54|       expect([p.report.residueAreaCm2, p.report.warnings, p.report.rem…
+     55|       expect(p.report.builtAreaCm2).toBe(29_400 * 500);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a face that is narrow enough for a block and too long (line 1) > rung (c) has the midpoint's foot alone, whatever the area, and the ends of its slide are not squared
+AssertionError: expected [ [ +0, 'lengthwise' ] ] to deeply equal [ [ +0, 'width' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      0,
+-     "width",
++     "lengthwise",
+    ],
+  ]
+
+ ❯ test/infill/plan/long.test.ts:76:169
+     74|     const off = asTheArena(f);
+     75|     expect(off.report.builtAreaCm2).toBeGreaterThan(2 * 4000 * 4000);
+     76|     for (const p of [off, planOf(f(), AT_THE_SWITCH, REAR)]) expect(p.…
+       |                                                                                                                                                                         ^
+     77|     // The midpoint's perpendicular passes a corner of the other side …
+     78|     const south: Corner[] = [[0, 0], [30_000, 0]];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a face that is narrow enough for a block and too long (line 1) > a work limit that halts the ladder on it leaves it an ordinary block, and the halt stays told
+AssertionError: expected [] to deeply equal [ { counter: 'cut.candidates', …(2) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "count": 1,
+-     "counter": "cut.candidates",
+-     "limit": 0,
+-   },
+- ]
++ []
+
+ ❯ holds test/infill/plan/long.test.ts:92:32
+     90|   it('a work limit that halts the ladder on it leaves it an ordinary b…
+     91|     const holds = (p: Pick<DistrictPlan, 'report' | 'blockFaces'>, lim…
+     92|       expect(p.report.workCut).toEqual([{ counter: 'cut.candidates', c…
+       |                                ^
+     93|       expect(p.blockFaces.map((b) => b.how)).toEqual(['stop']);
+     94|       expect(p.report.faces.map((x) => x.outcome)).toEqual(['block']);
+ ❯ test/infill/plan/long.test.ts:104:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a long face is cut across, and between two streets where it can be (line 2) > one direction decides, the face's own box's: under 45 degrees from its long side a cut runs along it, at 45 it does not
+AssertionError: 0 by 0: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/infill/plan/long.test.ts:128:117
+    126|     };
+    127|     for (const turn of [0, 25, 160]) {
+    128|       for (const deg of [0, 30, 44, -44, 136, 180]) expect(alongAt(deg…
+       |                                                                                                                     ^
+    129|       for (const deg of [46, 90, -46, 134, 270]) expect(alongAt(deg, t…
+    130|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a long face is cut across, and between two streets where it can be (line 2) > not the working axis: on a hillside that axis stands 40 degrees off the long side, and a cut across is still one across
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/infill/plan/long.test.ts:142:37
+    140|     const [p, q] = [cut.points[0], cut.points[cut.points.length - 1]];
+    141|     expect(Math.abs(q.x - p.x), 'the square cross cut').toBeLessThan(1…
+    142|     expect(lengthwise(p, q, frame)).toBe(false);
+       |                                     ^
+    143|     // One that leans toward the turned axis, 60 degrees off the long …
+    144|     const from = { x: 15_000, y: 0 };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a long face is cut across, and between two streets where it can be (line 2) > a street on the south side alone: every cut waits or is refused as lengthwise, and the first that waited stands, square across
+ FAIL  |layout| test/infill/plan/long.test.ts > a long face is cut across, and between two streets where it can be (line 2) > a street on the north side alone: every cut waits or is refused as lengthwise, and the first that waited stands, square across
+AssertionError: expected [ 'a refused lengthwise', …(4) ] to deeply equal [ 'a refused waits', …(4) ]
+
+- Expected
++ Received
+
+  [
+-   "a refused waits",
+-   "a refused waits",
+-   "a refused waits",
+-   "b refused waits",
+-   "c refused waits",
++   "a refused lengthwise",
++   "a refused lengthwise",
++   "a refused lengthwise",
++   "b refused lengthwise",
++   "c refused lengthwise",
+  ]
+
+ ❯ test/infill/plan/long.test.ts:153:31
+    151|     const lines = rungsOf(p);
+    152|     const first = lines.findIndex((r) => !r.includes('refused'));
+    153|     expect(lines.slice(0, 5)).toEqual(['a refused waits', 'a refused w…
+       |                               ^
+    154|     // The short sides are the third and fourth run: a foot on one is …
+    155|     const swept = p.report.rungs.slice(5, first);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a long face is cut across, and between two streets where it can be (line 2) > those that wait are tried in their order, each once, and with none that stands the face is a block
+AssertionError: expected [ …(10) ] to have a length of 15 but got 10
+
+- Expected
++ Received
+
+- 15
++ 10
+
+ ❯ test/infill/plan/long.test.ts:174:19
+    172|     const told = p.report.rungs.map((r) => ({ rung: r.rung, attempt: r…
+    173|     const waits = told.filter((r) => r.why === 'waits').map(({ why: _,…
+    174|     expect(waits).toHaveLength(15);
+       |                   ^
+    175|     expect(told.filter((r) => r.why === 'E_NOT_TWO_CROSSINGS').map(({ …
+    176|     expect(p.report.work.candidates).toBe(15);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a long face is cut across, and between two streets where it can be (line 2) > a planned lane that waited is told of as any other
+TypeError: Cannot read properties of undefined (reading 'plan')
+ ❯ test/infill/plan/long.test.ts:185:21
+    183|     const cuts = p.report.rungs.filter((r) => r.outcome === 'cut');
+    184|     expect(told.map((x) => x.lane)).toEqual(p.lanes.filter((_, i) => c…
+    185|     expect([told[0].plan.attempt, Math.round(told[0].cut.points[0].x)]…
+       |                     ^
+    186|   });
+    187|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a long face is cut across, and between two streets where it can be (line 2) > streets on the south, the east and the eastern half of the north: the cut on the bare half waits, and the next, between two streets, stands
+AssertionError: expected [ +0, [ false, true ] ] to deeply equal [ 16104, [ true, true ] ]
+
+- Expected
++ Received
+
+  [
+-   16104,
++   0,
+    [
+-     true,
++     false,
+      true,
+    ],
+  ]
+
+ ❯ test/infill/plan/long.test.ts:192:45
+    190|     const [off, on] = [planOf(f(), { ...AT_THE_SWITCH, across: false }…
+    191|     expect([chainOf(off)[0].x, kindsOf(off)]).toEqual([10_168, [true, …
+    192|     expect([chainOf(on)[0].x, kindsOf(on)]).toEqual([16_104, [true, tr…
+       |                                             ^
+    193|     expect(rungsOf(on).slice(0, 2)).toEqual(['a refused waits', 'a cut…
+    194|     expect(rungsOf(on).filter((r) => r.includes('waits'))).toHaveLengt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+

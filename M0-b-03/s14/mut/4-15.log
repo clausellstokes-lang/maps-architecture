@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/remnants.test.ts (14 tests | 1 failed) 1324ms
+   ❯ a face without land for a plot is no block (`noCrumb`) (5)
+     × the bound is the narrowest plot at the band's shallowest depth, 2.5 m x 12 m: from there on it is a block, at any width 44ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 27 passed (28)
+   Start at  07:49:59
+   Duration  9.11s (tests 57%, transform 32%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.84s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 950657488 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=950657488 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/remnants.test.ts > a face without land for a plot is no block (`noCrumb`) > the bound is the narrowest plot at the band's shallowest depth, 2.5 m x 12 m: from there on it is a block, at any width
+AssertionError: expected [ [ +0, [ 299500 ] ], …(2) ] to deeply equal [ [ +0, [ 299500 ] ], [ 1, [] ], …(1) ]
+
+- Expected
++ Received
+
+@@ -4,12 +4,14 @@
+      [
+        299500,
+      ],
+    ],
+    [
+-     1,
+-     [],
++     0,
++     [
++       300000,
++     ],
+    ],
+    [
+      1,
+      [],
+    ],
+
+ ❯ test/infill/plan/remnants.test.ts:54:135
+     52|   it('the bound is the narrowest plot at the band\'s shallowest depth,…
+     53|     // 5.99 m, 6 m and 6.01 m of land beside 5 m: 29.95, 30 and 30.05 …
+     54|     expect([1199, 1200, 1201].map((w) => [now(box(w, 1100)).report.blo…
+       |                                                                                                                                       ^
+     55|     // 44 m x 4 m: narrower than the floor of a cut's child, and the o…
+     56|     const p = now(box(5000, 1000));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/build-wt/plat
+
+ ❯ |tables| test/data/tables.test.ts (39 tests | 1 failed) 89ms
+   ❯ the hand-over law over the shipped tables (C-0416) (2)
+     × holds every shipped table to it: a handed-over table equals its version-1 copy at its golden version and keeps the law past it 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |tables| test/data/tables.test.ts > the hand-over law over the shipped tables (C-0416) > holds every shipped table to it: a handed-over table equals its version-1 copy at its golden version and keeps the law past it
+AssertionError: cut: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "cut/stop/longM: added without the hand-over's provenance 'M-1 ⟨date⟩'",
++ ]
+
+ ❯ test/data/tables.test.ts:530:39
+    528|     for (const id of TABLE_IDS) {
+    529|       const t = loadTable(id);
+    530|       expect(handOverProblems(t), id).toEqual([]);
+       |                                       ^
+    531|       if (V1[id] !== undefined && atGolden(t)) expect(rawTable(id), `$…
+    532|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 276 passed (277)
+   Start at  05:53:58
+   Duration  8.90s (import 44%, transform 39%, tests 11%, setup 5%, worker 1%)
+
+     Import  |tables| 253 modules were evaluated 2593 times · 3.28s total, 44% of tracked time
+             ~2.96s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+

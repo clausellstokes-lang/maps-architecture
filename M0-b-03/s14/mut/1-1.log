@@ -1,0 +1,88 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/planner/tau.test.ts (18 tests | 3 failed) 252ms
+   ❯ the longest a block may be (§4.6 step 1; Q390) (3)
+     × 23 m x 160 m is a block and one centimetre more is cut, at every draw; under a parity preset both are blocks 15ms
+     × along the face's own smallest box, whatever its turn 7ms
+     × takes no draw and moves none: a face over the length has the stop draw it had, and then the draws of any cut 2ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 28 passed (31)
+   Start at  07:41:57
+   Duration  8.37s (transform 55%, tests 31%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.39s · 55% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1455761318 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1455761318 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/planner/tau.test.ts > the longest a block may be (§4.6 step 1; Q390) > 23 m x 160 m is a block and one centimetre more is cut, at every draw; under a parity preset both are blocks
+AssertionError: expected [ +0, +0 ] to deeply equal [ 40, +0 ]
+
+- Expected
++ Received
+
+  [
+-   40,
++   0,
+    0,
+  ]
+
+ ❯ test/infill/planner/tau.test.ts:123:70
+    121|   it('23 m x 160 m is a block and one centimetre more is cut, at every…
+    122|     expect([cutCells().longCm, cutCells(undefined, 'MFCG').longCm]).to…
+    123|     expect([blocks(rect(16_000, 2300)), blocks(rect(16_001, 2300))]).t…
+       |                                                                      ^
+    124|     expect([blocks(rect(16_000, 2300), 'MFCG'), blocks(rect(16_001, 23…
+    125|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/infill/planner/tau.test.ts > the longest a block may be (§4.6 step 1; Q390) > along the face's own smallest box, whatever its turn
+AssertionError: expected [ +0, +0 ] to deeply equal [ 40, +0 ]
+
+- Expected
++ Received
+
+  [
+-   40,
++   0,
+    0,
+  ]
+
+ ❯ test/infill/planner/tau.test.ts:130:62
+    128|     // 16 000 x 2 300 and 16 005 x 2 300 on the axes of a 3:4:5 triang…
+    129|     const turned = (w: number): ReturnType<typeof rect> => ({ rings: […
+    130|     expect([blocks(turned(16_000)), blocks(turned(16_005))]).toEqual([…
+       |                                                              ^
+    131|   });
+    132|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/infill/planner/tau.test.ts > the longest a block may be (§4.6 step 1; Q390) > takes no draw and moves none: a face over the length has the stop draw it had, and then the draws of any cut
+AssertionError: expected [ 'cut.stop', 'cut.t', 'cut.t' ] to deeply equal [ 'cut.stop' ]
+
+- Expected
++ Received
+
+  [
+    "cut.stop",
++   "cut.t",
++   "cut.t",
+  ]
+
+ ❯ test/infill/planner/tau.test.ts:139:52
+    137|       expect(over.value.stop).toEqual(at.value.stop);
+    138|       expect(over.value.minorCm).toBeLessThan(over.value.stop.tauCm);
+    139|       expect(at.value.draws.map((d) => d.concern)).toEqual(['cut.stop'…
+       |                                                    ^
+    140|       expect(over.value.draws.map((d) => d.concern).filter((c) => c !=…
+    141|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

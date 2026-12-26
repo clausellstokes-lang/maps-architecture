@@ -1,0 +1,59 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/remnants.test.ts (14 tests | 2 failed) 1474ms
+   ❯ every part of a face at the floor is a block of its own (`everyPart`) (9)
+     × a part cut at its turn, and one that goes with a child face: each piece of land is held once, or told once 96ms
+     × a further part has its interior as any block has: the half its own back lane cuts from the face is that block's 72ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 26 passed (28)
+   Start at  07:50:19
+   Duration  9.92s (tests 56%, transform 34%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.26s · 34% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -576723555 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-576723555 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/remnants.test.ts > every part of a face at the floor is a block of its own (`everyPart`) > a part cut at its turn, and one that goes with a child face: each piece of land is held once, or told once
+AssertionError: expected [ …(2) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ test/infill/plan/remnants.test.ts:127:70
+    125|     const p = now(joined(15_000, 2300, 9000, 9000, 1700));
+    126|     expect(p.counts.further).toMatchObject({ cut: 1, blocks: 0 });
+    127|     expect(p.report.remnants.filter((x) => x.areaCm2 === 1_230_639)).t…
+       |                                                                      ^
+    128|     expect(p.counts.further.under).toBe(p.report.remnants.length);
+    129|     // Every part of every face as it stands: one block's, or a remnan…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/remnants.test.ts > every part of a face at the floor is a block of its own (`everyPart`) > a further part has its interior as any block has: the half its own back lane cuts from the face is that block's
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/infill/plan/remnants.test.ts:162:34
+    160|     // Both fields cut, with back lanes in what is left of them: every…
+    161|     const q = planOf(joined(15_000, 2300, 5600, 5600, 5600), AT_THE_SW…
+    162|     expect(q.counts.further.cut).toBe(2);
+       |                                  ^
+    163|     expect(q.blocks.some((b) => b.interior === 'back_lane')).toBe(true…
+    164|     expect(new Set(q.ended.map((x) => x.face))).toEqual(new Set(q.town…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

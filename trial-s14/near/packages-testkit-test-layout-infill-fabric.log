@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/build-wt/plat
+
+ ❯ |testkit| test/layout/infill-fabric/squared.test.ts (7 tests | 1 failed) 501ms
+   ❯ the squared ends are rung (c)’s second pass above the substitution bound only (queue row Q65) (1)
+     × a face within (d)’s bound (x05/curved #47): (c)’s straight foot refused, the court of (d) as before, no squared end tried 93ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/layout/infill-fabric/squared.test.ts > the squared ends are rung (c)’s second pass above the substitution bound only (queue row Q65) > a face within (d)’s bound (x05/curved #47): (c)’s straight foot refused, the court of (d) as before, no squared end tried
+AssertionError: expected [ 'cut', 'block', 'block' ] to deeply equal [ 'court' ]
+
+- Expected
++ Received
+
+  [
+-   "court",
++   "cut",
++   "block",
++   "block",
+  ]
+
+ ❯ test/layout/infill-fabric/squared.test.ts:124:45
+    122|     if (!r.ok) return;
+    123|     const rep = r.value.infill.report.districts[0];
+    124|     expect(rep.faces.map((f) => f.outcome)).toEqual(['court']);
+       |                                             ^
+    125|     expect(rep.rungs.filter((x) => x.rung === 'c').map((x) => x.why)).…
+    126|     expect(rep.rungs.at(-1)).toMatchObject({ rung: 'd', outcome: 'bloc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 27 passed (28)
+   Start at  05:59:34
+   Duration  21.41s (tests 54%, transform 29%, import 16%, setup 1%)
+
+  Transform  |testkit| transforming modules took 5.77s · 29% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

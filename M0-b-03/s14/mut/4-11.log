@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/remnants.test.ts (14 tests | 1 failed) 1509ms
+   ❯ a face without land for a plot is no block (`noCrumb`) (5)
+     × 10 m x 9 m: 12 m² of land 61ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 27 passed (28)
+   Start at  07:49:14
+   Duration  9.88s (tests 55%, transform 34%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.30s · 34% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 624662653 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=624662653 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/remnants.test.ts > a face without land for a plot is no block (`noCrumb`) > 10 m x 9 m: 12 m² of land
+AssertionError: expected [ 120000, +0, +0, {} ] to deeply equal [ +0, +0, +0, {} ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   120000,
+    0,
+    0,
+    {},
+  ]
+
+ ❯ test/infill/plan/remnants.test.ts:41:104
+     39|     expect(p.report.remnants).toEqual([remnant]);
+     40|     expect([p.blocks, p.blockFaces, p.minted, p.stopped, p.report.bloc…
+     41|     expect([p.report.builtAreaCm2, p.report.residueAreaCm2, p.report.r…
+       |                                                                                                        ^
+     42|     expect(p.ended).toEqual([{ face: 0, block: -1 }]);
+     43|     expect(faceUnanswered(p)).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,162 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/ladder.test.ts (14 tests | 3 failed) 3703ms
+   ❯ a face whose road edge stands in several parts (Q220) (5)
+     × the largest stops: it is the block, whole and recorded once; the other is cut under the key of the face at index 7, and its pieces are blocks 20ms
+     × without `everyPart`: a part under the bound is counted and not recorded; one that stops is an entry of its block, without an interior of its own 14ms
+     × every face is written down as it ended: its block, a spine's two halves theirs, or no land of its own; once unless a further part was cut (round S12, line 2) 218ms
+ ❯ |layout| test/infill/plan/remnants.test.ts (14 tests | 4 failed) 1497ms
+   ❯ every part of a face at the floor is a block of its own (`everyPart`) (9)
+     × three parts, the small one 18 m wide 37ms
+     × three parts, the small one 11 m wide, under the floor 31ms
+     × three parts, the small one 12.1 m wide, a hair over it 60ms
+     × a child face whose land is recorded but for parts under the floor has none of its own 19ms
+
+ Test Files  2 failed (2)
+      Tests  7 failed | 21 passed (28)
+   Start at  07:48:31
+   Duration  9.47s (tests 56%, transform 33%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.03s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 485825039 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=485825039 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > the largest stops: it is the block, whole and recorded once; the other is cut under the key of the face at index 7, and its pieces are blocks
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -2,9 +2,9 @@
+    [
+      "face:242h2km49qfs4",
+      "block",
+    ],
+    [
+-     "face:133dtb0ry6bze",
++     "face:faat5mh569m2r",
+      "cut",
+    ],
+  ]
+
+ ❯ test/infill/plan/ladder.test.ts:313:72
+    311|     const K = keyed(cellKey(f), 0);
+    312|     const [strip, field] = [P(7500, 1150), P(18_550, 2750)];
+    313|     expect(p.report.faces.slice(0, 2).map((x) => [x.face, x.outcome]))…
+       |                                                                        ^
+    314|     expect(p.lanes[0].id).toBe(addressOf('way', keyed(keyed(K, 7), 0),…
+    315|     expect(p.blockFaces[0].block).toBe(addressOf('block', K, GROUND));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > without `everyPart`: a part under the bound is counted and not recorded; one that stops is an entry of its block, without an interior of its own
+AssertionError: expected [ 1248120920, 4113253796 ] to deeply equal [ 836972526, 294500952 ]
+
+- Expected
++ Received
+
+  [
+-   836972526,
+-   294500952,
++   1248120920,
++   4113253796,
+  ]
+
+ ❯ test/infill/plan/ladder.test.ts:346:39
+    344|     // Its turn draws a stop of its own and no interior: no spine lies…
+    345|     expect(p.report.stops.map((s) => s.outcome)).toEqual(['block', 'bl…
+    346|     expect(p.report.stops[1].lineage).toEqual(keyed(keyed(cellKey(f), …
+       |                                       ^
+    347|     expect(p.report.rungs.filter((r) => r.rung === 'deep')).toHaveLeng…
+    348|     expect(p.lanes.every((l) => l.on.cut.vertices.every((v) => p.town.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > every face is written down as it ended: its block, a spine's two halves theirs, or no land of its own; once unless a further part was cut (round S12, line 2)
+AssertionError: expected 0 to be greater than 0
+ ❯ test/infill/plan/ladder.test.ts:389:61
+    387|     // A child face of that cut whose land is all recorded has none of…
+    388|     const wide = planOf(joined(15_000, 2300, 3600, 3600, undefined, 3)…
+    389|     expect(wide.ended.filter((x) => x.block === -1).length).toBeGreate…
+       |                                                             ^
+    390|     expect(faceUnanswered(wide)).toBeNull();
+    391|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |layout| test/infill/plan/remnants.test.ts > every part of a face at the floor is a block of its own (`everyPart`) > three parts, the small one 18 m wide
+ FAIL  |layout| test/infill/plan/remnants.test.ts > every part of a face at the floor is a block of its own (`everyPart`) > three parts, the small one 12.1 m wide, a hair over it
+AssertionError: expected [ 'block:242h2km49qfs4', …(2) ] to deeply equal [ 'block:242h2km49qfs4', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "block:242h2km49qfs4",
+-   "block:133dtb0ry6bze",
+-   "block:53fekp1et73cs",
++   "block:faat5mh569m2r",
++   "block:cpyjh7rsvb7ym",
+  ]
+
+ ❯ test/infill/plan/remnants.test.ts:96:46
+     94|     const K = rootOf(three(small));
+     95|     const keys = [K, keyed(K, 7), keyed(K, 8)].slice(0, land.length);
+     96|     expect(p.blockFaces.map((b) => b.block)).toEqual(keys.map((k) => a…
+       |                                              ^
+     97|     expect(p.blocks.map((b) => b.id)).toEqual(p.blockFaces.map((b) => …
+     98|     expect(p.blockFaces.map((b) => b.stop?.lineage)).toEqual(keys);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |layout| test/infill/plan/remnants.test.ts > every part of a face at the floor is a block of its own (`everyPart`) > three parts, the small one 11 m wide, under the floor
+AssertionError: expected [ 'block:242h2km49qfs4', …(1) ] to deeply equal [ 'block:242h2km49qfs4', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "block:242h2km49qfs4",
+-   "block:133dtb0ry6bze",
++   "block:faat5mh569m2r",
+  ]
+
+ ❯ test/infill/plan/remnants.test.ts:96:46
+     94|     const K = rootOf(three(small));
+     95|     const keys = [K, keyed(K, 7), keyed(K, 8)].slice(0, land.length);
+     96|     expect(p.blockFaces.map((b) => b.block)).toEqual(keys.map((k) => a…
+       |                                              ^
+     97|     expect(p.blocks.map((b) => b.id)).toEqual(p.blockFaces.map((b) => …
+     98|     expect(p.blockFaces.map((b) => b.stop?.lineage)).toEqual(keys);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |layout| test/infill/plan/remnants.test.ts > every part of a face at the floor is a block of its own (`everyPart`) > a child face whose land is recorded but for parts under the floor has none of its own
+AssertionError: expected { Object (stopped, cut, ...) } to deeply equal { stopped: +0, cut: 1, under: 1, …(1) }
+
+- Expected
++ Received
+
+  {
+    "blocks": 0,
+    "cut": 1,
+    "stopped": 0,
+-   "under": 1,
++   "under": 0,
+  }
+
+ ❯ test/infill/plan/remnants.test.ts:146:30
+    144|     // The field of 36 m is cut at this seed, and one half of it, 215 …
+    145|     const p = planOf(joined(15_000, 2300, 3600, 3600, undefined, 3), A…
+    146|     expect(p.counts.further).toEqual({ stopped: 0, cut: 1, under: 1, b…
+       |                              ^
+    147|     expect(p.report.remnants).toEqual([{ kind: 'part', areaCm2: 2_147_…
+    148|     expect(p.ended).toEqual([{ face: 0, block: 0 }, { face: 0, block: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+

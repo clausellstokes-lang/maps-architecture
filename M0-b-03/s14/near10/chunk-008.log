@@ -1,0 +1,20 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/planner/fillet.test.ts (10 tests) 434ms
+ ✓ |layout| test/infill/planner/faceset.test.ts (8 tests) 482ms
+ ✓ |layout| test/infill/planner/ends.test.ts (22 tests) 252ms
+ ✓ |layout| test/infill/planner/holed.test.ts (8 tests) 176ms
+ ✓ |layout| test/infill/planner/sides.test.ts (15 tests) 100ms
+ ✓ |layout| test/infill/planner/frame.test.ts (7 tests) 17ms
+
+ Test Files  6 passed (6)
+      Tests  70 passed (70)
+   Start at  07:52:52
+   Duration  8.02s (transform 47%, import 29%, tests 21%, setup 3%)
+
+     Import  |layout| 246 modules were evaluated 1436 times · 2.06s total, 29% of tracked time
+             ~1.70s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/M0-b-03/s14/near10/chunk-008.json

@@ -1,0 +1,75 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/remnants.test.ts (14 tests | 2 failed) 1468ms
+   ❯ a face without land for a plot is no block (`noCrumb`) (5)
+     × 10 m x 9 m: 12 m² of land 59ms
+     × a quarter of crumbs alone has no block and is refused nothing 11ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 26 passed (28)
+   Start at  07:49:37
+   Duration  10.40s (tests 54%, transform 36%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.62s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 961330275 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=961330275 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/remnants.test.ts > a face without land for a plot is no block (`noCrumb`) > 10 m x 9 m: 12 m² of land
+AssertionError: expected [ { kind: 'part', areaCm2: 120000 } ] to deeply equal [ { kind: 'crumb', areaCm2: 120000 } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "areaCm2": 120000,
+-     "kind": "crumb",
++     "kind": "part",
+    },
+  ]
+
+ ❯ test/infill/plan/remnants.test.ts:39:31
+     37|   ] as const)('%s', { timeout: 60_000 }, (_, w, h, remnant, outcome) =…
+     38|     const p = now(box(w, h));
+     39|     expect(p.report.remnants).toEqual([remnant]);
+       |                               ^
+     40|     expect([p.blocks, p.blockFaces, p.minted, p.stopped, p.report.bloc…
+     41|     expect([p.report.builtAreaCm2, p.report.residueAreaCm2, p.report.r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/remnants.test.ts > a face without land for a plot is no block (`noCrumb`) > a quarter of crumbs alone has no block and is refused nothing
+AssertionError: expected [ { …(20) } ] to match object [ { blocks: +0, …(1) } ]
+(24 matching properties omitted from actual)
+
+- Expected
++ Received
+
+@@ -2,10 +2,10 @@
+    {
+      "blocks": 0,
+      "remnants": [
+        {
+          "areaCm2": 120000,
+-         "kind": "crumb",
++         "kind": "part",
+        },
+      ],
+    },
+  ]
+
+ ❯ test/infill/plan/remnants.test.ts:71:37
+     69|     const { blocks, lanes, infill } = runFixture(f, { districts: f.inp…
+     70|     expect([blocks, lanes, infill.blockFaces, infill.report.refused]).…
+     71|     expect(infill.report.districts).toMatchObject([{ blocks: 0, remnan…
+       |                                     ^
+     72|   });
+     73| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

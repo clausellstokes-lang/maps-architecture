@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/sweep.test.ts (11 tests | 1 failed) 3274ms
+   ❯ the sweep's feet (3)
+     × a side as long as the floor is among them, a shorter one is not 7ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  07:46:55
+   Duration  7.38s (transform 46%, tests 45%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.33s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1313953713 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1313953713 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/sweep.test.ts > the sweep's feet > a side as long as the floor is among them, a shorter one is not
+AssertionError: expected [ …(10) ] to have a length of 20 but got 10
+
+- Expected
++ Received
+
+- 20
++ 10
+
+ ❯ test/infill/plan/sweep.test.ts:39:43
+     37|
+     38|   it('a side as long as the floor is among them, a shorter one is not'…
+     39|     expect(feet([ring(TRAPEZOID)], 5000)).toHaveLength(20);
+       |                                           ^
+     40|     expect(feet([ring(TRAPEZOID)], 5001).map((f) => [f[0], f[1]])).toE…
+     41|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

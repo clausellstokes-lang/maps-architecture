@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/long.test.ts (13 tests | 1 failed) 1655ms
+   ❯ a long face is cut across, and between two streets where it can be (line 2) (8)
+     × a planned lane that waited is told of as any other 27ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 30 passed (31)
+   Start at  07:45:21
+   Duration  6.16s (transform 55%, tests 31%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.23s · 55% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1351801363 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1351801363 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a long face is cut across, and between two streets where it can be (line 2) > a planned lane that waited is told of as any other
+AssertionError: expected [ 'way:5dgfvmy8cvz14', …(3) ] to deeply equal [ 'way:74jtgj426sdmy', …(4) ]
+
+- Expected
++ Received
+
+  [
+-   "way:74jtgj426sdmy",
+    "way:5dgfvmy8cvz14",
+    "way:3qyzbp1c8w0pf",
+    "way:6xrtafwywp07s",
+    "way:42x1y5x1j3c4w",
+  ]
+
+ ❯ test/infill/plan/long.test.ts:184:37
+    182|     const p = planOf(oneStreet('south'), AT_THE_SWITCH, { ...REAR, lai…
+    183|     const cuts = p.report.rungs.filter((r) => r.outcome === 'cut');
+    184|     expect(told.map((x) => x.lane)).toEqual(p.lanes.filter((_, i) => c…
+       |                                     ^
+    185|     expect([told[0].plan.attempt, Math.round(told[0].cut.points[0].x)]…
+    186|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/build-wt/plat
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  06:36:03
+   Duration  210.01s (tests 97%, transform 3%)
+

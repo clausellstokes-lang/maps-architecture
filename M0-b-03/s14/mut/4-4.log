@@ -1,0 +1,91 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/remnants.test.ts (14 tests | 3 failed) 1287ms
+   ❯ every part of a face at the floor is a block of its own (`everyPart`) (9)
+     × three parts, the small one 11 m wide, under the floor 29ms
+     × the floor is asked of the circle too: a bent arm 4.8 m wide in a box of 21 m is no block 24ms
+     × a part cut at its turn, and one that goes with a child face: each piece of land is held once, or told once 82ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 25 passed (28)
+   Start at  07:47:59
+   Duration  10.39s (tests 52%, transform 37%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.71s · 37% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -426722012 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-426722012 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/remnants.test.ts > every part of a face at the floor is a block of its own (`everyPart`) > three parts, the small one 11 m wide, under the floor
+AssertionError: expected [ 2452, 627, 123 ] to deeply equal [ 2452, 627 ]
+
+- Expected
++ Received
+
+  [
+    2452,
+    627,
++   123,
+  ]
+
+ ❯ test/infill/plan/remnants.test.ts:85:19
+     83|   ] as const)('three parts, the small one %s', { timeout: 60_000 }, (_…
+     84|     const p = now(three(small));
+     85|     expect(m2(p)).toEqual(land);
+       |                   ^
+     86|     expect(p.report.remnants).toEqual(remnants);
+     87|     expect(p.counts.further).toEqual({ stopped: land.length - 1, cut: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/infill/plan/remnants.test.ts > every part of a face at the floor is a block of its own (`everyPart`) > the floor is asked of the circle too: a bent arm 4.8 m wide in a box of 21 m is no block
+AssertionError: expected [ 2, [] ] to deeply equal [ 1, [ { kind: 'part', …(1) } ] ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   [
+-     {
+-       "areaCm2": 2113021,
+-       "kind": "part",
+-     },
+-   ],
++   2,
++   [],
+  ]
+
+ ❯ test/infill/plan/remnants.test.ts:114:50
+    112|     const arm = edgeOf(p, 0)[1];
+    113|     expect(ringArea(arm.rings[0])).toBeGreaterThan(1_500_000);
+    114|     expect([p.report.blocks, p.report.remnants]).toEqual([1, [{ kind: …
+       |                                                  ^
+    115|   });
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/infill/plan/remnants.test.ts > every part of a face at the floor is a block of its own (`everyPart`) > a part cut at its turn, and one that goes with a child face: each piece of land is held once, or told once
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/infill/plan/remnants.test.ts:127:70
+    125|     const p = now(joined(15_000, 2300, 9000, 9000, 1700));
+    126|     expect(p.counts.further).toMatchObject({ cut: 1, blocks: 0 });
+    127|     expect(p.report.remnants.filter((x) => x.areaCm2 === 1_230_639)).t…
+       |                                                                      ^
+    128|     expect(p.counts.further.under).toBe(p.report.remnants.length);
+    129|     // Every part of every face as it stands: one block's, or a remnan…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

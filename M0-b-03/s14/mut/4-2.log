@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/remnants.test.ts (14 tests | 1 failed) 1327ms
+   ❯ every part of a face at the floor is a block of its own (`everyPart`) (9)
+     × the floor is asked of the circle too: a bent arm 4.8 m wide in a box of 21 m is no block 21ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 27 passed (28)
+   Start at  07:47:38
+   Duration  9.64s (tests 53%, transform 36%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.37s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -463375293 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-463375293 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/remnants.test.ts > every part of a face at the floor is a block of its own (`everyPart`) > the floor is asked of the circle too: a bent arm 4.8 m wide in a box of 21 m is no block
+AssertionError: expected [ 2, [] ] to deeply equal [ 1, [ { kind: 'part', …(1) } ] ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   [
+-     {
+-       "areaCm2": 2113021,
+-       "kind": "part",
+-     },
+-   ],
++   2,
++   [],
+  ]
+
+ ❯ test/infill/plan/remnants.test.ts:114:50
+    112|     const arm = edgeOf(p, 0)[1];
+    113|     expect(ringArea(arm.rings[0])).toBeGreaterThan(1_500_000);
+    114|     expect([p.report.blocks, p.report.remnants]).toEqual([1, [{ kind: …
+       |                                                  ^
+    115|   });
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

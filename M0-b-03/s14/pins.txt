@@ -1,0 +1,50 @@
+16000 undefined blocks 40 of 40
+16000 MFCG blocks 40 of 40
+16001 undefined blocks 0 of 40
+16001 MFCG blocks 40 of 40
+20000 undefined blocks 0 of 40
+20000 MFCG blocks 40 of 40 16000 Infinity
+sliver 300 x 11 {"how":"stop","stops":"long","rungs":"a:refused:width: a:refused:width: a:refused:width: b:refused:width: c:refused:width: c:refused:width:1 c:refused:width:2 c:refused:width:3 c:refused:width:4 c:refused:width:5 c:refused:width:6 c:refused:width:7 c:refused:width:8 c:refused:width:9 c:refused:width:10","ends":[],"lanes":[],"res":0,"warn":{},"remnants":[],"further":{"stopped":0,"cut":0,"under":0,"blocks":0},"land":[0]}
+sliver 300 x 11 AS ARENA {"how":"stop","stops":"long","rungs":"a:refused:width: a:refused:width: a:refused:width: b:refused:width: c:refused:width:","ends":[],"lanes":[],"res":0,"warn":{},"remnants":[],"further":{"stopped":0,"cut":0,"under":0,"blocks":0},"land":[0]} 14700000
+L arms 11 m {"how":"court","stops":"cut","rungs":"pre:refused:width: a:refused:width: a:refused:width: a:refused:width: b:refused:width: c:refused:width: c:refused:width:1 c:refused:width:2 c:refused:width:3 c:refused:width:4 c:refused:width:5 c:refused:width:6 c:refused:width:7 c:refused:width:8 c:refused:width:9 c:refused:width:10 c:refused:width:11 c:refused:width:12 c:refused:width:13 c:refused:width:14 c:refused:width:15 c:refused:width:16 c:refused:width:17 c:refused:width:18 c:refused:width:19 c:refused:width:20 d:block::","ends":[],"lanes":[],"res":8169962,"warn":{},"remnants":[],"further":{"stopped":0,"cut":0,"under":0,"blocks":0},"land":[0]}
+L arms 11 m AS ARENA {"how":"court","stops":"cut","rungs":"pre:refused:width: a:refused:width: a:refused:width: a:refused:width: b:refused:width: c:refused:width: d:block::","ends":[],"lanes":[],"res":8169962,"warn":{},"remnants":[],"further":{"stopped":0,"cut":0,"under":0,"blocks":0},"land":[0]} 8169962
+HALF seed 1 off first 15915,0 15915,300 15915,2700 15915,3000 | on first 15915,0 15915,300 15915,2700 15915,3000 | a:cut:
+HALF seed 2 off first 11314,0 11314,300 11314,3000 | on first 19405,0 19405,300 19405,2700 19405,3000 | a:refused:waits a:cut: a:cut: a:cut: a:cut: a:cut:
+HALF seed 3 off first 16388,0 16388,300 16388,2700 16388,3000 | on first 16388,0 16388,300 16388,2700 16388,3000 | a:cut: a:refused:waits a:refused:waits a:refused:waits b:refused:waits c:refused:waits
+HALF seed 4 off first 15930,0 15930,300 15930,2700 15930,3000 | on first 15930,0 15930,300 15930,2700 15930,3000 | a:cut:
+HALF seed 5 off first 12252,0 12252,300 12252,3000 | on first 12252,0 12252,300 12252,3000 | a:cut: a:cut:
+HALF seed 6 off first 10528,0 10528,300 10528,3000 | on first 10528,0 10528,300 10528,3000 | a:cut: a:cut:
+HALF seed 7 off first 10168,0 10168,300 10168,3000 | on first 16104,0 16104,300 16104,2700 16104,3000 | a:refused:waits a:cut:
+HALF seed 8 off first 15870,0 15870,300 15870,2700 15870,3000 | on first 15870,0 15870,300 15870,2700 15870,3000 | a:cut: a:cut:
+HALF seed 9 off first 20136,0 20136,300 20136,2700 20136,3000 | on first 20136,0 20136,300 20136,2700 20136,3000 | a:cut: a:cut: a:none:failed a:cut: a:cut:
+HALF seed 10 off first 18311,0 18311,300 18311,2700 18311,3000 | on first 18311,0 18311,300 18311,2700 18311,3000 | a:cut: a:cut: a:cut:
+HALF seed 11 off first 16146,0 16146,300 16146,2700 16146,3000 | on first 16146,0 16146,300 16146,2700 16146,3000 | a:cut: a:cut: a:cut: a:cut: a:cut:
+HALF seed 12 off first 12393,0 12393,300 12393,3000 | on first 12393,0 12393,300 12393,3000 | a:cut: a:cut: a:cut: a:cut:
+HALF seed 13 off first 16898,0 16898,300 16898,2700 16898,3000 | on first 16898,0 16898,300 16898,2700 16898,3000 | a:cut: a:refused:waits a:refused:waits a:refused:waits b:refused:waits c:refused:waits
+HALF seed 14 off first 14117,0 14117,300 14117,3000 | on first 19310,0 19310,300 19310,2700 19310,3000 | a:refused:waits a:cut: a:refused:waits a:refused:waits a:refused:waits b:refused:waits
+HALF seed 15 off first 17279,0 17279,300 17279,2700 17279,3000 | on first 17279,0 17279,300 17279,2700 17279,3000 | a:cut: a:refused:waits a:refused:waits a:refused:waits b:refused:waits c:refused:waits
+HALF seed 16 off first 15000,0 15002,300 15018,2700 15021,3000 | on first 15000,0 15002,300 15018,2700 15021,3000 | a:cut: a:cut: a:cut: a:cut: a:cut: a:cut:
+HALF seed 17 off first 15386,0 15387,300 15397,2700 15398,3000 | on first 15386,0 15387,300 15397,2700 15398,3000 | a:refused:landing a:cut:
+HALF seed 18 off first 11257,0 11257,300 11257,3000 | on first 11257,0 11257,300 11257,3000 | a:cut: a:cut: a:cut: a:cut:
+HALF seed 19 off first 14130,0 14130,300 14130,3000 | on first 14130,0 14130,300 14130,3000 | a:cut: a:cut: a:cut: a:cut:
+HALF seed 20 off first 14233,0 14233,300 14233,3000 | on first 14233,0 14233,300 14233,3000 | a:cut: a:cut: a:cut: a:cut: a:cut:
+HALF seed 21 off first 17869,0 17869,300 17869,2700 17869,3000 | on first 17869,0 17869,300 17869,2700 17869,3000 | a:cut: a:refused:waits a:refused:waits a:refused:waits b:refused:waits c:refused:waits
+HALF seed 22 off first 18983,0 18983,300 18983,2700 18983,3000 | on first 18983,0 18983,300 18983,2700 18983,3000 | a:cut: a:refused:waits a:refused:waits a:refused:waits b:refused:waits c:refused:waits
+HALF seed 23 off first 15066,0 15067,300 15082,2700 15084,3000 | on first 15066,0 15067,300 15082,2700 15084,3000 | a:cut: a:cut: a:cut: a:cut:
+HALF seed 24 off first 13705,0 13705,300 13705,3000 | on first 17093,0 17093,300 17093,2700 17093,3000 | a:refused:waits a:none:failed a:cut: a:cut: a:cut: a:cut:
+HALF seed 25 off first 14013,0 14013,300 14013,3000 | on first 14013,0 14013,300 14013,3000 | a:cut: a:cut: a:cut:
+HALF seed 26 off first 16511,0 16511,300 16511,2700 16511,3000 | on first 16511,0 16511,300 16511,2700 16511,3000 | a:cut: a:cut:
+HALF seed 27 off first 15304,0 15305,300 15316,2700 15317,3000 | on first 15304,0 15305,300 15316,2700 15317,3000 | a:cut:
+HALF seed 28 off first 18031,0 18031,300 18031,2700 18031,3000 | on first 18031,0 18031,300 18031,2700 18031,3000 | a:cut: a:cut: a:cut: a:cut: a:cut: a:cut:
+HALF seed 29 off first 14307,0 14307,300 14307,3000 | on first 14307,0 14307,300 14307,3000 | a:cut: a:cut: a:cut: a:cut: a:cut:
+HALF seed 30 off first 13311,0 13311,300 13311,3000 | on first 17610,0 17610,300 17610,2700 17610,3000 | a:refused:waits a:refused:waits a:cut: a:refused:waits a:refused:waits a:refused:waits
+SAME 1 true cut,cut,cut,cut,cut,block,block,cut,cut,block,block,block,block,cut,cut,block,block,cut,block,block,cut,cut,block,cut,block,block,cut,cut,cut,block,block,cut,block,block,cut,block,block
+SAME 2 true cut,cut,cut,cut,cut,block,block,block,cut,cut,block,block,block,cut,cut,block,cut,block,block,block,cut,cut,cut,block,cut,block,block,cut,block,cut,block,block,cut,cut,block,cut,block,block,cut,block,block
+SAME 3 true cut,cut,cut,cut,block,block,cut,block,cut,block,block,cut,cut,block,cut,block,block,cut,cut,block,block,block,cut,cut,cut,cut,block,block,block,block,cut,block,cut,block,cut,block,block
+SAME 4 true cut,cut,cut,cut,cut,block,cut,block,block,cut,block,block,cut,cut,block,block,cut,block,block,cut,block,cut,block,block,cut,cut,cut,block,block,cut,block,block,cut,cut,cut,block,block,cut,block,block,cut,cut,block,block,cut,block,block
+SAME 5 true cut,cut,cut,cut,block,block,cut,block,block,cut,cut,block,cut,block,block,block,cut,cut,cut,block,block,cut,cut,cut,block,cut,block,block,block,block,cut,cut,block,block,cut,block,block
+THREE 3100 2400 {"stopped":2,"cut":0,"under":0,"blocks":0} [] blocks 2452:1:0 627:1:0 326:1:0 stops block,block,block lanes 0 ended [{"face":0,"block":0}] | off {"stopped":1,"cut":0,"under":1,"blocks":1} 2452:1 lanes 0 main same true
+THREE 3100 1700 {"stopped":1,"cut":0,"under":1,"blocks":0} [{"kind":"part","areaCm2":1230639}] blocks 2452:1:0 627:1:0 stops block,block lanes 0 ended [{"face":0,"block":0}] | off {"stopped":1,"cut":0,"under":1,"blocks":1} 2452:1 lanes 0 main same true
+THREE 3100 1810 {"stopped":2,"cut":0,"under":0,"blocks":0} [] blocks 2452:1:0 627:1:0 148:1:0 stops block,block,block lanes 0 ended [{"face":0,"block":0}] | off {"stopped":1,"cut":0,"under":1,"blocks":1} 2452:1 lanes 0 main same true
+THREE 5600 1700 {"stopped":1,"cut":0,"under":1,"blocks":0} [{"kind":"part","areaCm2":1230639}] blocks 2452:1:0 1252:1:0 stops block,block lanes 0 ended [{"face":0,"block":0}] | off {"stopped":1,"cut":0,"under":1,"blocks":1} 2452:1 lanes 0 main same true
+BACK {"stopped":0,"cut":2,"under":0,"blocks":0} rear_plots,rear_plots,back_lane,rear_plots,rear_plots,rear_plots 4 [{"face":1,"block":0},{"face":2,"block":1},{"face":1,"block":2},{"face":3,"block":2},{"face":4,"block":3},{"face":1,"block":4},{"face":0,"block":5}] a:cut deep:landing a:cut deep:width deep:cut a:cut deep:width deep:width deep:width

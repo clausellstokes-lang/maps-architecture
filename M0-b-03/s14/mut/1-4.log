@@ -1,0 +1,188 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/long.test.ts (13 tests | 5 failed) 2118ms
+   ❯ a face that is narrow enough for a block and too long (line 1) (5)
+     × 300 m x 11 m, thinner than the floor: no cut divides it, and it is an ordinary block that tells of nothing 64ms
+     × its interior is drawn as any block's: a court drawn for a deep one is no residue 262ms
+     × rung (c) has the midpoint's foot alone, whatever the area, and the ends of its slide are not squared 44ms
+     × a work limit that halts the ladder on it leaves it an ordinary block, and the halt stays told 7ms
+   ❯ a long face is cut across, and between two streets where it can be (line 2) (8)
+     × those that wait are tried in their order, each once, and with none that stands the face is a block 14ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 26 passed (31)
+   Start at  07:42:24
+   Duration  7.98s (transform 55%, tests 30%, import 14%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.20s · 55% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -192579629 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-192579629 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a face that is narrow enough for a block and too long (line 1) > 300 m x 11 m, thinner than the floor: no cut divides it, and it is an ordinary block that tells of nothing
+AssertionError: expected { …(20) } to deeply equal { …(20) }
+
+- Expected
++ Received
+
+@@ -7,11 +7,11 @@
+      {
+        "depth": 0,
+        "face": "face:242h2km49qfs4",
+        "facesAfter": 1,
+        "kernelCalls": 0,
+-       "outcome": "block",
++       "outcome": "court",
+      },
+    ],
+    "lRefCm": 30000,
+    "laneLengths": [],
+    "lanes": 0,
+@@ -20,13 +20,13 @@
+      "kernelCalls": 4480,
+      "recursionDepth": 28,
+    },
+    "p": 0.5754654058555687,
+    "remnants": [],
+-   "residueAreaCm2": 0,
+-   "residueShare": 0,
+-   "residueSoftExceeded": false,
++   "residueAreaCm2": 14700000,
++   "residueShare": 1,
++   "residueSoftExceeded": true,
+    "rungs": [
+      {
+        "attempt": 0,
+        "face": "face:242h2km49qfs4",
+        "key": "S8/cut.t@face:242h2km49qfs4",
+
+ ❯ asTheArena test/infill/plan/long.test.ts:29:20
+     27|   const p = planOf(make(), {}, REAR);
+     28|   const a = onTheArena(make(), REAR);
+     29|   expect(p.report).toEqual(a.infill.report.districts[0]);
+       |                    ^
+     30|   expect(p.blockFaces.map((b) => [b.block, b.kerb, b.how, b.stop])).to…
+     31|   return p;
+ ❯ test/infill/plan/long.test.ts:47:72
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a face that is narrow enough for a block and too long (line 1) > its interior is drawn as any block's: a court drawn for a deep one is no residue
+AssertionError: expected [ { …(6) } ] to match object [ { how: 'stop' } ]
+(15 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  [
+    {
+-     "how": "stop",
++     "how": "court",
+    },
+  ]
+
+ ❯ test/infill/plan/long.test.ts:64:30
+     62|       expect(deep.length).toBeGreaterThan(3);
+     63|       for (const p of deep) {
+     64|         expect(p.blockFaces).toMatchObject([{ how: 'stop' }]);
+       |                              ^
+     65|         expect(p.blocks).toMatchObject([{ depthClass: 'deep', interior…
+     66|         expect([p.report.residueAreaCm2, rungsOf(p).filter((r) => /^(d…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a face that is narrow enough for a block and too long (line 1) > rung (c) has the midpoint's foot alone, whatever the area, and the ends of its slide are not squared
+AssertionError: expected { …(20) } to deeply equal { …(20) }
+
+- Expected
++ Received
+
+@@ -7,11 +7,11 @@
+      {
+        "depth": 0,
+        "face": "face:242h2km49qfs4",
+        "facesAfter": 1,
+        "kernelCalls": 0,
+-       "outcome": "block",
++       "outcome": "court",
+      },
+    ],
+    "lRefCm": 60000,
+    "laneLengths": [],
+    "lanes": 0,
+@@ -20,13 +20,13 @@
+      "kernelCalls": 4928,
+      "recursionDepth": 32,
+    },
+    "p": 0.5754654058555687,
+    "remnants": [],
+-   "residueAreaCm2": 0,
+-   "residueShare": 0,
+-   "residueSoftExceeded": false,
++   "residueAreaCm2": 35046000,
++   "residueShare": 1,
++   "residueSoftExceeded": true,
+    "rungs": [
+      {
+        "attempt": 0,
+        "face": "face:242h2km49qfs4",
+        "key": "S8/cut.t@face:242h2km49qfs4",
+
+ ❯ asTheArena test/infill/plan/long.test.ts:29:20
+     27|   const p = planOf(make(), {}, REAR);
+     28|   const a = onTheArena(make(), REAR);
+     29|   expect(p.report).toEqual(a.infill.report.districts[0]);
+       |                    ^
+     30|   expect(p.blockFaces.map((b) => [b.block, b.kerb, b.how, b.stop])).to…
+     31|   return p;
+ ❯ test/infill/plan/long.test.ts:74:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a face that is narrow enough for a block and too long (line 1) > a work limit that halts the ladder on it leaves it an ordinary block, and the halt stays told
+AssertionError: expected [ 'court' ] to deeply equal [ 'stop' ]
+
+- Expected
++ Received
+
+  [
+-   "stop",
++   "court",
+  ]
+
+ ❯ holds test/infill/plan/long.test.ts:93:46
+     91|     const holds = (p: Pick<DistrictPlan, 'report' | 'blockFaces'>, lim…
+     92|       expect(p.report.workCut).toEqual([{ counter: 'cut.candidates', c…
+     93|       expect(p.blockFaces.map((b) => b.how)).toEqual(['stop']);
+       |                                              ^
+     94|       expect(p.report.faces.map((x) => x.outcome)).toEqual(['block']);
+     95|       expect(p.report.rungs.filter((r) => ['d', 'work', 'unresolved'].…
+ ❯ test/infill/plan/long.test.ts:104:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a long face is cut across, and between two streets where it can be (line 2) > those that wait are tried in their order, each once, and with none that stands the face is a block
+AssertionError: expected [ 'court' ] to deeply equal [ 'stop' ]
+
+- Expected
++ Received
+
+  [
+-   "stop",
++   "court",
+  ]
+
+ ❯ test/infill/plan/long.test.ts:177:44
+    175|     expect(told.filter((r) => r.why === 'E_NOT_TWO_CROSSINGS').map(({ …
+    176|     expect(p.report.work.candidates).toBe(15);
+    177|     expect(p.blockFaces.map((b) => b.how)).toEqual(['stop']);
+       |                                            ^
+    178|   });
+    179|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+

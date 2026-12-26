@@ -1,0 +1,6 @@
+base-wt 1 flat-8.cap ms 8163 cpu 8062 blocks 1106 lanes 1166 dead 340 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":103}
+d-wt 1 flat-8.cap ms 7712 cpu 8433 blocks 1124 lanes 1188 dead 358 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":103}
+d-wt 2 flat-8.cap ms 6933 cpu 8429 blocks 1124 lanes 1188 dead 358 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":103}
+base-wt 2 flat-8.cap ms 6991 cpu 8281 blocks 1106 lanes 1166 dead 340 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":103}
+base-wt 3 flat-8.cap ms 6553 cpu 8088 blocks 1106 lanes 1166 dead 340 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":103}
+d-wt 3 flat-8.cap ms 8630 cpu 8498 blocks 1124 lanes 1188 dead 358 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":103}

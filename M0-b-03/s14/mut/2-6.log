@@ -1,0 +1,156 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/long.test.ts (13 tests | 4 failed) 1662ms
+   ❯ a long face is cut across, and between two streets where it can be (line 2) (8)
+     × a street on the south side alone: every cut waits or is refused as lengthwise, and the first that waited stands, square across 12ms
+     × a street on the north side alone: every cut waits or is refused as lengthwise, and the first that waited stands, square across 6ms
+     × those that wait are tried in their order, each once, and with none that stands the face is a block 8ms
+     × a planned lane that waited is told of as any other 7ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 27 passed (31)
+   Start at  07:45:01
+   Duration  6.11s (transform 54%, tests 31%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.17s · 54% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1314140990 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1314140990 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a long face is cut across, and between two streets where it can be (line 2) > a street on the south side alone: every cut waits or is refused as lengthwise, and the first that waited stands, square across
+ FAIL  |layout| test/infill/plan/long.test.ts > a long face is cut across, and between two streets where it can be (line 2) > a street on the north side alone: every cut waits or is refused as lengthwise, and the first that waited stands, square across
+AssertionError: expected [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, …(9) ] to deeply equal [ Array(20) ]
+
+- Expected
++ Received
+
+@@ -16,7 +16,6 @@
+    15,
+    16,
+    17,
+    18,
+    19,
+-   20,
+  ]
+
+ ❯ test/infill/plan/long.test.ts:156:39
+    154|     // The short sides are the third and fourth run: a foot on one is …
+    155|     const swept = p.report.rungs.slice(5, first);
+    156|     expect(swept.map((r) => r.place)).toEqual(Array.from({ length: 20 …
+       |                                       ^
+    157|     expect(swept.slice(0, 8).map((r) => r.why)).toEqual(['waits', 'wai…
+    158|     expect(swept.filter((r) => r.why === 'lengthwise').map((r) => (r.p…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a long face is cut across, and between two streets where it can be (line 2) > those that wait are tried in their order, each once, and with none that stands the face is a block
+AssertionError: expected [] to deeply equal [ …(15) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "attempt": 0,
+-     "place": undefined,
+-     "rung": "a",
+-   },
+-   {
+-     "attempt": 1,
+-     "place": undefined,
+-     "rung": "a",
+-   },
+-   {
+-     "attempt": 2,
+-     "place": undefined,
+-     "rung": "a",
+-   },
+-   {
+-     "attempt": 0,
+-     "place": undefined,
+-     "rung": "b",
+-   },
+-   {
+-     "attempt": 0,
+-     "place": undefined,
+-     "rung": "c",
+-   },
+-   {
+-     "attempt": 0,
+-     "place": 1,
+-     "rung": "c",
+-   },
+-   {
+-     "attempt": 0,
+-     "place": 2,
+-     "rung": "c",
+-   },
+-   {
+-     "attempt": 0,
+-     "place": 5,
+-     "rung": "c",
+-   },
+-   {
+-     "attempt": 0,
+-     "place": 6,
+-     "rung": "c",
+-   },
+-   {
+-     "attempt": 0,
+-     "place": 9,
+-     "rung": "c",
+-   },
+-   {
+-     "attempt": 0,
+-     "place": 10,
+-     "rung": "c",
+-   },
+-   {
+-     "attempt": 0,
+-     "place": 13,
+-     "rung": "c",
+-   },
+-   {
+-     "attempt": 0,
+-     "place": 14,
+-     "rung": "c",
+-   },
+-   {
+-     "attempt": 0,
+-     "place": 17,
+-     "rung": "c",
+-   },
+-   {
+-     "attempt": 0,
+-     "place": 18,
+-     "rung": "c",
+-   },
+- ]
++ []
+
+ ❯ test/infill/plan/long.test.ts:175:94
+    173|     const waits = told.filter((r) => r.why === 'waits').map(({ why: _,…
+    174|     expect(waits).toHaveLength(15);
+    175|     expect(told.filter((r) => r.why === 'E_NOT_TWO_CROSSINGS').map(({ …
+       |                                                                                              ^
+    176|     expect(p.report.work.candidates).toBe(15);
+    177|     expect(p.blockFaces.map((b) => b.how)).toEqual(['stop']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/infill/plan/long.test.ts > a long face is cut across, and between two streets where it can be (line 2) > a planned lane that waited is told of as any other
+TypeError: Cannot read properties of undefined (reading 'plan')
+ ❯ test/infill/plan/long.test.ts:185:21
+    183|     const cuts = p.report.rungs.filter((r) => r.outcome === 'cut');
+    184|     expect(told.map((x) => x.lane)).toEqual(p.lanes.filter((_, i) => c…
+    185|     expect([told[0].plan.attempt, Math.round(told[0].cut.points[0].x)]…
+       |                     ^
+    186|   });
+    187|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+

@@ -1,0 +1,122 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/build-wt/plat
+
+ ❯ |layout| test/infill/plan/ladder.test.ts (14 tests | 4 failed) 5996ms
+   ❯ a face whose road edge stands in several parts (Q220) (5)
+     × the largest stops: it is the block, whole and recorded once; the other is cut under the key of the face at index 7, and its pieces are blocks 23ms
+     × a part under the bound is counted and not recorded; one that stops is an entry of its block, without an interior of its own 18ms
+     × every face is written down as it ended: its block, a spine's two halves theirs, or no land of its own; once unless a further part was cut (round S12, line 2) 303ms
+     × a cut that would cross land recorded already is refused `part` 16ms
+ ❯ |layout| test/infill/plan/judge.test.ts (6 tests | 1 failed) 210ms
+   ❯ each judgement is its original to the bit (2)
+     × the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 87ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/judge.test.ts > each judgement is its original to the bit > the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test
+AssertionError: split: expected 0 to be greater than 10
+ ❯ test/infill/plan/judge.test.ts:108:60
+    106|       }),
+    107|     );
+    108|     for (const [k, n] of Object.entries(met)) expect(n, k).toBeGreater…
+       |                                                            ^
+    109|   });
+    110|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > the largest stops: it is the block, whole and recorded once; the other is cut under the key of the face at index 7, and its pieces are blocks
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "face:242h2km49qfs4",
+-     "block",
++     "cut",
+    ],
+    [
+-     "face:133dtb0ry6bze",
++     "face:b35egsm13b46r",
+      "cut",
+    ],
+  ]
+
+ ❯ test/infill/plan/ladder.test.ts:311:72
+    309|     const K = keyed(cellKey(f), 0);
+    310|     const [strip, field] = [P(10_000, 1150), P(23_600, 2800)];
+    311|     expect(p.report.faces.slice(0, 2).map((x) => [x.face, x.outcome]))…
+       |                                                                        ^
+    312|     expect(p.lanes[0].id).toBe(addressOf('way', keyed(keyed(K, 7), 0),…
+    313|     expect(p.blockFaces[0].block).toBe(addressOf('block', K, GROUND));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > a part under the bound is counted and not recorded; one that stops is an entry of its block, without an interior of its own
+AssertionError: expected [ { …(4) }, { …(4) } ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ test/infill/plan/ladder.test.ts:333:27
+    331|     const small = planOf(joined(20_000, 2300, 2400, 2400), ALL, REAR);
+    332|     expect(small.counts.further).toEqual({ stopped: 0, cut: 0, under: …
+    333|     expect(pieces(small)).toHaveLength(1);
+       |                           ^
+    334|     // 35 m: larger than the bound and, at this seed, under the depth …
+    335|     const f = joined(20_000, 2300, 3100, 3100);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > every face is written down as it ended: its block, a spine's two halves theirs, or no land of its own; once unless a further part was cut (round S12, line 2)
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/infill/plan/ladder.test.ts:379:36
+    377|     // The strip stops and the field beside it is cut: the face ends a…
+    378|     const cut = planOf(joined(20_000, 2300, 5600, 5600), ALL, REAR);
+    379|     expect(cut.counts.further.cut).toBe(1);
+       |                                    ^
+    380|     expect(cut.ended[0]).toEqual({ face: 0, block: 0 });
+    381|     expect(new Set(cut.ended.map((x) => x.face))).toEqual(new Set(cut.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > a cut that would cross land recorded already is refused `part`
+AssertionError: expected [ 'long', 'cut' ] to deeply equal [ 'block', 'cut' ]
+
+- Expected
++ Received
+
+  [
+-   "block",
++   "long",
+    "cut",
+  ]
+
+ ❯ test/infill/plan/ladder.test.ts:405:50
+    403|     const edges: PlanParts = { ...PARTS, exactRegionOfRecord: (r) => (…
+    404|     const p = planOf(f, ALL, REAR, 0, edges);
+    405|     expect(p.report.stops.map((x) => x.outcome)).toEqual(['block', 'cu…
+       |                                                  ^
+    406|     expect(p.report.rungs.filter((r) => r.why === 'part').length).toBe…
+    407|     expect(p.lanes).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed | 44 passed (46)
+      Tests  5 failed | 473 passed | 1 skipped (479)
+   Start at  06:45:59
+   Duration  181.38s (tests 75%, import 18%, transform 6%, setup 1%)
+

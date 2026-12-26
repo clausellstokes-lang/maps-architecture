@@ -1,0 +1,667 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/sweep.test.ts (11 tests | 6 failed) 609ms
+   ❯ a face the ladder gave up is cut from another place (8)
+     × after kerb-arrival: a court without the sweep, cut at place 2 with it 138ms
+     × after contact: a court without the sweep, cut at place 2 with it 47ms
+     × after landing: a court without the sweep, cut at place 8 with it 60ms
+     × a face over the bound of a court is swept as well, once its slide and its squared ends are through 40ms
+     × a work limit that halts in the sweep ends it, and the face is cut short as before 8ms
+     × a face that is cut without it is cut as before: the holed stars that leave no court, the slide's cuts among them 264ms
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 5 passed (11)
+   Start at  07:46:18
+   Duration  4.35s (transform 72%, tests 15%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.02s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1702935019 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1702935019 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/sweep.test.ts > a face the ladder gave up is cut from another place > after kerb-arrival: a court without the sweep, cut at place 2 with it
+ FAIL  |layout| test/infill/plan/sweep.test.ts > a face the ladder gave up is cut from another place > after contact: a court without the sweep, cut at place 2 with it
+AssertionError: expected [ [ 2, 'c', undefined ] ] to deeply equal [ [ 1, 'c', undefined ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     1,
+-     "c",
+-     undefined,
+-   ],
+-   [
+      2,
+      "c",
+      undefined,
+    ],
+  ]
+
+ ❯ test/infill/plan/sweep.test.ts:72:58
+     70|     const lines = swept(on);
+     71|     expect(new Set(lines.map((r) => r.face))).toEqual(new Set([court])…
+     72|     expect(lines.map((r) => [r.place, r.rung, r.slide])).toEqual(Array…
+       |                                                          ^
+     73|     expect(lines.map((r) => r.outcome)).toEqual([...Array.from({ lengt…
+     74|     // What was cut before the court is cut as it was, and the court's…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |layout| test/infill/plan/sweep.test.ts > a face the ladder gave up is cut from another place > after landing: a court without the sweep, cut at place 8 with it
+AssertionError: expected [ [ 8, 'c', undefined ] ] to deeply equal [ [ 1, 'c', undefined ], …(7) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     1,
+-     "c",
+-     undefined,
+-   ],
+-   [
+-     2,
+-     "c",
+-     undefined,
+-   ],
+-   [
+-     3,
+-     "c",
+-     undefined,
+-   ],
+-   [
+-     4,
+-     "c",
+-     undefined,
+-   ],
+-   [
+-     5,
+-     "c",
+-     undefined,
+-   ],
+-   [
+-     6,
+-     "c",
+-     undefined,
+-   ],
+-   [
+-     7,
+-     "c",
+-     undefined,
+-   ],
+-   [
+      8,
+      "c",
+      undefined,
+    ],
+  ]
+
+ ❯ test/infill/plan/sweep.test.ts:72:58
+     70|     const lines = swept(on);
+     71|     expect(new Set(lines.map((r) => r.face))).toEqual(new Set([court])…
+     72|     expect(lines.map((r) => [r.place, r.rung, r.slide])).toEqual(Array…
+       |                                                          ^
+     73|     expect(lines.map((r) => r.outcome)).toEqual([...Array.from({ lengt…
+     74|     // What was cut before the court is cut as it was, and the court's…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |layout| test/infill/plan/sweep.test.ts > a face the ladder gave up is cut from another place > a face over the bound of a court is swept as well, once its slide and its squared ends are through
+AssertionError: expected [ { …(7) }, { …(7) }, { …(7) }, …(88) ] to deeply equal [ Array(147) ]
+
+- Expected
++ Received
+
+@@ -727,454 +727,6 @@
+      "outcome": "refused",
+      "rung": "c",
+      "slide": 86,
+      "why": "E_NOT_TWO_CROSSINGS",
+    },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 87,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 88,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 89,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 90,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 91,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 92,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 93,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 94,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 95,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 96,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 97,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 98,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 99,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 100,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 101,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 102,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 103,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 104,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 105,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 106,
+-     "why": "E_NOT_TWO_CROSSINGS",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 107,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 108,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 109,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 110,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 111,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 112,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 113,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 114,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 115,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 116,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 117,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 118,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 119,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 120,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 121,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 122,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 123,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 124,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 125,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 126,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 127,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 128,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 129,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 130,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 131,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 132,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 133,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 134,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 135,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 136,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 137,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 138,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 139,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 140,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 141,
+-     "why": "width",
+-   },
+-   {
+-     "attempt": 0,
+-     "face": "face:242h2km49qfs4",
+-     "outcome": "refused",
+-     "rung": "c",
+-     "slide": 142,
+-     "why": "width",
+-   },
+  ]
+
+ ❯ test/infill/plan/sweep.test.ts:113:32
+    111|     const on = planOf(f(), AT_THE_SWITCH, REAR, 0, refusing(asked));
+    112|     const lines = on.report.rungs.filter((r) => r.face === off.report.…
+    113|     expect(lines.slice(0, -1)).toEqual(off.report.rungs.slice(0, -1));
+       |                                ^
+    114|     expect(lines.at(-1)).toMatchObject({ rung: 'c', outcome: 'cut', pl…
+    115|     expect(Math.max(...lines.map((r) => r.slide ?? 0))).toBeGreaterTha…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |layout| test/infill/plan/sweep.test.ts > a face the ladder gave up is cut from another place > a work limit that halts in the sweep ends it, and the face is cut short as before
+AssertionError: expected [] to deeply equal [ Array(5) ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     1,
+-     "width",
+-   ],
+-   [
+-     2,
+-     "width",
+-   ],
+-   [
+-     3,
+-     "width",
+-   ],
+-   [
+-     4,
+-     "width",
+-   ],
+-   [
+-     5,
+-     "work_cut",
+-   ],
+- ]
++ []
+
+ ❯ test/infill/plan/sweep.test.ts:125:51
+    123|     // Six tries before the sweep: the pre-cut, three frames, the mean…
+    124|     const p = planDistrict(town, input, PARTS, AT_THE_SWITCH, { ...ent…
+    125|     expect(swept(p).map((r) => [r.place, r.why])).toEqual([[1, 'width'…
+       |                                                   ^
+    126|     expect([rungsOf(p).at(-1), how(p), p.report.faces[0].outcome]).toE…
+    127|     expect(p.report.workCut).toEqual([{ counter: 'cut.candidates', cou…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |layout| test/infill/plan/sweep.test.ts > a face the ladder gave up is cut from another place > a face that is cut without it is cut as before: the holed stars that leave no court, the slide's cuts among them
+AssertionError: star 8: expected { …(20) } to deeply equal { …(20) }
+
+- Expected
++ Received
+
+@@ -431,10 +431,11 @@
+      },
+      {
+        "attempt": 0,
+        "face": "face:5wecjn18s2eh7",
+        "outcome": "cut",
++       "place": 1,
+        "rung": "c",
+      },
+      {
+        "attempt": 0,
+        "face": "face:07xpftxxcqanh",
+@@ -479,10 +480,11 @@
+      },
+      {
+        "attempt": 0,
+        "face": "face:fe4kp4m43f5ap",
+        "outcome": "cut",
++       "place": 1,
+        "rung": "c",
+      },
+      {
+        "attempt": 0,
+        "face": "face:anxwtta23cdwq",
+
+ ❯ test/infill/plan/sweep.test.ts:137:46
+    135|       if (how(off).some((x) => x !== 'stop') || off.report.stops.some(…
+    136|       const on = planOf(starFixture(n), AT_THE_SWITCH, REAR);
+    137|       expect(on.report, `star ${String(n)}`).toEqual(off.report);
+       |                                              ^
+    138|       expect(lanePoints(on)).toEqual(lanePoints(off));
+    139|       same += 1;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+

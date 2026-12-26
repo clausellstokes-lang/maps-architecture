@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/planner/tau.test.ts (18 tests | 1 failed) 244ms
+   ❯ the longest a block may be (§4.6 step 1; Q390) (3)
+     × 23 m x 160 m is a block and one centimetre more is cut, at every draw; under a parity preset both are blocks 9ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 30 passed (31)
+   Start at  07:42:15
+   Duration  7.94s (transform 53%, tests 33%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.00s · 53% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1927696679 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1927696679 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/planner/tau.test.ts > the longest a block may be (§4.6 step 1; Q390) > 23 m x 160 m is a block and one centimetre more is cut, at every draw; under a parity preset both are blocks
+AssertionError: expected [ 16000, 16000 ] to deeply equal [ 16000, Infinity ]
+
+- Expected
++ Received
+
+  [
+    16000,
+-   Infinity,
++   16000,
+  ]
+
+ ❯ test/infill/planner/tau.test.ts:122:69
+    120|
+    121|   it('23 m x 160 m is a block and one centimetre more is cut, at every…
+    122|     expect([cutCells().longCm, cutCells(undefined, 'MFCG').longCm]).to…
+       |                                                                     ^
+    123|     expect([blocks(rect(16_000, 2300)), blocks(rect(16_001, 2300))]).t…
+    124|     expect([blocks(rect(16_000, 2300), 'MFCG'), blocks(rect(16_001, 23…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

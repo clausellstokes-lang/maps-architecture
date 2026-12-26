@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/build-wt/plat
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  06:40:00
+   Duration  11.88s (tests 53%, transform 39%, import 7%)
+
+  Transform  |bench| transforming modules took 4.58s · 39% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1371ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1060ms
+ ✓ |layout| test/infill/plan/write.test.ts (9 tests) 7106ms
+   ✓ S8's output made of the plan is the arena ladder's (line 1) (6)
+     ✓ two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 3097ms
+     ✓ two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2107ms
+     ✓ the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1083ms
+   ✓ the layout's own two tests beside the kernel's proof (line 2) (3)
+     ✓ the lane a refusal belongs to: by the row set of the edge named; for a piece of a standing edge, and for the commit's row, the lane that ends on a point named 395ms
+ ✓ |layout| test/infill/plan/sweep.test.ts (11 tests) 4358ms
+   ✓ a face the ladder gave up is cut from another place (8)
+     ✓ a face that is cut without it is cut as before: the holed stars that leave no court, the slide's cuts among them 3732ms
+ ✓ |layout| test/infill/plan/remnants.test.ts (15 tests) 2039ms
+   ✓ every part of a face at the floor is a block of its own (`everyPart`) (10)
+     ✓ no other name moves: the blocks, lanes, junctions and portals of the plan without the two switches keep theirs 1285ms
+ ✓ |layout| test/infill/planner/corner.test.ts (15 tests) 696ms
+ ✓ |layout| test/infill/planner/determinism.test.ts (12 tests) 115ms
+
+ Test Files  6 passed (6)
+      Tests  74 passed (74)
+   Start at  07:52:26
+   Duration  24.94s (tests 65%, transform 22%, import 12%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/M0-b-03/s14/near10/chunk-007.json

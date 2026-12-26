@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/remnants.test.ts (14 tests | 1 failed) 1263ms
+   ❯ every part of a face at the floor is a block of its own (`everyPart`) (9)
+     × a child face whose land is recorded but for parts under the floor has none of its own 23ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 27 passed (28)
+   Start at  07:50:08
+   Duration  9.30s (tests 56%, transform 33%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.03s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 364696465 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=364696465 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/remnants.test.ts > every part of a face at the floor is a block of its own (`everyPart`) > a child face whose land is recorded but for parts under the floor has none of its own
+AssertionError: expected { Object (stopped, cut, ...) } to deeply equal { stopped: +0, cut: 1, under: 1, …(1) }
+
+- Expected
++ Received
+
+  {
+    "blocks": 0,
+    "cut": 1,
+    "stopped": 0,
+-   "under": 1,
++   "under": 0,
+  }
+
+ ❯ test/infill/plan/remnants.test.ts:146:30
+    144|     // The field of 36 m is cut at this seed, and one half of it, 215 …
+    145|     const p = planOf(joined(15_000, 2300, 3600, 3600, undefined, 3), A…
+    146|     expect(p.counts.further).toEqual({ stopped: 0, cut: 1, under: 1, b…
+       |                              ^
+    147|     expect(p.report.remnants).toEqual([{ kind: 'part', areaCm2: 2_147_…
+    148|     expect(p.ended).toEqual([{ face: 0, block: 0 }, { face: 0, block: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

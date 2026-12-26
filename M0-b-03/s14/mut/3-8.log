@@ -1,0 +1,482 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/sweep.test.ts (11 tests | 10 failed) 3202ms
+   ❯ the sweep's feet (3)
+     × the longest side first, equal ones in boundary order; one share on every side before the next share; clipped at the first side met 12ms
+     × a side as long as the floor is among them, a shorter one is not 4ms
+     × a hole gives no foot and stops one; a foot whose cut passes a corner too close is passed over and keeps its place 2ms
+   ❯ a face the ladder gave up is cut from another place (8)
+     × after kerb-arrival: a court without the sweep, cut at place 2 with it 150ms
+     × after contact: a court without the sweep, cut at place 2 with it 42ms
+     × after landing: a court without the sweep, cut at place 8 with it 55ms
+     × an L of 90 m arms 11 m wide: a court still, twenty places refused, each named 11ms
+     × refused at every place, at one for its arrival alone: that cut once more, ending square 36ms
+     × a face over the bound of a court is swept as well, once its slide and its squared ends are through 40ms
+     × a work limit that halts in the sweep ends it, and the face is cut short as before 7ms
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 1 passed (11)
+   Start at  07:46:38
+   Duration  7.13s (tests 46%, transform 46%, import 8%)
+
+  Transform  |layout| transforming modules took 3.18s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1879523732 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1879523732 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/sweep.test.ts > the sweep's feet > the longest side first, equal ones in boundary order; one share on every side before the next share; clipped at the first side met
+AssertionError: expected [ +0, +0, +0, +0, +0, +0, +0, …(13) ] to deeply equal [ Array(20) ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   2,
+-   3,
+-   4,
+-   5,
+-   6,
+-   7,
+-   8,
+-   9,
+-   10,
+-   11,
+-   12,
+-   13,
+-   14,
+-   15,
+-   16,
+-   17,
+-   18,
+-   19,
+-   20,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
+  ]
+
+ ❯ test/infill/plan/sweep.test.ts:29:34
+     27|     expect(SWEEP_SHARES).toEqual([0.5, 0.375, 0.625, 0.25, 0.75]);
+     28|     const all = feet([ring(TRAPEZOID)], 1200);
+     29|     expect(all.map((f) => f[0])).toEqual(Array.from({ length: 20 }, (_…
+       |                                  ^
+     30|     expect(all.slice(0, 8)).toEqual([
+     31|       [1, 6000, 0, 6000, 4000, 0], [2, 6000, 4000, 6000, 0, 0], [3, 10…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |layout| test/infill/plan/sweep.test.ts > the sweep's feet > a side as long as the floor is among them, a shorter one is not
+AssertionError: expected [ [ +0, 6000 ], [ +0, 6000 ], …(8) ] to deeply equal [ [ 1, 6000 ], [ 2, 6000 ], …(8) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     1,
++     0,
+      6000,
+    ],
+    [
+-     2,
++     0,
+      6000,
+    ],
+    [
+-     3,
++     0,
+      4500,
+    ],
+    [
+-     4,
++     0,
+      6750,
+    ],
+    [
+-     5,
++     0,
+      7500,
+    ],
+    [
+-     6,
++     0,
+      5250,
+    ],
+    [
+-     7,
++     0,
+      3000,
+    ],
+    [
+-     8,
++     0,
+      7500,
+    ],
+    [
+-     9,
++     0,
+      9000,
+    ],
+    [
+-     10,
++     0,
+      4500,
+    ],
+  ]
+
+ ❯ test/infill/plan/sweep.test.ts:40:68
+     38|   it('a side as long as the floor is among them, a shorter one is not'…
+     39|     expect(feet([ring(TRAPEZOID)], 5000)).toHaveLength(20);
+     40|     expect(feet([ring(TRAPEZOID)], 5001).map((f) => [f[0], f[1]])).toE…
+       |                                                                    ^
+     41|   });
+     42|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |layout| test/infill/plan/sweep.test.ts > the sweep's feet > a hole gives no foot and stops one; a foot whose cut passes a corner too close is passed over and keeps its place
+AssertionError: expected +0 to be 20 // Object.is equality
+
+- Expected
++ Received
+
+- 20
++ 0
+
+ ❯ test/infill/plan/sweep.test.ts:47:49
+     45|     const holed = feet([ring(TRAPEZOID), ring([[7510, 1000], [7510, 20…
+     46|     expect(holed.map((f) => f[0])).not.toContain(9);
+     47|     expect(Math.max(...holed.map((f) => f[0]))).toBe(20);
+       |                                                 ^
+     48|     expect(holed.some((f) => f[5] === 1)).toBe(true);
+     49|     for (const f of holed) expect(f[1] >= 7510 && f[1] <= 8510 && f[2]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |layout| test/infill/plan/sweep.test.ts > a face the ladder gave up is cut from another place > after kerb-arrival: a court without the sweep, cut at place 2 with it
+ FAIL  |layout| test/infill/plan/sweep.test.ts > a face the ladder gave up is cut from another place > after contact: a court without the sweep, cut at place 2 with it
+AssertionError: expected [ [ +0, 'c', undefined ], …(1) ] to deeply equal [ [ 1, 'c', undefined ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     1,
++     0,
+      "c",
+      undefined,
+    ],
+    [
+-     2,
++     0,
+      "c",
+      undefined,
+    ],
+  ]
+
+ ❯ test/infill/plan/sweep.test.ts:72:58
+     70|     const lines = swept(on);
+     71|     expect(new Set(lines.map((r) => r.face))).toEqual(new Set([court])…
+     72|     expect(lines.map((r) => [r.place, r.rung, r.slide])).toEqual(Array…
+       |                                                          ^
+     73|     expect(lines.map((r) => r.outcome)).toEqual([...Array.from({ lengt…
+     74|     // What was cut before the court is cut as it was, and the court's…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |layout| test/infill/plan/sweep.test.ts > a face the ladder gave up is cut from another place > after landing: a court without the sweep, cut at place 8 with it
+AssertionError: expected [ [ +0, 'c', undefined ], …(7) ] to deeply equal [ [ 1, 'c', undefined ], …(7) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     1,
++     0,
+      "c",
+      undefined,
+    ],
+    [
+-     2,
++     0,
+      "c",
+      undefined,
+    ],
+    [
+-     3,
++     0,
+      "c",
+      undefined,
+    ],
+    [
+-     4,
++     0,
+      "c",
+      undefined,
+    ],
+    [
+-     5,
++     0,
+      "c",
+      undefined,
+    ],
+    [
+-     6,
++     0,
+      "c",
+      undefined,
+    ],
+    [
+-     7,
++     0,
+      "c",
+      undefined,
+    ],
+    [
+-     8,
++     0,
+      "c",
+      undefined,
+    ],
+  ]
+
+ ❯ test/infill/plan/sweep.test.ts:72:58
+     70|     const lines = swept(on);
+     71|     expect(new Set(lines.map((r) => r.face))).toEqual(new Set([court])…
+     72|     expect(lines.map((r) => [r.place, r.rung, r.slide])).toEqual(Array…
+       |                                                          ^
+     73|     expect(lines.map((r) => r.outcome)).toEqual([...Array.from({ lengt…
+     74|     // What was cut before the court is cut as it was, and the court's…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |layout| test/infill/plan/sweep.test.ts > a face the ladder gave up is cut from another place > an L of 90 m arms 11 m wide: a court still, twenty places refused, each named
+AssertionError: expected [ [ +0, 'width' ], …(19) ] to deeply equal [ [ 1, 'width' ], …(19) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     1,
++     0,
+      "width",
+    ],
+    [
+-     2,
++     0,
+      "width",
+    ],
+    [
+-     3,
++     0,
+      "width",
+    ],
+    [
+-     4,
++     0,
+      "width",
+    ],
+    [
+-     5,
++     0,
+      "width",
+    ],
+    [
+-     6,
++     0,
+      "width",
+    ],
+    [
+-     7,
++     0,
+      "width",
+    ],
+    [
+-     8,
++     0,
+      "width",
+    ],
+    [
+-     9,
++     0,
+      "width",
+    ],
+    [
+-     10,
++     0,
+      "width",
+    ],
+    [
+-     11,
++     0,
+      "width",
+    ],
+    [
+-     12,
++     0,
+      "width",
+    ],
+    [
+-     13,
++     0,
+      "width",
+    ],
+    [
+-     14,
++     0,
+      "width",
+    ],
+    [
+-     15,
++     0,
+      "width",
+    ],
+    [
+-     16,
++     0,
+      "width",
+    ],
+    [
+-     17,
++     0,
+      "width",
+    ],
+    [
+-     18,
++     0,
+      "width",
+    ],
+    [
+-     19,
++     0,
+      "width",
+    ],
+    [
+-     20,
++     0,
+      "width",
+    ],
+  ]
+
+ ❯ test/infill/plan/sweep.test.ts:82:51
+     80|     const p = planOf(handFace([[[0, 0], [9000, 0], [9000, 1100], [1100…
+     81|     expect(how(p)).toEqual(['court']);
+     82|     expect(swept(p).map((r) => [r.place, r.why])).toEqual(Array.from({…
+       |                                                   ^
+     83|     expect(rungsOf(p).at(-1)).toBe('d block');
+     84|     expect(p.report.residueAreaCm2).toBe(p.report.builtAreaCm2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  |layout| test/infill/plan/sweep.test.ts > a face the ladder gave up is cut from another place > refused at every place, at one for its arrival alone: that cut once more, ending square
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/infill/plan/sweep.test.ts:95:25
+     93|     const lines = swept(p).filter((r) => r.face === last?.face);
+     94|     const places = lines.map((r) => r.place ?? 0);
+     95|     expect(last?.place).toBe(1);
+       |                         ^
+     96|     expect(places.slice(0, -1)).toEqual([...places.slice(0, -1)].sort(…
+     97|     expect(lines.filter((r) => r.place === 1).map((r) => r.why ?? r.ou…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  |layout| test/infill/plan/sweep.test.ts > a face the ladder gave up is cut from another place > a face over the bound of a court is swept as well, once its slide and its squared ends are through
+AssertionError: expected { place: +0, …(4) } to match object { rung: 'c', outcome: 'cut', place: 1 }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "outcome": "cut",
+-   "place": 1,
++   "place": 0,
+    "rung": "c",
+  }
+
+ ❯ test/infill/plan/sweep.test.ts:114:26
+    112|     const lines = on.report.rungs.filter((r) => r.face === off.report.…
+    113|     expect(lines.slice(0, -1)).toEqual(off.report.rungs.slice(0, -1));
+    114|     expect(lines.at(-1)).toMatchObject({ rung: 'c', outcome: 'cut', pl…
+       |                          ^
+    115|     expect(Math.max(...lines.map((r) => r.slide ?? 0))).toBeGreaterTha…
+    116|     expect(on.report.warnings).toEqual({});
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  |layout| test/infill/plan/sweep.test.ts > a face the ladder gave up is cut from another place > a work limit that halts in the sweep ends it, and the face is cut short as before
+AssertionError: expected [ [ +0, 'width' ], …(4) ] to deeply equal [ Array(5) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     1,
++     0,
+      "width",
+    ],
+    [
+-     2,
++     0,
+      "width",
+    ],
+    [
+-     3,
++     0,
+      "width",
+    ],
+    [
+-     4,
++     0,
+      "width",
+    ],
+    [
+-     5,
++     0,
+      "work_cut",
+    ],
+  ]
+
+ ❯ test/infill/plan/sweep.test.ts:125:51
+    123|     // Six tries before the sweep: the pre-cut, three frames, the mean…
+    124|     const p = planDistrict(town, input, PARTS, AT_THE_SWITCH, { ...ent…
+    125|     expect(swept(p).map((r) => [r.place, r.why])).toEqual([[1, 'width'…
+       |                                                   ^
+    126|     expect([rungsOf(p).at(-1), how(p), p.report.faces[0].outcome]).toE…
+    127|     expect(p.report.workCut).toEqual([{ counter: 'cut.candidates', cou…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+

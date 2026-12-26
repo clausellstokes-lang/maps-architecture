@@ -1,0 +1,104 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/sweep.test.ts (11 tests | 1 failed) 3411ms
+   ❯ a face the ladder gave up is cut from another place (8)
+     × a work limit that halts in the sweep ends it, and the face is cut short as before 15ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  07:47:03
+   Duration  7.62s (transform 46%, tests 46%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.41s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1377161937 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1377161937 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/sweep.test.ts > a face the ladder gave up is cut from another place > a work limit that halts in the sweep ends it, and the face is cut short as before
+AssertionError: expected [ [ 1, 'width' ], …(19) ] to deeply equal [ Array(5) ]
+
+- Expected
++ Received
+
+@@ -17,6 +17,66 @@
+    ],
+    [
+      5,
+      "work_cut",
+    ],
++   [
++     6,
++     "work_cut",
++   ],
++   [
++     7,
++     "work_cut",
++   ],
++   [
++     8,
++     "work_cut",
++   ],
++   [
++     9,
++     "work_cut",
++   ],
++   [
++     10,
++     "work_cut",
++   ],
++   [
++     11,
++     "work_cut",
++   ],
++   [
++     12,
++     "work_cut",
++   ],
++   [
++     13,
++     "work_cut",
++   ],
++   [
++     14,
++     "work_cut",
++   ],
++   [
++     15,
++     "work_cut",
++   ],
++   [
++     16,
++     "work_cut",
++   ],
++   [
++     17,
++     "work_cut",
++   ],
++   [
++     18,
++     "work_cut",
++   ],
++   [
++     19,
++     "work_cut",
++   ],
++   [
++     20,
++     "work_cut",
++   ],
+  ]
+
+ ❯ test/infill/plan/sweep.test.ts:125:51
+    123|     // Six tries before the sweep: the pre-cut, three frames, the mean…
+    124|     const p = planDistrict(town, input, PARTS, AT_THE_SWITCH, { ...ent…
+    125|     expect(swept(p).map((r) => [r.place, r.why])).toEqual([[1, 'width'…
+       |                                                   ^
+    126|     expect([rungsOf(p).at(-1), how(p), p.report.faces[0].outcome]).toE…
+    127|     expect(p.report.workCut).toEqual([{ counter: 'cut.candidates', cou…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

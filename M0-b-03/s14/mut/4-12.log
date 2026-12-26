@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/plan/remnants.test.ts (14 tests | 1 failed) 1504ms
+   ❯ a face without land for a plot is no block (`noCrumb`) (5)
+     × a face whose road edge cannot be read keeps its block and its warning 18ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 27 passed (28)
+   Start at  07:49:25
+   Duration  11.42s (tests 53%, transform 37%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.09s · 37% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1994128667 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1994128667 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/remnants.test.ts > a face without land for a plot is no block (`noCrumb`) > a face whose road edge cannot be read keeps its block and its warning
+AssertionError: expected [] to match object [ { how: 'unresolved', …(2) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "how": "unresolved",
+-     "kerb": [],
+-     "seeds": [],
+-   },
+- ]
++ []
+
+ ❯ test/infill/plan/remnants.test.ts:63:26
+     61|     const unread: PlanParts = { ...PARTS, exactRegionOfRecord: () => e…
+     62|     const p = planOf(box(1000, 900), AT_THE_SWITCH, REAR, 0, unread);
+     63|     expect(p.blockFaces).toMatchObject([{ how: 'unresolved', kerb: [],…
+       |                          ^
+     64|     expect([p.report.warnings, p.report.remnants, p.report.builtAreaCm…
+     65|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

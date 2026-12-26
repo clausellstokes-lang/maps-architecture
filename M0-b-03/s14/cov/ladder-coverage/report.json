@@ -1,0 +1,2716 @@
+{
+  "ladders": [
+    "F-NUM",
+    "F-CUT",
+    "F-CORRIDOR",
+    "F-OUTLINE",
+    "F-RIVER",
+    "F-CONTOUR",
+    "F-SITE",
+    "F-ROUTE",
+    "F-BUDGET-STAGE",
+    "F-WALL",
+    "F-CASTLE",
+    "F-TERRACE",
+    "F-PLOT",
+    "F-SITING",
+    "F-SITEPLAN",
+    "F-MASSING",
+    "F-COMPOSE",
+    "F-PLAN",
+    "F-UNDER",
+    "F-NET",
+    "F-VOID",
+    "F-SKELETON",
+    "F-LABEL",
+    "F-LIGHT",
+    "F-WORK",
+    "F-BUDGET-TIME",
+    "F-LAST",
+    "F-EDIT",
+    "F-REDERIVE",
+    "F-TEMPLATE",
+    "F-DISPATCH",
+    "F-UNIT",
+    "F-SKY-FILL",
+    "F-SKY-PLACE",
+    "F-SKY-TERRAIN",
+    "F-SKY-ACCESS",
+    "F-SKY-UNIT",
+    "F-SKY-CLEAR",
+    "F-SKY-CRYPT",
+    "F-SKY-SHADE",
+    "F-SKY-LANDFALL",
+    "F-SKY-HANDOVER",
+    "F-WORLD",
+    "F-GW",
+    "F-PLACE",
+    "F-SITE†V14"
+  ],
+  "kernel": {
+    "ladders": [
+      "F-NUM",
+      "F-SKELETON"
+    ],
+    "rows": [
+      {
+        "failureClass": "F-SKELETON",
+        "rung": "roof reader: a corner sharper than 5° (the numeric contract refuses) → the plain roof, W_DOWNGRADE",
+        "tier": 4,
+        "code": "W_DOWNGRADE plainRoof (contract sharpCorner)",
+        "fixture": "limit/degen-skeleton-sharp-corner",
+        "status": "built",
+        "exercised": {
+          "draws": 8,
+          "reached": 8,
+          "observed": {
+            "W_DOWNGRADE plainRoof (contract sharpCorner)": 8
+          }
+        }
+      },
+      {
+        "failureClass": "F-SKELETON",
+        "rung": "roof reader: a hole touching the outer ring or another hole (the contract refuses) → the plain roof, W_DOWNGRADE",
+        "tier": 4,
+        "code": "W_DOWNGRADE plainRoof (contract holeContact)",
+        "fixture": "limit/degen-skeleton-hole-touch",
+        "status": "built",
+        "exercised": {
+          "draws": 8,
+          "reached": 8,
+          "observed": {
+            "W_DOWNGRADE plainRoof (contract holeContact)": 8
+          }
+        }
+      },
+      {
+        "failureClass": "F-SKELETON",
+        "rung": "spine reader: the contract refuses → the sampled medial axis (M0-a-12), W_DOWNGRADE",
+        "tier": 4,
+        "code": "W_DOWNGRADE medialAxis",
+        "fixture": "limit/degen-skeleton-sharp-corner (use spine, the medial axis injected)",
+        "status": "built",
+        "exercised": {
+          "draws": 8,
+          "reached": 8,
+          "observed": {
+            "W_DOWNGRADE medialAxis": 8
+          }
+        }
+      },
+      {
+        "failureClass": "F-SKELETON",
+        "rung": "the event queue reaches its law 4 · (n + r) + 64 → E_WORK_LIMIT, the reader's downgrade (never a timeout)",
+        "tier": 4,
+        "code": "W_DOWNGRADE plainRoof / medialAxis (E_WORK_LIMIT)",
+        "fixture": "packages/kernel/test/skeleton/worklimit.test.ts — the engine's test hook (C-0168 (5)): a correct engine never meets its law on a real input (§3.8)",
+        "status": "built",
+        "exercised": null
+      },
+      {
+        "failureClass": "F-SKELETON",
+        "rung": "a validator post-condition fails → the reader's downgrade",
+        "tier": 4,
+        "code": "W_DOWNGRADE (validator)",
+        "fixture": "packages/kernel/test/skeleton/downgrade.test.ts — the engine's test hook (C-0168 (5))",
+        "status": "built",
+        "exercised": null
+      },
+      {
+        "failureClass": "F-SKELETON",
+        "rung": "0 crashes on the 1 000 holed polygons: each a validated skeleton or a reported downgrade",
+        "tier": 4,
+        "code": "ok / W_DOWNGRADE",
+        "fixture": "skel/holed-polygons",
+        "status": "built",
+        "exercised": {
+          "draws": 1000,
+          "reached": 1000,
+          "observed": {
+            "ok / W_DOWNGRADE": 1000
+          }
+        }
+      },
+      {
+        "failureClass": "F-SKELETON",
+        "rung": "regions reader (S10's frontage regions) → the reflex pre-cut partition (F-PLOT's ladder)",
+        "tier": 4,
+        "code": "W_DOWNGRADE reflexPreCut",
+        "fixture": "F-PLOT, S10 (§4.7)",
+        "status": {
+          "deferredTo": "M1"
+        },
+        "exercised": null
+      },
+      {
+        "failureClass": "F-NUM",
+        "rung": "optional chain with fewer than two distinct points after snapping and decimation → E_BELOW_MIN_EDGE",
+        "tier": 1,
+        "code": "E_BELOW_MIN_EDGE",
+        "fixture": "limit/one-item-chain-optional",
+        "status": "built",
+        "exercised": {
+          "draws": 8,
+          "reached": 8,
+          "observed": {
+            "E_BELOW_MIN_EDGE": 8
+          }
+        }
+      },
+      {
+        "failureClass": "F-NUM",
+        "rung": "optional chain making a corner below minFaceAngle → E_BELOW_MIN_ANGLE",
+        "tier": 1,
+        "code": "E_BELOW_MIN_ANGLE",
+        "fixture": "ladder/optional-acute (this module: a chain leaving a way at 1°–4°)",
+        "status": "built",
+        "exercised": {
+          "draws": 8,
+          "reached": 8,
+          "observed": {
+            "E_BELOW_MIN_ANGLE": 8
+          }
+        }
+      },
+      {
+        "failureClass": "F-NUM",
+        "rung": "mandatory chain making a corner below minFaceAngle → commits with W_ACUTE_CORNER (never refused for precision)",
+        "tier": 1,
+        "code": "W_ACUTE_CORNER",
+        "fixture": "ladder/mandatory-acute (this module)",
+        "status": "built",
+        "exercised": {
+          "draws": 8,
+          "reached": 8,
+          "observed": {
+            "W_ACUTE_CORNER": 8
+          }
+        }
+      },
+      {
+        "failureClass": "F-NUM",
+        "rung": "optional chain whose wedge route would move it more than attractCm → E_BELOW_MIN_EDGE; mandatory → commits W_WEDGE_ROUTED",
+        "tier": 1,
+        "code": "E_BELOW_MIN_EDGE / W_WEDGE_ROUTED",
+        "fixture": "packages/kernel/test/insert/step3-5/ (M0-a-05's wedge fixtures, C-0177)",
+        "status": "built",
+        "exercised": null
+      },
+      {
+        "failureClass": "F-NUM",
+        "rung": "optional chain with a point off the lattice range → E_OUT_OF_RANGE (its optional-chain use; F-NUM re-proposes)",
+        "tier": 1,
+        "code": "E_OUT_OF_RANGE",
+        "fixture": "ladder/optional-out-of-range (this module)",
+        "status": "built",
+        "exercised": {
+          "draws": 8,
+          "reached": 8,
+          "observed": {
+            "E_OUT_OF_RANGE": 8
+          }
+        }
+      },
+      {
+        "failureClass": "F-NUM",
+        "rung": "mandatory chain with a point off the lattice range → E_OUT_OF_RANGE, a bug abort (§5.1 (8)): the batch rolled back, one bugs entry with a replayable key, the entity at tier 6",
+        "tier": 6,
+        "code": "bug",
+        "fixture": "ladder/mandatory-out-of-range (this module, bugAbort)",
+        "status": "built",
+        "exercised": {
+          "draws": 8,
+          "reached": 8,
+          "observed": {
+            "bug": 8
+          }
+        }
+      },
+      {
+        "failureClass": "F-NUM",
+        "rung": "a claim ring that crosses itself → E_SELF_INTERSECT (§3.4 claimSubFace; F-OUTLINE for a drawn ring)",
+        "tier": 1,
+        "code": "E_SELF_INTERSECT",
+        "fixture": "ladder/claim-bowtie (this module)",
+        "status": "built",
+        "exercised": {
+          "draws": 8,
+          "reached": 8,
+          "observed": {
+            "E_SELF_INTERSECT": 8
+          }
+        }
+      },
+      {
+        "failureClass": "F-NUM",
+        "rung": "snap rounding unconverged after 3 passes → commits planar with W_SNAP_PASSES",
+        "tier": 1,
+        "code": "W_SNAP_PASSES",
+        "fixture": "packages/kernel/test/insert/step3-5/snapRound.test.ts (M0-a-05's pass-cap fixture); limit/cap-snap-passes judges the planar commit",
+        "status": "built",
+        "exercised": null
+      },
+      {
+        "failureClass": "F-NUM",
+        "rung": "the fault-injection hook forcing each of the three bug aborts on B-CITY-lite (§5.1 (8))",
+        "tier": 6,
+        "code": "bug",
+        "fixture": "B-CITY-lite (M1); B-EDIT (M2a)",
+        "status": {
+          "deferredTo": "M1"
+        },
+        "exercised": null
+      }
+    ],
+    "degenerate": [
+      {
+        "failureClass": "F-NUM",
+        "kind": "coincident",
+        "fixture": "limit/degen-coincident-points"
+      },
+      {
+        "failureClass": "F-NUM",
+        "kind": "collinear",
+        "fixture": "limit/degen-collinear-chain"
+      },
+      {
+        "failureClass": "F-NUM",
+        "kind": "self-touching",
+        "fixture": "limit/degen-self-touching-chain"
+      },
+      {
+        "failureClass": "F-NUM",
+        "kind": "zero-area",
+        "fixture": "limit/degen-zero-area-face"
+      },
+      {
+        "failureClass": "F-NUM",
+        "kind": "zero-length",
+        "fixture": "limit/one-item-chain-optional"
+      },
+      {
+        "failureClass": "F-SKELETON",
+        "kind": "coincident",
+        "fixture": "skel/degenerate-coincident"
+      },
+      {
+        "failureClass": "F-SKELETON",
+        "kind": "collinear",
+        "fixture": "skel/degenerate-collinear"
+      },
+      {
+        "failureClass": "F-SKELETON",
+        "kind": "self-touching",
+        "fixture": "skel/degenerate-self-touching"
+      },
+      {
+        "failureClass": "F-SKELETON",
+        "kind": "zero-area",
+        "fixture": "skel/degenerate-zero-area"
+      },
+      {
+        "failureClass": "F-SKELETON",
+        "kind": "zero-length",
+        "fixture": "skel/degenerate-zero-length"
+      }
+    ],
+    "covered": true
+  },
+  "rows": [
+    {
+      "failureClass": "F-SKELETON",
+      "rung": "roof reader: a corner sharper than 5° (the numeric contract refuses) → the plain roof, W_DOWNGRADE",
+      "tier": 4,
+      "code": "W_DOWNGRADE plainRoof (contract sharpCorner)",
+      "fixture": "limit/degen-skeleton-sharp-corner",
+      "status": "built",
+      "exercised": {
+        "draws": 8,
+        "reached": 8,
+        "observed": {
+          "W_DOWNGRADE plainRoof (contract sharpCorner)": 8
+        }
+      }
+    },
+    {
+      "failureClass": "F-SKELETON",
+      "rung": "roof reader: a hole touching the outer ring or another hole (the contract refuses) → the plain roof, W_DOWNGRADE",
+      "tier": 4,
+      "code": "W_DOWNGRADE plainRoof (contract holeContact)",
+      "fixture": "limit/degen-skeleton-hole-touch",
+      "status": "built",
+      "exercised": {
+        "draws": 8,
+        "reached": 8,
+        "observed": {
+          "W_DOWNGRADE plainRoof (contract holeContact)": 8
+        }
+      }
+    },
+    {
+      "failureClass": "F-SKELETON",
+      "rung": "spine reader: the contract refuses → the sampled medial axis (M0-a-12), W_DOWNGRADE",
+      "tier": 4,
+      "code": "W_DOWNGRADE medialAxis",
+      "fixture": "limit/degen-skeleton-sharp-corner (use spine, the medial axis injected)",
+      "status": "built",
+      "exercised": {
+        "draws": 8,
+        "reached": 8,
+        "observed": {
+          "W_DOWNGRADE medialAxis": 8
+        }
+      }
+    },
+    {
+      "failureClass": "F-SKELETON",
+      "rung": "the event queue reaches its law 4 · (n + r) + 64 → E_WORK_LIMIT, the reader's downgrade (never a timeout)",
+      "tier": 4,
+      "code": "W_DOWNGRADE plainRoof / medialAxis (E_WORK_LIMIT)",
+      "fixture": "packages/kernel/test/skeleton/worklimit.test.ts — the engine's test hook (C-0168 (5)): a correct engine never meets its law on a real input (§3.8)",
+      "status": "built",
+      "exercised": null
+    },
+    {
+      "failureClass": "F-SKELETON",
+      "rung": "a validator post-condition fails → the reader's downgrade",
+      "tier": 4,
+      "code": "W_DOWNGRADE (validator)",
+      "fixture": "packages/kernel/test/skeleton/downgrade.test.ts — the engine's test hook (C-0168 (5))",
+      "status": "built",
+      "exercised": null
+    },
+    {
+      "failureClass": "F-SKELETON",
+      "rung": "0 crashes on the 1 000 holed polygons: each a validated skeleton or a reported downgrade",
+      "tier": 4,
+      "code": "ok / W_DOWNGRADE",
+      "fixture": "skel/holed-polygons",
+      "status": "built",
+      "exercised": {
+        "draws": 1000,
+        "reached": 1000,
+        "observed": {
+          "ok / W_DOWNGRADE": 1000
+        }
+      }
+    },
+    {
+      "failureClass": "F-SKELETON",
+      "rung": "regions reader (S10's frontage regions) → the reflex pre-cut partition (F-PLOT's ladder)",
+      "tier": 4,
+      "code": "W_DOWNGRADE reflexPreCut",
+      "fixture": "F-PLOT, S10 (§4.7)",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "exercised": null
+    },
+    {
+      "failureClass": "F-NUM",
+      "rung": "optional chain with fewer than two distinct points after snapping and decimation → E_BELOW_MIN_EDGE",
+      "tier": 1,
+      "code": "E_BELOW_MIN_EDGE",
+      "fixture": "limit/one-item-chain-optional",
+      "status": "built",
+      "exercised": {
+        "draws": 8,
+        "reached": 8,
+        "observed": {
+          "E_BELOW_MIN_EDGE": 8
+        }
+      }
+    },
+    {
+      "failureClass": "F-NUM",
+      "rung": "optional chain making a corner below minFaceAngle → E_BELOW_MIN_ANGLE",
+      "tier": 1,
+      "code": "E_BELOW_MIN_ANGLE",
+      "fixture": "ladder/optional-acute (this module: a chain leaving a way at 1°–4°)",
+      "status": "built",
+      "exercised": {
+        "draws": 8,
+        "reached": 8,
+        "observed": {
+          "E_BELOW_MIN_ANGLE": 8
+        }
+      }
+    },
+    {
+      "failureClass": "F-NUM",
+      "rung": "mandatory chain making a corner below minFaceAngle → commits with W_ACUTE_CORNER (never refused for precision)",
+      "tier": 1,
+      "code": "W_ACUTE_CORNER",
+      "fixture": "ladder/mandatory-acute (this module)",
+      "status": "built",
+      "exercised": {
+        "draws": 8,
+        "reached": 8,
+        "observed": {
+          "W_ACUTE_CORNER": 8
+        }
+      }
+    },
+    {
+      "failureClass": "F-NUM",
+      "rung": "optional chain whose wedge route would move it more than attractCm → E_BELOW_MIN_EDGE; mandatory → commits W_WEDGE_ROUTED",
+      "tier": 1,
+      "code": "E_BELOW_MIN_EDGE / W_WEDGE_ROUTED",
+      "fixture": "packages/kernel/test/insert/step3-5/ (M0-a-05's wedge fixtures, C-0177)",
+      "status": "built",
+      "exercised": null
+    },
+    {
+      "failureClass": "F-NUM",
+      "rung": "optional chain with a point off the lattice range → E_OUT_OF_RANGE (its optional-chain use; F-NUM re-proposes)",
+      "tier": 1,
+      "code": "E_OUT_OF_RANGE",
+      "fixture": "ladder/optional-out-of-range (this module)",
+      "status": "built",
+      "exercised": {
+        "draws": 8,
+        "reached": 8,
+        "observed": {
+          "E_OUT_OF_RANGE": 8
+        }
+      }
+    },
+    {
+      "failureClass": "F-NUM",
+      "rung": "mandatory chain with a point off the lattice range → E_OUT_OF_RANGE, a bug abort (§5.1 (8)): the batch rolled back, one bugs entry with a replayable key, the entity at tier 6",
+      "tier": 6,
+      "code": "bug",
+      "fixture": "ladder/mandatory-out-of-range (this module, bugAbort)",
+      "status": "built",
+      "exercised": {
+        "draws": 8,
+        "reached": 8,
+        "observed": {
+          "bug": 8
+        }
+      }
+    },
+    {
+      "failureClass": "F-NUM",
+      "rung": "a claim ring that crosses itself → E_SELF_INTERSECT (§3.4 claimSubFace; F-OUTLINE for a drawn ring)",
+      "tier": 1,
+      "code": "E_SELF_INTERSECT",
+      "fixture": "ladder/claim-bowtie (this module)",
+      "status": "built",
+      "exercised": {
+        "draws": 8,
+        "reached": 8,
+        "observed": {
+          "E_SELF_INTERSECT": 8
+        }
+      }
+    },
+    {
+      "failureClass": "F-NUM",
+      "rung": "snap rounding unconverged after 3 passes → commits planar with W_SNAP_PASSES",
+      "tier": 1,
+      "code": "W_SNAP_PASSES",
+      "fixture": "packages/kernel/test/insert/step3-5/snapRound.test.ts (M0-a-05's pass-cap fixture); limit/cap-snap-passes judges the planar commit",
+      "status": "built",
+      "exercised": null
+    },
+    {
+      "failureClass": "F-NUM",
+      "rung": "the fault-injection hook forcing each of the three bug aborts on B-CITY-lite (§5.1 (8))",
+      "tier": 6,
+      "code": "bug",
+      "fixture": "B-CITY-lite (M1); B-EDIT (M2a)",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "exercised": null
+    },
+    {
+      "ladder": "F-CUT",
+      "rung": "the reflex pre-cut: a face with a reflex vertex deeper than the band’s plot depth is split there first",
+      "stage": "S8",
+      "code": "pre",
+      "fixture": "cut/reflex",
+      "status": "built",
+      "leaf": "S8 F-CUT pre",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-CUT",
+      "rung": "the antenna split: a face split at an antenna’s root",
+      "stage": "S8",
+      "code": "antenna",
+      "fixture": "cut/antenna",
+      "status": "built",
+      "leaf": "S8 F-CUT antenna",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-CUT",
+      "rung": "(a) re-plan in the turned working frames on the stream key’s attempt component (attempt ≥ 1)",
+      "stage": "S8",
+      "code": "a@attempt>=1",
+      "fixture": "cut/turned-frame",
+      "status": "built",
+      "leaf": "S8 F-CUT a@attempt>=1",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-CUT",
+      "rung": "(b) the straight cut on the mean normal",
+      "stage": "S8",
+      "code": "b",
+      "fixture": "cut/mean-normal",
+      "status": "built",
+      "leaf": "S8 F-CUT b",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-CUT",
+      "rung": "(c) the perpendicular cut through the longest run’s midpoint, its foot sliding until the contact rule passes",
+      "stage": "S8",
+      "code": "W_CUT_SLID",
+      "fixture": "cut/slide",
+      "status": "built",
+      "leaf": "S8 F-CUT W_CUT_SLID",
+      "exercised": {
+        "fixture": 3,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-CUT",
+      "rung": "(d) substitution: a face within step 8 (d)’s area bound becomes a court block",
+      "stage": "S8",
+      "code": "d",
+      "fixture": "cut/court",
+      "status": "built",
+      "leaf": "S8 F-CUT d",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-CUT",
+      "rung": "the commit rung: a planned lane refused by the proof or at the write is barred and the plan made again without it",
+      "stage": "S8",
+      "code": "commit",
+      "fixture": "cut/commit",
+      "status": "built",
+      "leaf": "S8 F-CUT commit",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-CUT",
+      "rung": "(d) the green, landmark and joined-plot substitutions (the allocation’s largest unplaced class, §4.7)",
+      "stage": "S8",
+      "code": "d",
+      "fixture": "S10 / S10b’s allocation (§4.7); the court only at M0 (C-0036)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S8 F-CUT d",
+      "exercised": null
+    },
+    {
+      "ladder": "F-CUT",
+      "rung": "the plot re-cuts of S10 on the bent cut’s ladder",
+      "stage": "S10",
+      "code": "pre … d",
+      "fixture": "S10 (§4.7)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S10 F-CUT pre … d",
+      "exercised": null
+    },
+    {
+      "ladder": "F-ROUTE",
+      "rung": "another crossing site on the reach within its search band",
+      "stage": "S4/S5b",
+      "code": "another_site",
+      "fixture": "route/another-site",
+      "status": "built",
+      "leaf": "S4/S5b F-ROUTE another_site",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-ROUTE",
+      "rung": "one bridge at extra cost (a new deck)",
+      "stage": "S4/S5b",
+      "code": "extra_bridge",
+      "fixture": "S4’s extra-bridge rung (C-0076: listed held false, notBuilt(M1))",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S4/S5b F-ROUTE extra_bridge",
+      "exercised": null
+    },
+    {
+      "ladder": "F-ROUTE",
+      "rung": "relax the slope limit one class",
+      "stage": "S4/S5b",
+      "code": "slope",
+      "fixture": "route/slope",
+      "status": "built",
+      "leaf": "S4/S5b F-ROUTE slope",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-ROUTE",
+      "rung": "route to the nearest reachable junction, the destination unserved",
+      "stage": "S4/S5b",
+      "code": "unserved",
+      "fixture": "route/unserved",
+      "status": "built",
+      "leaf": "S4/S5b F-ROUTE unserved",
+      "exercised": {
+        "fixture": 2,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-NUM",
+      "rung": "re-propose from the next attempt stream",
+      "stage": "S5c",
+      "code": "re_propose",
+      "fixture": "growth/re-propose",
+      "status": "built",
+      "leaf": "S5c F-NUM re_propose",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-NUM",
+      "rung": "reject the chain with a report line",
+      "stage": "S5c",
+      "code": "reject",
+      "fixture": "growth/reject",
+      "status": "built",
+      "leaf": "S5c F-NUM reject",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-RIVER",
+      "rung": "carve the sink deeper up to carveMaxCm",
+      "stage": "S1",
+      "code": "carve",
+      "fixture": "river/sink",
+      "status": "built",
+      "leaf": "S1 F-RIVER carve",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-RIVER",
+      "rung": "re-trace from the last good knot",
+      "stage": "S1",
+      "code": "retrace",
+      "fixture": "river/ridge",
+      "status": "built",
+      "leaf": "S1 F-RIVER retrace",
+      "exercised": {
+        "fixture": 9,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-RIVER",
+      "rung": "move the inlet along the frame edge (attempt)",
+      "stage": "S1",
+      "code": "inlet",
+      "fixture": "river/eastward",
+      "status": "built",
+      "leaf": "S1 F-RIVER inlet",
+      "exercised": {
+        "fixture": 2,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-RIVER",
+      "rung": "move the centre to the bank",
+      "stage": "S3",
+      "code": "centre",
+      "fixture": "S3 (6)’s siting (§4.2 S3)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S3 F-RIVER centre",
+      "exercised": null
+    },
+    {
+      "ladder": "F-RIVER",
+      "rung": "no crossing in the core band: arterials routed to the bank road",
+      "stage": "S3",
+      "code": "no_crossing",
+      "fixture": "S3 / S4 with the bank road (§4.2 S1 (5))",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S3 F-RIVER no_crossing",
+      "exercised": null
+    },
+    {
+      "ladder": "F-RIVER",
+      "rung": "a requested river island whose branch separation fails",
+      "stage": "S1",
+      "code": "not_built",
+      "fixture": "river islands (§4.2 S1 (3); §4b)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S1 F-RIVER not_built",
+      "exercised": null
+    },
+    {
+      "ladder": "F-WALL",
+      "rung": "gates: two gate routes cross the stage-1 boundary at one point → re-draw the later gate pick (≤ 3)",
+      "stage": "S3",
+      "code": "redraw",
+      "fixture": "wall/redraw",
+      "status": "built",
+      "leaf": "S3 F-WALL redraw",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WALL",
+      "rung": "gates: … → drop it and report",
+      "stage": "S3",
+      "code": "drop",
+      "fixture": "wall/drop",
+      "status": "built",
+      "leaf": "S3 F-WALL drop",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WALL",
+      "rung": "trace: re-offset with a larger radius",
+      "stage": "S3/S5a trace",
+      "code": "reoffset",
+      "fixture": "wall/reoffset",
+      "status": "built",
+      "leaf": "S3/S5a trace F-WALL reoffset",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WALL",
+      "rung": "trace: topology-preserving union-simplify",
+      "stage": "S3/S5a trace",
+      "code": "union_simplify",
+      "fixture": "wall/union-simplify",
+      "status": "built",
+      "leaf": "S3/S5a trace F-WALL union_simplify",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WALL",
+      "rung": "trace: anchor open ends on the nearest barrier edge or enceinte (an open stretch), adding water gates where the waterfront policy requires",
+      "stage": "S3/S5a trace",
+      "code": "anchor",
+      "fixture": "open chains and the waterfront policy (§4.4; §4b)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S3/S5a trace F-WALL anchor",
+      "exercised": null
+    },
+    {
+      "ladder": "F-WALL",
+      "rung": "trace: divert excess arterials to the nearest gate as lanes",
+      "stage": "S3/S5a trace",
+      "code": "divert",
+      "fixture": "S7 / S5a with the arterial roster (§4.4)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S3/S5a trace F-WALL divert",
+      "exercised": null
+    },
+    {
+      "ladder": "F-WALL",
+      "rung": "trace: add posterns and report when N cannot be met",
+      "stage": "S3/S5a trace",
+      "code": "postern",
+      "fixture": "S7’s gatehouses and posterns (§4.8)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S3/S5a trace F-WALL postern",
+      "exercised": null
+    },
+    {
+      "ladder": "F-WALL",
+      "rung": "trace: cut a way reaching the wall at the setback band and prune the outer stub",
+      "stage": "S3/S5a trace",
+      "code": "setback_cut",
+      "fixture": "S7’s wall strips and band (§4.8)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S3/S5a trace F-WALL setback_cut",
+      "exercised": null
+    },
+    {
+      "ladder": "F-WALL",
+      "rung": "a raised-way meeting: the boundary re-pulled once, then the stage left unwalled (W_RAISED_MEETING)",
+      "stage": "S3/S5a trace",
+      "code": "W_RAISED_MEETING",
+      "fixture": "raised ways (§2.7’s laws)",
+      "milestone": "M3a",
+      "status": {
+        "deferredTo": "M3a"
+      },
+      "leaf": "S3/S5a trace F-WALL W_RAISED_MEETING",
+      "exercised": null
+    },
+    {
+      "ladder": "F-BUDGET-STAGE",
+      "rung": "one bounded top-up before the next stage",
+      "stage": "S5d",
+      "code": "top_up",
+      "fixture": "budget/top-up",
+      "status": "built",
+      "leaf": "S5d F-BUDGET-STAGE top_up",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-BUDGET-STAGE",
+      "rung": "accept and report the shortfall",
+      "stage": "S5d",
+      "code": "accept_shortfall",
+      "fixture": "budget/accept",
+      "status": "built",
+      "leaf": "S5d F-BUDGET-STAGE accept_shortfall",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-BUDGET-STAGE",
+      "rung": "the exact plot check after S10 feeds F-SITING",
+      "stage": "S10",
+      "code": "unplaced",
+      "fixture": "S10 (§4.7)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S10 F-BUDGET-STAGE unplaced",
+      "exercised": null
+    },
+    {
+      "ladder": "F-WORK",
+      "rung": "hydro.cells: hydrology coarsens (R12-5’s step) and the flood re-runs on the coarser grid",
+      "stage": "S1",
+      "code": "work_cut",
+      "fixture": "work/hydro",
+      "status": "built",
+      "leaf": "S1 F-WORK work_cut",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WORK",
+      "rung": "field.cells: the fields one step coarser",
+      "stage": "S6 fields",
+      "code": "work_cut",
+      "fixture": "work/fields",
+      "status": "built",
+      "leaf": "S6 fields F-WORK work_cut",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WORK",
+      "rung": "route.nodes on S3’s gate routes: F-ROUTE’s unserved rung for the route",
+      "stage": "S3",
+      "code": "work_cut",
+      "fixture": "work/route-s3",
+      "status": "built",
+      "leaf": "S3 F-WORK work_cut",
+      "exercised": {
+        "fixture": 4,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WORK",
+      "rung": "route.nodes on S4’s routes (and S5b’s, the router they share): F-ROUTE’s unserved rung for the route",
+      "stage": "S4/S5b",
+      "code": "work_cut",
+      "fixture": "work/route-s4",
+      "status": "built",
+      "leaf": "S4/S5b F-WORK work_cut",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WORK",
+      "rung": "growth.proposals / growth.candidates: the proposal queue closes, the stage ends with what it accepted",
+      "stage": "S5c",
+      "code": "work_cut",
+      "fixture": "work/growth",
+      "status": "built",
+      "leaf": "S5c F-WORK work_cut",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WORK",
+      "rung": "grower.turns: the leftover rule assigns every face still unowned",
+      "stage": "S6",
+      "code": "work_cut",
+      "fixture": "work/grower",
+      "status": "built",
+      "leaf": "S6 F-WORK work_cut",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WORK",
+      "rung": "cut.recursionDepth / cut.kernelCalls / cut.candidates: the recursion stops, the face stands as a block",
+      "stage": "S8",
+      "code": "work_cut",
+      "fixture": "work/cut",
+      "status": "built",
+      "leaf": "S8 F-WORK work_cut",
+      "exercised": {
+        "fixture": 2,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WORK",
+      "rung": "a kernel counter (insert.*, tx.facesWalked, …) reached: the typed E_WORK_LIMIT to the caller, whose stage rung applies",
+      "stage": "kernel",
+      "code": "E_WORK_LIMIT",
+      "fixture": "work/kernel",
+      "status": "built",
+      "leaf": "kernel F-WORK E_WORK_LIMIT",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WORK",
+      "rung": "the declared coarser rungs of the stages M0 does not build",
+      "stage": "S9 …",
+      "code": "work_cut",
+      "fixture": "each stage’s milestone (§4.1)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S9 … F-WORK work_cut",
+      "exercised": null
+    },
+    {
+      "ladder": "F-CORRIDOR",
+      "rung": "absorbSliver → downgrade the lane to alley width → retype it invisible",
+      "stage": "S9",
+      "code": "residue",
+      "fixture": "S9 (§4.7; corridorUnion built and timed at M0)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S9 F-CORRIDOR residue",
+      "exercised": null
+    },
+    {
+      "ladder": "F-OUTLINE",
+      "rung": "clamp the displacement → repair by non-zero union → type each loop",
+      "stage": "S1",
+      "code": "islet / pond / absorbed",
+      "fixture": "S1 (2) coasts, lakes and islands (§4b, C-0048)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S1 F-OUTLINE islet / pond / absorbed",
+      "exercised": null
+    },
+    {
+      "ladder": "F-CONTOUR",
+      "rung": "clip every contour to the land faces",
+      "stage": "S1",
+      "code": "clipped",
+      "fixture": "S1’s coast and the contours (§8.2)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S1 F-CONTOUR clipped",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SITE",
+      "rung": "relax the slope threshold → the land component’s centroid band → report; the nuclei rungs",
+      "stage": "S3",
+      "code": "reported",
+      "fixture": "S3 (6) (§4.2 S3; §4b)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S3 F-SITE reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-CASTLE",
+      "rung": "thinness bloat → equalise → re-site → keep without a bailey",
+      "stage": "S3, S7",
+      "code": "reported",
+      "fixture": "S3 (8), S7 (§4.8)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S3, S7 F-CASTLE reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-TERRACE",
+      "rung": "level the whole → stepped terraces at `terrace.riseCm` → the natural slope with stepped wings and skirts",
+      "stage": "S3",
+      "code": "reported",
+      "fixture": "the terrace operator (§4.14 (6) (b)) of M5’s culture layer",
+      "milestone": "M5",
+      "status": {
+        "deferredTo": "M5"
+      },
+      "leaf": "S3 F-TERRACE reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-PLOT",
+      "rung": "per-frontage regions → merge → an alley or passage → typed residue",
+      "stage": "S10",
+      "code": "residue",
+      "fixture": "S10 (§4.7)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S10 F-PLOT residue",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SITING",
+      "rung": "reconcile → soft rows to 0 → reduce the manifest",
+      "stage": "S10a, S10b, S11",
+      "code": "unplaced",
+      "fixture": "S10b (§4.7)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S10a, S10b, S11 F-SITING unplaced",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SITEPLAN",
+      "rung": "stepped wings → lower coverage → next arrangement → vacant yard",
+      "stage": "S11",
+      "code": "reported",
+      "fixture": "S11 (§4.7)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S11 F-SITEPLAN reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-MASSING",
+      "rung": "V02’s M14",
+      "stage": "S11 outline()",
+      "code": "reported",
+      "fixture": "V02 §3.5 (stage 3)",
+      "milestone": "V02",
+      "status": {
+        "deferredTo": "V02"
+      },
+      "leaf": "S11 outline() F-MASSING reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-COMPOSE",
+      "rung": "V02 §3.13’s rungs",
+      "stage": "compose()",
+      "code": "reported",
+      "fixture": "V02 §3.13 (stage 3)",
+      "milestone": "V02",
+      "status": {
+        "deferredTo": "V02"
+      },
+      "leaf": "compose() F-COMPOSE reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-PLAN",
+      "rung": "V03 §3.9’s fit ladder",
+      "stage": "the plan rung",
+      "code": "reported",
+      "fixture": "V03 §3.9 (stage 3)",
+      "milestone": "V03",
+      "status": {
+        "deferredTo": "V03"
+      },
+      "leaf": "the plan rung F-PLAN reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-UNDER",
+      "rung": "band depth → lower depth → class minimum → vacant",
+      "stage": "the underground stage",
+      "code": "reported",
+      "fixture": "II.7.3; V04 §3.4",
+      "milestone": "V04",
+      "status": {
+        "deferredTo": "V04"
+      },
+      "leaf": "the underground stage F-UNDER reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-NET",
+      "rung": "outfalls, re-route, local root, gutters",
+      "stage": "the network stage",
+      "code": "reported",
+      "fixture": "II.7.2",
+      "milestone": "V04",
+      "status": {
+        "deferredTo": "V04"
+      },
+      "leaf": "the network stage F-NET reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-VOID",
+      "rung": "a smaller extent → omitted; the undercity’s rungs",
+      "stage": "the underground systems",
+      "code": "reported",
+      "fixture": "II.7.5, II.7.6; V04 §3.5–§3.6",
+      "milestone": "V04",
+      "status": {
+        "deferredTo": "V04"
+      },
+      "leaf": "the underground systems F-VOID reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-LABEL",
+      "rung": "§9.4’s rungs",
+      "stage": "S13b",
+      "code": "counted",
+      "fixture": "the view (§9.4; B-ZOOM)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S13b F-LABEL counted",
+      "exercised": null
+    },
+    {
+      "ladder": "F-LIGHT",
+      "rung": "§8.4’s fallback ladder",
+      "stage": "the view",
+      "code": "counted",
+      "fixture": "the light pass (§8.4; item 68)",
+      "milestone": "M4",
+      "status": {
+        "deferredTo": "M4"
+      },
+      "leaf": "the view F-LIGHT counted",
+      "exercised": null
+    },
+    {
+      "ladder": "F-BUDGET-TIME",
+      "rung": "postpone or resume a lazy tier",
+      "stage": "@plat/api worker host",
+      "code": "time_over",
+      "fixture": "the worker host (§6.5)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "@plat/api worker host F-BUDGET-TIME time_over",
+      "exercised": null
+    },
+    {
+      "ladder": "F-LAST",
+      "rung": "re-derive the recipe from the fallback seed s_k → refuse with the record’s id",
+      "stage": "@plat/api worker host",
+      "code": "LastResortRecord",
+      "fixture": "the worker host’s last resort (§5.5)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "@plat/api worker host F-LAST LastResortRecord",
+      "exercised": null
+    },
+    {
+      "ladder": "F-EDIT",
+      "rung": "§7.1’s outcome table",
+      "stage": "S0, edits",
+      "code": "outcome",
+      "fixture": "the edit log and dry run (§7.1)",
+      "milestone": "M2a",
+      "status": {
+        "deferredTo": "M2a"
+      },
+      "leaf": "S0, edits F-EDIT outcome",
+      "exercised": null
+    },
+    {
+      "ladder": "F-REDERIVE",
+      "rung": "re-cut → re-fit → demolish; the way, deck and site rules",
+      "stage": "§7.3’s operators",
+      "code": "fate report",
+      "fixture": "S1’s water and terrain operators (§7.3)",
+      "milestone": "M3a",
+      "status": {
+        "deferredTo": "M3a"
+      },
+      "leaf": "§7.3’s operators F-REDERIVE fate report",
+      "exercised": null
+    },
+    {
+      "ladder": "F-TEMPLATE",
+      "rung": "V01 §3.13’s",
+      "stage": "S8 seeds",
+      "code": "reported",
+      "fixture": "V01 §3.13",
+      "milestone": "V01",
+      "status": {
+        "deferredTo": "V01"
+      },
+      "leaf": "S8 seeds F-TEMPLATE reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-DISPATCH",
+      "rung": "V01 §3.13’s",
+      "stage": "S9b, S10a",
+      "code": "reported",
+      "fixture": "V01 §3.13",
+      "milestone": "V01",
+      "status": {
+        "deferredTo": "V01"
+      },
+      "leaf": "S9b, S10a F-DISPATCH reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-UNIT",
+      "rung": "V01 §3.13’s",
+      "stage": "the unit run",
+      "code": "reported",
+      "fixture": "V01 §3.13",
+      "milestone": "V01",
+      "status": {
+        "deferredTo": "V01"
+      },
+      "leaf": "the unit run F-UNIT reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-FILL",
+      "rung": "V05 §3.17’s",
+      "stage": "S7b (5), SKY",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "S7b (5), SKY F-SKY-FILL reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-PLACE",
+      "rung": "V05 §3.17’s",
+      "stage": "SKY",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "SKY F-SKY-PLACE reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-TERRAIN",
+      "rung": "V05 §3.17’s",
+      "stage": "SKY-F",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "SKY-F F-SKY-TERRAIN reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-ACCESS",
+      "rung": "V05 §3.17’s",
+      "stage": "SKY",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "SKY F-SKY-ACCESS reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-UNIT",
+      "rung": "V05 §3.17’s",
+      "stage": "the unit run",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "the unit run F-SKY-UNIT reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-CLEAR",
+      "rung": "V05 §3.17’s",
+      "stage": "sky.clearance",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "sky.clearance F-SKY-CLEAR reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-CRYPT",
+      "rung": "V05 §3.17’s",
+      "stage": "SKY",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "SKY F-SKY-CRYPT reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-SHADE",
+      "rung": "V05 §3.17’s",
+      "stage": "field pass 2",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "field pass 2 F-SKY-SHADE reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-LANDFALL",
+      "rung": "V05 §3.17’s",
+      "stage": "fallIsland",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "fallIsland F-SKY-LANDFALL reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-HANDOVER",
+      "rung": "V05 §3.17’s",
+      "stage": "SKY",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "SKY F-SKY-HANDOVER reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-WORLD",
+      "rung": "V13 §3.16’s",
+      "stage": "W0–W9",
+      "code": "reported",
+      "fixture": "V13 §3.16",
+      "milestone": "V13",
+      "status": {
+        "deferredTo": "V13"
+      },
+      "leaf": "W0–W9 F-WORLD reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-GW",
+      "rung": "V13 §3.16’s",
+      "stage": "the groundwater step",
+      "code": "reported",
+      "fixture": "V13 §3.16",
+      "milestone": "V13",
+      "status": {
+        "deferredTo": "V13"
+      },
+      "leaf": "the groundwater step F-GW reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-PLACE",
+      "rung": "V13 §3.16’s",
+      "stage": "P1–P5",
+      "code": "reported",
+      "fixture": "V13 §3.16",
+      "milestone": "V13",
+      "status": {
+        "deferredTo": "V13"
+      },
+      "leaf": "P1–P5 F-PLACE reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SITE†V14",
+      "rung": "V14 §3.14’s",
+      "stage": "G1–G8, E1–E4, R2, R4",
+      "code": "reported",
+      "fixture": "V14 §3.14",
+      "milestone": "V14",
+      "status": {
+        "deferredTo": "V14"
+      },
+      "leaf": "G1–G8, E1–E4, R2, R4 F-SITE†V14 reported",
+      "exercised": null
+    }
+  ],
+  "stage": [
+    {
+      "ladder": "F-CUT",
+      "rung": "the reflex pre-cut: a face with a reflex vertex deeper than the band’s plot depth is split there first",
+      "stage": "S8",
+      "code": "pre",
+      "fixture": "cut/reflex",
+      "status": "built",
+      "leaf": "S8 F-CUT pre",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-CUT",
+      "rung": "the antenna split: a face split at an antenna’s root",
+      "stage": "S8",
+      "code": "antenna",
+      "fixture": "cut/antenna",
+      "status": "built",
+      "leaf": "S8 F-CUT antenna",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-CUT",
+      "rung": "(a) re-plan in the turned working frames on the stream key’s attempt component (attempt ≥ 1)",
+      "stage": "S8",
+      "code": "a@attempt>=1",
+      "fixture": "cut/turned-frame",
+      "status": "built",
+      "leaf": "S8 F-CUT a@attempt>=1",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-CUT",
+      "rung": "(b) the straight cut on the mean normal",
+      "stage": "S8",
+      "code": "b",
+      "fixture": "cut/mean-normal",
+      "status": "built",
+      "leaf": "S8 F-CUT b",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-CUT",
+      "rung": "(c) the perpendicular cut through the longest run’s midpoint, its foot sliding until the contact rule passes",
+      "stage": "S8",
+      "code": "W_CUT_SLID",
+      "fixture": "cut/slide",
+      "status": "built",
+      "leaf": "S8 F-CUT W_CUT_SLID",
+      "exercised": {
+        "fixture": 3,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-CUT",
+      "rung": "(d) substitution: a face within step 8 (d)’s area bound becomes a court block",
+      "stage": "S8",
+      "code": "d",
+      "fixture": "cut/court",
+      "status": "built",
+      "leaf": "S8 F-CUT d",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-CUT",
+      "rung": "the commit rung: a planned lane refused by the proof or at the write is barred and the plan made again without it",
+      "stage": "S8",
+      "code": "commit",
+      "fixture": "cut/commit",
+      "status": "built",
+      "leaf": "S8 F-CUT commit",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-CUT",
+      "rung": "(d) the green, landmark and joined-plot substitutions (the allocation’s largest unplaced class, §4.7)",
+      "stage": "S8",
+      "code": "d",
+      "fixture": "S10 / S10b’s allocation (§4.7); the court only at M0 (C-0036)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S8 F-CUT d",
+      "exercised": null
+    },
+    {
+      "ladder": "F-CUT",
+      "rung": "the plot re-cuts of S10 on the bent cut’s ladder",
+      "stage": "S10",
+      "code": "pre … d",
+      "fixture": "S10 (§4.7)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S10 F-CUT pre … d",
+      "exercised": null
+    },
+    {
+      "ladder": "F-ROUTE",
+      "rung": "another crossing site on the reach within its search band",
+      "stage": "S4/S5b",
+      "code": "another_site",
+      "fixture": "route/another-site",
+      "status": "built",
+      "leaf": "S4/S5b F-ROUTE another_site",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-ROUTE",
+      "rung": "one bridge at extra cost (a new deck)",
+      "stage": "S4/S5b",
+      "code": "extra_bridge",
+      "fixture": "S4’s extra-bridge rung (C-0076: listed held false, notBuilt(M1))",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S4/S5b F-ROUTE extra_bridge",
+      "exercised": null
+    },
+    {
+      "ladder": "F-ROUTE",
+      "rung": "relax the slope limit one class",
+      "stage": "S4/S5b",
+      "code": "slope",
+      "fixture": "route/slope",
+      "status": "built",
+      "leaf": "S4/S5b F-ROUTE slope",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-ROUTE",
+      "rung": "route to the nearest reachable junction, the destination unserved",
+      "stage": "S4/S5b",
+      "code": "unserved",
+      "fixture": "route/unserved",
+      "status": "built",
+      "leaf": "S4/S5b F-ROUTE unserved",
+      "exercised": {
+        "fixture": 2,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-NUM",
+      "rung": "re-propose from the next attempt stream",
+      "stage": "S5c",
+      "code": "re_propose",
+      "fixture": "growth/re-propose",
+      "status": "built",
+      "leaf": "S5c F-NUM re_propose",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-NUM",
+      "rung": "reject the chain with a report line",
+      "stage": "S5c",
+      "code": "reject",
+      "fixture": "growth/reject",
+      "status": "built",
+      "leaf": "S5c F-NUM reject",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-RIVER",
+      "rung": "carve the sink deeper up to carveMaxCm",
+      "stage": "S1",
+      "code": "carve",
+      "fixture": "river/sink",
+      "status": "built",
+      "leaf": "S1 F-RIVER carve",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-RIVER",
+      "rung": "re-trace from the last good knot",
+      "stage": "S1",
+      "code": "retrace",
+      "fixture": "river/ridge",
+      "status": "built",
+      "leaf": "S1 F-RIVER retrace",
+      "exercised": {
+        "fixture": 9,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-RIVER",
+      "rung": "move the inlet along the frame edge (attempt)",
+      "stage": "S1",
+      "code": "inlet",
+      "fixture": "river/eastward",
+      "status": "built",
+      "leaf": "S1 F-RIVER inlet",
+      "exercised": {
+        "fixture": 2,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-RIVER",
+      "rung": "move the centre to the bank",
+      "stage": "S3",
+      "code": "centre",
+      "fixture": "S3 (6)’s siting (§4.2 S3)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S3 F-RIVER centre",
+      "exercised": null
+    },
+    {
+      "ladder": "F-RIVER",
+      "rung": "no crossing in the core band: arterials routed to the bank road",
+      "stage": "S3",
+      "code": "no_crossing",
+      "fixture": "S3 / S4 with the bank road (§4.2 S1 (5))",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S3 F-RIVER no_crossing",
+      "exercised": null
+    },
+    {
+      "ladder": "F-RIVER",
+      "rung": "a requested river island whose branch separation fails",
+      "stage": "S1",
+      "code": "not_built",
+      "fixture": "river islands (§4.2 S1 (3); §4b)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S1 F-RIVER not_built",
+      "exercised": null
+    },
+    {
+      "ladder": "F-WALL",
+      "rung": "gates: two gate routes cross the stage-1 boundary at one point → re-draw the later gate pick (≤ 3)",
+      "stage": "S3",
+      "code": "redraw",
+      "fixture": "wall/redraw",
+      "status": "built",
+      "leaf": "S3 F-WALL redraw",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WALL",
+      "rung": "gates: … → drop it and report",
+      "stage": "S3",
+      "code": "drop",
+      "fixture": "wall/drop",
+      "status": "built",
+      "leaf": "S3 F-WALL drop",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WALL",
+      "rung": "trace: re-offset with a larger radius",
+      "stage": "S3/S5a trace",
+      "code": "reoffset",
+      "fixture": "wall/reoffset",
+      "status": "built",
+      "leaf": "S3/S5a trace F-WALL reoffset",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WALL",
+      "rung": "trace: topology-preserving union-simplify",
+      "stage": "S3/S5a trace",
+      "code": "union_simplify",
+      "fixture": "wall/union-simplify",
+      "status": "built",
+      "leaf": "S3/S5a trace F-WALL union_simplify",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WALL",
+      "rung": "trace: anchor open ends on the nearest barrier edge or enceinte (an open stretch), adding water gates where the waterfront policy requires",
+      "stage": "S3/S5a trace",
+      "code": "anchor",
+      "fixture": "open chains and the waterfront policy (§4.4; §4b)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S3/S5a trace F-WALL anchor",
+      "exercised": null
+    },
+    {
+      "ladder": "F-WALL",
+      "rung": "trace: divert excess arterials to the nearest gate as lanes",
+      "stage": "S3/S5a trace",
+      "code": "divert",
+      "fixture": "S7 / S5a with the arterial roster (§4.4)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S3/S5a trace F-WALL divert",
+      "exercised": null
+    },
+    {
+      "ladder": "F-WALL",
+      "rung": "trace: add posterns and report when N cannot be met",
+      "stage": "S3/S5a trace",
+      "code": "postern",
+      "fixture": "S7’s gatehouses and posterns (§4.8)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S3/S5a trace F-WALL postern",
+      "exercised": null
+    },
+    {
+      "ladder": "F-WALL",
+      "rung": "trace: cut a way reaching the wall at the setback band and prune the outer stub",
+      "stage": "S3/S5a trace",
+      "code": "setback_cut",
+      "fixture": "S7’s wall strips and band (§4.8)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S3/S5a trace F-WALL setback_cut",
+      "exercised": null
+    },
+    {
+      "ladder": "F-WALL",
+      "rung": "a raised-way meeting: the boundary re-pulled once, then the stage left unwalled (W_RAISED_MEETING)",
+      "stage": "S3/S5a trace",
+      "code": "W_RAISED_MEETING",
+      "fixture": "raised ways (§2.7’s laws)",
+      "milestone": "M3a",
+      "status": {
+        "deferredTo": "M3a"
+      },
+      "leaf": "S3/S5a trace F-WALL W_RAISED_MEETING",
+      "exercised": null
+    },
+    {
+      "ladder": "F-BUDGET-STAGE",
+      "rung": "one bounded top-up before the next stage",
+      "stage": "S5d",
+      "code": "top_up",
+      "fixture": "budget/top-up",
+      "status": "built",
+      "leaf": "S5d F-BUDGET-STAGE top_up",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-BUDGET-STAGE",
+      "rung": "accept and report the shortfall",
+      "stage": "S5d",
+      "code": "accept_shortfall",
+      "fixture": "budget/accept",
+      "status": "built",
+      "leaf": "S5d F-BUDGET-STAGE accept_shortfall",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-BUDGET-STAGE",
+      "rung": "the exact plot check after S10 feeds F-SITING",
+      "stage": "S10",
+      "code": "unplaced",
+      "fixture": "S10 (§4.7)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S10 F-BUDGET-STAGE unplaced",
+      "exercised": null
+    },
+    {
+      "ladder": "F-WORK",
+      "rung": "hydro.cells: hydrology coarsens (R12-5’s step) and the flood re-runs on the coarser grid",
+      "stage": "S1",
+      "code": "work_cut",
+      "fixture": "work/hydro",
+      "status": "built",
+      "leaf": "S1 F-WORK work_cut",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WORK",
+      "rung": "field.cells: the fields one step coarser",
+      "stage": "S6 fields",
+      "code": "work_cut",
+      "fixture": "work/fields",
+      "status": "built",
+      "leaf": "S6 fields F-WORK work_cut",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WORK",
+      "rung": "route.nodes on S3’s gate routes: F-ROUTE’s unserved rung for the route",
+      "stage": "S3",
+      "code": "work_cut",
+      "fixture": "work/route-s3",
+      "status": "built",
+      "leaf": "S3 F-WORK work_cut",
+      "exercised": {
+        "fixture": 4,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WORK",
+      "rung": "route.nodes on S4’s routes (and S5b’s, the router they share): F-ROUTE’s unserved rung for the route",
+      "stage": "S4/S5b",
+      "code": "work_cut",
+      "fixture": "work/route-s4",
+      "status": "built",
+      "leaf": "S4/S5b F-WORK work_cut",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WORK",
+      "rung": "growth.proposals / growth.candidates: the proposal queue closes, the stage ends with what it accepted",
+      "stage": "S5c",
+      "code": "work_cut",
+      "fixture": "work/growth",
+      "status": "built",
+      "leaf": "S5c F-WORK work_cut",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WORK",
+      "rung": "grower.turns: the leftover rule assigns every face still unowned",
+      "stage": "S6",
+      "code": "work_cut",
+      "fixture": "work/grower",
+      "status": "built",
+      "leaf": "S6 F-WORK work_cut",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WORK",
+      "rung": "cut.recursionDepth / cut.kernelCalls / cut.candidates: the recursion stops, the face stands as a block",
+      "stage": "S8",
+      "code": "work_cut",
+      "fixture": "work/cut",
+      "status": "built",
+      "leaf": "S8 F-WORK work_cut",
+      "exercised": {
+        "fixture": 2,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WORK",
+      "rung": "a kernel counter (insert.*, tx.facesWalked, …) reached: the typed E_WORK_LIMIT to the caller, whose stage rung applies",
+      "stage": "kernel",
+      "code": "E_WORK_LIMIT",
+      "fixture": "work/kernel",
+      "status": "built",
+      "leaf": "kernel F-WORK E_WORK_LIMIT",
+      "exercised": {
+        "fixture": 1,
+        "control": 0,
+        "bugs": 0
+      }
+    },
+    {
+      "ladder": "F-WORK",
+      "rung": "the declared coarser rungs of the stages M0 does not build",
+      "stage": "S9 …",
+      "code": "work_cut",
+      "fixture": "each stage’s milestone (§4.1)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S9 … F-WORK work_cut",
+      "exercised": null
+    },
+    {
+      "ladder": "F-CORRIDOR",
+      "rung": "absorbSliver → downgrade the lane to alley width → retype it invisible",
+      "stage": "S9",
+      "code": "residue",
+      "fixture": "S9 (§4.7; corridorUnion built and timed at M0)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S9 F-CORRIDOR residue",
+      "exercised": null
+    },
+    {
+      "ladder": "F-OUTLINE",
+      "rung": "clamp the displacement → repair by non-zero union → type each loop",
+      "stage": "S1",
+      "code": "islet / pond / absorbed",
+      "fixture": "S1 (2) coasts, lakes and islands (§4b, C-0048)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S1 F-OUTLINE islet / pond / absorbed",
+      "exercised": null
+    },
+    {
+      "ladder": "F-CONTOUR",
+      "rung": "clip every contour to the land faces",
+      "stage": "S1",
+      "code": "clipped",
+      "fixture": "S1’s coast and the contours (§8.2)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S1 F-CONTOUR clipped",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SITE",
+      "rung": "relax the slope threshold → the land component’s centroid band → report; the nuclei rungs",
+      "stage": "S3",
+      "code": "reported",
+      "fixture": "S3 (6) (§4.2 S3; §4b)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S3 F-SITE reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-CASTLE",
+      "rung": "thinness bloat → equalise → re-site → keep without a bailey",
+      "stage": "S3, S7",
+      "code": "reported",
+      "fixture": "S3 (8), S7 (§4.8)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S3, S7 F-CASTLE reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-TERRACE",
+      "rung": "level the whole → stepped terraces at `terrace.riseCm` → the natural slope with stepped wings and skirts",
+      "stage": "S3",
+      "code": "reported",
+      "fixture": "the terrace operator (§4.14 (6) (b)) of M5’s culture layer",
+      "milestone": "M5",
+      "status": {
+        "deferredTo": "M5"
+      },
+      "leaf": "S3 F-TERRACE reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-PLOT",
+      "rung": "per-frontage regions → merge → an alley or passage → typed residue",
+      "stage": "S10",
+      "code": "residue",
+      "fixture": "S10 (§4.7)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S10 F-PLOT residue",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SITING",
+      "rung": "reconcile → soft rows to 0 → reduce the manifest",
+      "stage": "S10a, S10b, S11",
+      "code": "unplaced",
+      "fixture": "S10b (§4.7)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S10a, S10b, S11 F-SITING unplaced",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SITEPLAN",
+      "rung": "stepped wings → lower coverage → next arrangement → vacant yard",
+      "stage": "S11",
+      "code": "reported",
+      "fixture": "S11 (§4.7)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S11 F-SITEPLAN reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-MASSING",
+      "rung": "V02’s M14",
+      "stage": "S11 outline()",
+      "code": "reported",
+      "fixture": "V02 §3.5 (stage 3)",
+      "milestone": "V02",
+      "status": {
+        "deferredTo": "V02"
+      },
+      "leaf": "S11 outline() F-MASSING reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-COMPOSE",
+      "rung": "V02 §3.13’s rungs",
+      "stage": "compose()",
+      "code": "reported",
+      "fixture": "V02 §3.13 (stage 3)",
+      "milestone": "V02",
+      "status": {
+        "deferredTo": "V02"
+      },
+      "leaf": "compose() F-COMPOSE reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-PLAN",
+      "rung": "V03 §3.9’s fit ladder",
+      "stage": "the plan rung",
+      "code": "reported",
+      "fixture": "V03 §3.9 (stage 3)",
+      "milestone": "V03",
+      "status": {
+        "deferredTo": "V03"
+      },
+      "leaf": "the plan rung F-PLAN reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-UNDER",
+      "rung": "band depth → lower depth → class minimum → vacant",
+      "stage": "the underground stage",
+      "code": "reported",
+      "fixture": "II.7.3; V04 §3.4",
+      "milestone": "V04",
+      "status": {
+        "deferredTo": "V04"
+      },
+      "leaf": "the underground stage F-UNDER reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-NET",
+      "rung": "outfalls, re-route, local root, gutters",
+      "stage": "the network stage",
+      "code": "reported",
+      "fixture": "II.7.2",
+      "milestone": "V04",
+      "status": {
+        "deferredTo": "V04"
+      },
+      "leaf": "the network stage F-NET reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-VOID",
+      "rung": "a smaller extent → omitted; the undercity’s rungs",
+      "stage": "the underground systems",
+      "code": "reported",
+      "fixture": "II.7.5, II.7.6; V04 §3.5–§3.6",
+      "milestone": "V04",
+      "status": {
+        "deferredTo": "V04"
+      },
+      "leaf": "the underground systems F-VOID reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-LABEL",
+      "rung": "§9.4’s rungs",
+      "stage": "S13b",
+      "code": "counted",
+      "fixture": "the view (§9.4; B-ZOOM)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "S13b F-LABEL counted",
+      "exercised": null
+    },
+    {
+      "ladder": "F-LIGHT",
+      "rung": "§8.4’s fallback ladder",
+      "stage": "the view",
+      "code": "counted",
+      "fixture": "the light pass (§8.4; item 68)",
+      "milestone": "M4",
+      "status": {
+        "deferredTo": "M4"
+      },
+      "leaf": "the view F-LIGHT counted",
+      "exercised": null
+    },
+    {
+      "ladder": "F-BUDGET-TIME",
+      "rung": "postpone or resume a lazy tier",
+      "stage": "@plat/api worker host",
+      "code": "time_over",
+      "fixture": "the worker host (§6.5)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "@plat/api worker host F-BUDGET-TIME time_over",
+      "exercised": null
+    },
+    {
+      "ladder": "F-LAST",
+      "rung": "re-derive the recipe from the fallback seed s_k → refuse with the record’s id",
+      "stage": "@plat/api worker host",
+      "code": "LastResortRecord",
+      "fixture": "the worker host’s last resort (§5.5)",
+      "milestone": "M1",
+      "status": {
+        "deferredTo": "M1"
+      },
+      "leaf": "@plat/api worker host F-LAST LastResortRecord",
+      "exercised": null
+    },
+    {
+      "ladder": "F-EDIT",
+      "rung": "§7.1’s outcome table",
+      "stage": "S0, edits",
+      "code": "outcome",
+      "fixture": "the edit log and dry run (§7.1)",
+      "milestone": "M2a",
+      "status": {
+        "deferredTo": "M2a"
+      },
+      "leaf": "S0, edits F-EDIT outcome",
+      "exercised": null
+    },
+    {
+      "ladder": "F-REDERIVE",
+      "rung": "re-cut → re-fit → demolish; the way, deck and site rules",
+      "stage": "§7.3’s operators",
+      "code": "fate report",
+      "fixture": "S1’s water and terrain operators (§7.3)",
+      "milestone": "M3a",
+      "status": {
+        "deferredTo": "M3a"
+      },
+      "leaf": "§7.3’s operators F-REDERIVE fate report",
+      "exercised": null
+    },
+    {
+      "ladder": "F-TEMPLATE",
+      "rung": "V01 §3.13’s",
+      "stage": "S8 seeds",
+      "code": "reported",
+      "fixture": "V01 §3.13",
+      "milestone": "V01",
+      "status": {
+        "deferredTo": "V01"
+      },
+      "leaf": "S8 seeds F-TEMPLATE reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-DISPATCH",
+      "rung": "V01 §3.13’s",
+      "stage": "S9b, S10a",
+      "code": "reported",
+      "fixture": "V01 §3.13",
+      "milestone": "V01",
+      "status": {
+        "deferredTo": "V01"
+      },
+      "leaf": "S9b, S10a F-DISPATCH reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-UNIT",
+      "rung": "V01 §3.13’s",
+      "stage": "the unit run",
+      "code": "reported",
+      "fixture": "V01 §3.13",
+      "milestone": "V01",
+      "status": {
+        "deferredTo": "V01"
+      },
+      "leaf": "the unit run F-UNIT reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-FILL",
+      "rung": "V05 §3.17’s",
+      "stage": "S7b (5), SKY",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "S7b (5), SKY F-SKY-FILL reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-PLACE",
+      "rung": "V05 §3.17’s",
+      "stage": "SKY",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "SKY F-SKY-PLACE reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-TERRAIN",
+      "rung": "V05 §3.17’s",
+      "stage": "SKY-F",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "SKY-F F-SKY-TERRAIN reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-ACCESS",
+      "rung": "V05 §3.17’s",
+      "stage": "SKY",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "SKY F-SKY-ACCESS reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-UNIT",
+      "rung": "V05 §3.17’s",
+      "stage": "the unit run",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "the unit run F-SKY-UNIT reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-CLEAR",
+      "rung": "V05 §3.17’s",
+      "stage": "sky.clearance",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "sky.clearance F-SKY-CLEAR reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-CRYPT",
+      "rung": "V05 §3.17’s",
+      "stage": "SKY",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "SKY F-SKY-CRYPT reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-SHADE",
+      "rung": "V05 §3.17’s",
+      "stage": "field pass 2",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "field pass 2 F-SKY-SHADE reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-LANDFALL",
+      "rung": "V05 §3.17’s",
+      "stage": "fallIsland",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "fallIsland F-SKY-LANDFALL reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SKY-HANDOVER",
+      "rung": "V05 §3.17’s",
+      "stage": "SKY",
+      "code": "reported",
+      "fixture": "V05 §3.17",
+      "milestone": "V05",
+      "status": {
+        "deferredTo": "V05"
+      },
+      "leaf": "SKY F-SKY-HANDOVER reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-WORLD",
+      "rung": "V13 §3.16’s",
+      "stage": "W0–W9",
+      "code": "reported",
+      "fixture": "V13 §3.16",
+      "milestone": "V13",
+      "status": {
+        "deferredTo": "V13"
+      },
+      "leaf": "W0–W9 F-WORLD reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-GW",
+      "rung": "V13 §3.16’s",
+      "stage": "the groundwater step",
+      "code": "reported",
+      "fixture": "V13 §3.16",
+      "milestone": "V13",
+      "status": {
+        "deferredTo": "V13"
+      },
+      "leaf": "the groundwater step F-GW reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-PLACE",
+      "rung": "V13 §3.16’s",
+      "stage": "P1–P5",
+      "code": "reported",
+      "fixture": "V13 §3.16",
+      "milestone": "V13",
+      "status": {
+        "deferredTo": "V13"
+      },
+      "leaf": "P1–P5 F-PLACE reported",
+      "exercised": null
+    },
+    {
+      "ladder": "F-SITE†V14",
+      "rung": "V14 §3.14’s",
+      "stage": "G1–G8, E1–E4, R2, R4",
+      "code": "reported",
+      "fixture": "V14 §3.14",
+      "milestone": "V14",
+      "status": {
+        "deferredTo": "V14"
+      },
+      "leaf": "G1–G8, E1–E4, R2, R4 F-SITE†V14 reported",
+      "exercised": null
+    }
+  ],
+  "tableProblems": [],
+  "plain": {
+    "seed": 1,
+    "leaves": {
+      "S1 F-RIVER carve": 0,
+      "S1 F-RIVER inlet": 0,
+      "S1 F-RIVER retrace": 0,
+      "S1 F-WORK work_cut": 0,
+      "S3 F-WALL drop": 0,
+      "S3 F-WALL redraw": 0,
+      "S3 F-WORK work_cut": 0,
+      "S3/S5a trace F-WALL reoffset": 0,
+      "S3/S5a trace F-WALL union_simplify": 0,
+      "S4/S5b F-ROUTE another_site": 0,
+      "S4/S5b F-ROUTE slope": 0,
+      "S4/S5b F-ROUTE unserved": 1,
+      "S4/S5b F-WORK work_cut": 0,
+      "S5c F-NUM re_propose": 0,
+      "S5c F-NUM reject": 0,
+      "S5c F-WORK work_cut": 0,
+      "S5d F-BUDGET-STAGE accept_shortfall": 0,
+      "S5d F-BUDGET-STAGE top_up": 0,
+      "S6 F-WORK work_cut": 0,
+      "S6 fields F-WORK work_cut": 0,
+      "S8 F-CUT W_CUT_SLID": 0,
+      "S8 F-CUT a@attempt>=1": 88,
+      "S8 F-CUT antenna": 28,
+      "S8 F-CUT b": 5,
+      "S8 F-CUT commit": 0,
+      "S8 F-CUT d": 2,
+      "S8 F-CUT pre": 16,
+      "S8 F-WORK work_cut": 0,
+      "kernel F-WORK E_WORK_LIMIT": 0
+    },
+    "reached": [
+      "S4/S5b F-ROUTE unserved",
+      "S8 F-CUT a@attempt>=1",
+      "S8 F-CUT antenna",
+      "S8 F-CUT b",
+      "S8 F-CUT d",
+      "S8 F-CUT pre"
+    ],
+    "bugs": 0
+  },
+  "controlBugs": 0,
+  "stageCovered": true,
+  "covered": true
+}

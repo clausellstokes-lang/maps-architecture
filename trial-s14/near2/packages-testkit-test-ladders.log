@@ -1,0 +1,78 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/build-wt/plat
+
+ ❯ |testkit| test/ladders/coverage.test.ts (17 tests | 1 failed) 171571ms
+   ❯ the combined report (C-0109) (5)
+     × every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered 171104ms
+ ❯ |testkit| test/ladders/rungs-s8.test.ts (13 tests | 2 failed) 15658ms
+   ❯ each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) (8)
+     × cut/court — a face within (d)’s area bound that no rung cuts becomes a court block (the substitution, C-0036) 85ms
+     × cut/slide — a yard with two pads, above (d)’s bound: (a) and (b) refused, (c)’s foot slid 3 steps past refused feet, W_CUT_SLID 3 in S8’s record and in a generation report 49ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/ladders/coverage.test.ts > the combined report (C-0109) > every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered
+AssertionError: expected [ 'S8 F-CUT d', false ] to deeply equal [ 'S8 F-CUT d', true ]
+
+- Expected
++ Received
+
+  [
+    "S8 F-CUT d",
+-   true,
++   false,
+  ]
+
+ ❯ test/ladders/coverage.test.ts:33:74
+     31|     expect(built.length).toBe(29);
+     32|     for (const r of built) {
+     33|       expect([r.leaf, r.exercised !== null && r.exercised.fixture >= 1…
+       |                                                                          ^
+     34|       expect([r.leaf, r.exercised?.control]).toEqual([r.leaf, 0]);
+     35|       // §13.1 *`bugs` empty*: no fixture run left a bug, nor did a co…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |testkit| test/ladders/rungs-s8.test.ts > each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) > cut/court — a face within (d)’s area bound that no rung cuts becomes a court block (the substitution, C-0036)
+AssertionError: expected {} to deeply equal { 'S8 F-CUT d': 1 }
+
+- Expected
++ Received
+
+- {
+-   "S8 F-CUT d": 1,
+- }
++ {}
+
+ ❯ test/ladders/rungs-s8.test.ts:96:40
+     94|
+     95|   it('cut/court — a face within (d)’s area bound that no rung cuts bec…
+     96|     expect(fixture('cut/court').run()).toEqual({ 'S8 F-CUT d': 1 });
+       |                                        ^
+     97|     const f = familyFace('curved', 5);
+     98|     const out = s8Of(districtOf(f.polygon, f.seed));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |testkit| test/ladders/rungs-s8.test.ts > each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) > cut/slide — a yard with two pads, above (d)’s bound: (a) and (b) refused, (c)’s foot slid 3 steps past refused feet, W_CUT_SLID 3 in S8’s record and in a generation report
+AssertionError: expected { 'S8 F-CUT W_CUT_SLID': 3, …(1) } to deeply equal { 'S8 F-CUT W_CUT_SLID': 3 }
+
+- Expected
++ Received
+
+  {
+    "S8 F-CUT W_CUT_SLID": 3,
++   "S8 F-CUT a@attempt>=1": 2,
+  }
+
+ ❯ test/ladders/rungs-s8.test.ts:134:40
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 8 passed (10)
+      Tests  3 failed | 78 passed (81)
+   Start at  06:49:01
+   Duration  375.03s (tests 96%, import 2%, transform 2%)
+

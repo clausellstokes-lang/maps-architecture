@@ -1,0 +1,6 @@
+base-wt 1 relief-60-6.cap ms 8270 cpu 9530 blocks 1196 lanes 1312 dead 324 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":109}
+d-wt 1 relief-60-6.cap ms 8454 cpu 10204 blocks 1228 lanes 1354 dead 344 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":113}
+d-wt 2 relief-60-6.cap ms 8264 cpu 10036 blocks 1228 lanes 1354 dead 344 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":113}
+base-wt 2 relief-60-6.cap ms 7912 cpu 9694 blocks 1196 lanes 1312 dead 324 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":109}
+base-wt 3 relief-60-6.cap ms 7803 cpu 9704 blocks 1196 lanes 1312 dead 324 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":109}
+d-wt 3 relief-60-6.cap ms 7994 cpu 9691 blocks 1228 lanes 1354 dead 344 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":113}

@@ -1,0 +1,6 @@
+base-wt 1 relief-60-2.cap ms 8215 cpu 9775 blocks 1337 lanes 1487 dead 233 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":133,"W_CUT_SLID":8}
+d-wt 1 relief-60-2.cap ms 8290 cpu 9857 blocks 1368 lanes 1526 dead 241 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":135,"W_CUT_SLID":8}
+d-wt 2 relief-60-2.cap ms 8430 cpu 9819 blocks 1368 lanes 1526 dead 241 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":135,"W_CUT_SLID":8}
+base-wt 2 relief-60-2.cap ms 8424 cpu 9864 blocks 1337 lanes 1487 dead 233 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":133,"W_CUT_SLID":8}
+base-wt 3 relief-60-2.cap ms 8324 cpu 9998 blocks 1337 lanes 1487 dead 233 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":133,"W_CUT_SLID":8}
+d-wt 3 relief-60-2.cap ms 8560 cpu 10031 blocks 1368 lanes 1526 dead 241 refused 0 cutwork 0 {"W_DEEP_SPINE_REFUSED":135,"W_CUT_SLID":8}

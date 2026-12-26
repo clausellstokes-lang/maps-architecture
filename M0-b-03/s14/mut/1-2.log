@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s14/plat
+
+ ❯ |layout| test/infill/planner/tau.test.ts (18 tests | 1 failed) 264ms
+   ❯ the longest a block may be (§4.6 step 1; Q390) (3)
+     × along the face's own smallest box, whatever its turn 13ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 30 passed (31)
+   Start at  07:42:07
+   Duration  7.49s (transform 51%, tests 35%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.65s · 51% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1684450597 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1684450597 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/planner/tau.test.ts > the longest a block may be (§4.6 step 1; Q390) > along the face's own smallest box, whatever its turn
+AssertionError: expected [ 40, 40 ] to deeply equal [ 40, +0 ]
+
+- Expected
++ Received
+
+  [
+    40,
+-   0,
++   40,
+  ]
+
+ ❯ test/infill/planner/tau.test.ts:130:62
+    128|     // 16 000 x 2 300 and 16 005 x 2 300 on the axes of a 3:4:5 triang…
+    129|     const turned = (w: number): ReturnType<typeof rect> => ({ rings: […
+    130|     expect([blocks(turned(16_000)), blocks(turned(16_005))]).toEqual([…
+       |                                                              ^
+    131|   });
+    132|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
