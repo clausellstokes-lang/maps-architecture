@@ -373,9 +373,14 @@ function nesting(p: Plat, T: BatchTouched): InvariantResult {
 }
 
 /**
- * The placement bound: each vertex the batch placed, re-seated or slid (the context's `placed`, the record's `moved`
- * and the finer vertices on a run a moved vertex lies on) that lies on a coarser edge stands within 0.71 cm of that
- * edge's route at the edge's own level — the segment between the run's two nearest vertices of that level around it.
+ * The placement bound. Within 0.71 cm of its route: each vertex the batch placed, re-seated or slid (the context's
+ * `placed`, the record's `moved`) and each finer vertex on a run a moved vertex ENDS — that run's route moved, so what
+ * stands on it was seated again; a moved vertex that stands inside a run leaves the run's route, and the others on it, as
+ * they were. Within 1.42 cm: each vertex split restoration made finer in this batch (§2.2 rule 3 (c): the record's
+ * `demoted` vertices that stand on a coarser edge) and that the batch did not seat — two roundings, the point's own and
+ * its route's. The route is read at the edge's own level: the segment between the run's two nearest vertices of that
+ * level around it. What an earlier batch restored or placed is no subject: later changes of its route may leave it
+ * farther off (§3.6).
  */
 function placementBound(p: Plat, r: CommitRecord, ctx: BatchContext): InvariantResult {
   const m = new Meter();
@@ -385,20 +390,20 @@ function placementBound(p: Plat, r: CommitRecord, ctx: BatchContext): InvariantR
     const X = p.vertices.x;
     const Y = p.vertices.y;
     let subjects = 0;
-    // The placed and moved vertices, and every finer vertex on a run a moved vertex ends or lies on: a move re-places
-    // the route of each run through a moved vertex, so the finer vertices standing on it are re-checked (§3.6).
     const along: VertexId[] = [];
     for (const v of r.moved) {
       if (!isVertexLive(p, v)) continue;
       for (const h of outgoing(p, v)) {
         const run = routeRun(p, h);
+        if (L[v] > run.level) continue; // v stands inside the run: its route did not move
         for (const g of run.halfEdges) {
           const w = H.origin[g];
           if (L[w] > run.level) along.push(w);
         }
       }
     }
-    for (const v of [...new Set([...(ctx.placed ?? []), ...r.moved, ...along])]) {
+    const seated = new Set([...(ctx.placed ?? []), ...r.moved, ...along]);
+    for (const v of new Set([...seated, ...r.demoted.vertices])) {
       if (!isVertexLive(p, v)) continue;
       const coarser = outgoing(p, v).filter((h) => H.level[h >> 1] < L[v]);
       if (coarser.length === 0) continue;
@@ -417,8 +422,8 @@ function placementBound(p: Plat, r: CommitRecord, ctx: BatchContext): InvariantR
         out.push(`the vertex ${at(p, v)} lies on no L${run.level} route between two vertices of that level`);
         continue;
       }
-      if (compareDist2(X[v], Y[v], X[a], Y[a], X[b], Y[b], PLACEMENT_NUM, PLACEMENT_DEN) > 0) {
-        out.push(`the vertex ${at(p, v)} stands more than 0.71 cm from its L${run.level} route ${at(p, a)}–${at(p, b)}`);
+      if (compareDist2(X[v], Y[v], X[a], Y[a], X[b], Y[b], (seated.has(v) ? 1 : 4) * PLACEMENT_NUM, PLACEMENT_DEN) > 0) {
+        out.push(`the ${seated.has(v) ? '' : 'restored '}vertex ${at(p, v)} stands more than ${seated.has(v) ? '0.71' : '1.42'} cm from its L${run.level} route ${at(p, a)}–${at(p, b)}`);
       }
     }
     return subjects;

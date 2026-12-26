@@ -197,8 +197,8 @@ function checkNetwork(build: () => ReturnType<typeof network>, input: unknown, a
 }
 
 /** A fresh accumulator and its closing tally. */
-function newAcc(into: Record<string, Record<string, number>>): { acc: Acc; closings: { chord: number; along: number; pinned: number; folded: number; longestChordCm: number } } {
-  const closings = { chord: 0, along: 0, pinned: 0, folded: 0, longestChordCm: 0 };
+function newAcc(into: Record<string, Record<string, number>>): { acc: Acc; closings: { chord: number; along: number; pinned: number; slid: number; folded: number; longestChordCm: number } } {
+  const closings = { chord: 0, along: 0, pinned: 0, slid: 0, folded: 0, longestChordCm: 0 };
   const acc: Acc = {
     committed: 0,
     refusals: { kerb: tally(), corridorUnion: tally(), bandUnion: tally() },

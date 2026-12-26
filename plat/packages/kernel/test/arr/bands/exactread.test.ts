@@ -11,7 +11,9 @@
 //   (v)   R-14: where the one region engine refuses (a mock of onePass.ts's `cutRegion` that returns E_INVARIANT with one of
 //         its texts) exactRegion throws that text and the read REFUSES, E_INVARIANT with it verbatim; ENGINE_REFUSALS is
 //         pinned whole and is every `check` of the engine's source; a throw that is no listed check (a widths callback's)
-//         propagates. That the check sees a planted crossing is onepass.test.ts's (`piecesCross`).
+//         propagates. That the check sees a planted crossing is onepass.test.ts's (`piecesCross`);
+//   (vi)  (round S23) WHAT `kerb` SERVES ON A SWITCHED ARENA: the exact read; where that refuses, the construction's read, and
+//         its refusal verbatim where both do.
 import { readFileSync } from 'node:fs';
 import fc from 'fast-check';
 import { describe, expect, it, vi } from 'vitest';
@@ -27,10 +29,23 @@ vi.mock('../../../src/arr/onePass.js', async (importOriginal) => {
     cutRegion: (...a: Parameters<typeof real.cutRegion>): ReturnType<typeof real.cutRegion> => (engine.refuse === null ? real.cutRegion(...a) : { ok: false, ...engine.refuse }),
   };
 });
+/** bufferParts refuses its next `refuse` calls (the plant of (vi)): the exact read's come first. */
+const buffer = vi.hoisted(() => ({ refuse: 0 }));
 
 vi.mock('../../../src/insert/insertChain.js', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../../src/insert/insertChain.js')>();
   return { ...real, insertChain: (...a: Parameters<typeof real.insertChain>) => { counts.insertChain += 1; return real.insertChain(...a); } };
+});
+vi.mock('../../../src/arr/buffer.js', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../../../src/arr/buffer.js')>();
+  return {
+    ...real,
+    bufferParts: (...a: Parameters<typeof real.bufferParts>): ReturnType<typeof real.bufferParts> => {
+      if (buffer.refuse === 0) return real.bufferParts(...a);
+      buffer.refuse -= 1;
+      return { ok: false, code: 'E_DEGENERATE', detail: `planted ${String(buffer.refuse)}` };
+    },
+  };
 });
 vi.mock('../../../src/faces/common.js', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../../src/faces/common.js')>();
@@ -47,7 +62,7 @@ vi.mock('../../../src/tx/frames.js', async (importOriginal) => {
 
 import type { FaceId } from '../../../src/arena/index.js';
 import { ENGINE_REFUSALS } from '../../../src/arr/onePass.js';
-import { exactKeyContentOfRead, exactRead, exactRegion, exactRegionOfKey, kerbCensus, readFace, readKerb, splitsOn, type Spine } from '../../../src/arr/kerb.js';
+import { exactKeyContentOfRead, exactRead, exactRegion, exactRegionOfKey, kerb, kerbCensus, readFace, readKerb, setServedMode, splitsOn, type Spine } from '../../../src/arr/kerb.js';
 import { bits } from '../../tx/support.js';
 import { type Built, chordArb, corpusNet, cutArb, faceAtXY, FIXTURES, HARD, laneIn, liveL1, NETS, ownAll, tableWidths, wayIn } from './corpus.js';
 import { framed, network, P, readIn, state, widthsOf } from './support.js';
@@ -187,5 +202,43 @@ describe('LINE 2: the exact read — X with its spine map and splits, writing no
     expect(() => readIn(b.p, 1, (o) => exactRead(o, liveL1(b.p)[0], () => {
       throw new Error('planted: widths threw');
     }))).toThrow('planted: widths threw');
+  });
+});
+
+describe('LINE 3 of round S23: what `kerb` serves on a switched arena', () => {
+  it('(vi) the exact read on every face of line 8\'s fixtures and of the corpus; unswitched, the construction\'s', { timeout: HARD }, () => {
+    let differ = 0;
+    const look = (b: Built, at: string): void => {
+      for (const f of liveL1(b.p)) {
+        setServedMode(b.p, 'ladder');
+        const [k, x] = readIn(b.p, 1, (o) => [kerb(o, f, b.ws), exactRead(o, f, b.ws)]);
+        setServedMode(b.p, null);
+        const [u, c] = readIn(b.p, 1, (o) => [kerb(o, f, b.ws), readKerb(o, f, b.ws)]);
+        expect(k, `${at} face ${String(f)}`).toEqual(x.ok ? { ok: true, value: x.value.kerb, warnings: x.value.warnings } : null);
+        expect(u, `${at} face ${String(f)}`).toEqual(c.ok ? { ok: true, value: c.value.kerb, warnings: c.value.warnings } : { ok: false, code: c.code, detail: c.detail });
+        if (text(k) !== text(u)) differ += 1;
+      }
+    };
+    for (const [name, build] of Object.entries(FIXTURES)) look(build(), name);
+    fc.assert(fc.property(fc.array(chordArb, { minLength: 1, maxLength: 3 }), fc.array(cutArb, { minLength: 3, maxLength: 3 }), (chords, cuts) => look(corpusNet(chords, cuts), `network ${JSON.stringify(chords)} cuts ${JSON.stringify(cuts)}`)), { numRuns: NETS });
+    expect(differ, 'faces the two reads give otherwise').toBeGreaterThan(0);
+  });
+
+  it('(vi) where the exact read refuses, the construction\'s read; where both do, the construction\'s refusal verbatim', () => {
+    const b = FIXTURES.ring();
+    const f = faceAtXY(b.p, [2000, 2000]);
+    const serve = (refuse: number): ReturnType<typeof kerb> => {
+      buffer.refuse = refuse;
+      const r = readIn(b.p, 1, (o) => kerb(o, f, b.ws));
+      expect(buffer.refuse, 'every planted refusal met').toBe(0);
+      return r;
+    };
+    const base = serve(0);
+    expect(base.ok).toBe(true);
+    setServedMode(b.p, 'ladder');
+    // the exact read's one part refused; then the construction's too
+    expect(serve(1)).toEqual(base);
+    expect(serve(2)).toMatchObject({ ok: false, code: 'E_DEGENERATE', detail: 'planted 0' });
+    setServedMode(b.p, null);
   });
 });

@@ -14,7 +14,7 @@
 // (b′) step beside a chain that rides along the spine (Q196), the band on a vertical route (N-s3c-1) and the placement
 // bound of a finer vertex that stands still while an end of its route is placed after it (Q263).
 import { describe, expect, it } from 'vitest';
-import { VERTEX_SPLIT, VERTEX_STEINER } from '../../src/arena/index.js';
+import { rowsOn, VERTEX_SPLIT, VERTEX_STEINER } from '../../src/arena/index.js';
 import { pointLocate } from '../../src/index/index.js';
 import { insertChain } from '../../src/insert/index.js';
 import type { KernelResult } from '../../src/num/index.js';
@@ -669,6 +669,68 @@ describe('§3.6 (b′) beside a chain that rides along the spine: a run is a row
     expect(vertexAtPoint(p, 2000, 2000)).toBe(j);
     expect(edgeRows(p, [1000, 2001], [2000, 2000])).toEqual(['way/way:1']);
     healthy(p);
+  });
+
+  // The vertex's own bend (Q373 (c)): way:1 turns at the junction from the west into way:2's line and rides it north. The
+  // junction split way:2, which does not move; way:1 has its `shape` row there.
+  for (const three of [false, true]) {
+    it(`a chain that turns at the junction from one line into another (${three ? 'riding a chain that ends there' : 'alone'}): the other line keeps its flag, and is itself again`, () => {
+      const p = framed();
+      lay(p, [pt(2000, 0), pt(2000, 4000)], 'way:2');
+      if (three) lay(p, [pt(0, 2000), pt(1000, 2000), pt(2000, 2000)], 'way:4');
+      lay(p, [pt(0, 2000), pt(1000, 2000), pt(2000, 2000), pt(2000, 3000)], 'way:1');
+      const j = vertexAtPoint(p, 2000, 2000);
+      const w = warpBatch(p, 1, drag(0, 30), beside);
+      expect(report(w).report.moves.map((m) => `${m.kind} ${m.to.x},${m.to.y}`)).toEqual(['free 1000,2030']);
+      expect(report(w).report.unflagged).toEqual([]);
+      expect(p.vertices.flags[j] & VERTEX_SPLIT).toBe(VERTEX_SPLIT);
+      remove(p, 'way:1');
+      if (three) remove(p, 'way:4');
+      expect(vertexAtPoint(p, 2000, 2000)).toBe(-1);
+      expect(edgeRows(p, [2000, 0], [2000, 4000])).toEqual(['way/way:2']);
+      healthy(p);
+    });
+  }
+
+  it('beside such a bend a second chain that the junction did split: its flag goes, whatever way:1\'s row says', () => {
+    const p = framed();
+    lay(p, [pt(0, 2000), pt(1000, 2000), pt(4000, 2000)], 'way:3');
+    lay(p, [pt(2000, 0), pt(2000, 4000)], 'way:2');
+    lay(p, [pt(0, 2000), pt(1000, 2000), pt(2000, 2000), pt(2000, 3000)], 'way:1');
+    const j = vertexAtPoint(p, 2000, 2000);
+    expect(report(warpBatch(p, 1, drag(0, 30), beside)).report.unflagged).toEqual([j]);
+  });
+
+  it('a `shape` row finer than the run says nothing of it: way:1 was split there, its kerb has a point of its own', () => {
+    const p = framed();
+    lay(p, [pt(0, 2000), pt(1000, 2000), pt(4000, 2000)], 'way:1');
+    lay(p, [pt(2000, 0), pt(2000, 2000)], 'way:2');
+    commit(p, 2, (o) => insertChain(o, [pt(1000, 2000), pt(2000, 2000), pt(3000, 2000)], [{ role: 'kerb', entity: 'way:1' }], 'mandatory'));
+    const j = vertexAtPoint(p, 2000, 2000);
+    expect(rowsOn(p, 'vertex', j).map((r) => p.roles.level[r])).toEqual([2]);
+    expect(report(warpBatch(p, 1, drag(0, 30), beside)).report.unflagged).toEqual([j]);
+  });
+
+  it('two edges of two levels are no run, though a finer chain\'s row lies on both (N-s4c-1): the flag stays', () => {
+    const p = framed();
+    lay(p, [pt(2000, 0), pt(2000, 4000)], 'way:2');
+    lay(p, [pt(0, 2000), pt(1000, 2000), pt(2000, 2000)], 'way:1');
+    commit(p, 2, (o) => insertChain(o, [pt(1000, 2000), pt(3000, 2000)], [{ role: 'kerb', entity: 'lane:5' }], 'mandatory'));
+    const j = vertexAtPoint(p, 2000, 2000);
+    expect([edgeRows(p, [1000, 2000], [2000, 2000]), edgeRows(p, [2000, 2000], [3000, 2000])]).toEqual([['kerb/lane:5', 'way/way:1'], ['kerb/lane:5']]);
+    expect(report(warpBatch(p, 1, drag(0, 30), beside)).report.unflagged).toEqual([]);
+    expect(p.vertices.flags[j] & VERTEX_SPLIT).toBe(VERTEX_SPLIT);
+  });
+
+  it('two openings of one wall that meet at the junction are two rows (N-s4c-2): the flag stays', () => {
+    const p = framed();
+    lay(p, [pt(2000, 0), pt(2000, 4000)], 'way:2');
+    const opening = (pts: ReturnType<typeof pt>[], ordinal: number) => commit(p, 1, (o) => insertChain(o, pts, [{ role: 'gate_opening', entity: 'wall:1', ordinal }], 'mandatory'));
+    opening([pt(0, 2000), pt(1000, 2000), pt(2000, 2000)], 0);
+    opening([pt(2000, 2000), pt(4000, 2000)], 1);
+    const j = vertexAtPoint(p, 2000, 2000);
+    expect(report(warpBatch(p, 1, drag(0, 30), beside)).report.unflagged).toEqual([]);
+    expect(p.vertices.flags[j] & VERTEX_SPLIT).toBe(VERTEX_SPLIT);
   });
 
   // way:2 runs through (2 000, 2 000); way:1 ends there from the west, and what goes on to the east is no row of way:1's

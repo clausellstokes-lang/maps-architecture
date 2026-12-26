@@ -1,20 +1,20 @@
-// THE B-FUZZ POPULATION UNDER THE LADDER (M0-a-09 hardening round S22, line 6 (A); lines 4 (i), (iii), (v)): bfuzz.test.ts's
-// network property re-made on an arena `setServedMode` serves the ladder on, with every bar of its `checkNetwork`, and beside it
-// what round 2B-B binds on —
-//   * per read and per operation the rung that served it (kerb.ts `ladderLog`) and why the first rung refused;
-//   * THE READ LADDER (line 4 (iii)): a read served by rung 1 is the lay, by rung 2 the construction's read, value for value;
+// THE B-FUZZ POPULATION UNDER THE LADDER (M0-a-09 hardening round S22, line 6 (A); lines 4 (i), (v); round S23, LINES 3, 4):
+// bfuzz.test.ts's network property re-made on an arena `setServedMode` serves the ladder on, with every bar of its
+// `checkNetwork`, and beside it
+//   * per read whether the exact read served it (`kerb` answers with it, value for value, else with the construction's read),
+//     and per operation the rung that served it (kerb.ts `ladderLog`) and why the first rung refused;
 //   * THE SECOND RUNG IS THE CONSTRUCTION'S OPERATION (line 4 (i), U-2; `secondRungProblems`): on every operation rung 2 served
 //     or refused, the operation is made again — the network built again, its arena copied (encode → decode, its bytes equal)
 //     before the first rung —: the arena bit for bit before the second rung what it was before the first, and the result and
 //     the encoded arena after it those of the same operation on the copy, unswitched;
-//   * THE THIN BAR (rulings Q3, Q7): on every face corridorUnion committed, every piece of the two-way difference between the
-//     face's ladder read and its committed block thin (thin.ts); the MIXED faces (read and commit on different rungs) apart,
-//     and bound-plus-cause on the faces of two first rungs (U-9, reported);
+//   * THE THIN MEASURE (rulings Q3, Q7): on every face corridorUnion committed, every piece of the two-way difference between
+//     X(F) and its committed block (thin.ts); the MIXED faces (read and commit on different rungs) apart. Round S22 measured
+//     the commit against the lone lay of the face, which made the commit's own mistakes; it is measured against X now;
 //   * every refusal on both rungs classed by cause (`causeClass`; Q90's: a displaced run end, KEPT_DEEP).
 // Test-side; every arena is written by `tx` alone.
 import { expect } from 'vitest';
 import { idOf, type FaceId, type Plat } from '../../../src/arena/index.js';
-import { bandClosings, bandUnion, layOne, type BandResult } from '../../../src/arr/bandUnion.js';
+import { bandClosings, bandUnion, type BandResult } from '../../../src/arr/bandUnion.js';
 import { corridorUnion } from '../../../src/arr/corridorUnion.js';
 import { CENSUS_DEEP, exactRead, kerb, KEPT_DEEP, ladderLog, openLadderLog, readKerb, RING_CROSSES, setServedMode, UNLAID_DEEP, type LadderLog, type LadderPlant } from '../../../src/arr/kerb.js';
 import type { Ring } from '../../../src/arr/winding.js';
@@ -23,11 +23,10 @@ import type { KernelResult } from '../../../src/num/index.js';
 import { tx, type Committed, type Overlay } from '../../../src/tx/index.js';
 import type { LatticePoint, Level } from '../../../src/types/index.js';
 import { bits } from '../../tx/support.js';
-import { causesOf, laidEdges, type CommitContent } from './closedlist.js';
-import { hausdorffFast } from './observer.js';
 import { causeOf, classify, replayCommit, replayKerb, type Refusal, type RefusalClass, type Replay } from './replay.js';
+import { samples, segDist } from './relation.js';
 import { area2, AT_S9, closingsBeyond, commit, firstBand, healthy, nestingProblems, normals, readIn, ringsOf, simpleRing, spec, splitsBeyondReach, spursOf, state, tilesExactly, widthsOf, type network } from './support.js';
-import { thinDifference } from './thin.js';
+import { isThin, thinDifference } from './thin.js';
 
 type Net = ReturnType<typeof network>;
 export type OpName = 'corridorUnion' | 'bandUnion';
@@ -60,7 +59,7 @@ export interface RefusedCase {
   readonly input: unknown;
 }
 
-/** One face whose read and commit took different rungs (or, `far`, of any rungs, whose difference is beyond the bound). */
+/** One face measured: its read's and its commit's rung, their distance, the difference's pieces and those not thin. */
 export interface FaceCase {
   readonly index: number;
   readonly face: number;
@@ -69,8 +68,8 @@ export interface FaceCase {
   readonly cm: number;
   readonly pieces: number;
   readonly thick: number;
-  /** Why a face served and committed on rung 1 is not exact, by the closed list. */
-  readonly causes: readonly string[];
+  /** The difference's pieces wider than S8 ≡ S9's bound (the thin measure at `BOUND_CM`). */
+  readonly wide: number;
   readonly input: unknown;
 }
 
@@ -101,18 +100,62 @@ export class Population {
   second: RungCase[] = [];
   mixed: FaceCase[] = [];
   thick: FaceCase[] = [];
-  far: FaceCase[] = [];
+  wide: FaceCase[] = [];
   secondChecked = 0;
   /** The engine's operations and runs, and the most runs one operation took. */
   operations = 0;
   runs = 0;
   mostRuns = 0;
   problems: string[] = [];
-  /** First-rung faces inexact (both rungs 1): how many carry each cause (U-9; reported). */
-  causes: Record<string, number> = {};
+  /** Unswitched: the reads the construction served and the exact read, made beside them, refused. */
+  exactRefused = 0;
   closings: Record<string, number> = {};
   /** THE THIN BAR'S PLANT (its control): every block a second-rung corridorUnion committed read this many cm off, in x. */
   plantCm = 0;
+}
+
+/**
+ * relation.ts's hausdorff distance (its samples at 0.25 cm, its segDist), each sample's nearest outline found through a
+ * uniform grid of the other set's segments (the same figure, for the REPORTED distances read on many reads).
+ */
+export function hausdorffFast(a: readonly (readonly LatticePoint[])[], b: readonly (readonly LatticePoint[])[]): number {
+  if (a.length === 0 || b.length === 0) return a.length === b.length ? 0 : Infinity;
+  const C = 200;
+  let h = 0;
+  for (const [from, to] of [[a, b], [b, a]] as const) {
+    const cells = new Map<number, (readonly [LatticePoint, LatticePoint])[]>();
+    const key = (i: number, j: number): number => (i + 1_048_576) * 2_097_152 + (j + 1_048_576);
+    for (const r of to) {
+      for (let i = 0; i < r.length; i += 1) {
+        const p = r[i];
+        const q = r[(i + 1) % r.length];
+        for (let x = Math.floor(Math.min(p.x, q.x) / C); x <= Math.floor(Math.max(p.x, q.x) / C); x += 1) {
+          for (let y = Math.floor(Math.min(p.y, q.y) / C); y <= Math.floor(Math.max(p.y, q.y) / C); y += 1) {
+            const k = key(x, y);
+            const got = cells.get(k);
+            if (got === undefined) cells.set(k, [[p, q]]);
+            else got.push([p, q]);
+          }
+        }
+      }
+    }
+    for (const q of samples(from)) {
+      const i0 = Math.floor(q.x / C);
+      const j0 = Math.floor(q.y / C);
+      let best = Infinity;
+      for (let r = 0; r < 100_000; r += 1) {
+        for (let i = i0 - r; i <= i0 + r; i += 1) {
+          for (let j = j0 - r; j <= j0 + r; j += 1) {
+            if (Math.max(Math.abs(i - i0), Math.abs(j - j0)) !== r) continue;
+            for (const [p, w] of cells.get(key(i, j)) ?? []) best = Math.min(best, segDist(q, p, w));
+          }
+        }
+        if (best <= r * C) break;
+      }
+      if (best > h) h = best;
+    }
+  }
+  return h;
 }
 
 /** The bound of S8 ≡ S9 (N-52 (1)): 2 · √2 · attractCm. */
@@ -197,15 +240,59 @@ export function secondRungProblems(build: () => Net, op: OpName, plant: LadderPl
 }
 
 /**
+ * THE THIN MEASURE of a commit: per L1 face with a reading, its committed blocks (its own rings where whole) against the
+ * reading's rings: the two-way Hausdorff distance (∞ where one side is empty and the difference is not), the difference's pieces,
+ * those not thin (thin.ts) and those wider than the bound. `plantCm`: a second-rung commit read that many centimetres off, in x (the measure's control).
+ */
+export function measured(p: Plat, level: 2 | 3, faces: readonly FaceId[], v: BandResult, readOf: (f: FaceId) => { readonly rings: Ring[]; readonly rung: 1 | 2 } | undefined, commitRung: 1 | 2, plantCm = 0): Omit<FaceCase, 'index' | 'input'>[] {
+  const ancestor = (c: FaceId): FaceId => (level === 2 ? p.faces[2].parent[c] : p.faces[2].parent[p.faces[3].parent[c]]);
+  const out: Omit<FaceCase, 'index' | 'input'>[] = [];
+  for (const f of faces) {
+    const got = readOf(f);
+    if (got === undefined) continue;
+    let committed = v.whole.includes(f) ? ringsOf(p, 1, f) : v.blocks.filter((c) => ancestor(c) === f).flatMap((c) => ringsOf(p, level, c));
+    if (plantCm !== 0 && commitRung === 2) committed = committed.map((r) => r.map((q) => ({ x: q.x + plantCm, y: q.y }) as LatticePoint));
+    let cm = 0;
+    let pieces = 0;
+    let thick = 0;
+    let wide = 0;
+    if (JSON.stringify(normals(got.rings).sort()) !== JSON.stringify(normals(committed).sort())) {
+      const d = thinDifference(got.rings, committed as Ring[]);
+      pieces = d.pieces;
+      thick = d.thick.length;
+      wide = d.thick.filter((q) => !isThin(q, BOUND_CM / 2)).length;
+      cm = d.pieces === 0 ? 0 : got.rings.length === 0 || committed.length === 0 ? Infinity : hausdorffFast(got.rings, committed);
+    }
+    out.push({ face: f, read: got.rung, commit: commitRung, cm: Math.round(cm * 100) / 100, pieces, thick, wide });
+  }
+  return out;
+}
+
+/** bandUnion of a network on the ladder, measured against the exact read it began with (the control's, on a second-rung commit). */
+export function bandMeasured(build: () => Net, plantCm = 0): { rung: number | null; rows: Omit<FaceCase, 'index' | 'input'>[] } {
+  const { p, faces, table } = builtUpTo(build, 'bandUnion');
+  const bw = bandWidths(table);
+  const read = new Map(readIn(p, 3, (o) => faces.map((f) => {
+    const x = exactRead(o, f, bw, undefined, false);
+    return [f, x.ok ? { rings: x.value.kerb, rung: 1 as const } : undefined] as const;
+  })));
+  setServedMode(p, 'ladder');
+  const r = runOp(p, faces, table, 'bandUnion');
+  if (!r.ok) throw new Error(`population: ${r.code} ${r.detail}`);
+  const rung = (ladderLog(p) as LadderLog).lastOp?.rung ?? null;
+  return { rung, rows: measured(p, 3, faces, r.value.value, (f) => read.get(f), rung as 1 | 2, plantCm) };
+}
+
+/**
  * One network of the population (bfuzz.test.ts's `checkNetwork`, its bars kept): on the ladder, or (`mode` null) unswitched —
  * every read and operation then the construction's, one rung, one run of the engine each (line 4 (v)); its rungs are counted
- * as 2, and a refusal's `first` is null.
+ * as 2, and a refusal's `first` is null; the exact read is made beside every read it serves. `plant`: a test's.
  */
-export function ladderNetwork(build: () => Net, input: unknown, index: number, acc: Population, mode: 'ladder' | null = 'ladder'): void {
+export function ladderNetwork(build: () => Net, input: unknown, index: number, acc: Population, mode: 'ladder' | null = 'ladder', plant: LadderPlant = {}): void {
   const { p, faces, table } = build();
   const ws = widthsOf(table);
   if (mode === null) openLadderLog(p);
-  else setServedMode(p, mode);
+  else setServedMode(p, mode, plant);
   const log = ladderLog(p) as LadderLog;
   acc.networks += 1;
   const at = `network ${String(index)} ${JSON.stringify(input)}`;
@@ -215,29 +302,26 @@ export function ladderNetwork(build: () => Net, input: unknown, index: number, a
     for (const f of faces) {
       const before = { work: o.work.total, warnings: JSON.stringify(o.warnings), journal: JSON.stringify(o.journal) };
       const k = kerb(o, f, ws);
-      const last = mode === null ? { face: f, rung: k.ok ? (2 as const) : (0 as const), why: null } : log.lastRead;
-      if (last === null || last.face !== f) throw new Error(`${at}: the read left no record`);
       expect({ work: o.work.total, warnings: JSON.stringify(o.warnings), journal: JSON.stringify(o.journal) }, at).toEqual(before);
-      acc.reads[last.rung] += 1;
-      if (mode !== null && last.rung !== 1) {
-        acc.second.push({ index, op: 'kerb', face: f, why: last.why ?? '', input });
-        // the second rung is the construction's read, its refusal verbatim
+      const x = exactRead(o, f, ws);
+      const rung = !k.ok ? 0 : mode !== null && x.ok ? 1 : 2;
+      acc.reads[rung] += 1;
+      if (x.ok) {
+        if (mode !== null) expect(k, at).toEqual({ ok: true, value: x.value.kerb, warnings: x.value.warnings });
+        expect(splitsBeyondReach(o.plat, x.value), at).toEqual([]);
+      } else if (mode === null) acc.exactRefused += k.ok ? 1 : 0;
+      else {
+        acc.second.push({ index, op: 'kerb', face: f, why: `${x.code} ${x.detail}`, input });
+        // the fallback is the construction's read, its refusal verbatim
         const c = readKerb(o, f, ws);
         expect(k, at).toEqual(c.ok ? { ok: true, value: c.value.kerb, warnings: c.value.warnings } : { ok: false, code: c.code, detail: c.detail });
       }
       if (!k.ok) {
         const rp = replayKerb(o, f, ws);
-        acc.refused.push({ index, op: 'kerb', cls: classify(k, rp), cause: causeClass(k, rp), detail: `${k.code} ${k.detail}`, evidence: causeOf(rp), first: last.why, input });
+        acc.refused.push({ index, op: 'kerb', cls: classify(k, rp), cause: causeClass(k, rp), detail: `${k.code} ${k.detail}`, evidence: causeOf(rp), first: x.ok ? null : `${x.code} ${x.detail}`, input });
         continue;
       }
-      if (last.rung === 1) {
-        const x = exactRead(o, f, ws);
-        if (!x.ok) throw new Error(`${at}: the exact read refused after it served`);
-        const l = layOne(o, f, x.value, ws);
-        expect(k, at).toEqual(l);
-        expect(splitsBeyondReach(o.plat, x.value), at).toEqual([]);
-      }
-      read.set(f, { rings: k.value, rung: last.rung as 1 | 2 });
+      read.set(f, { rings: k.value, rung: rung as 1 | 2 });
       for (const r of k.value) expect(simpleRing(r), at).toBe(true);
       expect(nestingProblems(k.value), at).toEqual([]);
       expect(k.value.some((r) => area2(r) > 0n) || k.value.length === 0, at).toBe(true);
@@ -262,7 +346,7 @@ export function ladderNetwork(build: () => Net, input: unknown, index: number, a
     acc.ops[last.rung] += 1;
     if (mode !== null && last.rung !== 1) {
       acc.second.push({ index, op: name, face: null, why: last.why ?? '', input });
-      const s = secondRungProblems(build, name);
+      const s = secondRungProblems(build, name, plant);
       acc.secondChecked += 1;
       acc.problems.push(...s.problems.map((x) => `${name} of ${at}: ${x}`));
       if (s.rung !== last.rung) acc.problems.push(`${name} of ${at}: the re-made operation took rung ${String(s.rung)}, not ${String(last.rung)}`);
@@ -293,40 +377,18 @@ export function ladderNetwork(build: () => Net, input: unknown, index: number, a
   }), at).toEqual([]);
   const v = r.value.value;
   expect(new Set([...v.band, ...v.blocks]).size, at).toBe(v.band.length + v.blocks.length);
-  // THE THIN BAR, face by face
-  let content: CommitContent | null = null;
-  for (const f of faces) {
-    const got = read.get(f);
-    if (got === undefined) continue;
+  // THE THIN MEASURE, face by face
+  for (const row of measured(p, 2, faces, v, (f) => read.get(f), commitRung, acc.plantCm)) {
+    const { cm } = row;
     acc.faces += 1;
-    let committed = v.whole.includes(f) ? ringsOf(p, 1, f) : v.blocks.filter((c) => p.faces[2].parent[c] === f).flatMap((c) => ringsOf(p, 2, c));
-    if (acc.plantCm !== 0 && commitRung === 2) committed = committed.map((r) => r.map((q) => ({ x: q.x + acc.plantCm, y: q.y }) as LatticePoint));
-    const mixed = got.rung !== commitRung;
-    const equal = JSON.stringify(normals(got.rings).sort()) === JSON.stringify(normals(committed).sort());
-    let cm = 0;
-    let pieces = 0;
-    let thick = 0;
-    if (!equal) {
-      const d = thinDifference(got.rings, committed as Ring[]);
-      pieces = d.pieces;
-      thick = d.thick.length;
-      cm = d.pieces === 0 ? 0 : got.rings.length === 0 || committed.length === 0 ? Infinity : hausdorffFast(got.rings, committed);
-    }
-    acc.pieces += pieces;
-    // the closed list's causes (closedlist.ts), for a face of two first rungs that is not exact (U-9: reported, no bar)
-    const causes = cm === 0 || mixed || commitRung !== 1 ? [] : causesOf({ face: f, planned: got.rings, committed: committed as Ring[] }, (content ??= { laid: laidEdges(p), mine: new Set(faces), closings: bandClosings(p) }));
-    const row: FaceCase = { index, face: f, read: got.rung, commit: commitRung, cm: Math.round(cm * 100) / 100, pieces, thick, causes, input };
+    acc.pieces += row.pieces;
     if (cm === 0) acc.same += 1;
     else if (cm <= 1) acc.within1 += 1;
     else if (cm <= BOUND_CM) acc.within += 1;
     else acc.beyond += 1;
-    if (mixed) acc.mixed.push(row);
-    if (thick > 0) acc.thick.push(row);
-    if (cm > BOUND_CM) acc.far.push(row);
-    if (cm > 0 && !mixed && commitRung === 1) {
-      const cause = `${cm > BOUND_CM ? 'beyond' : 'within'} the bound; ${causes.length === 0 ? 'UNCLASSED' : causes.map((c) => c.slice(0, c.indexOf(')') + 1)).join(' ')}`;
-      acc.causes[cause] = (acc.causes[cause] ?? 0) + 1;
-    }
+    if (row.read !== row.commit) acc.mixed.push({ ...row, index, input });
+    if (row.thick > 0) acc.thick.push({ ...row, index, input });
+    if (row.wide > 0) acc.wide.push({ ...row, index, input });
   }
   if (firstBand(table).length === 0) return runsOf();
   // bandUnion's closings are judged against its own reading, taken in an L3 batch before it commits (bfuzz.test.ts)

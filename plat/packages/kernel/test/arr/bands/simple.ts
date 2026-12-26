@@ -1,5 +1,5 @@
 // The vitest-free copy of support.ts's `simpleRing` (M0-a-09 hardening round S20, line 6 (b)): definition.ts imports it
-// from here, so the definition oracle, relation.ts and observer.ts load in a plain tsx process (support.ts imports
+// from here, so the definition oracle and relation.ts load in a plain tsx process (support.ts imports
 // ../../tx/support.ts, which imports vitest). The function is support.ts's, copied verbatim.
 import type { LatticePoint } from '../../../src/types/index.js';
 

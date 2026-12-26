@@ -1,5 +1,5 @@
-// The corpus of round S22's pins (M0-a-09; lay.test.ts, ladder.test.ts, exactread.test.ts, noshift.ts): line 8's fixtures and the
-// S8-style cuts of derived.test.ts / shadow.test.ts, B-FUZZ's chord and widened arbitraries (bfuzz.test.ts) — the forms of those
+// The corpus of round S22's pins (M0-a-09; ladder.test.ts, ladderfuzz.test.ts, exactread.test.ts): line 8's fixtures and the
+// S8-style cuts of derived.test.ts, B-FUZZ's chord and widened arbitraries (bfuzz.test.ts) — the forms of those
 // files, gathered in one module so that every new file draws the same cases. Test-side; it writes arenas by `tx` alone.
 import fc from 'fast-check';
 import type { FaceId, Plat } from '../../../src/arena/index.js';

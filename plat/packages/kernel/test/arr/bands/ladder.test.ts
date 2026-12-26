@@ -1,35 +1,40 @@
-// M0-a-09 hardening round S22, LINE 4 (rulings 'The ladder measured' 1, 3 – 5; Q4, Q8, Q10; review-4 U-2, U-4, U-5, U-12, U-18):
-// THE READ LADDER, THE COMMIT LADDER AND THE DEBUG SWITCH — kerb.ts `ladderRead`, `setServedMode`, `ladderLog`; bandUnion.ts
-// `ladderCore`. Unserved: with the switch absent every arena is served the construction in one rung. The pins:
+// M0-a-09 hardening round S22, LINE 4 (rulings 'The ladder measured' 1, 3 – 5; Q4, Q8, Q10; review-4 U-2, U-4, U-5, U-12, U-18),
+// restated by round S23 (LINES 3, 4: the read ladder and the lay left): THE COMMIT LADDER AND THE DEBUG SWITCH — kerb.ts
+// `setServedMode`, `ladderLog`; bandUnion.ts `ladderCore`. Unserved: with the switch absent every arena is served the
+// construction in one rung. The pins:
 //   (i)   THE SECOND RUNG IS THE CONSTRUCTION'S OPERATION (U-2; population.ts `secondRungProblems`): on every operation the
-//         round's own B-FUZZ run sent to the second rung (s22-rungs.json, keyed to that run; ladderfuzz.test.ts re-makes the
-//         run itself), the arena before the second rung is bit for bit the arena before the first, and the result, the
-//         closings and the encoded arena are those of the same operation on a copy, unswitched; the same with a planted
-//         first-rung refusal on closing.test.ts's 'seed 20261011 draw 1109' and on a network whose construction closes an end
-//         along the run, so that the second rung's closing and its re-read (`offRead`) are made (U-12);
+//         population sent to the second rung (s22-rungs.json: the run's own at its seed, and the four bandUnions of seeds 3, 7
+//         and 13 every one of which insertChain refuses on the exact read — M0-a-05's, and why the construction stays), the
+//         arena before the second rung is bit for bit the arena before the first, and the result, the closings and the encoded
+//         arena are those of the same operation on a copy, unswitched; the same with a planted first-rung refusal on
+//         closing.test.ts's 'seed 20261011 draw 1109', on its planted outline of 'seed 1012 draw 3369' and on a network whose
+//         construction closes an end along the run; and the second rung LOOKS AGAIN at such a face (`offRead`; notes row 267,
+//         U-12): a kerb that no longer holds the run's vertex sends the end to be pinned first;
 //   (ii)  THE EXIT: a work limit that `dropSpurs` exhausts on rung 1 dooms the batch as on the base; rung 2 is never entered;
-//   (iii) THE READ LADDER: the lay on every face it serves, the construction's read where the lay refuses — by itself, or
-//         planted past its own work limit;
-//   (iv)  THE SWITCH IS ONE ARENA'S (its production half: switch-prod.test.ts);
-//   (v)   ONE RUN WHEN ABSENT: the engine's runs an operation, refused ones included; no exact read, no lay;
-//   (vi)  THE CLOSINGS are cleared as each rung starts.
+//   (iv)  THE SWITCH IS ONE ARENA'S (its production half: switch-prod.test.ts; what `kerb` serves there: exactread.test.ts);
+//   (v)   ONE RUN WHEN ABSENT: the engine's runs an operation, refused ones included; no exact read;
+//   (vi)  THE CLOSINGS are cleared as each rung starts;
+//   (vii) kerb.ts and bandUnion.ts evaluate in both import orders (lay.test.ts's (ix)); population.ts's `hausdorffFast` is
+//         relation.ts's `hausdorff` (observer.test.ts's).
 import { readFileSync } from 'node:fs';
 import fc from 'fast-check';
-import { describe, expect, it } from 'vitest';
-import type { FaceId, Plat } from '../../../src/arena/index.js';
-import { bandClosings, bandUnion, layOne, type BandResult } from '../../../src/arr/bandUnion.js';
+import { describe, expect, it, vi } from 'vitest';
+import { idOf, type FaceId, type Plat } from '../../../src/arena/index.js';
+import { bandClosings, bandUnion, ladderCore, outlinePieces, type BandResult } from '../../../src/arr/bandUnion.js';
 import { corridorUnion } from '../../../src/arr/corridorUnion.js';
-import { exactRead, kerb, ladderLog, ladderRead, openLadderLog, readKerb, setServedMode, type LadderLog } from '../../../src/arr/kerb.js';
+import { exactRead, kerb, ladderLog, openLadderLog, readKerb, setServedMode, type LadderLog, type SpineWidths } from '../../../src/arr/kerb.js';
 import type { KernelResult } from '../../../src/num/index.js';
 import { tx } from '../../../src/tx/index.js';
 import type { OpenTx } from '../../../src/tx/state.js';
+import type { LatticePoint } from '../../../src/types/index.js';
 import { bits } from '../../tx/support.js';
-import { chordArb, corpusNet, cutArb, faceAtXY, FIXTURES, HARD, liveL1, NETS } from './corpus.js';
-import { runOp, secondRungProblems, type OpName } from './population.js';
-import { AT_S9, firstBand, network, readIn, spec, state, wideNetwork, widthsOf, type Chord, type WideWay } from './support.js';
+import { chordArb, FIXTURES, HARD, liveL1, NETS } from './corpus.js';
+import { builtUpTo, hausdorffFast, runOp, secondRungProblems, type OpName } from './population.js';
+import { hausdorff } from './relation.js';
+import { AT_S9, edgesWithRole, firstBand, healthy, network, P, readIn, ringsOf, spec, state, wideNetwork, widthsOf, type Chord, type WideWay } from './support.js';
 
 type Net = ReturnType<typeof network>;
-/** A second-rung case of the round's run (ladderfuzz.test.ts writes and re-makes them): its family, draw, operation and input. */
+/** A second-rung case (ladderfuzz.test.ts writes and re-makes the run's own): its family, draw, operation and input. */
 interface Case {
   readonly family: 'main' | 'widened';
   readonly index: number;
@@ -37,7 +42,7 @@ interface Case {
   readonly face: number | null;
   readonly input: readonly Chord[] | readonly WideWay[];
 }
-const RUNGS = JSON.parse(readFileSync(new URL('./s22-rungs.json', import.meta.url), 'utf8')) as { readonly second: readonly Case[]; readonly unswitched: readonly { readonly family: string; readonly index: number; readonly ops: readonly string[]; readonly input: readonly Chord[] }[] };
+const RUNGS = JSON.parse(readFileSync(new URL('./s22-rungs.json', import.meta.url), 'utf8')) as { readonly second: readonly Case[]; readonly elsewhere: readonly (Case & { readonly seed: number })[]; readonly unswitched: readonly { readonly family: string; readonly index: number; readonly ops: readonly string[]; readonly input: readonly Chord[] }[] };
 const built = (c: { family: string; input: unknown }) => (): Net => (c.family === 'main' ? network(c.input as Chord[]) : wideNetwork(c.input as WideWay[]));
 
 /** closing.test.ts's 'seed 20261011 draw 1109' (the B-CLOSE network). */
@@ -52,6 +57,11 @@ const ALONG_72: Chord[] = [
   { a: 5817, b: 15, hw: 4, knots: [387, 530], ends: 'round' },
   { a: 14_960, b: 23, hw: 218, knots: null, ends: 'round' },
 ];
+/** The widened family's seed 3 draw 2173: the construction's operation closes one end along the run, its piece a sliver. */
+const ALONG_2173: WideWay[] = [
+  { kind: 'bent', a: 1870, b: 2819, x: 1099, y: 3186, w: 1023, h: 651, hw: 156, knots: [96, 180], ends: 'round' },
+  { kind: 'bent', a: 15540, b: 5917, x: 2920, y: 2121, w: 705, h: 1128, hw: 9, knots: [24, 45], ends: 'round' },
+];
 /** Draw 661: the exact read's operation closes one end along the run. */
 const ALONG_661: Chord[] = [
   { a: 1861, b: 7966, hw: 383, knots: [516, 528], ends: 'round' },
@@ -65,15 +75,21 @@ const SPUR_675: Chord[] = [
 ];
 
 const REFUSE_FIRST = { firstRungRefuses: () => true };
+/** What corridorUnion tells the engine. */
+const CORRIDOR = (p: Plat, widths: SpineWidths): Parameters<typeof ladderCore>[2] => ({ widths, edgeRole: 'kerb', entityOf: (f) => idOf(p, p.faces[1].owner[f]), owner: null, vertexContacts: true });
 
 describe('LINE 4 (i): the second rung is the construction\'s operation, on the arena the first found', () => {
-  it('every operation the round\'s B-FUZZ run sent to the second rung', { timeout: HARD }, () => {
-    const ops = RUNGS.second.filter((c) => c.op !== 'kerb');
-    expect(ops.length).toBeGreaterThan(0);
-    for (const c of ops) {
+  it('every operation the population sent to the second rung: the run\'s own, and the four bandUnions of other seeds', { timeout: HARD }, () => {
+    expect(RUNGS.elsewhere.map((c) => [c.seed, c.index, c.op])).toEqual([[3, 931, 'bandUnion'], [3, 2377, 'bandUnion'], [7, 9995, 'bandUnion'], [13, 9735, 'bandUnion']]);
+    for (const c of [...RUNGS.second.filter((q) => q.op !== 'kerb'), ...RUNGS.elsewhere]) {
       const s = secondRungProblems(built(c), c.op as OpName);
       expect(s.problems, `${c.family} ${String(c.index)} ${c.op}`).toEqual([]);
-      expect(s.rung).not.toBe(1);
+      expect(s.rung, `${c.family} ${String(c.index)} ${c.op}`).toBe(2);
+      // the first rung's refusal is the insertion's, never the engine's own
+      const n = builtUpTo(built(c), c.op as OpName);
+      setServedMode(n.p, 'ladder');
+      runOp(n.p, n.faces, n.table, c.op as OpName);
+      expect(ladderLog(n.p)?.lastOp?.why, `${c.family} ${String(c.index)}`).toMatch(/^E_INVARIANT insert: no route from .* keeps clearance/);
     }
   });
 
@@ -86,6 +102,42 @@ describe('LINE 4 (i): the second rung is the construction\'s operation, on the a
     // and a band's, on the arena a laddered corridor union changed
     const s = secondRungProblems(() => network(DRAW_1109), 'bandUnion', REFUSE_FIRST);
     expect([s.problems, s.rung]).toEqual([[], 2]);
+  });
+
+  it('notes row 267: the second rung looks at its along closings again (`offRead`), as the unswitched operation does: an end whose run vertex the kerb no longer holds is pinned first', () => {
+    // this network's construction closes one end along the run. The spec's own read source answers with the construction, and once
+    // the run has laid its kerb with a kerb that holds no vertex: the reading a second rung without its second look never makes
+    const plain = wideNetwork(ALONG_2173);
+    expect(runOp(plain.p, plain.faces, plain.table, 'corridorUnion').ok).toBe(true);
+    expect(bandClosings(plain.p).map((q) => q.kind)).toEqual(['along']);
+    const { p, faces, table } = wideNetwork(ALONG_2173);
+    const ws = widthsOf(table);
+    let looks = 0;
+    const read: typeof readKerb = (o, f, ...rest) => {
+      const r = readKerb(o, f, ...rest);
+      if (!r.ok || edgesWithRole(p, 'kerb').length === 0) return r;
+      looks += 1;
+      return { ...r, value: { ...r.value, kerb: [] } };
+    };
+    const log = openLadderLog(p) as LadderLog;
+    const r = tx(p, spec(2, AT_S9), (o) => ladderCore(o as OpenTx, faces, { ...CORRIDOR(p, ws), readBy: { read, again: true } }, REFUSE_FIRST));
+    expect([r.ok, log.ops, looks]).toEqual([true, [0, 0, 1], 1]);
+    healthy(p);
+    expect(bandClosings(p).map((q) => q.kind)).toEqual(['folded']);
+  });
+
+  it('closing.test.ts\'s planted outline of seed 1012 draw 3369 on the second rung, the first planted to refuse: folded as on the unswitched arena, never closed to (2251, 3991)', () => {
+    const { p, faces, table } = network([
+      { a: 10_565, b: 7996, hw: 390, knots: null, ends: 'square' },
+      { a: 11_994, b: 7972, hw: 29, knots: null, ends: 'square' },
+      { a: 13_848, b: 9725, hw: 9, knots: [362, 58], ends: 'square' },
+    ]);
+    const old = [[[0, 0], [4000, 0], [4000, 3943], [2693, 3986], [2251, 3991], [2289, 3944], [229, 1872], [166, 1830], [95, 1803], [0, 1792]].map(([x, y]) => P(x, y)) as LatticePoint[]];
+    const log = openLadderLog(p) as LadderLog;
+    const r = tx(p, spec(2, AT_S9), (o) => ladderCore(o as OpenTx, faces, { ...CORRIDOR(p, widthsOf(table)), pieces: (read) => outlinePieces(read.face === 1 ? { ...read, kerb: old } : read) }, REFUSE_FIRST));
+    expect([r.ok, log.ops]).toEqual([true, [0, 0, 1]]);
+    healthy(p);
+    expect(bandClosings(p).map((q) => q.kind)).toEqual(['folded']);
   });
 });
 
@@ -144,63 +196,6 @@ describe('LINE 4 (ii), (vi): the work-limit exit; the closings', () => {
   });
 });
 
-describe('LINE 4 (iii): the read ladder', () => {
-  /** The ladder read of a face against the lay and the construction, in one L1 batch; the rung. */
-  const one = (p: Plat, f: FaceId, ws: ReturnType<typeof widthsOf>, at: string): number => {
-    const log = openLadderLog(p) as LadderLog;
-    const b0 = state(p);
-    const got = readIn(p, 1, (o) => {
-      const x = exactRead(o, f, ws);
-      return { r: ladderRead(o, f, ws), lay: x.ok ? layOne(o, f, x.value, ws) : x, base: readKerb(o, f, ws) };
-    });
-    expect(state(p), at).toBe(b0);
-    const base = got.base.ok ? { ok: true, value: got.base.value.kerb, warnings: got.base.value.warnings } : { ok: false, code: got.base.code, detail: got.base.detail };
-    expect(got.r, at).toEqual(got.lay.ok ? got.lay : base);
-    expect(log.lastRead, at).toMatchObject({ face: f, rung: got.lay.ok ? 1 : got.base.ok ? 2 : 0, why: got.lay.ok ? null : `${got.lay.code} ${got.lay.detail}` });
-    return log.lastRead?.rung ?? -1;
-  };
-
-  it('the lay on every face of line 8\'s fixtures and of the corpus it serves; the construction\'s read on the faces of the run whose lay refused', { timeout: HARD }, () => {
-    const rungs = [0, 0, 0];
-    for (const [name, build] of Object.entries(FIXTURES)) {
-      const b = build();
-      for (const f of liveL1(b.p)) rungs[one(b.p, f, b.ws, `${name} face ${String(f)}`)] += 1;
-    }
-    fc.assert(
-      fc.property(fc.array(chordArb, { minLength: 1, maxLength: 3 }), fc.array(cutArb, { minLength: 3, maxLength: 3 }), (chords, cuts) => {
-        const b = corpusNet(chords, cuts);
-        for (const f of liveL1(b.p)) rungs[one(b.p, f, b.ws, `network ${JSON.stringify(chords)} cuts ${JSON.stringify(cuts)} face ${String(f)}`)] += 1;
-      }),
-      { numRuns: NETS },
-    );
-    expect(rungs[1]).toBeGreaterThan(NETS);
-    const reads = RUNGS.second.filter((c) => c.op === 'kerb');
-    expect(reads.length).toBeGreaterThan(0);
-    for (const c of reads) {
-      const n = built(c)();
-      expect(one(n.p, c.face as FaceId, widthsOf(n.table), `${c.family} ${String(c.index)}`)).toBe(2);
-    }
-  });
-
-  it('a lay planted past its view\'s work limit falls to the construction; so does one planted to refuse; the batch is untouched', () => {
-    const b = FIXTURES.oblique();
-    const f = faceAtXY(b.p, [2000, 3000]);
-    const log = openLadderLog(b.p) as LadderLog;
-    for (const [plant, why] of [[{ layLimit: () => 5 }, 'E_WORK_LIMIT'], [{ layRefuses: (g: FaceId) => g === f }, 'E_INVARIANT planted']] as const) {
-      const got = readIn(b.p, 1, (o) => {
-        const r = ladderRead(o, f, b.ws, plant);
-        const base = readKerb(o, f, b.ws);
-        const t = o as OpenTx;
-        expect([t.failed, t.work.total]).toEqual([null, 0]);
-        return { r, base };
-      });
-      expect(got.r).toEqual(got.base.ok ? { ok: true, value: got.base.value.kerb, warnings: got.base.value.warnings } : null);
-      expect(log.lastRead?.rung).toBe(2);
-      expect(log.lastRead?.why).toContain(why);
-    }
-  });
-});
-
 describe('LINE 4 (iv), (v): the switch is one arena\'s; absent, one run', () => {
   /** The network read and committed: its kerbs, the results, the arena. */
   const serve = (p: Plat, faces: readonly FaceId[], table: Net['table']): string => {
@@ -220,22 +215,24 @@ describe('LINE 4 (iv), (v): the switch is one arena\'s; absent, one run', () => 
     const gotB = serve(b.p, b.faces, b.table);
     expect(gotB).toBe(want);
     expect(gotA).not.toBe(want);
-    expect(ladderLog(a.p)).toMatchObject({ reads: [0, a.faces.length, 0], ops: [0, 2, 0] });
+    expect(ladderLog(a.p)).toMatchObject({ ops: [0, 2, 0] });
+    // one a face for `kerb`, one a face for each operation, and again where a closing makes it run again
+    expect(ladderLog(a.p)?.exactReads).toBeGreaterThanOrEqual(3 * a.faces.length);
     expect(ladderLog(b.p)).toBe(null);
     const c = network(DRAW_1109);
     setServedMode(c.p, 'ladder');
     expect(setServedMode(c.p, null)).toBe(true);
     expect(serve(c.p, c.faces, c.table)).toBe(want);
-    expect(ladderLog(c.p)).toMatchObject({ reads: [0, 0, 0], ops: [0, 0, 0], exactReads: 0, lays: 0, operations: 2, runs: 2, mostRuns: 1 });
+    expect(ladderLog(c.p)).toMatchObject({ ops: [0, 0, 0], exactReads: 0, operations: 2, runs: 2, mostRuns: 1 });
   });
 
-  it('(v) absent: one run an operation, refused ones included, no exact read and no lay — the fixtures, the corpus, the networks the construction refuses in the run', { timeout: HARD }, () => {
+  it('(v) absent: one run an operation, refused ones included, no exact read — the fixtures, the corpus, the networks the construction refuses in the run', { timeout: HARD }, () => {
     let refused = 0;
     let operations = 0;
     const look = (p: Plat, run: () => void, at: string): void => {
       const log = openLadderLog(p) as LadderLog;
       run();
-      expect([log.runs, log.exactReads, log.lays, log.reads, log.ops], at).toEqual([log.operations, 0, 0, [0, 0, 0], [0, 0, 0]]);
+      expect([log.runs, log.exactReads, log.ops], at).toEqual([log.operations, 0, [0, 0, 0]]);
       expect(log.mostRuns, at).toBeLessThanOrEqual(1);
       operations += log.operations;
     };
@@ -260,5 +257,33 @@ describe('LINE 4 (iv), (v): the switch is one arena\'s; absent, one run', () => 
     // each of them refuses an operation here too
     expect(refused - before).toBeGreaterThanOrEqual(RUNGS.unswitched.length);
     expect(operations).toBeGreaterThan(NETS);
+  });
+});
+
+describe('LINE 4 (vii): what lay.test.ts and observer.test.ts held of rules still in force', () => {
+  it('kerb.ts and bandUnion.ts evaluate in both import orders', async () => {
+    for (const order of [['kerb', 'bandUnion'], ['bandUnion', 'kerb']] as const) {
+      vi.resetModules();
+      const mods: Record<string, Record<string, unknown>> = {};
+      for (const m of order) mods[m] = (await import(m === 'kerb' ? '../../../src/arr/kerb.js' : '../../../src/arr/bandUnion.js')) as Record<string, unknown>;
+      expect([typeof mods.kerb.kerb, typeof mods.kerb.exactRead, typeof mods.bandUnion.ladderCore, typeof mods.bandUnion.bandCore], order.join(' then ')).toEqual(['function', 'function', 'function', 'function']);
+    }
+  });
+
+  it('hausdorffFast is relation.ts\'s hausdorff: the exact read against F and the construction\'s, and moved, on every fixture face', { timeout: HARD }, () => {
+    let n = 0;
+    for (const [name, build] of Object.entries(FIXTURES)) {
+      const b = build();
+      for (const f of liveL1(b.p)) {
+        const [x, k] = readIn(b.p, 1, (o) => [exactRead(o, f, b.ws), readKerb(o, f, b.ws)]);
+        if (!x.ok || !k.ok) continue;
+        const X = x.value.region;
+        for (const other of [ringsOf(b.p, 1, f), k.value.region, X.map((r) => r.map((q) => P(q.x + 7, q.y - 3)))]) {
+          expect(hausdorffFast(X, other), `${name} face ${String(f)}`).toBe(hausdorff(X, other).h);
+          n += 1;
+        }
+      }
+    }
+    expect(n).toBeGreaterThan(30);
   });
 });

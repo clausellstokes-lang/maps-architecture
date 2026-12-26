@@ -5,7 +5,7 @@
 import fc from 'fast-check';
 import { beforeAll, describe, it } from 'vitest';
 import { loadOracles } from '../../../src/oracles/index.js';
-import { judgeTile, newHarness, RUNS, tileCaseArb, TIMEOUT, verdict } from './support.js';
+import { bandParams, judgeTile, newHarness, tileCaseArb, TIMEOUT, verdict } from './support.js';
 
 beforeAll(async () => {
   await loadOracles();
@@ -18,7 +18,7 @@ describe('tileRings agrees with the oracles’ ring less every earlier ring (§3
       fc.property(tileCaseArb, (c) => {
         judgeTile(h, c);
       }),
-      { numRuns: RUNS },
+      bandParams('tileRings'),
     );
     verdict(h, 'tileRings');
   });

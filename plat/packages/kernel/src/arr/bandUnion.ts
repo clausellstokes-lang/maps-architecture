@@ -51,28 +51,30 @@
 //    every later L1 read reads it, N-57 (2)'s bound broken on a committed result); off it, the end is pinned first;
 //  - PINNED FIRST: where neither goes in, the op is put back and run again with that end pinned before its piece —
 //    N-57 (2)'s own mechanism: the contact placed on F's boundary within attractCm (§3.6 step 2's endpoint rule), the
-//    piece's vertices beside it within attractCm dropped, the piece inserted onto it (`insertPinned`).
+//    piece's vertices beside it within attractCm dropped, the piece inserted onto it (`insertPinned`). A tip left across
+//    F's boundary that no other outline reaches is pinned first too, once every outline is in (round S23);
+//  - SLID (round S23): a pinned-first contact nothing within attractCm holds — F's boundary there within minEdge of other
+//    geometry, a street 10 cm wide — is moved along the kerb's own run on F's boundary to the first place that holds a
+//    vertex (`slidContact`), what is cut off within attractCm of the line from the contact to the next vertex kept; a
+//    piece within attractCm of F's boundary is folded instead, as before.
 // An end on F's boundary or on any vertex with more than the piece's edge is left as it is (no other committed geometry
-// changes). The post-condition (N-45 (a)): an open piece whose end is still a dangling tip, or a pinned-first contact
-// that cannot be placed within attractCm, refuses the op E_INVARIANT, naming the piece, the batch put back — never a
-// merged face or a chord off kerb(F) committed. A short spur left inside a piece where attraction folded a sliver or a
-// spike thinner than attractCm (C-0212 (8)'s KI) has its ends on F's boundary and passes. `bandClosings` reads back the
-// closings of an arena's last band op (B-FUZZ's bound on them; no stage reads it).
+// changes); so is a tip that is a vertex of F's own route: a dead-end way's own end, the piece laid on that way's edge
+// (`routeVertex`, round S23). The post-condition (N-45 (a)): an open piece whose end is still a dangling tip, or a
+// pinned-first contact that can be neither placed within attractCm nor slid, refuses the op E_INVARIANT, naming the
+// piece, the batch put back — never a merged face or a chord off kerb(F) committed. A short spur left inside a piece where
+// attraction folded a sliver or a spike thinner than attractCm (C-0212 (8)'s KI) has its ends on F's boundary and passes.
+// `bandClosings` reads back the closings of an arena's last band op (B-FUZZ's bound on them; no stage reads it).
 //
 // The op is atomic (M0-a-07's op savepoint): a refusal of any insertion — E_KEPT where an edge would cross kept finer
 // content or come within `attractCm` of it (§3.7; the insertion's own test, §3.3), E_LEVEL, E_OUT_OF_RANGE, E_WORK_LIMIT,
 // E_INVARIANT — puts the batch back as the op found it. Readings: C-0212.
 //
-// THE LAY AND THE COMMIT LADDER (hardening round S22, round 2B-A of the kernel amendment z, item 986). THEY SERVE NOTHING
-// UNTIL ROUND 2B-B: `bandCore` runs the engine once on the construction's readings, as before, on every arena no debug switch
-// names. `layOne` runs the engine on ONE face at L2 (or the batch's finer level) inside the open batch — an L1 batch
-// included, which `corridorUnion` refuses — on a VIEW of the transaction (`viewOf`: the batch's arena, frames and index
-// shared; work, warnings, journals, log, `failed`, `closed` and `op` its own; its keys classed by a compiled pin), with the
-// face's reading handed in, reads the built faces back and puts everything back: nothing of it is left on the arena, the
-// batch or the diagnostics. `ladderCore` is an operation in two rungs: the engine on the exact readings of kerb.ts
-// (`exactRead`); where that refuses, undone, the same operation on the construction's. It is served on an arena
-// `setServedMode` (kerb.ts) switched, in a debug build alone; a production bundle holds neither function.
-import { compareFaces, faceWalk, facesOfOwner, handleOf, idOf, isFaceLive, isVertexLive, outgoing, pointOf, roleIdOf, rowsOn, type FaceId, type HalfEdgeId, type Plat, type RoleRow, type VertexId } from '../arena/index.js';
+// THE COMMIT LADDER (hardening round S22, round 2B-A of the kernel amendment z, item 986; round S23). IT SERVES NOTHING YET:
+// `bandCore` runs the engine once on the construction's readings, on every arena no debug switch names. `ladderCore` is an
+// operation in two rungs: the engine on the exact readings of kerb.ts (`exactRead`); where that refuses, undone, the same
+// operation on the construction's. It is served on an arena `setServedMode` (kerb.ts) switched, in a debug build alone; a
+// production bundle holds neither function.
+import { compareFaces, faceWalk, facesOfOwner, handleOf, isFaceLive, isVertexLive, outgoing, pointOf, roleIdOf, rowsOn, type FaceId, type Plat, type RoleRow, type VertexId } from '../arena/index.js';
 import { query } from '../index/index.js';
 import { enter, opSave, overLimit, refuse, rollback } from '../faces/common.js';
 import { insertChain } from '../insert/insertChain.js';
@@ -80,16 +82,15 @@ import { nearestRoutePiece } from '../insert/attractVertex.js';
 import { applySplitPlan, planSplitThrough, TX_FACES_WALKED } from '../insert/index.js';
 import { planPoint } from '../insert/splitThrough.js';
 import { HOT_PIXEL_CM } from '../index/index.js';
-import { DEBUG_BUILD } from '../invariants/debug.js';
-import { area2, dist2, err, LATTICE, ok, type KernelResult, type Warning } from '../num/index.js';
+import { dist2, err, LATTICE, ok, type KernelResult, type Warning } from '../num/index.js';
 import { windingNumber } from '../num/exact.js';
-import { chargeTx, check, emptyLog, noteRow, openTx, type OpenTx } from '../tx/state.js';
+import { chargeTx, check, noteRow, type OpenTx } from '../tx/state.js';
 import { rewriteRows } from '../tx/relevel.js';
 import { kernelOp, setOwner, type KernelOp, type Overlay } from '../tx/index.js';
 import type { LineageHash } from '../hash/index.js';
 import type { ChainProfile, ChainRef, Cm, FaceRef, Id, LatticePoint, Level, PlatKey } from '../types/index.js';
-import { bridgesOf, div, exactRead, interiorPoint, ladderLog, nearestOn, outlineCrosses, readKerb, RING_CROSSES, spineKey, switchedOn, unspiked, type KerbRead, type LadderPlant, type Spine, type SpineEnd, type SpineWidths, type XY } from './kerb.js';
-import { canonicalRing, compareRings, simpleLoops, type Ring } from './winding.js';
+import { bridgesOf, div, exactRead, ladderLog, nearestOn, outlineCrosses, readKerb, RING_CROSSES, spineKey, switchedOn, type KerbRead, type LadderPlant, type Spine, type SpineEnd, type SpineWidths, type XY } from './kerb.js';
+import type { Ring } from './winding.js';
 
 /** The build flag (invariants/debug.ts): spelt out at the guards below so that a production bundle drops what they guard. */
 declare const PLAT_DEBUG_BUILD: boolean | undefined;
@@ -148,6 +149,11 @@ function windsRound(rings: readonly (readonly XY[])[], q: XY): boolean {
 function insideRings(rings: readonly (readonly XY[])[], q: XY): boolean {
   if (onBoundary(rings, q)) return false;
   return windsRound(rings, q);
+}
+
+/** Is the point a vertex of the face's route rings (the lattice point itself, never one near it)? */
+export function routeVertex(rings: readonly (readonly XY[])[], q: XY): boolean {
+  return rings.some((r) => r.some((z) => z.x === q.x && z.y === q.y));
 }
 
 /** The kerb's outline pieces off F's boundary: closed rings, or open runs between two boundary contacts. */
@@ -242,23 +248,18 @@ function shareInside(p: Plat, level: Level, c: FaceId, rings: readonly Ring[]): 
 }
 
 /**
- * Is the face (a record of level n) inside the kerb? By area (`byArea`, a face of the batch's level): more than half its
- * area inside kerb(F) as read (`shareInside`, exact) — the choice of faces whose union differs least from kerb(F)
- * (§13.2's S8 ≡ S9). Hardening round S14 (notes row 28): the commit's outline may stand up to N-43's bound off kerb(F)
- * as read (attraction, §3.6's placement), so a face may straddle the read's outline — read at one point, the middle of
- * its widest cross-section, a kerb triangle whose widest stretch lay in that sliver was classed band (a block 147 cm
- * deep lost, seed 1012 draw 4066) and a junction wedge a block (204 cm deep in the band, draw 8706). Else (an L1 face
- * with nothing written inside it, its own child at the batch's level) at its interior point (`interiorPoint`) by the
- * non-zero winding of the kerb rings there (`windsRound`): a kerb sliver the commit folded reads outside. Null where the
- * face has no area.
+ * Is the face (a record of level n) inside the kerb? By area: more than half its area inside kerb(F) as read
+ * (`shareInside`, exact) — the choice of faces whose union differs least from kerb(F) (§13.2's S8 ≡ S9). Hardening round
+ * S14 (notes row 28): the commit's outline may stand up to N-43's bound off kerb(F) as read (attraction, §3.6's
+ * placement), so a face may straddle the read's outline — read at one point, the middle of its widest cross-section, a
+ * kerb triangle whose widest stretch lay in that sliver was classed band (a block 147 cm deep lost, seed 1012 draw 4066)
+ * and a junction wedge a block (204 cm deep in the band, draw 8706). Round S23: an L1 face with nothing written inside it,
+ * its own child at the batch's level, is judged the same way — at one point, a kerb sliver thinner than attractCm that the
+ * commit folded could hold that very point, and a face that is all road came back as one built block (87 m², widened seed
+ * 20261112 network 332). Null where the face has no area.
  */
-function insideKerb(p: Plat, level: Level, c: FaceId, kerbRings: readonly Ring[], byArea = true): boolean | null {
-  const rs = kerbRings;
-  if (!byArea) {
-    const q = interiorPoint(p, level, c);
-    return q === null ? null : windsRound(rs, q);
-  }
-  const s = shareInside(p, level, c, rs);
+function insideKerb(p: Plat, level: Level, c: FaceId, kerbRings: readonly Ring[]): boolean | null {
+  const s = shareInside(p, level, c, kerbRings);
   return s === null ? null : s > 0.5;
 }
 
@@ -310,14 +311,17 @@ interface Along {
  * One closing of an op (`bandClosings`): `chord` — a tip closed by the chord to its contact pinned at it; `along` — a tip
  * within 2·√2·attractCm of its contact closed by the chord to `pin`, the vertex the kerb's run along F's boundary
  * reaches first from the contact (the chord within the tip's distance of the run); `pinned` — the contact pinned first and
- * `dropped` vertices of the piece beside it (within attractCm) left out; `folded` — a sliver piece no closing could
- * close, every point of it within `widthCm` ≤ attractCm of F's boundary, left out (its kerb sliver folded onto F's
- * boundary, C-0218 (7)).
+ * `dropped` vertices of the piece beside it (within attractCm) left out; `slid` — a contact no vertex can stand at, moved
+ * along the kerb's own run on F's boundary to the first place that holds one (`slidContact`), the piece ending there: the
+ * `dropped` vertices and the pin lie within attractCm of the line from the contact to `next`, the piece's vertex after them
+ * (a tip is cut by its width, however long it is); `folded` — a sliver piece no closing could close, every point of it
+ * within `widthCm` ≤ attractCm of F's boundary, left out (its kerb sliver folded onto F's boundary, C-0218 (7)).
  */
 export type Closing =
   | { readonly kind: 'chord'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly tip: LatticePoint; readonly chordCm: number }
   | { readonly kind: 'along'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly tip: LatticePoint }
   | { readonly kind: 'pinned'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly dropped: readonly LatticePoint[] }
+  | { readonly kind: 'slid'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly dropped: readonly LatticePoint[]; readonly next: LatticePoint }
   | { readonly kind: 'folded'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly widthCm: number };
 
 /** Each arena's closings of its last band op (kept beside the arena, never on it; a diagnostic, as savepoint.ts's RESTORES). */
@@ -373,6 +377,45 @@ export function runVertex(t: OpenTx, rings: readonly LatticePoint[][], outline: 
     if (!between) return v;
   }
   return null;
+}
+
+/**
+ * A contact no vertex can stand at within attractCm (F's boundary runs within minEdge of other geometry there: a street some
+ * centimetres wide), SLID along the kerb's own run on F's boundary, attractCm a step, to the first place that holds a
+ * vertex (`pinContact`): the piece then ends there. `rest`: the piece's vertices from the one beside the contact on. Those no
+ * farther from the contact than the new end (the first `from` of them) are dropped, never the last. Allowed only while
+ *  - the stretch from the contact lies on the kerb's outline (`outline`), so kerb(F) follows F's boundary there: past the
+ *    run's end the boundary bounds a band, and an end there would cut it off;
+ *  - every dropped vertex and the new end lie within attractCm of the line from the contact to the next vertex kept: a tip is
+ *    cut by its WIDTH, never by its length.
+ * Null (nothing written) where the run holds no such place.
+ */
+export function slidContact(t: OpenTx, rings: readonly LatticePoint[][], outline: readonly Ring[], c: LatticePoint, rest: readonly LatticePoint[]): KernelResult<{ readonly at: LatticePoint; readonly from: number } | null> {
+  const step = LATTICE.attractCm;
+  for (const r of rings) {
+    for (let i = 0; i < r.length; i += 1) {
+      const a = r[i];
+      const b = r[(i + 1) % r.length];
+      if (nearestOn(c, a, b).d2 > ON_BOUNDARY_SQ) continue;
+      for (const e of [a, b]) {
+        const len = Math.sqrt(dist2(e.x, e.y, c.x, c.y));
+        const on = (d: number): XY => ({ x: c.x + (div((e.x - c.x) * d, len) ?? 0), y: c.y + (div((e.y - c.y) * d, len) ?? 0) });
+        let from = 0;
+        for (let d = step; d < len; d += step) {
+          if (!onBoundary(outline, on(d)) || !onBoundary(outline, on(d - step * 0.5))) break;
+          while (from < rest.length - 1 && dist2(rest[from].x, rest[from].y, c.x, c.y) <= d * d) from += 1;
+          const m = on(d);
+          const q = { x: Math.round(m.x), y: Math.round(m.y) } as LatticePoint;
+          const next = rest[from];
+          if ([q, ...rest.slice(0, from)].some((z) => nearestOn(z, c, next).d2 > ATTRACT_SQ)) break;
+          const v = pinContact(t, rings, q, PIN_SQ);
+          if (!v.ok) return err(v.code, v.detail);
+          if (v.value !== null) return ok({ at: pointOf(t.plat, v.value), from }, v.warnings);
+        }
+      }
+    }
+  }
+  return ok(null);
 }
 
 /** The number of edges at a vertex (its outgoing half-edges). */
@@ -482,11 +525,13 @@ export function closeEnds(
  * the piece's vertices beside it within attractCm of the contact dropped, and the piece inserted onto the pinned vertex
  * — the outline errs there by at most attractCm and never reaches a far vertex. (Pinned after the rest of the piece, a
  * contact on the boundary edge that holds the piece's other contact cannot be placed at all where the edge runs within
- * minEdge of other geometry: §3.6's placement (iii), C-0284.) Returns the points the piece now runs on and its two end
- * vertices (null where it collapsed to one point), or the contact that cannot be pinned within attractCm.
+ * minEdge of other geometry: §3.6's placement (iii), C-0284.) A contact nothing within attractCm holds is slid along the
+ * kerb's own run on F's boundary (`slidContact`, round S23) — not of a sliver piece, which its caller folds (C-0218 (7)).
+ * Returns the points the piece now runs on and its two end vertices (null where it collapsed to one point), or the contact
+ * that cannot be pinned.
  */
 function insertPinned(
-  t: OpenTx, rings: readonly LatticePoint[][], face: FaceId, index: number, piece: Piece, rows: readonly RoleRow[], pinnedEnds: ReadonlySet<string>, log: Closing[],
+  t: OpenTx, rings: readonly LatticePoint[][], outline: readonly Ring[], face: FaceId, index: number, piece: Piece, rows: readonly RoleRow[], pinnedEnds: ReadonlySet<string>, log: Closing[],
 ): KernelResult<{ points: LatticePoint[]; ends: VertexId[] | null; unpinned: LatticePoint | null }> {
   const p = t.plat;
   const q = piece.points;
@@ -521,7 +566,18 @@ function insertPinned(
     if (!marked[k]) continue;
     const at = pin(k);
     if (!at.ok) return err(at.code, at.detail);
-    if (at.value === null) return ok({ points: pts, ends: null, unpinned: contact[k] }, warnings);
+    if (at.value === null) {
+      const rest = k === 0 ? pts : pts.slice().reverse();
+      const slid = rest.length === 0 || pieceWidth(rings, q) <= LATTICE.attractCm ? ok(null) : slidContact(t, rings, outline, contact[k], rest);
+      if (!slid.ok) return err(slid.code, slid.detail);
+      if (slid.value === null) return ok({ points: pts, ends: null, unpinned: contact[k] }, warnings);
+      warnings.push(...slid.warnings);
+      const { at: end, from } = slid.value;
+      log.push({ kind: 'slid', face, piece: index, end: k, contact: contact[k], pin: end, dropped: [...dropped[k], ...rest.slice(0, from)], next: rest[from] });
+      if (k === 0) pts.splice(0, from, end);
+      else pts.splice(pts.length - from, from, end);
+      continue;
+    }
     if (k === 0) pts.unshift(at.value);
     else pts.push(at.value);
   }
@@ -557,14 +613,8 @@ interface EngineSpec {
    * `kerb` S8 reads — true; bandUnion's per-side parts — false (a face touching the chain at a vertex holds no side of it).
    */
   readonly vertexContacts: boolean;
-  /** Faces whose reading is handed in (round S22, the lay): the engine reads them no other way. */
-  readonly reads?: ReadonlyMap<FaceId, Read>;
-  /** The run leaves the arena's closings diagnostic (`bandClosings`) alone (round S22, the lay). */
-  readonly quiet?: boolean;
   /** Where every reading the engine makes comes from (round S22); none given: the construction's (`readKerb`), read again by `offRead`. */
   readonly readBy?: ReadSource;
-  /** A test's plant (round S22): the run refused with this detail once it has written and read back. */
-  readonly refuse?: string;
 }
 
 /**
@@ -583,7 +633,7 @@ interface ReadSource {
  */
 export function bandCore(t: OpenTx, faces: readonly FaceId[], spec: EngineSpec): KernelResult<BandResult> {
   if (typeof PLAT_DEBUG_BUILD === 'undefined' || PLAT_DEBUG_BUILD !== false) {
-    const plant = switchedOn(t, spec.widths);
+    const plant = switchedOn(t.plat);
     ladderLog(t.plat)?.enters();
     if (plant !== null) return ladderCore(t, faces, spec, plant);
   }
@@ -602,8 +652,10 @@ export function bandCore(t: OpenTx, faces: readonly FaceId[], spec: EngineSpec):
 export function ladderCore(t: OpenTx, faces: readonly FaceId[], spec: EngineSpec, plant: LadderPlant = {}): KernelResult<BandResult> {
   const p = t.plat;
   CLOSINGS.delete(p);
-  const refuse = plant.firstRungRefuses?.(faces) === true ? { refuse: 'planted: the first rung refuses' } : {};
-  const first = engineRun(t, faces, { ...spec, readBy: { read: exactRead, again: false }, ...refuse });
+  // the plant is this function's own argument (notes row 269): the engine every build runs knows nothing of it
+  const planted = plant.firstRungRefuses?.(faces) === true ? opSave(t) : null;
+  let first = engineRun(t, faces, { ...spec, readBy: { read: exactRead, again: false } });
+  if (planted !== null && first.ok) first = rollback(t, planted, err('E_INVARIANT', 'planted: the first rung refuses'));
   if (first.ok) {
     ladderLog(p)?.op({ rung: 1, why: null });
     return first;
@@ -619,107 +671,10 @@ export function ladderCore(t: OpenTx, faces: readonly FaceId[], spec: EngineSpec
   return second;
 }
 
-/** The fields of an open transaction a lay's view shares with its batch. */
-export const VIEW_SHARED = ['open', 'plat', 'key', 'spec', 'env', 'stageRank', 'keptBelow', 'batch', 'indexLog', 'workLimit', 'prepared'] as const;
-/** The fields of an open transaction a lay's view holds of its own. */
-export const VIEW_OWN = ['level', 'work', 'warnings', 'journal', 'log', 'failed', 'closed', 'op'] as const;
-/** Every classed field. */
-export type ViewKey = (typeof VIEW_SHARED)[number] | (typeof VIEW_OWN)[number];
-/** true where the two unions are one, else false. */
-export type SameKeys<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
-/** THE KEY-LIST PIN: a field `OpenTx` gains or loses fails the build here until it is classed as shared or own above. */
-export const VIEW_KEYS_CLASSED: SameKeys<keyof OpenTx, ViewKey> = true;
-
-/**
- * A lay's VIEW of the open transaction `t` — the one transaction-shaped object made outside tx/ (a declared exception to "a
- * transaction is made only in tx/", until M0-a-06's round moves this constructor there): the batch's arena, key, spec,
- * environment, ranks, frames, index log and declared work limit, with a level of at least 2 and work, warnings, journals,
- * log, `failed`, `closed` and `op` of its own. Never minted: `isOpenTx` of it is false, and no writer that asks for an open
- * transaction takes it.
- */
-function viewOf(t: OpenTx, op: string, workLimit: number = t.workLimit): OpenTx {
-  return {
-    ...t,
-    workLimit,
-    level: t.level < 2 ? 2 : t.level,
-    work: { total: 0, counts: new Map() },
-    warnings: [],
-    journal: { vertices: [], pairs: [], split: [], steiner: 0, changed: [] },
-    log: emptyLog(),
-    failed: null,
-    closed: false,
-    op,
-  };
-}
-
-/** The rows' entity where a laid face has no owner (its rows are undone with the rest of the lay). */
-export const UNOWNED = 'lay:unowned';
-
-/** What a debug build's lay hook is told, before anything is undone: the face, its reading, the view, the engine's result, the rings read back (null: refused). */
-export interface LayRecord {
-  readonly face: FaceId;
-  readonly read: Read;
-  readonly view: OpenTx;
-  readonly rings: readonly Ring[] | null;
-  readonly result: KernelResult<BandResult>;
-}
-
-let layHook: ((r: LayRecord) => void) | null = null;
-
-/** Installs (null: removes) the lay's debug hook; returns whether it is installed (never outside a debug build). */
-export function setLayHook(h: ((r: LayRecord) => void) | null): boolean {
-  layHook = DEBUG_BUILD ? h : null;
-  return layHook !== null;
-}
-
-/** A face walk as simple rings: its loops at repeated vertices, spikes dropped, those of area kept, each canonical. */
-function walkRings(p: Plat, walks: readonly (readonly HalfEdgeId[])[]): Ring[] {
-  const X = p.vertices.x;
-  const Y = p.vertices.y;
-  const out: Ring[] = [];
-  for (const walk of walks) {
-    for (const loop of simpleLoops(walk.map((h) => p.halfEdges.origin[h]))) {
-      const ring = unspiked(loop.map((v) => ({ x: X[v] as Cm, y: Y[v] as Cm })));
-      if (ring.length >= 3 && area2(ring) !== 0) out.push(canonicalRing(ring));
-    }
-  }
-  return out;
-}
-
-/**
- * THE LAY (round S22; unserved): what the commit's own engine makes of one face's reading, read back and undone. On a view
- * of the open transaction (`viewOf`), under an op savepoint, the engine runs on [face] as corridorUnion runs it — the
- * outline's role, vertex-only contacts, the face's owner naming the rows, a fixed placeholder where it has none — with
- * `read` handed in (no face is read here) and the closings diagnostic left alone; the faces it leaves outside the band are
- * read back as rings (a walk cut into simple loops, spikes dropped, outer rings counter-clockwise and holes clockwise, in
- * `compareRings` order), and a face it leaves whole gives its own L1 walk's. Then everything is put back and the view
- * closed: the batch's arena, index, frames, work, warnings, journals, log, `failed` and `op` are as they were. The
- * engine's refusal is the lay's, its own work limit's included. `plant`: a test's (the view's work limit; a refusal).
- */
-export function layOne(o: Overlay, face: FaceId, read: Read, widths: SpineWidths, plant: { readonly workLimit?: number; readonly refuse?: string } = {}): KernelResult<Ring[]> {
-  const t = openTx(o);
-  const p = t.plat;
-  ladderLog(p)?.count('lays');
-  const v = viewOf(t, 'lay', plant.workLimit);
-  const h = p.faces[1].owner[face];
-  const entity = h >= 0 ? idOf(p, h) : UNOWNED;
-  const save = opSave(v);
-  try {
-    const r = engineRun(v, [face], { widths, edgeRole: 'kerb', entityOf: () => entity, owner: null, vertexContacts: true, reads: new Map([[face, read]]), quiet: true, readBy: { read: exactRead, again: false }, refuse: plant.refuse });
-    const rings: Ring[] = [];
-    if (r.ok) rings.push(...walkRings(p, r.value.whole.includes(face) ? faceWalk(p, 1, face) : r.value.blocks.flatMap((c) => faceWalk(p, v.level, c))).sort(compareRings));
-    if (layHook !== null) layHook({ face, read, view: v, rings: r.ok ? rings : null, result: r });
-    return r.ok ? ok(rings, r.warnings) : err(r.code, r.detail);
-  } finally {
-    rollback(v, save, err('E_INVARIANT', 'lay: put back'));
-    v.closed = true;
-  }
-}
-
 /** One run of the engine on the open transaction (see the module comment). */
 function engineRun(t: OpenTx, faces: readonly FaceId[], spec: EngineSpec): KernelResult<BandResult> {
   const p = t.plat;
-  if ((typeof PLAT_DEBUG_BUILD === 'undefined' || PLAT_DEBUG_BUILD !== false) && spec.quiet !== true) ladderLog(p)?.ran();
+  if (typeof PLAT_DEBUG_BUILD === 'undefined' || PLAT_DEBUG_BUILD !== false) ladderLog(p)?.ran();
   const unique = [...new Set(faces)];
   for (const f of unique) check(isFaceLive(p, 1, f), `band: face ${String(f)} is not a live L1 face`);
   unique.sort((a, b) => compareFaces(p, 1, a, b));
@@ -748,18 +703,16 @@ function engineRun(t: OpenTx, faces: readonly FaceId[], spec: EngineSpec): Kerne
       continue;
     }
     if (!done.ok) return rollback(t, save, done);
-    if (spec.refuse !== undefined) return rollback(t, save, err('E_INVARIANT', spec.refuse));
     return ok(done.value, [...run.warnings, ...done.warnings]);
   }
 }
 
 /**
- * A face's reading on the open transaction, with the engine's widths and contacts: the one handed in, else the engine's
- * read source's (none given: the one function, kerb.ts `readKerb`). Every reading of the engine is made here.
+ * A face's reading on the open transaction, with the engine's widths and contacts: the engine's read source's (none given:
+ * the one function, kerb.ts `readKerb`). Every reading of the engine is made here.
  */
 function readOn(t: OpenTx, f: FaceId, spec: EngineSpec, cache: Map<string, Spine | null> = new Map()): KernelResult<Read> {
-  const given = spec.reads?.get(f);
-  return given !== undefined ? ok(given) : (spec.readBy?.read ?? readKerb)(t, f, spec.widths, cache, spec.vertexContacts);
+  return (spec.readBy?.read ?? readKerb)(t, f, spec.widths, cache, spec.vertexContacts);
 }
 
 /**
@@ -796,10 +749,10 @@ function writeOutlines(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, p
   const warnings: Warning[] = [];
   const log: Closing[] = [];
   const alongs: Along[] = [];
-  const openEnds: { read: Read; piece: number; points: LatticePoint[]; v: VertexId }[] = [];
+  const openEnds: { read: Read; piece: number; end: 0 | 1; points: LatticePoint[]; v: VertexId }[] = [];
   // a sliver piece (within attractCm of F's boundary) whose end no closing could close is folded on the next run
   const foldable = (read: Read, i: number, piece: Piece): boolean => !pinned.has(foldKey(read.face, i)) && pieceWidth(read.rings, piece.points) <= LATTICE.attractCm;
-  if (spec.quiet !== true) CLOSINGS.set(p, log);
+  CLOSINGS.set(p, log);
   const cache = new Map<string, Spine | null>();
   const reads: Read[] = [];
   for (const f of unique) {
@@ -828,7 +781,7 @@ function writeOutlines(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, p
       let placed: readonly VertexId[];
       if (!piece.closed && (pinned.has(endKey(read.face, i, 0)) || pinned.has(endKey(read.face, i, 1)))) {
         // N-57 (2): an end the last run could not close at its contact is pinned, its beside vertices dropped
-        const pf = insertPinned(t, read.rings, read.face, i, piece, rows, pinned, log);
+        const pf = insertPinned(t, read.rings, read.kerb, read.face, i, piece, rows, pinned, log);
         if (!pf.ok) return err(pf.code, pf.detail);
         warnings.push(...pf.warnings);
         const u = pf.value.unpinned;
@@ -860,12 +813,15 @@ function writeOutlines(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, p
       // the post-condition (N-57 (2), N-45 (a)): an open piece ends on F's boundary — an end still a dangling tip
       // would leave its strip one face with the block beside it: refused, the batch put back, never committed; a tip
       // the insertion left across F's boundary is judged once every face's outline is in (another face's piece may
-      // reach it)
-      for (const v of ends.value.ends) {
+      // reach it); a tip that IS a vertex of F's own route is closed: a dead-end way's own end, the piece laid on its
+      // one edge (round S23)
+      for (const k of [0, 1] as const) {
+        const v = ends.value.ends[k];
         if (degree(p, v) !== 1) continue;
         const q = pointOf(p, v);
+        if (routeVertex(read.rings, q)) continue;
         if (!insideRings(read.rings, q)) {
-          openEnds.push({ read, piece: i, points: piece.points, v });
+          openEnds.push({ read, piece: i, end: k, points: piece.points, v });
           continue;
         }
         if (foldable(read, i, piece)) return ok({ reads, retry: [foldKey(read.face, i)], alongs }, warnings);
@@ -889,11 +845,15 @@ function writeOutlines(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, p
       warnings.push(...ins.warnings);
     }
   }
-  // the post-condition for the tips left across their face's boundary, now every face's outline is in
+  // the post-condition for the tips left across their face's boundary, now every face's outline is in: one no other
+  // outline reached is pinned first on the op's next run (round S23), a sliver folded as before, and refused where the
+  // pinned run leaves it open too
   for (const e of openEnds) {
     if (degree(p, e.v) !== 1) continue;
     const q = pointOf(p, e.v);
     if (foldable(e.read, e.piece, { points: e.points, closed: false })) return ok({ reads, retry: [foldKey(e.read.face, e.piece)], alongs }, warnings);
+    const key = endKey(e.read.face, e.piece, e.end);
+    if (!pinned.has(key)) return ok({ reads, retry: [key], alongs }, warnings);
     return err('E_INVARIANT', `outline: piece ${String(e.piece)} of the face ${String(e.read.face)} ends on a dangling tip at (${String(q.x)}, ${String(q.y)}), off the face's boundary (N-57 (2))`);
   }
   return ok({ reads, retry: [], alongs }, warnings);
@@ -1060,9 +1020,9 @@ function readBack(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, reads:
     if (kids.length === 0) {
       // no edge written inside it: a spine-less face, or one whose kerb is F itself, is one built block; an empty kerb
       // leaves it all band — and so does a kerb sliver thinner than attractCm that the commit folded onto F's boundary
-      // (nothing of it left inside F): F is judged as its children are, at a point strictly inside it (C-0218 (7))
+      // (nothing of it left inside F): F is judged as its children are, by its area inside the kerb (C-0218 (7), round S23)
       const outline = read.kerb;
-      const inside = outline.length === 0 ? false : insideKerb(p, 1, read.face, outline, false);
+      const inside = outline.length === 0 ? false : insideKerb(p, 1, read.face, outline);
       if (inside !== false) whole.push(read.face);
       else wholeBand.push(read.face);
       continue;

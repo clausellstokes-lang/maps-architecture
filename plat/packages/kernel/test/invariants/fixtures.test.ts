@@ -419,6 +419,34 @@ describe('placement-bound', () => {
     p.vertices.x[end] = 2003;
     fails(checkBatch(rec, p), 'placement-bound');
   });
+  it('a finer vertex on the run a moved vertex stands inside is no subject: that run\'s route did not move', () => {
+    const { p, r } = base();
+    commit(p, 2, (o) => insertChain(o, [pt(1500, 500), pt(2000, 500)], [{ role: 'kerb', entity: 'kerb:s' }], 'mandatory'));
+    const rec: CommitRecord = { ...r, moved: [v(p, 2000, 500)] };
+    p.vertices.x[v(p, 2000, 1000)] = 2001;
+    expect(holds(checkBatch(rec, p), 'placement-bound').subjects).toBe(1);
+  });
+  it('a vertex the batch\'s restoration made finer: 1.42 cm holds, 1.43 fails; seated by the batch as well, it is read against 0.71', () => {
+    // The way (0, 0) – (3 600, 660), of slope 11 : 60 : 61; a point at cross product c from it stands c / 61 cm off.
+    const p = framed();
+    commit(p, 1, (o) => insertChain(o, [pt(200, 1000), pt(3800, 1660)], [{ role: 'way', entity: 'way:s' }], 'mandatory'));
+    const r = commit(p, 2, (o) => insertChain(o, [pt(1400, 3000), pt(1400, 1220)], [{ role: 'kerb', entity: 'kerb:s' }], 'mandatory')).record as CommitRecord;
+    const end = v(p, 1400, 1220);
+    const rec: CommitRecord = { ...r, demoted: { ...r.demoted, vertices: [end] } };
+    const read = (c: number, ctx?: BatchContext) => {
+      const [x, y] = [...Array(121).keys()].flatMap((dx) => [-2, -1, 0, 1, 2].map((dy) => [dx - 60, dy + Math.round((11 * (dx - 60)) / 60)])).find(([dx, dy]) => 60 * dy - 11 * dx === c) as number[];
+      p.vertices.x[end] = 1400 + x;
+      p.vertices.y[end] = 1220 + y;
+      return checkBatch(rec, p, ctx);
+    };
+    expect(holds(read(44), 'placement-bound').subjects).toBe(1); // 0.72 cm
+    holds(read(86), 'placement-bound'); // 1.41 cm
+    expect(fails(read(87), 'placement-bound').problems).toEqual([expect.stringMatching(/the restored vertex .* stands more than 1\.42 cm from its L1 route/)]); // 1.426 cm
+    fails(read(44, { placed: [end] }), 'placement-bound');
+    // A vertex an earlier batch restored is no subject of this one.
+    read(87);
+    expect(rowOf(checkBatch(r, p), 'placement-bound').subjects).toBe(0);
+  });
   it('a warp\'s moved vertices are subjects without a context', () => {
     const { p } = base();
     const res = commit(p, 2, (o) => warp(o, drag(0, 40), 2, box(-10, 900, 900, 1100)), { rederivesFrom: 0 as StageId });

@@ -171,6 +171,15 @@ describe('LINE 1 (Q181): the flag stands while the run survives, whatever rides 
     expect(flagged(p, V)).toBe(false);
   });
 
+  it('a row in common of another level than the two edges\' is none (N-s13c-1): the coarse run rekeyed at V under a finer rider, the flag goes', () => {
+    const p = fresh([LINE, 'W', 1], [LINE, 'k', 2], [[[2000, 1000], V], 'X', 1]);
+    const v = vertexAtPoint(p, 2000, 2000);
+    expect(rekey(p, 'W', 'W2', [V, [3800, 2000]], 1).unflagged).toEqual([v]);
+    expect(flagged(p, V)).toBe(false);
+    drop(p, 'X', 1);
+    expect(has(p, V)).toBe(true);
+  });
+
   it('K3: a finer chain crossing a coarser one is as inserted alone once the coarser one goes', () => {
     const p = fresh([[[2000, 1000], [2000, 3000]], 'B', 1], [LINE, 'A', 2]);
     drop(p, 'B', 1);
@@ -404,6 +413,15 @@ describe('LINE 2, the bound: a bend no writer marked stays where it is', () => {
     kept(p, 'K');
   });
 
+  it('J at the bound (N-s13c-2): a corner 1 cm off its neighbours\' segment is straightened, one 1.5 cm or 2 cm off it stays', () => {
+    for (const [far, stays] of [[2002, false], [2003, true], [2004, true]] as const) {
+      const p = fresh([LINE, 'A'], [[[2000, 1000], V], 'C'], [[V, [far, 3000]], 'K']);
+      rekey(p, 'C', 'K');
+      drop(p, 'A');
+      expect(has(p, V)).toBe(stays);
+    }
+  });
+
   it('R: a corner cut there and joined again', () => {
     const upper: Stretch = [V, [2700, 2700]];
     const p = fresh([LINE, 'A'], [[[2000, 1000], ...upper], 'C']);
@@ -468,11 +486,12 @@ describe('LINE 2, the guard: a stranger near the line behind a split that drifte
     lay(p, [end, [Math.round(p.vertices.x[v] + nx * o + nx * 200), Math.round(p.vertices.y[v] + ny * o + ny * 200)]], 'n', level);
     return p;
   };
-  /** Every road's removal: how each ended. */
+  /** Every road's removal: how each ended (`seated`: committed, a finer vertex moved onto A). */
   const cleared = (p: Plat): string[] => roads.map((_, i) => {
     const t = tx(p, spec(2, FROM), (o) => removeEdges(o, { role: ROLE, entity: `x:${i}` }));
     good(p);
-    return t.ok ? 'ok' : `${t.code} ${t.detail.replace(/-?\d+/g, '#')}`;
+    if (t.ok) return (t.value.record as CommitRecord).moved.length > 0 ? 'seated' : 'ok';
+    return `${t.code} ${t.detail.replace(/-?\d+/g, '#')}`;
   });
   const l2 = (p: Plat): unknown => (JSON.parse(snapshot(p).digests) as unknown[])[2];
 
@@ -484,20 +503,18 @@ describe('LINE 2, the guard: a stranger near the line behind a split that drifte
     });
   }
 
-  it('a stranger one level finer is never read: the L2 digest is the one without it, or the clearance row refuses the removal', () => {
+  it('a stranger one level finer is never read: every removal commits, the L2 digest is the one without it, and at stations 12 and 13 it is seated on A (round S15)', () => {
     const bare = laid(0, null);
     cleared(bare);
-    const refused: number[] = [];
+    const onA: number[] = [];
     for (let station = 0; station < 14; station++) {
       const p = laid(station, 3);
-      const codes = cleared(p).filter((c) => c !== 'ok');
-      if (codes.length === 0) expect(l2(p), `station ${station}`).toEqual(l2(bare));
-      else {
-        expect(codes[0]).toMatch(/^E_INVARIANT clearance: /);
-        refused.push(station);
-      }
+      const ended = cleared(p);
+      expect(ended.filter((c) => c !== 'ok' && c !== 'seated'), `station ${station}`).toEqual([]);
+      expect(l2(p), `station ${station}`).toEqual(l2(bare));
+      if (ended.includes('seated')) onA.push(station);
     }
-    expect(refused).toEqual([12, 13]);
+    expect(onA).toEqual([12, 13]);
   });
 });
 

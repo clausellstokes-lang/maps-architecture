@@ -9,8 +9,12 @@ import type { Cm, KernelResult, LatticePoint, TileOverlap, Warning } from '@plat
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { compareSplit, loadOracles, type OracleEngine, type OracleResult } from '../../../src/oracles/index.js';
 import { perimeterOf } from '../../../src/oracles/rings.js';
+import { readFileSync } from 'node:fs';
+import fc from 'fast-check';
+import { seedFamily } from '../../../src/fuzz/index.js';
+import { replaySeed } from '../../../src/oracles/refusal.js';
 import { hasHole, neckCap, snapRoundRings, snapRoundTogether } from '../../../src/invariants/regionJudge.js';
-import { judge, judgePieces, judgeTile, judgeTileResult, newHarness, oracleTile, verdict, type TileCase } from './support.js';
+import { BAND_OPS, bandParams, judge, judgePieces, judgeTile, judgeTileResult, newHarness, oracleTile, RUNS, verdict, type TileCase } from './support.js';
 
 const pt = (x: number, y: number): LatticePoint => ({ x: x as Cm, y: y as Cm });
 const SQUARE = [pt(0, 0), pt(1000, 0), pt(1000, 1000), pt(0, 1000)];
@@ -217,5 +221,35 @@ describe('arr-bands judge of a region: A NECK is counted by its oracle, and a ru
     } finally {
       info.mockRestore();
     }
+  });
+});
+
+describe('L10 (ii): every agreement property of the folder draws the same cases every time', () => {
+  /** Each property's fixed H32 seed, `arr-bands/agreement/<op>` (M0-k-01's seedFamily, read as fast-check's 32-bit integer). */
+  const FIXED: Record<(typeof BAND_OPS)[number], number> = { corridorUnion: 1_912_178_479, deadEnd: -1_304_225_096, widened: -2_018_491_780, tileRings: 864_749_567 };
+
+  it('each seed: PLAT_FUZZ_SEED\'s when set, else its fixed one; the size as given', () => {
+    const was = fc.readConfigureGlobal();
+    for (const op of BAND_OPS) {
+      expect(seedFamily(`arr-bands/agreement/${op}`, 0) | 0, op).toBe(FIXED[op]);
+      expect(bandParams(op), op).toEqual({ numRuns: RUNS, seed: replaySeed() ?? FIXED[op] });
+      try {
+        fc.configureGlobal({ ...was, seed: 1595 });
+        expect(bandParams(op, 7), op).toEqual({ numRuns: 7, seed: 1595 });
+      } finally {
+        fc.configureGlobal(was);
+      }
+    }
+    expect(new Set(BAND_OPS.map((op) => FIXED[op])).size).toBe(BAND_OPS.length);
+  });
+
+  it('no property of the folder is handed a size without a seed', () => {
+    const calls = (file: string): string[] => {
+      const text = readFileSync(new URL(file, import.meta.url), 'utf8');
+      const params = [...text.matchAll(/^    \);$/gm)].map((m) => text.slice(0, m.index).trimEnd().split('\n').pop()?.trim() ?? '');
+      expect(params.length, file).toBe(text.split('fc.assert(').length - 1);
+      return params;
+    };
+    expect([...calls('./agreement-corridor.test.ts'), ...calls('./agreement-tilerings.test.ts')]).toEqual(["bandParams('corridorUnion'),", "bandParams('deadEnd', runs),", "bandParams('widened', runs),", "bandParams('tileRings'),"]);
   });
 });

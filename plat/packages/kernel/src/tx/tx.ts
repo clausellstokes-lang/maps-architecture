@@ -53,16 +53,17 @@ import {
 } from '../arena/index.js';
 import { dmath } from '../dmath/index.js';
 import { obb } from '../geom/index.js';
-import { beginIndexBatch, checkIndexBatch, endIndexBatch, faceRouteRings, indexOf, isItemLive, ITEM_FACE, query } from '../index/index.js';
+import { beginIndexBatch, checkIndexBatch, endIndexBatch, faceRouteRings, indexOf, isItemLive, ITEM_FACE } from '../index/index.js';
 import { faceArea2 } from '../index/items.js';
 import { chainJournal } from '../insert/index.js';
-import { comparePoints, PI, segmentCloserThan } from '../num/exact.js';
+import { comparePoints, PI } from '../num/exact.js';
 import { err, ok, type KernelError, type KernelResult } from '../num/index.js';
 import type { Cm, Id, LatticePoint, Level, RoleKey, StageId } from '../types/index.js';
 import { pairsOfKey } from './chains.js';
 import { COL_ROLES_ENTITY, COL_ROLES_KIND, COL_ROLES_LEVEL, COL_ROLES_ORDINAL } from '../arena/write.js';
 import { beforeView, endBatch, markBatch, observeCommit, undoBatch } from './frames.js';
 import { settleUnflagged } from './relevel.js';
+import { clearanceBreaches, seatFiner } from './seats.js';
 import { check, emptyLog, markOpen, notBuilt, noteRow, roleKeyText, type OpenTx } from './state.js';
 import { OP_KINDS, type ClassFloor, type CommitRecord, type DirtySet, type KernelOp, type KernelTx, type LevelDirt, type Overlay, type TxEnv, type TxResult } from './types.js';
 
@@ -509,44 +510,16 @@ function levelProblems(t: OpenTx): string[] {
   return out;
 }
 
-/**
- * §3.10's clearance row on what this item's writers changed: a removal ends one-rings — a vertex beside an edge it was
- * joined to through a deleted edge is no longer exempt — and a dissolution straightens a run by up to the hot pixel, so
- * every vertex they touched stands at least `minEdge` from every edge outside its one-ring, and every edge they changed
- * from every vertex outside its ends' one-rings (C-0185 (4)). The insertion keeps the row for what it writes (M0-a-05).
- */
+/** §3.10's clearance row on what this item's writers changed (`clearanceBreaches`), as texts. */
 function clearanceProblems(t: OpenTx): string[] {
   const p = t.plat;
-  const X = p.vertices.x;
-  const Y = p.vertices.y;
-  const O = p.halfEdges.origin;
-  const r = p.lattice.minEdgeCm;
-  const ring = (v: VertexId): Set<VertexId> => new Set(outgoing(p, v).map((h) => O[h ^ 1]));
-  const out: string[] = [];
-  const vs = [...new Set([...t.log.vertices, ...t.log.demotedVertices])].filter((v) => isVertexLive(p, v));
-  for (const v of vs) {
-    const nv = ring(v);
-    const box = { minX: X[v] - r, minY: Y[v] - r, maxX: X[v] + r, maxY: Y[v] + r };
-    for (const h of query(p, t.key, 4, box, { edges: true }).edges) {
-      const a = O[h];
-      const b = O[h ^ 1];
-      if (a === v || b === v || nv.has(a) || nv.has(b)) continue;
-      if (segmentCloserThan(X[v], Y[v], X[a], Y[a], X[b], Y[b], r)) out.push(`clearance: the vertex (${X[v]}, ${Y[v]}) stands within minEdge of the edge (${X[a]}, ${Y[a]})–(${X[b]}, ${Y[b]}) (§3.10)`);
-    }
-  }
-  for (const e of [...new Set(t.log.pairs)]) {
-    if (!isHalfEdgeLive(p, 2 * e)) continue;
-    const a = O[2 * e];
-    const b = O[2 * e + 1];
-    const na = ring(a);
-    const nb = ring(b);
-    const box = { minX: Math.min(X[a], X[b]) - r, minY: Math.min(Y[a], Y[b]) - r, maxX: Math.max(X[a], X[b]) + r, maxY: Math.max(Y[a], Y[b]) + r };
-    for (const v of query(p, t.key, 4, box, { vertices: true }).vertices) {
-      if (v === a || v === b || na.has(v) || nb.has(v)) continue;
-      if (segmentCloserThan(X[v], Y[v], X[a], Y[a], X[b], Y[b], r)) out.push(`clearance: the edge (${X[a]}, ${Y[a]})–(${X[b]}, ${Y[b]}) stands within minEdge of the vertex (${X[v]}, ${Y[v]}) (§3.10)`);
-    }
-  }
-  return out;
+  const at = (v: VertexId): string => `(${p.vertices.x[v]}, ${p.vertices.y[v]})`;
+  return clearanceBreaches(t).map(({ v, h, from }) => {
+    const edge = `${at(p.halfEdges.origin[h])}–${at(p.halfEdges.origin[h ^ 1])}`;
+    return from === 'vertex'
+      ? `clearance: the vertex ${at(v)} stands within minEdge of the edge ${edge} (§3.10)`
+      : `clearance: the edge ${edge} stands within minEdge of the vertex ${at(v)} (§3.10)`;
+  });
 }
 
 // ---- tx(tx, fn?) ------------------------------------------------------------------------------------------------------
@@ -650,6 +623,8 @@ function run<T>(t: OpenTx, fn: ((overlay: Overlay) => KernelResult<T>) | undefin
     value = r.value;
   }
   t.op = 'commit';
+  if (overWork(t)) return reject(t, 'E_WORK_LIMIT', workDetail(t, 'the batch exceeded its work limit'));
+  seatFiner(t);
   if (overWork(t)) return reject(t, 'E_WORK_LIMIT', workDetail(t, 'the batch exceeded its work limit'));
   settleUnflagged(t);
   sweepVertexRows(t);

@@ -405,17 +405,18 @@ export function firstBand(table: Readonly<Record<string, ChordWidth>>): { ref: C
  * contact. Along the run: the tip — where the insertion left the contact — within 2·√2·attractCm of its contact
  * (C-0327 (3)'s hardening bound) and the run's vertex on kerb(F)'s outline (`kerbOf`), so the chord lies within the
  * tip's distance of the run. Pinned first: the pin within attractCm of the contact, every dropped vertex within
- * attractCm of it. Folded: the sliver piece within attractCm of F's boundary.
+ * attractCm of it. Slid (round S23): the pin and every dropped vertex within attractCm of the line from the contact to the
+ * vertex kept — by the width of what is cut off, however far the pin stands. Folded: the sliver piece within attractCm of
+ * F's boundary.
  */
 export function closingsBeyond(closings: readonly Closing[], kerbOf: (face: number) => readonly (readonly LatticePoint[])[] | null): string[] {
   const d = (a: LatticePoint, b: LatticePoint): number => Math.hypot(a.x - b.x, a.y - b.y);
-  const onKerb = (face: number, q: LatticePoint): boolean =>
-    (kerbOf(face) ?? []).some((r) => r.some((a, i) => {
-      const b = r[(i + 1) % r.length];
-      const l2 = (b.x - a.x) ** 2 + (b.y - a.y) ** 2;
-      const t = l2 === 0 ? 0 : Math.max(0, Math.min(1, ((q.x - a.x) * (b.x - a.x) + (q.y - a.y) * (b.y - a.y)) / l2));
-      return Math.hypot(q.x - a.x - t * (b.x - a.x), q.y - a.y - t * (b.y - a.y)) <= 1;
-    }));
+  const offLine = (q: LatticePoint, a: LatticePoint, b: LatticePoint): number => {
+    const l2 = (b.x - a.x) ** 2 + (b.y - a.y) ** 2;
+    const t = l2 === 0 ? 0 : Math.max(0, Math.min(1, ((q.x - a.x) * (b.x - a.x) + (q.y - a.y) * (b.y - a.y)) / l2));
+    return Math.hypot(q.x - a.x - t * (b.x - a.x), q.y - a.y - t * (b.y - a.y));
+  };
+  const onKerb = (face: number, q: LatticePoint): boolean => (kerbOf(face) ?? []).some((r) => r.some((a, i) => offLine(q, a, r[(i + 1) % r.length]) <= 1));
   const out: string[] = [];
   for (const c of closings) {
     const at = `face ${String(c.face)} piece ${String(c.piece)} end ${String(c.end)} contact (${String(c.contact.x)}, ${String(c.contact.y)}) pin (${String(c.pin.x)}, ${String(c.pin.y)})`;
@@ -427,6 +428,9 @@ export function closingsBeyond(closings: readonly Closing[], kerbOf: (face: numb
       if (!onKerb(c.face, c.pin)) out.push(`${at}: the run's vertex off kerb(F)`);
     } else if (c.kind === 'folded') {
       if (c.widthCm > LATTICE.attractCm) out.push(`${at}: a piece ${c.widthCm.toFixed(2)} cm from F's boundary folded`);
+    } else if (c.kind === 'slid') {
+      // a slid end is read by its WIDTH (round S23): what it cuts off, and the pin, off the line from the contact to the vertex kept
+      for (const q of [c.pin, ...c.dropped]) if (offLine(q, c.contact, c.next) > LATTICE.attractCm) out.push(`${at}: slid, (${String(q.x)}, ${String(q.y)}) ${offLine(q, c.contact, c.next).toFixed(2)} cm off the line to (${String(c.next.x)}, ${String(c.next.y)})`);
     } else {
       if (d(c.pin, c.contact) > LATTICE.attractCm) out.push(`${at}: pinned ${d(c.pin, c.contact).toFixed(2)} cm off its contact`);
       for (const q of c.dropped) if (d(q, c.contact) > LATTICE.attractCm) out.push(`${at}: dropped (${String(q.x)}, ${String(q.y)}) beyond attractCm`);

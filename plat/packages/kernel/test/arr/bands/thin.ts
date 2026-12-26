@@ -94,9 +94,9 @@ export function holdsNoDisc(piece: readonly Ring[], reach: number = RESIDUE_CM):
   return true;
 }
 
-/** THE MEASURE: is the piece thin? */
-export function isThin(piece: readonly Ring[]): boolean {
-  return piecesOf(eroded(piece)).every((q) => holdsNoDisc(q));
+/** THE MEASURE: is the piece thin? `cm`: the erosion's radius, half another width than the attraction distance (round S23's bar). */
+export function isThin(piece: readonly Ring[], cm: number = EROSION_CM): boolean {
+  return piecesOf(eroded(piece, cm)).every((q) => holdsNoDisc(q));
 }
 
 /** The two regions' difference judged: how many pieces it has, and those that are not thin. */
