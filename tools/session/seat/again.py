@@ -1,19 +1,33 @@
 #!/usr/bin/env python3
 """again.py <letter> <own session id> [<out.json>] : the create_session input that starts a child of docs/TAKEOVER.md's table again in a new session, from its branch.
 
-It reads the child's row in live.json (`launch`, `branch`, `base`, `ids`, `again`, `class`), wraps its first order in the rules for going on from a branch (HANDBOOK section 3) and writes all
-fields of create_session to <out.json> (default: <letter>-again.json beside this script). Nothing is started."""
+It reads the child's row in live.json (`launch`, `branch`, `base`, `ids`, `again`, `class`). Where the child left a page (children/resume/<letter>.md) the new session reads that first; else its first
+order is wrapped in the rules for going on from a branch (HANDBOOK section 3). It writes all fields of create_session to <out.json> (default: <letter>-again.json beside this script). Nothing is started."""
 import json,os,re,sys
 R='/home/user/maps-architecture'; C=R+'/workflows/lane-prompts/session-seats/children/'
 l,me=sys.argv[1].upper(),sys.argv[2]; assert me.startswith('session_'),'your own session id (get_session prints it)'
 out=sys.argv[3] if len(sys.argv)>3 else os.path.join(os.path.dirname(os.path.abspath(__file__)),l.lower()+'-again.json')
 d=json.load(open(C+'live.json',encoding='utf-8')); c=[x for x in d['children'] if x['letter']==l][-1]; assert 'state' not in c,(l,c.get('state'))
-OLD=c['branch']; name=OLD.replace('wip/',''); base=re.match(r'[0-9a-f]{9,40}',c['base']).group(0); f=c['launch']
+OLD=c['branch']; name=OLD.replace('wip/',''); base=(re.match(r'[0-9a-f]{9,40}',c['base'] or '') or re.match('','')).group(0); f=c['launch']
 pat=json.load(open(R+'/tools/session/seat/hi-create.json',encoding='utf-8')); old=re.search(r'session_\w+',pat['append_system_prompt']).group(0)
 if f.endswith('.json'): order='the text that follows below under YOUR FIRST ORDER'; tail='\n\nYOUR FIRST ORDER, word for word:\n\n'+json.load(open(f'{R}/{f}',encoding='utf-8'))['prompt'].replace(old,me)
 else: order=f'the file {R}/{f} in your clone of the branch claude/youthful-rubin-nvkvm0'; tail=''
-run='runs' in name.split('-')[-1:]
-p=f"""You are child {l} of the Maps programme's managing session, PARENT = {me}; this id rules wherever a file names another. Your order is {order}. Read it WHOLE first, before you touch the tree. Then do what it says, with these differences, which rule over it:
+page=f'{C}resume/{l.lower()}.md'
+if os.path.exists(page):
+    # the child was paused and wrote a page of its own: the page rules over the first order, the table's rulings over the page
+    p=f"""You are child {l} of the Maps programme's managing session, PARENT = {me}; this id rules wherever a file names another.
+
+THIS WORK WAS PAUSED AND SAVED, AND YOU GO ON WITH IT.
+(1) Read WHOLE first, before you touch the tree: {page} (it stands on claude/youthful-rubin-nvkvm0, which your clone shows). It says what is done, what is half done, what need not be run again, and under its NEXT STEP the commands of the set-up and the arguments of the workflow. It rules over your first order, which is {order}: that one still says what the work is for, which files are yours, which seats do it and how you report.
+(2) WHAT THE SEAT RULED WHEN THE WORK WAS PAUSED; this rules over the page: {c['again']}
+(3) You push to {OLD}-b and {OLD}-b-runs, to no other branch, wherever the page or the order names one; {OLD} and {OLD}-runs stay as they are: you read them. Your two loops, detached, from the first minute: `WIP_BRANCH={OLD}-b bash {R}/tools/wip_snapshot.sh` every ten minutes, and `bash {R}/tools/session/push_runs.sh {name}-b`. Before the first of them runs, the tree must be the one the page describes.
+(4) A figure or a run that the page names as done is kept. What is missing is done once. If `corepack pnpm landed:verify -- flow-7 --item <the item>` disagrees with what the page foresees, stop and say so.
+(5) THE FINISH LINE OF THE PHASE (ledger row J922; {R}/docs/validation/m0-remaining-2026-12-22/leftovers.md): repaired is what shows on ordinary maps, what later phases stand on, and what is built already. Another find is a note with the words ON THE LIST; it opens no line and no round. A line that turns out wrong as written gets one more try, then it goes on the list.
+(6) NUMBERS: {c['ids'] or 'none'}.
+(7) Rulings made since the first order: {R}/workflows/lane-prompts/session-seats/children/launches/rulings-2026-12-26.md on claude/youthful-rubin-nvkvm0.
+(8) Your first message to me: what you found and what you do next, in three sentences; then go on without waiting for an answer. When a build has landed: its full hash at once. At the end: hand back as {R}/workflows/lane-prompts/session-seats/children/launch-fresh.md step 7 says.{tail}"""
+else:
+    p=f"""You are child {l} of the Maps programme's managing session, PARENT = {me}; this id rules wherever a file names another. Your order is {order}. Read it WHOLE first, before you touch the tree. Then do what it says, with these differences, which rule over it:
 
 THIS WORK WAS BEGUN BY A SESSION THAT IS GONE. All of it stands on the branch {OLD}, the results of its long runs on {OLD}-runs.
 (1) In place of the order's first step and of ALL that it lays over the base: `git -C {R} fetch origin +refs/heads/{OLD}:refs/remotes/origin/{OLD} +refs/heads/claude/youthful-rubin-nvkvm0:refs/remotes/origin/claude/youthful-rubin-nvkvm0 && git -C {R} checkout -q -B main origin/{OLD} && git -C {R} reset -q {base}`. HEAD is then the base and the working tree is the last snapshot, with everything that was laid over the base: lay nothing again, it would take the round's entry out of specs.json. A file that is not in that tree you read with `git -C {R} show origin/claude/youthful-rubin-nvkvm0:<path>`.
