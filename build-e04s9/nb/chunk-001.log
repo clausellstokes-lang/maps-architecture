@@ -1,0 +1,149 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/clusters.test.ts (25 tests) 7068ms
+   ✓ on a round town with four gate roads (10)
+     ✓ 60 ha asked, every side with land: four clusters, each clear of the town, the roads and one another 794ms
+     ✓ how many are asked, and how many of them are large by rule: past 108 ha one, past 162 two, of the kinds on a road 1136ms
+     ✓ a side lane that leaves its road inside a suburb has its plots 60 m or more beyond that suburb's flank 321ms
+     ✓ a lane that finds no place on its side of the road is tried on the other with the same numbers 449ms
+   ✓ the ground and the lanes (4)
+     ✓ a river along one side: no cluster stands on it, nor has its lane over it 1140ms
+     ✓ steep ground, or the edge of the frame, under any of its plots: none 683ms
+     ✓ a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too 736ms
+     ✓ no sharp corner at the road: a lane whose road bends after it, so that 15 m out it stands under 10 m from it, is not laid 416ms
+ ❯ |layout| test/growth/s5ab/growth.test.ts (13 tests | 3 failed) 175833ms
+   ❯ S5a / S5b on the CITY fixture (7)
+     ✓ every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T) 64049ms
+     × the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled 18284ms
+     ✓ the S5b roads: ways after S4's, a T junction on a standing way, an end at the frame, rows in the arena 32ms
+     ✓ T is one field: stage 1 stands on S3's, stage 2 reads it as made anew of S4's roads, S5b re-settles that one, never a new one; the ribbon's own is another 21221ms
+     ✓ pins the junction each S5b road leaves on seed 2 15900ms
+     ✓ each S5b road's op carries its way's lineage key (§6.3) 6104ms
+     ✓ is deterministic: the same seed grows the same stages, roads, gates and walls 13958ms
+   ✓ the steps and the Stage declarations (3)
+     ✓ s5bStage(k) then s5aStage(k) are runS5ab's steps: declared, S5, the town root's growth.mainroad and growth.weight streams 7226ms
+     ✓ a wall across every course: every destination unserved invalid, its faults named, no road committed 6778ms
+     ✓ a stage capped with nothing to add folds into the last stage with land, its quota with it 7802ms
+   ❯ S5a / S5b on the frames whose stages take the other branches (3)
+     × N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 4799ms
+     × a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2) 6494ms
+     ✓ a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (a made case) 3175ms
+ ✓ |layout| test/growth/s5ab/guards.test.ts (16 tests) 59ms
+ ❯ |layout| test/growth/s5ab/foot.test.ts (4 tests | 1 failed) 527030ms
+   ✓ a walled stage: off the line its own wall will stand on (2)
+     ✓ the frame open only back along the wall: no point of the road beyond 80 m from its gate within 45 m of the edge, inside or out 9147ms
+     ✓ where the land outside is a neck of 45 m beside the edge the road goes through it all the same, and near its gate the foot is no bar 6180ms
+   ❯ a stage without a wall: off the last wall (1)
+     × its ring shut, each road leaves a standing road outside and stays 45 m clear of the wall to the frame, from 260 m off it and round to its far side among them 10969ms
+   ✓ the river family (1)
+     ✓ river CITY 1 to 20: at most half of the metres at a wall's foot, and no more roads missing 500722ms
+ ✓ |layout| test/growth/s5ab/given-lanes.test.ts (5 tests) 1014ms
+   ✓ the lanes given to a stage (5)
+     ✓ are laid as they are, in their order, before the first street: class lane, a T on the road, an end 436ms
+     ✓ none given: the batch is the one it was, draw for draw 473ms
+ ✓ |layout| test/growth/s5ab/field-anew.test.ts (2 tests) 20156ms
+   ✓ the field T as S5 begins (2)
+     ✓ a road beyond its gate laid elsewhere: the second stage's edge bulges along the new course, and not along the old 16581ms
+     ✓ no course laid again: S3's own field to the last bit, with a pull and without 3572ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/foot.test.ts > a stage without a wall: off the last wall > its ring shut, each road leaves a standing road outside and stays 45 m clear of the wall to the frame, from 260 m off it and round to its far side among them
+AssertionError: expected [ { x: -13784, y: 36914 }, …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "x": -13784,
++     "y": 36914,
++   },
++   {
++     "x": -17747,
++     "y": 35053,
++   },
++   {
++     "x": -20916,
++     "y": 32666,
++   },
++ ]
+
+ ❯ test/growth/s5ab/foot.test.ts:109:40
+    107|       for (const r of st.roads) {
+    108|         expect(r.pick.outside).toBe(true);
+    109|         expect(inFoot(state, r, wall)).toEqual([]);
+       |                                        ^
+    110|         byTheEdge += inFoot(state, r, st.boundary.set.outline).length;
+    111|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the CITY fixture > the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled
+AssertionError: expected 7 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 7
+
+ ❯ test/growth/s5ab/growth.test.ts:43:24
+     41|     if (s1.boundary !== null) expect(withPins(s1.boundary, []).set.sel…
+     42|     // Stage 2: N_2 = 8 by the land law on 220 ha, c = 7 (S4's seven a…
+     43|     expect(s2.count.n).toBe(8);
+       |                        ^
+     44|     expect(s2.crossings.length).toBe(7);
+     45|     expect(s2.roads.length).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1)
+AssertionError: expected 1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ 1
+
+ ❯ test/growth/s5ab/growth.test.ts:300:62
+    298|     expect(s2.count.n).toBeLessThanOrEqual(s2.crossings.length);
+    299|     expect([s2.picks.length, s2.short, s2.roads.length]).toEqual([0, 0…
+    300|     expect(s2.gates.filter((x) => x.kind === 'main').length).toBe(s2.c…
+       |                                                              ^
+    301|   });
+    302|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2)
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 2: stage 2: N_k 7 is not the land law on 199.9977416864688 ha",
++ ]
+
+ ❯ test/growth/s5ab/growth.test.ts:306:27
+    304|     // The land shared evenly: with one great suburb seed 2's ring has…
+    305|     const g = grow(flatFixture(2, { frameAreaHa: 240, walledHa: 200, .…
+    306|     expect(violations(g)).toEqual([]);
+       |                           ^
+    307|     const s3 = g.growth.stages[2];
+    308|     expect(s3.boundary?.capped).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  4 failed | 61 passed (65)
+   Start at  05:56:58
+   Duration  744.43s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-e04s9/nb/chunk-001.json

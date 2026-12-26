@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s9/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1112735434 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1112735434 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (34 tests | 1 failed) 4753ms
+   ❯ a scrap with no other way crosses a reservation’s line (4)
+     × never across water, the wall’s line or the perimeter: the other one takes it; across a setback line too it goes 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a scrap with no other way crosses a reservation’s line > never across water, the wall’s line or the perimeter: the other one takes it; across a setback line too it goes
+AssertionError: bank 60: expected [ [ 2, +0 ] ] to deeply equal [ [ 2, 1 ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      2,
+-     1,
++     0,
+    ],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:438:72
+    436|   it('never across water, the wall’s line or the perimeter: the other …
+    437|     for (const role of ['bank', 'shore', 'wall', 'wall_gate', 'distric…
+    438|       expect(pairs(beside(left, { role })), `${role} ${String(left)}`)…
+       |                                                                        ^
+    439|     }
+    440|     expect(pairs(beside(60, { role: 'setback' }))).toEqual([[2, 0]]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+   Start at  05:21:54
+   Duration  10.37s (tests 47%, transform 46%, import 7%)
+
+  Transform  |layout| transforming modules took 4.64s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

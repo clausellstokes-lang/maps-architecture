@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s10/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1219991667 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1219991667 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (44 tests | 1 failed) 4614ms
+   ❯ a scrap with no other way crosses a reservation’s line (5)
+     × past the bound by the same lines: the narrower takes it, but across water, the wall’s line or the perimeter the wider; a strip before both 59ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a scrap with no other way crosses a reservation’s line > past the bound by the same lines: the narrower takes it, but across water, the wall’s line or the perimeter the wider; a strip before both
+AssertionError: bank 60: expected [ [ 2, 1 ] ] to deeply equal [ [ 2, +0 ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      2,
+-     0,
++     1,
+    ],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:543:174
+    541|       expect(beside(left, past).merges.map((m) => [m.into, m.sharedCm,…
+    542|       expect(pairs(beside(left, { ...past, role: 'setback', onNarrow: …
+    543|       for (const role of ['bank', 'shore', 'wall', 'wall_gate', 'distr…
+       |                                                                                                                                                                              ^
+    544|     }
+    545|     for (const line of ['setback', 'wall'] as const) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 43 passed (44)
+   Start at  07:40:39
+   Duration  9.20s (tests 51%, transform 41%, import 8%)
+
+  Transform  |layout| transforming modules took 3.67s · 41% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

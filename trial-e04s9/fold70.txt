@@ -1,0 +1,187 @@
+towns 73 no S6 []
+S6 refused [] commit refused [] warnings []
+1a two-quarter rings with a main road
+    0      sum 101 towns 40
+    A      sum 0 towns 0
+    B      sum 101 towns 40
+    C      sum 101 towns 40
+    D      sum 101 towns 40
+    T      sum 101 towns 40
+    U      sum 101 towns 40
+    I      sum 101 towns 40
+    ABCD   sum 0 towns 0
+    ABCD'  sum 0 towns 0
+1a rings of more than one quarter
+    0      sum 101 towns 40
+    A      sum 0 towns 0
+    B      sum 101 towns 40
+    C      sum 101 towns 40
+    D      sum 101 towns 40
+    T      sum 101 towns 40
+    U      sum 101 towns 40
+    I      sum 101 towns 40
+    ABCD   sum 0 towns 0
+    ABCD'  sum 0 towns 0
+1b rows outside given to a strip
+    0      sum 17 towns 14
+    A      sum 17 towns 14
+    B      sum 17 towns 14
+    C      sum 9 towns 8
+    D      sum 17 towns 14
+    T      sum 17 towns 14
+    U      sum 18 towns 15
+    I      sum 17 towns 14
+    ABCD   sum 9 towns 8
+    ABCD'  sum 9 towns 8
+2 outside above top+floor
+    0      sum 16 towns 14
+    A      sum 16 towns 14
+    B      sum 2 towns 2
+    C      sum 16 towns 14
+    D      sum 16 towns 14
+    T      sum 2 towns 2
+    U      sum 2 towns 2
+    I      sum 16 towns 14
+    ABCD   sum 2 towns 2
+    ABCD'  sum 2 towns 2
+2 outside above top
+    0      sum 84 towns 47
+    A      sum 84 towns 47
+    B      sum 88 towns 47
+    C      sum 84 towns 47
+    D      sum 84 towns 47
+    T      sum 91 towns 47
+    U      sum 3 towns 3
+    I      sum 84 towns 47
+    ABCD   sum 88 towns 47
+    ABCD'  sum 88 towns 47
+2i inside above top+floor
+    0      sum 42 towns 35
+    A      sum 42 towns 35
+    B      sum 42 towns 35
+    C      sum 42 towns 35
+    D      sum 42 towns 35
+    T      sum 42 towns 35
+    U      sum 42 towns 35
+    I      sum 17 towns 17
+    ABCD   sum 42 towns 35
+    ABCD'  sum 42 towns 35
+4 inside under 1000 m2
+    0      sum 1 towns 1
+    A      sum 1 towns 1
+    B      sum 1 towns 1
+    C      sum 1 towns 1
+    D      sum 0 towns 0
+    T      sum 1 towns 1
+    U      sum 1 towns 1
+    I      sum 1 towns 1
+    ABCD   sum 0 towns 0
+    ABCD'  sum 0 towns 0
+4b inside thinner than 20 m, below floor
+    0      sum 1 towns 1
+    A      sum 1 towns 1
+    B      sum 1 towns 1
+    C      sum 1 towns 1
+    D      sum 0 towns 0
+    T      sum 1 towns 1
+    U      sum 1 towns 1
+    I      sum 1 towns 1
+    ABCD   sum 0 towns 0
+    ABCD'  sum 0 towns 0
+4c inside, plain, no feature, below floor
+    0      sum 14 towns 11
+    A      sum 14 towns 11
+    B      sum 14 towns 11
+    C      sum 14 towns 11
+    D      sum 13 towns 10
+    T      sum 14 towns 11
+    U      sum 14 towns 11
+    I      sum 14 towns 11
+    ABCD   sum 13 towns 10
+    ABCD'  sum 13 towns 10
+outside below 1 ha, no ring
+    0      sum 25 towns 18
+    A      sum 25 towns 18
+    B      sum 25 towns 18
+    C      sum 33 towns 24
+    D      sum 25 towns 18
+    T      sum 26 towns 19
+    U      sum 33 towns 23
+    I      sum 25 towns 18
+    ABCD   sum 33 towns 24
+    ABCD'  sum 33 towns 24
+outside below floor, no ring
+    0      sum 98 towns 44
+    A      sum 98 towns 44
+    B      sum 101 towns 44
+    C      sum 106 towns 47
+    D      sum 98 towns 44
+    T      sum 112 towns 47
+    U      sum 143 towns 53
+    I      sum 98 towns 44
+    ABCD   sum 109 towns 47
+    ABCD'  sum 109 towns 47
+districts outside
+    0      sum 837 towns 73
+    A      sum 736 towns 73
+    B      sum 841 towns 73
+    C      sum 845 towns 73
+    D      sum 837 towns 73
+    T      sum 855 towns 73
+    U      sum 893 towns 73
+    I      sum 837 towns 73
+    ABCD   sum 748 towns 73
+    ABCD'  sum 748 towns 73
+not one piece
+    0      sum 0 towns 0
+    A      sum 0 towns 0
+    B      sum 0 towns 0
+    C      sum 0 towns 0
+    D      sum 0 towns 0
+    T      sum 0 towns 0
+    U      sum 0 towns 0
+    I      sum 0 towns 0
+    ABCD   sum 0 towns 0
+    ABCD'  sum 0 towns 0
+area off
+    0      sum 0 towns 0
+    A      sum 0 towns 0
+    B      sum 0 towns 0
+    C      sum 0 towns 0
+    D      sum 0 towns 0
+    T      sum 0 towns 0
+    U      sum 0 towns 0
+    I      sum 0 towns 0
+    ABCD   sum 0 towns 0
+    ABCD'  sum 0 towns 0
+unowned
+    0      sum 0 towns 0
+    A      sum 0 towns 0
+    B      sum 0 towns 0
+    C      sum 0 towns 0
+    D      sum 0 towns 0
+    T      sum 0 towns 0
+    U      sum 0 towns 0
+    I      sum 0 towns 0
+    ABCD   sum 0 towns 0
+    ABCD'  sum 0 towns 0
+towns law off by >1
+    0      sum 0 towns 0
+    A      sum 0 towns 0
+    B      sum 0 towns 0
+    C      sum 0 towns 0
+    D      sum 0 towns 0
+    T      sum 0 towns 0
+    U      sum 0 towns 0
+    I      sum 0 towns 0
+    ABCD   sum 0 towns 0
+    ABCD'  sum 0 towns 0
+A moves 40 towns; of them without the fault [] 0 ; fault but unmoved []
+B moves 12 towns; of them without the fault [] 0 ; fault but unmoved ['river 12 test=1', 'river 1 test=1']
+C moves 7 towns; of them without the fault [] 0 ; fault but unmoved ['relief3000 10 rings=drawn', 'relief60 15 rings=drawn', 'relief60 20 rings=drawn coarse=1', 'relief60 22 test=1', 'relief60 37 test=1', 'relief60 74 rings=drawn', 'river 18 rings=drawn']
+D moves 1 towns; of them without the fault [] 0 ; fault but unmoved []
+T moves 26 towns; of them without the fault ['flat 16 area=400', 'flat 18', 'flat 20 area=300', 'flat 51 rings=drawn', 'flat 5 area=300', 'flat 60 rings=drawn', 'relief3000 1 rings=drawn', 'relief3000 5 rings=drawn', 'relief60 42 rings=drawn', 'relief60 5 rings=drawn', 'relief60 74 rings=drawn', 'river 16 test=1'] 14 ; fault but unmoved ['river 12 test=1', 'river 1 test=1']
+U moves 46 towns; of them without the fault ['flat 15 area=400', 'flat 16 area=400', 'flat 17 area=300', 'flat 18', 'flat 20 area=300', 'flat 2 area=400', 'flat 51 rings=drawn', 'flat 5 area=300', 'flat 60 rings=drawn', 'flat 6 area=300', 'relief3000 1 rings=drawn', 'relief3000 5 rings=drawn'] 33 ; fault but unmoved ['river 12 test=1']
+I moves 30 towns; of them without the fault [] 0 ; fault but unmoved ['relief3000 10', 'relief60 74 rings=drawn', 'river 13 rings=drawn', 'river 1 rings=drawn', 'river 24 rings=drawn']
+two runs differ ABCD' []
+LARGEST OUT base [(313285, 'relief60 76 rings=drawn'), (313627, 'river 6 area=400'), (316299, 'relief3000 10 rings=drawn'), (338383, 'relief60 70 rings=drawn'), (354654, 'relief3000 79 rings=drawn coarse=1')]

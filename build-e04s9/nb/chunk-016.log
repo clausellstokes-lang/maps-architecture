@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/planner/tau.test.ts (15 tests) 138ms
+ ✓ |layout| test/infill/planner/sides.test.ts (15 tests) 76ms
+ ✓ |layout| test/infill/planner/holed.test.ts (8 tests) 151ms
+ ✓ |layout| test/infill/planner/start.test.ts (30 tests) 347ms
+
+ Test Files  4 passed (4)
+      Tests  68 passed (68)
+   Start at  07:08:51
+   Duration  5.16s (transform 54%, import 27%, tests 15%, setup 3%)
+
+  Transform  |layout| transforming modules took 2.51s · 54% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-e04s9/nb/chunk-016.json

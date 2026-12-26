@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s9/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1005730992 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1005730992 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (34 tests | 1 failed) 5255ms
+   ❯ a scrap with no other way crosses a reservation’s line (4)
+     × a strip goes before it, and what is no scrap stays 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a scrap with no other way crosses a reservation’s line > a strip goes before it, and what is no scrap stays
+AssertionError: setback: expected [ [ { from: 2, into: +0, …(3) } ], [] ] to deeply equal [ [], …(1) ]
+
+- Expected
++ Received
+
+  [
+-   [],
+    [
+-     [
+-       "wall_strip:0-inner",
+-       false,
++     {
++       "areaCm2": 3000000,
++       "by": "scrap",
++       "from": 2,
++       "into": 0,
++       "sharedCm": 6000,
++     },
+    ],
+-   ],
++   [],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:447:78
+    445|     for (const line of ['setback', 'wall'] as const) {
+    446|       const r = beside(60, { above: 'wall_strip:0-inner', line });
+    447|       expect([r.merges, r.scraps.map((x) => [x.strip, x.acrossWall])],…
+       |                                                                              ^
+    448|     }
+    449|     // 35 m deep: 2 × 0.35 ha ÷ 270 m is 26 m, over a scrap's 20; unde…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+   Start at  05:22:06
+   Duration  11.47s (tests 47%, transform 47%, import 6%)
+
+  Transform  |layout| transforming modules took 5.22s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

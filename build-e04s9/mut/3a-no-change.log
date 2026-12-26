@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s9/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -686178611 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-686178611 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (34 tests | 1 failed) 4430ms
+   ❯ the scraps outside the last wall (4)
+     × a row of plots 20 m deep that touches the wall’s line for 20 m or less stands: by its lane and the short touch both 29ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > the scraps outside the last wall > a row of plots 20 m deep that touches the wall’s line for 20 m or less stands: by its lane and the short touch both
+AssertionError: 7: expected [ [ { from: +0, …(3) } ], [] ] to deeply equal [ [], [ +0 ] ]
+
+- Expected
++ Received
+
+  [
+-   [],
+    [
+-     0,
++     {
++       "acrossWall": true,
++       "from": 0,
++       "sharedCm": 33100,
++       "strip": "wall_strip:0-outer",
++     },
+    ],
++   [],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:537:55
+    535|     for (const touch of [7, 20]) {
+    536|       const r = touching(touch);
+    537|       expect([r.scraps, r.belowFloor], String(touch)).toEqual([[], [0]…
+       |                                                       ^
+    538|     }
+    539|     for (const touch of [21, 40, 300]) expect(touching(touch).scraps.l…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+   Start at  05:16:31
+   Duration  10.12s (transform 48%, tests 45%, import 6%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.70s · 48% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

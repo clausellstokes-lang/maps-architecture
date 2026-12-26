@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/districts/walls.test.ts (4 tests) 64129ms
+   ✓ gate wards on two enceintes (C-0257; the g13 integration check’s B-1) (4)
+     ✓ every gate ward sits within reach of its gate, on land met through compartments below the floor, behind its own wall and outside every inner enceinte; a gate with no free seat there, or beyond the limit, is dropped and reported 43653ms
+     ✓ two runs of one seed on two enceintes are identical (districts, typing, the report) 20253ms
+ ✓ |layout| test/districts/stage.test.ts (29 tests) 6498ms
+   ✓ containment 100 % by construction (§4.5; §5.3) (2)
+     ✓ every land point inside the perimeter lies on a district’s face, every point outside on the hinterland’s 2101ms
+   ✓ the edge test and the patch test (§4.5) (4)
+     ✓ every patch the grower held passed the patch test: area within the band’s top, compactness ≥ 0.5, no hole 545ms
+   ✓ F-WORK (C-0085), the edges of the input, determinism, the Stage (5)
+     ✓ a low grower.turns limit ends the grower by the leftover rule with work_cut; containment still 100 % 791ms
+   ✓ S6’s hand-over, read from its output (N-c1b-3, N-c1c-1, note 4) (4)
+     ✓ the arena key defaults to the ground arena: S6 with `key` omitted equals the keyed run, by runS6 and by the Stage 445ms
+     ✓ each district’s family reaches the quarter tree: one family for every kind gives the tree of no family penalty, not the shipped one 465ms
+     ✓ the run’s tables carry S6’s own table: an `s6` whose edge test starts at secondary stops growth at every grid street 307ms
+   ✓ an outside region cut off from the frame is the hinterland’s (C-0245 (2); note 9) (1)
+     ✓ a primary ring road between the perimeter and the frame: every face it encloses outside the perimeter takes the hinterland’s id 416ms
+ ✓ |layout| test/pipeline/base/door.test.ts (2 tests) 7441ms
+   ✓ the base's `onBatch` sees the runner's batch door as it sees the façade (Q39; M0-x-02 notes 31, 33) (2)
+     ✓ a batch through the door and one through the façade are listed once each, in order, with equal fields; a refused batch and one that wrote nothing read committed false by either way 5553ms
+     ✓ a declared batch (an ops list) reads the form declared through the door as through the façade 1885ms
+ ✓ |layout| test/districts/ribbon.test.ts (34 tests) 4269ms
+   ✓ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (9)
+     ✓ the boundary itself, its collinear vertices merged, clipped to the frame, with no overlay and no offset 329ms
+     ✓ the same boundary round no ribbon keeps the cell’s 50 m, whatever walls stand; `ribbon` false and an empty `loose` are nothing 477ms
+   ✓ LINE 2: the law counts the land inside the last wall (9)
+     ✓ a suburb of 30 ha or of 90 in faces of 1 ha takes none of the seeds and ends in districts of the band’s top and floor at most 417ms
+     ✓ beside a suburb of 90 ha a corner of 5 ha inside the wall, main roads round it, has a seed of its own: its floor is the law’s inside 353ms
+     ✓ a bridgehead outside the last wall seeds no ward across it and is named among the dropped, in the features’ order; one inside, or on the line, stands 303ms
+ ✓ |layout| test/districts/seeds.test.ts (4 tests) 138ms
+ ✓ |layout| test/districts/typing.test.ts (9 tests) 15ms
+
+ Test Files  6 passed (6)
+      Tests  82 passed (82)
+   Start at  07:14:41
+   Duration  91.13s (tests 91%, transform 5%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-e04s9/near/chunk-002.json

@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s9/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2100667764 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2100667764 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (34 tests | 1 failed) 4808ms
+   ❯ the districts beside N_d in the grower (4)
+     × in a loose ring the two sides of a main road go together as elsewhere, but for two at the floor or above; the count step leaves them 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > the districts beside N_d in the grower > in a loose ring the two sides of a main road go together as elsewhere, but for two at the floor or above; the count step leaves them
+AssertionError: expected [ [ 1, 2 ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     1,
++     2,
++   ],
++ ]
+
+ ❯ test/districts/ribbon.test.ts:357:83
+    355|     // the count step moves none of them, in a town whose last stage i…
+    356|     const open: Partial<GrowOptions> = { bandCm2: [0, 9 * HA] };
+    357|     expect(pairs(row([600, 100, 110], 0, 1, { ...open, alone: (i) => i…
+       |                                                                                   ^
+    358|     // each of the two alone, the wide one not: neither goes into it, …
+    359|     const { g } = row([600, 100, 110], 0, 1, open);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+   Start at  05:14:16
+   Duration  10.17s (tests 48%, transform 45%, import 6%)
+
+  Transform  |layout| transforming modules took 4.44s · 45% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

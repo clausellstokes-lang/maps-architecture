@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s10/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 122845384 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=122845384 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon-towns.test.ts (10 tests | 1 failed | 9 skipped) 54531ms
+   ❯ the most a district inside the last wall holds (round S10) (2)
+     × relief-3000 CITY 6 with drawn rings: 121 m² beside the market go to it past the bound, and no two whole districts are joined for their sake 54529ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon-towns.test.ts > the most a district inside the last wall holds (round S10) > relief-3000 CITY 6 with drawn rings: 121 m² beside the market go to it past the bound, and no two whole districts are joined for their sake
+AssertionError: expected [] to deeply equal [ [ +0, 121, 'scrap' ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     0,
+-     121,
+-     "scrap",
+-   ],
+- ]
++ []
+
+ ❯ test/districts/ribbon-towns.test.ts:215:74
+    213|     const [floor, top] = t.s6.report.bandHa;
+    214|     const past = t.s6.grow.merges.filter((m) => (t.s6.grow.grown.find(…
+    215|     expect(past.map((m) => [m.into, Math.round(m.areaCm2 / 1e4), m.by]…
+       |                                                                          ^
+    216|     expect(over(t).filter((d) => d[1] > 1)).toEqual([[0, 2, 326_186, f…
+    217|     expect(t.s6.grow.merges.filter((m) => m.by === 'count')).toEqual([…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  07:43:19
+   Duration  59.02s (tests 93%, transform 6%, import 1%)
+

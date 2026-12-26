@@ -1,0 +1,143 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s10/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 253347047 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=253347047 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (44 tests | 4 failed) 4761ms
+   ❯ a scrap with no other way crosses a reservation’s line (5)
+     × to the district it shares the longest boundary with, on whichever side it lies 36ms
+     × never across water, the wall’s line or the perimeter: the other one takes it; across a setback line too it goes 101ms
+     × past the bound by the same lines: the narrower takes it, but across water, the wall’s line or the perimeter the wider; a strip before both 94ms
+     × a strip goes before it, and what is no scrap stays 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a scrap with no other way crosses a reservation’s line > to the district it shares the longest boundary with, on whichever side it lies
+AssertionError: 60: expected [ { from: 2, into: 1, …(3) } ] to deeply equal [ { from: 2, into: +0, …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "areaCm2": 3000000,
+      "by": "scrap",
+      "from": 2,
+-     "into": 0,
+-     "sharedCm": 6000,
++     "into": 1,
++     "sharedCm": 4000,
+    },
+  ]
+
+ ❯ test/districts/ribbon.test.ts:525:38
+    523|     for (const [left, taker] of [[60, 0], [40, 1]] as const) {
+    524|       const r = beside(left);
+    525|       expect(r.merges, String(left)).toEqual([{ from: 2, into: taker, …
+       |                                      ^
+    526|       expect([r.scraps, r.belowFloor]).toEqual([[], []]);
+    527|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a scrap with no other way crosses a reservation’s line > never across water, the wall’s line or the perimeter: the other one takes it; across a setback line too it goes
+AssertionError: expected [ [ 2, 1 ] ] to deeply equal [ [ 2, +0 ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      2,
+-     0,
++     1,
+    ],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:534:52
+    532|       expect(pairs(beside(left, { role })), `${role} ${String(left)}`)…
+    533|     }
+    534|     expect(pairs(beside(60, { role: 'setback' }))).toEqual([[2, 0]]);
+       |                                                    ^
+    535|   });
+    536|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a scrap with no other way crosses a reservation’s line > past the bound by the same lines: the narrower takes it, but across water, the wall’s line or the perimeter the wider; a strip before both
+AssertionError: setback: expected [ [ { from: 2, into: 1, …(3) } ], [] ] to deeply equal [ [], …(1) ]
+
+- Expected
++ Received
+
+  [
+-   [],
+    [
+-     [
+-       "wall_strip:0-inner",
+-       false,
++     {
++       "areaCm2": 3000000,
++       "by": "scrap",
++       "from": 2,
++       "into": 1,
++       "sharedCm": 4000,
++     },
+    ],
+-   ],
++   [],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:547:78
+    545|     for (const line of ['setback', 'wall'] as const) {
+    546|       const r = beside(60, { ...past, above: 'wall_strip:0-inner', lin…
+    547|       expect([r.merges, r.scraps.map((x) => [x.strip, x.acrossWall])],…
+       |                                                                              ^
+    548|     }
+    549|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a scrap with no other way crosses a reservation’s line > a strip goes before it, and what is no scrap stays
+AssertionError: setback: expected [ [ { from: 2, into: 1, …(3) } ], [] ] to deeply equal [ [], …(1) ]
+
+- Expected
++ Received
+
+  [
+-   [],
+    [
+-     [
+-       "wall_strip:0-inner",
+-       false,
++     {
++       "areaCm2": 3000000,
++       "by": "scrap",
++       "from": 2,
++       "into": 1,
++       "sharedCm": 4000,
++     },
+    ],
+-   ],
++   [],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:555:78
+    553|     for (const line of ['setback', 'wall'] as const) {
+    554|       const r = beside(60, { above: 'wall_strip:0-inner', line });
+    555|       expect([r.merges, r.scraps.map((x) => [x.strip, x.acrossWall])],…
+       |                                                                              ^
+    556|     }
+    557|     // 35 m deep: 2 × 0.35 ha ÷ 270 m is 26 m, over a scrap's 20; unde…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 40 passed (44)
+   Start at  07:41:55
+   Duration  9.54s (tests 51%, transform 42%, import 7%)
+
+  Transform  |layout| transforming modules took 3.95s · 42% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

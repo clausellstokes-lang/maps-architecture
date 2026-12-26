@@ -1,0 +1,95 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/trial-e04s10/plain/plat
+
+ ❯ |layout| test/districts/ribbon.test.ts (24 tests | 2 failed) 5206ms
+   ❯ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (9)
+     × two loose rings, 1 ha and 0.4 ha: every face in them a district’s, a main road parting the first in two, a lane not the second 523ms
+   ❯ the districts beside N_d in the grower (4)
+     × in a loose ring the two sides of a main road stay two; elsewhere they go together 5ms
+ ❯ |layout| test/districts/integration.test.ts (4 tests | 1 failed) 44446ms
+   ❯ S6 on the river fixture: the water clause and the water seeds (§4.5; C-0245 (3), (4); note 2) (1)
+     × river at seed 2 (900 ha, 30 ha walled in two walls): no district holds both sides of a shore or bank; one riverbank seed per river; both deck ends of each built arterial bridge seed 21204ms
+ ❯ |layout| test/districts/loose-check.test.ts (1 test | 1 failed) 6752ms
+   ❯ land in a loose ring that S6 left unclaimed is counted like land under the boundary (1)
+     × no ring, a ring off the map, a ring round the whole frame: 0, 0, every face of the open ground 6750ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/integration.test.ts > S6 on the river fixture: the water clause and the water seeds (§4.5; C-0245 (3), (4); note 2) > river at seed 2 (900 ha, 30 ha walled in two walls): no district holds both sides of a shore or bank; one riverbank seed per river; both deck ends of each built arterial bridge seed
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/districts/integration.test.ts:158:79
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/districts/loose-check.test.ts > land in a loose ring that S6 left unclaimed is counted like land under the boundary > no ring, a ring off the map, a ring round the whole frame: 0, 0, every face of the open ground
+AssertionError: expected 4 to be greater than 5
+ ❯ test/districts/loose-check.test.ts:51:34
+     49|     expect(counted(undefined)).toBe(0);
+     50|     expect(counted([square(10_000_000)])).toBe(0);
+     51|     expect(counted([square(0)])).toBeGreaterThan(5);
+       |                                  ^
+     52|     expect(counted([square(10_000_000), square(0)])).toBeGreaterThan(5…
+     53|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > LINE 1: the perimeter round a ribbon is the ribbon’s own edge > two loose rings, 1 ha and 0.4 ha: every face in them a district’s, a main road parting the first in two, a lane not the second
+AssertionError: expected [ 1, 1 ] to deeply equal [ 2, 1 ]
+
+- Expected
++ Received
+
+  [
+-   2,
++   1,
+    1,
+  ]
+
+ ❯ test/districts/ribbon.test.ts:130:39
+    128|       return own;
+    129|     });
+    130|     expect(inRing.map((s) => s.size)).toEqual([2, 1]);
+       |                                       ^
+    131|     // the two of the first lie one on each side of the road
+    132|     expect(at(t, 1450, 480)).not.toBe(at(t, 1450, 520));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > the districts beside N_d in the grower > in a loose ring the two sides of a main road stay two; elsewhere they go together
+AssertionError: expected [ [ 1, 2 ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     1,
++     2,
++   ],
++ ]
+
+ ❯ test/districts/ribbon.test.ts:347:74
+    345|
+    346|   it('in a loose ring the two sides of a main road stay two; elsewhere…
+    347|     expect(pairs(row([600, 100, 110], 2, 5, { alone: (i) => i > 0 }).r…
+       |                                                                          ^
+    348|     expect(pairs(row([600, 100, 110], 2, 5).r)).toEqual([[1, 2]]);
+    349|     // the count step leaves them too, in a town whose last stage is n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  3 failed | 14 passed (17)
+      Tests  4 failed | 197 passed (201)
+   Start at  05:36:49
+   Duration  412.32s (tests 96%, import 2%, transform 1%)
+

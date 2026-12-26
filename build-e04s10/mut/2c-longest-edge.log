@@ -1,0 +1,72 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s10/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1048005650 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1048005650 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (44 tests | 2 failed) 4381ms
+   ❯ a district under 1 000 m² that nothing within the bound takes goes past it (9)
+     × to the least excess of two, ties to the lower order 13ms
+   ❯ a scrap with no other way crosses a reservation’s line (5)
+     × past the bound by the same lines: the narrower takes it, but across water, the wall’s line or the perimeter the wider; a strip before both 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a district under 1 000 m² that nothing within the bound takes goes past it > to the least excess of two, ties to the lower order
+AssertionError: expected [ [ 1, +0 ] ] to deeply equal [ [ 1, 2 ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      1,
+-     2,
++     0,
+    ],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:440:49
+    438|
+    439|   it('to the least excess of two, ties to the lower order', () => {
+    440|     expect(pairs(row([1450, 9, 1420], 0, 1).r)).toEqual([[1, 2]]);
+       |                                                 ^
+    441|     expect(pairs(row([1420, 9, 1450], 0, 1).r)).toEqual([[1, 0]]);
+    442|     expect(pairs(row([1450, 9, 1450], 0, 1).r)).toEqual([[1, 0]]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a scrap with no other way crosses a reservation’s line > past the bound by the same lines: the narrower takes it, but across water, the wall’s line or the perimeter the wider; a strip before both
+AssertionError: 60: expected [ [ +0, 6000, 'scrap' ] ] to deeply equal [ [ 1, 4000, 'scrap' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+-     1,
+-     4000,
++     0,
++     6000,
+      "scrap",
+    ],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:541:94
+    539|     const past = { floorHa: 0.1, topHa: 0.1 };
+    540|     for (const [left, narrow, wide] of [[60, 1, 0], [40, 0, 1]] as con…
+    541|       expect(beside(left, past).merges.map((m) => [m.into, m.sharedCm,…
+       |                                                                                              ^
+    542|       expect(pairs(beside(left, { ...past, role: 'setback', onNarrow: …
+    543|       for (const role of ['bank', 'shore', 'wall', 'wall_gate', 'distr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 42 passed (44)
+   Start at  07:39:16
+   Duration  8.74s (tests 51%, transform 41%, import 6%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.53s · 41% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

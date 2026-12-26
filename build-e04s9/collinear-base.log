@@ -1,0 +1,62 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s9/plat
+
+ ❯ |testkit| test/layout/districts/collinear-chain.test.ts (3 tests | 2 failed) 2541ms
+   ❯ S6 on a boundary with collinear vertices (N-56 (2)) (3)
+     × seed 1165799859: the collinear kind is taken — S6 commits the clean outline’s perimeter 1156ms
+     × a natural outline with two collinear vertices (seed 322): S6 commits the merged outline 751ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/layout/districts/collinear-chain.test.ts > S6 on a boundary with collinear vertices (N-56 (2)) > seed 1165799859: the collinear kind is taken — S6 commits the clean outline’s perimeter
+AssertionError: expected [ 116, 163 ] to deeply equal [ 34, 46 ]
+
+- Expected
++ Received
+
+  [
+-   34,
+-   46,
++   116,
++   163,
+  ]
+
+ ❯ test/layout/districts/collinear-chain.test.ts:35:19
+     33|       },
+     34|     });
+     35|     expect(sizes).toEqual([34, 46]);
+       |                   ^
+     36|     expect(simple).toBe(true);
+     37|     for (const run of [clean, planted]) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |testkit| test/layout/districts/collinear-chain.test.ts > S6 on a boundary with collinear vertices (N-56 (2)) > a natural outline with two collinear vertices (seed 322): S6 commits the merged outline
+AssertionError: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ test/layout/districts/collinear-chain.test.ts:79:18
+     77|       },
+     78|     });
+     79|     expect(coll).toBe(2);
+       |                  ^
+     80|     const a = natural.model.data.get('s6') as S6Output | undefined;
+     81|     const b = merged.model.data.get('s6') as S6Output | undefined;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  07:23:32
+   Duration  5.97s (transform 47%, tests 44%, import 8%, setup 1%)
+
+  Transform  |testkit| transforming modules took 2.75s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

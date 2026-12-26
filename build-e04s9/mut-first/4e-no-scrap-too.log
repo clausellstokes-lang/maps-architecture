@@ -1,0 +1,70 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s9/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1448352622 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1448352622 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (34 tests | 2 failed) 4850ms
+   ❯ a scrap with no other way crosses a reservation’s line (4)
+     × to the district it shares the longest boundary with, on whichever side it lies 20ms
+     × a strip goes before it, and what is no scrap stays 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a scrap with no other way crosses a reservation’s line > to the district it shares the longest boundary with, on whichever side it lies
+AssertionError: expected [ [], [ 1 ] ] to deeply equal [ [], [] ]
+
+- Expected
++ Received
+
+  [
+    [],
+-   [],
++   [
++     1,
++   ],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:432:40
+    430|       const r = beside(left);
+    431|       expect(r.merges, String(left)).toEqual([{ from: 2, into: taker, …
+    432|       expect([r.scraps, r.belowFloor]).toEqual([[], []]);
+       |                                        ^
+    433|     }
+    434|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a scrap with no other way crosses a reservation’s line > a strip goes before it, and what is no scrap stays
+AssertionError: expected [ [], [], [ 1, 2 ] ] to deeply equal [ [], [], [ 2 ] ]
+
+- Expected
++ Received
+
+  [
+    [],
+    [],
+    [
++     1,
+      2,
+    ],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:452:57
+    450|     const wide = beside(60, { deep: 30 });
+    451|     expect(wide.grown[2].areaCm2).toBe(0.3 * HA);
+    452|     expect([wide.merges, wide.scraps, wide.belowFloor]).toEqual([[], […
+       |                                                         ^
+    453|   });
+    454|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 32 passed (34)
+   Start at  05:11:00
+   Duration  10.71s (transform 47%, tests 46%, import 6%)
+
+  Transform  |layout| transforming modules took 4.96s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

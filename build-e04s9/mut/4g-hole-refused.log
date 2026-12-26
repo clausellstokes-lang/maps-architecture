@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s9/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 317237191 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=317237191 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (34 tests | 1 failed) 5153ms
+   ❯ a scrap with no other way crosses a reservation’s line (4)
+     × a union without a hole first; with none such the longest, although it makes one 32ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a scrap with no other way crosses a reservation’s line > a union without a hole first; with none such the longest, although it makes one
+AssertionError: false: expected [] to deeply equal [ [ 1, +0, 2000, 'scrap' ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     1,
+-     0,
+-     2000,
+-     "scrap",
+-   ],
+- ]
++ []
+
+ ❯ test/districts/ribbon.test.ts:464:82
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+   Start at  05:19:44
+   Duration  11.12s (tests 47%, transform 46%, import 6%)
+
+  Transform  |layout| transforming modules took 5.05s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

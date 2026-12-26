@@ -1,0 +1,59 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s9/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1074605792 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1074605792 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (34 tests | 2 failed) 3802ms
+   ❯ the scraps outside the last wall (4)
+     × a face 331 m by 20 clear of the wall’s line is none, at that line it is one; inside the wall both are 16ms
+     × a row of plots 20 m deep that touches the wall’s line for 20 m or less stands: by its lane and the short touch both 29ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > the scraps outside the last wall > a face 331 m by 20 clear of the wall’s line is none, at that line it is one; inside the wall both are
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/districts/ribbon.test.ts:488:50
+    486|     expect([mergeCells().scrapWidthCm, mergeCells().apartScrapWidthCm]…
+    487|     expect(gone(plots(20, 'setback', false, true))).toBe(false);
+    488|     expect(gone(plots(20, 'wall', false, true))).toBe(true);
+       |                                                  ^
+    489|     expect([gone(plots(20, 'setback', false, false)), gone(plots(20, '…
+    490|     // 9 m deep it is a scrap outside too
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > the scraps outside the last wall > a row of plots 20 m deep that touches the wall’s line for 20 m or less stands: by its lane and the short touch both
+AssertionError: 21: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/districts/ribbon.test.ts:536:93
+    534|       expect([r.scraps, r.belowFloor], String(touch)).toEqual([[], [0]…
+    535|     }
+    536|     for (const touch of [21, 40, 300]) expect(touching(touch).scraps.l…
+       |                                                                                             ^
+    537|     // with no lane it is a bare corner, whatever the touch
+    538|     for (const touch of [7, 20, 40]) expect(touching(touch, { lane: fa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 32 passed (34)
+   Start at  05:05:22
+   Duration  7.90s (tests 49%, transform 43%, import 7%)
+
+  Transform  |layout| transforming modules took 3.31s · 43% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

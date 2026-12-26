@@ -1,0 +1,3 @@
+river 11 rings=drawn
+river 5 south=1
+relief60 17 rings=drawn

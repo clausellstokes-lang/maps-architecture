@@ -1,0 +1,102 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/stage1.test.ts (3 tests) 22426ms
+   ✓ S5a, k = 1 (3)
+     ✓ commits S3's trace byte for byte: every level digest equal to commitS3Slice's arena 6077ms
+     ✓ with a river band given: the same arena, the same water gates and strips, the same warnings 14987ms
+     ✓ S5 starts from stage 1 as S3 and S4 left it: S3's boundary over S3's field, its trace, S4's network, T of the roads that stand, no S5b 1353ms
+ ✓ |layout| test/growth/s5ab/span.test.ts (15 tests) 22779ms
+   ✓ S5a: a stage boundary crossing a bridge's span (N-54 (3)) (15)
+     ✓ the gate is the bridgehead on the stage's side, the span stays one edge between its deck ends 2541ms
+     ✓ a refused trace leaves the arena as it found it: no gate split, the span whole, the version unchanged 1307ms
+     ✓ a boundary crossing the span twice (no single deck end on the stage's side) is refused, nothing written 931ms
+     ✓ a finger of the boundary across the span with neither deck end inside is refused, named verbatim, nothing written (carried: the trace beneath a deck is M3a's) 974ms
+     ✓ a crossing in the water off every span is refused, nothing written 878ms
+     ✓ a trace whose wall crosses a span over the water is refused in its own batch by the chord proof, nothing written 1109ms
+     ✓ a trace whose wall would put a vertex on a span is refused in its own batch by the span proof, nothing written (the pond withheld: a caller's miss) 1106ms
+     ✓ an outline crossing the dry approach edge 3 m before the bridgehead: the gate split at the crossing, the strips off the pond, the span whole 1544ms
+     ✓ an outline crossing the way 20 m before the bridge: the strips end at the banks, none in the pond 1678ms
+     ✓ the trace makes one callback batch and the strips one, after the gate plan; nothing else is opened 1839ms
+     ✓ two gates at one bridgehead are refused, named, nothing written 1228ms
+     ✓ a crossing 20 cm from the far deck end gates at that deck end (the vertex snap first), the span whole 1754ms
+     ✓ a crossing 40 cm from a way vertex takes that vertex as its gate; nothing split beside it 1651ms
+     ✓ a stage-3 trace over the water after stage 2's water gates commits with the lowest free ones, gate:w2 and gate:w3 2572ms
+     ✓ strips that would break a span are refused in their own batch, no setback line written (a line over the deck planted beside theirs) 1654ms
+ ✓ |layout| test/growth/s5ab/spawn.test.ts (10 tests) 1457ms
+   ✓ mainRoadCount (1)
+     ✓ walled: the land law on the land inside the enceinte; unwalled: one per 450 m of boundary at CITY 1264ms
+ ✓ |layout| test/growth/s5ab/top-up.test.ts (4 tests) 18392ms
+   ✓ a stage with loose clusters (2)
+     ✓ is not short for their land: the demand that stands in is its quota less theirs 5650ms
+     ✓ a top-up asks for their land less, keeps them, their lanes and their mark, and grows no street in them again 4497ms
+   ✓ the land S5c grows a stage with loose clusters in (2)
+     ✓ is the edge and the rings: seeds in both, the bounds of both, and both an edge that no street passes; a rim has the rings' edge alone 4289ms
+     ✓ a street that leaves its ring is cut at the ring 3952ms
+ ❯ |layout| test/growth/s5ab/towns-named.test.ts (13 tests | 1 failed) 278590ms
+   ✓ flat towns by name (3)
+     ✓ CITY 3: each road has 0.561 of the one before, the first number of a stream of its own; of eight two are bare, the largest holds 0.40 18019ms
+     ✓ CITY 2: three bare gates of eight, the largest road 0.47 of the land, and no row 3928ms
+     ✓ CITY 5: two rows, of 85 and 280 m 3961ms
+   ❯ a share of 0.45 outside, on ten towns (10)
+     ✓ flat 2: no land of a road farther out than 1 225 m, and none short 6960ms
+     ✓ flat 3: no land of a road farther out than 1 225 m, and none short 31611ms
+     ✓ flat 10: no land of a road farther out than 1 225 m, and none short 6667ms
+     ✓ river 1: no land of a road farther out than 1 225 m, and none short 34849ms
+     ✓ river 2: no land of a road farther out than 1 225 m, and none short 8456ms
+     ✓ river 4: no land of a road farther out than 1 225 m, and none short 10913ms
+     × river 8: no land of a road farther out than 1 225 m, and none short 36043ms
+     ✓ relief-60 3: no land of a road farther out than 1 225 m, and none short 53418ms
+     ✓ relief-60 5: no land of a road farther out than 1 225 m, and none short 18817ms
+     ✓ relief-60 7: no land of a road farther out than 1 225 m, and none short 44943ms
+ ❯ |layout| test/growth/s5ab/towns-flat.test.ts (11 tests | 1 failed) 423594ms
+   ❯ flat CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     ✓ flat 1 66644ms
+     ✓ flat 2 23782ms
+     ✓ flat 3 70155ms
+     ✓ flat 4 20735ms
+     ✓ flat 5 24040ms
+     ✓ flat 6 72733ms
+     ✓ flat 7 39365ms
+     ✓ flat 8 42510ms
+     × flat 9 49846ms
+     ✓ flat 10 13765ms
+     ✓ together: rows on most, five or more clusters a town, 0.05 to 0.12 of the land outside at the middle 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-flat.test.ts > flat CITY 1 to 10, their walls drawn, S1 to S6 > flat 9
+AssertionError: expected [] to deeply equal [ 'way:19' ]
+
+- Expected
++ Received
+
+- [
+-   "way:19",
+- ]
++ []
+
+ ❯ test/growth/s5ab/towns-case.ts:109:22
+    107|         // Flat 9's third row, 65 m long: its ground touches the wall'…
+    108|         // width of it and not 10, and at 19.5 m the wall's strip take…
+    109|         expect(open).toEqual(name === 'flat' && seed === 9 ? ['way:19'…
+       |                      ^
+    110|         // So is every cluster's ground, but for the 3.5 m that its ri…
+    111|         for (const r of loose) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-named.test.ts > a share of 0.45 outside, on ten towns > river 8: no land of a road farther out than 1 225 m, and none short
+AssertionError: expected 16915010330.371056 to be greater than 17800000000
+ ❯ test/growth/s5ab/towns-named.test.ts:67:43
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 54 passed (56)
+   Start at  06:46:34
+   Duration  776.79s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-e04s9/nb/chunk-005.json

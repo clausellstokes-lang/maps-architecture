@@ -1,0 +1,79 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s9/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 940619819 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=940619819 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (34 tests | 2 failed) 4648ms
+   ❯ a scrap with no other way crosses a reservation’s line (4)
+     × to the district it shares the longest boundary with, on whichever side it lies 21ms
+     × a strip goes before it, and what is no scrap stays 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a scrap with no other way crosses a reservation’s line > to the district it shares the longest boundary with, on whichever side it lies
+AssertionError: expected [ [], [ 1 ] ] to deeply equal [ [], [] ]
+
+- Expected
++ Received
+
+  [
+    [],
+-   [],
++   [
++     1,
++   ],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:432:40
+    430|       const r = beside(left);
+    431|       expect(r.merges, String(left)).toEqual([{ from: 2, into: taker, …
+    432|       expect([r.scraps, r.belowFloor]).toEqual([[], []]);
+       |                                        ^
+    433|     }
+    434|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a scrap with no other way crosses a reservation’s line > a strip goes before it, and what is no scrap stays
+AssertionError: setback: expected [ [ { from: 2, into: +0, …(3) } ], [] ] to deeply equal [ [], …(1) ]
+
+- Expected
++ Received
+
+  [
+-   [],
+    [
+-     [
+-       "wall_strip:0-inner",
+-       false,
++     {
++       "areaCm2": 3000000,
++       "by": "scrap",
++       "from": 2,
++       "into": 0,
++       "sharedCm": 6000,
++     },
+    ],
+-   ],
++   [],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:447:78
+    445|     for (const line of ['setback', 'wall'] as const) {
+    446|       const r = beside(60, { above: 'wall_strip:0-inner', line });
+    447|       expect([r.merges, r.scraps.map((x) => [x.strip, x.acrossWall])],…
+       |                                                                              ^
+    448|     }
+    449|     // 30 m deep: 2 × 0.3 ha ÷ 260 m is 23 m, over a scrap's 20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 32 passed (34)
+   Start at  05:10:49
+   Duration  10.37s (transform 47%, tests 46%, import 7%)
+
+  Transform  |layout| transforming modules took 4.71s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,158 @@
+flat 1 rings=drawn
+flat 2 rings=drawn
+flat 3 rings=drawn
+flat 4 rings=drawn
+flat 5 rings=drawn
+flat 6 rings=drawn
+flat 7 rings=drawn
+flat 8 rings=drawn
+flat 9 rings=drawn
+flat 10 rings=drawn
+flat 11 rings=drawn
+flat 12 rings=drawn
+flat 13 rings=drawn
+flat 14 rings=drawn
+flat 15 rings=drawn
+flat 16 rings=drawn
+flat 17 rings=drawn
+flat 18 rings=drawn
+flat 19 rings=drawn
+flat 20 rings=drawn
+flat 21 rings=drawn
+flat 22 rings=drawn
+flat 23 rings=drawn
+flat 24 rings=drawn
+flat 25 rings=drawn
+flat 26 rings=drawn
+flat 27 rings=drawn
+flat 28 rings=drawn
+flat 29 rings=drawn
+flat 30 rings=drawn
+flat 31 rings=drawn
+flat 32 rings=drawn
+flat 33 rings=drawn
+flat 34 rings=drawn
+flat 35 rings=drawn
+flat 36 rings=drawn
+flat 37 rings=drawn
+flat 38 rings=drawn
+flat 39 rings=drawn
+flat 40 rings=drawn
+river 31 rings=drawn
+river 32 rings=drawn
+river 33 rings=drawn
+river 34 rings=drawn
+river 35 rings=drawn
+river 36 rings=drawn
+river 37 rings=drawn
+river 38 rings=drawn
+river 39 rings=drawn
+river 40 rings=drawn
+river 41 rings=drawn
+river 42 rings=drawn
+river 43 rings=drawn
+river 44 rings=drawn
+river 45 rings=drawn
+river 46 rings=drawn
+river 47 rings=drawn
+river 48 rings=drawn
+river 49 rings=drawn
+river 50 rings=drawn
+river 51 rings=drawn
+river 52 rings=drawn
+river 53 rings=drawn
+river 54 rings=drawn
+river 55 rings=drawn
+river 56 rings=drawn
+river 57 rings=drawn
+river 58 rings=drawn
+river 59 rings=drawn
+river 60 rings=drawn
+river 61 rings=drawn
+river 62 rings=drawn
+river 63 rings=drawn
+river 64 rings=drawn
+river 65 rings=drawn
+river 66 rings=drawn
+river 67 rings=drawn
+river 68 rings=drawn
+river 69 rings=drawn
+river 70 rings=drawn
+river 71 rings=drawn
+river 72 rings=drawn
+river 73 rings=drawn
+river 74 rings=drawn
+river 75 rings=drawn
+river 76 rings=drawn
+river 77 rings=drawn
+river 78 rings=drawn
+river 79 rings=drawn
+river 80 rings=drawn
+relief60 31 rings=drawn
+relief60 32 rings=drawn
+relief60 33 rings=drawn
+relief60 34 rings=drawn
+relief60 35 rings=drawn
+relief60 36 rings=drawn
+relief60 37 rings=drawn
+relief60 38 rings=drawn
+relief60 39 rings=drawn
+relief60 40 rings=drawn
+relief60 2 rings=drawn coarse=1
+relief60 3 rings=drawn coarse=1
+relief60 4 rings=drawn coarse=1
+relief60 5 rings=drawn coarse=1
+relief60 6 rings=drawn coarse=1
+relief60 7 rings=drawn coarse=1
+relief60 8 rings=drawn coarse=1
+relief60 9 rings=drawn coarse=1
+relief60 10 rings=drawn coarse=1
+relief60 11 rings=drawn coarse=1
+relief60 12 rings=drawn coarse=1
+relief60 13 rings=drawn coarse=1
+relief60 14 rings=drawn coarse=1
+relief60 15 rings=drawn coarse=1
+relief60 16 rings=drawn coarse=1
+relief60 17 rings=drawn coarse=1
+relief60 18 rings=drawn coarse=1
+relief60 19 rings=drawn coarse=1
+relief60 21 rings=drawn coarse=1
+relief60 22 rings=drawn coarse=1
+relief60 23 rings=drawn coarse=1
+relief60 24 rings=drawn coarse=1
+relief60 25 rings=drawn coarse=1
+relief60 26 rings=drawn coarse=1
+relief60 27 rings=drawn coarse=1
+relief60 28 rings=drawn coarse=1
+relief60 29 rings=drawn coarse=1
+relief60 30 rings=drawn coarse=1
+relief60 31 rings=drawn coarse=1
+relief60 32 rings=drawn coarse=1
+relief60 33 rings=drawn coarse=1
+relief60 34 rings=drawn coarse=1
+relief60 35 rings=drawn coarse=1
+relief60 36 rings=drawn coarse=1
+relief60 37 rings=drawn coarse=1
+relief60 38 rings=drawn coarse=1
+relief60 39 rings=drawn coarse=1
+relief60 40 rings=drawn coarse=1
+relief3000 21 rings=drawn
+relief3000 22 rings=drawn
+relief3000 23 rings=drawn
+relief3000 24 rings=drawn
+relief3000 25 rings=drawn
+relief3000 26 rings=drawn
+relief3000 27 rings=drawn
+relief3000 28 rings=drawn
+relief3000 29 rings=drawn
+relief3000 30 rings=drawn
+relief3000 1 rings=drawn coarse=1
+relief3000 2 rings=drawn coarse=1
+relief3000 3 rings=drawn coarse=1
+relief3000 4 rings=drawn coarse=1
+relief3000 5 rings=drawn coarse=1
+relief3000 6 rings=drawn coarse=1
+relief3000 7 rings=drawn coarse=1
+relief3000 8 rings=drawn coarse=1
+relief3000 9 rings=drawn coarse=1
+relief3000 10 rings=drawn coarse=1

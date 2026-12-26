@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s10/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2033026213 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2033026213 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (44 tests | 1 failed) 4562ms
+   ❯ a district under 1 000 m² that nothing within the bound takes goes past it (9)
+     × although the floor’s merge has stopped by the count; a larger one waits 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a district under 1 000 m² that nothing within the bound takes goes past it > although the floor’s merge has stopped by the count; a larger one waits
+AssertionError: expected [] to deeply equal [ [ 1, +0, 'street' ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     1,
+-     0,
+-     "street",
+-   ],
+- ]
++ []
+
+ ❯ test/districts/ribbon.test.ts:459:83
+    457|   it('although the floor’s merge has stopped by the count; a larger on…
+    458|     // N_d 5 and three stand: nothing goes but what is so small, withi…
+    459|     expect(row([600, 9, 1450], 0, 5).r.merges.map((m) => [m.from, m.in…
+       |                                                                                   ^
+    460|     expect(row([1450, 9, 1450], 0, 5).r.merges.map((m) => [m.from, m.i…
+    461|     expect(pairs(row([600, 10, 1450], 0, 5).r)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 43 passed (44)
+   Start at  07:41:45
+   Duration  9.56s (tests 49%, transform 44%, import 7%)
+
+  Transform  |layout| transforming modules took 4.13s · 44% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

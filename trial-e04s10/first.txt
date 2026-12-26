@@ -1,0 +1,34 @@
+river 47
+river 47 rings=drawn
+river 62
+river 62 rings=drawn
+relief3000 100 rings=drawn coarse=1
+relief3000 10
+relief3000 10 rings=drawn
+relief3000 12 rings=drawn
+relief3000 13 rings=drawn
+relief3000 14 rings=drawn
+relief3000 14 rings=drawn coarse=1
+relief3000 16 rings=drawn
+relief3000 17 rings=drawn
+relief3000 1 rings=drawn
+relief3000 20 rings=drawn
+relief3000 3 rings=drawn
+relief3000 49 rings=drawn coarse=1
+relief3000 4 rings=drawn
+relief3000 7 rings=drawn
+relief3000 8 rings=drawn
+relief3000 9
+relief3000 9 rings=drawn
+relief60 62 rings=drawn
+river 2 area=300
+river 2 area=400
+river 3
+river 3 rings=drawn
+flat 44 rings=drawn
+flat 21
+relief60 26 rings=drawn
+flat 9
+river 7
+relief60 46 rings=drawn
+flat 42 rings=drawn

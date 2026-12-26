@@ -1,0 +1,69 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s10/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 384328599 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=384328599 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (44 tests | 2 failed) 4801ms
+   ❯ a district under 1 000 m² that nothing within the bound takes goes past it (9)
+     × to the one neighbour it has, although that is above the bound alone; 1 000 m² itself stays 25ms
+     × although the floor’s merge has stopped by the count; a larger one waits 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a district under 1 000 m² that nothing within the bound takes goes past it > to the one neighbour it has, although that is above the bound alone; 1 000 m² itself stays
+AssertionError: expected [ [ +0, 1 ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     0,
++     1,
++   ],
++ ]
+
+ ❯ test/districts/ribbon.test.ts:433:44
+    431|     expect(r.merges.map((m) => [m.from, m.into, m.areaCm2, m.by])).toE…
+    432|     expect([r.grown[1].areaCm2, r.belowFloor]).toEqual([14.59 * HA, []…
+    433|     expect(pairs(row([10, 1450], 0, 1).r)).toEqual([]);
+       |                                            ^
+    434|     expect(mergeCells().pastBoundCm2).toBe(0.1 * HA);
+    435|     // only where the caller names such an area
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a district under 1 000 m² that nothing within the bound takes goes past it > although the floor’s merge has stopped by the count; a larger one waits
+AssertionError: expected [ [ 1, +0 ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     1,
++     0,
++   ],
++ ]
+
+ ❯ test/districts/ribbon.test.ts:461:49
+    459|     expect(row([600, 9, 1450], 0, 5).r.merges.map((m) => [m.from, m.in…
+    460|     expect(row([1450, 9, 1450], 0, 5).r.merges.map((m) => [m.from, m.i…
+    461|     expect(pairs(row([600, 10, 1450], 0, 5).r)).toEqual([]);
+       |                                                 ^
+    462|   });
+    463|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 42 passed (44)
+   Start at  07:39:47
+   Duration  9.77s (tests 50%, transform 43%, import 6%)
+
+  Transform  |layout| transforming modules took 4.16s · 43% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

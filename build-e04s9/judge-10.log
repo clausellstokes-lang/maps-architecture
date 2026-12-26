@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s9/plat
+
+ ❯ |layout| test/infill/plan/judge.test.ts (6 tests | 1 failed) 139ms
+   ❯ each judgement is its original to the bit (2)
+     × the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 39ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/judge.test.ts > each judgement is its original to the bit > the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test
+AssertionError: split: expected 1 to be greater than 10
+ ❯ test/infill/plan/judge.test.ts:107:60
+    105|       }),
+    106|     );
+    107|     for (const [k, n] of Object.entries(met)) expect(n, k).toBeGreater…
+       |                                                            ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  07:23:03
+   Duration  4.31s (transform 81%, import 14%, tests 3%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.36s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

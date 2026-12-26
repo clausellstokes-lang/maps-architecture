@@ -1,0 +1,73 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/pipeline/core/runner.test.ts (52 tests) 605ms
+ ❯ |testkit| test/layout/districts/collinear-chain.test.ts (3 tests | 2 failed) 3463ms
+   ❯ S6 on a boundary with collinear vertices (N-56 (2)) (3)
+     × seed 1165799859: the collinear kind is taken — S6 commits the clean outline’s perimeter 1721ms
+     × a natural outline with two collinear vertices (seed 322): S6 commits the merged outline 983ms
+     ✓ self-touching 2191303060 absorbed: the ring walks round its two lobes; coincident 2708765650 (the ring given twice) absorbed as the ring once 754ms
+ ✓ |testkit| test/layout/districts/renumber.test.ts (2 tests) 2424ms
+   ✓ S6’s batch through the issue-order harness (M0-d-08) (2)
+     ✓ commits bit for bit alike: fresh, again, slots reversed, slots renumbered 1419ms
+     ✓ every grower’s turns reproduce under a slot renumbering: the same turn log, seeds, districts and seams 1003ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/layout/districts/collinear-chain.test.ts > S6 on a boundary with collinear vertices (N-56 (2)) > seed 1165799859: the collinear kind is taken — S6 commits the clean outline’s perimeter
+AssertionError: expected [ 116, 163 ] to deeply equal [ 34, 46 ]
+
+- Expected
++ Received
+
+  [
+-   34,
+-   46,
++   116,
++   163,
+  ]
+
+ ❯ test/layout/districts/collinear-chain.test.ts:35:19
+     33|       },
+     34|     });
+     35|     expect(sizes).toEqual([34, 46]);
+       |                   ^
+     36|     expect(simple).toBe(true);
+     37|     for (const run of [clean, planted]) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |testkit| test/layout/districts/collinear-chain.test.ts > S6 on a boundary with collinear vertices (N-56 (2)) > a natural outline with two collinear vertices (seed 322): S6 commits the merged outline
+AssertionError: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ test/layout/districts/collinear-chain.test.ts:79:18
+     77|       },
+     78|     });
+     79|     expect(coll).toBe(2);
+       |                  ^
+     80|     const a = natural.model.data.get('s6') as S6Output | undefined;
+     81|     const b = merged.model.data.get('s6') as S6Output | undefined;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 55 passed (57)
+   Start at  07:17:22
+   Duration  16.26s (transform 47%, tests 41%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.71s · 75% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+  Transform  |testkit| transforming modules took 3.79s · 35% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-e04s9/near/chunk-005.json

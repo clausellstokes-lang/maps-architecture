@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/batchDoor.test.ts (6 tests) 20955ms
+   ✓ S8’s district batches go through the runner’s batch door (queue row Q39, RL3) (5)
+     ✓ with a floor for `block` injected the row reads pass, counted once per committed district batch; the batches’ kernel work is charged under cut.kernelCalls 3050ms
+     ✓ with a floor no block meets every district is refused with the kernel’s code, nothing of it committed, and the row reads failed (M0-x-02’s note 32) 1074ms
+     ✓ the map is the one the façade gives: equal roots, lanes, blocks, portals and records; the door’s faces alone carry S8’s rank 1972ms
+     ✓ the base run: S8’s blocks carry S8’s rank and every committed district batch counts one evaluation of the row 13669ms
+   ✓ a district the door refuses leaves the shared width map as it was (notes N-19, on the door’s way) (1)
+     ✓ a door that runs the batch’s callback and then refuses: every width of the refused run gone, the entries and their order kept 1059ms
+ ✓ |layout| test/infill/fabric/continuation.test.ts (4 tests) 5113ms
+   ✓ step 10 through S8: a crossroads at an interior junction (notes N-6) (2)
+     ✓ collinear (B due north): the antenna’s cut continues across L at J — admitted, a lane ends at J 1682ms
+     ✓ 9° off the arrival (beyond 6°, inside 12° and 60°): refused continuation-angle, and the face is cut by a later rung 1607ms
+   ✓ step 10 never crosses a district-boundary edge (notes N-6, N-23 (a)) (2)
+     ✓ L bounds the district (its east half the second district’s): refused continuation-boundary 921ms
+     ✓ L in no seam, but B — through J — the district’s seam: the end read on the interior spine L is refused continuation-boundary all the same 899ms
+ ✓ |layout| test/infill/fabric/cells.test.ts (3 tests) 1711ms
+   ✓ S8 refuses an unreadable cut cell instead of standing in a constant (notes N-12) (3)
+     ✓ the shipped cells read as numbers: the same fixture runs 1639ms
+ ✓ |layout| test/infill/fabric/fwork.test.ts (6 tests) 1681ms
+   ✓ F-WORK on cut.recursionDepth (C-0085) (4)
+     ✓ cuts fewer faces than the unlimited run, with every block still recorded 1353ms
+ ✓ |layout| test/infill/fabric/deep.test.ts (6 tests) 481ms
+   ✓ the deep test: 0.6 × the band’s plot depth (N-27, E12) (3)
+     ✓ chooses the treatment by the shares and the reach by the weights, cumulatively; a spine treatment is open 453ms
+ ✓ |layout| test/infill/bands/shipped.test.ts (6 tests) 19ms
+
+ Test Files  6 passed (6)
+      Tests  31 passed (31)
+   Start at  07:04:59
+   Duration  40.44s (tests 76%, import 13%, transform 11%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-e04s9/nb/chunk-010.json

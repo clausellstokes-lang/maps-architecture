@@ -1,0 +1,8 @@
+flat-9|flat 9 v=0 s8=1
+river-5-400|river 5 area=400 v=0 s8=1
+relief60-64d|relief60 64 rings=drawn v=0 s8=1
+river-22t|river 22 test=1 v=0 s8=1
+flat-2|flat 2 v=0 s8=1
+relief60-10d|relief60 10 rings=drawn v=0 s8=1
+river-13d|river 13 rings=drawn v=0 s8=1
+relief60-14d|relief60 14 rings=drawn v=0 s8=1

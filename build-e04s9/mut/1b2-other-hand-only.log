@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s9/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -956807270 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-956807270 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (34 tests | 1 failed) 4541ms
+   ❯ the districts beside N_d in the grower (4)
+     × in a loose ring the two sides of a main road go together as elsewhere, but for two at the floor or above; the count step leaves them 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > the districts beside N_d in the grower > in a loose ring the two sides of a main road go together as elsewhere, but for two at the floor or above; the count step leaves them
+AssertionError: 100,110: expected [] to deeply equal [ [ 1, 2, 'street' ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     1,
+-     2,
+-     "street",
+-   ],
+- ]
++ []
+
+ ❯ test/districts/ribbon.test.ts:352:101
+    350|     // the smaller goes, on whichever hand it lies, and goes too where…
+    351|     for (const [w, want] of [[[100, 110], [1, 2]], [[110, 100], [2, 1]…
+    352|       expect(row([600, ...w], 2, 5, inRing).r.merges.map((m) => [m.fro…
+       |                                                                                                     ^
+    353|     }
+    354|     expect(pairs(row([600, 510, 520], 2, 5, inRing).r)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+   Start at  05:14:05
+   Duration  9.81s (tests 47%, transform 46%, import 6%)
+
+  Transform  |layout| transforming modules took 4.46s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

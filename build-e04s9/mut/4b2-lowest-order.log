@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s9/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2097993125 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2097993125 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (34 tests | 1 failed) 4597ms
+   ❯ a scrap with no other way crosses a reservation’s line (4)
+     × to the district it shares the longest boundary with, on whichever side it lies 28ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a scrap with no other way crosses a reservation’s line > to the district it shares the longest boundary with, on whichever side it lies
+AssertionError: 40: expected [ { from: 2, into: +0, …(3) } ] to deeply equal [ { from: 2, into: 1, …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "areaCm2": 3000000,
+      "by": "scrap",
+      "from": 2,
+-     "into": 1,
+-     "sharedCm": 6000,
++     "into": 0,
++     "sharedCm": 4000,
+    },
+  ]
+
+ ❯ test/districts/ribbon.test.ts:431:38
+    429|     for (const [left, taker] of [[60, 0], [40, 1]] as const) {
+    430|       const r = beside(left);
+    431|       expect(r.merges, String(left)).toEqual([{ from: 2, into: taker, …
+       |                                      ^
+    432|       expect([r.scraps, r.belowFloor]).toEqual([[], []]);
+    433|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+   Start at  05:18:26
+   Duration  9.89s (tests 48%, transform 45%, import 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.33s · 45% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

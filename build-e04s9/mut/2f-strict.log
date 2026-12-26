@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s9/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 682403044 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=682403044 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (34 tests | 1 failed) 4774ms
+   ❯ the most a district outside the last wall takes in: the band’s top and floor together (4)
+     × a chain of small ones stops there: each merge is asked anew, with the one that comes counted 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > the most a district outside the last wall takes in: the band’s top and floor together > a chain of small ones stops there: each merge is asked anew, with the one that comes counted
+AssertionError: expected [] to deeply equal [ [ 2, 3 ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     2,
+-     3,
+-   ],
+- ]
++ []
+
+ ❯ test/districts/ribbon.test.ts:377:33
+    375|     expect(r.grown[3].areaCm2).toBe(13.4 * HA);
+    376|     // a union of exactly 14 ha passes, one a metre wider does not
+    377|     expect(into([490, 910], 2)).toEqual([[2, 3]]);
+       |                                 ^
+    378|     expect(into([490, 911], 2)).toEqual([]);
+    379|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+   Start at  05:15:57
+   Duration  10.20s (tests 48%, transform 46%, import 6%)
+
+  Transform  |layout| transforming modules took 4.57s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,280 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s10/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -74891908 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-74891908 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (44 tests | 10 failed) 4417ms
+   ❯ the most a district takes in, inside the last wall and outside: the band’s top and floor together (4)
+     × a chain of small ones stops there: each merge is asked anew, with the one that comes counted 24ms
+     × the first neighbour that holds it takes it, although another shares as long an edge or longer 5ms
+     × inside the wall too: the third of a chain stays, a union of exactly 14 ha passes 7ms
+     × a scrap whose neighbour is too large goes on to a strip; with none it stands, told of no area under which it goes past 11ms
+   ❯ a district under 1 000 m² that nothing within the bound takes goes past it (9)
+     × to the one neighbour it has, although that is above the bound alone; 1 000 m² itself stays 12ms
+     × to the least excess of two, ties to the lower order 3ms
+     × not while a neighbour within the bound takes it, by its own rule 4ms
+     × although the floor’s merge has stopped by the count; a larger one waits 7ms
+     × ties to the longest shared edge, whatever the order 5ms
+     × a union without a hole before the least; with none such the least, although it makes one 5ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > the most a district takes in, inside the last wall and outside: the band’s top and floor together > a chain of small ones stops there: each merge is asked anew, with the one that comes counted
+AssertionError: expected [ [ [ 2, 3 ], [ 4, 3 ] ], [] ] to deeply equal [ [ [ 2, 3 ] ], [ 4 ] ]
+
+- Expected
++ Received
+
+@@ -2,10 +2,12 @@
+    [
+      [
+        2,
+        3,
+      ],
+-   ],
+      [
+        4,
++       3,
++     ],
+    ],
++   [],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:374:38
+    372|     // 8.9 ha takes 4.5 and holds 13.4; 4.6 more would be 18, and stan…
+    373|     const { r } = row([600, 610, 450, 890, 460], 3, 5);
+    374|     expect([pairs(r), r.belowFloor]).toEqual([[[2, 3]], [4]]);
+       |                                      ^
+    375|     expect(r.grown[3].areaCm2).toBe(13.4 * HA);
+    376|     // a union of exactly 14 ha passes, one a metre wider does not
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > the most a district takes in, inside the last wall and outside: the band’s top and floor together > the first neighbour that holds it takes it, although another shares as long an edge or longer
+AssertionError: expected [ [ 3, 2 ] ] to deeply equal [ [ 3, 4 ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      3,
+-     4,
++     2,
+    ],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:382:39
+    380|
+    381|   it('the first neighbour that holds it takes it, although another sha…
+    382|     expect(into([1000, 450, 600], 3)).toEqual([[3, 4]]);
+       |                                       ^
+    383|     // across passing edges too, on both sides of the wall: 450 m to t…
+    384|     const a = rectArena([0, 450, 1050], [0, 100, 323], () => 'secondar…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > the most a district takes in, inside the last wall and outside: the band’s top and floor together > inside the wall too: the third of a chain stays, a union of exactly 14 ha passes
+AssertionError: 0: expected [ [ [ +0, 1 ], [ 2, 1 ] ], [] ] to deeply equal [ [ [ +0, 1 ] ], [ 2 ] ]
+
+- Expected
++ Received
+
+@@ -2,10 +2,12 @@
+    [
+      [
+        0,
+        1,
+      ],
+-   ],
+      [
+        2,
++       1,
++     ],
+    ],
++   [],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:396:53
+    394|     for (const out of [0, 3]) {
+    395|       const { r } = row([480, 850, 490], out, 1);
+    396|       expect([pairs(r), r.belowFloor], String(out)).toEqual([[[0, 1]],…
+       |                                                     ^
+    397|     }
+    398|     expect(pairs(row([450, 890, 460], 0, 1).r)).toEqual([[0, 1]]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > the most a district takes in, inside the last wall and outside: the band’s top and floor together > a scrap whose neighbour is too large goes on to a strip; with none it stands, told of no area under which it goes past
+AssertionError: true: expected [ [ [ 1, +0 ] ], +0, [] ] to deeply equal [ [], 1, [] ]
+
+- Expected
++ Received
+
+  [
+-   [],
++   [
++     [
+        1,
++       0,
++     ],
++   ],
++   0,
+    [],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:411:72
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a district under 1 000 m² that nothing within the bound takes goes past it > to the one neighbour it has, although that is above the bound alone; 1 000 m² itself stays
+AssertionError: expected [ [ +0, 1, 9000000, 'street' ] ] to deeply equal [ [ +0, 1, 9000000, 'scrap' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      0,
+      1,
+      9000000,
+-     "scrap",
++     "street",
+    ],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:431:68
+    429|   it('to the one neighbour it has, although that is above the bound al…
+    430|     const { r } = row([9, 1450], 0, 1);
+    431|     expect(r.merges.map((m) => [m.from, m.into, m.areaCm2, m.by])).toE…
+       |                                                                    ^
+    432|     expect([r.grown[1].areaCm2, r.belowFloor]).toEqual([14.59 * HA, []…
+    433|     expect(pairs(row([10, 1450], 0, 1).r)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a district under 1 000 m² that nothing within the bound takes goes past it > to the least excess of two, ties to the lower order
+AssertionError: expected [ [ 1, +0 ] ] to deeply equal [ [ 1, 2 ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      1,
+-     2,
++     0,
+    ],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:440:49
+    438|
+    439|   it('to the least excess of two, ties to the lower order', () => {
+    440|     expect(pairs(row([1450, 9, 1420], 0, 1).r)).toEqual([[1, 2]]);
+       |                                                 ^
+    441|     expect(pairs(row([1420, 9, 1450], 0, 1).r)).toEqual([[1, 0]]);
+    442|     expect(pairs(row([1450, 9, 1450], 0, 1).r)).toEqual([[1, 0]]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a district under 1 000 m² that nothing within the bound takes goes past it > not while a neighbour within the bound takes it, by its own rule
+AssertionError: expected [ [ 1, +0 ] ] to deeply equal [ [ 1, 2 ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      1,
+-     2,
++     0,
+    ],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:446:49
+    444|
+    445|   it('not while a neighbour within the bound takes it, by its own rule…
+    446|     expect(pairs(row([1450, 9, 1380], 0, 1).r)).toEqual([[1, 2]]);
+       |                                                 ^
+    447|     // two within it: the first of two equal edges, not the smaller of…
+    448|     const { r } = row([1380, 9, 1000], 0, 1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a district under 1 000 m² that nothing within the bound takes goes past it > although the floor’s merge has stopped by the count; a larger one waits
+AssertionError: expected [ [ 1, +0, 'street' ] ] to deeply equal [ [ 1, +0, 'scrap' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      1,
+      0,
+-     "scrap",
++     "street",
+    ],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:460:84
+    458|     // N_d 5 and three stand: nothing goes but what is so small, withi…
+    459|     expect(row([600, 9, 1450], 0, 5).r.merges.map((m) => [m.from, m.in…
+    460|     expect(row([1450, 9, 1450], 0, 5).r.merges.map((m) => [m.from, m.i…
+       |                                                                                    ^
+    461|     expect(pairs(row([600, 10, 1450], 0, 5).r)).toEqual([]);
+    462|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a district under 1 000 m² that nothing within the bound takes goes past it > ties to the longest shared edge, whatever the order
+AssertionError: expected [ [ 2, +0, 6000, 'street' ] ] to deeply equal [ [ 2, +0, 6000, 'scrap' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      2,
+      0,
+      6000,
+-     "scrap",
++     "street",
+    ],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:485:71
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a district under 1 000 m² that nothing within the bound takes goes past it > a union without a hole before the least; with none such the least, although it makes one
+AssertionError: true: expected [ [ 1, 2, 1500, 'street' ] ] to deeply equal [ [ 1, 2, 1500, 'scrap' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      1,
+      2,
+      1500,
+-     "scrap",
++     "street",
+    ],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:497:86
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 34 passed (44)
+   Start at  07:38:37
+   Duration  8.91s (tests 51%, transform 41%, import 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.61s · 41% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

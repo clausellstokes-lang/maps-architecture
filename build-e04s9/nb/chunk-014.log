@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/plan/ladder.test.ts (14 tests) 5222ms
+   ✓ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2345ms
+     ✓ Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 551ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 517ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 458ms
+     ✓ one junction added in one half, or one cut refused there, leaves every draw and every id of the other half as it was; on the running count it moves them 301ms
+   ✓ a face whose road edge stands in several parts (Q220) (5)
+     ✓ every face is written down as it ended: its block, a spine's two halves theirs, or no land of its own; once unless a further part was cut (round S12, line 2) 326ms
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1397ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1134ms
+ ✓ |layout| test/infill/plan/groups.test.ts (10 tests) 9636ms
+   ✓ districts in groups (line 2) (6)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 568ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 478ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2492ms
+     ✓ a district planned again after a refusal keeps them too (round S12, line 2) 3006ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 3018ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 224ms
+ ❯ |layout| test/infill/plan/judge.test.ts (6 tests | 1 failed) 149ms
+   ✓ a landing on a lane the face walks twice (Q290) (4)
+     ✓ down at 25 m: 60 and 25 m wide 5ms
+     ✓ down at 10 m: a child 10 m wide, refused 1ms
+     ✓ up at 25 m: today's first walk is the right one 1ms
+     ✓ each width is the short side of the part the cut makes of the face 90ms
+   ❯ each judgement is its original to the bit (2)
+     × the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 50ms
+     ✓ a flat ring has no short side, a ring without area no circle 0ms
+ ✓ |layout| test/infill/plan/write.test.ts (9 tests) 5963ms
+   ✓ S8's output made of the plan is the arena ladder's (line 1) (6)
+     ✓ two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2337ms
+     ✓ two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1749ms
+     ✓ the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1032ms
+   ✓ the layout's own two tests beside the kernel's proof (line 2) (3)
+     ✓ the lane a refusal belongs to: by the row set of the edge named; for a piece of a standing edge, and for the commit's row, the lane that ends on a point named 454ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/judge.test.ts > each judgement is its original to the bit > the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test
+AssertionError: split: expected 1 to be greater than 10
+ ❯ test/infill/plan/judge.test.ts:107:60
+    105|       }),
+    106|     );
+    107|     for (const [k, n] of Object.entries(met)) expect(n, k).toBeGreater…
+       |                                                            ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 59 passed (60)
+   Start at  07:08:10
+   Duration  31.77s (tests 73%, transform 15%, import 11%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-e04s9/nb/chunk-014.json

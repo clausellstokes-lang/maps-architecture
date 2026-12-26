@@ -1,0 +1,184 @@
+relief3000 6 rings=drawn
+relief3000 20 rings=drawn
+relief3000 25 rings=drawn
+relief3000 6 rings=drawn coarse=1
+relief60 36 rings=drawn
+flat 1 area=300
+flat 12 area=240
+flat 13
+flat 13 area=400
+flat 13 rings=drawn
+flat 14 area=400
+flat 16
+flat 16 area=300
+flat 16 rings=drawn
+flat 17
+flat 17 rings=drawn
+flat 19
+flat 19 area=300
+flat 19 rings=drawn
+flat 2 area=240
+flat 2 area=300
+flat 2 area=400
+flat 202
+flat 23
+flat 23 rings=drawn
+flat 24
+flat 24 rings=drawn
+flat 26
+flat 26 rings=drawn
+flat 3 area=400
+flat 30
+flat 30 rings=drawn
+flat 4 area=300
+flat 4 area=400
+flat 44 rings=drawn
+flat 47 rings=drawn
+flat 48 rings=drawn
+flat 52 rings=drawn
+flat 6 area=240
+flat 61 rings=drawn
+flat 65 rings=drawn
+flat 67 rings=drawn
+flat 72 rings=drawn
+relief3000 10 rings=drawn
+relief3000 10 rings=drawn coarse=1
+relief3000 11
+relief3000 11 rings=drawn
+relief3000 12 rings=drawn
+relief3000 13 rings=drawn
+relief3000 14 rings=drawn
+relief3000 14 rings=drawn coarse=1
+relief3000 16 rings=drawn
+relief3000 17 rings=drawn
+relief3000 18 rings=drawn
+relief3000 2 rings=drawn
+relief3000 2 rings=drawn coarse=1
+relief3000 21 rings=drawn
+relief3000 22 rings=drawn
+relief3000 23 rings=drawn
+relief3000 26 rings=drawn
+relief3000 27 rings=drawn
+relief3000 28 rings=drawn
+relief3000 29 rings=drawn
+relief3000 3 rings=drawn
+relief3000 3 rings=drawn coarse=1
+relief3000 30 rings=drawn
+relief3000 4
+relief3000 4 rings=drawn
+relief3000 4 rings=drawn coarse=1
+relief3000 49 rings=drawn coarse=1
+relief3000 5 rings=drawn
+relief3000 5 rings=drawn coarse=1
+relief3000 7
+relief3000 79 rings=drawn coarse=1
+relief3000 8 rings=drawn
+relief3000 8 rings=drawn coarse=1
+relief3000 9
+relief60 1 rings=drawn coarse=1
+relief60 1 test=1
+relief60 12 rings=drawn
+relief60 14 test=1
+relief60 16 rings=drawn
+relief60 16 rings=drawn coarse=1
+relief60 17 test=1
+relief60 21 test=1
+relief60 24 rings=drawn
+relief60 24 rings=drawn coarse=1
+relief60 25 rings=drawn coarse=1
+relief60 25 test=1
+relief60 26 rings=drawn
+relief60 26 rings=drawn coarse=1
+relief60 26 test=1
+relief60 28 test=1
+relief60 30 rings=drawn
+relief60 30 rings=drawn coarse=1
+relief60 31 rings=drawn coarse=1
+relief60 32 test=1
+relief60 33 test=1
+relief60 34 test=1
+relief60 37 rings=drawn
+relief60 37 rings=drawn coarse=1
+relief60 4 rings=drawn
+relief60 4 rings=drawn coarse=1
+relief60 44 rings=drawn
+relief60 46 rings=drawn
+relief60 52 rings=drawn
+relief60 56 rings=drawn
+relief60 57 rings=drawn
+relief60 58 rings=drawn
+relief60 6 rings=drawn coarse=1
+relief60 62 rings=drawn
+relief60 70 rings=drawn
+relief60 75 rings=drawn
+relief60 8 rings=drawn coarse=1
+relief60 88 rings=drawn coarse=1
+relief60 9 rings=drawn coarse=1
+river 10 area=240
+river 10 area=300
+river 15
+river 15 rings=drawn
+river 15 test=1
+river 2 area=300
+river 2 area=400
+river 21
+river 21 rings=drawn
+river 23
+river 23 rings=drawn
+river 3
+river 3 area=400
+river 3 rings=drawn
+river 30
+river 30 rings=drawn
+river 38 rings=drawn
+river 4
+river 4 area=240
+river 4 area=300
+river 4 area=400
+river 4 rings=drawn
+river 47 rings=drawn
+river 5 area=300
+river 56 rings=drawn
+river 57 rings=drawn
+river 58 rings=drawn
+river 62 rings=drawn
+river 67 rings=drawn
+river 7
+river 7 rings=drawn
+river 72 rings=drawn
+river 74 rings=drawn
+river 79 rings=drawn
+river 8
+river 8 area=240
+river 8 area=400
+river 8 rings=drawn
+river 64 rings=drawn
+relief60 14 rings=drawn
+flat 14 area=300
+river 16
+relief60 16 test=1
+flat 27 rings=drawn
+relief60 19 rings=drawn coarse=1
+relief60 35 rings=drawn coarse=1
+river 17 rings=drawn
+relief60 8 test=1
+relief60 49 rings=drawn
+flat 46 rings=drawn
+relief60 11 test=1
+flat 15 area=400
+river 28 test=1
+relief60 2 test=1
+flat 66 rings=drawn
+river 28
+flat 68 rings=drawn
+flat 51 rings=drawn
+relief60 17 rings=drawn
+river 10 area=400
+relief60 31 rings=drawn
+flat 45 rings=drawn
+relief3000 7 rings=drawn coarse=1
+flat 19 area=400
+river 35 rings=drawn
+relief60 71 rings=drawn
+relief60 10 rings=drawn coarse=1
+relief60 33 rings=drawn coarse=1

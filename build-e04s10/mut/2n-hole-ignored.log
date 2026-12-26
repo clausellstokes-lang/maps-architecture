@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s10/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -658811314 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-658811314 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (44 tests | 1 failed) 5056ms
+   ❯ a district under 1 000 m² that nothing within the bound takes goes past it (9)
+     × a union without a hole before the least; with none such the least, although it makes one 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a district under 1 000 m² that nothing within the bound takes goes past it > a union without a hole before the least; with none such the least, although it makes one
+AssertionError: true: expected [ [ 1, +0, 2000, 'scrap' ] ] to deeply equal [ [ 1, 2, 1500, 'scrap' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      1,
+-     2,
+-     1500,
++     0,
++     2000,
+      "scrap",
+    ],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:497:86
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 43 passed (44)
+   Start at  07:42:17
+   Duration  9.93s (tests 52%, transform 41%, import 7%)
+
+  Transform  |layout| transforming modules took 4.01s · 41% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

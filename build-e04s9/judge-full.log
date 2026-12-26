@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s9/plat
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  07:23:08
+   Duration  11.69s (tests 65%, transform 29%, import 5%)
+
+  Transform  |layout| transforming modules took 3.37s · 29% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

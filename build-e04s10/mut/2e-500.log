@@ -1,0 +1,148 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s10/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1790805343 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1790805343 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/districts/ribbon.test.ts (44 tests | 5 failed) 4662ms
+   ❯ a district under 1 000 m² that nothing within the bound takes goes past it (9)
+     × to the one neighbour it has, although that is above the bound alone; 1 000 m² itself stays 14ms
+     × outside the last wall alike, never across its line 4ms
+     × although the floor’s merge has stopped by the count; a larger one waits 4ms
+     × a feature’s own district stays; it takes one in like any other 5ms
+     × is no longer counted: the count step joins no two others for its sake 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a district under 1 000 m² that nothing within the bound takes goes past it > to the one neighbour it has, although that is above the bound alone; 1 000 m² itself stays
+AssertionError: expected [] to deeply equal [ [ +0, 1, 9000000, 'scrap' ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     0,
+-     1,
+-     9000000,
+-     "scrap",
+-   ],
+- ]
++ []
+
+ ❯ test/districts/ribbon.test.ts:431:68
+    429|   it('to the one neighbour it has, although that is above the bound al…
+    430|     const { r } = row([9, 1450], 0, 1);
+    431|     expect(r.merges.map((m) => [m.from, m.into, m.areaCm2, m.by])).toE…
+       |                                                                    ^
+    432|     expect([r.grown[1].areaCm2, r.belowFloor]).toEqual([14.59 * HA, []…
+    433|     expect(pairs(row([10, 1450], 0, 1).r)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a district under 1 000 m² that nothing within the bound takes goes past it > outside the last wall alike, never across its line
+AssertionError: expected [] to deeply equal [ [ 1, 2 ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     1,
+-     2,
+-   ],
+- ]
++ []
+
+ ❯ test/districts/ribbon.test.ts:453:48
+    451|
+    452|   it('outside the last wall alike, never across its line', () => {
+    453|     expect(pairs(row([600, 9, 1450], 2, 5).r)).toEqual([[1, 2]]);
+       |                                                ^
+    454|     for (const [w, out] of [[[1450, 9], 1], [[9, 1450], 1]] as const) …
+    455|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a district under 1 000 m² that nothing within the bound takes goes past it > although the floor’s merge has stopped by the count; a larger one waits
+AssertionError: expected [] to deeply equal [ [ 1, +0, 'street' ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     1,
+-     0,
+-     "street",
+-   ],
+- ]
++ []
+
+ ❯ test/districts/ribbon.test.ts:459:83
+    457|   it('although the floor’s merge has stopped by the count; a larger on…
+    458|     // N_d 5 and three stand: nothing goes but what is so small, withi…
+    459|     expect(row([600, 9, 1450], 0, 5).r.merges.map((m) => [m.from, m.in…
+       |                                                                                   ^
+    460|     expect(row([1450, 9, 1450], 0, 5).r.merges.map((m) => [m.from, m.i…
+    461|     expect(pairs(row([600, 10, 1450], 0, 5).r)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a district under 1 000 m² that nothing within the bound takes goes past it > a feature’s own district stays; it takes one in like any other
+AssertionError: market: expected [] to deeply equal [ [ +0, 1 ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     0,
+-     1,
+-   ],
+- ]
++ []
+
+ ❯ test/districts/ribbon.test.ts:467:74
+    465|     for (const kind of ['market', 'temple'] as const) {
+    466|       expect(pairs(row([9, 1450], 0, 1, {}, true, { 0: kind }).r), kin…
+    467|       expect(pairs(row([9, 1450], 0, 1, {}, true, { 1: kind }).r), kin…
+       |                                                                          ^
+    468|     }
+    469|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/districts/ribbon.test.ts > a district under 1 000 m² that nothing within the bound takes goes past it > is no longer counted: the count step joins no two others for its sake
+AssertionError: expected [ [ 2, 3 ] ] to deeply equal [ [ +0, 1 ] ]
+
+- Expected
++ Received
+
+  [
+    [
+-     0,
+-     1,
++     2,
++     3,
+    ],
+  ]
+
+ ❯ test/districts/ribbon.test.ts:473:53
+    471|   it('is no longer counted: the count step joins no two others for its…
+    472|     // three whole ones for N_d 2; with the 900 m² standing beside the…
+    473|     expect(pairs(row([9, 1450, 600, 610], 0, 2).r)).toEqual([[0, 1]]);
+       |                                                     ^
+    474|   });
+    475|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 39 passed (44)
+   Start at  07:39:37
+   Duration  9.23s (tests 52%, transform 41%, import 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.66s · 41% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
