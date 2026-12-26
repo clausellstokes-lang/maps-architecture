@@ -928,6 +928,16 @@
     "build/M0-c-04-fix-s20",
     "check/M0-c-04-close-s20"
    ]
+  },
+  {
+   "letter": "HF",
+   "session": "session_01FE9mEuQ8bu2WbWzjbu7Scs",
+   "branch": "wip/child-c04s14-check",
+   "created": "2026-12-26T01:25:22Z",
+   "round": "M0-c-04 S14's closing check (later walls that stop at a river), CHECKONLY, fable; base 74df7c3ae; NEXT 21; L-1560, C-0940",
+   "lanes": [
+    "check/M0-c-04-close-s14"
+   ]
   }
  ],
  "runs": [
