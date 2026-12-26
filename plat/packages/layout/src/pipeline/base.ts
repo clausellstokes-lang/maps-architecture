@@ -42,6 +42,7 @@ import { fieldsPass1, type FieldsPass1 } from '../fields/pass1.js';
 import { fieldsOwnTable } from '../fields/table.js';
 import type { ScalarField } from '../fields/types.js';
 import { flatFixture, type Rings } from '../fixtures/flat.js';
+import type { StageBoundary } from '../growth/boundary.js';
 import { s5dStage, type S5dRecord } from '../growth/capacity.js';
 import { growthStart, s5aStage, s5bStage, type GrowthState } from '../growth/mainRoads.js';
 import { s5cStage, type S5cRecord } from '../growth/proposals.js';
@@ -707,10 +708,10 @@ interface S6In {
 }
 
 /**
- * The stages' outlines k = 1 … K (a folded stage's is the stage before's), the last with land's and whether that one is a
- * ribbon outside a wall, and the wall lines.
+ * The stages' outlines k = 1 … K (a folded stage's is the stage before's), the last with land's, whether that one is a
+ * ribbon outside a wall and its loose clusters' rings, and the wall lines.
  */
-function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: LatticePoint[][]; boundary: LatticePoint[]; ribbon: boolean; walls: WallLine[] } | null {
+function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: LatticePoint[][]; boundary: LatticePoint[]; ribbon: boolean; loose: StageBoundary['loose']; walls: WallLine[] } | null {
   const outlines: LatticePoint[][] = [];
   for (const st of state.stages) {
     if (st.boundary !== null) outlines.push(st.boundary.set.outline.slice());
@@ -719,7 +720,7 @@ function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: Latti
   const last = state.stages[state.lastWithLand - 1]?.boundary ?? null;
   if (last === null) return null;
   const walls: WallLine[] = state.stages.filter((st) => st.wall !== null).map((st) => ({ enceinte: st.trace === null ? commit.enceinte.id : st.trace.enceinte.id, line: (st.wall as LatticePoint[]).slice() }));
-  return { outlines, boundary: last.set.outline.slice(), ribbon: last.ribbon === true, walls };
+  return { outlines, boundary: last.set.outline.slice(), ribbon: last.ribbon === true, loose: last.loose, walls };
 }
 
 /**
@@ -747,6 +748,7 @@ export function baseS6Input(input: S6In, kernel: Kernel, ctx: Pick<PipelineConte
     rung: input.slice.site.rung,
     boundary: o.boundary,
     ...(o.ribbon ? { ribbon: true } : {}),
+    ...(o.loose === undefined ? {} : { loose: o.loose }),
     frame: input.slice.site.frameRing,
     stageBoundaries: o.outlines,
     ways,

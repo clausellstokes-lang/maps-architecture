@@ -163,7 +163,7 @@ describe("every stage's op form matches §4.1's statement (M0.md §5 item 25)", 
     expect(s4.outputs).toEqual(expect.arrayContaining(s4Stage().outputs));
     const s5 = byName('S5');
     expect(s5.id).toBe(STAGES.S5);
-    expect([...s5.streamKeys].sort()).toEqual(['growth.branch', 'growth.curvature', 'growth.heading', 'growth.mainroad']);
+    expect([...s5.streamKeys].sort()).toEqual(['growth.branch', 'growth.curvature', 'growth.heading', 'growth.mainroad', 'growth.weight']);
     expect(s5.ladder.map((l) => l.failureClass)).toEqual(['F-ROUTE', 'F-WALL', 'F-NUM', 'F-WORK', 'F-BUDGET-STAGE']);
     const counters = s5.workLimits.map((l) => l.counter);
     expect(new Set(counters).size).toBe(counters.length);
