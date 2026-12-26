@@ -104,9 +104,7 @@ export function familyOf(name: string, bp: BaseBlueprint, even: boolean): void {
           const held = behind.filter((q) => ids.has(owner(q))).length;
           if (held / behind.length < 0.95) open.push(l.way);
         }
-        // Flat 9's third row, 65 m long: its ground touches the wall's line for a few metres beside the gate, so that S6 asks 20 m of
-        // width of it and not 10, and at 19.5 m the wall's strip takes it (M0-e-04's rule; told in the item's notes).
-        expect(open).toEqual(name === 'flat' && seed === 9 ? ['way:19'] : []);
+        expect(open).toEqual([]);
         // So is every cluster's ground, but for the 3.5 m that its ring reaches over a main road to a side with no plots.
         for (const r of loose) {
           const inner = state.slice.lattice.points.filter((p) => insideRing(r, p) && ringDist(p, r) > 500);
