@@ -1,0 +1,84 @@
+--- a/plat/packages/kernel/src/insert/snapRound.ts
++++ b/plat/packages/kernel/src/insert/snapRound.ts
+@@ -1298,14 +1298,27 @@
+     for (let i = 0; i < N; i++) if (ports[i] === g || (host && g.on >= 0 && ports[i].on === g.on)) lost[i] = 1;
+   };
+   const d2 = (g: Port, q: LatticePoint): number => (g.x - q.x) * (g.x - q.x) + (g.y - q.y) * (g.y - q.y);
++  /**
++   * §3.6 step 2 for an end not joined yet: the port of the standing vertex nearest its input point within `attractCm`
++   * (inclusive; ties y then x), one of level ≤ n before a finer one on a route (candidate (b)), whether given up or not;
++   * the end is looked for there and nowhere else. The other end's own vertex, joined already, is never it. Null: none, and
++   * the end keeps its rings.
++   */
++  const seatOf = (q: LatticePoint): Port | null => {
++    const near = ports.filter((g) => g.vertex >= 0 && g.vertex !== ends.a && g.vertex !== ends.b && d2(g, q) <= ATTRACT * ATTRACT);
++    const finer = (g: Port): number => (L[g.vertex] <= n ? 0 : 1);
++    return near.sort((u, w) => finer(u) - finer(w) || d2(u, q) - d2(w, q) || u.y - w.y || u.x - w.x)[0] ?? null;
++  };
++  const seatA = ends.a >= 0 ? null : seatOf(pa);
++  const seatB = ends.b >= 0 ? null : seatOf(pb);
+   const next = (): readonly Port[] | null => {
+-    const pairs = (ends.a >= 0 ? [-1] : PORT_RINGS).flatMap((ra) => (ends.b >= 0 ? [-1] : PORT_RINGS).map((rb) => [ra, rb] as const));
++    const pairs = (ends.a >= 0 ? [-1] : seatA !== null ? [0] : PORT_RINGS).flatMap((ra) => (ends.b >= 0 ? [-1] : seatB !== null ? [0] : PORT_RINGS).map((rb) => [ra, rb] as const));
+     rings = pairs.length;
+     ring = 0;
+     for (const [ra, rb] of pairs) {
+       ring += 1;
+-      const isStart = (g: Port): boolean => (ra < 0 ? g.vertex === ends.a : d2(g, pa) <= ra && (ends.b < 0 || g.vertex !== ends.b));
+-      const isEnd = (g: Port): boolean => (rb < 0 ? g.vertex === ends.b : d2(g, pb) <= rb && (ends.a < 0 || g.vertex !== ends.a));
++      const isStart = (g: Port): boolean => (ra < 0 ? g.vertex === ends.a : seatA !== null ? g === seatA : d2(g, pa) <= ra && (ends.b < 0 || g.vertex !== ends.b));
++      const isEnd = (g: Port): boolean => (rb < 0 ? g.vertex === ends.b : seatB !== null ? g === seatB : d2(g, pb) <= rb && (ends.a < 0 || g.vertex !== ends.a));
+       // A state is a port and which of its needs the port before it covers; each state is reached once.
+       const from = new Int32Array(4 * N).fill(-2);
+       const queue: number[] = [];
+--- /dev/null
++++ b/plat/packages/kernel/test/insert/step3-5/gateEnds.test.ts
+@@ -0,0 +1,48 @@
++// Round S22 LINE 5 (Q346): the gate route keeps §3.6 step 2 — an end asked within attractCm of a standing vertex ends on
++// it, or the route keeps nothing. The ground: docs/validation/gate-route-2026-12-25/rings2-5.json, each side a way of its
++// own at L1 inside an L0 frame, every chain a transaction of its own through the door (tx/, every hard batch row).
++import { describe, expect, it } from 'vitest';
++import { createPlat, type Plat, type VertexId } from '../../../src/arena/index.js';
++import { attachIndex } from '../../../src/index/index.js';
++import { insertChain, type ChainInsert } from '../../../src/insert/insertChain.js';
++import { kernelExpect, suiteEnv } from '../../../src/invariants/index.js';
++import type { KernelResult } from '../../../src/num/index.js';
++import { tx as door } from '../../../src/tx/index.js';
++import type { Cm } from '../../../src/types/index.js';
++import { contentPrint, pt, TIMEOUT, vertexAtPoint } from './support.js';
++
++type P2 = readonly [number, number];
++const RINGS: readonly (readonly P2[])[] = [[[-760, 2180], [-2329, 3311], [-831, 2062]], [[-800, 2220], [-2225, 3225], [-661, 2212]], [[-1316, 3953], [-2158, 3170], [-2330, 1800]]];
++const GROUND = { layer: 'ground', part: 0 } as const;
++
++function put(p: Plat, points: readonly P2[], entity: string, frame = false): KernelResult<ChainInsert> {
++  const stage = frame ? 1 : 5;
++  let placed: KernelResult<ChainInsert> | null = null;
++  const r = door(p, { key: GROUND, level: frame ? 0 : 1, ops: [], expect: kernelExpect(), onFail: 'reject', batch: { kind: 'stage', stage }, stage, rederivesFrom: stage, workLimit: 5_000_000 },
++    (o) => (placed = insertChain(o, points.map(([x, y]) => pt(x, y)), [{ role: frame ? 'border' : 'way', entity }], 'mandatory', { closed: frame })), suiteEnv());
++  return r.ok ? (placed as unknown as KernelResult<ChainInsert>) : r;
++}
++
++function standing(): Plat {
++  const p = createPlat(GROUND, { widthCm: 4_000_000 as Cm, heightCm: 4_000_000 as Cm, aspect: 1, marginShare: 0 });
++  attachIndex(p, { gridCellCm: 512 });
++  expect(put(p, [[-7330, -3200], [4339, -3200], [4339, 8953], [-7330, 8953]], 'site', true).ok).toBe(true);
++  RINGS.forEach((r, k) => r.forEach((a, i) => expect(put(p, [a, r[(i + 1) % r.length]], `way:${k}${i}`).ok).toBe(true)));
++  return p;
++}
++
++describe('LINE 5 (round S22): an end asked on a standing vertex ends on it, or the gate route keeps nothing', () => {
++  const A: P2 = [-2129, 3199];
++  const B: P2 = [-2177, 3151];
++  for (const [name, a, b] of [['as asked', A, B], ['reversed', B, A]] as const) {
++    it(`(i) ${name}: refused E_INVARIANT, nothing written`, () => {
++      const p = standing();
++      for (const q of [a, b]) expect(vertexAtPoint(p, q[0], q[1])).toBeGreaterThanOrEqual(0); // both ends stand
++      const before = contentPrint(p);
++      const r = put(p, [a, b], 'way:bridge');
++      const ends = r.ok ? r.value.placed.map((v: VertexId) => `(${p.vertices.x[v]}, ${p.vertices.y[v]})`).join(' to ') : `${r.code} ${r.detail}`;
++      expect(ends).toMatch(new RegExp(`^E_INVARIANT insert: no route from \\(${a.join(', ')}\\) to \\(${b.join(', ')}\\) keeps clearance`));
++      expect(contentPrint(p)).toBe(before);
++    }, TIMEOUT);
++  }
++});

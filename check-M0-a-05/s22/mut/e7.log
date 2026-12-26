@@ -1,0 +1,86 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s22/m1/plat
+
+stdout | test/insert/step3-5/gateEnds.test.ts > LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 > (iii) ring sets drawn round the triangles, every point moved up to 3, 10, 30 or 80 cm: every committed bridge ends on its two vertices
+LINE 5 (iii): 20 ring sets, 13 bridges, 4 committed, each on its two vertices
+
+ ❯ |kernel| test/insert/step3-5/gateEnds.test.ts (13 tests | 1 failed) 10108ms
+   ✓ LINE 5 (i): through the door of tx/, at L1 in an L0 frame, each side of the triangles a way of its own (2)
+     ✓ the chain between two standing vertices, as asked: refused E_INVARIANT, nothing written 872ms
+     ✓ the chain between two standing vertices, reversed: refused E_INVARIANT, nothing written 527ms
+   ✓ LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 (3)
+     ✓ (ii) an end asked 10 cm beside its standing vertex, where a free landing is reached sooner: on the vertex, or refused 3720ms
+     ✓ (iii) two ring sets whose bridges the rule at the start alone would leave beside their end vertices 812ms
+     ✓ (iii) ring sets drawn round the triangles, every point moved up to 3, 10, 30 or 80 cm: every committed bridge ends on its two vertices 3678ms
+   ✓ LINE 3 (round S22): a written gate path with an edge outside every L0 face is undone and searched past (1)
+     ✓ s22/outside-the-frame, handed a path to its end outside the frame first: written, refused, the next one lands on the frame and commits as without it 142ms
+   ✓ LINE 5 (iv): the two cases round S18 committed — the search gives no path from the vertex step 2 names (2)
+     ✓ integrated-751: asked at (57875, 80875), it belongs on (57875, 80875); neither reading of the pass finds one path 116ms
+     ✓ flat-8: asked at (-83683, 16569), it belongs on (-83676, 16571); neither reading of the pass finds one path 207ms
+   ❯ LINE 5: the rule on the search's own call (`portSearch`) (5)
+     ✓ the nearest vertex within 26 cm, inclusive; one farther off is no seat, the end keeps its input point 7ms
+     ✓ of two the nearer; at one distance the lower y, then the lower x 6ms
+     ✓ a vertex of level ≤ n before a nearer finer one on a route; a finer one alone is the seat 5ms
+     ✓ a seat given up after a refused path opens no ring again: the search has nothing left 1ms
+     × the vertex the other end is joined at is no seat: the next nearest is, else the end keeps its rings 9ms
+ ✓ |kernel| test/insert/step3-5/router.test.ts (127 tests) 11180ms
+   ✓ insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route (4)
+     ✓ the anchored route with the bound's reach (contacts within 2 · √2 · attractCm of the input segment): an L4 mandatory chain of 9 points commits within the bound 337ms
+     ✓ an optional chain whose every route of the first readings leaves the bound — refused E_BELOW_MIN_EDGE 'N-43' by S4 and S5 — commits within the bound on S6's split route (C-0221) 457ms
+   ✓ S15: the router's set (register/s15-routerset.json) — the five inputs the gate route commits, judged; the nine others refused with the base's exact detail, writing nothing (16)
+     ✓ integrated-243 (CITY integrated seed 243 (S6, 50 m)): class S, refused as on the base 400ms
+     ✓ site-relief-60-default-183 (site spike relief-60 seed 183, default (S6, 50 m)): class W, refused as on the base 394ms
+     ✓ site-relief-60-coarse-183 (site spike relief-60 seed 183, coarse (S6, 50 m)): class W, refused as on the base 386ms
+     ✓ site-relief-3000-default-77 (site spike relief-3000 seed 77, default and coarse (one input; S6, 50 m)): class D, refused as on the base 543ms
+     ✓ flat-3 (the flat CITY fixture's outline 3 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 678ms
+     ✓ flat-9 (the flat CITY fixture's outline 9 at 180 m (cityRun's settlementPerimeter)): class S, refused as on the base 362ms
+   ✓ N-44 (4): S5's residual register (register/s5-register.json) — one case per cause class, refused E_INVARIANT, writing nothing, or since round S18 committed by the gate route (5)
+     ✓ oob:step3-vertex-drift: mandatory seed -33166 case 3337 — insert: no route from (4000, 3587) to (1628, 1549) keeps cle… 487ms
+     ✓ oob:crossing-placed: random seed -33166 case 3615 — insert: no route from (3238, 2261) to (3153, 3396) keeps cle… 395ms
+ ✓ |kernel| test/insert/step3-5/gates.test.ts (24 tests) 4007ms
+   ✓ LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) (16)
+     ✓ ladder: two rungs: 5501/random/3980/way:x 385ms
+     ✓ ladder: a fan of three rungs: flat-11 417ms
+     ✓ the pass read again, gates first: -6203/mandatory/299/way:b0 391ms
+ ✓ |kernel| test/insert/step3-5/fifthPass.test.ts (11 tests) 3677ms
+   ✓ LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) (6)
+     ✓ the source 961ms
+     ✓ red under P5-INSIDE: a fifth attempt planted inside passes 625ms
+     ✓ red under P5-INSIDE behind an alias 458ms
+     ✓ red under P5-NOEXT: extended false 389ms
+     ✓ red under P5-ENDRULES: the end rule off 347ms
+     ✓ a comment naming a fifth attempt inside passes is not one 382ms
+   ✓ LINE 5 (round S18): the fifth pass reads the split route (P5-NOEXT) (1)
+     ✓ eight lines crossing near (1 950, 1 950), then a five-point chain: its last segment split at its midpoint, its end on (1 962, 2 071) 415ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 5: the rule on the search's own call (`portSearch`) > the vertex the other end is joined at is no seat: the next nearest is, else the end keeps its rings
+AssertionError: expected undefined to deeply equal [ 1990, 2018 ]
+
+- Expected:
+[
+  1990,
+  2018,
+]
+
++ Received:
+undefined
+
+ ❯ test/insert/step3-5/gateEnds.test.ts:285:81
+    283|     const a = vertexAtPoint(two, 1990, 1990);
+    284|     expect(a).toBeGreaterThanOrEqual(0);
+    285|     expect(ends(search(two, 0, [1990, 1990], [2000, 2000], { a }).next…
+       |                                                                                 ^
+    286|     const one = stubs(0, [1990, 1990]);
+    287|     const only = vertexAtPoint(one, 1990, 1990);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 174 passed (175)
+   Start at  03:55:46
+   Duration  32.37s (tests 91%, transform 5%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/mut/e7.json

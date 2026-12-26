@@ -1,0 +1,4 @@
+O-REKEY-KEEPS-ALL rc 1 KILLED ['FAIL  |kernel-tiny| test/ins
+O-REKEY-DROPS-ALL rc 1 KILLED ['FAIL  |kernel-tiny| test/ins
+O-REKEY-STANDING-DROPPED rc 1 KILLED ['FAIL  |kernel-tiny| t
+O-REKEY-OTHERS rc 1 KILLED ['FAIL  |kernel-tiny| test/insert

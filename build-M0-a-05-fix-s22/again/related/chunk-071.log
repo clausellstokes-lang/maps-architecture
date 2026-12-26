@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |site| test/terrain/range.test.ts (8 tests) 2329ms
+   ✓ the one door (the checker's source facts) (2)
+     ✓ no source of @plat/site writes an Int32Array's cells but range.ts (a type-checked scan) 2215ms
+ ✓ |site| test/terrain/strategy.test.ts (13 tests) 1992ms
+   ✓ baseTerrain.terrain(bp, ctx, k) (§4.12) (8)
+     ✓ two runs of one blueprint and seed are byte-identical; another seed gives another terrain 1181ms
+   ✓ S1 (1)'s heightfield mechanism (§4.2 S1 (1)) (5)
+     ✓ adds the fine octave inside the frame (the built extent at S1) only: the margin is the coarse grid's bilinear refinement 419ms
+ ✓ |site| test/terrain/relief-bar.test.ts (3 tests) 743ms
+   ✓ §13.1 / §16 M0 (e): the relief fixtures (the exit bar) (3)
+     ✓ the same bar at TOWN and METROPOLIS: the 3 000 m fixture stores unclamped, the 40 000 m one clamps and counts 335ms
+ ✓ |site| test/terrain/resources.test.ts (17 tests) 425ms
+ ✓ |site| test/terrain/raster.test.ts (10 tests) 300ms
+ ✓ |site| test/terrain/sampler.test.ts (7 tests) 165ms
+
+ Test Files  6 passed (6)
+      Tests  58 passed (58)
+   Start at  02:58:07
+   Duration  11.25s (tests 57%, import 21%, transform 20%, setup 2%)
+
+    Isolate  6 workers spawned · ~114ms startup each (spawn + environment, per file)
+             at least ~570ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-071.json

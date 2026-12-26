@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |layout| test/infill/planner/determinism.test.ts (12 tests) 237ms
+ ✓ |layout| test/infill/planner/ends.test.ts (22 tests) 194ms
+ ✓ |layout| test/infill/planner/faceset.test.ts (8 tests) 421ms
+ ✓ |layout| test/infill/planner/fillet.test.ts (9 tests) 581ms
+   ✓ T38-1: fillets on lane and street cuts only (2)
+     ✓ a way cut rounds some kept corners on the face set and keeps the rest sharp by the draw 306ms
+ ✓ |layout| test/infill/planner/frame.test.ts (7 tests) 28ms
+ ✓ |layout| test/infill/planner/holed.test.ts (8 tests) 159ms
+
+ Test Files  6 passed (6)
+      Tests  66 passed (66)
+   Start at  16:23:30
+   Duration  7.61s (transform 42%, import 30%, tests 24%, setup 3%)
+
+     Import  |layout| 241 modules were evaluated 1406 times · 2.04s total, 30% of tracked time
+             ~1.69s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-060.json

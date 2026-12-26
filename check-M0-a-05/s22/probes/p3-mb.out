@@ -1,0 +1,6 @@
+integrated-751: last chain [[57853,80850],[57875,80875]] level 0; asked (57875, 80875) is a point of it; the vertex at (57875, 80875): 41 (level 0), 0.0 cm from the asked point
+integrated-751: ok, placed [[57853,80850],[57875,80832]]; warnings [{"code":"W_PLACED","count":2,"at":{"x":57853,"y":80850}},{"code":"W_ATTRACTED","count":1,"at":{"x":57875,"y":80875}}]
+integrated-751: equal to the s15 register's refusal: false
+flat-8: last chain [[-83683,16569],[-83771,16062]] level 0; asked (-83683, 16569) is a point of it; the vertex at (-83676, 16571): 60 (level 0), 7.3 cm from the asked point
+flat-8: ok, placed [[-83702,16561],[-83755,16078]]; warnings [{"code":"W_PLACED","count":2,"at":{"x":-83702,"y":16561}},{"code":"W_ATTRACTED","count":2,"at":{"x":-83683,"y":16569}}]
+flat-8: equal to the s15 register's refusal: false

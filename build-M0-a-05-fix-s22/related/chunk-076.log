@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |testkit| test/constructive/deferred.test.ts (60 tests) 93ms
+ ✓ |testkit| test/constructive/halvings.test.ts (3 tests) 543ms
+   ✓ limit/cap-move-halvings: p beyond attractCm, every halving failing (N-2) (3)
+     ✓ is green on the kernel: a no-op after exactly 8 halvings, on seeds 0 … 39 474ms
+ ✓ |testkit| test/constructive/indexes.test.ts (13 tests) 1552ms
+   ✓ index/slot-reuse-stage reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 519ms
+   ✓ index/slot-reuse-districts reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 690ms
+ ✓ |testkit| test/constructive/numeric.test.ts (17 tests) 414ms
+ ✓ |testkit| test/constructive/profiles.test.ts (15 tests) 779ms
+   ✓ remove/split-rejoin-profile composed with the kernel (integration-g7 B-1) (2)
+     ✓ split then re-joined, the original profile bit for bit on 200 draws 523ms
+ ✓ |testkit| test/constructive/replay.test.ts (140 tests) 2150ms
+
+ Test Files  6 passed (6)
+      Tests  248 passed (248)
+   Start at  00:26:26
+   Duration  16.13s (tests 36%, transform 34%, import 28%, setup 1%)
+
+     Import  |testkit| 482 modules were evaluated 2834 times · 4.26s total, 28% of tracked time
+             ~3.53s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-076.json

@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1410ms
+ ✓ |layout| test/siting/geom.test.ts (4 tests) 355ms
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 9824ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 848ms
+   ✓ the lattice's edges by rows equal the reading of every side: hand-laid shores (7)
+     ✓ rings drawn through nodes, edge midpoints and free points, crossing themselves or not 315ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: an edge is held against under a twentieth of the sides of the rings its box meets 8390ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 4799ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ takes the lattice table's spacing (25 m) and jitter (5 m), and its draws from the route stream 323ms
+     ✓ covers the frame: every node inside it, about one per s² · √3 ÷ 2 of its area; the rim on its edge 396ms
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 2402ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 1299ms
+ ✓ |layout| test/siting/levelset.test.ts (18 tests) 2218ms
+   ✓ the stage-1 level set (C-0017) (18)
+     ✓ seed 1: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 731ms
+     ✓ seed 7: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 487ms
+     ✓ seed 20251005: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 490ms
+ ✓ |layout| test/siting/picks.test.ts (11 tests) 713ms
+   ✓ nested picks (§4.2 S3 (4)) (7)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 338ms
+
+ Test Files  6 passed (6)
+      Tests  83 passed (83)
+   Start at  02:56:57
+   Duration  26.86s (tests 74%, import 13%, transform 12%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-065.json

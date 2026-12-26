@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |bench| test/tiers/manifest.test.ts (11 tests) 416ms
+   ✓ the PR tier's jobs at M0 (§13.8's PR contents; §16 M0 (f)) (6)
+     ✓ every status derived on this tree is built, not-built naming an item of this spec (or M1), or after-M-1 naming its file 356ms
+ ✓ |bench| test/tiers/status.test.ts (18 tests) 84ms
+bundle.test: built the production bundle in 947 ms (17509320 bytes); its --list ran in 494 ms
+ ✓ |bench| test/timing-phase/bundle.test.ts (13 tests) 1653ms
+   ✓ (a) the production bundle: built by the recipe, its --list answers production (RL10 (a); Q8: no bar runs) (1)
+     ✓ builds with no error, no __name and the flag defined; 'node <bundle> --list' from outside plat/ exits 0 with the thirteen ids and its build line 'production' 1577ms
+ ✓ |bench| test/timing-phase/groups.test.ts (15 tests) 77ms
+ ✓ |bench| test/timing-phase/preflight.test.ts (48 tests) 3644ms
+   ✓ the harness probe's child (the units' own loader) (1)
+     ✓ says whether an index exports `run`, whatever it prints as it loads, and gives the load error of one that fails 3209ms
+ ✓ |bench| test/timing-phase/receipts.test.ts (17 tests) 333ms
+
+ Test Files  6 passed (6)
+      Tests  122 passed (122)
+   Start at  23:34:42
+   Duration  17.43s (tests 38%, transform 36%, import 25%, setup 1%)
+
+     Import  |bench| 558 modules were evaluated 2652 times · 4.12s total, 25% of tracked time
+             ~3.26s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-012.json

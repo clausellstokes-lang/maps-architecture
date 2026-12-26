@@ -1,0 +1,9 @@
+0
+0
+builds: base 8000 tree 8000
+kept batches: base ok 3777 refused 223 of them with the text 223 | tree ok 4000 refused 0 with the text 0
+tree refusals by text: []
+kept batches equal line for line (result, each chain, hash of arena+index+state): 3777 | base refused with the text -> tree ok, same chains: 223 | ANY OTHER DIFFERENCE: 0
+kept and committed with problems (allProblems + checkIndexState): base 0 tree 0 | refused but the arena moved: base 0 tree 0
+given up: as before, base 4000 of 4000 | tree 4000 of 4000 | chains equal base/tree in the given-up builds: 4000
+chains in the tree's kept batches by outcome: {'E_BELOW_MIN_EDGE': 331, 'ok': 9019, 'E_LEVEL': 4992, 'E_KEPT': 1342, 'E_BELOW_MIN_ANGLE': 398, 'E_DEGENERATE': 23} | batches with a refused chain and a commit: 2876 | packed: 2005

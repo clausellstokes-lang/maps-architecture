@@ -1,0 +1,24 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |layout| test/scaffold/smoke.test.ts (3 tests) 15ms
+ ✓ |layout| test/siting/clear.test.ts (20 tests) 20215ms
+   ✓ the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496) (5)
+     ✓ Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza 5238ms
+     ✓ every slice of the item's small sites keeps its plaza inside and clear: no boundary point, no gate, inside the reservation 994ms
+   ✓ the clearing on the registered family's slices (C-0496's declared +1 node; round S5's pins of the s4 check's F1 / F2) (3)
+     ✓ the bridge × frame family's index 39 (runBase(SMALL_RIVER, 1220771869)): T's selection at t₁ plus exactly one node, the plaza kept clear 6238ms
+     ✓ the bridge × frame family's index 72 (runBase(SMALL_RIVER, 2973157694)): T's selection at t₁ plus exactly one node, the plaza kept clear 7043ms
+ ✓ |layout| test/pipeline/core/registry.test.ts (12 tests) 25ms
+ ✓ |layout| test/pipeline/core/rows-base.test.ts (2 tests) 17562ms
+   ✓ the base table declares no row without an evaluator (Q32 walker) (2)
+     ✓ on the flat fixture every declared stage-end row of every base stage is reported at its end, and the guard refuses nothing 17542ms
+ ✓ |layout| test/pipeline/core/rows.test.ts (13 tests) 160ms
+ ✓ |layout| test/pipeline/core/runner.test.ts (52 tests) 735ms
+
+ Test Files  6 passed (6)
+      Tests  102 passed (102)
+   Start at  16:24:06
+   Duration  47.54s (tests 83%, transform 9%, import 7%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-063.json

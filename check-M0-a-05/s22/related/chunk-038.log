@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/constructive/cases.test.ts (327 tests) 4928ms
+   ✓ every M0 case's generator, 1000 draws (139)
+     ✓ limit/cap-rebuild-threshold yields lattice input snap accepts, its witness holding 402ms
+ ✓ |testkit| test/constructive/coverage.test.ts (9 tests) 32ms
+ ✓ |testkit| test/constructive/deferred.test.ts (60 tests) 82ms
+ ✓ |testkit| test/constructive/halvings.test.ts (3 tests) 469ms
+   ✓ limit/cap-move-halvings: p beyond attractCm, every halving failing (N-2) (3)
+     ✓ is green on the kernel: a no-op after exactly 8 halvings, on seeds 0 … 39 429ms
+ ✓ |testkit| test/constructive/indexes.test.ts (13 tests) 1416ms
+   ✓ index/slot-reuse-stage reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 431ms
+   ✓ index/slot-reuse-districts reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 687ms
+ ✓ |testkit| test/constructive/numeric.test.ts (17 tests) 398ms
+ ✓ |testkit| test/constructive/profiles.test.ts (15 tests) 777ms
+   ✓ remove/split-rejoin-profile composed with the kernel (integration-g7 B-1) (2)
+     ✓ split then re-joined, the original profile bit for bit on 200 draws 550ms
+ ✓ |testkit| test/constructive/replay.test.ts (140 tests) 1977ms
+ ✓ |testkit| test/crosshost/answers.test.ts (3 tests) 1757ms
+   ✓ the runner checks the thread a Node leg's answer names (3)
+     ✓ a leg that never answers is killed at the time limit and failed with "no answer within <ms> ms" 1510ms
+ ✓ |testkit| test/crosshost/blocked.test.ts (5 tests) 1061ms
+   ✓ a browser absent from the cache is blocked by the no-download rule, never faked (5)
+     ✓ plans each browser leg blocked, naming the absent executable inside the empty cache 364ms
+     ✓ a run with the empty cache: the browser runs blocked with no cells, the Node legs ran, the folder still empty, verdict incomplete 691ms
+ ✓ |testkit| test/crosshost/browser-stub.test.ts (4 tests) 694ms
+   ✓ the browser leg's time limit bounds the page's answer (row 5) (3)
+     ✓ an answer that never comes fails the run at timeoutMs, workers off and on, and the page is closed 615ms
+ ✓ |testkit| test/crosshost/carried.test.ts (2 tests) 1641ms
+   ✓ carried cross-architecture clauses (2)
+     ✓ M0-d-02's lanes: the same lane counts and H128s on every Node leg, workers off and on, equal to the arm64-written vectors 670ms
+     ✓ M0-a-10's regularFit doubles and M0-a-12's circumcentres: bit-identical on every leg that runs here, the others blocked with their reason 969ms
+
+ Test Files  12 passed (12)
+      Tests  598 passed (598)
+   Start at  07:32:06
+   Duration  30.32s (tests 53%, import 27%, transform 18%, setup 1%)
+
+     Import  |testkit| 490 modules were evaluated 5666 times · 7.87s total, 27% of tracked time
+             ~7.19s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/related/chunk-038.json

@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/clearGround.test.ts (22 tests | 1 failed) 66756ms
+   ❯ LINES 1 and 2 (round S22): fewer readings, the same insertion (18)
+     × register/s6-lifecycle.json, 14 cases: the two ways leave the same 2903ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 33 passed (34)
+   Start at  21:27:18
+   Duration  69.97s (tests 96%, transform 3%, import 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s6-lifecycle.json, 14 cases: the two ways leave the same
+AssertionError: chain 1, the kernel against the old way: line 2: work 3321 [["insert.points",303],["insert.attractQueries",2813],["insert.placementCandidates",40],["tx.facesWalked",165]] | now: work 3300 [["insert.points",303],["insert.attractQueries",2791],["insert.placementCandidates",40],["tx.facesWalked",166]]
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:272:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

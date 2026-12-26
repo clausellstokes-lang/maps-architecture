@@ -1,0 +1,82 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/insert/step3-5/rewalk.test.ts (12 tests) 124ms
+ ✓ |kernel| test/insert/step3-5/router.test.ts (127 tests) 10959ms
+   ✓ insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route (4)
+     ✓ the anchored route with the bound's reach (contacts within 2 · √2 · attractCm of the input segment): an L4 mandatory chain of 9 points commits within the bound 315ms
+     ✓ an optional chain whose every route of the first readings leaves the bound — refused E_BELOW_MIN_EDGE 'N-43' by S4 and S5 — commits within the bound on S6's split route (C-0221) 371ms
+   ✓ S15: the router's set (register/s15-routerset.json) — the seven inputs round S18's gate route commits, judged; the seven others refused with the base's exact detail, writing nothing (16)
+     ✓ integrated-243 (CITY integrated seed 243 (S6, 50 m)): class S, refused as on the base 360ms
+     ✓ site-relief-60-default-183 (site spike relief-60 seed 183, default (S6, 50 m)): class W, refused as on the base 393ms
+     ✓ site-relief-60-coarse-183 (site spike relief-60 seed 183, coarse (S6, 50 m)): class W, refused as on the base 414ms
+     ✓ site-relief-3000-default-77 (site spike relief-3000 seed 77, default and coarse (one input; S6, 50 m)): class D, refused as on the base 572ms
+     ✓ flat-3 (the flat CITY fixture's outline 3 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 482ms
+     ✓ flat-9 (the flat CITY fixture's outline 9 at 180 m (cityRun's settlementPerimeter)): class S, refused as on the base 335ms
+   ✓ N-44 (4): S5's residual register (register/s5-register.json) — one case per cause class, refused E_INVARIANT, writing nothing, or since round S18 committed by the gate route (5)
+     ✓ oob:step3-vertex-drift: mandatory seed -33166 case 3337 — insert: no route from (4000, 3587) to (1628, 1549) keeps cle… 488ms
+     ✓ oob:crossing-placed: random seed -33166 case 3615 — insert: no route from (3238, 2261) to (3153, 3396) keeps cle… 403ms
+ ✓ |kernel| test/insert/step3-5/shapeOracle.test.ts (10 tests) 128ms
+ ✓ |kernel| test/insert/step3-5/sliver.test.ts (6 tests) 562ms
+   ✓ a first L2 edge inside an L1 face thinner than the hot pixel: its records hang from that face (Q53) (3)
+     ✓ Q53: corridorUnion over the three-chord sliver commits healthy — L2 f4 and f5 under L1 f4 (district:1, its stage), no phantom L1 record, no duplicate L2 record 524ms
+stdout | test/insert/step3-5/snapRound.test.ts > §13.1: snap rounding idempotent and terminating within 3 passes > every segment's routing ends within 3 passes (W_SNAP_PASSES never reported), over 1 500 random multi-chain arenas
+snap rounding: the most passes any segment took 2; 4694 crossings resolved
+
+stdout | test/insert/step3-5/snapRound.test.ts > the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry wins), reproduced in order > ≈ 6.4 % of cut endpoints attracted, displaced p50 ≈ 13 cm and at most attractCm; every resulting edge ≥ 25.5 cm
+Chaikin×2 spines: median segment 8.06 m over 2596; 2930 cut endpoints, 6.55 % attracted, displaced p50 13.3 cm, at most 25.6 cm; shortest resulting edge 26.02 cm (§3.6: 7.9 m, 6.38 %, 12.9 cm, 26 cm, 25.6 cm)
+
+ ✓ |kernel| test/insert/step3-5/snapRound.test.ts (25 tests) 10131ms
+   ✓ §13.1: snap rounding idempotent and terminating within 3 passes (2)
+     ✓ re-inserting a chain's rounded output (each run of its edges) into the arena it made changes nothing (content, slots and index alike), over 400 random arenas 1296ms
+     ✓ every segment's routing ends within 3 passes (W_SNAP_PASSES never reported), over 1 500 random multi-chain arenas 5814ms
+   ✓ the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry wins), reproduced in order (1)
+     ✓ ≈ 6.4 % of cut endpoints attracted, displaced p50 ≈ 13 cm and at most attractCm; every resulting edge ≥ 25.5 cm 2933ms
+ ✓ |kernel| test/insert/step3-5/stretch.test.ts (60 tests) 1043ms
+   ✓ LINE 5 (round S18): in the fifth pass an anchor of the bound's reach changes no step-3 contact (r8 read once) (1)
+     ✓ 2 000 segments over 40 random arenas: the same obstacle with and without the anchor; the anchor alone moves some outside the fifth pass 694ms
+ ✓ |kernel-tiny| test/insert/step3-5/rewalk.test.ts (12 tests) 169ms
+ ✓ |kernel-tiny| test/insert/step3-5/router.test.ts (127 tests) 12254ms
+   ✓ C-0209: E_WORK_LIMIT ends the op, the re-landing's candidate routes included (mutant KN) (1)
+     ✓ the shrunk walk under each work limit inside its re-landing: E_WORK_LIMIT, the work stopping within 2 units of the limit 304ms
+   ✓ insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route (4)
+     ✓ the anchored route with the bound's reach (contacts within 2 · √2 · attractCm of the input segment): an L4 mandatory chain of 9 points commits within the bound 356ms
+     ✓ an optional chain whose every route of the first readings leaves the bound — refused E_BELOW_MIN_EDGE 'N-43' by S4 and S5 — commits within the bound on S6's split route (C-0221) 467ms
+   ✓ LINE 2 E (round S16): a two-point chain's ends jointly — the start landed again on a later landing (E-JOINT) (2)
+     ✓ M0-a-08 trio (buffer arb-stroke, seed 8611), class E: the last segment reversed commits within the bound, the arena valid 363ms
+   ✓ S15: the router's set (register/s15-routerset.json) — the seven inputs round S18's gate route commits, judged; the seven others refused with the base's exact detail, writing nothing (16)
+     ✓ integrated-243 (CITY integrated seed 243 (S6, 50 m)): class S, refused as on the base 350ms
+     ✓ site-relief-60-default-183 (site spike relief-60 seed 183, default (S6, 50 m)): class W, refused as on the base 402ms
+     ✓ site-relief-60-coarse-183 (site spike relief-60 seed 183, coarse (S6, 50 m)): class W, refused as on the base 391ms
+     ✓ site-relief-3000-default-77 (site spike relief-3000 seed 77, default and coarse (one input; S6, 50 m)): class D, refused as on the base 663ms
+     ✓ flat-3 (the flat CITY fixture's outline 3 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 500ms
+     ✓ flat-9 (the flat CITY fixture's outline 9 at 180 m (cityRun's settlementPerimeter)): class S, refused as on the base 359ms
+   ✓ N-44 (4): S5's residual register (register/s5-register.json) — one case per cause class, refused E_INVARIANT, writing nothing, or since round S18 committed by the gate route (5)
+     ✓ oob:step3-vertex-drift: mandatory seed -33166 case 3337 — insert: no route from (4000, 3587) to (1628, 1549) keeps cle… 537ms
+     ✓ oob:crossing-placed: random seed -33166 case 3615 — insert: no route from (3238, 2261) to (3153, 3396) keeps cle… 657ms
+ ✓ |kernel-tiny| test/insert/step3-5/shapeOracle.test.ts (10 tests) 181ms
+ ✓ |kernel-tiny| test/insert/step3-5/sliver.test.ts (6 tests) 652ms
+   ✓ a first L2 edge inside an L1 face thinner than the hot pixel: its records hang from that face (Q53) (3)
+     ✓ Q53: corridorUnion over the three-chord sliver commits healthy — L2 f4 and f5 under L1 f4 (district:1, its stage), no phantom L1 record, no duplicate L2 record 601ms
+stdout | test/insert/step3-5/snapRound.test.ts > §13.1: snap rounding idempotent and terminating within 3 passes > every segment's routing ends within 3 passes (W_SNAP_PASSES never reported), over 1 500 random multi-chain arenas
+snap rounding: the most passes any segment took 2; 4694 crossings resolved
+
+stdout | test/insert/step3-5/snapRound.test.ts > the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry wins), reproduced in order > ≈ 6.4 % of cut endpoints attracted, displaced p50 ≈ 13 cm and at most attractCm; every resulting edge ≥ 25.5 cm
+Chaikin×2 spines: median segment 8.06 m over 2596; 2930 cut endpoints, 6.55 % attracted, displaced p50 13.3 cm, at most 25.6 cm; shortest resulting edge 26.02 cm (§3.6: 7.9 m, 6.38 %, 12.9 cm, 26 cm, 25.6 cm)
+
+ ✓ |kernel-tiny| test/insert/step3-5/snapRound.test.ts (25 tests) 10508ms
+   ✓ §13.1: snap rounding idempotent and terminating within 3 passes (2)
+     ✓ re-inserting a chain's rounded output (each run of its edges) into the arena it made changes nothing (content, slots and index alike), over 400 random arenas 1477ms
+     ✓ every segment's routing ends within 3 passes (W_SNAP_PASSES never reported), over 1 500 random multi-chain arenas 6050ms
+   ✓ the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry wins), reproduced in order (1)
+     ✓ ≈ 6.4 % of cut endpoints attracted, displaced p50 ≈ 13 cm and at most attractCm; every resulting edge ≥ 25.5 cm 2904ms
+ ✓ |kernel-tiny| test/insert/step3-5/stretch.test.ts (60 tests) 1105ms
+   ✓ LINE 5 (round S18): in the fifth pass an anchor of the bound's reach changes no step-3 contact (r8 read once) (1)
+     ✓ 2 000 segments over 40 random arenas: the same obstacle with and without the anchor; the anchor alone moves some outside the fifth pass 661ms
+
+ Test Files  12 passed (12)
+      Tests  480 passed (480)
+   Start at  18:44:09
+   Duration  55.55s (tests 89%, transform 7%, import 4%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s21/near/chunk-003.json

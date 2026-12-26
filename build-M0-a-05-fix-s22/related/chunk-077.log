@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |testkit| test/crosshost/answers.test.ts (3 tests) 1788ms
+   ✓ the runner checks the thread a Node leg's answer names (3)
+     ✓ a leg that never answers is killed at the time limit and failed with "no answer within <ms> ms" 1515ms
+ ✓ |testkit| test/crosshost/blocked.test.ts (5 tests) 1020ms
+   ✓ a browser absent from the cache is blocked by the no-download rule, never faked (5)
+     ✓ plans each browser leg blocked, naming the absent executable inside the empty cache 353ms
+     ✓ a run with the empty cache: the browser runs blocked with no cells, the Node legs ran, the folder still empty, verdict incomplete 660ms
+ ✓ |testkit| test/crosshost/browser-stub.test.ts (4 tests) 707ms
+   ✓ the browser leg's time limit bounds the page's answer (row 5) (3)
+     ✓ an answer that never comes fails the run at timeoutMs, workers off and on, and the page is closed 618ms
+ ✓ |testkit| test/crosshost/carried.test.ts (2 tests) 1945ms
+   ✓ carried cross-architecture clauses (2)
+     ✓ M0-d-02's lanes: the same lane counts and H128s on every Node leg, workers off and on, equal to the arm64-written vectors 705ms
+     ✓ M0-a-10's regularFit doubles and M0-a-12's circumcentres: bit-identical on every leg that runs here, the others blocked with their reason 1238ms
+ ✓ |testkit| test/crosshost/digest.test.ts (5 tests) 7ms
+ ✓ |testkit| test/crosshost/fixture.test.ts (3 tests) 16ms
+
+ Test Files  6 passed (6)
+      Tests  22 passed (22)
+   Start at  00:26:39
+   Duration  16.85s (transform 38%, tests 34%, import 26%, setup 1%)
+
+     Import  |testkit| 483 modules were evaluated 2837 times · 4.24s total, 26% of tracked time
+             ~3.52s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-077.json

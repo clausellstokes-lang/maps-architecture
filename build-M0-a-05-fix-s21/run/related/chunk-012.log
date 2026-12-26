@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |bench| test/tiers/manifest.test.ts (11 tests) 318ms
+ ✓ |bench| test/tiers/status.test.ts (18 tests) 72ms
+bundle.test: built the production bundle in 838 ms (17489004 bytes); its --list ran in 433 ms
+ ✓ |bench| test/timing-phase/bundle.test.ts (13 tests) 1474ms
+   ✓ (a) the production bundle: built by the recipe, its --list answers production (RL10 (a); Q8: no bar runs) (1)
+     ✓ builds with no error, no __name and the flag defined; 'node <bundle> --list' from outside plat/ exits 0 with the thirteen ids and its build line 'production' 1403ms
+ ✓ |bench| test/timing-phase/groups.test.ts (15 tests) 78ms
+ ✓ |bench| test/timing-phase/preflight.test.ts (48 tests) 2927ms
+   ✓ the harness probe's child (the units' own loader) (1)
+     ✓ says whether an index exports `run`, whatever it prints as it loads, and gives the load error of one that fails 2485ms
+ ✓ |bench| test/timing-phase/receipts.test.ts (17 tests) 333ms
+
+ Test Files  6 passed (6)
+      Tests  122 passed (122)
+   Start at  15:38:36
+   Duration  14.48s (tests 38%, transform 35%, import 26%, setup 1%)
+
+     Import  |bench| 558 modules were evaluated 2652 times · 3.57s total, 26% of tracked time
+             ~2.82s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-012.json

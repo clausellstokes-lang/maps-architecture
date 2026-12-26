@@ -1,0 +1,51 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |layout| test/enceinte/bend.test.ts (14 tests) 59082ms
+   ✓ a crossing whose chord would leave the water is routed along its banks within the band (Q40 (1); C-0324 (1)) (9)
+     ✓ crossWater with the band: the oblique crossing walks the shore to the inner corner and crosses there as one clear chord; without the band it is left as before 586ms
+     ✓ crossWater: no route when the band does not reach a clear chord (the inner corner 33 m from the entry, a 5 m band) 326ms
+     ✓ crossWater: a pair whose chord leaves the band is no route (the inner corner's chord 18.6 m from the boundary under a 15 m band, its walk 11.7 m) 486ms
+     ✓ crossWater: a chord through a thin land needle between its nine samples is not clear — another pair is taken, its chord crossing no shore 528ms
+     ✓ through the strategy: the L-bend commits, each water gate one wall_gate edge across the water joining its two gate_end vertices on the shores, no other wall edge over water 796ms
+     ✓ a routed chord settles as every chord does (Y12): a way's vertex in the water 10 cm off it, no shore's, leaves it not clear — refused before the pull, named, nothing written 552ms
+   ✓ water gate ids across enceintes (Q40 (2); C-0324 (3)) (1)
+     ✓ a second trace crossing the river where the first holds gate:w0 and gate:w1 takes gate:w2 and gate:w3, each gate_end resolving to one vertex 513ms
+   ✓ the base RIVER fixture from the north at seed 5, 900 ha, 30 ha walled (KI-10; Q46; C-0292 (2)) (1)
+     ✓ runBase commits every stage with no bug; no setback vertex of either enceinte lies in the water 21273ms
+   ✓ the base RIVER fixture at seed 2, 900 ha, 30 ha walled (Q40; the replay of M0-x-02 s2 finding (b)) (1)
+     ✓ runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 (routed along the south bank) and gate:w3, and S6 and S8 run 33646ms
+ ✓ |layout| test/districts/walls.test.ts (4 tests) 35296ms
+   ✓ gate wards on two enceintes (C-0257; the g13 integration check’s B-1) (4)
+     ✓ every gate ward sits within reach of its gate, on land met through compartments below the floor, behind its own wall and outside every inner enceinte; a gate with no free seat there, or beyond the limit, is dropped and reported 24830ms
+     ✓ two runs of one seed on two enceintes are identical (districts, typing, the report) 10116ms
+     ✓ extramural (the typing’s relation): exactly the districts lying outside every wall line 342ms
+ ✓ |layout| test/districts/stage.test.ts (29 tests) 9801ms
+   ✓ containment 100 % by construction (§4.5; §5.3) (2)
+     ✓ every land point inside the perimeter lies on a district’s face, every point outside on the hinterland’s 2019ms
+   ✓ the edge test and the patch test (§4.5) (4)
+     ✓ every patch the grower held passed the patch test: area within the band’s top, compactness ≥ 0.5, no hole 457ms
+   ✓ F-WORK (C-0085), the edges of the input, determinism, the Stage (5)
+     ✓ a low grower.turns limit ends the grower by the leftover rule with work_cut; containment still 100 % 744ms
+   ✓ S6’s hand-over, read from its output (N-c1b-3, N-c1c-1, note 4) (4)
+     ✓ the arena key defaults to the ground arena: S6 with `key` omitted equals the keyed run, by runS6 and by the Stage 369ms
+     ✓ each district’s family reaches the quarter tree: one family for every kind gives the tree of no family penalty, not the shipped one 362ms
+   ✓ an outside region cut off from the frame is the hinterland’s (C-0245 (2); note 9) (1)
+     ✓ a primary ring road between the perimeter and the frame: every face it encloses outside the perimeter takes the hinterland’s id 416ms
+   ✓ a bare runS6 signs the perimeter’s buffer rung on its result (Q143 / N-s4c-3; the session’s ruling R11; C-0471) (3)
+     ✓ the bare result’s warnings are the batch’s own, entry for entry, followed by the one sign (N-s5c-3) 3548ms
+     ✓ on the buffer rung the bare result carries W_PERIMETER_BUFFER once; on the overlay it carries none 387ms
+ ✓ |layout| test/enceinte/chord.test.ts (12 tests) 4689ms
+   ✓ the relief-60 CITY seed 9 stage-2 replay: gate:w0's chord from pin to pin (N-54 (1) residual) (3)
+     ✓ commits with every water gate's chord one wall edge from gate_end 0 to gate_end 1: 0 ungated wet sides under the strict reading 2449ms
+     ✓ the twin with the pin withheld — a stage-1 wall vertex in the water 10 cm off the chord, no shore vertex to settle on — is refused E_INVARIANT `water` before the pull, nothing written 368ms
+     ✓ the twin whose chord the insertion splits — a stage-1 wall stub crossing gate:w0's chord in the water, 3 m each side — is refused inside the batch (the wall_gate run is 2 edges), nothing written 1706ms
+ ✓ |layout| test/districts/seeds.test.ts (4 tests) 165ms
+ ✓ |layout| test/districts/typing.test.ts (9 tests) 15ms
+
+ Test Files  6 passed (6)
+      Tests  72 passed (72)
+   Start at  02:29:12
+   Duration  117.23s (tests 94%, transform 4%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-046.json

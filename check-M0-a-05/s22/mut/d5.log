@@ -1,0 +1,224 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s22/m2/plat
+
+ ❯ |kernel| test/insert/step3-5/takenBack.test.ts (6 tests | 4 failed) 1161ms
+   ❯ LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log (6)
+     × (a) a refused chain that made a coarser record, then a lawful one: the batch commits, and the log after the refusal is as long as before it 52ms
+     ✓ (b) the same batch given up after the refused chain: arena, index and version bit for bit as before it 14ms
+     × (c) the bands' network 7 988 at seed 20261112: corridorUnion and bandUnion commit, nothing refused 758ms
+     × (d) a refused chain with a live item among its writes, on a packed index, then the batch given up: bit for bit 20ms
+     ✓ (d) the same with a lawful chain after it: the batch commits 11ms
+     × drawn batches with refused chains: given up, bit for bit; committed, never refused for a coarser level's index 305ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/takenBack.test.ts > LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log > (a) a refused chain that made a coarser record, then a lawful one: the batch commits, and the log after the refusal is as long as before it
+AssertionError: expected 'E_INVARIANT an L3 batch wrote the L2 …' to be 'ok' // Object.is equality
+
+Expected: "ok"
+Received: "E_INVARIANT an L3 batch wrote the L2 index (insert of face 2 (L2)) outside its promotions and demotions"
+
+ ❯ test/insert/step3-5/takenBack.test.ts:55:21
+     53|       return way(o, [[2000, 2000], [2000, 4000]], 'way:4');
+     54|     });
+     55|     expect(said(r)).toBe('ok');
+       |                     ^
+     56|     expect(log[0]).toBeGreaterThanOrEqual(0);
+     57|     expect(log[1]).toBe(log[0]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |kernel| test/insert/step3-5/takenBack.test.ts > LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log > (c) the bands' network 7 988 at seed 20261112: corridorUnion and bandUnion commit, nothing refused
+AssertionError: expected [ { index: 7988, …(7) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "cause": "other: E_INVARIANT an L3 batch wrote the L2 index (insert of face 5 (L2)) outside its promotions and demotions",
++     "cls": "own",
++     "detail": "E_INVARIANT an L3 batch wrote the L2 index (insert of face 5 (L2)) outside its promotions and demotions",
++     "evidence": "no replay",
++     "first": null,
++     "index": 7988,
++     "input": [
++       {
++         "a": 14264,
++         "b": 28,
++         "ends": "square",
++         "hw": 7,
++         "knots": null,
++       },
++       {
++         "a": 6867,
++         "b": 8319,
++         "ends": "square",
++         "hw": 446,
++         "knots": [
++           473,
++           377,
++         ],
++       },
++       {
++         "a": 9600,
++         "b": 12,
++         "ends": "square",
++         "hw": 442,
++         "knots": [
++           227,
++           559,
++         ],
++       },
++     ],
++     "op": "bandUnion",
++   },
++ ]
+
+ ❯ test/insert/step3-5/takenBack.test.ts:80:25
+     78|     const acc = new Population();
+     79|     ladderNetwork(() => network(input), input, 7988, acc);
+     80|     expect(acc.refused).toEqual([]);
+       |                         ^
+     81|     expect(acc.ops.reduce((s, k) => s + k, 0)).toBe(2);
+     82|     expect(acc.problems).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |kernel| test/insert/step3-5/takenBack.test.ts > LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log > (d) a refused chain with a live item among its writes, on a packed index, then the batch given up: bit for bit
+AssertionError: expected 'v0\nframe {"widthCm":200000,"heightCm…' to be 'v0\nframe {"widthCm":200000,"heightCm…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -95,19 +95,19 @@
+  tomb 
+  cells []
+  large 
+  entries []
+  static 1
+- tomb 
+- cells []
+- large 
+- entries []
++ tomb 4294967299,8589934592
++ cells [[562949936644100,[4294967299]],[562949936644101,[4294967299]],[562949970198532,[4294967299]],[562949970198533,[4294967299]],[562950003752964,[4294967299]],[562950003752965,[4294967299]],[562950037307396,[4294967299]],[562950037307397,[4294967299]],[562950070861828,[4294967299]],[562950070861829,[4294967299]],[562950104416260,[4294967299]],[562950104416261,[4294967299]],[562950137970692,[4294967299]],[562950137970693,[4294967299]],[562950171525124,[4294967299]],[562950171525125,[4294967299]],[562950205079556,[4294967299]],[562950205079557,[4294967299]],[562950238633988,[4294967299]],[562950238633989,[4294967299]],[562950272188420,[4294967299]],[562950272188421,[4294967299]],[562950305742852,[4294967299]],[562950305742853,[4294967299]]]
++ large 8589934592
++ entries [[4294967299,{"key":4294967299,"partition":1,"box":{"minX":-0.71,"minY":1999.29,"maxX":4000.71,"maxY":2000.71},"cells":[562949936644100,562949936644101,562949970198532,562949970198533,562950003752964,562950003752965,562950037307396,562950037307397,562950070861828,562950070861829,562950104416260,562950104416261,562950137970692,562950137970693,562950171525124,562950171525125,562950205079556,562950205079557,562950238633988,562950238633989,562950272188420,562950272188421,562950305742852,562950305742853]}],[8589934592,{"key":8589934592,"partition":1,"box":{"minX":-0.71,"minY":-0.71,"maxX":4000.71,"maxY":2000.71},"cells":null}]]
+  static 2
+- tomb 
+- cells []
++ tomb 6
++ cells [[562950137970698,[6]]]
+  large 
+- entries []
++ entries [[6,{"key":6,"partition":2,"box":{"minX":1000,"minY":2000,"maxX":1000,"maxY":2000},"cells":[562950137970698]}]]
+  static 
+  tomb 
+  cells []
+  large 
+  entries []
+@@ -115,12 +115,12 @@
+  tomb 
+  cells []
+  large 
+  entries []
+  part 0  tree 9:0,1,4,5,4294967296,4294967297,4294967298,4294967302,8589934592 
+- part 1  tree 5:2,3,4294967299,8589934592,8589934593 
+- part 2  tree 5:6,7,4294967305,8589934592,8589934593 
++ part 1  tree 5:2,3,4294967299,8589934592,8589934593 4294967299,8589934592
++ part 2  tree 5:6,7,4294967305,8589934592,8589934593 6
+  byKey [["",0]]
+  byKey [["",1]]
+  byKey [["",2]]
+  byKey []
+  byKey []
+
+ ❯ test/insert/step3-5/takenBack.test.ts:102:22
+    100|     expect(said(r)).toBe('E_INVARIANT given up');
+    101|     expect(live).toBeGreaterThan(0);
+    102|     expect(whole(p)).toBe(before);
+       |                      ^
+    103|   });
+    104|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |kernel| test/insert/step3-5/takenBack.test.ts > LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log > drawn batches with refused chains: given up, bit for bit; committed, never refused for a coarser level's index
+Error: Property failed after 12 tests
+{ seed: 20261226, path: "11", endOnFailure: true }
+Counterexample: [508933044]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/takenBack.test.ts:119:8
+    117|   it('drawn batches with refused chains: given up, bit for bit; commit…
+    118|     const seen = { batches: 0, refused: 0, afterARefusal: 0 };
+    119|     fc.assert(fc.property(fc.integer({ min: 1, max: 0x7fffffff }), (se…
+       |        ^
+    120|       const build = (keep: boolean): void => {
+    121|         const rnd = generator(seed);
+
+Caused by: AssertionError: expected 'v0\nframe {"widthCm":200000,"heightCm…' to be 'v0\nframe {"widthCm":200000,"heightCm…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -95,14 +95,14 @@
+  tomb 
+  cells []
+  large 
+  entries []
+  static 1
+- tomb 
+- cells []
+- large 
+- entries []
++ tomb 4294967300,8589934592
++ cells [[562950272188416,[4294967300]]]
++ large 8589934592
++ entries [[4294967300,{"key":4294967300,"partition":1,"box":{"minX":3837.29,"minY":29.29,"maxX":3970.71,"maxY":91.71},"cells":[562950272188416]}],[8589934592,{"key":8589934592,"partition":1,"box":{"minX":-0.71,"minY":-0.71,"maxX":4000.71,"maxY":4000.71},"cells":null}]]
+  static 
+  tomb 
+  cells []
+  large 
+  entries []
+@@ -115,11 +115,11 @@
+  tomb 
+  cells []
+  large 
+  entries []
+  part 0  tree 12:0,1,2,5,6,7,4294967296,4294967297,4294967298,4294967299,4294967301,8589934592 
+- part 1  tree 4:3,4,4294967300,8589934592 
++ part 1  tree 4:3,4,4294967300,8589934592 4294967300,8589934592
+  byKey [["",0]]
+  byKey [["",1]]
+  byKey []
+  byKey []
+  byKey []
+
+ ❯ build test/insert/step3-5/takenBack.test.ts:147:28
+ ❯ test/insert/step3-5/takenBack.test.ts:156:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/insert/step3-5/takenBack.test.ts:119:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  03:54:12
+   Duration  3.12s (transform 51%, tests 40%, import 8%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/mut/d5.json

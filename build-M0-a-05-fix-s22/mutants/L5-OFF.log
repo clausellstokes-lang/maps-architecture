@@ -1,0 +1,301 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/gateEnds.test.ts (13 tests | 10 failed) 4760ms
+   ❯ LINE 5 (i): through the door of tx/, at L1 in an L0 frame, each side of the triangles a way of its own (2)
+     × the chain between two standing vertices, as asked: refused E_INVARIANT, nothing written 1479ms
+     × the chain between two standing vertices, reversed: refused E_INVARIANT, nothing written 1229ms
+   ❯ LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 (3)
+     × (ii) an end asked 10 cm beside its standing vertex, where a free landing is reached sooner: on the vertex, or refused 670ms
+     × (iii) two ring sets whose bridges the rule at the start alone would leave beside their end vertices 352ms
+     × (iii) ring sets drawn round the triangles, every point moved up to 3, 10, 30 or 80 cm: every committed bridge ends on its two vertices 248ms
+   ❯ LINE 5 (iv): the two cases round S18 committed — the search gives no path from the vertex step 2 names (2)
+     × integrated-751: asked at (57875, 80875), it belongs on (57875, 80875); neither reading of the pass finds one path 136ms
+     × flat-8: asked at (-83683, 16569), it belongs on (-83676, 16571); neither reading of the pass finds one path 381ms
+   ❯ LINE 5: the rule on the search's own call (`portSearch`) (5)
+     × the nearest vertex within 26 cm, inclusive; one farther off is no seat, the end keeps its input point 20ms
+     × of two the nearer; at one distance the lower y, then the lower x 33ms
+     × a vertex of level ≤ n before a nearer finer one on a route; a finer one alone is the seat 11ms
+ ❯ |kernel| test/insert/step3-5/router.test.ts (127 tests | 2 failed) 15805ms
+   ❯ S15: the router's set (register/s15-routerset.json) — the five inputs the gate route commits, judged; the nine others refused with the base's exact detail, writing nothing (16)
+     × integrated-751 (CITY integrated seed 751 (S6, 50 m)): class S, refused as on the base 162ms
+     × flat-8 (the flat CITY fixture's outline 8 at 180 m (cityRun's settlementPerimeter)): class S, refused as on the base 174ms
+ ❯ |kernel| test/insert/step3-5/gates.test.ts (24 tests | 1 failed) 5779ms
+   ❯ LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) (16)
+     × integrated-751: refused with the base's exact detail, writing nothing 118ms
+
+ Test Files  3 failed (3)
+      Tests  13 failed | 151 passed (164)
+   Start at  21:43:42
+   Duration  29.22s (tests 92%, transform 5%, import 2%)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 5 (i): through the door of tx/, at L1 in an L0 frame, each side of the triangles a way of its own > the chain between two standing vertices, as asked: refused E_INVARIANT, nothing written
+AssertionError: expected '(-2129, 3199) to (-2151, 3214)' to match /^E_INVARIANT insert: no route from \(…/
+
+- Expected:
+/^E_INVARIANT insert: no route from \(-2129, 3199\) to \(-2177, 3151\) keeps clearance/
+
++ Received:
+"(-2129, 3199) to (-2151, 3214)"
+
+ ❯ test/insert/step3-5/gateEnds.test.ts:83:20
+     81|       const r = put(p, [a, b], 'way:bridge');
+     82|       const ends = r.ok ? r.value.placed.map((v) => `(${p.vertices.x[v…
+     83|       expect(ends).toMatch(new RegExp(`^E_INVARIANT insert: no route f…
+       |                    ^
+     84|       expect(contentPrint(p)).toBe(before);
+     85|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 5 (i): through the door of tx/, at L1 in an L0 frame, each side of the triangles a way of its own > the chain between two standing vertices, reversed: refused E_INVARIANT, nothing written
+AssertionError: expected '(-2129, 3199) to (-2110, 3216)' to match /^E_INVARIANT insert: no route from \(…/
+
+- Expected:
+/^E_INVARIANT insert: no route from \(-2177, 3151\) to \(-2129, 3199\) keeps clearance/
+
++ Received:
+"(-2129, 3199) to (-2110, 3216)"
+
+ ❯ test/insert/step3-5/gateEnds.test.ts:83:20
+     81|       const r = put(p, [a, b], 'way:bridge');
+     82|       const ends = r.ok ? r.value.placed.map((v) => `(${p.vertices.x[v…
+     83|       expect(ends).toMatch(new RegExp(`^E_INVARIANT insert: no route f…
+       |                    ^
+     84|       expect(contentPrint(p)).toBe(before);
+     85|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 > (ii) an end asked 10 cm beside its standing vertex, where a free landing is reached sooner: on the vertex, or refused
+AssertionError: [[-2129,3199],[-2167,3151]]: expected [ [ -2129, 3199 ], [ -2147, 3217 ] ] to deeply equal [ [ -2129, 3199 ], [ -2177, 3151 ] ]
+
+- Expected
++ Received
+
+@@ -2,9 +2,9 @@
+    [
+      -2129,
+      3199,
+    ],
+    [
+-     -2177,
+-     3151,
++     -2147,
++     3217,
+    ],
+  ]
+
+ ❯ test/insert/step3-5/gateEnds.test.ts:112:104
+    110|             continue;
+    111|           }
+    112|           expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertice…
+       |                                                                                                        ^
+    113|           ({ p } = sides(TRIANGLES));
+    114|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 > (iii) two ring sets whose bridges the rule at the start alone would leave beside their end vertices
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "(-2101, 3142) to (-2176, 3147) ended on (-2101, 3142) and (-2129, 3194)",
++ ]
+
+ ❯ test/insert/step3-5/gateEnds.test.ts:143:159
+    141|
+    142|   it('(iii) two ring sets whose bridges the rule at the start alone wo…
+    143|     expect(beside([[[-765, 2170], [-2332, 3310], [-829, 2056]], [[-798…
+       |                                                                                                                                                               ^
+    144|     expect(beside([[[-764, 2208], [-2320, 3302], [-856, 2059]], [[-793…
+    145|   }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 > (iii) ring sets drawn round the triangles, every point moved up to 3, 10, 30 or 80 cm: every committed bridge ends on its two vertices
+Error: Property failed after 2 tests
+{ seed: 20261225, path: "1", endOnFailure: true }
+Counterexample: [2147483630]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/gateEnds.test.ts:150:8
+    148|     const runs = Math.max(20, Math.floor((fc.readConfigureGlobal().num…
+    149|     Object.assign(tally, { bridges: 0, committed: 0 });
+    150|     fc.assert(fc.property(fc.integer({ min: 1, max: 0x7fffffff }), (se…
+       |        ^
+    151|       const rnd = generator(seed);
+    152|       const j = [3, 10, 30, 80][intIn(rnd, 0, 3)];
+
+Caused by: AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "(-2097, 3150) to (-2158, 3143) ended on (-2097, 3150) and (-2110, 3191)",
++ ]
+
+ ❯ test/insert/step3-5/gateEnds.test.ts:153:115
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/insert/step3-5/gateEnds.test.ts:150:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 5 (iv): the two cases round S18 committed — the search gives no path from the vertex step 2 names > integrated-751: asked at (57875, 80875), it belongs on (57875, 80875); neither reading of the pass finds one path
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 5 (iv): the two cases round S18 committed — the search gives no path from the vertex step 2 names > flat-8: asked at (-83683, 16569), it belongs on (-83676, 16571); neither reading of the pass finds one path
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/insert/step3-5/gateEnds.test.ts:207:34
+    205|       expect(vertexAtPoint(p, vertex[0], vertex[1])).toBeGreaterThanOr…
+    206|       searches.length = 0;
+    207|       expect(insert(p, last).ok).toBe(false);
+       |                                  ^
+    208|       expect(searches).toEqual([{ ends: { a: -1, b: -1 }, paths: [], e…
+    209|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 5: the rule on the search's own call (`portSearch`) > the nearest vertex within 26 cm, inclusive; one farther off is no seat, the end keeps its input point
+AssertionError: expected [ [ 2000, 2000 ], [ 3500, 2000 ] ] to deeply equal [ [ 1974, 2000 ], [ 3500, 2000 ] ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    [
+-     1974,
++     2000,
+      2000,
+    ],
+    [
+      3500,
+      2000,
+
+ ❯ test/insert/step3-5/gateEnds.test.ts:237:79
+    235|
+    236|   it('the nearest vertex within 26 cm, inclusive; one farther off is n…
+    237|     expect(ends(search(stubs(0, [1974, 2000]), 0, [2000, 2000], FAR).n…
+       |                                                                               ^
+    238|     expect(ends(search(stubs(0, [1974, 2001]), 0, [2000, 2000], FAR).n…
+    239|     expect(ends(search(stubs(0, [1974, 2000]), 0, FAR, [2000, 2000]).n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 5: the rule on the search's own call (`portSearch`) > of two the nearer; at one distance the lower y, then the lower x
+AssertionError: expected [ [ 2015, 2000 ], [ 3500, 2000 ] ] to deeply equal [ [ 1985, 2000 ], [ 3500, 2000 ] ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    [
+-     1985,
++     2015,
+      2000,
+    ],
+    [
+      3500,
+      2000,
+
+ ❯ test/insert/step3-5/gateEnds.test.ts:251:58
+    249|     way(p, 0, [[1985, 2600], [1985, 2000]], 'way:l');
+    250|     way(p, 0, [[2015, 1400], [2015, 2000]], 'way:r');
+    251|     expect(ends(search(p, 0, [2000, 2000], FAR).next())).toEqual([[198…
+       |                                                          ^
+    252|   });
+    253|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 5: the rule on the search's own call (`portSearch`) > a vertex of level ≤ n before a nearer finer one on a route; a finer one alone is the seat
+AssertionError: expected [ [ 2008, 2000 ], [ 2000, 600 ] ] to deeply equal [ [ 1978, 2000 ], [ 2000, 600 ] ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    [
+-     1978,
++     2008,
+      2000,
+    ],
+    [
+      2000,
+      600,
+
+ ❯ test/insert/step3-5/gateEnds.test.ts:264:59
+    262|     const at: P2 = [p.vertices.x[foot[0]], p.vertices.y[foot[0]]];
+    263|     const down: P2 = [2000, 600];
+    264|     expect(ends(search(p, 1, [2000, 1995], down).next())).toEqual([[19…
+       |                                                           ^
+    265|     expect(ends(search(p, 1, down, [2000, 1995]).next())).toEqual([dow…
+    266|     expect(ends(search(p, 1, [2015, 1995], down).next())).toEqual([at,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > integrated-751: refused with the base's exact detail, writing nothing
+AssertionError: expected 'ok' to be 'E_INVARIANT insert: no route from (57…' // Object.is equality
+
+Expected: "E_INVARIANT insert: no route from (57853, 80850) to (57875, 80875) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route's farthest vertex (57932, 80820), 79.1 cm off"
+Received: "ok"
+
+ ❯ test/insert/step3-5/gates.test.ts:47:53
+     45|       const t = tx(p, last.level);
+     46|       const r = ins(t, last.points, [{ role: last.role, entity: last.e…
+     47|       expect(r.ok ? 'ok' : `${r.code} ${r.detail}`).toBe(c.refusedOnBa…
+       |                                                     ^
+     48|       expect(contentPrint(p)).toBe(before);
+     49|       expect(t.warnings).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S15: the router's set (register/s15-routerset.json) — the five inputs the gate route commits, judged; the nine others refused with the base's exact detail, writing nothing > integrated-751 (CITY integrated seed 751 (S6, 50 m)): class S, refused as on the base
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S15: the router's set (register/s15-routerset.json) — the five inputs the gate route commits, judged; the nine others refused with the base's exact detail, writing nothing > flat-8 (the flat CITY fixture's outline 8 at 180 m (cityRun's settlementPerimeter)): class S, refused as on the base
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/insert/step3-5/router.test.ts:1383:22
+    1381|           return;
+    1382|         }
+    1383|         expect(r.ok).toBe(false);
+       |                      ^
+    1384|         if (r.ok) return;
+    1385|         expect(`${r.code} ${r.detail}`).toBe(c.refused);
+ ❯ test/insert/step3-5/router.test.ts:1363:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+

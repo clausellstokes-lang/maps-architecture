@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |kernel| test/num/api-surface.test.ts (4 tests) 37ms
+ ✓ |kernel| test/num/equivalence.test.ts (25 tests) 3746ms
+   ✓ N-3: the crossing-number sites ≡ exact.ts's reading for each (open / closed / strict; even–odd / non-zero; lattice / doubled) (4)
+     ✓ on 3 000 small random ring sets against every lattice and doubled query of their box 1763ms
+     ✓ on the fuzz arenas: every level's face rings, alone and as one ring set, against vertices, doubled vertices and edge midpoints 880ms
+   ✓ N-4: every spelt constant holds its one home's value; every div is divScaled (3)
+     ✓ each site's constant equals its home's, or the site imports the name 397ms
+ ✓ |kernel| test/num/exact.test.ts (30 tests) 565ms
+ ✓ |kernel| test/scaffold/smoke.test.ts (2 tests) 15ms
+ ✓ |kernel| test/skeleton/contract.test.ts (18 tests) 59ms
+ ✓ |kernel| test/skeleton/downgrade.test.ts (4 tests) 68ms
+
+ Test Files  6 passed (6)
+      Tests  83 passed (83)
+   Start at  23:49:58
+   Duration  13.29s (import 42%, tests 36%, transform 19%, setup 2%)
+
+     Import  |kernel| 184 modules were evaluated 831 times · 5.21s total, 42% of tracked time
+             ~4.06s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-034.json

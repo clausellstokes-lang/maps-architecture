@@ -1,0 +1,150 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/clearGround.test.ts (23 tests | 4 failed) 42322ms
+   ❯ LINES 1 and 2 (round S22): fewer readings, the same insertion (18)
+     × B-FUZZ's random family: the two ways leave the same, under a work limit too 69ms
+     × gen.ts's constructive sequences: the two ways leave the same, under a work limit too 18ms
+     × chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the shortcut is taken 67ms
+     × register/s12-forms.json, 6 cases: the two ways leave the same 133ms
+ ❯ |kernel| test/insert/step3-5/rewalk.test.ts (12 tests | 1 failed) 128ms
+   ❯ LINE 7 (round S16): the level-n records round the new edges are asked REACH past them (MK) (1)
+     × an L1 triangle of new edges alone inside the frame walk's 6 cm dip: three L1 records — the square (the triangle its hole), the corner, the triangle 10ms
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 30 passed (35)
+   Start at  00:56:01
+   Duration  44.09s (tests 97%, transform 2%, import 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > B-FUZZ's random family: the two ways leave the same, under a work limit too
+Error: Property failed after 3 tests
+{ seed: 20261225, path: "2", endOnFailure: true }
+Counterexample: [[],{"level":0,"cls":"optional","points":[[2741.499999,1225],[2741.499999,1225],[689,3590],[689,3590],[678.25,2276.499999],[436.5,1380],[436.5,1380],[390,612.5],[3846.5,1940]],"closed":false},1.593771303894335e-9]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/clearGround.test.ts:229:8
+    227|
+    228|   it('B-FUZZ\'s random family: the two ways leave the same, under a wo…
+    229|     fc.assert(fc.property(fc.array(chainCase(coarseLevel, 0), { maxLen…
+       |        ^
+    230|       agree('framed', [...[...base].sort((a, b) => a.level - b.level),…
+    231|     }), { ...FUZZ_PARAMS, numRuns: Math.ceil(RUNS / 5) });
+
+Caused by: AssertionError: chain 0, the kernel against the old way: line 2: work 59 [["insert.points",9],["insert.attractQueries",43],["insert.crossings",1],["insert.placementCandidates",1],["tx.facesWalked",5]] | now: work 60 [["insert.points",9],["insert.attractQueries",43],["insert.crossings",1],["insert.placementCandidates",1],["tx.facesWalked",6]]
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:230:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > gen.ts's constructive sequences: the two ways leave the same, under a work limit too
+Error: Property failed after 1 tests
+{ seed: 20261225, path: "0", endOnFailure: true }
+Counterexample: [16,1.7194749911247255e-82]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/clearGround.test.ts:236:8
+    234|
+    235|   it('gen.ts\'s constructive sequences: the two ways leave the same, u…
+    236|     fc.assert(fc.property(fc.integer({ min: 1, max: 0x7fffffff }), sha…
+       |        ^
+    237|       const rnd = generator(seed);
+    238|       const n = intIn(rnd, 1, 6);
+
+Caused by: AssertionError: chain 0, the kernel against the old way: line 2: work 38 [["insert.points",4],["insert.attractQueries",29],["insert.crossings",1],["insert.placementCandidates",1],["tx.facesWalked",3]] | now: work 39 [["insert.points",4],["insert.attractQueries",29],["insert.crossings",1],["insert.placementCandidates",1],["tx.facesWalked",4]]
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:240:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the shortcut is taken
+Error: Property failed after 1 tests
+{ seed: 20261225, path: "0", endOnFailure: true }
+Counterexample: [16,1.7194749911247255e-82,1.1202540924864553e-36]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/clearGround.test.ts:249:8
+    247|
+    248|   it('chains over mostly empty ground, every level: the two ways leave…
+    249|     fc.assert(fc.property(fc.integer({ min: 1, max: 0x7fffffff }), sha…
+       |        ^
+    250|       const rnd = generator(seed);
+    251|       const n = intIn(rnd, 1, 4);
+
+Caused by: AssertionError: chain 0, the kernel against the old way: line 2: work 204 [["insert.points",14],["insert.attractQueries",182],["insert.placementCandidates",2],["tx.facesWalked",6]] | now: work 206 [["insert.points",14],["insert.attractQueries",182],["insert.placementCandidates",2],["tx.facesWalked",8]]
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:253:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s12-forms.json, 6 cases: the two ways leave the same
+AssertionError: chain 0, the kernel against the old way: line 2: work 176 [["insert.points",5],["insert.attractQueries",155],["tx.facesWalked",16]] | now: work 172 [["insert.points",5],["insert.attractQueries",155],["tx.facesWalked",12]]
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:292:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |kernel| test/insert/step3-5/rewalk.test.ts > LINE 7 (round S16): the level-n records round the new edges are asked REACH past them (MK) > an L1 triangle of new edges alone inside the frame walk's 6 cm dip: three L1 records — the square (the triangle its hole), the corner, the triangle
+AssertionError: expected [ +0, 1, 2, 3 ] to have a length of 3 but got 4
+
+- Expected
++ Received
+
+- 3
++ 4
+
+ ❯ test/insert/step3-5/rewalk.test.ts:282:19
+    280|     expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    281|     const after = facesAt(p, 1 as Level);
+    282|     expect(after).toHaveLength(3);
+       |                   ^
+    283|     expect(chainJournal(t).materialised).toEqual([]);
+    284|     expect(chainJournal(t).faces[1].created).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+

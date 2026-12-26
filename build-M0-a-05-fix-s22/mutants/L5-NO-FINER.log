@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/gateEnds.test.ts (13 tests | 1 failed) 12347ms
+   ❯ LINE 5: the rule on the search's own call (`portSearch`) (5)
+     × a vertex of level ≤ n before a nearer finer one on a route; a finer one alone is the seat 37ms
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 163 passed (164)
+   Start at  21:55:26
+   Duration  34.85s (tests 93%, transform 5%, import 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 5: the rule on the search's own call (`portSearch`) > a vertex of level ≤ n before a nearer finer one on a route; a finer one alone is the seat
+AssertionError: expected [ [ 2008, 1974 ], [ 2000, 600 ] ] to deeply equal [ [ 2008, 2000 ], [ 2000, 600 ] ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  [
+    [
+      2008,
+-     2000,
++     1974,
+    ],
+    [
+      2000,
+      600,
+    ],
+
+ ❯ test/insert/step3-5/gateEnds.test.ts:268:52
+    266|     // 26 cm below the foot, where the end could stand free as well (≥…
+    267|     const below: P2 = [at[0], at[1] - 26];
+    268|     expect(ends(search(p, 1, below, down).next())).toEqual([at, down]);
+       |                                                    ^
+    269|     expect(ends(search(p, 2, [2000, 1995], down).next())).toEqual([at,…
+    270|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

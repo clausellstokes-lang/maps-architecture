@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+stdout | test/layout/growth-s5cd/drift-grown.test.ts > §13.5 growth drift on S5c’s grown streets (a pool that can fail) > dense_core: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows
+{"regime":"dense_core","windows":192,"p50":20.334041099244185,"p90":47.406326220593165,"over90":0}
+
+stdout | test/layout/growth-s5cd/drift-grown.test.ts > §13.5 growth drift on S5c’s grown streets (a pool that can fail) > ribbon: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows
+{"regime":"ribbon","windows":644,"p50":17.334206294378852,"p90":45.89565793086854,"over90":0}
+
+ ✓ |testkit| test/layout/growth-s5cd/drift-grown.test.ts (2 tests) 161118ms
+   ✓ §13.5 growth drift on S5c’s grown streets (a pool that can fail) (2)
+     ✓ dense_core: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows 14108ms
+     ✓ ribbon: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows 147005ms
+ ✓ |testkit| test/layout/growth-s5cd/drift.test.ts (7 tests) 904ms
+ ✓ |testkit| test/layout/growth-s5cd/intermediates.test.ts (5 tests) 43740ms
+   ✓ S5c absorbs its own intermediates on the registered plain seeds (census R-36) (5)
+     ✓ plain seed 9: the stage succeeds; the unmarked end is an intermediate, never a refusal 11613ms
+     ✓ plain seed 17: the stage succeeds; the unmarked end is an intermediate, never a refusal 10308ms
+     ✓ plain seed 20: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 10958ms
+     ✓ plain seed 23: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 10857ms
+ ✓ |testkit| test/layout/infill-fabric/abandon.test.ts (5 tests) 3554ms
+   ✓ an end row that cannot be written is a touched refusal: the ladder goes on on the live face (notes N-16) (2)
+     ✓ F-CUT holed #330, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 496ms
+     ✓ F-CUT holed #464, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 2853ms
+ ✓ |testkit| test/layout/infill-fabric/commit-clause.test.ts (5 tests) 4313ms
+   ✓ T34-1’s commit clause on the M0 (b) face set (5)
+     ✓ curved: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 1368ms
+     ✓ round-joined: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 1039ms
+     ✓ triangular: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 903ms
+     ✓ C-shaped: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 511ms
+     ✓ holed: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 487ms
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 6269ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 3436ms
+   ✓ blocks and lanes keyed by the cell (§6.3) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a lineage whose unit is one of the district’s cells 1214ms
+     ✓ a district’s lanes and blocks do not depend on a district after it in lineage order 1615ms
+
+ Test Files  6 passed (6)
+      Tests  27 passed (27)
+   Start at  16:40:26
+   Duration  228.06s (tests 97%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-090.json

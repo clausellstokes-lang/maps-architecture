@@ -1,0 +1,11 @@
+105000 {"cases":5000,"asked":9,"fine":3,"out":0,"ends":{"E_INVARIANT":6,"ok":3}}
+110000 {"cases":10000,"asked":28,"fine":11,"out":0,"ends":{"E_INVARIANT":21,"ok":7}}
+115000 {"cases":15000,"asked":47,"fine":21,"out":0,"ends":{"E_INVARIANT":33,"ok":13,"E_LEVEL a n":1}}
+120000 {"cases":20000,"asked":60,"fine":28,"out":0,"ends":{"E_INVARIANT":39,"ok":20,"E_LEVEL a n":1}}
+125000 {"cases":25000,"asked":70,"fine":34,"out":0,"ends":{"E_INVARIANT":45,"ok":24,"E_LEVEL a n":1}}
+130000 {"cases":30000,"asked":91,"fine":45,"out":0,"ends":{"E_INVARIANT":56,"ok":32,"E_LEVEL a n":3}}
+135000 {"cases":35000,"asked":106,"fine":49,"out":0,"ends":{"E_INVARIANT":67,"ok":36,"E_LEVEL a n":3}}
+140000 {"cases":40000,"asked":124,"fine":57,"out":0,"ends":{"E_INVARIANT":79,"ok":41,"E_LEVEL a n":4}}
+145000 {"cases":45000,"asked":143,"fine":67,"out":0,"ends":{"E_INVARIANT":90,"ok":48,"E_LEVEL a n":5}}
+150000 {"cases":50000,"asked":161,"fine":73,"out":0,"ends":{"E_INVARIANT":104,"ok":52,"E_LEVEL a n":5}}
+end {"cases":50000,"asked":161,"fine":73,"out":0,"ends":{"E_INVARIANT":104,"ok":52,"E_LEVEL a n":5}}

@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |site| test/water/stage.test.ts (10 tests) 2525ms
+   ✓ §4.1's S1 row under a hand-built StageContext (C-0123) (10)
+     ✓ the outer ring is the first L0 chain, committed alone: every L0 face has a boundary before any water exists 358ms
+     ✓ deterministic: two runs on fresh arenas give the same arena, water, sites, land and outfalls 1207ms
+ ✓ |tables| test/data/census.test.ts (5 tests) 16ms
+ ✓ |tables| test/data/golden.test.ts (14 tests) 13ms
+ ✓ |tables| test/data/tables.test.ts (34 tests) 64ms
+ ✓ |tables| test/cell/cell.test.ts (75 tests) 56ms
+ ✓ |tables| test/scaffold/smoke.test.ts (3 tests) 13ms
+ ✓ |tables| test/workLimits/law.test.ts (13 tests) 72ms
+ ✓ |tables| test/workLimits/report.test.ts (5 tests) 310ms
+   ✓ the F-WORK report (5)
+     ✓ property: totals add up, each rate is cuts × 1 000 ÷ batches, and input order never changes the report 300ms
+ ✓ |tables| test/workLimits/table.test.ts (40 tests) 232ms
+ ✓ |tables| test/loader/bands.test.ts (15 tests) 32ms
+ ✓ |tables| test/loader/ladder.test.ts (24 tests) 35ms
+ ✓ |tables| test/loader/loader.test.ts (44 tests) 28ms
+
+ Test Files  12 passed (12)
+      Tests  282 passed (282)
+   Start at  07:31:52
+   Duration  12.69s (transform 35%, import 31%, tests 30%, setup 3%)
+
+     Import  |tables| 248 modules were evaluated 2538 times · 3.15s total, 49% of tracked time
+             ~2.84s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/related/chunk-037.json

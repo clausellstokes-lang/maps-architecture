@@ -1,0 +1,60 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/clearGround.test.ts (23 tests | 2 failed) 63185ms
+   ❯ the counts (round S22; C-0047: never a clock) (5)
+     × as the module stands: 135 readings, 12 of them for face records 51ms
+     × LINE 2: the same chain of 101 points over clear ground asks 135 readings, not 1 705, and charges the same work 65ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 33 passed (35)
+   Start at  01:12:34
+   Duration  65.46s (tests 97%, transform 2%, import 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > the counts (round S22; C-0047: never a clock) > as the module stands: 135 readings, 12 of them for face records
+AssertionError: expected [ 130, 12 ] to deeply equal [ 135, 12 ]
+
+- Expected
++ Received
+
+  [
+-   135,
++   130,
+    12,
+  ]
+
+ ❯ test/insert/step3-5/clearGround.test.ts:176:26
+    174|   it('as the module stands: 135 readings, 12 of them for face records'…
+    175|     const { all, faces } = count(null);
+    176|     expect([all, faces]).toEqual([135, 12]);
+       |                          ^
+    177|   });
+    178|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > the counts (round S22; C-0047: never a clock) > LINE 2: the same chain of 101 points over clear ground asks 135 readings, not 1 705, and charges the same work
+AssertionError: expected [ 130, 1705 ] to deeply equal [ 135, 1705 ]
+
+- Expected
++ Received
+
+  [
+-   135,
++   130,
+    1705,
+  ]
+
+ ❯ test/insert/step3-5/clearGround.test.ts:200:35
+    198|     const own = count('the kernel');
+    199|     const before = count('as before');
+    200|     expect([own.all, before.all]).toEqual([135, 1705]);
+       |                                   ^
+    201|     expect(own.total).toBe(before.total);
+    202|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

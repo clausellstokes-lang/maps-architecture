@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/rng/registry.test.ts (24 tests) 145ms
+ ✓ |kernel| test/rng/no-string.test.ts (7 tests) 877ms
+   ✓ the mixer: no string reaches it (§6.1, §14) (5)
+     ✓ compiles cleanly for the checker that reads it 401ms
+     ✓ finds a planted string in a mixer-shaped source (the scan can fail) 445ms
+ ✓ |kernel| test/medial/dual.test.ts (6 tests) 174ms
+ ✓ |kernel| test/io/format.test.ts (4 tests) 101ms
+ ✓ |kernel| test/num/api-surface.test.ts (4 tests) 36ms
+ ✓ |kernel| test/skeleton/fineclass.test.ts (47 tests) 11358ms
+   ✓ faces the three earlier readings lose and the fine reading validates (§3.8; Q221, Q197 (a), hardening round S9) (36)
+     ✓ relief-3000/coarse/273/S3 (5): validates for every use the contract admits, byte for byte 1747ms
+     ✓ relief-3000/coarse/285/S3 (5): validates for every use the contract admits, byte for byte 1079ms
+     ✓ relief-60/coarse/280/S3 (5): validates for every use the contract admits, byte for byte 1055ms
+     ✓ relief-60/coarse/321/S1 (8): validates for every use the contract admits, byte for byte 4001ms
+     ✓ relief-3000/coarse/285/S3#0~1.29 (6): validates for every use the contract admits, byte for byte 1025ms
+   ✓ a rescued river’s place and form (§3.8 *Decision*: derived again from the same rings, identically) (5)
+     ✓ moved to the origin: the same arcs, faces, edges and events, its nodes and times within 1e-8 cm 484ms
+     ✓ started at another vertex, or reversed: the same graph byte for byte (its edges name the caller’s own indices) 332ms
+     ✓ mirrored and turned a quarter, it validates 378ms
+ ✓ |kernel| test/skeleton/golden.test.ts (11 tests) 6811ms
+   ✓ §3.8 *Decision*: the tolerant reading’s water class pinned by a whole face on every reader (hardening round S4) (3)
+     ✓ relief-60 seed 3’s water face, roof: only the tolerant reading finishes, and its validated skeleton is byte for byte 2297ms
+     ✓ relief-60 seed 3’s water face, spine: only the tolerant reading finishes, and its validated skeleton is byte for byte 2243ms
+     ✓ relief-60 seed 3’s water face, regions: only the tolerant reading finishes, and its validated skeleton is byte for byte 2240ms
+ ✓ |kernel| test/skeleton/spikeclass.test.ts (46 tests) 972ms
+   ✓ the spike class: events within 1 mm and 1 cm coalesced at the event validate (§3.8; Q180 (a), hardening round S7) (46)
+     ✓ fusion river seed 7 water #0 (4): validates for every use it failed on, byte for byte 418ms
+ ✓ |kernel| test/skeleton/tolerant.test.ts (10 tests) 339ms
+ ✓ |kernel| test/tx/savepoint.test.ts (47 tests) 2780ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 2030ms
+ ✓ |kernel| test/noise/adapter.test.ts (5 tests) 509ms
+   ✓ the simplex-noise adapter (§14: one adapter file; C-0065) (5)
+     ✓ takes values in [−1, 1] and is 0 on the lattice corners (simplex noise's own property) 388ms
+ ✓ |kernel| test/tx/source.test.ts (12 tests) 12ms
+ ✓ |kernel-tiny| test/tx/savepoint.test.ts (47 tests) 3462ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 2634ms
+ ✓ |kernel-tiny| test/tx/source.test.ts (12 tests) 11ms
+
+ Test Files  14 passed (14)
+      Tests  282 passed (282)
+   Start at  18:59:36
+   Duration  39.91s (tests 74%, transform 14%, import 11%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s21/scan/chunk-002.json

@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 2776ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 1744ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 469ms
+ ✓ |layout| test/siting/rings.test.ts (7 tests) 6980ms
+   ✓ the walls drawn by the town's key (4)
+     ✓ is the town's own whatever its size and its frame, and the run's as the bare fixture's 6546ms
+ ✓ |layout| test/siting/rounded.test.ts (23 tests) 5338ms
+   ✓ landShare: the weight of the chosen land over the weight of the ground (4)
+     ✓ the same nodes in another order of indices give the same shares, bit for bit 502ms
+   ✓ the land is the nearest any level gives (4)
+     ✓ over 200 drawn connected choices, with water, held nodes and land asked beside what was chosen 1341ms
+     ✓ at the jump, where a part cut off joins again whole, the smaller miss is taken: less land or more 2022ms
+   ✓ the shapes, flat ground, a reach of 150 m (9)
+     ✓ the flat fixture's stage 1: the same land, and the points on the roads gone 971ms
+ ✓ |layout| test/siting/selection.test.ts (9 tests) 15675ms
+   ✓ levelSet answers as on a fresh field, whatever it was asked before (7)
+     ✓ after S3 to S5 of the small fixture every stage holds the level set a fresh field gives 4215ms
+   ✓ no source of the package writes what a kept selection stands on (2)
+     ✓ no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 5788ms
+     ✓ it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value 5038ms
+ ✓ |layout| test/siting/threshold.test.ts (5 tests) 766ms
+   ✓ stageThreshold equals the reading by node numbers (5)
+     ✓ the flat fixture's own field, at its stages' lands and beyond them 517ms
+ ✓ |model| test/digest/canonical.test.ts (2 tests) 5ms
+
+ Test Files  6 passed (6)
+      Tests  54 passed (54)
+   Start at  02:57:17
+   Duration  40.52s (tests 79%, transform 13%, import 7%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-066.json

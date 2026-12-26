@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |model| test/identity/city.test.ts (3 tests) 3380ms
+   ✓ §6.1 distinctness: lineage hashes distinct over a synthetic city of more than 10⁵ entities (3)
+     ✓ mints more than 10⁵ entities with 0 lineage-hash collisions in the census 2013ms
+     ✓ holds a pair differing in each lane alone, so the census guards every lane of the encoder 1332ms
+ ✓ |model| test/identity/lineage.test.ts (12 tests) 80ms
+ ✓ |model| test/identity/mint.test.ts (25 tests) 680ms
+   ✓ §6.3: collisions resolved identically under any input order, by the batch’s lineage hashes (1)
+     ✓ equals the oracle and is unmoved by any permutation of the records, the live set and the tombstones 651ms
+ ✓ |model| test/match/assign.test.ts (17 tests) 404ms
+ ✓ |model| test/match/carry.test.ts (4 tests) 311ms
+ ✓ |model| test/match/source.test.ts (3 tests) 104ms
+ ✓ |model| test/match/split.test.ts (6 tests) 13ms
+stdout | test/match/synthetic.test.ts > §6.3's synthetic anchor sets (reported here; gating in the timing phase) > the outcomes: a related re-derivation hands on all but the churned share; an unrelated town hands on next to nothing; 0 duplicate ids
+[M0-d-05b] district: {"survive":0,"succeed":433,"tombstone":17,"fresh":17}
+[M0-d-05b] city: {"survive":0,"succeed":28494,"tombstone":1506,"fresh":1506}
+[M0-d-05b] city-unrelated: {"survive":0,"succeed":136,"tombstone":29864,"fresh":29864}
+[M0-d-05b] metropolis: {"survive":0,"succeed":75958,"tombstone":4042,"fresh":4042}
+
+stdout | test/match/synthetic.test.ts > §6.3's synthetic anchor sets (reported here; gating in the timing phase) > runs each set through the harness and reports per-entity time in the record shape (CONTENDED; nothing asserted on a time)
+[M0-d-05b contended] district: point 3.473 µs × 450 (budget 2), overlap 0.000 µs × 0 (budget 20); per kind: building 3.473
+[M0-d-05b contended] city: point 4.256 µs × 29000 (budget 2), overlap 9.539 µs × 1000 (budget 20); per kind: water 8.338, enceinte 9.839, junction 4.348, block 4.263, cell 4.029, building 4.272
+[M0-d-05b contended] city-unrelated: point 3.406 µs × 29000 (budget 2), overlap 5.647 µs × 1000 (budget 20); per kind: water 4.211, enceinte 6.064, junction 2.143, block 2.276, cell 2.337, building 2.951
+[M0-d-05b contended] metropolis: point 4.627 µs × 80000 (budget 2), overlap 0.000 µs × 0 (budget 20); per kind: block 4.627
+
+ ✓ |model| test/match/synthetic.test.ts (7 tests) 3646ms
+   ✓ §6.3's synthetic anchor sets (reported here; gating in the timing phase) (7)
+     ✓ the outcomes: a related re-derivation hands on all but the churned share; an unrelated town hands on next to nothing; 0 duplicate ids 1070ms
+     ✓ runs each set through the harness and reports per-entity time in the record shape (CONTENDED; nothing asserted on a time) 2057ms
+     ✓ the classes add up to the whole call on a real set under an irregular clock 360ms
+ ✓ |model| test/match/way.test.ts (10 tests) 78ms
+ ✓ |model| test/records/records.test.ts (5 tests) 6ms
+ ✓ |model| test/scaffold/smoke.test.ts (3 tests) 12ms
+ ✓ |model| test/schema/schema.test.ts (5 tests) 22ms
+
+ Test Files  12 passed (12)
+      Tests  100 passed (100)
+   Start at  07:29:13
+   Duration  16.31s (tests 59%, import 22%, transform 16%, setup 3%)
+
+    Isolate  12 workers spawned · ~119ms startup each (spawn + environment, per file)
+             at least ~1.31s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/related/chunk-034.json

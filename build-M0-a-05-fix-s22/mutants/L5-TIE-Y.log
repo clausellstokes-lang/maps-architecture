@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/gateEnds.test.ts (13 tests | 1 failed) 13515ms
+   ❯ LINE 5: the rule on the search's own call (`portSearch`) (5)
+     × of two the nearer; at one distance the lower y, then the lower x 23ms
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 163 passed (164)
+   Start at  21:48:50
+   Duration  38.74s (tests 92%, transform 5%, import 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 5: the rule on the search's own call (`portSearch`) > of two the nearer; at one distance the lower y, then the lower x
+AssertionError: expected [ [ 1990, 2015 ], [ 3500, 2000 ] ] to deeply equal [ [ 1990, 1985 ], [ 3500, 2000 ] ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  [
+    [
+      1990,
+-     1985,
++     2015,
+    ],
+    [
+      3500,
+      2000,
+    ],
+
+ ❯ test/insert/step3-5/gateEnds.test.ts:246:93
+    244|     expect(ends(search(stubs(0, [1990, 1985], [1990, 2016]), 0, [2000,…
+    245|     expect(ends(search(stubs(0, [1990, 1984], [1990, 2015]), 0, [2000,…
+    246|     expect(ends(search(stubs(0, [1990, 1985], [1990, 2015]), 0, [2000,…
+       |                                                                                             ^
+    247|     // one way through both, so they stand on one y
+    248|     const p = framed(4000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

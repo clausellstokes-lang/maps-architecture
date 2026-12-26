@@ -1,0 +1,56 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |testkit| test/determinism/renumber.test.ts (20 tests) 12722ms
+   ✓ renumberSlots(plat, seed): the same arena under other slot numbers (9)
+     ✓ permutes every slot table (vertex, pair, face per level, role row), moving slots (vertices, pairs, faces of some level), and leaves the original unchanged 338ms
+   ✓ the bar: renumbering + next op gives identical output on every constructive arena (§13.1, §16 M0 (a)) (5)
+     ✓ every M0 constructive case that builds an arena, two draws each: fresh, again, reversed and renumbered slots before every batch 7765ms
+     ✓ a case's later steps run whole under renumbering: removals, inserts after a rebuild, a query or an S9 step, district rebuilds (hardening round S1, N-4) 1086ms
+     ✓ geom/cut-through-vertex reaches its own refusal (the face found off the cut, N-5), and no constructive batch throws in the harness 913ms
+     ✓ the constructive arenas commit: most next ops write, and none differs from its renumbered run 938ms
+     ✓ with the stored starts re-drawn too (past the clause, C-0199 (2)): the arena after every batch is identical 684ms
+   ✓ the record's canonical orders and the kernel's tie-breaks, met by renumbering (hardening round S1, N-2, N-3) (2)
+     ✓ a batch listing two promoted vertices, two demoted edges, several role keys: each list as the record keeps it, identical on every renumbered arena 306ms
+ ✓ |testkit| test/edge/cells.test.ts (5 tests) 40137ms
+   ✓ the frame column's cells (B-EDGE, PLAT_EDGE_SEEDS = 10) (5)
+     ✓ cell/cliff×frame 888ms
+     ✓ cell/river×frame 553ms
+     ✓ cell/bridge×frame 29197ms
+     ✓ cell/wall×frame 9492ms
+ ✓ |testkit| test/edge/classes.test.ts (16 tests) 5637ms
+   ✓ §13.1's per-class degenerate inputs (B-EDGE, PLAT_EDGE_SEEDS = 10) (16)
+     ✓ class/F-WORK/zero-length 997ms
+     ✓ class/F-WORK/zero-area 943ms
+     ✓ class/F-WORK/self-touching 1366ms
+     ✓ class/F-WORK/collinear 782ms
+     ✓ class/F-WORK/coincident 706ms
+ ✓ |testkit| test/edge/control.test.ts (13 tests) 24258ms
+   ✓ the harness's pieces leave the base's run unchanged (the real stages, no mock stage) (2)
+     ✓ the S5 driver reproduces the registered S5 adapter: the same stage-end digests, report and S5 outputs 23175ms
+     ✓ an unplanted façade (a plant that never fires) leaves every stage-end digest as the plain chain 891ms
+ ✓ |testkit| test/edge/coverage.test.ts (8 tests) 55ms
+ ✓ |testkit| test/edge/ep01-s1-s3-s4.test.ts (16 tests) 53121ms
+   ✓ EP-01 at S1's L0 batch, the S3 slice's commits and S4 (B-EDGE, PLAT_EDGE_SEEDS = 10) (16)
+     ✓ EP-01/S1/zero-length 1010ms
+     ✓ EP-01/S1/zero-area 676ms
+     ✓ EP-01/S1/self-touching 3190ms
+     ✓ EP-01/S1/collinear 474ms
+     ✓ EP-01/S1/coincident 353ms
+     ✓ EP-01/S3/zero-length 5655ms
+     ✓ EP-01/S3/zero-area 6108ms
+     ✓ EP-01/S3/self-touching 5179ms
+     ✓ EP-01/S3/collinear 4489ms
+     ✓ EP-01/S3/coincident 4268ms
+     ✓ EP-01/S4/zero-length 4252ms
+     ✓ EP-01/S4/zero-area 4402ms
+     ✓ EP-01/S4/self-touching 4284ms
+     ✓ EP-01/S4/collinear 4457ms
+     ✓ EP-01/S4/coincident 4313ms
+
+ Test Files  6 passed (6)
+      Tests  78 passed (78)
+   Start at  16:30:28
+   Duration  147.31s (tests 93%, transform 4%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-080.json

@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/plan/town.test.ts (8 tests) 1176ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1076ms
+ ✓ |layout| test/infill/fabric/strips.test.ts (4 tests) 395ms
+   ✓ S8 inside the wall’s strips (M0-c-02’s committed strips, the small flat site) (4)
+     ✓ every lane end on the setback line stays there, square to it (85–95°) 350ms
+ ✓ |layout| test/infill/fabric/width.test.ts (8 tests) 51ms
+ ✓ |layout| test/infill/planner/corner.test.ts (15 tests) 514ms
+ ✓ |layout| test/infill/planner/determinism.test.ts (12 tests) 190ms
+ ✓ |layout| test/infill/planner/ends.test.ts (22 tests) 196ms
+ ✓ |layout| test/infill/planner/faceset.test.ts (8 tests) 396ms
+ ✓ |layout| test/infill/planner/fillet.test.ts (9 tests) 433ms
+ ✓ |layout| test/infill/planner/frame.test.ts (7 tests) 18ms
+ ✓ |layout| test/infill/planner/holed.test.ts (8 tests) 136ms
+ ✓ |layout| test/infill/planner/sides.test.ts (15 tests) 76ms
+ ✓ |layout| test/infill/planner/start.test.ts (30 tests) 416ms
+
+ Test Files  12 passed (12)
+      Tests  146 passed (146)
+   Start at  07:25:08
+   Duration  22.91s (import 61%, tests 19%, transform 17%, setup 2%)
+
+     Import  |layout| 356 modules were evaluated 3125 times · 13.04s total, 61% of tracked time
+             ~11.56s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/related/chunk-030.json

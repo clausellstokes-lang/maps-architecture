@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |site| test/terrain/relief-bar.test.ts (3 tests) 806ms
+   ✓ §13.1 / §16 M0 (e): the relief fixtures (the exit bar) (3)
+     ✓ the same bar at TOWN and METROPOLIS: the 3 000 m fixture stores unclamped, the 40 000 m one clamps and counts 355ms
+ ✓ |site| test/terrain/resources.test.ts (17 tests) 491ms
+ ✓ |site| test/terrain/sampler.test.ts (7 tests) 202ms
+ ✓ |site| test/terrain/strategy.test.ts (13 tests) 2248ms
+   ✓ baseTerrain.terrain(bp, ctx, k) (§4.12) (8)
+     ✓ two runs of one blueprint and seed are byte-identical; another seed gives another terrain 1233ms
+   ✓ S1 (1)'s heightfield mechanism (§4.2 S1 (1)) (5)
+     ✓ adds the fine octave inside the frame (the built extent at S1) only: the margin is the coarse grid's bilinear refinement 552ms
+ ✓ |site| test/water/crossings.test.ts (12 tests) 146ms
+ ✓ |site| test/water/exit-bar.test.ts (2 tests) 84996ms
+   ✓ the exit bar: S1's L0 batch on 100 river seeds (§4.2 S1 (5), (8), (9); §16 M0 (e)) (2)
+     ✓ 100 seeds on the CITY rung (100 ha frame): every commit holds every hard invariant, every deck_end resolves, sites ≥ 40 m apart, every deck within ±10° of the averaged flow's normal 20005ms
+     ✓ three full CITY frames, among them a ring the fast path refuses (the kernel's buffer takes it): the same checks 64987ms
+
+ Test Files  6 passed (6)
+      Tests  54 passed (54)
+   Start at  16:27:39
+   Duration  94.92s (tests 95%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-071.json

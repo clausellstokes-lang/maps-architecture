@@ -1,0 +1,233 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/clearGround.test.ts (21 tests | 11 failed) 58250ms
+   ❯ LINES 1 and 2 (round S22): fewer readings, the same insertion (18)
+     × B-FUZZ's random family: the two ways leave the same, under a work limit too 1201ms
+     × gen.ts's constructive sequences: the two ways leave the same, under a work limit too 3318ms
+     × chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the short way is taken 3999ms
+     × register/n43a-buffer.json, 1 case: the two ways leave the same 1226ms
+     × register/n43b-s25.json, 1 case: the two ways leave the same 244ms
+     × register/n43b-s60.json, 1 case: the two ways leave the same 420ms
+     × register/pass2.json, 4 cases: the two ways leave the same 4648ms
+     × register/s12-forms.json, 6 cases: the two ways leave the same 458ms
+     × register/s14-rescues.json, 10 cases: the two ways leave the same 5946ms
+     × register/s15-routerset.json, 14 cases: the two ways leave the same 2308ms
+     × register/s6-lifecycle.json, 14 cases: the two ways leave the same 3090ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  11 failed | 22 passed (33)
+   Start at  21:23:52
+   Duration  62.25s (tests 95%, transform 4%, import 1%)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > B-FUZZ's random family: the two ways leave the same, under a work limit too
+Error: Property failed after 20 tests
+{ seed: 20261225, path: "19", endOnFailure: true }
+Counterexample: [[{"level":1,"cls":"optional","points":[[1530.5,3087],[1695,3049],[1789.25,2444],[1154.5,563],[707.25,2971.5],[2791.5,1921],[1467,1998],[3839.25,2165.5],[540,3646.5]],"closed":true}],{"level":1,"cls":"mandatory","points":[[42,8.5],[2066.5,2189.5],[3956,1133],[2396,505.5],[681.5,3640.25],[2353.25,3956.5],[1700.499999,1175.499999],[1519,1363],[46,2393]],"closed":false},8.048567111710973e-248]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/clearGround.test.ts:164:8
+    162|
+    163|   it('B-FUZZ\'s random family: the two ways leave the same, under a wo…
+    164|     fc.assert(fc.property(fc.array(chainCase(coarseLevel, 0), { maxLen…
+       |        ^
+    165|       agree('framed', [...[...base].sort((a, b) => a.level - b.level),…
+    166|     }), { ...FUZZ_PARAMS, numRuns: Math.ceil(RUNS / 5) });
+
+Caused by: AssertionError: chain 1, the kernel against the old way: line 4: journal {"vertices":[15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41],"pairs":[18,19,21,23,25,28,30,34,36,38,40,42,44,48,50,53, | now: journal {"vertices":[15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41],"pairs":[18,19,21,23,25,28,30,34,36,38,40,42,44,48,50,53,
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:165:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > gen.ts's constructive sequences: the two ways leave the same, under a work limit too
+Error: Property failed after 86 tests
+{ seed: 20261225, path: "85", endOnFailure: true }
+Counterexample: [458785312,9.404805377550442e-132]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/clearGround.test.ts:171:8
+    169|
+    170|   it('gen.ts\'s constructive sequences: the two ways leave the same, u…
+    171|     fc.assert(fc.property(fc.integer({ min: 1, max: 0x7fffffff }), sha…
+       |        ^
+    172|       const rnd = generator(seed);
+    173|       const n = intIn(rnd, 1, 6);
+
+Caused by: AssertionError: chain 4, the kernel against the old way: line 4: journal {"vertices":[30,31,32,33,34,35,36,37,38,39,40],"pairs":[34,38,40,43,45,47],"split":[50,25,26,42,40,44],"steiner":4,"changed":[{"item":{"kind":1,"level": | now: journal {"vertices":[30,31,32,33,34,35,36,37,38,39,40],"pairs":[34,38,40,43,45,47],"split":[50,25,26,42,40,44],"steiner":4,"changed":[{"item":{"kind":1,"level":
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:175:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the short way is taken
+Error: Property failed after 83 tests
+{ seed: 20261225, path: "82", endOnFailure: true }
+Counterexample: [2147483634,3.4863142160533686e-292,1.121046827274868e-12]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/clearGround.test.ts:184:8
+    182|
+    183|   it('chains over mostly empty ground, every level: the two ways leave…
+    184|     fc.assert(fc.property(fc.integer({ min: 1, max: 0x7fffffff }), sha…
+       |        ^
+    185|       const rnd = generator(seed);
+    186|       const n = intIn(rnd, 1, 3);
+
+Caused by: AssertionError: chain 2, the kernel against the old way: line 4: journal {"vertices":[25,26,27,28,29,30,31,32,33,34,35,36],"pairs":[29,31,34,40,42,44],"split":[16,37,33,30,18,61],"steiner":0,"changed":[{"item":{"kind":1,"leve | now: journal {"vertices":[25,26,27,28,29,30,31,32,33,34,35,36],"pairs":[29,31,34,40,42,44],"split":[16,37,33,30,18,61],"steiner":0,"changed":[{"item":{"kind":1,"leve
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:188:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/n43a-buffer.json, 1 case: the two ways leave the same
+AssertionError: chain 118, the kernel against the old way: line 4: journal {"vertices":[111,112],"pairs":[129,132],"split":[130,134],"steiner":0,"changed":[{"item":{"kind":1,"level":0,"slot":65},"homeBefore":-1,"successor":{"ki | now: journal {"vertices":[111,112],"pairs":[129,132],"split":[130,134],"steiner":0,"changed":[{"item":{"kind":1,"level":0,"slot":65},"homeBefore":-1,"successor":{"ki
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:225:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/n43b-s25.json, 1 case: the two ways leave the same
+AssertionError: chain 26, the kernel against the old way: line 4: journal {"vertices":[26,27,28],"pairs":[33,35,37],"split":[51,10,44],"steiner":0,"changed":[{"item":{"kind":1,"level":0,"slot":25},"homeBefore":-1,"successor":{ | now: journal {"vertices":[26,27,28],"pairs":[33,35,37],"split":[51,10,44],"steiner":0,"changed":[{"item":{"kind":1,"level":0,"slot":25},"homeBefore":-1,"successor":{
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:225:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/n43b-s60.json, 1 case: the two ways leave the same
+AssertionError: chain 16, the kernel against the old way: line 4: journal {"vertices":[17,18,19],"pairs":[19,21,23],"split":[19,20,27],"steiner":0,"changed":[{"item":{"kind":1,"level":0,"slot":9},"homeBefore":-1,"successor":{" | now: journal {"vertices":[17,18,19],"pairs":[19,21,23],"split":[19,20,27],"steiner":0,"changed":[{"item":{"kind":1,"level":0,"slot":9},"homeBefore":-1,"successor":{"
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:225:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/pass2.json, 4 cases: the two ways leave the same
+AssertionError: chain 2, the kernel against the old way: line 4: journal {"vertices":[333,334,335,336],"pairs":[442],"split":[224],"steiner":1,"changed":[{"item":{"kind":2,"level":2,"slot":47},"homeBefore":-1,"successor":{"ki | now: journal {"vertices":[333,334,335,336],"pairs":[442],"split":[224],"steiner":1,"changed":[{"item":{"kind":2,"level":2,"slot":47},"homeBefore":-1,"successor":{"ki
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:225:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s12-forms.json, 6 cases: the two ways leave the same
+AssertionError: chain 0, the kernel against the old way: line 4: journal {"vertices":[23,24,25,26,27,28,29,30,31,32,33,34,35,36,37],"pairs":[26,27,29,32,35,37,39,43,46,48,50],"split":[28,8,42,20,14,45,13,51,8,61,11],"steiner" | now: journal {"vertices":[23,24,25,26,27,28,29,30,31,32,33,34,35,36,37],"pairs":[26,27,29,32,35,37,39,43,46,48,50],"split":[28,8,42,20,14,45,13,51,8,61,11],"steiner"
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:225:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s14-rescues.json, 10 cases: the two ways leave the same
+AssertionError: chain 18, the kernel against the old way: line 4: journal {"vertices":[18,19,20,21,22],"pairs":[23,25,27,29],"split":[20,27,24,14],"steiner":0,"changed":[{"item":{"kind":1,"level":0,"slot":10},"homeBefore":-1," | now: journal {"vertices":[18,19,20,21,22],"pairs":[23,25,27,29],"split":[20,27,24,14],"steiner":0,"changed":[{"item":{"kind":1,"level":0,"slot":10},"homeBefore":-1,"
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:225:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s15-routerset.json, 14 cases: the two ways leave the same
+AssertionError: chain 46, the kernel against the old way: line 4: journal {"vertices":[47,48],"pairs":[54,56],"split":[94,90],"steiner":0,"changed":[{"item":{"kind":1,"level":0,"slot":47},"homeBefore":-1,"successor":{"kind":1, | now: journal {"vertices":[47,48],"pairs":[54,56],"split":[94,90],"steiner":0,"changed":[{"item":{"kind":1,"level":0,"slot":47},"homeBefore":-1,"successor":{"kind":1,
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:225:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s6-lifecycle.json, 14 cases: the two ways leave the same
+AssertionError: chain 2, the kernel against the old way: line 4: journal {"vertices":[22,23,24,25],"pairs":[30,32],"split":[56,52],"steiner":0,"changed":[{"item":{"kind":1,"level":1,"slot":28},"homeBefore":-1,"successor":{"ki | now: journal {"vertices":[22,23,24,25],"pairs":[30,32],"split":[56,52],"steiner":0,"changed":[{"item":{"kind":1,"level":1,"slot":28},"homeBefore":-1,"successor":{"ki
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:225:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+

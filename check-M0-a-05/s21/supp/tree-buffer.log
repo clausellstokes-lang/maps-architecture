@@ -1,0 +1,73 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |kernel| test/arr/booleans-buffers/buffer.test.ts (28 tests | 1 failed) 7291ms
+   ✓ buffer: strips and ends on one straight segment (4)
+     ✓ a flat end stops the strip at its end point: the exact rectangle 40ms
+     ✓ a square end extends the strip by the half-width beyond its end point 18ms
+     ✓ a round end is a fan of chords on the circle (every vertex within the half-width, none beyond it by more than the snap) 32ms
+     ✓ reports no move warning: nothing moved beyond the hot pixel (an unattracted case of §3.7) 5ms
+   ✓ the round chords: the sagitta rule (§3.7) (3)
+     ✓ ≈ 27 chords per full circle at a 3 m radius (27 or 28, the ceiling of 2π ÷ 2·acos(1 − 2 ÷ 300)) 0ms
+     ✓ every step keeps a sagitta of at most 2 cm, and one step fewer would not 1ms
+     ✓ a round end of 3 m takes half a circle of chords: 13–15 arc vertices beyond the end point 24ms
+   ✓ buffer: joins (§3.7; §13.1 further limits) (9)
+     ✓ a miter join extends the two outer edges to their meeting point 18ms
+     ✓ a square join cuts the corner square at the half-width from the vertex 12ms
+     ✓ a round join keeps every vertex within the half-width of the chain 11ms
+     ✓ the miter limit: a sharp turn is cut square at twice the half-width from the vertex 23ms
+     ✓ a miter within the limit (a right angle: √2 · w < 2 w) is not cut 11ms
+     ✓ a reversal (a 180° turn) joins ahead of the vertex under every join kind 25ms
+     ✓ the miter limit on both sides of its bound: a 110° turn keeps its miter point (w ÷ cos 55° ≈ 1.74 w), a 125° turn is cut at 2 w 17ms
+     ✓ with per-point half-widths a join uses its vertex’s own half-width (C-0196 (2)) 9ms
+     ✓ a straight-on vertex has no join: the strip is the one rectangle 5ms
+   ✓ buffer: half-widths (4)
+     ✓ per-point half-widths make each segment a trapezoid (§3.7: sampled at each end) 4ms
+     ✓ one half-width per input point of every chain, in order 7ms
+     ✓ a list of another length, a negative or a non-finite half-width is the caller’s error 1ms
+     ✓ a coordinate off the lattice is E_OUT_OF_RANGE 1ms
+   ✓ buffer: the empty result (§3.11) (2)
+     ✓ no chain, a zero half-width and a chain of one distinct point are E_DEGENERATE empty 0ms
+     ✓ a part the first union level would leave alone still passes the insertion rules: a 3 cm buffer collapses to empty, no sub-minEdge ring 8ms
+   ❯ a property over random chains: valid output covering every chain point, inside the half-width (4)
+     ✓ every output ring simple, outer rings counter-clockwise, every vertex within 2 w (+ √2 · attractCm when attracted) of the chain 6553ms
+     × Q211: the chain the scratch overlay finds no route on gives one ring that holds every clause 416ms
+     ✓ the clauses bind: a planted result that breaks one is named by it 1ms
+     ✓ bufferParts gives counter-clockwise lattice parts only 0ms
+   ✓ the scaled quotient: buffer and insetRing divide through num/exact.ts divScaled (§3.2 (8), C-0044) (2)
+     ✓ the same value — or the same null — on the boundary values (negative, half, the floor 2⁻²⁰, max, infinite, NaN) 19ms
+     ✓ the same value on the quotients the folder’s constructions take: sagitta, arc steps, miter, cut legs, clips 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > a property over random chains: valid output covering every chain point, inside the half-width > Q211: the chain the scratch overlay finds no route on gives one ring that holds every clause
+AssertionError: expected { ok: true, …(2) } to match object { Object (ok, code, ...) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "E_INVARIANT",
+-   "detail": StringMatching /^insert: no route from/,
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ test/arr/booleans-buffers/buffer.test.ts:286:79
+    284|
+    285|   it('Q211: the chain the scratch overlay finds no route on gives one …
+    286|     expect(buffer([Q211.chain], Q211.w, 'round', 'round', { by: 'overl…
+       |                                                                               ^
+    287|     const r = buffer([Q211.chain], Q211.w, 'round', 'round');
+    288|     expect(brokenClause(Q211.chain, Q211.w, r)).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 passed (28)
+   Start at  20:40:43
+   Duration  9.42s (tests 80%, transform 17%, import 2%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s21/supp/tree-buffer.json

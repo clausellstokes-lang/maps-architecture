@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/gateEnds.test.ts (13 tests | 1 failed) 12864ms
+   ❯ LINE 3 (round S22): a written gate path with an edge outside every L0 face is undone and searched past (1)
+     × s22/outside-the-frame, handed a path to its end outside the frame first: written, refused, the next one lands on the frame and commits as without it 217ms
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 163 passed (164)
+   Start at  21:42:49
+   Duration  36.71s (tests 93%, transform 5%, import 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 3 (round S22): a written gate path with an edge outside every L0 face is undone and searched past > s22/outside-the-frame, handed a path to its end outside the frame first: written, refused, the next one lands on the frame and commits as without it
+AssertionError: E_INVARIANT insert: no route from (3087, 1822) to (4070, 2241) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route's farthest vertex (3895, 2019), 135.6 cm off: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/gateEnds.test.ts:180:55
+    178|     searches.length = 0;
+    179|     const r = insert(p, last);
+    180|     expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+       |                                                       ^
+    181|     if (!r.ok) return;
+    182|     expect(searches).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

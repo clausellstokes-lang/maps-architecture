@@ -1,0 +1,55 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |testkit| test/edge/coverage.test.ts (8 tests) 87ms
+ ✓ |testkit| test/edge/ep01-s1-s3-s4.test.ts (16 tests) 42234ms
+   ✓ EP-01 at S1's L0 batch, the S3 slice's commits and S4 (B-EDGE, PLAT_EDGE_SEEDS = 10) (16)
+     ✓ EP-01/S1/zero-length 935ms
+     ✓ EP-01/S1/zero-area 429ms
+     ✓ EP-01/S1/self-touching 2922ms
+     ✓ EP-01/S1/collinear 387ms
+     ✓ EP-01/S3/zero-length 4693ms
+     ✓ EP-01/S3/zero-area 3963ms
+     ✓ EP-01/S3/self-touching 4362ms
+     ✓ EP-01/S3/collinear 4100ms
+     ✓ EP-01/S3/coincident 3591ms
+     ✓ EP-01/S4/zero-length 3330ms
+     ✓ EP-01/S4/zero-area 3285ms
+     ✓ EP-01/S4/self-touching 3179ms
+     ✓ EP-01/S4/collinear 3361ms
+     ✓ EP-01/S4/coincident 3398ms
+ ✓ |testkit| test/edge/ep01-s5a.test.ts (6 tests) 48900ms
+   ✓ EP-01 at S5a (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5a/zero-length 11185ms
+     ✓ EP-01/S5a/zero-area 10674ms
+     ✓ EP-01/S5a/self-touching 10344ms
+     ✓ EP-01/S5a/collinear 9897ms
+     ✓ EP-01/S5a/coincident 6793ms
+ ✓ |testkit| test/edge/ep01-s5b.test.ts (6 tests) 69718ms
+   ✓ EP-01 at S5b (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5b/zero-length 22283ms
+     ✓ EP-01/S5b/zero-area 9953ms
+     ✓ EP-01/S5b/self-touching 18323ms
+     ✓ EP-01/S5b/collinear 9912ms
+     ✓ EP-01/S5b/coincident 9241ms
+ ✓ |testkit| test/edge/ep01-s5c.test.ts (6 tests) 48708ms
+   ✓ EP-01 at S5c (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5c/zero-length 10957ms
+     ✓ EP-01/S5c/zero-area 9798ms
+     ✓ EP-01/S5c/self-touching 9599ms
+     ✓ EP-01/S5c/collinear 9247ms
+     ✓ EP-01/S5c/coincident 9101ms
+ ✓ |testkit| test/edge/ep01-s5d.test.ts (6 tests) 105055ms
+   ✓ EP-01 at S5d (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5d/zero-length 22502ms
+     ✓ EP-01/S5d/zero-area 21763ms
+     ✓ EP-01/S5d/self-touching 20245ms
+     ✓ EP-01/S5d/collinear 20535ms
+     ✓ EP-01/S5d/coincident 20004ms
+
+ Test Files  6 passed (6)
+      Tests  48 passed (48)
+   Start at  00:27:07
+   Duration  324.74s (tests 97%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-081.json

@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |kernel| test/faces/shared.test.ts (6 tests) 1408ms
+   ✓ src/faces: the shared predicates (kernel-plan.md §1.6) (6)
+     ✓ insideRing equals the folder's own ring test on random star faces, off the rings and at their vertices' heights 1240ms
+ ✓ |kernel| test/faces/proveSubdivision.test.ts (45 tests) 486ms
+ ✓ |kernel| test/faces/split.test.ts (33 tests) 325ms
+ ✓ |kernel| test/gate/layers.test.ts (5 tests) 130ms
+ ✓ |kernel| test/gate/parts.test.ts (5 tests) 178ms
+ ✓ |kernel| test/gate/roles.test.ts (4 tests) 58ms
+
+ Test Files  6 passed (6)
+      Tests  98 passed (98)
+   Start at  02:22:12
+   Duration  6.49s (tests 45%, transform 31%, import 20%, setup 3%)
+
+    Isolate  6 workers spawned · ~105ms startup each (spawn + environment, per file)
+             at least ~526ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-025.json

@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-row.test.ts (2 tests) 10ms
+ ✓ |testkit| test/layout/growth-s5cd/derivation-unit.test.ts (2 tests) 5271ms
+   ✓ S5c’s batch through the issue-order harness (M0-d-08) (2)
+     ✓ commits bit for bit alike: fresh, again, slots reversed, slots renumbered 3027ms
+     ✓ its record — ways keyed by the growth stage in acceptance order — is the same on every slot assignment 2241ms
+stdout | test/layout/growth-s5cd/drift-grown.test.ts > §13.5 growth drift on S5c’s grown streets (a pool that can fail) > dense_core: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows
+{"regime":"dense_core","windows":192,"p50":20.334041099244185,"p90":47.406326220593165,"over90":0}
+
+stdout | test/layout/growth-s5cd/drift-grown.test.ts > §13.5 growth drift on S5c’s grown streets (a pool that can fail) > ribbon: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows
+{"regime":"ribbon","windows":644,"p50":17.334206294378852,"p90":45.89565793086854,"over90":0}
+
+ ✓ |testkit| test/layout/growth-s5cd/drift-grown.test.ts (2 tests) 163565ms
+   ✓ §13.5 growth drift on S5c’s grown streets (a pool that can fail) (2)
+     ✓ dense_core: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows 15310ms
+     ✓ ribbon: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows 148251ms
+ ✓ |testkit| test/layout/growth-s5cd/drift.test.ts (7 tests) 798ms
+ ✓ |testkit| test/layout/growth-s5cd/intermediates.test.ts (5 tests) 40624ms
+   ✓ S5c absorbs its own intermediates on the registered plain seeds (census R-36) (5)
+     ✓ plain seed 9: the stage succeeds; the unmarked end is an intermediate, never a refusal 10974ms
+     ✓ plain seed 17: the stage succeeds; the unmarked end is an intermediate, never a refusal 9945ms
+     ✓ plain seed 20: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 10248ms
+     ✓ plain seed 23: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 9454ms
+ ✓ |testkit| test/layout/infill-fabric/abandon.test.ts (5 tests) 3250ms
+   ✓ an end row that cannot be written is a touched refusal: the ladder goes on on the live face (notes N-16) (2)
+     ✓ F-CUT holed #330, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 539ms
+     ✓ F-CUT holed #464, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 2516ms
+
+ Test Files  6 passed (6)
+      Tests  23 passed (23)
+   Start at  00:37:09
+   Duration  221.70s (tests 97%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-090.json

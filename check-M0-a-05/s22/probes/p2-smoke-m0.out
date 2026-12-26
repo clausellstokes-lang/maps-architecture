@@ -1,0 +1,600 @@
+1	K	4	packed	E_BELOW_MIN_EDGE:69781e09b5317c6c,ok	ok	13d837f3513b17c9	0
+1	G	4	packed	E_BELOW_MIN_EDGE:69781e09b5317c6c,ok	as-before
+2	K	2	grid	ok,ok	ok	12fe88cd3e774a6b	0
+2	G	2	grid	ok,ok	as-before
+3	K	3	grid	E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,ok	ok	e56e4ee34d77d19e	0
+3	G	3	grid	E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,ok	as-before
+4	K	2	packed	ok,ok,ok,E_LEVEL:98f8bec6208925b3	ok	f8ede73b913f994e	0
+4	G	2	packed	ok,ok,ok,E_LEVEL:98f8bec6208925b3	as-before
+5	K	4	grid	ok,ok	ok	a22f608a672abbe3	0
+5	G	4	grid	ok,ok	as-before
+6	K	4	grid	ok,E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371	ok	7bb579494c6e6961	0
+6	G	4	grid	ok,E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371	as-before
+7	K	2	grid	ok,ok,E_LEVEL:98f8bec6208925b3,ok,ok	ok	7072c0c5722de2ff	0
+7	G	2	grid	ok,ok,E_LEVEL:98f8bec6208925b3,ok,ok	as-before
+8	K	3	grid	ok,ok,E_LEVEL:0781e9fda93854cf,ok	ok	235e2da52e5d7c9b	0
+8	G	3	grid	ok,ok,E_LEVEL:0781e9fda93854cf,ok	as-before
+9	K	4	grid	ok,ok,E_BELOW_MIN_EDGE:1bdcb5942f7a1fec,E_BELOW_MIN_EDGE:7ed025af48a891cf	ok	c17c75ed9bc38088	0
+9	G	4	grid	ok,ok,E_BELOW_MIN_EDGE:1bdcb5942f7a1fec,E_BELOW_MIN_EDGE:7ed025af48a891cf	as-before
+10	K	1	packed	E_LEVEL:317162e0111bb0aa,ok,E_LEVEL:317162e0111bb0aa,ok,ok	ok	ca5b7d293a137d6d	0
+10	G	1	packed	E_LEVEL:317162e0111bb0aa,ok,E_LEVEL:317162e0111bb0aa,ok,ok	as-before
+11	K	2	grid	E_KEPT:1466a0888a78778f,E_KEPT:0ae712d6f5b292ee,E_KEPT:b9cc8506d5a3f396,ok	ok	9e259774046438a8	0
+11	G	2	grid	E_KEPT:1466a0888a78778f,E_KEPT:0ae712d6f5b292ee,E_KEPT:b9cc8506d5a3f396,ok	as-before
+12	K	1	packed	E_KEPT:d59c3e1f3ddb287b,E_KEPT:53d6c6d756b0953f	ok	ab0741054a3307e2	0
+12	G	1	packed	E_KEPT:d59c3e1f3ddb287b,E_KEPT:53d6c6d756b0953f	as-before
+13	K	4	grid	ok,E_LEVEL:aeeeee6fcab64371,ok,ok,ok,E_LEVEL:aeeeee6fcab64371	ok	bb1e2efde08a318b	0
+13	G	4	grid	ok,E_LEVEL:aeeeee6fcab64371,ok,ok,ok,E_LEVEL:aeeeee6fcab64371	as-before
+14	K	1	packed	E_LEVEL:317162e0111bb0aa,ok	ok	5a46c86dd0a06547	0
+14	G	1	packed	E_LEVEL:317162e0111bb0aa,ok	as-before
+15	K	1	packed	ok,ok	ok	890c043a3c078707	0
+15	G	1	packed	ok,ok	as-before
+16	K	1	packed	ok,E_LEVEL:317162e0111bb0aa,ok,ok,ok	ok	c5420c503e1a6460	0
+16	G	1	packed	ok,E_LEVEL:317162e0111bb0aa,ok,ok,ok	as-before
+17	K	2	grid	ok,ok	ok	e1236b1efeece414	0
+17	G	2	grid	ok,ok	as-before
+18	K	4	grid	E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371	ok	9dadadaceef0ca19	0
+18	G	4	grid	E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371	as-before
+19	K	2	packed	ok,E_LEVEL:98f8bec6208925b3,ok,ok,E_LEVEL:98f8bec6208925b3	ok	82d4d962e1fc65b5	0
+19	G	2	packed	ok,E_LEVEL:98f8bec6208925b3,ok,ok,E_LEVEL:98f8bec6208925b3	as-before
+20	K	3	packed	ok,E_BELOW_MIN_EDGE:41a49162f33041ca	ok	0b6e629edcdff893	0
+20	G	3	packed	ok,E_BELOW_MIN_EDGE:41a49162f33041ca	as-before
+21	K	3	grid	ok,ok	ok	c9eb42814d09375d	0
+21	G	3	grid	ok,ok	as-before
+22	K	4	packed	ok,ok,ok	ok	97bcd73ef5142865	0
+22	G	4	packed	ok,ok,ok	as-before
+23	K	1	packed	E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_BELOW_MIN_EDGE:9110c8b25616a443	ok	5570425866d55bac	0
+23	G	1	packed	E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_BELOW_MIN_EDGE:9110c8b25616a443	as-before
+24	K	1	grid	E_KEPT:fa541062db52af6b,E_KEPT:0f0722d728b16e22	ok	c6ce83353a31fd0c	0
+24	G	1	grid	E_KEPT:fa541062db52af6b,E_KEPT:0f0722d728b16e22	as-before
+25	K	1	grid	E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,ok	ok	b78ce9d2c9316a22	0
+25	G	1	grid	E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,ok	as-before
+26	K	2	grid	ok,ok,ok,ok,ok,E_LEVEL:98f8bec6208925b3	ok	8578b95594c3d1ee	0
+26	G	2	grid	ok,ok,ok,ok,ok,E_LEVEL:98f8bec6208925b3	as-before
+27	K	2	packed	E_KEPT:c757de3a61a72882,E_KEPT:990149b39f5c8c0b,E_KEPT:52cf6db44542b373,E_KEPT:af2a77bd813d6919	ok	737e1b787dde95d8	0
+27	G	2	packed	E_KEPT:c757de3a61a72882,E_KEPT:990149b39f5c8c0b,E_KEPT:52cf6db44542b373,E_KEPT:af2a77bd813d6919	as-before
+28	K	2	packed	ok,ok,ok,ok,ok	ok	1f16fc990c1de670	0
+28	G	2	packed	ok,ok,ok,ok,ok	as-before
+29	K	4	grid	ok,E_BELOW_MIN_ANGLE:59dde60481a7f143	ok	0256fd081a7a6b16	0
+29	G	4	grid	ok,E_BELOW_MIN_ANGLE:59dde60481a7f143	as-before
+30	K	2	packed	E_LEVEL:98f8bec6208925b3,ok,ok,E_LEVEL:98f8bec6208925b3,ok,E_LEVEL:98f8bec6208925b3	ok	c5812c057809062b	0
+30	G	2	packed	E_LEVEL:98f8bec6208925b3,ok,ok,E_LEVEL:98f8bec6208925b3,ok,E_LEVEL:98f8bec6208925b3	as-before
+31	K	4	packed	E_BELOW_MIN_ANGLE:91e9d15af4d858e5,ok,ok,E_LEVEL:aeeeee6fcab64371	ok	bc628e107ac74c21	0
+31	G	4	packed	E_BELOW_MIN_ANGLE:91e9d15af4d858e5,ok,ok,E_LEVEL:aeeeee6fcab64371	as-before
+32	K	3	packed	ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	ok	4527c1f037748139	0
+32	G	3	packed	ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	as-before
+33	K	4	packed	E_LEVEL:aeeeee6fcab64371,ok	ok	10812efbbc97fd97	0
+33	G	4	packed	E_LEVEL:aeeeee6fcab64371,ok	as-before
+34	K	2	grid	ok,E_LEVEL:98f8bec6208925b3,ok,ok,E_BELOW_MIN_ANGLE:194a546c58af3028	ok	7e1623983ea131c2	0
+34	G	2	grid	ok,E_LEVEL:98f8bec6208925b3,ok,ok,E_BELOW_MIN_ANGLE:194a546c58af3028	as-before
+35	K	4	grid	ok,ok,ok	ok	35365dd989b2c9e7	0
+35	G	4	grid	ok,ok,ok	as-before
+36	K	2	packed	E_LEVEL:98f8bec6208925b3,ok,E_LEVEL:98f8bec6208925b3,ok,ok	ok	bad9197946617461	0
+36	G	2	packed	E_LEVEL:98f8bec6208925b3,ok,E_LEVEL:98f8bec6208925b3,ok,ok	as-before
+37	K	1	grid	ok,E_LEVEL:317162e0111bb0aa,ok	ok	b76009765961302b	0
+37	G	1	grid	ok,E_LEVEL:317162e0111bb0aa,ok	as-before
+38	K	1	packed	ok,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa	ok	c8250b1a6e838b10	0
+38	G	1	packed	ok,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa	as-before
+39	K	1	packed	E_KEPT:de5a5b2a82b5678e,E_KEPT:3b4496dba13efb51,E_KEPT:886c4347bead7919,E_KEPT:735d328d70f46045,E_KEPT:372cd5b4a8a8c846	ok	70429a7fd0854183	0
+39	G	1	packed	E_KEPT:de5a5b2a82b5678e,E_KEPT:3b4496dba13efb51,E_KEPT:886c4347bead7919,E_KEPT:735d328d70f46045,E_KEPT:372cd5b4a8a8c846	as-before
+40	K	4	packed	ok,ok	ok	02ae5e019341094f	0
+40	G	4	packed	ok,ok	as-before
+41	K	1	packed	ok,ok,E_LEVEL:317162e0111bb0aa,ok,ok,ok	ok	5fd04ef3d703dea6	0
+41	G	1	packed	ok,ok,E_LEVEL:317162e0111bb0aa,ok,ok,ok	as-before
+42	K	1	grid	E_LEVEL:317162e0111bb0aa,ok,ok,E_LEVEL:317162e0111bb0aa,ok,E_LEVEL:317162e0111bb0aa	ok	d8616594d7d65007	0
+42	G	1	grid	E_LEVEL:317162e0111bb0aa,ok,ok,E_LEVEL:317162e0111bb0aa,ok,E_LEVEL:317162e0111bb0aa	as-before
+43	K	3	grid	ok,ok,E_LEVEL:0781e9fda93854cf	ok	50c94fab4745acc7	0
+43	G	3	grid	ok,ok,E_LEVEL:0781e9fda93854cf	as-before
+44	K	1	grid	ok,ok,ok,ok,ok	ok	28fb0fd6c567d727	0
+44	G	1	grid	ok,ok,ok,ok,ok	as-before
+45	K	3	packed	ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,ok	ok	5174e872974ad0fe	0
+45	G	3	packed	ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,ok	as-before
+46	K	1	grid	E_BELOW_MIN_ANGLE:d51fb1240ce1aa70,ok,ok,E_LEVEL:317162e0111bb0aa,ok,ok	ok	780ebafcac958510	0
+46	G	1	grid	E_BELOW_MIN_ANGLE:d51fb1240ce1aa70,ok,ok,E_LEVEL:317162e0111bb0aa,ok,ok	as-before
+47	K	1	packed	ok,E_LEVEL:317162e0111bb0aa,ok	ok	8dc63b3f92fd232f	0
+47	G	1	packed	ok,E_LEVEL:317162e0111bb0aa,ok	as-before
+48	K	1	packed	E_LEVEL:317162e0111bb0aa,ok,ok	ok	b153d32b38686565	0
+48	G	1	packed	E_LEVEL:317162e0111bb0aa,ok,ok	as-before
+49	K	4	grid	ok,ok	ok	ee486555830bb97d	0
+49	G	4	grid	ok,ok	as-before
+50	K	4	grid	E_LEVEL:aeeeee6fcab64371,ok,ok	ok	5448ff6f9bb93343	0
+50	G	4	grid	E_LEVEL:aeeeee6fcab64371,ok,ok	as-before
+51	K	4	grid	ok,E_LEVEL:aeeeee6fcab64371,ok	ok	13130f44fe818b5e	0
+51	G	4	grid	ok,E_LEVEL:aeeeee6fcab64371,ok	as-before
+52	K	1	grid	ok,E_BELOW_MIN_ANGLE:7c383b6d5b8b1c2f	ok	5e01282fef850ce1	0
+52	G	1	grid	ok,E_BELOW_MIN_ANGLE:7c383b6d5b8b1c2f	as-before
+53	K	3	grid	ok,ok,E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	ok	be7bc44ed127bf82	0
+53	G	3	grid	ok,ok,E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	as-before
+54	K	4	grid	E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371,ok,ok,ok	ok	81e9e1943ea92375	0
+54	G	4	grid	E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371,ok,ok,ok	as-before
+55	K	4	packed	ok,E_LEVEL:aeeeee6fcab64371	ok	4917589e5f8e5115	0
+55	G	4	packed	ok,E_LEVEL:aeeeee6fcab64371	as-before
+56	K	3	grid	E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf	ok	a43fc3130124bd30	0
+56	G	3	grid	E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf	as-before
+57	K	4	packed	E_LEVEL:aeeeee6fcab64371,ok,ok,ok	ok	c430876a4b7e96cc	0
+57	G	4	packed	E_LEVEL:aeeeee6fcab64371,ok,ok,ok	as-before
+58	K	1	grid	ok,ok,ok,ok,ok	ok	8181ff08dbcb5fea	0
+58	G	1	grid	ok,ok,ok,ok,ok	as-before
+59	K	1	packed	E_LEVEL:317162e0111bb0aa,ok,ok	ok	d6da12d79dec0e04	0
+59	G	1	packed	E_LEVEL:317162e0111bb0aa,ok,ok	as-before
+60	K	2	packed	ok,ok,ok,E_LEVEL:98f8bec6208925b3	ok	93773d8bf45183e2	0
+60	G	2	packed	ok,ok,ok,E_LEVEL:98f8bec6208925b3	as-before
+61	K	4	packed	ok,E_LEVEL:aeeeee6fcab64371,ok,ok,ok,E_LEVEL:aeeeee6fcab64371	ok	9e38f002c4b754f4	0
+61	G	4	packed	ok,E_LEVEL:aeeeee6fcab64371,ok,ok,ok,E_LEVEL:aeeeee6fcab64371	as-before
+62	K	3	grid	ok,E_LEVEL:0781e9fda93854cf,ok,E_BELOW_MIN_ANGLE:d19a3564c8526569,E_LEVEL:0781e9fda93854cf	ok	9e4adca9db3c8123	0
+62	G	3	grid	ok,E_LEVEL:0781e9fda93854cf,ok,E_BELOW_MIN_ANGLE:d19a3564c8526569,E_LEVEL:0781e9fda93854cf	as-before
+63	K	4	grid	ok,ok,E_LEVEL:aeeeee6fcab64371,E_BELOW_MIN_ANGLE:ddeceb58f9c3dc80,E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371	ok	85b5185371f34416	0
+63	G	4	grid	ok,ok,E_LEVEL:aeeeee6fcab64371,E_BELOW_MIN_ANGLE:ddeceb58f9c3dc80,E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371	as-before
+64	K	3	grid	E_LEVEL:0781e9fda93854cf,ok	ok	5882e9e91dd2f94f	0
+64	G	3	grid	E_LEVEL:0781e9fda93854cf,ok	as-before
+65	K	4	packed	ok,ok,ok,ok,ok,E_LEVEL:aeeeee6fcab64371	ok	42974b2028f68d9a	0
+65	G	4	packed	ok,ok,ok,ok,ok,E_LEVEL:aeeeee6fcab64371	as-before
+66	K	2	grid	ok,ok,E_LEVEL:98f8bec6208925b3	ok	98aa92394c22c5dd	0
+66	G	2	grid	ok,ok,E_LEVEL:98f8bec6208925b3	as-before
+67	K	2	packed	ok,ok,ok,E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3,E_BELOW_MIN_EDGE:29dfce3a1e38fcd3	ok	58ee0868db81de36	0
+67	G	2	packed	ok,ok,ok,E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3,E_BELOW_MIN_EDGE:29dfce3a1e38fcd3	as-before
+68	K	3	grid	ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,ok,ok	ok	98544ac8d19f11e1	0
+68	G	3	grid	ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,ok,ok	as-before
+69	K	3	packed	E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok	ok	3ef4211d949fba06	0
+69	G	3	packed	E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok	as-before
+70	K	1	packed	ok,ok,ok,E_BELOW_MIN_ANGLE:b87e9e569a950925,ok	ok	279f1fa3cd1b19c2	0
+70	G	1	packed	ok,ok,ok,E_BELOW_MIN_ANGLE:b87e9e569a950925,ok	as-before
+71	K	3	grid	ok,ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	ok	88dd503981476c8a	0
+71	G	3	grid	ok,ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	as-before
+72	K	1	grid	E_LEVEL:317162e0111bb0aa,ok,ok	ok	01a5706b7eb7823f	0
+72	G	1	grid	E_LEVEL:317162e0111bb0aa,ok,ok	as-before
+73	K	4	grid	ok,ok,E_LEVEL:aeeeee6fcab64371,ok,ok,E_LEVEL:aeeeee6fcab64371	ok	917c3b5660ea1e65	0
+73	G	4	grid	ok,ok,E_LEVEL:aeeeee6fcab64371,ok,ok,E_LEVEL:aeeeee6fcab64371	as-before
+74	K	2	grid	ok,ok,E_LEVEL:98f8bec6208925b3,ok	ok	d5294f4e560a7334	0
+74	G	2	grid	ok,ok,E_LEVEL:98f8bec6208925b3,ok	as-before
+75	K	2	grid	E_KEPT:b8a2febe81360e8c,E_KEPT:813046cca604e237,E_KEPT:4fc5e3b7f08e8e59,E_KEPT:e8613e26023b759e	ok	ebfda73e80870e80	0
+75	G	2	grid	E_KEPT:b8a2febe81360e8c,E_KEPT:813046cca604e237,E_KEPT:4fc5e3b7f08e8e59,E_KEPT:e8613e26023b759e	as-before
+76	K	3	grid	E_LEVEL:0781e9fda93854cf,ok,ok,E_LEVEL:0781e9fda93854cf	ok	f9dcde60c67a2856	0
+76	G	3	grid	E_LEVEL:0781e9fda93854cf,ok,ok,E_LEVEL:0781e9fda93854cf	as-before
+77	K	4	grid	ok,ok,E_LEVEL:aeeeee6fcab64371	ok	e8094dff24b45be8	0
+77	G	4	grid	ok,ok,E_LEVEL:aeeeee6fcab64371	as-before
+78	K	2	packed	ok,ok,ok,ok	ok	da9de02d1f03089f	0
+78	G	2	packed	ok,ok,ok,ok	as-before
+79	K	4	grid	ok,ok,ok,E_BELOW_MIN_EDGE:16e792f108711e6a	ok	c571571bc03215bf	0
+79	G	4	grid	ok,ok,ok,E_BELOW_MIN_EDGE:16e792f108711e6a	as-before
+80	K	2	packed	ok,ok,ok,E_LEVEL:98f8bec6208925b3,ok	ok	c9dc6ff3d08791e5	0
+80	G	2	packed	ok,ok,ok,E_LEVEL:98f8bec6208925b3,ok	as-before
+81	K	3	packed	ok,E_LEVEL:0781e9fda93854cf,E_BELOW_MIN_ANGLE:bd293500d3a3b38e,ok	ok	97b51c7dde0ff67f	0
+81	G	3	packed	ok,E_LEVEL:0781e9fda93854cf,E_BELOW_MIN_ANGLE:bd293500d3a3b38e,ok	as-before
+82	K	2	packed	ok,E_BELOW_MIN_EDGE:bb874ff77ddad471,ok	ok	3b9ba40ca37ae035	0
+82	G	2	packed	ok,E_BELOW_MIN_EDGE:bb874ff77ddad471,ok	as-before
+83	K	1	grid	ok,E_LEVEL:317162e0111bb0aa,ok,ok,E_LEVEL:317162e0111bb0aa,ok	ok	a0f7b68f176c6046	0
+83	G	1	grid	ok,E_LEVEL:317162e0111bb0aa,ok,ok,E_LEVEL:317162e0111bb0aa,ok	as-before
+84	K	2	packed	E_KEPT:de5a5b2a82b5678e,E_KEPT:73b348ef2cc8b67e,E_BELOW_MIN_EDGE:3cd10c4c7fce2d93,E_KEPT:2afdde6fba0cda05	ok	6163451dfc097711	0
+84	G	2	packed	E_KEPT:de5a5b2a82b5678e,E_KEPT:73b348ef2cc8b67e,E_BELOW_MIN_EDGE:3cd10c4c7fce2d93,E_KEPT:2afdde6fba0cda05	as-before
+85	K	2	packed	ok,E_LEVEL:98f8bec6208925b3,ok,ok	ok	63b3bd90e32b5d0e	0
+85	G	2	packed	ok,E_LEVEL:98f8bec6208925b3,ok,ok	as-before
+86	K	1	packed	E_KEPT:b30a5ad4d3a4874d,E_KEPT:29ba2e1224ea1401,E_KEPT:6493b197806dd3c9,E_KEPT:2e463aeec8e05fcf	ok	a22944e434557986	0
+86	G	1	packed	E_KEPT:b30a5ad4d3a4874d,E_KEPT:29ba2e1224ea1401,E_KEPT:6493b197806dd3c9,E_KEPT:2e463aeec8e05fcf	as-before
+87	K	1	packed	E_KEPT:918c8ecbd0b3d32b,E_KEPT:ee4a20b429629ca5,E_KEPT:87dc7b736a5a594b,E_KEPT:695f85ed3f419c0f,E_KEPT:75e9f609fec73f15	ok	bdd3c5ea7806eeec	0
+87	G	1	packed	E_KEPT:918c8ecbd0b3d32b,E_KEPT:ee4a20b429629ca5,E_KEPT:87dc7b736a5a594b,E_KEPT:695f85ed3f419c0f,E_KEPT:75e9f609fec73f15	as-before
+88	K	2	grid	E_LEVEL:98f8bec6208925b3,ok	ok	fc2792dc654ea001	0
+88	G	2	grid	E_LEVEL:98f8bec6208925b3,ok	as-before
+89	K	4	grid	E_LEVEL:aeeeee6fcab64371,ok,ok,ok,ok,E_BELOW_MIN_ANGLE:d05d7399d949f668	ok	0b252d09b46d0175	0
+89	G	4	grid	E_LEVEL:aeeeee6fcab64371,ok,ok,ok,ok,E_BELOW_MIN_ANGLE:d05d7399d949f668	as-before
+90	K	1	packed	ok,ok,ok,ok	ok	4b6eb8d5e1edeff4	0
+90	G	1	packed	ok,ok,ok,ok	as-before
+91	K	1	grid	ok,E_LEVEL:317162e0111bb0aa,ok,ok	ok	d10ca483e4ce9fd1	0
+91	G	1	grid	ok,E_LEVEL:317162e0111bb0aa,ok,ok	as-before
+92	K	3	packed	ok,ok,ok,ok	ok	215b50d9702ac680	0
+92	G	3	packed	ok,ok,ok,ok	as-before
+93	K	2	grid	ok,E_DEGENERATE:2e1cfa82b035c26c,E_BELOW_MIN_EDGE:c389e04a90d1da13	ok	242d4b1dfa4dbcd0	0
+93	G	2	grid	ok,E_DEGENERATE:2e1cfa82b035c26c,E_BELOW_MIN_EDGE:c389e04a90d1da13	as-before
+94	K	2	grid	ok,ok,ok,E_LEVEL:98f8bec6208925b3,ok,E_LEVEL:98f8bec6208925b3	ok	eb58fef66b446d37	0
+94	G	2	grid	ok,ok,ok,E_LEVEL:98f8bec6208925b3,ok,E_LEVEL:98f8bec6208925b3	as-before
+95	K	4	packed	E_BELOW_MIN_ANGLE:0684cb0316f6373d,E_LEVEL:aeeeee6fcab64371,ok,E_BELOW_MIN_ANGLE:a345349375e0fb61	ok	9998d33d35f4476a	0
+95	G	4	packed	E_BELOW_MIN_ANGLE:0684cb0316f6373d,E_LEVEL:aeeeee6fcab64371,ok,E_BELOW_MIN_ANGLE:a345349375e0fb61	as-before
+96	K	3	packed	ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	ok	0c951f7cab094d54	0
+96	G	3	packed	ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	as-before
+97	K	2	grid	E_LEVEL:98f8bec6208925b3,ok	ok	d81b2f836855fd90	0
+97	G	2	grid	E_LEVEL:98f8bec6208925b3,ok	as-before
+98	K	3	packed	ok,E_LEVEL:0781e9fda93854cf,ok,ok	ok	53c2503fad5c6967	0
+98	G	3	packed	ok,E_LEVEL:0781e9fda93854cf,ok,ok	as-before
+99	K	2	grid	ok,E_LEVEL:98f8bec6208925b3,ok,E_LEVEL:98f8bec6208925b3	ok	66f824bfdd1c916c	0
+99	G	2	grid	ok,E_LEVEL:98f8bec6208925b3,ok,E_LEVEL:98f8bec6208925b3	as-before
+100	K	1	grid	E_KEPT:bea2c8578d1d43cd,E_KEPT:6304ae89cf4361e6,E_KEPT:d394de2303ab9355,E_KEPT:037ac3cbbbf65fb9	ok	134c7b83ec74e478	0
+100	G	1	grid	E_KEPT:bea2c8578d1d43cd,E_KEPT:6304ae89cf4361e6,E_KEPT:d394de2303ab9355,E_KEPT:037ac3cbbbf65fb9	as-before
+101	K	2	packed	ok,E_BELOW_MIN_EDGE:4cf0d78003090555	ok	6940098b50904933	0
+101	G	2	packed	ok,E_BELOW_MIN_EDGE:4cf0d78003090555	as-before
+102	K	2	packed	E_LEVEL:98f8bec6208925b3,ok	ok	0cf455d18bdc45f9	0
+102	G	2	packed	E_LEVEL:98f8bec6208925b3,ok	as-before
+103	K	3	grid	E_BELOW_MIN_EDGE:b36d5117b2d985e1,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok	ok	d0f0f273b4362efa	0
+103	G	3	grid	E_BELOW_MIN_EDGE:b36d5117b2d985e1,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok	as-before
+104	K	3	grid	ok,E_LEVEL:0781e9fda93854cf	ok	e65568c8f82bed64	0
+104	G	3	grid	ok,E_LEVEL:0781e9fda93854cf	as-before
+105	K	3	grid	ok,ok,ok,E_LEVEL:0781e9fda93854cf	ok	4f03a0f31c98a7e7	0
+105	G	3	grid	ok,ok,ok,E_LEVEL:0781e9fda93854cf	as-before
+106	K	1	grid	ok,ok,E_LEVEL:317162e0111bb0aa,ok	ok	237c3f56bf3b7803	0
+106	G	1	grid	ok,ok,E_LEVEL:317162e0111bb0aa,ok	as-before
+107	K	2	grid	ok,E_LEVEL:98f8bec6208925b3	ok	a7788416f22a0955	0
+107	G	2	grid	ok,E_LEVEL:98f8bec6208925b3	as-before
+108	K	1	packed	ok,ok,ok	ok	5b183c5250b0c69c	0
+108	G	1	packed	ok,ok,ok	as-before
+109	K	4	grid	ok,E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371	ok	91652e91089b432e	0
+109	G	4	grid	ok,E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371	as-before
+110	K	1	grid	ok,E_LEVEL:317162e0111bb0aa,ok,ok	ok	b39f14fe4ed1ca64	0
+110	G	1	grid	ok,E_LEVEL:317162e0111bb0aa,ok,ok	as-before
+111	K	4	packed	E_LEVEL:aeeeee6fcab64371,ok,ok	ok	e6dc4c7cb1d3623b	0
+111	G	4	packed	E_LEVEL:aeeeee6fcab64371,ok,ok	as-before
+112	K	2	grid	ok,ok,ok,E_LEVEL:98f8bec6208925b3,ok	ok	61d7cbaacff51c38	0
+112	G	2	grid	ok,ok,ok,E_LEVEL:98f8bec6208925b3,ok	as-before
+113	K	1	grid	E_KEPT:2c4c778b37e7912c,E_KEPT:464da91d56cecae9,E_KEPT:8b554a7dd95b8b40,E_KEPT:6849cefec76926c5,E_KEPT:42cb64c88f8e8491	ok	b8508f3688551763	0
+113	G	1	grid	E_KEPT:2c4c778b37e7912c,E_KEPT:464da91d56cecae9,E_KEPT:8b554a7dd95b8b40,E_KEPT:6849cefec76926c5,E_KEPT:42cb64c88f8e8491	as-before
+114	K	1	grid	E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,ok,ok,E_LEVEL:317162e0111bb0aa	ok	6615d424cab469d8	0
+114	G	1	grid	E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,ok,ok,E_LEVEL:317162e0111bb0aa	as-before
+115	K	2	grid	ok,E_LEVEL:98f8bec6208925b3	ok	b5c243e10bdc8d27	0
+115	G	2	grid	ok,E_LEVEL:98f8bec6208925b3	as-before
+116	K	3	grid	E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,E_BELOW_MIN_ANGLE:fd0db0b36bde11c6	ok	3aacb1bebf307b7d	0
+116	G	3	grid	E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,E_BELOW_MIN_ANGLE:fd0db0b36bde11c6	as-before
+117	K	3	grid	ok,E_LEVEL:0781e9fda93854cf,ok,ok,ok,ok	ok	2b110080b488c3e7	0
+117	G	3	grid	ok,E_LEVEL:0781e9fda93854cf,ok,ok,ok,ok	as-before
+118	K	2	packed	ok,ok	ok	d2e150219c0b1ba2	0
+118	G	2	packed	ok,ok	as-before
+119	K	3	grid	E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf	ok	dd8f424b3a4944d8	0
+119	G	3	grid	E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf	as-before
+120	K	3	packed	ok,E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf	ok	fb7d2c3eed161667	0
+120	G	3	packed	ok,E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf	as-before
+121	K	4	grid	ok,E_LEVEL:aeeeee6fcab64371,ok	ok	9b38551386a258a8	0
+121	G	4	grid	ok,E_LEVEL:aeeeee6fcab64371,ok	as-before
+122	K	2	grid	ok,E_LEVEL:98f8bec6208925b3,ok,ok,ok,ok	ok	dc9eef343d8d579f	0
+122	G	2	grid	ok,E_LEVEL:98f8bec6208925b3,ok,ok,ok,ok	as-before
+123	K	4	grid	ok,ok,E_DEGENERATE:2e1cfa82b035c26c,ok,ok	ok	4468297df8b882bb	0
+123	G	4	grid	ok,ok,E_DEGENERATE:2e1cfa82b035c26c,ok,ok	as-before
+124	K	4	packed	ok,E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371	ok	eecaf8e9d5cdac45	0
+124	G	4	packed	ok,E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371	as-before
+125	K	3	grid	ok,E_LEVEL:0781e9fda93854cf,ok,ok,ok	ok	dc4d77c9a8d517f2	0
+125	G	3	grid	ok,E_LEVEL:0781e9fda93854cf,ok,ok,ok	as-before
+126	K	1	packed	E_KEPT:376179c78ee0ba16,E_KEPT:0ef8451620608cff,E_KEPT:500a23a2edfc2131,E_KEPT:b2c04fbe5f20ede5	ok	136119e61e74de6e	0
+126	G	1	packed	E_KEPT:376179c78ee0ba16,E_KEPT:0ef8451620608cff,E_KEPT:500a23a2edfc2131,E_KEPT:b2c04fbe5f20ede5	as-before
+127	K	2	packed	ok,E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3	ok	f0b04c56b79de3ed	0
+127	G	2	packed	ok,E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3	as-before
+128	K	2	packed	E_LEVEL:98f8bec6208925b3,ok	ok	708f92ec8497df5e	0
+128	G	2	packed	E_LEVEL:98f8bec6208925b3,ok	as-before
+129	K	3	packed	E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,E_BELOW_MIN_ANGLE:0416c81d7f9819f4	ok	dfea96b3adb483e5	0
+129	G	3	packed	E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,E_BELOW_MIN_ANGLE:0416c81d7f9819f4	as-before
+130	K	4	packed	ok,ok,ok	ok	94cb09ee120c432a	0
+130	G	4	packed	ok,ok,ok	as-before
+131	K	2	packed	ok,ok,E_LEVEL:98f8bec6208925b3	ok	bd8e8c1c041263bf	0
+131	G	2	packed	ok,ok,E_LEVEL:98f8bec6208925b3	as-before
+132	K	4	grid	ok,E_LEVEL:aeeeee6fcab64371,ok,ok	ok	eb0dc1550603f3aa	0
+132	G	4	grid	ok,E_LEVEL:aeeeee6fcab64371,ok,ok	as-before
+133	K	3	grid	ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	ok	be6e22b687d86812	0
+133	G	3	grid	ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	as-before
+134	K	1	grid	E_LEVEL:317162e0111bb0aa,ok,E_LEVEL:317162e0111bb0aa	ok	6afe294b6bef9bd1	0
+134	G	1	grid	E_LEVEL:317162e0111bb0aa,ok,E_LEVEL:317162e0111bb0aa	as-before
+135	K	1	grid	ok,E_LEVEL:317162e0111bb0aa,ok,ok,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa	ok	537f660e98b59d01	0
+135	G	1	grid	ok,E_LEVEL:317162e0111bb0aa,ok,ok,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa	as-before
+136	K	4	grid	ok,ok	ok	93bc6318e3cd6bb7	0
+136	G	4	grid	ok,ok	as-before
+137	K	3	grid	E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf	ok	6f21c2ecde1368cb	0
+137	G	3	grid	E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf	as-before
+138	K	2	grid	ok,ok,E_BELOW_MIN_EDGE:6fefec53783a44ba,E_LEVEL:98f8bec6208925b3,ok,ok	ok	a8f5077199cd2161	0
+138	G	2	grid	ok,ok,E_BELOW_MIN_EDGE:6fefec53783a44ba,E_LEVEL:98f8bec6208925b3,ok,ok	as-before
+139	K	1	grid	E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa	ok	4f2d1377695faa09	0
+139	G	1	grid	E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa	as-before
+140	K	3	packed	E_LEVEL:0781e9fda93854cf,ok,ok,ok,ok,ok	ok	735dd8c241d61c73	0
+140	G	3	packed	E_LEVEL:0781e9fda93854cf,ok,ok,ok,ok,ok	as-before
+141	K	2	grid	ok,ok,E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3,ok	ok	352138e3565b7de3	0
+141	G	2	grid	ok,ok,E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3,ok	as-before
+142	K	1	packed	E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,ok,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa	ok	8a72a15a8c656624	0
+142	G	1	packed	E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,ok,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa	as-before
+143	K	3	grid	ok,ok,ok,ok,ok	ok	21f865080a3d7403	0
+143	G	3	grid	ok,ok,ok,ok,ok	as-before
+144	K	2	packed	E_LEVEL:98f8bec6208925b3,ok,ok,ok,ok	ok	2defe9aff973cb79	0
+144	G	2	packed	E_LEVEL:98f8bec6208925b3,ok,ok,ok,ok	as-before
+145	K	2	packed	E_KEPT:e8c1bfbcea14cdea,E_KEPT:37e34d7abceac581,E_KEPT:5927bea370c42dcf,E_KEPT:62a47d31f87a6d1f,E_KEPT:f699b521d1666ec6,E_KEPT:f304a207d0c4af55	ok	f6f132dae2c2c133	0
+145	G	2	packed	E_KEPT:e8c1bfbcea14cdea,E_KEPT:37e34d7abceac581,E_KEPT:5927bea370c42dcf,E_KEPT:62a47d31f87a6d1f,E_KEPT:f699b521d1666ec6,E_KEPT:f304a207d0c4af55	as-before
+146	K	1	grid	ok,ok,E_LEVEL:317162e0111bb0aa,ok,E_LEVEL:317162e0111bb0aa	ok	faf9639f48b05bf1	0
+146	G	1	grid	ok,ok,E_LEVEL:317162e0111bb0aa,ok,E_LEVEL:317162e0111bb0aa	as-before
+147	K	1	grid	E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,ok	ok	1e552624bfcf4dc7	0
+147	G	1	grid	E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,ok	as-before
+148	K	4	packed	ok,E_LEVEL:aeeeee6fcab64371	ok	7321c5ff42d95fec	0
+148	G	4	packed	ok,E_LEVEL:aeeeee6fcab64371	as-before
+149	K	2	packed	ok,E_LEVEL:98f8bec6208925b3,ok,ok,ok	ok	e580459c04dd78bf	0
+149	G	2	packed	ok,E_LEVEL:98f8bec6208925b3,ok,ok,ok	as-before
+150	K	2	packed	ok,E_LEVEL:98f8bec6208925b3,ok,E_LEVEL:98f8bec6208925b3	ok	915ef332402a841d	0
+150	G	2	packed	ok,E_LEVEL:98f8bec6208925b3,ok,E_LEVEL:98f8bec6208925b3	as-before
+151	K	3	grid	ok,ok,ok,E_LEVEL:0781e9fda93854cf	ok	cf9f5830778c4e51	0
+151	G	3	grid	ok,ok,ok,E_LEVEL:0781e9fda93854cf	as-before
+152	K	4	packed	ok,E_LEVEL:aeeeee6fcab64371	ok	9e0710afe88563bf	0
+152	G	4	packed	ok,E_LEVEL:aeeeee6fcab64371	as-before
+153	K	2	grid	ok,ok,ok,E_LEVEL:98f8bec6208925b3	ok	3c9a6c300bee0a8a	0
+153	G	2	grid	ok,ok,ok,E_LEVEL:98f8bec6208925b3	as-before
+154	K	4	grid	E_BELOW_MIN_EDGE:19cea766690419d4,ok,E_LEVEL:aeeeee6fcab64371	ok	d20b81b244498687	0
+154	G	4	grid	E_BELOW_MIN_EDGE:19cea766690419d4,ok,E_LEVEL:aeeeee6fcab64371	as-before
+155	K	2	packed	ok,E_LEVEL:98f8bec6208925b3,ok,ok	ok	4558efa4a15b7b29	0
+155	G	2	packed	ok,E_LEVEL:98f8bec6208925b3,ok,ok	as-before
+156	K	3	packed	E_LEVEL:0781e9fda93854cf,ok,ok,E_LEVEL:0781e9fda93854cf,ok	ok	1a0e62912753db85	0
+156	G	3	packed	E_LEVEL:0781e9fda93854cf,ok,ok,E_LEVEL:0781e9fda93854cf,ok	as-before
+157	K	4	packed	E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371	ok	4904671c339b7c20	0
+157	G	4	packed	E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371	as-before
+158	K	1	grid	E_KEPT:a2e1b595f248d892,E_KEPT:5dae39793e16cd7d,E_KEPT:57fbdac121d92af9,E_KEPT:e52be0fd5d499a0b,E_KEPT:39cc3b7d02ac919a,E_KEPT:8063b5793514870b	ok	da506a1cf62fab98	0
+158	G	1	grid	E_KEPT:a2e1b595f248d892,E_KEPT:5dae39793e16cd7d,E_KEPT:57fbdac121d92af9,E_KEPT:e52be0fd5d499a0b,E_KEPT:39cc3b7d02ac919a,E_KEPT:8063b5793514870b	as-before
+159	K	2	grid	E_LEVEL:98f8bec6208925b3,ok,ok,ok,ok	ok	cb97eee39d16e592	0
+159	G	2	grid	E_LEVEL:98f8bec6208925b3,ok,ok,ok,ok	as-before
+160	K	2	packed	ok,ok,ok	ok	2de48c4a4738e931	0
+160	G	2	packed	ok,ok,ok	as-before
+161	K	2	grid	ok,ok	ok	edc6f67187c402ba	0
+161	G	2	grid	ok,ok	as-before
+162	K	2	packed	E_LEVEL:98f8bec6208925b3,ok,ok	ok	acc37b4324049c3a	0
+162	G	2	packed	E_LEVEL:98f8bec6208925b3,ok,ok	as-before
+163	K	4	packed	ok,ok	ok	3b46577d51dca7f4	0
+163	G	4	packed	ok,ok	as-before
+164	K	2	grid	ok,ok,ok,ok,ok	ok	e989b7182d68bbee	0
+164	G	2	grid	ok,ok,ok,ok,ok	as-before
+165	K	3	grid	ok,ok	ok	e108e19cb1ac357f	0
+165	G	3	grid	ok,ok	as-before
+166	K	3	grid	E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,E_BELOW_MIN_EDGE:3eac950483e00100	ok	13dbea814e59b822	0
+166	G	3	grid	E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,E_BELOW_MIN_EDGE:3eac950483e00100	as-before
+167	K	4	grid	E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371	ok	834badd929c7575c	0
+167	G	4	grid	E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371	as-before
+168	K	1	grid	ok,ok,E_LEVEL:317162e0111bb0aa,ok,ok	ok	5efddf076cb76a75	0
+168	G	1	grid	ok,ok,E_LEVEL:317162e0111bb0aa,ok,ok	as-before
+169	K	3	packed	ok,ok	ok	efc3849f0db1bd91	0
+169	G	3	packed	ok,ok	as-before
+170	K	3	packed	ok,ok	ok	a902e779189bc7b7	0
+170	G	3	packed	ok,ok	as-before
+171	K	4	grid	ok,E_BELOW_MIN_ANGLE:b8d6d58d6618fa61,ok,ok,E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371	ok	017436a4748271b7	0
+171	G	4	grid	ok,E_BELOW_MIN_ANGLE:b8d6d58d6618fa61,ok,ok,E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371	as-before
+172	K	1	packed	ok,E_LEVEL:317162e0111bb0aa	ok	a6a651b7bb8bb665	0
+172	G	1	packed	ok,E_LEVEL:317162e0111bb0aa	as-before
+173	K	1	packed	ok,ok,ok,ok	ok	9625eed3a3bb3dd3	0
+173	G	1	packed	ok,ok,ok,ok	as-before
+174	K	1	packed	ok,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa	ok	a9f083cb08211638	0
+174	G	1	packed	ok,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa	as-before
+175	K	3	grid	ok,ok,ok,E_LEVEL:0781e9fda93854cf	ok	608291659004d103	0
+175	G	3	grid	ok,ok,ok,E_LEVEL:0781e9fda93854cf	as-before
+176	K	3	packed	ok,ok,E_BELOW_MIN_ANGLE:639f09db5e6c1e33,ok,ok,ok	ok	095628b63f4bcbaf	0
+176	G	3	packed	ok,ok,E_BELOW_MIN_ANGLE:639f09db5e6c1e33,ok,ok,ok	as-before
+177	K	2	packed	ok,ok,E_DEGENERATE:2e1cfa82b035c26c,E_BELOW_MIN_EDGE:0af524e084cc6562	ok	77dd69a0fe74bbba	0
+177	G	2	packed	ok,ok,E_DEGENERATE:2e1cfa82b035c26c,E_BELOW_MIN_EDGE:0af524e084cc6562	as-before
+178	K	4	grid	ok,E_LEVEL:aeeeee6fcab64371,ok,ok	ok	fec28717cff428a3	0
+178	G	4	grid	ok,E_LEVEL:aeeeee6fcab64371,ok,ok	as-before
+179	K	4	packed	E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371,ok	ok	d942974fd7d0b8e1	0
+179	G	4	packed	E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371,ok	as-before
+180	K	3	packed	E_LEVEL:0781e9fda93854cf,ok,ok	ok	7b12a5f9902d0afb	0
+180	G	3	packed	E_LEVEL:0781e9fda93854cf,ok,ok	as-before
+181	K	2	grid	E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3	ok	23a1ab0c03a71a97	0
+181	G	2	grid	E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3	as-before
+182	K	1	packed	E_KEPT:76427d960241b1e2,E_KEPT:33bf5cddeaad9250,E_KEPT:fab9ddb4f3c8558c,E_BELOW_MIN_EDGE:3cd10c4c7fce2d93	ok	c19e32ba82fe0346	0
+182	G	1	packed	E_KEPT:76427d960241b1e2,E_KEPT:33bf5cddeaad9250,E_KEPT:fab9ddb4f3c8558c,E_BELOW_MIN_EDGE:3cd10c4c7fce2d93	as-before
+183	K	2	packed	E_LEVEL:98f8bec6208925b3,ok,ok	ok	d47fe719df2dfb7b	0
+183	G	2	packed	E_LEVEL:98f8bec6208925b3,ok,ok	as-before
+184	K	2	packed	ok,E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3	ok	7c2e172a0521a8e7	0
+184	G	2	packed	ok,E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3	as-before
+185	K	2	grid	ok,ok,ok,E_LEVEL:98f8bec6208925b3	ok	ebc668db6c724ade	0
+185	G	2	grid	ok,ok,ok,E_LEVEL:98f8bec6208925b3	as-before
+186	K	3	grid	ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,ok	ok	008abfe9f2fca71d	0
+186	G	3	grid	ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,ok	as-before
+187	K	3	packed	ok,E_LEVEL:0781e9fda93854cf	ok	65db462538be6769	0
+187	G	3	packed	ok,E_LEVEL:0781e9fda93854cf	as-before
+188	K	4	grid	E_LEVEL:aeeeee6fcab64371,ok,ok,E_LEVEL:aeeeee6fcab64371,ok,ok	ok	d4d100b52ab22316	0
+188	G	4	grid	E_LEVEL:aeeeee6fcab64371,ok,ok,E_LEVEL:aeeeee6fcab64371,ok,ok	as-before
+189	K	1	packed	E_KEPT:5042de0b1a5ed24d,ok,E_KEPT:658d6f382e664e1d	ok	662f7025e7464725	0
+189	G	1	packed	E_KEPT:5042de0b1a5ed24d,ok,E_KEPT:658d6f382e664e1d	as-before
+190	K	2	grid	E_BELOW_MIN_EDGE:9ba50caaf46b2e32,E_LEVEL:98f8bec6208925b3,ok,ok	ok	d2504ab1abe0bcee	0
+190	G	2	grid	E_BELOW_MIN_EDGE:9ba50caaf46b2e32,E_LEVEL:98f8bec6208925b3,ok,ok	as-before
+191	K	3	grid	ok,ok	ok	46cf4d2e933d8637	0
+191	G	3	grid	ok,ok	as-before
+192	K	1	grid	E_KEPT:882c7f0e72c4a260,E_KEPT:90eadf65e9e7a5b5	ok	ea5db350f2d8d707	0
+192	G	1	grid	E_KEPT:882c7f0e72c4a260,E_KEPT:90eadf65e9e7a5b5	as-before
+193	K	4	packed	E_LEVEL:aeeeee6fcab64371,ok,ok,E_LEVEL:aeeeee6fcab64371,ok	ok	a5cf29e6f6d710cd	0
+193	G	4	packed	E_LEVEL:aeeeee6fcab64371,ok,ok,E_LEVEL:aeeeee6fcab64371,ok	as-before
+194	K	2	packed	E_LEVEL:98f8bec6208925b3,ok,ok,ok,E_BELOW_MIN_ANGLE:76f5e0d52e8e5327,ok	ok	8422e95cd370785a	0
+194	G	2	packed	E_LEVEL:98f8bec6208925b3,ok,ok,ok,E_BELOW_MIN_ANGLE:76f5e0d52e8e5327,ok	as-before
+195	K	2	grid	ok,ok,E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3	ok	ba83f4f8cbf9d896	0
+195	G	2	grid	ok,ok,E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3	as-before
+196	K	4	grid	ok,ok,E_BELOW_MIN_EDGE:6ac84a8213e3c221,ok	ok	de7894ebba22afde	0
+196	G	4	grid	ok,ok,E_BELOW_MIN_EDGE:6ac84a8213e3c221,ok	as-before
+197	K	1	grid	E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa	ok	2158bc10cae4c52f	0
+197	G	1	grid	E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa	as-before
+198	K	2	packed	ok,ok,ok,ok	ok	daf9cdcfa79bd97c	0
+198	G	2	packed	ok,ok,ok,ok	as-before
+199	K	4	grid	E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371,ok	ok	56ebcf5f61f97c69	0
+199	G	4	grid	E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371,ok	as-before
+200	K	4	packed	E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371	ok	9b84ebf18211713c	0
+200	G	4	packed	E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371	as-before
+201	K	4	grid	E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371,ok	ok	ea84f2a88927a4b9	0
+201	G	4	grid	E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371,ok	as-before
+202	K	2	packed	ok,E_LEVEL:98f8bec6208925b3,ok,ok,ok	ok	73f9422e1cdceddb	0
+202	G	2	packed	ok,E_LEVEL:98f8bec6208925b3,ok,ok,ok	as-before
+203	K	1	packed	ok,E_BELOW_MIN_EDGE:95b6f11e8c4d8709,E_LEVEL:317162e0111bb0aa,ok	ok	0296ee58ef6441e6	0
+203	G	1	packed	ok,E_BELOW_MIN_EDGE:95b6f11e8c4d8709,E_LEVEL:317162e0111bb0aa,ok	as-before
+204	K	3	grid	E_BELOW_MIN_EDGE:71221d75f45da66d,ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	ok	c6eefadf0fc6157b	0
+204	G	3	grid	E_BELOW_MIN_EDGE:71221d75f45da66d,ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	as-before
+205	K	3	grid	E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok	ok	5a6d0b82ba1d032e	0
+205	G	3	grid	E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok	as-before
+206	K	4	grid	ok,E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371,ok,ok	ok	25e984a849987863	0
+206	G	4	grid	ok,E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371,ok,ok	as-before
+207	K	2	grid	ok,ok	ok	d0fe1d6255a418f4	0
+207	G	2	grid	ok,ok	as-before
+208	K	3	grid	ok,ok	ok	4479119aae78586f	0
+208	G	3	grid	ok,ok	as-before
+209	K	1	packed	ok,ok	ok	eb9bcbfae2a208ab	0
+209	G	1	packed	ok,ok	as-before
+210	K	3	grid	E_BELOW_MIN_ANGLE:d31b4a5ed55d4a54,ok,ok	ok	4af8a098e8271379	0
+210	G	3	grid	E_BELOW_MIN_ANGLE:d31b4a5ed55d4a54,ok,ok	as-before
+211	K	1	packed	E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa	ok	16b557341ccf5850	0
+211	G	1	packed	E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa	as-before
+212	K	1	packed	E_KEPT:d04a021de90cb6ed,E_KEPT:3be2119d9d6b6408,E_KEPT:48c9d0ef219c9d9f,E_KEPT:20ca2000be64e915	ok	0c01f6d14a55d005	0
+212	G	1	packed	E_KEPT:d04a021de90cb6ed,E_KEPT:3be2119d9d6b6408,E_KEPT:48c9d0ef219c9d9f,E_KEPT:20ca2000be64e915	as-before
+213	K	3	packed	ok,ok	ok	57990afefd9357a3	0
+213	G	3	packed	ok,ok	as-before
+214	K	1	packed	E_KEPT:9f4720a516f72a4a,E_KEPT:e4230a9edbfb25f1,E_KEPT:2734d7b0073017c1,E_KEPT:63dd19416b54420c,E_KEPT:6ef72e9b5a6ad6fc,E_KEPT:7de5b0e8bd4469a8	ok	c53f3b296fd136a1	0
+214	G	1	packed	E_KEPT:9f4720a516f72a4a,E_KEPT:e4230a9edbfb25f1,E_KEPT:2734d7b0073017c1,E_KEPT:63dd19416b54420c,E_KEPT:6ef72e9b5a6ad6fc,E_KEPT:7de5b0e8bd4469a8	as-before
+215	K	1	grid	E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,ok,ok	ok	fc4438b86740ccbe	0
+215	G	1	grid	E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,ok,ok	as-before
+216	K	4	packed	ok,E_LEVEL:aeeeee6fcab64371,E_BELOW_MIN_ANGLE:46a90bd652979d61,ok	ok	4a7732a565468969	0
+216	G	4	packed	ok,E_LEVEL:aeeeee6fcab64371,E_BELOW_MIN_ANGLE:46a90bd652979d61,ok	as-before
+217	K	2	grid	E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3,ok,ok	ok	398adc8a874d7ce6	0
+217	G	2	grid	E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3,ok,ok	as-before
+218	K	1	grid	E_KEPT:a5b7bcfc3e2cca61,E_KEPT:7fdd149e09703d00,E_KEPT:ae8ba080cfce847a,E_KEPT:7461a429c7a2d4cf,E_KEPT:a57bb6f9c08735ec	ok	b9dbc00c3e0698e5	0
+218	G	1	grid	E_KEPT:a5b7bcfc3e2cca61,E_KEPT:7fdd149e09703d00,E_KEPT:ae8ba080cfce847a,E_KEPT:7461a429c7a2d4cf,E_KEPT:a57bb6f9c08735ec	as-before
+219	K	3	grid	ok,ok,ok,ok,E_LEVEL:0781e9fda93854cf,ok	ok	65a1af482a5f1bd5	0
+219	G	3	grid	ok,ok,ok,ok,E_LEVEL:0781e9fda93854cf,ok	as-before
+220	K	1	grid	ok,ok,E_LEVEL:317162e0111bb0aa,ok	ok	b71d8fd8948bb757	0
+220	G	1	grid	ok,ok,E_LEVEL:317162e0111bb0aa,ok	as-before
+221	K	1	grid	ok,ok,E_LEVEL:317162e0111bb0aa	ok	e0deaf5d7324e2bd	0
+221	G	1	grid	ok,ok,E_LEVEL:317162e0111bb0aa	as-before
+222	K	3	packed	ok,ok,ok,ok,ok,E_LEVEL:0781e9fda93854cf	ok	0cf4e3d2fe9d1ae2	0
+222	G	3	packed	ok,ok,ok,ok,ok,E_LEVEL:0781e9fda93854cf	as-before
+223	K	2	packed	E_LEVEL:98f8bec6208925b3,ok,ok	ok	40fc9a66ed2efd10	0
+223	G	2	packed	E_LEVEL:98f8bec6208925b3,ok,ok	as-before
+224	K	2	grid	ok,ok,E_LEVEL:98f8bec6208925b3,ok,ok,E_LEVEL:98f8bec6208925b3	ok	96168c495dfc351c	0
+224	G	2	grid	ok,ok,E_LEVEL:98f8bec6208925b3,ok,ok,E_LEVEL:98f8bec6208925b3	as-before
+225	K	4	grid	E_BELOW_MIN_ANGLE:b856de816d855c2f,ok,E_LEVEL:aeeeee6fcab64371,ok,ok	ok	051a5a08a4abdb40	0
+225	G	4	grid	E_BELOW_MIN_ANGLE:b856de816d855c2f,ok,E_LEVEL:aeeeee6fcab64371,ok,ok	as-before
+226	K	1	grid	E_LEVEL:317162e0111bb0aa,E_BELOW_MIN_ANGLE:d489a8e24638d71b,E_LEVEL:317162e0111bb0aa,ok,ok,ok	ok	39d63a95c1d037b2	0
+226	G	1	grid	E_LEVEL:317162e0111bb0aa,E_BELOW_MIN_ANGLE:d489a8e24638d71b,E_LEVEL:317162e0111bb0aa,ok,ok,ok	as-before
+227	K	1	packed	E_KEPT:991021e135647757,E_KEPT:e6169641297ba12b,E_KEPT:21be88738afbbf5c,E_KEPT:5479b01b44d6ccd3,E_KEPT:7de70fdbe9259a73,E_KEPT:5dd391f2626d653e	ok	4cc2e5d90825542c	0
+227	G	1	packed	E_KEPT:991021e135647757,E_KEPT:e6169641297ba12b,E_KEPT:21be88738afbbf5c,E_KEPT:5479b01b44d6ccd3,E_KEPT:7de70fdbe9259a73,E_KEPT:5dd391f2626d653e	as-before
+228	K	2	grid	E_KEPT:5250cad3cee4090e,E_KEPT:04625e5a085caee4,E_KEPT:7cb53ffe0a460ea7,E_KEPT:50932828e2d41646,E_KEPT:6824be2dcf7a79e5,E_KEPT:f32d1b7672d402da	ok	cf64da9262d5406a	0
+228	G	2	grid	E_KEPT:5250cad3cee4090e,E_KEPT:04625e5a085caee4,E_KEPT:7cb53ffe0a460ea7,E_KEPT:50932828e2d41646,E_KEPT:6824be2dcf7a79e5,E_KEPT:f32d1b7672d402da	as-before
+229	K	4	grid	ok,ok,E_BELOW_MIN_ANGLE:5bd0d0551e706533,ok,E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371	ok	d2680366cb0277b4	0
+229	G	4	grid	ok,ok,E_BELOW_MIN_ANGLE:5bd0d0551e706533,ok,E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371	as-before
+230	K	1	grid	E_KEPT:fa3d258f3dc19011,E_KEPT:0c3475531578358c,E_KEPT:b7122ce6c86862ca,E_KEPT:70f712b1b2e5eddd,E_KEPT:d6d5ad293cf21658,E_KEPT:73e587dc83683910	ok	00ad01239e1f7761	0
+230	G	1	grid	E_KEPT:fa3d258f3dc19011,E_KEPT:0c3475531578358c,E_KEPT:b7122ce6c86862ca,E_KEPT:70f712b1b2e5eddd,E_KEPT:d6d5ad293cf21658,E_KEPT:73e587dc83683910	as-before
+231	K	4	grid	ok,ok,ok	ok	49ef2d673330f177	0
+231	G	4	grid	ok,ok,ok	as-before
+232	K	4	packed	ok,ok,ok,ok,E_BELOW_MIN_EDGE:96df223751158880,E_LEVEL:aeeeee6fcab64371	ok	eaf72b0f7514339d	0
+232	G	4	packed	ok,ok,ok,ok,E_BELOW_MIN_EDGE:96df223751158880,E_LEVEL:aeeeee6fcab64371	as-before
+233	K	1	grid	E_KEPT:3c786a4dd1102010,E_KEPT:a6a5e3c9f13a3fca	ok	44f489d670ec5abe	0
+233	G	1	grid	E_KEPT:3c786a4dd1102010,E_KEPT:a6a5e3c9f13a3fca	as-before
+234	K	2	grid	ok,ok,ok,ok,ok	ok	e5a8a2124532757c	0
+234	G	2	grid	ok,ok,ok,ok,ok	as-before
+235	K	2	packed	ok,ok,ok,ok,ok	ok	4009d4f3ecb558f0	0
+235	G	2	packed	ok,ok,ok,ok,ok	as-before
+236	K	2	grid	ok,ok,E_LEVEL:98f8bec6208925b3	ok	26e726fd669604de	0
+236	G	2	grid	ok,ok,E_LEVEL:98f8bec6208925b3	as-before
+237	K	2	packed	ok,ok	ok	347f31c0799a2d89	0
+237	G	2	packed	ok,ok	as-before
+238	K	2	packed	E_KEPT:19b2d79102e7e470,E_KEPT:7d3e3786cd5439f1,E_KEPT:25d3cf9a46c9aa25,E_KEPT:1c65754bd1843b2b,E_KEPT:a8de78cc56ef3351	ok	d1219607d16e3986	0
+238	G	2	packed	E_KEPT:19b2d79102e7e470,E_KEPT:7d3e3786cd5439f1,E_KEPT:25d3cf9a46c9aa25,E_KEPT:1c65754bd1843b2b,E_KEPT:a8de78cc56ef3351	as-before
+239	K	3	grid	ok,ok	ok	fd415c59146678df	0
+239	G	3	grid	ok,ok	as-before
+240	K	3	packed	E_LEVEL:0781e9fda93854cf,ok	ok	7b36ec86a0f3df63	0
+240	G	3	packed	E_LEVEL:0781e9fda93854cf,ok	as-before
+241	K	2	grid	ok,ok,ok,ok	ok	56c7371e2f0197ec	0
+241	G	2	grid	ok,ok,ok,ok	as-before
+242	K	3	packed	ok,ok,E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf,ok	ok	ccd87055827df89c	0
+242	G	3	packed	ok,ok,E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf,ok	as-before
+243	K	3	packed	E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	ok	5279393b55979a9c	0
+243	G	3	packed	E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	as-before
+244	K	3	grid	ok,E_LEVEL:0781e9fda93854cf,ok	ok	35dfb5ba91ae17a0	0
+244	G	3	grid	ok,E_LEVEL:0781e9fda93854cf,ok	as-before
+245	K	3	packed	E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,ok	ok	5e17f3128c50b6d6	0
+245	G	3	packed	E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,ok	as-before
+246	K	4	packed	E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371	ok	0d39f1806d9109ab	0
+246	G	4	packed	E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371	as-before
+247	K	3	packed	E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,ok	ok	3c1496252fe0f24f	0
+247	G	3	packed	E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,ok	as-before
+248	K	1	packed	ok,ok,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,ok,ok	ok	ca5b549ca90dca09	0
+248	G	1	packed	ok,ok,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa,ok,ok	as-before
+249	K	3	packed	ok,E_BELOW_MIN_EDGE:2b9cb38b713d7396,E_BELOW_MIN_ANGLE:618a91b37bc357fc,E_LEVEL:0781e9fda93854cf	ok	5bcf98e8c3a49843	0
+249	G	3	packed	ok,E_BELOW_MIN_EDGE:2b9cb38b713d7396,E_BELOW_MIN_ANGLE:618a91b37bc357fc,E_LEVEL:0781e9fda93854cf	as-before
+250	K	1	packed	ok,ok	ok	af0cab8c9aacafd5	0
+250	G	1	packed	ok,ok	as-before
+251	K	1	grid	E_KEPT:481cb58d847b9cd4,E_KEPT:815fa1d15a826f90,E_KEPT:59025674ba7355dc	ok	d0d102d0c4e51db3	0
+251	G	1	grid	E_KEPT:481cb58d847b9cd4,E_KEPT:815fa1d15a826f90,E_KEPT:59025674ba7355dc	as-before
+252	K	2	packed	ok,ok,ok,ok,ok,E_BELOW_MIN_ANGLE:7ea1c76b09a09919	ok	a73d27d5eeb7e757	0
+252	G	2	packed	ok,ok,ok,ok,ok,E_BELOW_MIN_ANGLE:7ea1c76b09a09919	as-before
+253	K	4	packed	ok,ok,ok,E_LEVEL:aeeeee6fcab64371	ok	5c7808e5f64f9fb2	0
+253	G	4	packed	ok,ok,ok,E_LEVEL:aeeeee6fcab64371	as-before
+254	K	3	packed	ok,E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf,ok,ok	ok	1afcf672fc32cf9a	0
+254	G	3	packed	ok,E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf,ok,ok	as-before
+255	K	1	packed	ok,ok,ok,ok	ok	e52fa239d3901747	0
+255	G	1	packed	ok,ok,ok,ok	as-before
+256	K	2	packed	ok,ok,ok,ok,ok	ok	4f3f8da8345c8d32	0
+256	G	2	packed	ok,ok,ok,ok,ok	as-before
+257	K	1	packed	E_KEPT:b08a78a1244b7a87,E_KEPT:22362198aa96cd5f	ok	301e5a8cafbc3e2a	0
+257	G	1	packed	E_KEPT:b08a78a1244b7a87,E_KEPT:22362198aa96cd5f	as-before
+258	K	4	grid	E_BELOW_MIN_ANGLE:d4eb0bcbe3109b3c,ok,ok,E_LEVEL:aeeeee6fcab64371,ok	ok	90ab0b059799d30b	0
+258	G	4	grid	E_BELOW_MIN_ANGLE:d4eb0bcbe3109b3c,ok,ok,E_LEVEL:aeeeee6fcab64371,ok	as-before
+259	K	3	packed	E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,ok,E_LEVEL:0781e9fda93854cf	ok	4aa04d96770c6f0e	0
+259	G	3	packed	E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,ok,E_LEVEL:0781e9fda93854cf	as-before
+260	K	2	grid	E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3	ok	b0c6549f17720546	0
+260	G	2	grid	E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3	as-before
+261	K	4	grid	E_LEVEL:aeeeee6fcab64371,ok,ok,ok,ok	ok	8f0498652d642ba8	0
+261	G	4	grid	E_LEVEL:aeeeee6fcab64371,ok,ok,ok,ok	as-before
+262	K	2	packed	E_KEPT:e2d4be7834b20440,E_KEPT:f0ec33c2d9e12f29,E_KEPT:de5a5b2a82b5678e,E_KEPT:0ed3d10c431fc598,E_KEPT:be6543d466cc301b	ok	0c1fb09c3ef98a67	0
+262	G	2	packed	E_KEPT:e2d4be7834b20440,E_KEPT:f0ec33c2d9e12f29,E_KEPT:de5a5b2a82b5678e,E_KEPT:0ed3d10c431fc598,E_KEPT:be6543d466cc301b	as-before
+263	K	2	packed	ok,E_LEVEL:98f8bec6208925b3,ok,ok	ok	4470ba2f50485e53	0
+263	G	2	packed	ok,E_LEVEL:98f8bec6208925b3,ok,ok	as-before
+264	K	4	grid	ok,ok,E_BELOW_MIN_ANGLE:69c8b0b3d0114f93,E_BELOW_MIN_EDGE:3cd10c4c7fce2d93,E_LEVEL:aeeeee6fcab64371	ok	f461e86bdbb093f5	0
+264	G	4	grid	ok,ok,E_BELOW_MIN_ANGLE:69c8b0b3d0114f93,E_BELOW_MIN_EDGE:3cd10c4c7fce2d93,E_LEVEL:aeeeee6fcab64371	as-before
+265	K	2	grid	ok,ok,ok	ok	342d0fff41a6158b	0
+265	G	2	grid	ok,ok,ok	as-before
+266	K	4	packed	ok,ok,E_LEVEL:aeeeee6fcab64371	ok	20331048e38e4135	0
+266	G	4	packed	ok,ok,E_LEVEL:aeeeee6fcab64371	as-before
+267	K	2	grid	E_KEPT:dd5adf65b6b5cfc3,E_KEPT:7498ebfef753deee	ok	f2ff69065fd5c8d0	0
+267	G	2	grid	E_KEPT:dd5adf65b6b5cfc3,E_KEPT:7498ebfef753deee	as-before
+268	K	1	packed	E_KEPT:1b62ec4910879984,E_KEPT:d10040ad8f5ba6b7,E_KEPT:d7901358f605c206	ok	4c9d34e2d988e4f4	0
+268	G	1	packed	E_KEPT:1b62ec4910879984,E_KEPT:d10040ad8f5ba6b7,E_KEPT:d7901358f605c206	as-before
+269	K	1	grid	E_BELOW_MIN_ANGLE:4e961def618c18d4,ok	ok	168feaa2e9a1e511	0
+269	G	1	grid	E_BELOW_MIN_ANGLE:4e961def618c18d4,ok	as-before
+270	K	4	packed	E_LEVEL:aeeeee6fcab64371,E_BELOW_MIN_EDGE:b6b3ea10c8fcfbf4,ok,ok	ok	1bb543ddb1aea40b	0
+270	G	4	packed	E_LEVEL:aeeeee6fcab64371,E_BELOW_MIN_EDGE:b6b3ea10c8fcfbf4,ok,ok	as-before
+271	K	2	grid	ok,ok,E_LEVEL:98f8bec6208925b3,ok	ok	8b66d9da6addca64	0
+271	G	2	grid	ok,ok,E_LEVEL:98f8bec6208925b3,ok	as-before
+272	K	3	grid	ok,E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf	ok	307dc7bd60e89a1b	0
+272	G	3	grid	ok,E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf	as-before
+273	K	4	packed	ok,E_LEVEL:aeeeee6fcab64371,E_BELOW_MIN_EDGE:c12e502080d840b7	ok	3eb97d324d675e42	0
+273	G	4	packed	ok,E_LEVEL:aeeeee6fcab64371,E_BELOW_MIN_EDGE:c12e502080d840b7	as-before
+274	K	3	packed	ok,ok,ok,ok,ok,ok	ok	2dd9447af6ca2bef	0
+274	G	3	packed	ok,ok,ok,ok,ok,ok	as-before
+275	K	3	grid	ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok	ok	90f6a497e4175ce6	0
+275	G	3	grid	ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok	as-before
+276	K	2	packed	E_KEPT:fa430bdb6b5371a5,E_KEPT:4f3f8e48f148ce52,E_KEPT:5e4c9f55f86830c3,E_KEPT:0f0e5d016e0be5e9,E_KEPT:6346f7bbdb574685,E_KEPT:8706cbac74a40165	ok	a12bb3b823433c70	0
+276	G	2	packed	E_KEPT:fa430bdb6b5371a5,E_KEPT:4f3f8e48f148ce52,E_KEPT:5e4c9f55f86830c3,E_KEPT:0f0e5d016e0be5e9,E_KEPT:6346f7bbdb574685,E_KEPT:8706cbac74a40165	as-before
+277	K	1	packed	E_LEVEL:317162e0111bb0aa,ok,ok,E_LEVEL:317162e0111bb0aa,ok	ok	6ab3e930c4d36369	0
+277	G	1	packed	E_LEVEL:317162e0111bb0aa,ok,ok,E_LEVEL:317162e0111bb0aa,ok	as-before
+278	K	3	grid	E_LEVEL:0781e9fda93854cf,ok	ok	9d9bb89057ac22f0	0
+278	G	3	grid	E_LEVEL:0781e9fda93854cf,ok	as-before
+279	K	1	packed	ok,ok,ok,ok,E_LEVEL:317162e0111bb0aa	ok	b4b8bebb17ca9c70	0
+279	G	1	packed	ok,ok,ok,ok,E_LEVEL:317162e0111bb0aa	as-before
+280	K	2	grid	ok,E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3,ok,E_LEVEL:98f8bec6208925b3,ok	ok	4026ddbd68f8bc8d	0
+280	G	2	grid	ok,E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3,ok,E_LEVEL:98f8bec6208925b3,ok	as-before
+281	K	4	packed	E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371	ok	b5e3209b8bba9614	0
+281	G	4	packed	E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371,ok,E_LEVEL:aeeeee6fcab64371	as-before
+282	K	1	packed	ok,E_LEVEL:317162e0111bb0aa,ok,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa	ok	6f7d7d7094c92336	0
+282	G	1	packed	ok,E_LEVEL:317162e0111bb0aa,ok,E_LEVEL:317162e0111bb0aa,E_LEVEL:317162e0111bb0aa	as-before
+283	K	2	packed	ok,ok	ok	f6b12a2db8cbe86e	0
+283	G	2	packed	ok,ok	as-before
+284	K	3	grid	E_LEVEL:0781e9fda93854cf,ok,ok,E_LEVEL:0781e9fda93854cf,ok	ok	6f7b6f1274f713b8	0
+284	G	3	grid	E_LEVEL:0781e9fda93854cf,ok,ok,E_LEVEL:0781e9fda93854cf,ok	as-before
+285	K	3	packed	E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	ok	0600bd4a06dc3522	0
+285	G	3	packed	E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	as-before
+286	K	2	packed	E_KEPT:e4fda500e42b1fe1,E_KEPT:27f496251fbd2296,E_KEPT:3c2827c40dfecc3a,E_KEPT:b4456df5cb34e871,E_KEPT:fb67a5fc0b56e21d,E_KEPT:b7b45fabfa4f6d67	ok	43f9acb68398b346	0
+286	G	2	packed	E_KEPT:e4fda500e42b1fe1,E_KEPT:27f496251fbd2296,E_KEPT:3c2827c40dfecc3a,E_KEPT:b4456df5cb34e871,E_KEPT:fb67a5fc0b56e21d,E_KEPT:b7b45fabfa4f6d67	as-before
+287	K	2	packed	E_LEVEL:98f8bec6208925b3,ok,ok,ok,ok	ok	b1a17737fef740e6	0
+287	G	2	packed	E_LEVEL:98f8bec6208925b3,ok,ok,ok,ok	as-before
+288	K	3	grid	ok,E_BELOW_MIN_EDGE:f879a45b7f25943c,E_BELOW_MIN_EDGE:8ffdb7814f34afc6,E_LEVEL:0781e9fda93854cf,ok	ok	febdf48542b08076	0
+288	G	3	grid	ok,E_BELOW_MIN_EDGE:f879a45b7f25943c,E_BELOW_MIN_EDGE:8ffdb7814f34afc6,E_LEVEL:0781e9fda93854cf,ok	as-before
+289	K	1	packed	ok,ok,ok,ok	ok	88f9f51c80505dfe	0
+289	G	1	packed	ok,ok,ok,ok	as-before
+290	K	3	packed	ok,ok,ok,E_LEVEL:0781e9fda93854cf,ok	ok	df60635e9f3d3d4e	0
+290	G	3	packed	ok,ok,ok,E_LEVEL:0781e9fda93854cf,ok	as-before
+291	K	1	packed	ok,E_LEVEL:317162e0111bb0aa,ok	ok	62de2c94263b8df1	0
+291	G	1	packed	ok,E_LEVEL:317162e0111bb0aa,ok	as-before
+292	K	2	packed	E_KEPT:108e748f408daecd,E_KEPT:a132d35d5b605a3b	ok	b720f6e4d29e0da4	0
+292	G	2	packed	E_KEPT:108e748f408daecd,E_KEPT:a132d35d5b605a3b	as-before
+293	K	3	packed	ok,ok,ok,ok	ok	ef00703060e7ed06	0
+293	G	3	packed	ok,ok,ok,ok	as-before
+294	K	3	grid	ok,ok,ok,ok,ok,E_LEVEL:0781e9fda93854cf	ok	f186bd7d5a2947d7	0
+294	G	3	grid	ok,ok,ok,ok,ok,E_LEVEL:0781e9fda93854cf	as-before
+295	K	2	grid	ok,ok,ok,E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3,ok	ok	36be81dfdd96def2	0
+295	G	2	grid	ok,ok,ok,E_LEVEL:98f8bec6208925b3,E_LEVEL:98f8bec6208925b3,ok	as-before
+296	K	4	grid	E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371,ok,E_DEGENERATE:2e1cfa82b035c26c,ok	ok	0b4916d0f903b4e2	0
+296	G	4	grid	E_LEVEL:aeeeee6fcab64371,E_LEVEL:aeeeee6fcab64371,ok,E_DEGENERATE:2e1cfa82b035c26c,ok	as-before
+297	K	4	packed	E_LEVEL:aeeeee6fcab64371,ok	ok	cdc3a930ff7908e3	0
+297	G	4	packed	E_LEVEL:aeeeee6fcab64371,ok	as-before
+298	K	3	packed	E_LEVEL:0781e9fda93854cf,ok,ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	ok	29bfc4cdf9410b2a	0
+298	G	3	packed	E_LEVEL:0781e9fda93854cf,ok,ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	as-before
+299	K	1	packed	E_LEVEL:317162e0111bb0aa,ok	ok	e8ded9007ca1cdec	0
+299	G	1	packed	E_LEVEL:317162e0111bb0aa,ok	as-before
+300	K	3	grid	ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	ok	936afec623f618c6	0
+300	G	3	grid	ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf,ok,E_LEVEL:0781e9fda93854cf,E_LEVEL:0781e9fda93854cf	as-before

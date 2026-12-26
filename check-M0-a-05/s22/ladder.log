@@ -1,0 +1,304 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 408199590 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=408199590 draws the same cases (Q96, C-0057)
+stdout | test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > main ladder at seed 20261112: 10000 networks
+LADDER main 20261112 ladder: 10000 networks, 10000 committed; reads rung 1 / 2 / both refused 23007 / 0 / 0; operations 18704 / 0 / 0, doomed 0; engine runs 18704 of 18704 operations, at most 1; second rungs against the copy 0, problems 0; faces 23007: exact 22247, within 1 cm 48, within the bound 702, beyond 10; difference pieces 854, faces with one not thin 12; mixed faces 0; refused by cause {}; Q90's class 0; inexact first-rung faces {"within the bound; UNCLASSED":15,"within the bound; (i) (iii)":685,"within the bound; (iv)":2,"within the bound; (i) (iii) (iv)":43,"within the bound; (i) (iv)":2,"beyond the bound; (i) (iii)":6,"beyond the bound; UNCLASSED":2,"within the bound; (i)":3,"beyond the bound; (i)":2}; closings {"along":30,"folded":16,"pinned":2}
+
+ ❯ |kernel| test/arr/bands/ladderfuzz.test.ts (6 tests | 1 failed | 5 skipped) 222955ms
+   ❯ LINE 6 (A): the B-FUZZ bands population on the ladder (6)
+     × main ladder at seed 20261112: 10000 networks 222954ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > main ladder at seed 20261112: 10000 networks
+AssertionError: expected [] to deeply equal [ [ 222, 'bandUnion', null ], …(53) ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     222,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     466,
+-     "kerb",
+-     2,
+-   ],
+-   [
+-     466,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     466,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     921,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     1169,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     1173,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     1216,
+-     "kerb",
+-     1,
+-   ],
+-   [
+-     1216,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     1452,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     1695,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     1710,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     1821,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     1940,
+-     "kerb",
+-     2,
+-   ],
+-   [
+-     1940,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     1998,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     2166,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     2991,
+-     "kerb",
+-     1,
+-   ],
+-   [
+-     2991,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     3063,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     3063,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     3097,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     3201,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     3398,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     3433,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     3711,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     4059,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     4178,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     4482,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     4518,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     4587,
+-     "kerb",
+-     1,
+-   ],
+-   [
+-     5014,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     5697,
+-     "kerb",
+-     1,
+-   ],
+-   [
+-     5697,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     5697,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     5917,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     6042,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     6157,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     6261,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     6732,
+-     "kerb",
+-     0,
+-   ],
+-   [
+-     6732,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     6925,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     7466,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     7704,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     7843,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     7988,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     8048,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     8342,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     8969,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     9479,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     9494,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     9637,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     9893,
+-     "kerb",
+-     3,
+-   ],
+-   [
+-     9893,
+-     "corridorUnion",
+-     null,
+-   ],
+- ]
++ []
+
+ ❯ test/arr/bands/ladderfuzz.test.ts:134:64
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  06:29:11
+   Duration  224.67s (tests 99%, transform 1%)
+

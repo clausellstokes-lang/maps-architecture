@@ -1,0 +1,77 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/rng/registry.test.ts (24 tests) 124ms
+ ✓ |kernel| test/rng/no-string.test.ts (7 tests) 723ms
+   ✓ the mixer: no string reaches it (§6.1, §14) (5)
+     ✓ compiles cleanly for the checker that reads it 317ms
+     ✓ finds a planted string in a mixer-shaped source (the scan can fail) 381ms
+ ✓ |kernel| test/medial/dual.test.ts (6 tests) 100ms
+ ✓ |kernel| test/io/format.test.ts (4 tests) 77ms
+ ✓ |kernel| test/num/api-surface.test.ts (4 tests) 29ms
+ ✓ |kernel| test/skeleton/fineclass.test.ts (47 tests) 9836ms
+   ✓ faces the three earlier readings lose and the fine reading validates (§3.8; Q221, Q197 (a), hardening round S9) (36)
+     ✓ relief-3000/coarse/273/S3 (5): validates for every use the contract admits, byte for byte 1626ms
+     ✓ relief-3000/coarse/285/S3 (5): validates for every use the contract admits, byte for byte 1007ms
+     ✓ relief-60/coarse/280/S3 (5): validates for every use the contract admits, byte for byte 869ms
+     ✓ relief-60/coarse/321/S1 (8): validates for every use the contract admits, byte for byte 3269ms
+     ✓ relief-3000/coarse/285/S3#0~1.29 (6): validates for every use the contract admits, byte for byte 890ms
+   ✓ a rescued river’s place and form (§3.8 *Decision*: derived again from the same rings, identically) (5)
+     ✓ moved to the origin: the same arcs, faces, edges and events, its nodes and times within 1e-8 cm 337ms
+     ✓ started at another vertex, or reversed: the same graph byte for byte (its edges name the caller’s own indices) 307ms
+     ✓ mirrored and turned a quarter, it validates 398ms
+ ✓ |kernel| test/skeleton/golden.test.ts (11 tests) 6219ms
+   ✓ §3.8 *Decision*: the tolerant reading’s water class pinned by a whole face on every reader (hardening round S4) (3)
+     ✓ relief-60 seed 3’s water face, roof: only the tolerant reading finishes, and its validated skeleton is byte for byte 2414ms
+     ✓ relief-60 seed 3’s water face, spine: only the tolerant reading finishes, and its validated skeleton is byte for byte 1918ms
+     ✓ relief-60 seed 3’s water face, regions: only the tolerant reading finishes, and its validated skeleton is byte for byte 1855ms
+ ✓ |kernel| test/skeleton/spikeclass.test.ts (46 tests) 917ms
+   ✓ the spike class: events within 1 mm and 1 cm coalesced at the event validate (§3.8; Q180 (a), hardening round S7) (46)
+     ✓ fusion river seed 7 water #0 (4): validates for every use it failed on, byte for byte 424ms
+ ✓ |kernel| test/skeleton/tolerant.test.ts (10 tests) 324ms
+ ✓ |kernel| test/tx/savepoint.test.ts (47 tests) 2367ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 1762ms
+ ✓ |kernel| test/insert/step3-5/router.test.ts (127 tests) 11532ms
+   ✓ insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route (4)
+     ✓ the anchored route with the bound's reach (contacts within 2 · √2 · attractCm of the input segment): an L4 mandatory chain of 9 points commits within the bound 319ms
+     ✓ an optional chain whose every route of the first readings leaves the bound — refused E_BELOW_MIN_EDGE 'N-43' by S4 and S5 — commits within the bound on S6's split route (C-0221) 395ms
+   ✓ LINE 2 E (round S16): a two-point chain's ends jointly — the start landed again on a later landing (E-JOINT) (2)
+     ✓ M0-a-08 trio (buffer arb-stroke, seed 8611), class E: the last segment reversed commits within the bound, the arena valid 354ms
+   ✓ S15: the router's set (register/s15-routerset.json) — the five inputs the gate route commits, judged; the nine others refused with the base's exact detail, writing nothing (16)
+     ✓ integrated-243 (CITY integrated seed 243 (S6, 50 m)): class S, refused as on the base 360ms
+     ✓ site-relief-60-default-183 (site spike relief-60 seed 183, default (S6, 50 m)): class W, refused as on the base 499ms
+     ✓ site-relief-60-coarse-183 (site spike relief-60 seed 183, coarse (S6, 50 m)): class W, refused as on the base 419ms
+     ✓ site-relief-3000-default-77 (site spike relief-3000 seed 77, default and coarse (one input; S6, 50 m)): class D, refused as on the base 539ms
+     ✓ flat-3 (the flat CITY fixture's outline 3 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 500ms
+     ✓ flat-9 (the flat CITY fixture's outline 9 at 180 m (cityRun's settlementPerimeter)): class S, refused as on the base 390ms
+   ✓ N-44 (4): S5's residual register (register/s5-register.json) — one case per cause class, refused E_INVARIANT, writing nothing, or since round S18 committed by the gate route (5)
+     ✓ oob:step3-vertex-drift: mandatory seed -33166 case 3337 — insert: no route from (4000, 3587) to (1628, 1549) keeps cle… 521ms
+     ✓ oob:crossing-placed: random seed -33166 case 3615 — insert: no route from (3238, 2261) to (3153, 3396) keeps cle… 414ms
+ ✓ |kernel| test/noise/adapter.test.ts (5 tests) 510ms
+   ✓ the simplex-noise adapter (§14: one adapter file; C-0065) (5)
+     ✓ takes values in [−1, 1] and is 0 on the lattice corners (simplex noise's own property) 371ms
+ ✓ |kernel-tiny| test/tx/savepoint.test.ts (47 tests) 2784ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 2021ms
+ ✓ |kernel-tiny| test/insert/step3-5/router.test.ts (127 tests) 11725ms
+   ✓ insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route (4)
+     ✓ the anchored route with the bound's reach (contacts within 2 · √2 · attractCm of the input segment): an L4 mandatory chain of 9 points commits within the bound 326ms
+     ✓ an optional chain whose every route of the first readings leaves the bound — refused E_BELOW_MIN_EDGE 'N-43' by S4 and S5 — commits within the bound on S6's split route (C-0221) 465ms
+   ✓ S15: the router's set (register/s15-routerset.json) — the five inputs the gate route commits, judged; the nine others refused with the base's exact detail, writing nothing (16)
+     ✓ integrated-243 (CITY integrated seed 243 (S6, 50 m)): class S, refused as on the base 350ms
+     ✓ site-relief-60-default-183 (site spike relief-60 seed 183, default (S6, 50 m)): class W, refused as on the base 438ms
+     ✓ site-relief-60-coarse-183 (site spike relief-60 seed 183, coarse (S6, 50 m)): class W, refused as on the base 499ms
+     ✓ site-relief-3000-default-77 (site spike relief-3000 seed 77, default and coarse (one input; S6, 50 m)): class D, refused as on the base 538ms
+     ✓ flat-3 (the flat CITY fixture's outline 3 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 511ms
+     ✓ flat-9 (the flat CITY fixture's outline 9 at 180 m (cityRun's settlementPerimeter)): class S, refused as on the base 357ms
+   ✓ N-44 (4): S5's residual register (register/s5-register.json) — one case per cause class, refused E_INVARIANT, writing nothing, or since round S18 committed by the gate route (5)
+     ✓ oob:step3-vertex-drift: mandatory seed -33166 case 3337 — insert: no route from (4000, 3587) to (1628, 1549) keeps cle… 638ms
+     ✓ oob:crossing-placed: random seed -33166 case 3615 — insert: no route from (3238, 2261) to (3153, 3396) keeps cle… 455ms
+
+ Test Files  14 passed (14)
+      Tests  512 passed (512)
+   Start at  06:23:33
+   Duration  58.17s (tests 84%, transform 8%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/scan/chunk-002.json

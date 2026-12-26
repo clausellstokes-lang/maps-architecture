@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |layout| test/growth/s5cd/heading.test.ts (9 tests) 124ms
+ ✓ |layout| test/growth/s5cd/legality.test.ts (40 tests) 199ms
+ ✓ |layout| test/growth/s5cd/locator.test.ts (8 tests) 39848ms
+   ✓ faceLocator equals pointLocate on the CITY fixture (2)
+     ✓ for every cell and its three neighbour points 34924ms
+     ✓ every vertex of level 1 or coarser lies on an edge of level 1 or coarser 4618ms
+ ✓ |layout| test/growth/s5cd/prune.test.ts (6 tests) 46228ms
+   ✓ the prune and trim on the CITY town (frame 900 ha) (5)
+     ✓ seed 1: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 13314ms
+     ✓ seed 2: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 12050ms
+     ✓ seed 3: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 10369ms
+     ✓ an arterial handed to the trim as a provisional street is never trimmed 10482ms
+ ✓ |layout| test/growth/s5cd/rim.test.ts (4 tests) 25972ms
+   ✓ S5d's rim: a street of several steps keeps the part on its main road (Q247) (2)
+     ✓ seed 28: way:23 8525ms
+     ✓ seed 54: way:23 8318ms
+ ✓ |layout| test/growth/s5cd/seeds.test.ts (3 tests) 27121ms
+   ✓ Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect (3)
+     ✓ seed 2: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 9743ms
+     ✓ seed 3: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 8985ms
+     ✓ seed 6: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 8391ms
+
+ Test Files  6 passed (6)
+      Tests  70 passed (70)
+   Start at  16:18:15
+   Duration  147.33s (tests 95%, import 2%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-054.json

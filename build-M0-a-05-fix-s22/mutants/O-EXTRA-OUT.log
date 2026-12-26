@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/shapeOracle.test.ts (10 tests | 1 failed) 198ms
+   ❯ the oracles of the `shape` row (10)
+     × a row planted at a plain crossing guards something, but no insertion was due it: one too many 17ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  21:51:27
+   Duration  1.78s (transform 71%, import 14%, tests 13%, setup 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/shapeOracle.test.ts > the oracles of the `shape` row > a row planted at a plain crossing guards something, but no insertion was due it: one too many
+AssertionError: the composite asks the row too many (round S22, N-s21-c1): expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "one shape row too many: C at (1000, 2946) L2",
+- ]
++ []
+
+ ❯ test/insert/step3-5/shapeOracle.test.ts:102:97
+    100|     expect(missingRows(p)).toEqual([]);
+    101|     expect(extraRows(p)).toEqual([`one shape row too many: C at (${at[…
+    102|     expect(dissolvableProblems(p), 'the composite asks the row too man…
+       |                                                                                                 ^
+    103|   });
+    104|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

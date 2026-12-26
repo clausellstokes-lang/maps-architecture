@@ -1,0 +1,25 @@
+seed 5150117: exit codes {'base': '0', 'tree': '0', 'gateoff': '0'}
+  constructive: (runs, E_INVARIANT, optional, counted) base (10000, 0, 1, 1) tree (10000, 0, 1, 1) gate-off (10000, 0, 1, 1); classes/open/certified equal base/tree: True
+  mandatory: (runs, E_INVARIANT, optional, counted) base (10000, 1, 0, 1) tree (10000, 1, 0, 1) gate-off (10000, 1, 0, 1); classes/open/certified equal base/tree: True
+  random: (runs, E_INVARIANT, optional, counted) base (10000, 3, 0, 3) tree (10000, 3, 0, 3) gate-off (10000, 3, 0, 3); classes/open/certified equal base/tree: True
+  insertions logged: base 90994, tree 90994, gate-off 90994; refused (every code): base 19031, tree 19031, gate-off 19031
+  base vs tree: cases whose lines differ (outcome, class, hash of outcome+arena, detail): 0
+  base vs gate-off: cases that differ 0; chains the base commits and the gate-off kernel refuses (ONLY THE GATE ROUTE COMMITS THEM): 0; other differences: 0
+  of those, refused by the tree (LOST BY THE WIDER FORM): 0
+seed 88120431: exit codes {'base': '0', 'tree': '0', 'gateoff': '0'}
+  constructive: (runs, E_INVARIANT, optional, counted) base (10000, 1, 0, 1) tree (10000, 1, 0, 1) gate-off (10000, 1, 0, 1); classes/open/certified equal base/tree: True
+  mandatory: (runs, E_INVARIANT, optional, counted) base (10000, 0, 0, 0) tree (10000, 0, 0, 0) gate-off (10000, 0, 0, 0); classes/open/certified equal base/tree: True
+  random: (runs, E_INVARIANT, optional, counted) base (10000, 0, 0, 0) tree (10000, 0, 0, 0) gate-off (10000, 0, 1, 1); classes/open/certified equal base/tree: True
+  insertions logged: base 90736, tree 90736, gate-off 90736; refused (every code): base 19084, tree 19084, gate-off 19085
+  base vs tree: cases whose lines differ (outcome, class, hash of outcome+arena, detail): 0
+  base vs gate-off: cases that differ 1; chains the base commits and the gate-off kernel refuses (ONLY THE GATE ROUTE COMMITS THEM): 1; other differences: 0
+  of those, refused by the tree (LOST BY THE WIDER FORM): 0
+seed 20261226: exit codes {'base': '0', 'tree': '0', 'gateoff': '0'}
+  constructive: (runs, E_INVARIANT, optional, counted) base (10000, 0, 1, 1) tree (10000, 0, 1, 1) gate-off (10000, 0, 2, 2); classes/open/certified equal base/tree: True
+  mandatory: (runs, E_INVARIANT, optional, counted) base (10000, 0, 0, 0) tree (10000, 0, 0, 0) gate-off (10000, 0, 0, 0); classes/open/certified equal base/tree: True
+  random: (runs, E_INVARIANT, optional, counted) base (10000, 3, 3, 6) tree (10000, 3, 3, 6) gate-off (10000, 3, 3, 6); classes/open/certified equal base/tree: True
+  insertions logged: base 91261, tree 91261, gate-off 91261; refused (every code): base 19235, tree 19235, gate-off 19236
+  base vs tree: cases whose lines differ (outcome, class, hash of outcome+arena, detail): 0
+  base vs gate-off: cases that differ 1; chains the base commits and the gate-off kernel refuses (ONLY THE GATE ROUTE COMMITS THEM): 1; other differences: 0
+  of those, refused by the tree (LOST BY THE WIDER FORM): 0
+TOTAL over the three seeds: {'only_gate': 2, 'lost': 0, 'base_refused': 57350, 'tree_refused': 57350, 'counted_base': 13, 'counted_tree': 13}

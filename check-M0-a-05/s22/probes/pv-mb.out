@@ -1,0 +1,9 @@
+union [T1, T2, T3] with [], engine default: 3 rings, area 190418.5 cm2
+union [T1, T2, T3] with [], engine exact: 3 rings, area 682701 cm2
+union [T1, T2, T3] with [], engine overlay: 3 rings, area 190418.5 cm2
+union [T1, T2] with [T3], engine default: 3 rings, area 190418.5 cm2
+union [T1, T2] with [T3], engine exact: 3 rings, area 685464 cm2
+union [T1, T2] with [T3], engine overlay: 3 rings, area 190418.5 cm2
+union [T1] with [T2, T3], engine default: 1 rings, area 197968.5 cm2
+union [T1] with [T2, T3], engine exact: 2 rings, area 683625 cm2
+union [T1] with [T2, T3], engine overlay: 1 rings, area 197968.5 cm2

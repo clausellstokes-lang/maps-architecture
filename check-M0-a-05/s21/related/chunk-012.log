@@ -1,0 +1,57 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/faces/loadSubdivision.fuzz.test.ts > random planned faces > a record read off the doors' result is proved, loaded, and leaves the same arena: 0 refusals
+loadSubdivision on random planned faces: {"drawn":936,"loaded":754,"holes":437,"slits":76,"coarse":460,"level1":443,"spurs":385,"inner":644,"finer":268,"rows":633,"two":130}
+
+stdout | test/faces/loadSubdivision.fuzz.test.ts > random planned faces > a lawful record with one or two of its numbers changed is refused, writing nothing, or leaves a valid arena: 0 throws, 0 silent faults
+changed records: {"refused":5005,"loaded":819}, refused by [["shape",3303],["outline",976],["bend",261],["twice",186],["area",109],["sign",70],["meet",55],["open",15],["far",10],["nesting",9],["rotation",8],["clearance",2],["attract",1]]
+
+ ✓ |kernel| test/faces/loadSubdivision.fuzz.test.ts (3 tests) 53871ms
+   ✓ random planned faces (3)
+     ✓ a record read off the doors' result is proved, loaded, and leaves the same arena: 0 refusals 10043ms
+     ✓ a lawful record with one or two of its numbers changed is refused, writing nothing, or leaves a valid arena: 0 throws, 0 silent faults 7139ms
+     ✓ 10³ loads one after another into one arena: the whole-arena checks after them, the listener's digests as recomputed 36686ms
+stdout | test/faces/netRecord.test.ts > LINE 3: the record of a net's cuts, loaded, is the same cuts made one by one > on PLAT_FUZZ_RUNS / 10 fuzz faces cut 1 to 20 times
+netRecord: {"records":111,"cuts":758,"joins":61,"splits":727,"twice":49,"shared":63,"uncut":20,"rows":465,"coarse":40,"wanted":68,"most":15}
+
+ ✓ |kernel| test/faces/netRecord.test.ts (10 tests) 4840ms
+   ✓ LINE 3: the record of a net's cuts, loaded, is the same cuts made one by one (1)
+     ✓ on PLAT_FUZZ_RUNS / 10 fuzz faces cut 1 to 20 times 4673ms
+ ✓ |kernel| test/faces/loadSubdivision.test.ts (21 tests) 662ms
+ ✓ |kernel| test/faces/proveSubdivision.test.ts (45 tests) 576ms
+ ✓ |kernel| test/faces/merge.test.ts (23 tests) 287ms
+stdout | test/faces/net.test.ts > LINE 1: the net holds what the arena holds > on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit
+net: 99 readings, 223 faces, 79 with a hole, 48 on a coarser star; 16 hold 24 vertices on no ring
+
+stdout | test/faces/net.test.ts > LINE 1: cuts taken back leave the net a fresh one > PLAT_FUZZ_RUNS random sequences of cuts, all undone, field for field; the arena untouched
+net: 1090 sequences, 1322 cuts made and undone, at most 6 deep
+
+ ✓ |kernel| test/faces/net.test.ts (8 tests) 3505ms
+   ✓ LINE 1: the net holds what the arena holds (2)
+     ✓ on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit 1666ms
+     ✓ the same content in other slots is the same net 336ms
+   ✓ LINE 1: cuts taken back leave the net a fresh one (1)
+     ✓ PLAT_FUZZ_RUNS random sequences of cuts, all undone, field for field; the arena untouched 1457ms
+stdout | test/faces/netLand.test.ts > LINE 2: the net and the insertion speak of the same cuts > PLAT_FUZZ_RUNS cuts on fuzz faces: the same refusal, or the same vertices and rings
+netLand: [["E_HOLE_CONTACT",1],["E_NOT_TWO_CROSSINGS",953],["built",99],["cuts",1188],["join",47],["keeper",187],["kept",115],["ok",234],["same",1188]]
+
+ ✓ |kernel| test/faces/netLand.test.ts (46 tests) 2563ms
+   ✓ LINE 2: the net and the insertion speak of the same cuts (1)
+     ✓ PLAT_FUZZ_RUNS cuts on fuzz faces: the same refusal, or the same vertices and rings 1872ms
+   ✓ (b) on an edge it is placed by the placement rule (4)
+     ✓ on a coarser edge already split, it is placed on the run's own route 318ms
+ ✓ |kernel| test/faces/shared.test.ts (6 tests) 1644ms
+   ✓ src/faces: the shared predicates (kernel-plan.md §1.6) (6)
+     ✓ insideRing equals the folder's own ring test on random star faces, off the rings and at their vertices' heights 1489ms
+ ✓ |kernel| test/faces/split.test.ts (33 tests) 352ms
+ ✓ |kernel| test/gate/layers.test.ts (5 tests) 135ms
+ ✓ |kernel| test/gate/parts.test.ts (5 tests) 215ms
+ ✓ |kernel| test/gate/roles.test.ts (4 tests) 62ms
+
+ Test Files  12 passed (12)
+      Tests  209 passed (209)
+   Start at  19:23:25
+   Duration  75.93s (tests 93%, transform 4%, import 3%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s21/related/chunk-012.json

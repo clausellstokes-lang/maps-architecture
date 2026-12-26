@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/shapeOracle.test.ts (10 tests | 10 failed) 158ms
+   ❯ the oracles of the `shape` row (10)
+     × a row taken out by hand is missing, by name; dissolvableProblems says so too 59ms
+     × a row of a third entity, or of the other chain, does not stand for the missing one 22ms
+     × an own point dissolved for want of its row is reported while its chain runs there 19ms
+     × a removal that ends the row takes the point off the list: A gone (M3), or C gone (M1) 7ms
+     × an idle row: of an entity that is not at the vertex, on a vertex without the flag, and of one alone there 10ms
+     × a row planted at a plain crossing guards something, but no insertion was due it: one too many 9ms
+     × one too many is asked of an exact ledger alone: not after an entity's second insertion, a rekey or a new start 7ms
+     × a row lost by a rekey is missing where ONE role of the entity passes the point 7ms
+     × where the roles of the entity only meet at the point, a rekey role by role ends its row and none is asked for; the point stays 8ms
+     × `ins` notes its insertion as watchInsertion does; a refusal notes nothing 11ms
+
+ Test Files  1 failed (1)
+      Tests  10 failed (10)
+   Start at  21:51:30
+   Duration  2.24s (transform 77%, import 13%, tests 8%, setup 2%)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/shapeOracle.test.ts > the oracles of the `shape` row > a row taken out by hand is missing, by name; dissolvableProblems says so too
+ FAIL  |kernel| test/insert/step3-5/shapeOracle.test.ts > the oracles of the `shape` row > a row of a third entity, or of the other chain, does not stand for the missing one
+ FAIL  |kernel| test/insert/step3-5/shapeOracle.test.ts > the oracles of the `shape` row > an own point dissolved for want of its row is reported while its chain runs there
+ FAIL  |kernel| test/insert/step3-5/shapeOracle.test.ts > the oracles of the `shape` row > a removal that ends the row takes the point off the list: A gone (M3), or C gone (M1)
+ FAIL  |kernel| test/insert/step3-5/shapeOracle.test.ts > the oracles of the `shape` row > an idle row: of an entity that is not at the vertex, on a vertex without the flag, and of one alone there
+ FAIL  |kernel| test/insert/step3-5/shapeOracle.test.ts > the oracles of the `shape` row > a row planted at a plain crossing guards something, but no insertion was due it: one too many
+ FAIL  |kernel| test/insert/step3-5/shapeOracle.test.ts > the oracles of the `shape` row > one too many is asked of an exact ledger alone: not after an entity's second insertion, a rekey or a new start
+ FAIL  |kernel| test/insert/step3-5/shapeOracle.test.ts > the oracles of the `shape` row > a row lost by a rekey is missing where ONE role of the entity passes the point
+ FAIL  |kernel| test/insert/step3-5/shapeOracle.test.ts > the oracles of the `shape` row > where the roles of the entity only meet at the point, a rekey role by role ends its row and none is asked for; the point stays
+ FAIL  |kernel| test/insert/step3-5/shapeOracle.test.ts > the oracles of the `shape` row > `ins` notes its insertion as watchInsertion does; a refusal notes nothing
+AssertionError: expected [ undefined ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   undefined,
++ ]
+
+ ❯ test/insert/step3-5/shapeOracle.test.ts:41:30
+     39|     put(p, [[1000, 1500], [1000, 3600]], 'x');
+     40|     expect(shapeRows(p)).toEqual(['C@1800,2915/L2']);
+     41|     expect(shapeProblems(p)).toEqual([]);
+       |                              ^
+     42|     expect(dissolvableProblems(p)).toEqual([]);
+     43|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+

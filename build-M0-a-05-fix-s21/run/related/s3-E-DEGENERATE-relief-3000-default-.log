@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |layout| test/enceinte/s3seeds.test.ts (6 tests | 5 skipped) 98959ms
+   ✓ Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) (6)
+     ✓ E_DEGENERATE — relief-3000 default (25 seeds) (1)
+       ✓ seed 6: S3 commits — no bug, the trace one simple closed run, both strips typed 98957ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 5 skipped (6)
+   Start at  15:24:00
+   Duration  102.76s (tests 96%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/s3-E-DEGENERATE-relief-3000-default-.json

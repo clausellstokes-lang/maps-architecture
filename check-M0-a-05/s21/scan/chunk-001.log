@@ -1,0 +1,112 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/insert/step1-2/source.test.ts (9 tests) 49ms
+ ✓ |kernel| test/faces/shared.test.ts (6 tests) 2146ms
+   ✓ src/faces: the shared predicates (kernel-plan.md §1.6) (6)
+     ✓ insideRing equals the folder's own ring test on random star faces, off the rings and at their vertices' heights 1883ms
+ ✓ |kernel| test/insert/step3-5/fifthPass.test.ts (11 tests) 4577ms
+   ✓ LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) (6)
+     ✓ the source 1198ms
+     ✓ red under P5-INSIDE: a fifth attempt planted inside passes 694ms
+     ✓ red under P5-INSIDE behind an alias 632ms
+     ✓ red under P5-NOEXT: extended false 481ms
+     ✓ red under P5-ENDRULES: the end rule off 452ms
+     ✓ a comment naming a fifth attempt inside passes is not one 482ms
+   ✓ LINE 5 (round S18): the fifth pass reads the split route (P5-NOEXT) (1)
+     ✓ eight lines crossing near (1 950, 1 950), then a five-point chain: its last segment split at its midpoint, its end on (1 962, 2 071) 530ms
+ ✓ |kernel| test/insert/step3-5/lifecycle.test.ts (33 tests) 4878ms
+   ✓ N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) (15)
+     ✓ control-refused (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 566ms
+     ✓ relanded (random, pass 1, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 635ms
+     ✓ pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 785ms
+     ✓ pass2-optional (random, pass 2, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 533ms
+   ✓ RQ2: a lane ended on an own point of the pass4 case's last chain, and removed, leaves the arena as before it (2)
+     ✓ at (3134, 2551); then the chain removed whole restores the other run exactly 538ms
+     ✓ at (2567, 2363); then the chain removed whole restores the other run exactly 583ms
+ ✓ |kernel| test/insert/step3-5/reentry.test.ts (57 tests) 1279ms
+ ✓ |kernel| test/insert/step3-5/register.test.ts (5 tests) 727ms
+   ✓ N-43: the S3 closing check's repros, on the S4 router (and S5's third pass, C-0217) (3)
+     ✓ N-43 A (n43a-buffer, the buffer group of s3-inflight seed 770804368): all 161 chains commit within the bound, the arena valid — s157 no longer leaves a vertex within minEdge of a split edge, s160 no longer throws 343ms
+ ✓ |kernel| test/insert/step3-5/router.test.ts (127 tests) 13616ms
+   ✓ insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route (4)
+     ✓ the anchored route with the bound's reach (contacts within 2 · √2 · attractCm of the input segment): an L4 mandatory chain of 9 points commits within the bound 389ms
+     ✓ an optional chain whose every route of the first readings leaves the bound — refused E_BELOW_MIN_EDGE 'N-43' by S4 and S5 — commits within the bound on S6's split route (C-0221) 470ms
+   ✓ S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid (10)
+     ✓ class E: M0-a-08 trio (buffer arb-stroke, seed 8611), 102 segments 354ms
+   ✓ LINE 2 E (round S16): a two-point chain's ends jointly — the start landed again on a later landing (E-JOINT) (2)
+     ✓ M0-a-08 trio (buffer arb-stroke, seed 8611), class E: the last segment reversed commits within the bound, the arena valid 320ms
+   ✓ S15: the router's set (register/s15-routerset.json) — the seven inputs round S18's gate route commits, judged; the seven others refused with the base's exact detail, writing nothing (16)
+     ✓ integrated-73 (CITY integrated seed 73 (S6, 50 m)): class W, refused as on the base 338ms
+     ✓ integrated-243 (CITY integrated seed 243 (S6, 50 m)): class S, refused as on the base 430ms
+     ✓ integrated-999 (CITY integrated seed 999 (S6, 50 m)): class S, refused as on the base 371ms
+     ✓ site-relief-60-default-183 (site spike relief-60 seed 183, default (S6, 50 m)): class W, refused as on the base 526ms
+     ✓ site-relief-60-coarse-183 (site spike relief-60 seed 183, coarse (S6, 50 m)): class W, refused as on the base 637ms
+     ✓ site-relief-3000-default-77 (site spike relief-3000 seed 77, default and coarse (one input; S6, 50 m)): class D, refused as on the base 751ms
+     ✓ flat-3 (the flat CITY fixture's outline 3 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 633ms
+     ✓ flat-9 (the flat CITY fixture's outline 9 at 180 m (cityRun's settlementPerimeter)): class S, refused as on the base 425ms
+     ✓ flat-16 (the flat CITY fixture's outline 16 at 180 m (cityRun's settlementPerimeter)): class E, committed by the gate route 359ms
+   ✓ N-44 (4): S5's residual register (register/s5-register.json) — one case per cause class, refused E_INVARIANT, writing nothing, or since round S18 committed by the gate route (5)
+     ✓ oob:step3-vertex-drift: mandatory seed -33166 case 3337 — insert: no route from (4000, 3587) to (1628, 1549) keeps cle… 607ms
+     ✓ oob:crossing-placed: random seed -33166 case 3615 — insert: no route from (3238, 2261) to (3153, 3396) keeps cle… 488ms
+   ✓ C-0423, N-4, N-11, N-14: the hardening round S9's register (register/s9-register.json) — each last chain's outcome as recorded (5)
+     ✓ strict-first: random seed -5203 (2 chains) — commits 309ms
+ ✓ |kernel| test/gate/no-elevation.test.ts (3 tests) 65ms
+ ✓ |kernel| test/faces/source.test.ts (16 tests) 26ms
+ ✓ |kernel| test/geom/common.test.ts (3 tests) 52ms
+ ✓ |kernel| test/index/source.test.ts (2 tests) 133ms
+ ✓ |kernel| test/geom/dmath-only.test.ts (2 tests) 9ms
+ ✓ |kernel-tiny| test/insert/step1-2/source.test.ts (9 tests) 30ms
+ ✓ |kernel-tiny| test/insert/step3-5/fifthPass.test.ts (11 tests) 4353ms
+   ✓ LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) (6)
+     ✓ the source 1227ms
+     ✓ red under P5-INSIDE: a fifth attempt planted inside passes 607ms
+     ✓ red under P5-INSIDE behind an alias 599ms
+     ✓ red under P5-NOEXT: extended false 482ms
+     ✓ red under P5-ENDRULES: the end rule off 492ms
+     ✓ a comment naming a fifth attempt inside passes is not one 469ms
+   ✓ LINE 5 (round S18): the fifth pass reads the split route (P5-NOEXT) (1)
+     ✓ eight lines crossing near (1 950, 1 950), then a five-point chain: its last segment split at its midpoint, its end on (1 962, 2 071) 384ms
+ ✓ |kernel-tiny| test/insert/step3-5/lifecycle.test.ts (33 tests) 4251ms
+   ✓ N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) (15)
+     ✓ control-refused (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 492ms
+     ✓ relanded (random, pass 1, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 526ms
+     ✓ pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 656ms
+     ✓ pass2-optional (random, pass 2, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 444ms
+   ✓ RQ2: a lane ended on an own point of the pass4 case's last chain, and removed, leaves the arena as before it (2)
+     ✓ at (3134, 2551); then the chain removed whole restores the other run exactly 538ms
+     ✓ at (2567, 2363); then the chain removed whole restores the other run exactly 518ms
+ ✓ |kernel-tiny| test/insert/step3-5/reentry.test.ts (57 tests) 1362ms
+ ✓ |kernel-tiny| test/insert/step3-5/register.test.ts (5 tests) 954ms
+   ✓ N-43: the S3 closing check's repros, on the S4 router (and S5's third pass, C-0217) (3)
+     ✓ N-43 A (n43a-buffer, the buffer group of s3-inflight seed 770804368): all 161 chains commit within the bound, the arena valid — s157 no longer leaves a vertex within minEdge of a split edge, s160 no longer throws 394ms
+ ✓ |kernel-tiny| test/insert/step3-5/router.test.ts (127 tests) 14910ms
+   ✓ C-0209: E_WORK_LIMIT ends the op, the re-landing's candidate routes included (mutant KN) (1)
+     ✓ the shrunk walk under each work limit inside its re-landing: E_WORK_LIMIT, the work stopping within 2 units of the limit 333ms
+   ✓ insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route (4)
+     ✓ the anchored route with the bound's reach (contacts within 2 · √2 · attractCm of the input segment): an L4 mandatory chain of 9 points commits within the bound 457ms
+     ✓ an optional chain whose every route of the first readings leaves the bound — refused E_BELOW_MIN_EDGE 'N-43' by S4 and S5 — commits within the bound on S6's split route (C-0221) 511ms
+   ✓ LINE 2 E (round S16): a two-point chain's ends jointly — the start landed again on a later landing (E-JOINT) (2)
+     ✓ M0-a-08 trio (buffer arb-stroke, seed 8611), class E: the last segment reversed commits within the bound, the arena valid 383ms
+   ✓ S15: the router's set (register/s15-routerset.json) — the seven inputs round S18's gate route commits, judged; the seven others refused with the base's exact detail, writing nothing (16)
+     ✓ integrated-73 (CITY integrated seed 73 (S6, 50 m)): class W, refused as on the base 357ms
+     ✓ integrated-243 (CITY integrated seed 243 (S6, 50 m)): class S, refused as on the base 495ms
+     ✓ integrated-310 (CITY integrated seed 310 (S6, 50 m)): class S, committed by the gate route 320ms
+     ✓ integrated-999 (CITY integrated seed 999 (S6, 50 m)): class S, refused as on the base 426ms
+     ✓ site-relief-60-default-183 (site spike relief-60 seed 183, default (S6, 50 m)): class W, refused as on the base 633ms
+     ✓ site-relief-60-coarse-183 (site spike relief-60 seed 183, coarse (S6, 50 m)): class W, refused as on the base 580ms
+     ✓ site-relief-3000-default-77 (site spike relief-3000 seed 77, default and coarse (one input; S6, 50 m)): class D, refused as on the base 777ms
+     ✓ flat-3 (the flat CITY fixture's outline 3 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 843ms
+     ✓ flat-9 (the flat CITY fixture's outline 9 at 180 m (cityRun's settlementPerimeter)): class S, refused as on the base 546ms
+     ✓ flat-11 (the flat CITY fixture's outline 11 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 363ms
+   ✓ N-44 (4): S5's residual register (register/s5-register.json) — one case per cause class, refused E_INVARIANT, writing nothing, or since round S18 committed by the gate route (5)
+     ✓ oob:crossing-fallback: constructive seed -22360 case 680 — insert: no route from (767, 1433) to (543, 1708) keeps clear… 337ms
+     ✓ oob:step3-vertex-drift: mandatory seed -33166 case 3337 — insert: no route from (4000, 3587) to (1628, 1549) keeps cle… 631ms
+     ✓ oob:crossing-placed: random seed -33166 case 3615 — insert: no route from (3238, 2261) to (3153, 3396) keeps cle… 465ms
+
+ Test Files  18 passed (18)
+      Tests  516 passed (516)
+   Start at  18:59:36
+   Duration  64.88s (tests 86%, transform 7%, import 5%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s21/scan/chunk-001.json

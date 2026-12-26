@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s22/m1/plat
+
+ ✓ |kernel| test/insert/step3-5/router.test.ts (127 tests) 10428ms
+   ✓ insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route (4)
+     ✓ the anchored route with the bound's reach (contacts within 2 · √2 · attractCm of the input segment): an L4 mandatory chain of 9 points commits within the bound 309ms
+     ✓ an optional chain whose every route of the first readings leaves the bound — refused E_BELOW_MIN_EDGE 'N-43' by S4 and S5 — commits within the bound on S6's split route (C-0221) 382ms
+   ✓ S15: the router's set (register/s15-routerset.json) — the five inputs the gate route commits, judged; the nine others refused with the base's exact detail, writing nothing (16)
+     ✓ integrated-243 (CITY integrated seed 243 (S6, 50 m)): class S, refused as on the base 348ms
+     ✓ integrated-999 (CITY integrated seed 999 (S6, 50 m)): class S, refused as on the base 303ms
+     ✓ site-relief-60-default-183 (site spike relief-60 seed 183, default (S6, 50 m)): class W, refused as on the base 398ms
+     ✓ site-relief-60-coarse-183 (site spike relief-60 seed 183, coarse (S6, 50 m)): class W, refused as on the base 379ms
+     ✓ site-relief-3000-default-77 (site spike relief-3000 seed 77, default and coarse (one input; S6, 50 m)): class D, refused as on the base 539ms
+     ✓ flat-3 (the flat CITY fixture's outline 3 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 490ms
+     ✓ flat-9 (the flat CITY fixture's outline 9 at 180 m (cityRun's settlementPerimeter)): class S, refused as on the base 344ms
+   ✓ N-44 (4): S5's residual register (register/s5-register.json) — one case per cause class, refused E_INVARIANT, writing nothing, or since round S18 committed by the gate route (5)
+     ✓ oob:step3-vertex-drift: mandatory seed -33166 case 3337 — insert: no route from (4000, 3587) to (1628, 1549) keeps cle… 485ms
+     ✓ oob:crossing-placed: random seed -33166 case 3615 — insert: no route from (3238, 2261) to (3153, 3396) keeps cle… 413ms
+stdout | test/insert/step3-5/gateEnds.test.ts > LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 > (iii) ring sets drawn round the triangles, every point moved up to 3, 10, 30 or 80 cm: every committed bridge ends on its two vertices
+LINE 5 (iii): 200 ring sets, 102 bridges, 25 committed, each on its two vertices
+
+ ✓ |kernel| test/insert/step3-5/gateEnds.test.ts (13 tests) 35359ms
+   ✓ LINE 5 (i): through the door of tx/, at L1 in an L0 frame, each side of the triangles a way of its own (2)
+     ✓ the chain between two standing vertices, as asked: refused E_INVARIANT, nothing written 735ms
+     ✓ the chain between two standing vertices, reversed: refused E_INVARIANT, nothing written 513ms
+   ✓ LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 (3)
+     ✓ (ii) an end asked 10 cm beside its standing vertex, where a free landing is reached sooner: on the vertex, or refused 3585ms
+     ✓ (iii) two ring sets whose bridges the rule at the start alone would leave beside their end vertices 679ms
+     ✓ (iii) ring sets drawn round the triangles, every point moved up to 3, 10, 30 or 80 cm: every committed bridge ends on its two vertices 29495ms
+ ✓ |kernel| test/insert/step3-5/gates.test.ts (24 tests) 3413ms
+   ✓ LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) (16)
+     ✓ ladder: a fan of three rungs: flat-11 326ms
+     ✓ the pass read again, gates first: -6203/mandatory/299/way:b0 387ms
+ ✓ |kernel| test/insert/step3-5/fifthPass.test.ts (11 tests) 2674ms
+   ✓ LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) (6)
+     ✓ the source 681ms
+     ✓ red under P5-INSIDE: a fifth attempt planted inside passes 382ms
+     ✓ red under P5-INSIDE behind an alias 326ms
+     ✓ red under P5-NOEXT: extended false 314ms
+     ✓ red under P5-ENDRULES: the end rule off 326ms
+
+ Test Files  4 passed (4)
+      Tests  175 passed (175)
+   Start at  05:11:37
+   Duration  54.83s (tests 95%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/mut/e9.full.json

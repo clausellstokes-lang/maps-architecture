@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |kernel| test/invariants/debug.test.ts (7 tests) 148ms
+ ✓ |kernel| test/invariants/expect.test.ts (10 tests) 153ms
+ ✓ |kernel| test/invariants/fixtures.test.ts (145 tests) 1236ms
+ ✓ |kernel| test/invariants/fuzz.test.ts (16 tests) 3009ms
+   ✓ B-FUZZ: the suite on every batch of the fuzz runs (12)
+     ✓ seed 10: no batch the oracles accept is refused by the suite; every arena passes the CI sweep 429ms
+   ✓ §13.2 cost model: the faces the suite reads stay within a constant × touched faces (1)
+     ✓ every checked batch of 12 fuzz runs reads ≤ 12 × max(1, touched) faces 339ms
+   ✓ §13.2 cost model: a count that grows with the arena fails (2)
+     ✓ an L2 lane inside the corner block, then its removal: the same checked counts at k = 4, 8, 12, 16 (an interior block in each) 403ms
+   ✓ B-FUZZ: the suite on warp steps (M0-a-13's moves), the held set and the moved vertices as its context (1)
+     ✓ 48 warp cases over random arrangements: no valid step refused by the suite; every arena passes the CI sweep 542ms
+ ✓ |kernel| test/io/compact.test.ts (5 tests) 2756ms
+   ✓ compactSlots (§3.9, §3.3) (5)
+     ✓ is dense, keeps the arena as it is, and leaves the original untouched 663ms
+     ✓ leaves no table full: the loaded and the compacted arena take their next allocation without a growth (C-0207) 308ms
+     ✓ keeps every stored start, renamed: each vertex's out, each face's outer half-edge and hole entries (C-0207 (10)) 801ms
+     ✓ numbers slots canonically: an arena and its reload compact to the same tables 309ms
+     ✓ the next random batch does the same on the compacted copy as on the original 668ms
+stdout | test/insert/step3-5/takenBack.test.ts > LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log > drawn batches with refused chains: given up, bit for bit; committed, never refused for a coarser level's index
+LINE 4: 200 batches, 291 chains refused in them, 145 batches committed with both a refused chain and one that stood
+
+ ✓ |kernel| test/insert/step3-5/takenBack.test.ts (6 tests) 5625ms
+   ✓ LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log (6)
+     ✓ (c) the bands' network 7 988 at seed 20261112: corridorUnion and bandUnion commit, nothing refused 644ms
+     ✓ drawn batches with refused chains: given up, bit for bit; committed, never refused for a coarser level's index 4850ms
+stdout | test/insert/step3-5/takenBack.test.ts > LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log > drawn batches with refused chains: given up, bit for bit; committed, never refused for a coarser level's index
+LINE 4: 200 batches, 291 chains refused in them, 145 batches committed with both a refused chain and one that stood
+
+ ✓ |kernel-tiny| test/insert/step3-5/takenBack.test.ts (6 tests) 5056ms
+   ✓ LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log (6)
+     ✓ (c) the bands' network 7 988 at seed 20261112: corridorUnion and bandUnion commit, nothing refused 595ms
+     ✓ drawn batches with refused chains: given up, bit for bit; committed, never refused for a coarser level's index 4344ms
+
+ Test Files  7 passed (7)
+      Tests  195 passed (195)
+   Start at  23:49:32
+   Duration  24.60s (tests 76%, transform 16%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-032.json

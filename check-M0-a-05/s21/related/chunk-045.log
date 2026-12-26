@@ -1,0 +1,57 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/oracles/adapters.test.ts (41 tests) 222ms
+ ✓ |testkit| test/layout/growth-s5cd/bar-row.test.ts (2 tests) 9ms
+ ✓ |testkit| test/layout/growth-s5cd/derivation-unit.test.ts (2 tests) 5402ms
+   ✓ S5c’s batch through the issue-order harness (M0-d-08) (2)
+     ✓ commits bit for bit alike: fresh, again, slots reversed, slots renumbered 2964ms
+     ✓ its record — ways keyed by the growth stage in acceptance order — is the same on every slot assignment 2436ms
+stdout | test/layout/growth-s5cd/drift-grown.test.ts > §13.5 growth drift on S5c’s grown streets (a pool that can fail) > dense_core: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows
+{"regime":"dense_core","windows":192,"p50":20.334041099244185,"p90":47.406326220593165,"over90":0}
+
+stdout | test/layout/growth-s5cd/drift-grown.test.ts > §13.5 growth drift on S5c’s grown streets (a pool that can fail) > ribbon: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows
+{"regime":"ribbon","windows":644,"p50":17.334206294378852,"p90":45.89565793086854,"over90":0}
+
+ ✓ |testkit| test/layout/growth-s5cd/drift-grown.test.ts (2 tests) 162955ms
+   ✓ §13.5 growth drift on S5c’s grown streets (a pool that can fail) (2)
+     ✓ dense_core: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows 14883ms
+     ✓ ribbon: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows 148069ms
+ ✓ |testkit| test/layout/growth-s5cd/drift.test.ts (7 tests) 851ms
+ ✓ |testkit| test/layout/growth-s5cd/intermediates.test.ts (5 tests) 46450ms
+   ✓ S5c absorbs its own intermediates on the registered plain seeds (census R-36) (5)
+     ✓ plain seed 9: the stage succeeds; the unmarked end is an intermediate, never a refusal 13141ms
+     ✓ plain seed 17: the stage succeeds; the unmarked end is an intermediate, never a refusal 12153ms
+     ✓ plain seed 20: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 10462ms
+     ✓ plain seed 23: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 10690ms
+ ✓ |testkit| test/layout/infill-fabric/abandon.test.ts (5 tests) 3705ms
+   ✓ an end row that cannot be written is a touched refusal: the ladder goes on on the live face (notes N-16) (2)
+     ✓ F-CUT holed #330, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 523ms
+     ✓ F-CUT holed #464, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 2916ms
+ ✓ |testkit| test/layout/infill-fabric/commit-clause.test.ts (5 tests) 4151ms
+   ✓ T34-1’s commit clause on the M0 (b) face set (5)
+     ✓ curved: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 1414ms
+     ✓ round-joined: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 1042ms
+     ✓ triangular: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 828ms
+     ✓ C-shaped: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 515ms
+     ✓ holed: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 347ms
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 6439ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 3320ms
+   ✓ blocks and lanes keyed by the cell (§6.3) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a lineage whose unit is one of the district’s cells 1255ms
+     ✓ a district’s lanes and blocks do not depend on a district after it in lineage order 1861ms
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 221ms
+ ✓ |testkit| test/layout/infill-fabric/relocate.test.ts (3 tests) 17791ms
+   ✓ S8 after a refusal that re-walked the face (C-0243) (3)
+     ✓ F-CUT holed #330 (seed 1): the rung after the 'floor' refusal cuts the live face 605ms
+     ✓ F-CUT holed #464 (seed 1): the rung after the 'floor' refusal cuts the live face 2382ms
+     ✓ holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold 14802ms
+ ✓ |testkit| test/layout/infill-fabric/squared.test.ts (7 tests) 343ms
+
+ Test Files  12 passed (12)
+      Tests  87 passed (87)
+   Start at  20:26:37
+   Duration  261.24s (tests 96%, import 2%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s21/related/chunk-045.json

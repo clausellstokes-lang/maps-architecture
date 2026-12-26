@@ -1,0 +1,2 @@
+LEG 2 (final): from 49d39d61384c94df7942c2365e2d1a7285a367b1 take specs.json, docs/validation/read-a05-rounds-2026-12-23, docs/validation/gate-route-2026-12-25
+leg 2 brief: /home/user/maps-scratch/session-fix-leg2/briefs/prompts-a-05s22.json (rendered from 49d39d61, addenda in; add the parent's ruling on LINE 5's form)

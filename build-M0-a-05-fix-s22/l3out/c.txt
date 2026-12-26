@@ -1,0 +1,36 @@
+[] off E_INVARIANT insert: no route from (3087, 1822) to (4070, 2241) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route's farthest vertex (3895, 2019), 135.6 cm off
+   []
+[] on ok [{"code":"W_PLACED","count":8,"at":{"x":3087,"y":1822}},{"code":"W_ATTRACTED","count":1,"at":{"x":4070,"y":2241}}] [[3087,1822],[4000,2237]]
+   [[-1,-1,[{"x":3087,"y":1822,"vertex":-1,"host":null,"on":-1,"needs":[],"off":0},{"x":3831,"y":2139,"vertex":-1,"host":[15,16],"on":2,"needs":[],"off":0.11697834828208069},{"x":3865,"y":2154,"vertex":-1,"host":[13,14],"on":5,"needs":[],"off":0.3499992180601691},{"x":3903,"y":2170,"vertex":-1,"host":[8,9],"on":4,"needs":[3],"off":0.16844882152629823},{"x":3922,"y":2192,"vertex":-1,"host":[6,12],"on":3,"needs":[4,6],"off":12.956521855725642},{"x":3941,"y":2171,"vertex":-1,"host":[10,12],"on":6,"needs":[3],"off":13.811867538364286},{"x":3984,"y":2204,"vertex":-1,"host":[4,5],"on":1,"needs":[0],"off":0.31537362696864585},{"x":4000,"y":2237,"vertex":-1,"host":[1,5],"on":0,"needs":[1],"off":23.768128717350404}]]]
+[4] off E_INVARIANT insert: no route from (3087, 1822) to (4070, 2241) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route's farthest vertex (3895, 2019), 135.6 cm off
+   []
+[4] on ok [{"code":"W_PLACED","count":7,"at":{"x":3087,"y":1822}},{"code":"W_ATTRACTED","count":1,"at":{"x":4070,"y":2241}}] [[3087,1822],[4000,2237]]
+   [[-1,-1,[{"x":3087,"y":1822,"vertex":-1,"host":null,"on":-1,"needs":[],"off":0},{"x":3831,"y":2139,"vertex":-1,"host":[13,14],"on":2,"needs":[],"off":0.11697834828208069},{"x":3903,"y":2170,"vertex":-1,"host":[8,9],"on":4,"needs":[3],"off":0.16844882152629823},{"x":3922,"y":2192,"vertex":-1,"host":[6,12],"on":3,"needs":[4,5],"off":12.956521855725642},{"x":3941,"y":2171,"vertex":-1,"host":[10,12],"on":5,"needs":[3],"off":13.811867538364286},{"x":3984,"y":2204,"vertex":-1,"host":[4,5],"on":1,"needs":[0],"off":0.31537362696864585},{"x":4000,"y":2237,"vertex":-1,"host":[1,5],"on":0,"needs":[1],"off":23.768128717350404}]]]
+[5] off E_INVARIANT insert: no route from (3087, 1822) to (4070, 2241) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route's farthest vertex (3895, 2019), 135.6 cm off
+   []
+[5] on ok [{"code":"W_PLACED","count":7,"at":{"x":3087,"y":1822}},{"code":"W_ATTRACTED","count":1,"at":{"x":4070,"y":2241}}] [[3087,1822],[4000,2237]]
+   [[-1,-1,[{"x":3087,"y":1822,"vertex":-1,"host":null,"on":-1,"needs":[],"off":0},{"x":3865,"y":2154,"vertex":-1,"host":[13,14],"on":4,"needs":[],"off":0.3499992180601691},{"x":3903,"y":2170,"vertex":-1,"host":[8,9],"on":3,"needs":[2],"off":0.16844882152629823},{"x":3922,"y":2192,"vertex":-1,"host":[6,12],"on":2,"needs":[3,5],"off":12.956521855725642},{"x":3941,"y":2171,"vertex":-1,"host":[10,12],"on":5,"needs":[2],"off":13.811867538364286},{"x":3984,"y":2204,"vertex":-1,"host":[4,5],"on":1,"needs":[0],"off":0.31537362696864585},{"x":4000,"y":2237,"vertex":-1,"host":[1,5],"on":0,"needs":[1],"off":23.768128717350404}]]]
+[1] off E_LEVEL a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+   []
+[1] on E_LEVEL a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+   []
+[3] off E_LEVEL a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+   []
+[3] on E_LEVEL a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+   []
+[4,5] off E_INVARIANT insert: no route from (3087, 1822) to (4070, 2241) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route's farthest vertex (3895, 2019), 135.6 cm off
+   []
+[4,5] on ok [{"code":"W_PLACED","count":6,"at":{"x":3087,"y":1822}},{"code":"W_ATTRACTED","count":1,"at":{"x":4070,"y":2241}}] [[3087,1822],[4000,2237]]
+   [[-1,-1,[{"x":3087,"y":1822,"vertex":-1,"host":null,"on":-1,"needs":[],"off":0},{"x":3903,"y":2170,"vertex":-1,"host":[8,9],"on":3,"needs":[2],"off":0.16844882152629823},{"x":3922,"y":2192,"vertex":-1,"host":[6,12],"on":2,"needs":[3,4],"off":12.956521855725642},{"x":3941,"y":2171,"vertex":-1,"host":[10,12],"on":4,"needs":[2],"off":13.811867538364286},{"x":3984,"y":2204,"vertex":-1,"host":[4,5],"on":1,"needs":[0],"off":0.31537362696864585},{"x":4000,"y":2237,"vertex":-1,"host":[1,5],"on":0,"needs":[1],"off":23.768128717350404}]]]
+[1,5] off E_LEVEL a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+   []
+[1,5] on E_LEVEL a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+   []
+[3,4,5] off E_LEVEL a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+   []
+[3,4,5] on E_LEVEL a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+   []
+[1,2,3,4,5] off E_LEVEL a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+   []
+[1,2,3,4,5] on E_LEVEL a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+   []

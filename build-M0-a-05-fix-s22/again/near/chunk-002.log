@@ -1,0 +1,88 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+stdout | test/insert/step3-5/gateEnds.test.ts > LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 > (iii) ring sets drawn round the triangles, every point moved up to 3, 10, 30 or 80 cm: every committed bridge ends on its two vertices
+LINE 5 (iii): 200 ring sets, 116 bridges, 24 committed, each on its two vertices
+
+ ✓ |kernel| test/insert/step3-5/gateEnds.test.ts (13 tests) 46171ms
+   ✓ LINE 5 (i): through the door of tx/, at L1 in an L0 frame, each side of the triangles a way of its own (2)
+     ✓ the chain between two standing vertices, as asked: refused E_INVARIANT, nothing written 800ms
+     ✓ the chain between two standing vertices, reversed: refused E_INVARIANT, nothing written 550ms
+   ✓ LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 (3)
+     ✓ (ii) an end asked 10 cm beside its standing vertex, where a free landing is reached sooner: on the vertex, or refused 3745ms
+     ✓ (iii) two ring sets whose bridges the rule at the start alone would leave beside their end vertices 730ms
+     ✓ (iii) ring sets drawn round the triangles, every point moved up to 3, 10, 30 or 80 cm: every committed bridge ends on its two vertices 39948ms
+stdout | test/insert/step3-5/fidelity.test.ts > N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) > two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped
+fidelity property: 59246 committed; E_INVARIANT 0 (certified 0, open 0; cap 1); E_DEGENERATE 77
+
+ ✓ |kernel| test/insert/step3-5/fidelity.test.ts (1 test) 47755ms
+   ✓ N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) (1)
+     ✓ two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped 47754ms
+ ✓ |kernel| test/insert/step3-5/gates.test.ts (24 tests) 3705ms
+   ✓ LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) (16)
+     ✓ ladder: two rungs: 5501/random/3980/way:x 331ms
+     ✓ ladder: a fan of three rungs: flat-11 326ms
+     ✓ the pass read again, gates first: -6203/mandatory/299/way:b0 396ms
+ ✓ |kernel| test/insert/step3-5/fifthPass.test.ts (11 tests) 2986ms
+   ✓ LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) (6)
+     ✓ the source 797ms
+     ✓ red under P5-INSIDE: a fifth attempt planted inside passes 481ms
+     ✓ red under P5-INSIDE behind an alias 348ms
+     ✓ red under P5-NOEXT: extended false 330ms
+     ✓ red under P5-ENDRULES: the end rule off 333ms
+     ✓ a comment naming a fifth attempt inside passes is not one 314ms
+   ✓ LINE 5 (round S18): the fifth pass reads the split route (P5-NOEXT) (1)
+     ✓ eight lines crossing near (1 950, 1 950), then a five-point chain: its last segment split at its midpoint, its end on (1 962, 2 071) 305ms
+stdout | test/insert/step3-5/insertChain.test.ts > insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) > prints a contended figure over 2 000 two-point proposals into a street grid
+CONTENDED (informative, never a gate; §12.1): 1449.3 µs per proposal over 2 000 (1953 committed) under vitest's transform
+
+ ✓ |kernel| test/insert/step3-5/insertChain.test.ts (18 tests) 3336ms
+   ✓ insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) (1)
+     ✓ prints a contended figure over 2 000 two-point proposals into a street grid 2965ms
+ ✓ |kernel| test/insert/step3-5/crossings.test.ts (29 tests) 288ms
+stdout | test/insert/step3-5/gateEnds.test.ts > LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 > (iii) ring sets drawn round the triangles, every point moved up to 3, 10, 30 or 80 cm: every committed bridge ends on its two vertices
+LINE 5 (iii): 200 ring sets, 116 bridges, 24 committed, each on its two vertices
+
+ ✓ |kernel-tiny| test/insert/step3-5/gateEnds.test.ts (13 tests) 45185ms
+   ✓ LINE 5 (i): through the door of tx/, at L1 in an L0 frame, each side of the triangles a way of its own (2)
+     ✓ the chain between two standing vertices, as asked: refused E_INVARIANT, nothing written 754ms
+     ✓ the chain between two standing vertices, reversed: refused E_INVARIANT, nothing written 532ms
+   ✓ LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 (3)
+     ✓ (ii) an end asked 10 cm beside its standing vertex, where a free landing is reached sooner: on the vertex, or refused 3643ms
+     ✓ (iii) two ring sets whose bridges the rule at the start alone would leave beside their end vertices 697ms
+     ✓ (iii) ring sets drawn round the triangles, every point moved up to 3, 10, 30 or 80 cm: every committed bridge ends on its two vertices 39227ms
+stdout | test/insert/step3-5/fidelity.test.ts > N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) > two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped
+fidelity property: 59246 committed; E_INVARIANT 0 (certified 0, open 0; cap 1); E_DEGENERATE 77
+
+ ✓ |kernel-tiny| test/insert/step3-5/fidelity.test.ts (1 test) 49875ms
+   ✓ N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) (1)
+     ✓ two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped 49873ms
+stdout | test/insert/step3-5/insertChain.test.ts > insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) > prints a contended figure over 2 000 two-point proposals into a street grid
+CONTENDED (informative, never a gate; §12.1): 1679.6 µs per proposal over 2 000 (1953 committed) under vitest's transform
+
+ ✓ |kernel-tiny| test/insert/step3-5/insertChain.test.ts (18 tests) 3803ms
+   ✓ insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) (1)
+     ✓ prints a contended figure over 2 000 two-point proposals into a street grid 3415ms
+ ✓ |kernel-tiny| test/insert/step3-5/gates.test.ts (24 tests) 3962ms
+   ✓ LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) (16)
+     ✓ ladder: two rungs: 5501/random/3980/way:x 552ms
+     ✓ ladder: a fan of three rungs: flat-11 322ms
+     ✓ the pass read again, gates first: -6203/mandatory/299/way:b0 458ms
+ ✓ |kernel-tiny| test/insert/step3-5/fifthPass.test.ts (11 tests) 2943ms
+   ✓ LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) (6)
+     ✓ the source 778ms
+     ✓ red under P5-INSIDE: a fifth attempt planted inside passes 424ms
+     ✓ red under P5-INSIDE behind an alias 342ms
+     ✓ red under P5-NOEXT: extended false 338ms
+     ✓ red under P5-ENDRULES: the end rule off 335ms
+     ✓ a comment naming a fifth attempt inside passes is not one 315ms
+   ✓ LINE 5 (round S18): the fifth pass reads the split route (P5-NOEXT) (1)
+     ✓ eight lines crossing near (1 950, 1 950), then a five-point chain: its last segment split at its midpoint, its end on (1 962, 2 071) 322ms
+ ✓ |kernel-tiny| test/insert/step3-5/crossings.test.ts (29 tests) 258ms
+
+ Test Files  12 passed (12)
+      Tests  192 passed (192)
+   Start at  01:13:40
+   Duration  218.99s (tests 97%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/near/chunk-002.json

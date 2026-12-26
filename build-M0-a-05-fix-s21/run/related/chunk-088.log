@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |testkit| test/ladders/rungs-river.test.ts (9 tests) 5686ms
+   ✓ F-RIVER on S1’s RiverStrategy (5)
+     ✓ river/sink — a 3 m sink on the valley’s axis: carved deeper (rung 1, tier 2), within carveMaxCm, delivered full 490ms
+     ✓ work/hydro — hydro.cells floor 1: the hydrology one step coarser (R12-5’s cell), work_cut with the count 443ms
+   ✓ F-WALL’s trace rungs on the registered EnceinteStrategy (3)
+     ✓ wall/reoffset — a 60 m notch whose walls the pull brings together: the re-offset rung holds 2123ms
+     ✓ wall/union-simplify — a bent slot whose walls the smoothing carries over each other, a gate on its wall: the re-offset loses the gate, the union-simplify holds 2024ms
+ ✓ |testkit| test/ladders/rungs-route.test.ts (4 tests) 46661ms
+   ✓ F-ROUTE on S4’s Stage object (the small river town, seed 2) (4)
+     ✓ route/another-site — the nearest site given up, the route re-solved: another_site held; the water-bound inward part unserved 20068ms
+     ✓ route/slope — through’s grade limit 0.01 %: the re-solve relaxes through → primary, held 8659ms
+     ✓ route/unserved — every class limited: through → primary → track → path, then the destination unserved (no path) 9264ms
+     ✓ work/route-s4 — route.nodes’ limit 1: the re-solve is cut, work_cut with the count, then unserved (F-WORK, C-0085) 8666ms
+ ✓ |testkit| test/ladders/rungs-s8.test.ts (12 tests) 21363ms
+   ✓ each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) (7)
+     ✓ cut/reflex — the L’s top face is split at its reflex vertex first: the pre-cut takes, nothing else 1061ms
+     ✓ cut/antenna — the small flat town (seed 5): a face whose ring carries a dead-end way’s antenna is split from its tip 9147ms
+   ✓ S8’s warnings in the generation report (§5.4) (1)
+     ✓ the small flat town (seed 2) through the base chain, S8 on one district: the report’s S8 entry holds every code and count of the district’s record, no other stage any of them 8219ms
+   ✓ F-WORK on S8’s cut counters (C-0085) (1)
+     ✓ work/cut — two districts under cut.recursionDepth floor 2: the recursion stops at depth 2, work_cut with the count, the faces there blocks 444ms
+   ✓ the plain district and the reader (3)
+     ✓ plain/s8 — a 200 m × 150 m rectangle district takes no F-CUT rung beyond (a) at attempt 0, no work_cut 441ms
+     ✓ plain/s8-convex — a regular hexagon district (110 m radius; convex, not a rectangle) takes no F-CUT rung beyond (a) at attempt 0, no work_cut (notes row 8) 1463ms
+ ✓ |testkit| test/ladders/table.test.ts (15 tests) 40ms
+ ✓ |testkit| test/layout/districts/collinear-chain.test.ts (3 tests) 7719ms
+   ✓ S6 on a boundary with collinear vertices (N-56 (2)) (3)
+     ✓ seed 1165799859: the collinear kind is taken — S6 commits the clean outline’s perimeter 3111ms
+     ✓ a natural outline with a collinear vertex (seed 103): S6 commits the merged outline’s perimeter — the shift the round makes, by rule 2116ms
+     ✓ self-touching 2191303060 was the collinear defect (its outline carries two collinear vertices): now absorbed; coincident 2708765650 (the ring given twice) absorbed on the buffer rung since round S4 2489ms
+ ✓ |testkit| test/layout/districts/renumber.test.ts (2 tests) 2525ms
+   ✓ S6’s batch through the issue-order harness (M0-d-08) (2)
+     ✓ commits bit for bit alike: fresh, again, slots reversed, slots renumbered 1427ms
+     ✓ every grower’s turns reproduce under a slot renumbering: the same turn log, seeds, districts and seams 1095ms
+
+ Test Files  6 passed (6)
+      Tests  45 passed (45)
+   Start at  16:38:17
+   Duration  93.70s (tests 90%, transform 5%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-088.json

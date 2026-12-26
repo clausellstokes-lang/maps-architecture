@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |kernel| test/geom/path.test.ts (5 tests) 321ms
+ ✓ |kernel| test/geom/regular-fit.test.ts (7 tests) 582ms
+   ✓ regularFit — item 45 (§3.4, §13.1) (7)
+     ✓ every rotation of the vertex order and its reversal give identical targets, centre, radius and phase, bit for bit 325ms
+ ✓ |kernel| test/geom/side-runs.test.ts (9 tests) 22ms
+ ✓ |kernel| test/hash/types.test.ts (2 tests) 10ms
+ ✓ |kernel| test/index/items.test.ts (8 tests) 663ms
+   ✓ faceArea2 (§3.10’s area measure, homed beside faceRouteRings; C-0345) (1)
+     ✓ equals the faces’ and the invariant suite’s copies on every face of the fixtures and of the fuzz arenas 611ms
+ ✓ |kernel| test/insert/step1-2/closed.test.ts (17 tests) 201ms
+ ✓ |kernel-tiny| test/insert/step1-2/closed.test.ts (17 tests) 183ms
+
+ Test Files  7 passed (7)
+      Tests  65 passed (65)
+   Start at  02:22:28
+   Duration  7.32s (transform 47%, tests 31%, import 17%, setup 4%)
+
+  Transform  |kernel| transforming modules took 2.02s · 40% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-027.json

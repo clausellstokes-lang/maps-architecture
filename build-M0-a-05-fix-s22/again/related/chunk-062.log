@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |layout| test/pipeline/base/guard.test.ts (2 tests) 5668ms
+   ✓ the base S6 refuses a run whose land S6 cannot claim (C-0264 (9)) (1)
+     ✓ flat fixture under the pre-fix claimable rule: one bug S6 E_INVARIANT naming land:0, W_LAND_UNCLAIMED once, no districts, S8 idle 3245ms
+   ✓ the base S6's soft check: land under S5's last boundary that S6 left unclaimed is counted (x-04 note 8; C-0443 (4)) (1)
+     ✓ flat fixture, the western half of the town left to land:0: S6 commits its districts, W_LAND_UNCLAIMED counts the L1 faces left under the boundary 2420ms
+ ✓ |layout| test/pipeline/base/handed.test.ts (1 test) 4626ms
+   ✓ S4 and every later stage read the slice S3's commit hands back (1)
+     ✓ the model holds the commit's slice, not the one the commit was given 4624ms
+ ✓ |layout| test/pipeline/base/order.test.ts (2 tests) 13ms
+ ✓ |layout| test/pipeline/base/run.test.ts (20 tests) 287386ms
+   ✓ the registered M0 stages run in §4.1's order through the façade with their declared op forms (here-bar) (2)
+     ✓ flat: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form 13727ms
+     ✓ river: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form 26835ms
+   ✓ two runs of the flat fixture and the river fixture at one seed give identical model digests (the item’s test) (3)
+     ✓ flat: equal roots, stage roots, level digests, records and reports 12357ms
+     ✓ river: equal roots, stage roots, level digests, records and reports 25229ms
+     ✓ the digest tells the fixtures and the seeds apart (a constant root would pass the equality above) 11791ms
+   ✓ the composition equals the items' own through S5 (M0-c-01 … M0-c-05) (1)
+     ✓ S3's site is the flat fixture's with S1's terrain; the slice, S4's and S5's records equal runS4 and runS5 over the fixture 3415ms
+   ✓ the run option `rerolls` reaches the stage it names (C-0090) and no stage before it (1)
+     ✓ rerolls { S3: 1 } moves S3 on; { S5: 1 } moves S5 on and leaves S1 – S4 as they were 22634ms
+   ✓ S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) (2)
+     ✓ river at seed 5 with a second S1 site built on S4’s through way: the bridgehead features come in the order the bridges reach S6, and follow it reversed 21467ms
+     ✓ the CITY frame with a river from the south at seed 5 (S8 left out): S4 builds two bridges on bridgehead-class ways, and every deck end reaches S6 in S4’s order: one grows its ward, three are left out by name 58050ms
+   ✓ S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.5 *Grower*; C-0267, refining C-0264 (5)) (1)
+     ✓ river at seed 11: S4 builds bridge:17 on a through way, both deck ends reach S6 as bridgeheads and one grows its ward; withholding S4’s bridges moves S6 and only S6 31353ms
+   ✓ S6's second half: pass 1 over the arena S6 left, from the run's records (C-0255 (12); C-0264 (5), (11)) (2)
+     ✓ flat: the fields record equals fieldsPass1 recomputed from S5's ways and gates, the plaza, S1's water, terrain and resources; the bands in order 2390ms
+     ✓ river: the fields record equals fieldsPass1 recomputed from S5's ways and gates, the plaza, S1's water, terrain and resources; the bands in order 14489ms
+   ✓ S3's commits take S1's water: a stage-1 trace across the river gates it (C-0087; C-0264 (3)) (1)
+     ✓ river from the north at seed 1: the trace crosses the river and S3 commits its water gates on S1’s river body 31024ms
+   ✓ the river stage's F-WORK limit and report reach the run (C-0173 (8)) (2)
+     ✓ a hydro.cells limit below the grid coarsens it once: work_cut on S1’s record and an F-WORK ladder use on the town root’s water.river 11339ms
+   ✓ S1 (10) runs in the registered S1, after the water (C-0165 (5); C-0264 (11)) (1)
+     ✓ the resources cover the resource grid; on the river fixture the water's cells hold nothing and fish lie beside them; none on the flat 1266ms
+ ✓ |layout| test/pipeline/base/table.test.ts (22 tests) 172ms
+ ✓ |layout| test/pipeline/base/view.test.ts (3 tests) 25344ms
+   ✓ the base reads the run's one tables view (Q99, J480; x-04 S2, C-0464) (3)
+     ✓ runBase with no view: the arena, S6 and its sited features read the registered view the runner gives the stages 13580ms
+     ✓ runBase handed a view: the arena, S6 and its sited features read that very view 11755ms
+
+ Test Files  6 passed (6)
+      Tests  50 passed (50)
+   Start at  02:54:40
+   Duration  330.75s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-062.json

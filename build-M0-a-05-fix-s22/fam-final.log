@@ -1,0 +1,12 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+stdout | test/insert/step3-5/ownPoint.fuzz.test.ts > B-FUZZ insertChain: the kind own-point (round S21, LINE 4) > own points on another chain's run, then the chains taken away in random order: every own point keeps its row while it is due one, no row stands idle, the arena valid
+B-FUZZ insertChain own-point: a chain gone 1044, a stretch up to a point 582, a stretch 1016, across, again 528, across 1879, along, again 871, along 2878, base, again 2, base 5840, bent, again 464, bent 1606, clearFiner 841, crosses at a point, again 289, crosses at a point 1130, ends at a point, again 569, ends at a point 1616, rekey 1782, rider, again 284, rider 1094, the base gone 3615, the end chain gone 1214, warp 1502; refused: insert E_DEGENERATE 41, insert E_KEPT 3038, rekey: a vertex of a coarser level (N-s11-5) 6, remove: a vertex of a coarser level (N-s11-5) 23, remove: clearance (Q237) 6, stretch: a vertex of a coarser level (N-s11-5) 2, stretch: clearance (Q237) 2, stretch: no stretch 1145
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  23:07:02
+   Duration  53.17s (tests 98%, transform 2%)
+

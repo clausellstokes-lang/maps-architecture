@@ -1,0 +1,41 @@
+a1 KILLED | answers taken without the edge's own test (brief) | clearGround.test.ts: 11 red, first: LINE 1: a record whose hole ring lies outside the box it is entered with is taken where a reading an
+a2 KILLED | the first edge of a group asked alone (brief) | clearGround.test.ts: 16 red, first: LINE 1: a record whose hole ring lies outside the box it is entered with is taken where a reading an ; rewalk.test.ts: 1 red, first: an L1 triangle of new edges alone inside the frame walk's 6 cm dip: three L1 records — the square (t
+a3 KILLED | foundIn without the record's grid box (faceMeetsBox alone) | clearGround.test.ts: 1 red, first: LINE 1: a record whose hole ring lies outside the box it is entered with is taken where a reading an
+a4 KILLED | 16 edges a reading -> 32 | clearGround.test.ts: 1 red, first: as the module stands: 135 readings, 12 of them for face records
+a6 KILLED | the group's records taken in the reading's order at once, not edge by edge | clearGround.test.ts: 10 red, first: LINE 1: a record whose hole ring lies outside the box it is entered with is taken where a reading an
+a7 KILLED | foundIn by the grid box alone (faceMeetsBox dropped) | clearGround.test.ts: 7 red, first: B-FUZZ's random family: the two ways leave the same, under a work limit too
+b1 KILLED | the reach at minEdge instead of attractCm + 1 (brief) | clearGround.test.ts: 2 red, first: chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; t
+b2 KILLED | the turn test dropped (brief) | clearGround.test.ts: 9 red, first: B-FUZZ's random family: the two ways leave the same, under a work limit too
+b3 KILLED | the last point charged as the others (brief) | clearGround.test.ts: 11 red, first: LINE 2: the same chain of 101 points over clear ground asks 135 readings, not 1 705, and charges the
+b4 KILLED | every point charged as a last one (brief) | clearGround.test.ts: 19 red, first: LINE 2: the same chain of 101 points over clear ground asks 135 readings, not 1 705, and charges the
+b5 KILLED | the work limit not read (brief) | clearGround.test.ts: 1 red, first: LINE 2: every work limit inside three clear segments and at the chain's end is refused as the old wa
+b6 KILLED | the passes that cut back admitted: chainPath back and null (brief) | clearGround.test.ts: 1 red, first: chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; t
+b7 SURVIVED | the extended pass admitted (brief: equivalent) |  || full: STILL ALIVE  || wide: STILL ALIVE 
+b8 KILLED | a chain with a run of its own admitted | clearGround.test.ts: 1 red, first: chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; t
+b9 SURVIVED | finer face records not asked (nothingFiner dropped) |  || full: STILL ALIVE  || wide: STILL ALIVE 
+b10 KILLED | the clear set not handed to the chain's last wholeProblem | clearGround.test.ts: 2 red, first: as the module stands: 135 readings, 12 of them for face records
+b11 KILLED | wholeBreach leaves out EVERY clear vertex (the two-edges condition dropped) | clearGround.test.ts: 2 red, first: as the module stands: 135 readings, 12 of them for face records
+b12 KILLED | the step's length (2 attractCm) not asked | clearGround.test.ts: 4 red, first: B-FUZZ's random family: the two ways leave the same, under a work limit too
+b13 SURVIVED | the last edge's length (2 attractCm) not asked |  || full: STILL ALIVE  || wide: STILL ALIVE 
+b15 KILLED | an edge the step crosses not asked (segmentsMeet dropped) | clearGround.test.ts: 8 red, first: B-FUZZ's random family: the two ways leave the same, under a work limit too
+b16 KILLED | the charge of a batch above L4 one less (finer geometry's query) | clearGround.test.ts: 20 red, first: LINE 2: the same chain of 101 points over clear ground asks 135 readings, not 1 705, and charges the
+b19 SURVIVED | finer vertices and edges in the box read as any other |  || full: STILL ALIVE  || wide: STILL ALIVE 
+b20 KILLED | the edges' distances not asked (a crossing alone stops the shortcut) | clearGround.test.ts: 4 red, first: B-FUZZ's random family: the two ways leave the same, under a work limit too
+b21 KILLED | the clear set never emptied: one set for every pass and chain | clearGround.test.ts: 1 red, first: LINE 2: the same chain of 101 points over clear ground asks 135 readings, not 1 705, and charges the
+b22 SURVIVED | the vertices' distances not asked |  || full: STILL ALIVE  || wide: STILL ALIVE 
+c1 KILLED | G-UNJ-L0: portRoute keeps a path without the L0 check (brief) | gateEnds.test.ts: 1 red, first: s22/outside-the-frame, handed a path to its end outside the frame first: written, refused, the next 
+d1 KILLED | the cut left out (brief) | takenBack.test.ts: 3 red, first: (a) a refused chain that made a coarser record, then a lawful one: the batch commits, and the log af
+d2 KILLED | the log cut back to the mark whole, live items' writes too (brief) | takenBack.test.ts: 2 red, first: (d) a refused chain with a live item among its writes, on a packed index, then the batch given up: b
+d3 KILLED | only the inserts of dead items dropped, their deletes kept (brief) | takenBack.test.ts: 5 red, first: (a) a refused chain that made a coarser record, then a lawful one: the batch commits, and the log af
+d4 KILLED | the kept writes put back in reverse order | takenBack.test.ts: 1 red, first: drawn batches with refused chains: given up, bit for bit; committed, never refused for a coarser lev
+d5 KILLED | the dead items' writes kept, the live ones' dropped | takenBack.test.ts: 4 red, first: (a) a refused chain that made a coarser record, then a lawful one: the batch commits, and the log af
+e1 KILLED | the rule off (brief) | gateEnds.test.ts: 11 red, first: the chain between two standing vertices, as asked: refused E_INVARIANT, nothing written ; gates.test.ts: 1 red, first: integrated-751: refused with the base's exact detail, writing nothing ; router.test.ts: 2 red, first: integrated-751 (CITY integrated seed 751 (S6, 50 m)): class S, refused as on the base
+e2 KILLED | the rule at the start alone (brief) | gateEnds.test.ts: 7 red, first: the chain between two standing vertices, as asked: refused E_INVARIANT, nothing written ; gates.test.ts: 1 red, first: integrated-751: refused with the base's exact detail, writing nothing ; router.test.ts: 1 red, first: integrated-751 (CITY integrated seed 751 (S6, 50 m)): class S, refused as on the base
+e3 KILLED | the rule at the end alone (brief) | gateEnds.test.ts: 6 red, first: (iii) two ring sets whose bridges the rule at the start alone would leave beside their end vertices ; router.test.ts: 1 red, first: flat-8 (the flat CITY fixture's outline 8 at 180 m (cityRun's settlementPerimeter)): class S, refuse
+e4 KILLED | every end on ring 0 alone, vertex or not (brief) | fifthPass.test.ts: 1 red, first: eight lines crossing near (1 950, 1 950), then a five-point chain: its last segment split at its mid ; gateEnds.test.ts: 3 red, first: the chain between two standing vertices, as asked: refused E_INVARIANT, nothing written ; gates.test.ts: 13 red, first: ladder: a fan of three rungs: flat-11 ; router.test.ts: 5 red, first: flat-3 (the flat CITY fixture's outline 3 at 180 m (cityRun's settlementPerimeter)): class S, commit
+e5 KILLED | the nearest vertex of any level (brief) | gateEnds.test.ts: 1 red, first: a vertex of level ≤ n before a nearer finer one on a route; a finer one alone is the seat
+e6 KILLED | 26 cm exclusive | gateEnds.test.ts: 3 red, first: the nearest vertex within 26 cm, inclusive; one farther off is no seat, the end keeps its input poin
+e7 KILLED | the vertex the other end is joined at a candidate | gateEnds.test.ts: 1 red, first: the vertex the other end is joined at is no seat: the next nearest is, else the end keeps its rings
+e8 KILLED | a seat given up opens the rings again | gateEnds.test.ts: 1 red, first: a seat given up after a refused path opens no ring again: the search has nothing left
+e9 SURVIVED | ties: the lower x before the lower y |  || full: STILL ALIVE  || wide: STILL ALIVE 
+e10 KILLED | the seat's reach sqrt(2) attractCm | gateEnds.test.ts: 1 red, first: the nearest vertex within 26 cm, inclusive; one farther off is no seat, the end keeps its input poin

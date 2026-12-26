@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |site| test/terrain/sampler.test.ts (7 tests) 185ms
+ ✓ |site| test/terrain/strategy.test.ts (13 tests) 2181ms
+   ✓ baseTerrain.terrain(bp, ctx, k) (§4.12) (8)
+     ✓ two runs of one blueprint and seed are byte-identical; another seed gives another terrain 1320ms
+   ✓ S1 (1)'s heightfield mechanism (§4.2 S1 (1)) (5)
+     ✓ adds the fine octave inside the frame (the built extent at S1) only: the margin is the coarse grid's bilinear refinement 440ms
+ ✓ |site| test/water/crossings.test.ts (12 tests) 100ms
+ ✓ |site| test/water/exit-bar.test.ts (2 tests) 78816ms
+   ✓ the exit bar: S1's L0 batch on 100 river seeds (§4.2 S1 (5), (8), (9); §16 M0 (e)) (2)
+     ✓ 100 seeds on the CITY rung (100 ha frame): every commit holds every hard invariant, every deck_end resolves, sites ≥ 40 m apart, every deck within ±10° of the averaged flow's normal 17216ms
+     ✓ three full CITY frames, among them a ring the fast path refuses (the kernel's buffer takes it): the same checks 61597ms
+ ✓ |site| test/water/faces.test.ts (8 tests) 500ms
+   ✓ §4.2 S1 (8): water faces with shore and bank edges; land components by flood fill (7)
+     ✓ note 4: a part holding no course point deep inside it is seeded from an interior point; a part with no point 1 m inside is dropped and reported, never silent 361ms
+ ✓ |site| test/water/hardening-s4.test.ts (6 tests) 14881ms
+   ✓ Q114: a bank outfall the snap moves across a hydro cell edge takes the cell holding its moved point (2)
+     ✓ seed 1 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 307ms
+     ✓ seed 2 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 307ms
+   ✓ Q122 (S1): a ring the clean leaves under SLIVER_AREA_CM2 is dropped before the proofs — relief-3000 seed 184 commits (2)
+     ✓ relief-3000 (default configuration) seed 184: the river's fast ring refused `a pocket inside a pocket`, the kernel's ring commits — S1 no longer refuses the lawful river 13908ms
+ ✓ |site| test/water/hardening-s5.test.ts (4 tests) 7ms
+ ✓ |site| test/water/outfalls-rows.test.ts (8 tests) 7991ms
+   ✓ a body's cells by rows give the outfalls the reading of every side gives: hand-built water (5)
+     ✓ a square whose four sides pass through centres: a centre on a side is land 349ms
+     ✓ a body no centre lies in, one off the grid, one of two parts, and none at all 396ms
+     ✓ rings drawn on the half-cell lattice, crossing themselves or not 1667ms
+   ✓ the river fixtures' outfalls (3)
+     ✓ seed 1, rolling: the same list, no centre read against every side 365ms
+     ✓ seed 2, rolling: the same list, no centre read against every side 1266ms
+     ✓ seed 5, hilly: the same list, no centre read against every side 3393ms
+ ✓ |site| test/water/outfalls.test.ts (7 tests) 20ms
+ ✓ |site| test/water/references-row.test.ts (9 tests) 1359ms
+   ✓ Q31: S1 evaluates and reports its declared stage-end row references-resolve (9)
+     ✓ the honest twin: one evaluation reported, passing (the line reads pass with count 1); the row finds zero problems over the committed references 335ms
+ ✓ |site| test/water/rings.test.ts (12 tests) 27ms
+ ✓ |site| test/water/slow-rings.test.ts (19 tests) 2410ms
+   ✓ Q20 class A: the lawful SMALL_RIVER river commits on the seeds S1 refused (N-56 (1)) (7)
+     ✓ seed 2651453823: S1 commits the river on the kernel's proved ring, every hard row green, its shore clear 512ms
+
+ Test Files  12 passed (12)
+      Tests  107 passed (107)
+   Start at  07:31:13
+   Duration  117.41s (tests 94%, import 4%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/related/chunk-036.json

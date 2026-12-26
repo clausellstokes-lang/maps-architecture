@@ -1,0 +1,92 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s22/m2/plat
+
+stdout | test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > B-FUZZ's random family: the two ways leave the same, under a work limit too
+round S22, the random family: 202 cases, 204 under a work limit (204 hit it); index readings 81110 before, 69586 now
+
+stdout | test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > gen.ts's constructive sequences: the two ways leave the same, under a work limit too
+round S22, the constructive family: 200 cases, 200 under a work limit (200 hit it); index readings 61951 before, 52647 now
+
+stdout | test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the shortcut is taken
+round S22, empty ground: 200 cases, 400 under a work limit (400 hit it); index readings 100481 before, 81404 now
+
+ ❯ |kernel| test/insert/step3-5/clearGround.test.ts (23 tests | 2 failed) 55318ms
+   ❯ the counts (round S22; C-0047: never a clock) (5)
+     × as the module stands: 135 readings, 12 of them for face records 45ms
+     ✓ LINE 1: a chain of 100 edges in one face asks the index for face records 7 times in the re-walk, not 100 38ms
+     ✓ LINE 1: a record whose hole ring lies outside the box it is entered with is taken where a reading an edge finds it 106ms
+     × LINE 2: the same chain of 101 points over clear ground asks 135 readings, not 1 705, and charges the same work 52ms
+     ✓ LINE 2: every work limit inside three clear segments and at the chain's end is refused as the old way refuses it, or passes as it does 273ms
+   ✓ LINES 1 and 2 (round S22): fewer readings, the same insertion (18)
+     ✓ B-FUZZ's random family: the two ways leave the same, under a work limit too 4203ms
+     ✓ gen.ts's constructive sequences: the two ways leave the same, under a work limit too 3776ms
+     ✓ chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the shortcut is taken 5797ms
+     ✓ register/fix1-case1.json, 1 case: the two ways leave the same 70ms
+     ✓ register/fix1-case2.json, 1 case: the two ways leave the same 35ms
+     ✓ register/n43a-buffer.json, 1 case: the two ways leave the same 444ms
+     ✓ register/n43b-s25.json, 1 case: the two ways leave the same 105ms
+     ✓ register/n43b-s60.json, 1 case: the two ways leave the same 235ms
+     ✓ register/pass2.json, 4 cases: the two ways leave the same 3055ms
+     ✓ register/s12-forms.json, 6 cases: the two ways leave the same 229ms
+     ✓ register/s14-rescues.json, 10 cases: the two ways leave the same 3835ms
+     ✓ register/s15-routerset.json, 14 cases: the two ways leave the same 8285ms
+     ✓ register/s18-gates.json, 14 cases: the two ways leave the same 11812ms
+     ✓ register/s5-register.json, 5 cases: the two ways leave the same 6023ms
+     ✓ register/s5-rescues.json, 9 cases: the two ways leave the same 698ms
+     ✓ register/s6-lifecycle.json, 14 cases: the two ways leave the same 2997ms
+     ✓ register/s6-register.json, 4 cases: the two ways leave the same 1335ms
+     ✓ register/s9-register.json, 5 cases: the two ways leave the same 1861ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > the counts (round S22; C-0047: never a clock) > as the module stands: 135 readings, 12 of them for face records
+AssertionError: expected [ 326, 12 ] to deeply equal [ 135, 12 ]
+
+- Expected
++ Received
+
+  [
+-   135,
++   326,
+    12,
+  ]
+
+ ❯ test/insert/step3-5/clearGround.test.ts:176:26
+    174|   it('as the module stands: 135 readings, 12 of them for face records'…
+    175|     const { all, faces } = count(null);
+    176|     expect([all, faces]).toEqual([135, 12]);
+       |                          ^
+    177|   });
+    178|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > the counts (round S22; C-0047: never a clock) > LINE 2: the same chain of 101 points over clear ground asks 135 readings, not 1 705, and charges the same work
+AssertionError: expected [ 326, 1705 ] to deeply equal [ 135, 1705 ]
+
+- Expected
++ Received
+
+  [
+-   135,
++   326,
+    1705,
+  ]
+
+ ❯ test/insert/step3-5/clearGround.test.ts:200:35
+    198|     const own = count('the kernel');
+    199|     const before = count('as before');
+    200|     expect([own.all, before.all]).toEqual([135, 1705]);
+       |                                   ^
+    201|     expect(own.total).toBe(before.total);
+    202|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 21 passed (23)
+   Start at  03:48:47
+   Duration  57.10s (tests 97%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/mut/b10.json

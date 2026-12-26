@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -863320397 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-863320397 draws the same cases (Q96, C-0057)
+stdout | test/insert/step3-5/zz.test.ts > zz > red
+REDUCED [{"level":1,"cls":"optional","points":[[2700,1500],[900,2000],[1900,400]],"closed":true},{"level":1,"cls":"mandatory","points":[[2000,1000],[0,3900],[100,0]],"closed":true}]
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:50:46
+   Duration  2.43s (tests 53%, transform 39%, import 7%, setup 1%)
+

@@ -1,0 +1,283 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > main ladder at seed 20261112: 1000 networks
+LADDER main 20261112 ladder: 1000 networks, 1000 committed; reads rung 1 / 2 / both refused 2245 / 0 / 0; operations 1860 / 0 / 0, doomed 0; engine runs 1860 of 1860 operations, at most 1; second rungs against the copy 0, problems 0; faces 2245: exact 2180, within 1 cm 4, within the bound 61, beyond 0; difference pieces 73, faces with one not thin 0; mixed faces 0; refused by cause {}; Q90's class 0; inexact first-rung faces {"within the bound; UNCLASSED":1,"within the bound; (i) (iii)":61,"within the bound; (iv)":1,"within the bound; (i) (iii) (iv)":2}; closings {"along":4,"folded":1}
+
+stdout | test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > main unswitched at seed 20261112: 10 networks served the construction in one run, the ladder beside every read
+LADDER main 20261112 unswitched: 10 networks, 10 committed; reads rung 1 / 2 / both refused 0 / 18 / 0; operations 0 / 19 / 0, doomed 0; engine runs 19 of 19 operations, at most 1; second rungs against the copy 0, problems 0; faces 18: exact 18, within 1 cm 0, within the bound 0, beyond 0; difference pieces 0, faces with one not thin 0; mixed faces 0; refused by cause {}; Q90's class 0; inexact first-rung faces {}; closings {}
+WATCH main: reads 54 (bandUnion's 18); rungs 1 / 2 / refused on both 36 / 0 / 0; first rung refused {}; lays off X 8 (12 pieces, 0 not thin); L1 lays with a finer record within attractCm 0 of 18 (0 records); a lay: 40.28 work units, 1.11 insertions, 5.72 vertices against X's 6.00; ms a read: exact 0.58, lay 0.83, served 2.04
+
+stdout | test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > widened ladder at seed 20261112: 200 networks
+LADDER widened 20261112 ladder: 200 networks, 200 committed; reads rung 1 / 2 / both refused 566 / 0 / 0; operations 400 / 0 / 0, doomed 0; engine runs 400 of 400 operations, at most 1; second rungs against the copy 0, problems 0; faces 566: exact 524, within 1 cm 3, within the bound 37, beyond 2; difference pieces 61, faces with one not thin 2; mixed faces 0; refused by cause {}; Q90's class 0; inexact first-rung faces {"within the bound; (i) (iii) (iv)":3,"within the bound; (i) (iii)":37,"beyond the bound; (i) (iii)":2}; closings {"along":1}
+
+stdout | test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > widened unswitched at seed 20261112: 10 networks served the construction in one run, the ladder beside every read
+LADDER widened 20261112 unswitched: 10 networks, 10 committed; reads rung 1 / 2 / both refused 0 / 19 / 0; operations 0 / 20 / 0, doomed 0; engine runs 20 of 20 operations, at most 1; second rungs against the copy 0, problems 0; faces 19: exact 19, within 1 cm 0, within the bound 0, beyond 0; difference pieces 0, faces with one not thin 0; mixed faces 0; refused by cause {}; Q90's class 0; inexact first-rung faces {}; closings {}
+WATCH widened: reads 57 (bandUnion's 19); rungs 1 / 2 / refused on both 38 / 0 / 0; first rung refused {}; lays off X 20 (38 pieces, 0 not thin); L1 lays with a finer record within attractCm 0 of 19 (0 records); a lay: 138.11 work units, 2.05 insertions, 17.05 vertices against X's 18.05; ms a read: exact 0.87, lay 2.16, served 6.44
+
+ ❯ |kernel| test/arr/bands/ladderfuzz.test.ts (6 tests | 2 failed) 36466ms
+   ❯ LINE 6 (A): the B-FUZZ bands population on the ladder (6)
+     ✓ the literals are within the rulings' bounds: second-rung reads ≤ 9, operations ≤ 44, refused on both ≤ 4, the second rung reached; no mixed face is thick 3ms
+     × the thin bar has teeth: a second-rung commit moved 30 cm is not thin against the read of any mixed face that has a block, and unmoved it is (the first mixed network of the run) 967ms
+     × main ladder at seed 20261112: 1000 networks 23374ms
+     ✓ main unswitched at seed 20261112: 10 networks served the construction in one run, the ladder beside every read 243ms
+     ✓ widened ladder at seed 20261112: 200 networks 11198ms
+     ✓ widened unswitched at seed 20261112: 10 networks served the construction in one run, the ladder beside every read 679ms
+ ❯ |kernel| test/arr/bands/ladder.test.ts (9 tests | 3 failed) 4706ms
+   ❯ LINE 4 (i): the second rung is the construction's operation, on the arena the first found (2)
+     × every operation the round's B-FUZZ run sent to the second rung 317ms
+     ✓ a planted first-rung refusal: draw 1109 of seed 20261011, and draw 72, whose construction closes an end along the run and reads its face again 551ms
+   ✓ LINE 4 (ii), (vi): the work-limit exit; the closings (3)
+     ✓ (ii) dropSpurs past the limit on rung 1: E_WORK_LIMIT, the batch doomed as on the base, rung 2 never entered 171ms
+     ✓ (ii) an insertion past the batch's limit on rung 1 takes no second rung either: the refusal is the base's, typed 16ms
+     ✓ (vi) a first rung refused after its closings, a second refused at its entry: bandClosings holds none 46ms
+   ❯ LINE 4 (iii): the read ladder (2)
+     × the lay on every face of line 8's fixtures and of the corpus it serves; the construction's read on the faces of the run whose lay refused 1065ms
+     ✓ a lay planted past its view's work limit falls to the construction; so does one planted to refuse; the batch is untouched 14ms
+   ❯ LINE 4 (iv), (v): the switch is one arena's; absent, one run (2)
+     ✓ (iv) two arenas in one process: the one switched is laddered, the other served the construction; null serves it again 158ms
+     × (v) absent: one run an operation, refused ones included, no exact read and no lay — the fixtures, the corpus, the run's refused networks 2364ms
+stdout | test/arr/bands/observer.test.ts > line 6 (a), (c): the observer's relation classes against derived.test.ts's reading > line 8's fixtures and a corpus slice: equal classes wherever the two no-move readings agree; an attracted first read never no-move (OB1)
+OBSERVER classes: 51 reads, 51 with both classes, no-move readings agree on 51, disagree on 0 (REPORTED: []); attracted first reads 29
+
+stdout | test/arr/bands/observer.test.ts > line 6 (b): the arena form of the definition oracle > on every corpus face it judges (line 8's fixtures, round S20's F1 counterexample, B-FUZZ chord networks): at GRID_CM the capped form IS the oracle (judge) on the arena's truth — X's whole verdict, X + 10 cm's samples; its vertex and simplicity checks are the same at its capped step, so X + 10 cm failed by a vertex or simplicity fault is failed at the capped step; where the record's and the arena's chain geometry coincide, the two readings and verdicts are equal — the sample-only catches at the capped step and the record-against-arena verdicts elsewhere counted, never asserted
+OBSERVER arena form: 35 faces judged by both forms; at GRID_CM the capped form = judge on the arena's truth on all; the record's chain geometry the arena's on 14 (readings and verdicts equal), elsewhere the verdicts on X equal on 21 of 21 (counted: []); X + 10 cm failed by the arena truth's oracle on 34: at the capped step 33 with a vertex or simplicity fault (asserted, all caught), 1 by samples alone, caught 0 of 1 (counted, never asserted); the record form's X + 10 cm verdict differs on 0 (counted: []); UNJUDGED {"profile reading":16}; the fixtures' floors {"judged":31,"same":14,"planted":30,"byVertex":29,"sampleOnly":1}
+
+stdout | test/arr/bands/observer.test.ts > line 6 (b): the arena form of the definition oracle > round S20's F1, a named fixture (network [{a: 11879, b: 919, hw: 10, round}], face 1): X + 10 cm is failed by the record form by 13 samples; the arena form at GRID_CM reads the same 13; at its capped step (22.80 cm) it has no sample in the ≈ 2 cm strip and no vertex fault — clean: the capped form does not promise a sample-only catch
+OBSERVER F1 fixture: face 1 area 2080000 cm²; X + 10 cm: record 13 misses (judged 4873 of 5200), arena at GRID_CM 13 (judged 4873 of 5200), arena at step 22.80 0 misses, 0 vertex faults (judged 3710 of 3990); first record misses ["(370, 2730) band read as kerb","(350, 2830) band read as kerb","(330, 2930) band read as kerb"]
+
+stdout | test/arr/bands/observer.test.ts > line 6 (c): the lineage, the identity and the plants > a two-cut fixture: each grandchild's parent is the child it was cut from (the latest containing content), never the root (OB2); the identity holds or is classed
+OBSERVER two-cut: T3 ORACLE two-cut: distinct keys judged 6 of 6 (share 1.000), clean 6, faults 0; UNJUDGED by class {}; samples per face median 4005, p99 4047, faces at the cap 6 | T4 IDENTITY two-cut: distinct contents with a parent 4; I(F) = X(F) 4; unequal by class {}; roots 2
+
+stdout | test/arr/bands/observer.test.ts > line 6 (c): the lineage, the identity and the plants > both plants FAIL: the comparand +5 cm on every no-move read fails the relation; X +10 cm before the oracle fails the oracle
+OBSERVER plants: relation +5 cm 1 failures on 11 no-move reads; oracle +10 cm 28 faults of 29 judged
+
+stdout | test/arr/bands/observer.test.ts > J785 (2): the local arbitration (the served region against X, the truth read at the difference) > a MOVED read of the corpus (the ring and holeSlit fixtures) is X-RIGHT, and X-WRONG with X +10 cm; no fixture read is X-WRONG unplanted (LA2)
+OBSERVER local arbitration (fixtures): ["half face 0 MOVED → UNDECIDED","half face 1 MOVED → UNDECIDED","half face 2 MOVED → UNDECIDED","oblique face 1 MOVED → THIN","ring face 1 MOVED → X-RIGHT","holeSlit face 1 MOVED → X-RIGHT","reach face 0 MOVED → X-RIGHT","reach face 1 MOVED → X-RIGHT","reach face 2 MOVED → X-RIGHT","noReach face 1 MOVED → X-RIGHT","noReach face 2 MOVED → X-RIGHT","narrow face 0 MOVED → THIN","narrow face 1 MOVED → THIN"]
+
+ ✓ |kernel| test/arr/bands/observer.test.ts (10 tests) 50069ms
+   ✓ line 6 (a), (c): the observer's relation classes against derived.test.ts's reading (1)
+     ✓ line 8's fixtures and a corpus slice: equal classes wherever the two no-move readings agree; an attracted first read never no-move (OB1) 4378ms
+   ✓ the observer's reported distances (1)
+     ✓ hausdorffFast is relation.ts's hausdorff (its samples, its segDist): X against X_U and the construction's region on every fixture face 28823ms
+   ✓ line 6 (b): the arena form of the definition oracle (3)
+     ✓ on every corpus face it judges (line 8's fixtures, round S20's F1 counterexample, B-FUZZ chord networks): at GRID_CM the capped form IS the oracle (judge) on the arena's truth — X's whole verdict, X + 10 cm's samples; its vertex and simplicity checks are the same at its capped step, so X + 10 cm failed by a vertex or simplicity fault is failed at the capped step; where the record's and the arena's chain geometry coincide, the two readings and verdicts are equal — the sample-only catches at the capped step and the record-against-arena verdicts elsewhere counted, never asserted 3370ms
+   ✓ line 6 (c): the lineage, the identity and the plants (2)
+     ✓ both plants FAIL: the comparand +5 cm on every no-move read fails the relation; X +10 cm before the oracle fails the oracle 9119ms
+   ✓ J785 (2): the local arbitration (the served region against X, the truth read at the difference) (3)
+     ✓ a MOVED read of the corpus (the ring and holeSlit fixtures) is X-RIGHT, and X-WRONG with X +10 cm; no fixture read is X-WRONG unplanted (LA2) 4252ms
+stdout | test/arr/bands/register.test.ts > the refusal register (N-44 (4)): each case refuses cleanly, and every refusal still met replays on insertChain alone > R1 (seed -1876657629): kerb and corridorUnion — typed, no throw, nothing written, insertChain's
+register R1: kerb refused on 0 faces; corridorUnion committed
+
+stdout | test/arr/bands/register.test.ts > the refusal register (N-44 (4)): each case refuses cleanly, and every refusal still met replays on insertChain alone > R2 (seed B-FUZZ tileRings PR run 2026-10-05 21:0x): tileRings — typed, no throw, insertChain's
+register R2: tileRings committed
+
+stdout | test/arr/bands/register.test.ts > the refusal register (N-44 (4)): each case refuses cleanly, and every refusal still met replays on insertChain alone > every case refused in a PR-size B-FUZZ run (refusals.json): typed, no throw, nothing written, insertChain's
+REGISTER case 107 bandUnion insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 1: displaced (6, 1382) -> (32, 1382) 26 cm onto a vertex it made
+REGISTER case 132 bandUnion insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 0: displaced (5, 2091) -> (30, 2091) 25 cm onto a vertex it made; displaced (2270, 955) -> (2290, 964) 21.93 cm onto an L2 vertex
+REGISTER case 203 kerb insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 3: displaced (16, 962) -> (47, 962) 31 cm (fallback) onto a vertex it made
+REGISTER case 204 corridorUnion insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 3: displaced (16, 962) -> (47, 962) 31 cm (fallback) onto a vertex it made
+REGISTER case 236 bandUnion insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 3: displaced (3989, 3749) -> (3964, 3749) 25 cm onto a vertex it made
+REGISTER case 283 corridorUnion insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 5: displaced (3993, 2793) -> (3964, 2793) 29 cm (fallback) onto a vertex it made
+REGISTER case 291 bandUnion insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 0: displaced (3583, 3978) -> (3583, 3953) 25 cm onto a vertex it made
+register refusals.json: 323 cases; still refused per operation and class {"bandUnion":{"insertChain":4,"own":0},"kerb":{"insertChain":1,"own":0},"corridorUnion":{"insertChain":2,"own":0}}
+
+ ✓ |kernel| test/arr/bands/register.test.ts (3 tests) 15834ms
+   ✓ the refusal register (N-44 (4)): each case refuses cleanly, and every refusal still met replays on insertChain alone (3)
+     ✓ every case refused in a PR-size B-FUZZ run (refusals.json): typed, no throw, nothing written, insertChain's 15589ms
+stdout | test/arr/bands/lay.test.ts > LINE 3: the lay of one face inside an open batch > (i), (v) nothing left behind on 100 B-FUZZ chord networks with three S8-style cuts each
+LAY corpus: 100 networks, 384 faces laid, 0 lays refused, 605 insertChain calls
+
+ ✓ |kernel| test/arr/bands/lay.test.ts (11 tests) 5072ms
+   ✓ LINE 3: the lay of one face inside an open batch (8)
+     ✓ (i), (v) nothing left behind on line 8's fixtures, one unit under the batch's work limit 435ms
+     ✓ (i), (v) nothing left behind on 100 B-FUZZ chord networks with three S8-style cuts each 3796ms
+     ✓ (iv) S-8: every ring of a lay is a ring of a face its BandResult.blocks names, or of F where whole 697ms
+stdout | test/arr/bands/necks.test.ts > LINE 2: random regions > 250 boxes less random spines: the rules' letter wherever that is a region, never a crossing, itself a second time
+NECKS {"regions":250,"cut":120,"closed":170,"dropped":380,"towardsHole":6,"holes":16,"letterNoRegion":0}
+
+stdout | test/arr/bands/necks.test.ts > LINE 2: random regions > 250 pairs of rooms joined through a gap between two corners: the same, the sliver at the stretch's end turning either way
+NECKS at a gap {"regions":180,"notSimple":70,"closed":123,"left":20,"right":12,"letterNoRegion":1}
+
+ ✓ |kernel| test/arr/bands/necks.test.ts (23 tests) 945ms
+   ✓ LINE 2: random regions (2)
+     ✓ 250 boxes less random spines: the rules' letter wherever that is a region, never a crossing, itself a second time 843ms
+ ✓ |kernel| test/arr/bands/representation.test.ts (2 tests) 406ms
+ ❯ |kernel| test/arr/bands/restage.test.ts (3 tests | 2 failed) 511ms
+   ❯ the restaged read: a lawful read the census refused succeeds within the bound (C-0420; J264, N-58) (3)
+     × N1 (round S11 NEAR, random seed): face 2’s tip stands on way:1’s band edge, not 84 cm inside its round end 229ms
+     × N2 (round S11 NEAR, random seed): face 0’s kerb leaves way:2’s end cap whole, not its sliver kept 492 cm into it 241ms
+     ✓ accepted only within the bound: where the restaged region is deep too, the census’s refusal and its place stand (B-FUZZ seed 20261011 draw 1425) 39ms
+stdout | test/arr/bands/shadow.test.ts > LINES 3 – 5: the shadow serves nothing — each read off and on, equal in all it served, wrote and counted > a corpus slice: B-FUZZ chord networks (10), every live L1 face, and the children of three S8-style cuts per network
+SHADOW corpus: 10 networks, 108 reads compared off / on, 32 cut children
+
+ ✓ |kernel| test/arr/bands/shadow.test.ts (9 tests) 2897ms
+   ✓ LINE 1: the hook — one start, then one done, per read (kerb.ts setReadShadow; a recording ReadShadow, no shadow.ts) (5)
+     ✓ every read of line 8's fixtures: start, then done (readKerb and kerb()) 446ms
+     ✓ a FAITHFUL-TAKEN read (hardening-s17.test.ts's MQ2 network, face 3; and row 127's network of hardening-s16.test.ts): done's read.k is the returned KerbRead.region, its census 'taken' 324ms
+   ✓ LINES 3 – 5: the shadow serves nothing — each read off and on, equal in all it served, wrote and counted (4)
+     ✓ every live L1 face of line 8's fixtures 740ms
+     ✓ a corpus slice: B-FUZZ chord networks (10), every live L1 face, and the children of three S8-style cuts per network 1297ms
+ ✓ |kernel| test/arr/bands/switch-prod.test.ts (2 tests) 211ms
+ ✓ |kernel| test/arr/bands/thin.test.ts (9 tests) 62ms
+ ✓ |kernel| test/arr/bands/tileRings.test.ts (7 tests) 1562ms
+   ✓ tileRings (§3.4 the seed clip) (7)
+     ✓ random rectangles: each ring’s pieces are it less every earlier ring, exactly; the pieces never overlap 1423ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/ladder.test.ts > LINE 4 (i): the second rung is the construction's operation, on the arena the first found > every operation the round's B-FUZZ run sent to the second rung
+AssertionError: main 222 bandUnion: expected [ 'the second rung did not run', …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "the second rung did not run",
++   "the second rung's result is not the construction's operation: ok {\"band\":[\"0,671 11,1341 0,2013\",\"33,0 11,1341 0,671\"],\"strips\":[\"0,671 11,1341 0,2013\",\"33,0 11,1341 0,671\"],\"wedges\":[],\"blocks\":[\"0,0 33,0 0,671\"],\"whole\":[\"33,0 3966,0 4000,3387 4000,4000 0,4000 0,2013 11,1341\",\"3966,0 4000,0 4000,3387\"],\"wholeBand\":[]} [{\"code\":\"W_PLACED\",\"count\":3,\"at\":{\"x\": / ok {\"band\":[\"33,0 11,1341 0,671\"],\"strips\":[\"33,0 11,1341 0,671\"],\"wedges\":[],\"blocks\":[\"0,0 33,0 0,671\",\"0,671 11,1341 0,2013\"],\"whole\":[\"33,0 3966,0 4000,3387 4000,4000 0,4000 0,2013 11,1341\",\"3966,0 4000,0 4000,3387\"],\"wholeBand\":[]} [{\"code\":\"W_ACUTE_CORNER\",\"count\":4,\"at\":{\"x\":33,\"y\":0}}]",
++   "the arena after the second rung is not the copy's",
++ ]
+
+ ❯ test/arr/bands/ladder.test.ts:75:68
+     73|     for (const c of ops) {
+     74|       const s = secondRungProblems(built(c), c.op as OpName);
+     75|       expect(s.problems, `${c.family} ${String(c.index)} ${c.op}`).toE…
+       |                                                                    ^
+     76|       expect(s.rung).not.toBe(1);
+     77|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |kernel| test/arr/bands/ladder.test.ts > LINE 4 (iii): the read ladder > the lay on every face of line 8's fixtures and of the corpus it serves; the construction's read on the faces of the run whose lay refused
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/arr/bands/ladder.test.ts:181:95
+    179|     for (const c of reads) {
+    180|       const n = built(c)();
+    181|       expect(one(n.p, c.face as FaceId, widthsOf(n.table), `${c.family…
+       |                                                                                               ^
+    182|     }
+    183|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |kernel| test/arr/bands/ladder.test.ts > LINE 4 (iv), (v): the switch is one arena's; absent, one run > (v) absent: one run an operation, refused ones included, no exact read and no lay — the fixtures, the corpus, the run's refused networks
+AssertionError: expected 3 to be greater than or equal to 4
+ ❯ test/arr/bands/ladder.test.ts:260:30
+    258|     for (const c of RUNGS.refused) net(built(c)(), `${c.family} ${Stri…
+    259|     // each of the run's refused networks refuses an operation unswitc…
+    260|     expect(refused - before).toBeGreaterThanOrEqual(new Set(RUNGS.refu…
+       |                              ^
+    261|     expect(operations).toBeGreaterThan(NETS);
+    262|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |kernel| test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > the thin bar has teeth: a second-rung commit moved 30 cm is not thin against the read of any mixed face that has a block, and unmoved it is (the first mixed network of the run)
+AssertionError: expected 0 to be greater than 0
+ ❯ test/arr/bands/ladderfuzz.test.ts:106:32
+    104|     };
+    105|     const [plain, moved] = [judged(0), judged(30)];
+    106|     expect(plain.mixed.length).toBeGreaterThan(0);
+       |                                ^
+    107|     expect(plain.thick).toEqual([]);
+    108|     expect(moved.mixed.length).toBe(plain.mixed.length);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |kernel| test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > main ladder at seed 20261112: 1000 networks
+AssertionError: expected [] to deeply equal [ [ 222, 'bandUnion', null ], …(4) ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     222,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     466,
+-     "kerb",
+-     2,
+-   ],
+-   [
+-     466,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     466,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     921,
+-     "bandUnion",
+-     null,
+-   ],
+- ]
++ []
+
+ ❯ test/arr/bands/ladderfuzz.test.ts:134:64
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |kernel| test/arr/bands/restage.test.ts > the restaged read: a lawful read the census refused succeeds within the bound (C-0420; J264, N-58) > N1 (round S11 NEAR, random seed): face 2’s tip stands on way:1’s band edge, not 84 cm inside its round end
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "449,0 712,0 2390,92 2425,85 2455,65 2475,35 2482,0 4000,0 4000,2553 447,72",
++   "2482,0 4000,0 4000,2553 447,69 448,15 2390,92 2425,85 2455,65 2475,35",
+  ]
+
+ ❯ test/arr/bands/restage.test.ts:104:21
+    102|     const f2 = r.reads.get(2) as Read;
+    103|     // the census refused (one savepoint) and the restaged read was ac…
+    104|     expect(f2.kerb).toEqual(['449,0 712,0 2390,92 2425,85 2455,65 2475…
+       |                     ^
+    105|     // round S16 (C-0430): its region holds a vertex deeper than attra…
+    106|     // third savepoint); that read is not shallower, so the restaged r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |kernel| test/arr/bands/restage.test.ts > the restaged read: a lawful read the census refused succeeds within the bound (C-0420; J264, N-58) > N2 (round S11 NEAR, random seed): face 0’s kerb leaves way:2’s end cap whole, not its sliver kept 492 cm into it
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "0,0 4000,0 4000,71 3972,71 3972,99 3948,3321 3915,3341 3878,3374 3854,3416 3843,3464 3452,3971 3453,4000 0,4000",
++   "0,0 4000,0 4000,71 3972,71 3972,150 3971,202 3971,253 3970,304 3970,407 3969,458 3969,561 3968,612 3968,664 3967,715 3967,818 3966,869 3966,972 3965,1023 3965,1074 3964,1126 3964,1228 3963,1280 3963,1331 3962,1382 3962,1485 3961,1536 3961,1639 3960,1690 3960,1742 3959,1793 3959,1896 3958,1947 3958,2050 3957,2101 3957,2152 3956,2203 3956,2306 3955,2357 3955,2409 3954,2460 3954,2563 3953,2614 3953,2717 3952,2768 3952,2819 3951,2871 3951,2973 3950,3025 3950,3076 3949,3127 3949,3230 3948,3281 3947,3330 3915,3341 3878,3374 3854,3416 3843,3464 3482,3932 3452,3971 3453,4000 0,4000",
+  ]
+
+ ❯ test/arr/bands/restage.test.ts:134:21
+    132|     // savepoint) — the corner where way:1's strip edge (x = 3948 at y…
+    133|     // where the restaged read of round S11 left it on way:1's CENTREL…
+    134|     expect(f0.kerb).toEqual(['0,0 4000,0 4000,71 3972,71 3972,99 3948,…
+       |                     ^
+    135|     expect(f0.saves).toBe(1);
+    136|     expect(f0.census).toEqual({ face: 0, reaching: ['way:way:2'], refu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  3 failed | 9 passed (12)
+      Tests  7 failed | 87 passed (94)
+   Start at  06:46:51
+   Duration  125.72s (tests 96%, import 2%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/related/chunk-009.json

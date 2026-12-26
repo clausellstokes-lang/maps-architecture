@@ -1,0 +1,188 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/clearGround.test.ts (23 tests | 8 failed) 44603ms
+   ❯ LINES 1 and 2 (round S22): fewer readings, the same insertion (18)
+     × B-FUZZ's random family: the two ways leave the same, under a work limit too 387ms
+     × gen.ts's constructive sequences: the two ways leave the same, under a work limit too 2637ms
+     × chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the shortcut is taken 1374ms
+     × register/n43a-buffer.json, 1 case: the two ways leave the same 488ms
+     × register/n43b-s60.json, 1 case: the two ways leave the same 224ms
+     × register/s14-rescues.json, 10 cases: the two ways leave the same 3483ms
+     × register/s6-lifecycle.json, 14 cases: the two ways leave the same 1912ms
+     × register/s6-register.json, 4 cases: the two ways leave the same 1263ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  8 failed | 27 passed (35)
+   Start at  00:55:14
+   Duration  46.34s (tests 97%, transform 2%, import 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > B-FUZZ's random family: the two ways leave the same, under a work limit too
+Error: Property failed after 20 tests
+{ seed: 20261225, path: "19", endOnFailure: true }
+Counterexample: [[{"level":1,"cls":"optional","points":[[1530.5,3087],[1695,3049],[1789.25,2444],[1154.5,563],[707.25,2971.5],[2791.5,1921],[1467,1998],[3839.25,2165.5],[540,3646.5]],"closed":true}],{"level":1,"cls":"mandatory","points":[[42,8.5],[2066.5,2189.5],[3956,1133],[2396,505.5],[681.5,3640.25],[2353.25,3956.5],[1700.499999,1175.499999],[1519,1363],[46,2393]],"closed":false},8.048567111710973e-248]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/clearGround.test.ts:229:8
+    227|
+    228|   it('B-FUZZ\'s random family: the two ways leave the same, under a wo…
+    229|     fc.assert(fc.property(fc.array(chainCase(coarseLevel, 0), { maxLen…
+       |        ^
+    230|       agree('framed', [...[...base].sort((a, b) => a.level - b.level),…
+    231|     }), { ...FUZZ_PARAMS, numRuns: Math.ceil(RUNS / 5) });
+
+Caused by: AssertionError: chain 1, the kernel against the old way: line 4: journal {"vertices":[15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41],"pairs":[18,19,21,23,25,28,30,34,36,38,40,42,44,48,50,53, | now: journal {"vertices":[15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41],"pairs":[18,19,21,23,25,28,30,34,36,38,40,42,44,48,50,53,
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:230:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > gen.ts's constructive sequences: the two ways leave the same, under a work limit too
+Error: Property failed after 135 tests
+{ seed: 20261225, path: "134", endOnFailure: true }
+Counterexample: [1035954556,1.1104135638598224e-235]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/clearGround.test.ts:236:8
+    234|
+    235|   it('gen.ts\'s constructive sequences: the two ways leave the same, u…
+    236|     fc.assert(fc.property(fc.integer({ min: 1, max: 0x7fffffff }), sha…
+       |        ^
+    237|       const rnd = generator(seed);
+    238|       const n = intIn(rnd, 1, 6);
+
+Caused by: AssertionError: chain 3, the kernel against the old way: line 4: journal {"vertices":[16,17,18,19,20,21,22,23,24,25,26,27],"pairs":[19,21,23,25,27,30,32,34],"split":[13,16,28,31,9,27,24,20],"steiner":0,"changed":[{"item":{"ki | now: journal {"vertices":[16,17,18,19,20,21,22,23,24,25,26,27],"pairs":[19,21,23,25,27,30,32,34],"split":[13,16,28,31,9,27,24,20],"steiner":0,"changed":[{"item":{"ki
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:240:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the shortcut is taken
+Error: Property failed after 42 tests
+{ seed: 20261225, path: "41", endOnFailure: true }
+Counterexample: [926740501,6.778655346648611e-92,6.75660578240394e-283]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/clearGround.test.ts:249:8
+    247|
+    248|   it('chains over mostly empty ground, every level: the two ways leave…
+    249|     fc.assert(fc.property(fc.integer({ min: 1, max: 0x7fffffff }), sha…
+       |        ^
+    250|       const rnd = generator(seed);
+    251|       const n = intIn(rnd, 1, 4);
+
+Caused by: AssertionError: chain 2, the kernel against the old way: line 4: journal {"vertices":[20,21,22,23,24,25,26,27,28,29,30,31,32],"pairs":[35],"split":[26],"steiner":0,"changed":[{"item":{"kind":1,"level":4,"slot":13},"homeBefore | now: journal {"vertices":[20,21,22,23,24,25,26,27,28,29,30,31,32],"pairs":[35],"split":[26],"steiner":0,"changed":[{"item":{"kind":1,"level":4,"slot":13},"homeBefore
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:253:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/n43a-buffer.json, 1 case: the two ways leave the same
+AssertionError: chain 134, the kernel against the old way: line 4: journal {"vertices":[125,126,127,128],"pairs":[157,158,160,162],"split":[58,117,53,63],"steiner":0,"changed":[{"item":{"kind":1,"level":0,"slot":29},"homeBefore | now: journal {"vertices":[125,126,127,128],"pairs":[157,158,160,162],"split":[58,117,53,63],"steiner":0,"changed":[{"item":{"kind":1,"level":0,"slot":29},"homeBefore
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:292:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/n43b-s60.json, 1 case: the two ways leave the same
+AssertionError: chain 16, the kernel against the old way: line 4: journal {"vertices":[17,18,19],"pairs":[19,21,23],"split":[19,20,27],"steiner":0,"changed":[{"item":{"kind":1,"level":0,"slot":9},"homeBefore":-1,"successor":{" | now: journal {"vertices":[17,18,19],"pairs":[19,21,23],"split":[19,20,27],"steiner":0,"changed":[{"item":{"kind":1,"level":0,"slot":9},"homeBefore":-1,"successor":{"
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:292:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s14-rescues.json, 10 cases: the two ways leave the same
+AssertionError: chain 18, the kernel against the old way: line 4: journal {"vertices":[18,19,20,21,22],"pairs":[23,25,27,29],"split":[20,27,24,14],"steiner":0,"changed":[{"item":{"kind":1,"level":0,"slot":10},"homeBefore":-1," | now: journal {"vertices":[18,19,20,21,22],"pairs":[23,25,27,29],"split":[20,27,24,14],"steiner":0,"changed":[{"item":{"kind":1,"level":0,"slot":10},"homeBefore":-1,"
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:292:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s6-lifecycle.json, 14 cases: the two ways leave the same
+AssertionError: chain 2, the kernel against the old way: line 4: journal {"vertices":[11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5 | now: journal {"vertices":[11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:292:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s6-register.json, 4 cases: the two ways leave the same
+AssertionError: chain 1, the kernel against the old way: line 4: journal {"vertices":[10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28],"pairs":[11,12,14,16,20,22,24,26,31,33,35,38,40],"split":[0,10,18,15,15,18,30,12, | now: journal {"vertices":[10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28],"pairs":[11,12,14,16,20,22,24,26,31,33,35,38,40],"split":[0,10,18,15,15,18,30,12,
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:292:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+

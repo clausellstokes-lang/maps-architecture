@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/clearGround.test.ts (23 tests | 1 failed) 58878ms
+   ❯ the counts (round S22; C-0047: never a clock) (5)
+     × as the module stands: 135 readings, 12 of them for face records 45ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 34 passed (35)
+   Start at  00:57:09
+   Duration  60.69s (tests 98%, transform 2%, import 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > the counts (round S22; C-0047: never a clock) > as the module stands: 135 readings, 12 of them for face records
+AssertionError: expected [ 228, 105 ] to deeply equal [ 135, 12 ]
+
+- Expected
++ Received
+
+  [
+-   135,
+-   12,
++   228,
++   105,
+  ]
+
+ ❯ test/insert/step3-5/clearGround.test.ts:176:26
+    174|   it('as the module stands: 135 readings, 12 of them for face records'…
+    175|     const { all, faces } = count(null);
+    176|     expect([all, faces]).toEqual([135, 12]);
+       |                          ^
+    177|   });
+    178|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

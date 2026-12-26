@@ -1,0 +1,3 @@
+near rc=1: 32 of 32 files, 1396 tests passed, 2 failed, seed 465971183, strength full
+  red: packages/kernel/test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion B-FUZZ's random family: the two ways leave the same, under a work limit too
+  red: packages/kernel/test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion B-FUZZ's random family: the two ways leave the same, under a work limit too

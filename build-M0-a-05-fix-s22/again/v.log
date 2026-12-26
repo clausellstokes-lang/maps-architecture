@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:32:06
+   Duration  117.14s (tests 98%, transform 2%)
+

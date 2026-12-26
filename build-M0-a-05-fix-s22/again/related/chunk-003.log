@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |bench| test/determinism/args.test.ts (8 tests) 39ms
+ ✓ |bench| test/determinism/census.test.ts (8 tests) 12406ms
+   ✓ over a spike run (1)
+     ✓ counts the run's stream keys and lineage hashes, none colliding, and the run is the same with the census on 12392ms
+ ✓ |bench| test/determinism/pair.test.ts (12 tests) 32435ms
+   ✓ the re-derivation pair at one seed (C-0090) (2)
+     ✓ re-draws S5, S6 and S8 and leaves S1, S3 and S4 as they were 21740ms
+   ✓ the mint after the matching on a real pair (C-0274; the CITY bar form found 196 pre-mint duplicates) (1)
+     ✓ a fresh entity whose natural address the batch retires and hands on takes ~k: 0 duplicate ids (the fusion spike at seed 6) 8991ms
+   ✓ the timing workload (1)
+     ✓ is the pair as M0-d-05b times it, stamped by M0-f-01's harness (CONTENDED here, never a result) 1537ms
+ ✓ |bench| test/determinism/planted.test.ts (3 tests) 2503ms
+   ✓ a planted nondeterminism (2)
+     ✓ is caught by the first differing seed, on the legs and in the check runs 411ms
+     ✓ the control: without the plant nothing differs 345ms
+   ✓ a planted clock read (hardening S1, check note 4) (1)
+     ✓ is named by the dilation runs as the first difference, and by nothing else 1743ms
+ ✓ |bench| test/determinism/records.test.ts (3 tests) 29322ms
+   ✓ the records tree (3)
+     ✓ gives one pair of roots per seed, and the batches move them 10770ms
+     ✓ runs the oracle after the build and every batch; the roots are the same with it on 6576ms
+     ✓ misses at the batch whose record was changed behind the digest's back (a negative control, model and records trees) 11973ms
+ ✓ |bench| test/determinism/report.test.ts (10 tests) 17ms
+
+ Test Files  6 passed (6)
+      Tests  44 passed (44)
+   Start at  01:59:47
+   Duration  87.32s (tests 89%, transform 6%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-003.json

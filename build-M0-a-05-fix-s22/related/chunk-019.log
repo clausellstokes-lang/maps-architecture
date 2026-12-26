@@ -1,0 +1,79 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |kernel| test/arr/bands/representation.test.ts (2 tests) 441ms
+ ❯ |kernel| test/arr/bands/restage.test.ts (3 tests | 2 failed) 562ms
+   ❯ the restaged read: a lawful read the census refused succeeds within the bound (C-0420; J264, N-58) (3)
+     × N1 (round S11 NEAR, random seed): face 2’s tip stands on way:1’s band edge, not 84 cm inside its round end 233ms
+     × N2 (round S11 NEAR, random seed): face 0’s kerb leaves way:2’s end cap whole, not its sliver kept 492 cm into it 279ms
+     ✓ accepted only within the bound: where the restaged region is deep too, the census’s refusal and its place stand (B-FUZZ seed 20261011 draw 1425) 48ms
+stdout | test/arr/bands/shadow.test.ts > LINES 3 – 5: the shadow serves nothing — each read off and on, equal in all it served, wrote and counted > a corpus slice: B-FUZZ chord networks (10), every live L1 face, and the children of three S8-style cuts per network
+SHADOW corpus: 10 networks, 108 reads compared off / on, 32 cut children
+
+ ✓ |kernel| test/arr/bands/shadow.test.ts (9 tests) 3077ms
+   ✓ LINE 1: the hook — one start, then one done, per read (kerb.ts setReadShadow; a recording ReadShadow, no shadow.ts) (5)
+     ✓ every read of line 8's fixtures: start, then done (readKerb and kerb()) 496ms
+     ✓ a FAITHFUL-TAKEN read (hardening-s17.test.ts's MQ2 network, face 3; and row 127's network of hardening-s16.test.ts): done's read.k is the returned KerbRead.region, its census 'taken' 378ms
+   ✓ LINES 3 – 5: the shadow serves nothing — each read off and on, equal in all it served, wrote and counted (4)
+     ✓ every live L1 face of line 8's fixtures 780ms
+     ✓ a corpus slice: B-FUZZ chord networks (10), every live L1 face, and the children of three S8-style cuts per network 1340ms
+ ✓ |kernel| test/arr/bands/switch-prod.test.ts (2 tests) 219ms
+ ✓ |kernel| test/arr/bands/thin.test.ts (9 tests) 68ms
+ ✓ |kernel| test/arr/bands/tileRings.test.ts (7 tests) 1726ms
+   ✓ tileRings (§3.4 the seed clip) (7)
+     ✓ random rectangles: each ring’s pieces are it less every earlier ring, exactly; the pieces never overlap 1587ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/restage.test.ts > the restaged read: a lawful read the census refused succeeds within the bound (C-0420; J264, N-58) > N1 (round S11 NEAR, random seed): face 2’s tip stands on way:1’s band edge, not 84 cm inside its round end
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "449,0 712,0 2390,92 2425,85 2455,65 2475,35 2482,0 4000,0 4000,2553 447,72",
++   "2482,0 4000,0 4000,2553 447,69 448,15 2390,92 2425,85 2455,65 2475,35",
+  ]
+
+ ❯ test/arr/bands/restage.test.ts:104:21
+    102|     const f2 = r.reads.get(2) as Read;
+    103|     // the census refused (one savepoint) and the restaged read was ac…
+    104|     expect(f2.kerb).toEqual(['449,0 712,0 2390,92 2425,85 2455,65 2475…
+       |                     ^
+    105|     // round S16 (C-0430): its region holds a vertex deeper than attra…
+    106|     // third savepoint); that read is not shallower, so the restaged r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/arr/bands/restage.test.ts > the restaged read: a lawful read the census refused succeeds within the bound (C-0420; J264, N-58) > N2 (round S11 NEAR, random seed): face 0’s kerb leaves way:2’s end cap whole, not its sliver kept 492 cm into it
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "0,0 4000,0 4000,71 3972,71 3972,99 3948,3321 3915,3341 3878,3374 3854,3416 3843,3464 3452,3971 3453,4000 0,4000",
++   "0,0 4000,0 4000,71 3972,71 3972,150 3971,202 3971,253 3970,304 3970,407 3969,458 3969,561 3968,612 3968,664 3967,715 3967,818 3966,869 3966,972 3965,1023 3965,1074 3964,1126 3964,1228 3963,1280 3963,1331 3962,1382 3962,1485 3961,1536 3961,1639 3960,1690 3960,1742 3959,1793 3959,1896 3958,1947 3958,2050 3957,2101 3957,2152 3956,2203 3956,2306 3955,2357 3955,2409 3954,2460 3954,2563 3953,2614 3953,2717 3952,2768 3952,2819 3951,2871 3951,2973 3950,3025 3950,3076 3949,3127 3949,3230 3948,3281 3947,3330 3915,3341 3878,3374 3854,3416 3843,3464 3482,3932 3452,3971 3453,4000 0,4000",
+  ]
+
+ ❯ test/arr/bands/restage.test.ts:134:21
+    132|     // savepoint) — the corner where way:1's strip edge (x = 3948 at y…
+    133|     // where the restaged read of round S11 left it on way:1's CENTREL…
+    134|     expect(f0.kerb).toEqual(['0,0 4000,0 4000,71 3972,71 3972,99 3948,…
+       |                     ^
+    135|     expect(f0.saves).toBe(1);
+    136|     expect(f0.census).toEqual({ face: 0, reaching: ['way:way:2'], refu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 30 passed (32)
+   Start at  23:43:53
+   Duration  10.22s (tests 65%, transform 19%, import 13%, setup 2%)
+
+    Isolate  6 workers spawned · ~120ms startup each (spawn + environment, per file)
+             at least ~598ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-019.json

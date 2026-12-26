@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ↓ |layout| test/enceinte/s5seeds.test.ts (4 tests | 4 skipped)
+
+ Test Files  1 skipped (1)
+      Tests  4 skipped (4)
+   Start at  01:59:22
+   Duration  3.09s (transform 83%, import 16%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.44s · 83% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/s5-later-rungs.json

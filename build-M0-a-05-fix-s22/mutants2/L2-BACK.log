@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/clearGround.test.ts (23 tests | 1 failed) 65742ms
+   ❯ LINES 1 and 2 (round S22): fewer readings, the same insertion (18)
+     × chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the shortcut is taken 3319ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 34 passed (35)
+   Start at  01:03:16
+   Duration  68.54s (tests 97%, transform 3%, import 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the shortcut is taken
+Error: Property failed after 58 tests
+{ seed: 20261225, path: "57", endOnFailure: true }
+Counterexample: [576493803,4.592574660384152e-106,1.6089749300373362e-89]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/clearGround.test.ts:249:8
+    247|
+    248|   it('chains over mostly empty ground, every level: the two ways leave…
+    249|     fc.assert(fc.property(fc.integer({ min: 1, max: 0x7fffffff }), sha…
+       |        ^
+    250|       const rnd = generator(seed);
+    251|       const n = intIn(rnd, 1, 4);
+
+Caused by: AssertionError: chain 0, the kernel against the old way: line 2: work 217 [["insert.points",13],["insert.attractQueries",181],["insert.placementCandidates",5],["insert.crossings",2],["tx.facesWalked",16]] | now: work 224 [["insert.points",13],["insert.attractQueries",188],["insert.placementCandidates",5],["insert.crossings",2],["tx.facesWalked",16]]
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:253:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

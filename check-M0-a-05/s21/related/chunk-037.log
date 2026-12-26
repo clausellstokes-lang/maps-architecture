@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |tables| test/data/census.test.ts (5 tests) 16ms
+ ✓ |tables| test/data/golden.test.ts (14 tests) 11ms
+ ✓ |tables| test/data/tables.test.ts (34 tests) 62ms
+ ✓ |tables| test/loader/bands.test.ts (15 tests) 36ms
+ ✓ |tables| test/loader/ladder.test.ts (24 tests) 58ms
+ ✓ |tables| test/loader/loader.test.ts (44 tests) 38ms
+ ✓ |tables| test/scaffold/smoke.test.ts (3 tests) 12ms
+ ✓ |tables| test/workLimits/law.test.ts (13 tests) 123ms
+ ✓ |tables| test/workLimits/report.test.ts (5 tests) 370ms
+   ✓ the F-WORK report (5)
+     ✓ property: totals add up, each rate is cuts × 1 000 ÷ batches, and input order never changes the report 360ms
+ ✓ |tables| test/workLimits/table.test.ts (40 tests) 266ms
+ ✓ |testkit| test/constructive/cases.test.ts (327 tests) 5081ms
+   ✓ every M0 case's generator, 1000 draws (139)
+     ✓ limit/cap-rebuild-threshold yields lattice input snap accepts, its witness holding 462ms
+ ✓ |testkit| test/constructive/coverage.test.ts (9 tests) 25ms
+
+ Test Files  12 passed (12)
+      Tests  533 passed (533)
+   Start at  20:16:12
+   Duration  19.61s (transform 38%, tests 34%, import 25%, setup 2%)
+
+     Import  |tables| 247 modules were evaluated 2308 times · 3.14s total, 44% of tracked time
+             ~2.81s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s21/related/chunk-037.json

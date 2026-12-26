@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/gateEnds.test.ts (13 tests | 1 failed) 15187ms
+   ❯ LINE 5: the rule on the search's own call (`portSearch`) (5)
+     × the vertex the other end is joined at is no seat: the next nearest is, else the end keeps its rings 11ms
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 163 passed (164)
+   Start at  21:50:46
+   Duration  39.88s (tests 93%, transform 5%, import 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 5: the rule on the search's own call (`portSearch`) > the vertex the other end is joined at is no seat: the next nearest is, else the end keeps its rings
+AssertionError: expected undefined to deeply equal [ 1990, 2018 ]
+
+- Expected:
+[
+  1990,
+  2018,
+]
+
++ Received:
+undefined
+
+ ❯ test/insert/step3-5/gateEnds.test.ts:282:81
+    280|     const a = vertexAtPoint(two, 1990, 1990);
+    281|     expect(a).toBeGreaterThanOrEqual(0);
+    282|     expect(ends(search(two, 0, [1990, 1990], [2000, 2000], { a }).next…
+       |                                                                                 ^
+    283|     const one = stubs(0, [1990, 1990]);
+    284|     const only = vertexAtPoint(one, 1990, 1990);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

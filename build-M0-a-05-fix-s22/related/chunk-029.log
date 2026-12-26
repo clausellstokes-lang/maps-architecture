@@ -1,0 +1,112 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+stdout | test/insert/step3-5/fidelity.test.ts > N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) > two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped
+fidelity property: 5884 committed; E_INVARIANT 0 (certified 0, open 0; cap 1); E_DEGENERATE 8
+
+ ✓ |kernel| test/insert/step3-5/fidelity.test.ts (1 test) 6668ms
+   ✓ N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) (1)
+     ✓ two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped 6666ms
+ ✓ |kernel| test/insert/step3-5/fifthPass.test.ts (11 tests) 3830ms
+   ✓ LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) (6)
+     ✓ the source 1220ms
+     ✓ red under P5-INSIDE: a fifth attempt planted inside passes 500ms
+     ✓ red under P5-INSIDE behind an alias 406ms
+     ✓ red under P5-NOEXT: extended false 420ms
+     ✓ red under P5-ENDRULES: the end rule off 394ms
+     ✓ a comment naming a fifth attempt inside passes is not one 383ms
+   ✓ LINE 5 (round S18): the fifth pass reads the split route (P5-NOEXT) (1)
+     ✓ eight lines crossing near (1 950, 1 950), then a five-point chain: its last segment split at its midpoint, its end on (1 962, 2 071) 394ms
+stdout | test/insert/step3-5/gateEnds.test.ts > LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 > (iii) ring sets drawn round the triangles, every point moved up to 3, 10, 30 or 80 cm: every committed bridge ends on its two vertices
+LINE 5 (iii): 20 ring sets, 12 bridges, 4 committed, each on its two vertices
+
+ ✓ |kernel| test/insert/step3-5/gateEnds.test.ts (13 tests) 10632ms
+   ✓ LINE 5 (i): through the door of tx/, at L1 in an L0 frame, each side of the triangles a way of its own (2)
+     ✓ the chain between two standing vertices, as asked: refused E_INVARIANT, nothing written 1042ms
+     ✓ the chain between two standing vertices, reversed: refused E_INVARIANT, nothing written 643ms
+   ✓ LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 (3)
+     ✓ (ii) an end asked 10 cm beside its standing vertex, where a free landing is reached sooner: on the vertex, or refused 4045ms
+     ✓ (iii) two ring sets whose bridges the rule at the start alone would leave beside their end vertices 857ms
+     ✓ (iii) ring sets drawn round the triangles, every point moved up to 3, 10, 30 or 80 cm: every committed bridge ends on its two vertices 3582ms
+ ✓ |kernel| test/insert/step3-5/gates.test.ts (24 tests) 4210ms
+   ✓ LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) (16)
+     ✓ ladder: two rungs: 5501/random/3980/way:x 376ms
+     ✓ ladder: a fan of three rungs: flat-11 370ms
+     ✓ landing: flat-16 378ms
+     ✓ the pass read again, gates first: -6203/mandatory/299/way:b0 455ms
+     ✓ past the work limit inside it the reading keeps nothing: the base's refusal stands, its code and detail, nothing written 331ms
+stdout | test/insert/step3-5/insertChain.test.ts > insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) > prints a contended figure over 2 000 two-point proposals into a street grid
+CONTENDED (informative, never a gate; §12.1): 1609.4 µs per proposal over 2 000 (1953 committed) under vitest's transform
+
+ ✓ |kernel| test/insert/step3-5/insertChain.test.ts (18 tests) 3796ms
+   ✓ the op is atomic: a refusal writes nothing (C-0177 (8)) (3)
+     ✓ E_WORK_LIMIT at every point of a long chain's insertion: each refusal leaves the content as it was and the arena valid 347ms
+   ✓ insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) (1)
+     ✓ prints a contended figure over 2 000 two-point proposals into a street grid 3328ms
+ ✓ |kernel| test/insert/step3-5/lifecycle.test.ts (33 tests) 3805ms
+   ✓ N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) (15)
+     ✓ control-refused (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 429ms
+     ✓ relanded (random, pass 1, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 489ms
+     ✓ pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 696ms
+     ✓ pass2-optional (random, pass 2, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 317ms
+   ✓ RQ2: a lane ended on an own point of the pass4 case's last chain, and removed, leaves the arena as before it (2)
+     ✓ at (3134, 2551); then the chain removed whole restores the other run exactly 468ms
+     ✓ at (2567, 2363); then the chain removed whole restores the other run exactly 410ms
+stdout | test/insert/step3-5/fidelity.test.ts > N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) > two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped
+fidelity property: 5884 committed; E_INVARIANT 0 (certified 0, open 0; cap 1); E_DEGENERATE 8
+
+ ✓ |kernel-tiny| test/insert/step3-5/fidelity.test.ts (1 test) 6783ms
+   ✓ N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) (1)
+     ✓ two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped 6781ms
+ ✓ |kernel-tiny| test/insert/step3-5/fifthPass.test.ts (11 tests) 4002ms
+   ✓ LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) (6)
+     ✓ the source 1132ms
+     ✓ red under P5-INSIDE: a fifth attempt planted inside passes 620ms
+     ✓ red under P5-INSIDE behind an alias 503ms
+     ✓ red under P5-NOEXT: extended false 442ms
+     ✓ red under P5-ENDRULES: the end rule off 439ms
+     ✓ a comment naming a fifth attempt inside passes is not one 423ms
+   ✓ LINE 5 (round S18): the fifth pass reads the split route (P5-NOEXT) (1)
+     ✓ eight lines crossing near (1 950, 1 950), then a five-point chain: its last segment split at its midpoint, its end on (1 962, 2 071) 362ms
+stdout | test/insert/step3-5/gateEnds.test.ts > LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 > (iii) ring sets drawn round the triangles, every point moved up to 3, 10, 30 or 80 cm: every committed bridge ends on its two vertices
+LINE 5 (iii): 20 ring sets, 12 bridges, 4 committed, each on its two vertices
+
+ ✓ |kernel-tiny| test/insert/step3-5/gateEnds.test.ts (13 tests) 10942ms
+   ✓ LINE 5 (i): through the door of tx/, at L1 in an L0 frame, each side of the triangles a way of its own (2)
+     ✓ the chain between two standing vertices, as asked: refused E_INVARIANT, nothing written 1091ms
+     ✓ the chain between two standing vertices, reversed: refused E_INVARIANT, nothing written 637ms
+   ✓ LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 (3)
+     ✓ (ii) an end asked 10 cm beside its standing vertex, where a free landing is reached sooner: on the vertex, or refused 4511ms
+     ✓ (iii) two ring sets whose bridges the rule at the start alone would leave beside their end vertices 827ms
+     ✓ (iii) ring sets drawn round the triangles, every point moved up to 3, 10, 30 or 80 cm: every committed bridge ends on its two vertices 3478ms
+ ✓ |kernel-tiny| test/insert/step3-5/gates.test.ts (24 tests) 4412ms
+   ✓ LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) (16)
+     ✓ ladder: two rungs: 5501/random/3980/way:x 428ms
+     ✓ ladder: a fan of three rungs: flat-11 398ms
+     ✓ landing: flat-16 376ms
+     ✓ the pass read again, gates first: -6203/mandatory/299/way:b0 470ms
+     ✓ past the work limit inside it the reading keeps nothing: the base's refusal stands, its code and detail, nothing written 319ms
+stdout | test/insert/step3-5/insertChain.test.ts > insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) > prints a contended figure over 2 000 two-point proposals into a street grid
+CONTENDED (informative, never a gate; §12.1): 2003.3 µs per proposal over 2 000 (1953 committed) under vitest's transform
+
+ ✓ |kernel-tiny| test/insert/step3-5/insertChain.test.ts (18 tests) 4540ms
+   ✓ the op is atomic: a refusal writes nothing (C-0177 (8)) (3)
+     ✓ E_WORK_LIMIT at every point of a long chain's insertion: each refusal leaves the content as it was and the arena valid 329ms
+   ✓ insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) (1)
+     ✓ prints a contended figure over 2 000 two-point proposals into a street grid 4089ms
+ ✓ |kernel-tiny| test/insert/step3-5/lifecycle.test.ts (33 tests) 3683ms
+   ✓ N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) (15)
+     ✓ control-refused (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 409ms
+     ✓ relanded (random, pass 1, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 467ms
+     ✓ pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 635ms
+     ✓ pass2-optional (random, pass 2, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 333ms
+   ✓ RQ2: a lane ended on an own point of the pass4 case's last chain, and removed, leaves the arena as before it (2)
+     ✓ at (3134, 2551); then the chain removed whole restores the other run exactly 424ms
+     ✓ at (2567, 2363); then the chain removed whole restores the other run exactly 394ms
+
+ Test Files  12 passed (12)
+      Tests  200 passed (200)
+   Start at  23:46:11
+   Duration  77.54s (tests 89%, transform 6%, import 4%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-029.json

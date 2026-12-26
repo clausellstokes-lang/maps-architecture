@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1705ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (10)
+     ✓ seed 1: N gates, each on the level set at its route's first point at T = t₁, none shared 309ms
+   ✓ destinations and gate sites (§4.2 S3 (13), C-0032) (2)
+     ✓ is deterministic: the same seed gives the same slice, byte for byte 310ms
+ ✓ |layout| test/siting/geom.test.ts (4 tests) 360ms
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 10147ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 983ms
+   ✓ the lattice's edges by rows equal the reading of every side: hand-laid shores (7)
+     ✓ rings drawn through nodes, edge midpoints and free points, crossing themselves or not 365ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: an edge is held against under a twentieth of the sides of the rings its box meets 8464ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 5035ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ takes the lattice table's spacing (25 m) and jitter (5 m), and its draws from the route stream 320ms
+     ✓ covers the frame: every node inside it, about one per s² · √3 ÷ 2 of its area; the rim on its edge 403ms
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 2551ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 1341ms
+ ✓ |layout| test/siting/levelset.test.ts (18 tests) 2230ms
+   ✓ the stage-1 level set (C-0017) (18)
+     ✓ seed 1: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 755ms
+     ✓ seed 7: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 497ms
+     ✓ seed 20251005: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 479ms
+ ✓ |layout| test/siting/picks.test.ts (11 tests) 652ms
+   ✓ nested picks (§4.2 S3 (4)) (7)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 325ms
+
+ Test Files  6 passed (6)
+      Tests  83 passed (83)
+   Start at  00:23:02
+   Duration  28.76s (tests 72%, transform 14%, import 13%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-065.json

@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |kernel| test/num/exact.test.ts (30 tests) 502ms
+ ✓ |kernel| test/scaffold/smoke.test.ts (2 tests) 10ms
+ ✓ |kernel| test/skeleton/contract.test.ts (18 tests) 35ms
+ ✓ |kernel| test/skeleton/downgrade.test.ts (4 tests) 44ms
+ ✓ |kernel| test/skeleton/fineclass.test.ts (47 tests) 8272ms
+   ✓ faces the three earlier readings lose and the fine reading validates (§3.8; Q221, Q197 (a), hardening round S9) (36)
+     ✓ relief-3000/coarse/273/S3 (5): validates for every use the contract admits, byte for byte 1360ms
+     ✓ relief-3000/coarse/285/S3 (5): validates for every use the contract admits, byte for byte 838ms
+     ✓ relief-60/coarse/280/S3 (5): validates for every use the contract admits, byte for byte 720ms
+     ✓ relief-60/coarse/321/S1 (8): validates for every use the contract admits, byte for byte 2765ms
+     ✓ relief-3000/coarse/285/S3#0~1.29 (6): validates for every use the contract admits, byte for byte 610ms
+   ✓ a rescued river’s place and form (§3.8 *Decision*: derived again from the same rings, identically) (5)
+     ✓ moved to the origin: the same arcs, faces, edges and events, its nodes and times within 1e-8 cm 368ms
+     ✓ mirrored and turned a quarter, it validates 327ms
+stdout | test/skeleton/fixtures.test.ts > §13.1 straight-skeleton fixtures (M0): 0 crashes, 0 validator failures (§3.8, §16 M0 (a)) > squares and rectangles at every centidegree 0°–90°
+[M0-a-11 fixture bar] squares and rectangles, 0°–90° by 0.01°: runs 18002, crashes 0, validator failures 0, arcs outside 0, over the work law 0, max events per (n + r) 0.50
+
+stdout | test/skeleton/fixtures.test.ts > §13.1 straight-skeleton fixtures (M0): 0 crashes, 0 validator failures (§3.8, §16 M0 (a)) > regular n-gons n = 3 … 64 (several radii, phases and centres)
+[M0-a-11 fixture bar] regular n-gons 3 … 64: runs 744, crashes 0, validator failures 0, arcs outside 0, over the work law 0, max events per (n + r) 0.97
+
+stdout | test/skeleton/fixtures.test.ts > §13.1 straight-skeleton fixtures (M0): 0 crashes, 0 validator failures (§3.8, §16 M0 (a)) > equal-width strips (straight, L, Z, U and meander paths; widths 3, 5 and 8 m; every 7.3°)
+[M0-a-11 fixture bar] equal-width strips: runs 750, crashes 0, validator failures 0, arcs outside 0, over the work law 0, max events per (n + r) 0.63
+
+stdout | test/skeleton/fixtures.test.ts > §13.1 straight-skeleton fixtures (M0): 0 crashes, 0 validator failures (§3.8, §16 M0 (a)) > rotated L, T and U shapes (every 3.1°, three arm proportions)
+[M0-a-11 fixture bar] rotated L, T and U shapes: runs 1053, crashes 0, validator failures 0, arcs outside 0, over the work law 0, max events per (n + r) 0.60
+
+stdout | test/skeleton/fixtures.test.ts > §13.1 straight-skeleton fixtures (M0): 0 crashes, 0 validator failures (§3.8, §16 M0 (a)) > near-rectangles with a notch on a long side — the 20 × 10 m rectangle with a 3 × 2 m notch among them
+[M0-a-11 fixture bar] notched near-rectangles: runs 848, crashes 0, validator failures 0, arcs outside 0, over the work law 0, max events per (n + r) 0.60
+
+stdout | test/skeleton/fixtures.test.ts > §13.1 straight-skeleton fixtures (M0): 0 crashes, 0 validator failures (§3.8, §16 M0 (a)) > 1 000 holed polygons (seed PLAT_SKELETON_SEED)
+[M0-a-11 fixture bar] 1 000 holed polygons at seed 1: runs 1000, crashes 0, validator failures 0, arcs outside 0, over the work law 0, max events per (n + r) 0.85
+
+stdout | test/skeleton/fixtures.test.ts > §13.1 straight-skeleton fixtures (M0): 0 crashes, 0 validator failures (§3.8, §16 M0 (a)) > snapped rotated squares (3 000, sides 3 – 30 m)
+[M0-a-11 fixture bar] snapped rotated squares: runs 3000, crashes 0, validator failures 0, arcs outside 0, over the work law 0, max events per (n + r) 0.50
+
+ ✓ |kernel| test/skeleton/fixtures.test.ts (7 tests) 18856ms
+   ✓ §13.1 straight-skeleton fixtures (M0): 0 crashes, 0 validator failures (§3.8, §16 M0 (a)) (7)
+     ✓ squares and rectangles at every centidegree 0°–90° 569ms
+     ✓ regular n-gons n = 3 … 64 (several radii, phases and centres) 590ms
+     ✓ 1 000 holed polygons (seed PLAT_SKELETON_SEED) 17337ms
+
+ Test Files  6 passed (6)
+      Tests  108 passed (108)
+   Start at  15:52:18
+   Duration  32.80s (tests 86%, import 7%, transform 6%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-034.json

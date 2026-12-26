@@ -1,0 +1,20 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |tables| test/data/tables.test.ts (34 tests) 96ms
+ ✓ |tables| test/loader/bands.test.ts (15 tests) 28ms
+ ✓ |tables| test/loader/ladder.test.ts (24 tests) 45ms
+ ✓ |tables| test/loader/loader.test.ts (44 tests) 41ms
+ ✓ |tables| test/workLimits/law.test.ts (13 tests) 93ms
+ ✓ |tables| test/scaffold/smoke.test.ts (3 tests) 16ms
+
+ Test Files  6 passed (6)
+      Tests  133 passed (133)
+   Start at  16:29:31
+   Duration  6.56s (transform 52%, import 38%, tests 6%, setup 4%, worker 1%)
+
+     Import  |tables| 242 modules were evaluated 1385 times · 2.16s total, 38% of tracked time
+             ~1.79s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-074.json

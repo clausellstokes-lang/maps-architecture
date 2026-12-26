@@ -1,0 +1,210 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+baselines:check bench/test/baselines-check/fixtures/pass/baselines.json (baselines, 3 rows, sha256 36ccd4b3b75a…): pass
+  C1 pass
+  C2 pass
+  C3 pass
+  C4 pass
+  C5 pass
+  C6 pass
+  C7 pass
+  C8 not run — not run at M0 (V12 §3.3, M1)
+  C9 not run — not run at M0 (V12 §3.3, M1)
+  C10 not run — not run at M0 (V12 §3.3, M1)
+  record pass
+baselines:check: report /tmp/plat-k05-check-out-vQXOqo/baselines-check.json (1196 bytes)
+baselines:check bench/test/baselines-check/fixtures/fail/baselines.json (baselines, 3 rows, sha256 7cc7587c070d…): fail
+  C1 pass
+  C2 fail — the notes read by length and character set (N-32); their token scan is corepack pnpm scan over this folder (N-26; M0-k-06, M0-k-07): row 0 (syn/junction.share4/NG/medium/all): note holds a character outside the note set (U+0023)
+  C3 fail: a string at [0].note holds a colour value
+  C4 pass
+  C5 pass
+  C6 pass
+  C7 pass
+  C8 not run — not run at M0 (V12 §3.3, M1)
+  C9 not run — not run at M0 (V12 §3.3, M1)
+  C10 not run — not run at M0 (V12 §3.3, M1)
+  record pass
+baselines:check: report /tmp/plat-k05-check-out-vQXOqo/baselines-check.json (1337 bytes)
+baselines:check bench/test/baselines-check/fixtures/norecord/baselines.json (baselines, 3 rows, sha256 36ccd4b3b75a…): fail
+  C1 pass
+  C2 pass
+  C3 pass
+  C4 pass
+  C5 pass
+  C6 pass
+  C7 pass
+  C8 not run — not run at M0 (V12 §3.3, M1)
+  C9 not run — not run at M0 (V12 §3.3, M1)
+  C10 not run — not run at M0 (V12 §3.3, M1)
+  record fail: record missing: no CrossingRecord names bench/test/baselines-check/fixtures/norecord/baselines.json (the countersigning checker seat appends one, C-0120)
+baselines:check: report /tmp/plat-k05-check-out-vQXOqo/baselines-check.json (1360 bytes)
+baselines:check bench/test/baselines-check/fixtures/appended/baselines.json (baselines, 3 rows, sha256 36ccd4b3b75a…): pass
+  C1 pass
+  C2 pass
+  C3 pass
+  C4 pass
+  C5 pass
+  C6 pass
+  C7 pass
+  C8 not run — not run at M0 (V12 §3.3, M1)
+  C9 not run — not run at M0 (V12 §3.3, M1)
+  C10 not run — not run at M0 (V12 §3.3, M1)
+  record pass
+baselines:check: report /tmp/plat-k05-check-out-vQXOqo/baselines-check.json (1146 bytes)
+baselines:check bench/test/baselines-check/fixtures/appended/baselines.json (baselines, 3 rows, sha256 36ccd4b3b75a…): fail
+  C1 pass
+  C2 pass
+  C3 pass
+  C4 fail: an earlier CrossingRecord names bench/test/baselines-check/fixtures/appended/baselines.json (sha256 4fdf299e2bf4…); pass --previous <file> holding that version
+  C5 pass
+  C6 pass
+  C7 pass
+  C8 not run — not run at M0 (V12 §3.3, M1)
+  C9 not run — not run at M0 (V12 §3.3, M1)
+  C10 not run — not run at M0 (V12 §3.3, M1)
+  record pass
+baselines:check: report /tmp/plat-k05-check-out-vQXOqo/baselines-check.json (1310 bytes)
+baselines:check bench/test/baselines-check/fixtures/deny/denylist.json (denylist, 12 rows, sha256 4011e64fcf06…): pass
+  C1 pass
+  C2 not applicable — nothing to read in a deny-list (N-22)
+  C3 pass
+  C4 not applicable — nothing to read in a deny-list (N-22)
+  C5 not applicable — nothing to read in a deny-list (N-22)
+  C6 not applicable — nothing to read in a deny-list (N-22)
+  C7 not applicable — nothing to read in a deny-list (N-22)
+  C8 not run — not run at M0 (V12 §3.3, M1)
+  C9 not run — not run at M0 (V12 §3.3, M1)
+  C10 not run — not run at M0 (V12 §3.3, M1)
+  record pass
+baselines:check: report /tmp/plat-k05-check-out-vQXOqo/baselines-check.json (1256 bytes)
+baselines:check stopped: bench/test/baselines-check/fixtures/absent/baselines.json: missing file
+baselines:check bench/test/baselines-check/fixtures/pass/baselines.json (baselines, 3 rows, sha256 36ccd4b3b75a…): pass
+  C1 pass
+  C2 pass
+  C3 pass
+  C4 pass
+  C5 pass
+  C6 pass
+  C7 pass
+  C8 not run — not run at M0 (V12 §3.3, M1)
+  C9 not run — not run at M0 (V12 §3.3, M1)
+  C10 not run — not run at M0 (V12 §3.3, M1)
+  record pass
+baselines:check: report /tmp/plat-k05-check-out-vQXOqo/baselines-check.json (1196 bytes)
+baselines:check stopped: bench/test/baselines-check/fixtures/absent/baselines.json: missing file
+baselines:check bench/test/baselines-check/fixtures/pass/baselines.json (baselines, 3 rows, sha256 36ccd4b3b75a…): pass
+  C1 pass
+  C2 pass
+  C3 pass
+  C4 pass
+  C5 pass
+  C6 pass
+  C7 pass
+  C8 not run — not run at M0 (V12 §3.3, M1)
+  C9 not run — not run at M0 (V12 §3.3, M1)
+  C10 not run — not run at M0 (V12 §3.3, M1)
+  record pass
+baselines:check: report /tmp/plat-k05-check-out-vQXOqo/baselines-check.json (1196 bytes)
+baselines:check: no file; usage: corepack pnpm baselines:check -- <file> [--previous <file>] (a file inside plat/ named baselines.json, ng-faces.json or denylist.json)
+baselines:check: no file; usage: corepack pnpm baselines:check -- <file> [--previous <file>] (a file inside plat/ named baselines.json, ng-faces.json or denylist.json)
+baselines:check: bench/test/baselines-check/fixtures/pass/crossings.json is not baselines.json, ng-faces.json or denylist.json; usage: corepack pnpm baselines:check -- <file> [--previous <file>] (a file inside plat/ named baselines.json, ng-faces.json or denylist.json)
+baselines:check: unknown argument "--strict"; usage: corepack pnpm baselines:check -- <file> [--previous <file>] (a file inside plat/ named baselines.json, ng-faces.json or denylist.json)
+baselines:check: /tmp/baselines.json lies outside plat/ (§17.1 (3), C-0067); usage: corepack pnpm baselines:check -- <file> [--previous <file>] (a file inside plat/ named baselines.json, ng-faces.json or denylist.json)
+baselines:check: /etc/hosts lies outside plat/ (§17.1 (3), C-0067); usage: corepack pnpm baselines:check -- <file> [--previous <file>] (a file inside plat/ named baselines.json, ng-faces.json or denylist.json)
+ ✓ |bench| test/baselines-check/check.test.ts (8 tests) 38ms
+ ✓ |bench| test/bentcut-ng/cells.test.ts (5 tests) 20ms
+ ✓ |bench| test/bentcut-ng/entry.test.ts (4 tests) 3118ms
+   ✓ bench -- bentcut-ng: both phases dispatch (2)
+     ✓ phase a and phase b each run to a report; an earlier report never stands for a stopped run (N-h) 3092ms
+ ✓ |bench| test/bentcut-ng/flatten.test.ts (5 tests) 3083ms
+   ✓ flattenSearch(faces, row) (5)
+     ✓ reproduces its result run to run and reports the row it met 3075ms
+ ✓ |bench| test/bentcut-ng/ngruns.test.ts (4 tests) 14ms
+bentcut-ng: phase a; frame recorded, attempts 0 – 2; seed 1; 1 faces per kind; 1 worker(s)
+bentcut-ng: phase a 1 / 5 faces
+bentcut-ng: phase a 2 / 5 faces
+bentcut-ng: phase a 3 / 5 faces
+bentcut-ng: phase a 4 / 5 faces
+bentcut-ng: phase a 5 / 5 faces
+bentcut-ng: gate run: pass; ours 23 — 5 faces: 0 not built (generated faces the kernel refuses are not S8 inputs), 0 refused by S8; 23 cuts measured
+bentcut-ng: gate replay: pass; ours 0, reference 0 — 5 districts measured: 0 not replayed (S8's own run stood, its cuts unmeasured); 0 of 23 planner cuts missed by the replay (the bound 0)
+bentcut-ng: beside cut.sigma/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: gate cut.sigma/plain: pass; ours 0.09620488024067876, reference 0.084 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: gate cut.sigma/ring: fail; ours 0.007862681419323633, reference 0.094 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: beside cut.cornerMid/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.cornerMid/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.cornerMid/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside cut.arrival85/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.arrival85/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.arrival85/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside cut.fillet/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.fillet/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.fillet/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside corner: pass; ours 1, reference 0.8 — absolute on ours over 13 cuts (C-0073, C-0081); the row beside: missingBaseline
+bentcut-ng: beside arrival: pass; ours 1, reference 0.95 — absolute on ours over 23 cuts (C-0073, C-0081); the row beside: missingBaseline
+bentcut-ng: proposed granularity.json version 1 → 2, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: proposed regimes.json version 1 → 2, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: failing: cut.sigma/ring; report /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final/.mem-bentcut-ng/out/bentcut-ng/report-a.json (1 s CONTENDED, never judged)
+bentcut-ng: phase a; frame recorded, attempts 0 – 2; seed 1; 1 faces per kind; 1 worker(s)
+bentcut-ng: phase a 1 / 5 faces
+bentcut-ng: phase a 2 / 5 faces
+bentcut-ng: phase a 3 / 5 faces
+bentcut-ng: phase a 4 / 5 faces
+bentcut-ng: phase a 5 / 5 faces
+bentcut-ng: gate run: pass; ours 23 — 5 faces: 0 not built (generated faces the kernel refuses are not S8 inputs), 0 refused by S8; 23 cuts measured
+bentcut-ng: gate replay: pass; ours 0, reference 0 — 5 districts measured: 0 not replayed (S8's own run stood, its cuts unmeasured); 0 of 23 planner cuts missed by the replay (the bound 0)
+bentcut-ng: beside cut.sigma/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: gate cut.sigma/plain: pass; ours 0.09620488024067876, reference 0.084 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: gate cut.sigma/ring: fail; ours 0.007862681419323633, reference 0.094 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: beside cut.cornerMid/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.cornerMid/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.cornerMid/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside cut.arrival85/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.arrival85/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.arrival85/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside cut.fillet/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.fillet/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.fillet/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside corner: pass; ours 1, reference 0.8 — absolute on ours over 13 cuts (C-0073, C-0081); the row beside: missingBaseline
+bentcut-ng: beside arrival: pass; ours 1, reference 0.95 — absolute on ours over 23 cuts (C-0073, C-0081); the row beside: missingBaseline
+bentcut-ng: proposed granularity.json version 1 → 2, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: proposed regimes.json version 1 → 2, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: failing: cut.sigma/ring; report /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final/.mem-bentcut-ng/out2/bentcut-ng/report-a.json (1 s CONTENDED, never judged)
+bentcut-ng: phase a; frame recorded, attempts 0 – 2; seed 1; 1 faces per kind; 1 worker(s)
+bentcut-ng: phase a 1 / 5 faces
+bentcut-ng: phase a 2 / 5 faces
+bentcut-ng: phase a 3 / 5 faces
+bentcut-ng: phase a 4 / 5 faces
+bentcut-ng: phase a 5 / 5 faces
+bentcut-ng: gate run: pass; ours 23 — 5 faces: 0 not built (generated faces the kernel refuses are not S8 inputs), 0 refused by S8; 23 cuts measured
+bentcut-ng: gate replay: pass; ours 0, reference 0 — 5 districts measured: 0 not replayed (S8's own run stood, its cuts unmeasured); 0 of 23 planner cuts missed by the replay (the bound 0)
+bentcut-ng: beside cut.sigma/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: gate cut.sigma/plain: pass; ours 0.09620488024067876, reference 0.084 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: gate cut.sigma/ring: fail; ours 0.007862681419323633, reference 0.094 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: beside cut.cornerMid/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.cornerMid/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.cornerMid/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside cut.arrival85/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.arrival85/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.arrival85/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside cut.fillet/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.fillet/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.fillet/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside corner: pass; ours 1, reference 0.8 — absolute on ours over 13 cuts (C-0073, C-0081); the row beside: missingBaseline
+bentcut-ng: beside arrival: pass; ours 1, reference 0.95 — absolute on ours over 23 cuts (C-0073, C-0081); the row beside: missingBaseline
+bentcut-ng: proposed granularity.json version 1 → 2, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: proposed regimes.json version 1 → 2, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: failing: cut.sigma/ring; report /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final/.mem-bentcut-ng/out/bentcut-ng/report-a.json (1 s CONTENDED, never judged)
+ ✓ |bench| test/bentcut-ng/phase-a.test.ts (9 tests) 4666ms
+   ✓ phase a end to end, in memory (2)
+     ✓ runs M0-b-04's signature on the M0 (b) faces, judges σ under the rule, proposes and applies the cells 3015ms
+     ✓ --apply on a passing run prints the pass text beside each applied table and exits 0 (hardening S2, N11: probe P1) 1614ms
+
+ Test Files  6 passed (6)
+      Tests  35 passed (35)
+   Start at  23:21:06
+   Duration  21.49s (tests 53%, transform 24%, import 22%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-000.json

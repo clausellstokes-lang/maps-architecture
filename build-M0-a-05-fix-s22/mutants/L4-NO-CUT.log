@@ -1,0 +1,128 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/takenBack.test.ts (6 tests | 3 failed) 2678ms
+   ❯ LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log (6)
+     × (a) a refused chain that made a coarser record, then a lawful one: the batch commits, and the log after the refusal is as long as before it 61ms
+     × (c) the bands' network 7 988 at seed 20261112: corridorUnion and bandUnion commit, nothing refused 1306ms
+     × drawn batches with refused chains: given up, bit for bit; committed, never refused for a coarser level's index 1230ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  21:43:26
+   Duration  5.08s (tests 56%, transform 36%, import 7%, setup 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/takenBack.test.ts > LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log > (a) a refused chain that made a coarser record, then a lawful one: the batch commits, and the log after the refusal is as long as before it
+AssertionError: expected 'E_INVARIANT an L3 batch wrote the L2 …' to be 'ok' // Object.is equality
+
+Expected: "ok"
+Received: "E_INVARIANT an L3 batch wrote the L2 index (insert of face 2 (L2)) outside its promotions and demotions"
+
+ ❯ test/insert/step3-5/takenBack.test.ts:55:21
+     53|       return way(o, [[2000, 2000], [2000, 4000]], 'way:4');
+     54|     });
+     55|     expect(said(r)).toBe('ok');
+       |                     ^
+     56|     expect(log[0]).toBeGreaterThanOrEqual(0);
+     57|     expect(log[1]).toBe(log[0]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |kernel| test/insert/step3-5/takenBack.test.ts > LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log > (c) the bands' network 7 988 at seed 20261112: corridorUnion and bandUnion commit, nothing refused
+AssertionError: expected [ { index: 7988, …(7) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "cause": "other: E_INVARIANT an L3 batch wrote the L2 index (insert of face 5 (L2)) outside its promotions and demotions",
++     "cls": "own",
++     "detail": "E_INVARIANT an L3 batch wrote the L2 index (insert of face 5 (L2)) outside its promotions and demotions",
++     "evidence": "no replay",
++     "first": null,
++     "index": 7988,
++     "input": [
++       {
++         "a": 14264,
++         "b": 28,
++         "ends": "square",
++         "hw": 7,
++         "knots": null,
++       },
++       {
++         "a": 6867,
++         "b": 8319,
++         "ends": "square",
++         "hw": 446,
++         "knots": [
++           473,
++           377,
++         ],
++       },
++       {
++         "a": 9600,
++         "b": 12,
++         "ends": "square",
++         "hw": 442,
++         "knots": [
++           227,
++           559,
++         ],
++       },
++     ],
++     "op": "bandUnion",
++   },
++ ]
+
+ ❯ test/insert/step3-5/takenBack.test.ts:80:25
+     78|     const acc = new Population();
+     79|     ladderNetwork(() => network(input), input, 7988, acc);
+     80|     expect(acc.refused).toEqual([]);
+       |                         ^
+     81|     expect(acc.ops.reduce((s, k) => s + k, 0)).toBe(2);
+     82|     expect(acc.problems).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |kernel| test/insert/step3-5/takenBack.test.ts > LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log > drawn batches with refused chains: given up, bit for bit; committed, never refused for a coarser level's index
+Error: Property failed after 36 tests
+{ seed: 20261225, path: "35", endOnFailure: true }
+Counterexample: [919013598]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/takenBack.test.ts:119:8
+    117|   it('drawn batches with refused chains: given up, bit for bit; commit…
+    118|     const seen = { batches: 0, refused: 0, afterARefusal: 0 };
+    119|     fc.assert(fc.property(fc.integer({ min: 1, max: 0x7fffffff }), (se…
+       |        ^
+    120|       const build = (keep: boolean): void => {
+    121|         const rnd = generator(seed);
+
+Caused by: AssertionError: expected 'E_INVARIANT an L3 batch wrote the L2 …' not to contain 'outside its promotions and demotions'
+
+Expected: "outside its promotions and demotions"
+Received: "E_INVARIANT an L3 batch wrote the L2 index (insert of face 1 (L2)) outside its promotions and demotions"
+
+ ❯ build test/insert/step3-5/takenBack.test.ts:150:29
+ ❯ test/insert/step3-5/takenBack.test.ts:157:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/insert/step3-5/takenBack.test.ts:119:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

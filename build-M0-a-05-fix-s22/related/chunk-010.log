@@ -1,0 +1,96 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |bench| test/site/spike.test.ts (10 tests) 171611ms
+   ✓ a route through a crossing site lays the span and the Bridge becomes built; a site no route uses stays a site (C-0076; §4.2 S1 (5)) (2)
+     ✓ 60 m relief, river from the north, seed 3: one bridge built with its span through its two deck_end vertices, every other site clear 21871ms
+   ✓ the river fixture's trace crosses the river only at water gates; every gate_end vertex lies on a shore and resolves; the strips end at the banks (C-0087) (3)
+     ✓ relief-60, seed 2: two water gates, the wall over the water only on their edges, each end on the river's shore, N unchanged 58321ms
+     ✓ the receipt is not blind: a commit naming no water gate leaves the wall over water ungated; a gate whose banks name another gate does not resolve 1022ms
+   ✓ the water-gate receipt's own readings: the strip count counts, and the 2 cm tolerance holds on both sides (C-0087; C-0271 (6)) (2)
+     ✓ the strip receipt is not blind: with the town's land face read as the water, it counts every strip vertex inside that face past the tolerance, as the arena reads them 462ms
+   ✓ every enceinte's wall over water is read against its own water gates (N-54 (4); C-0087) (2)
+     ✓ relief-60 CITY seed 9: stage 2's water gates are read as stage 2's — each wall edge over the river that is its gate's chord between the gate's two bank pins reads gated; read with stage 1's records only, every one reads ungated 63324ms
+     ✓ a stage-2 bare chord still reads ungated: a chord whose gate S5 does not hold, a gate of another enceinte, a chord not between its gate's two bank pins 10473ms
+   ✓ containment never counts an S1 land face as held (§4.5; C-0265) (1)
+     ✓ a refusal planted at S5's end (relief-60, seed 1, test size; S6 not reached): over the arena S4 left, a perimeter at the frame meets land:<n> faces, each counted against the bar 15960ms
+stderr | test/site/summary.test.ts > the summary is anchored to what it was derived on (hardening round S3, Q36) > the derivation's sources: recorded and reported, never failed on (C-0453: a strict digest is red at every stage landing)
+summaries/M0-e-06.json: the derivation's sources moved since the run (350 → 360 files); the canary judges the summary, the session's Q36 procedure decides a re-run
+
+ ❯ |bench| test/site/summary.test.ts (13 tests | 1 failed) 99749ms
+   ✓ the committed summary is the full CITY run (note 1) (4)
+     ✓ CITY, seeds 1 … DEFAULT_SEEDS, both fixtures × both configurations: every group holds every seed 3ms
+     ✓ each stage accounts for every derivation, and each work counter's quantiles span the derivations that reached its stage 2ms
+     ✓ it is this code's fold (the Q36-class re-run on the round's receipts): the bed observed on fitting rivers, the shared wet sides counted, the corpus downgrades by cause 2ms
+     ✓ its verdicts are its groups' folded (fail if any group fails, else pass if any observed), and pass only when every bar passed 1ms
+   ✓ the refusal census names its seeds (hardening round S3, Q122) and each text with its seeds (S4, note 25) (1)
+     ✓ every refusal class of every group: stage × code → the sorted seeds, their count the stage's refused count, the message once, every distinct text with its seeds 3ms
+   ✓ the per-stage work blocks (hardening round S3, Q118) (3)
+     ✓ STAGE_WORK is M0-f-03b's STAGE_CHARGES for every stage the spike runs 0ms
+     ✓ every stage that ran in a group has a block of n > 0 for every counter it charges, in the reader's form with the table's unit 10ms
+     ✓ read in M0-f-03b's reader form, one stage per group, the blocks leave no e-06 row unbounded (the reader's one-loop change, REPORTED) 40ms
+   ❯ the summary is anchored to what it was derived on (hardening round S3, Q36) (5)
+     ✓ the anchor names the tree, the harness's and the derivation's sources, and the canary 1ms
+     ✓ the harness (bench/src/site) is byte for byte the code the summary was derived and folded with: a changed harness re-runs the summary 2ms
+     ✓ hardening round S4 (Q137): a citation renumber in a copy of the harness keeps its digest; an edit of its code moves it 13ms
+     × the canary CITY record re-derived on this tree is the run's: a stage change that moves it makes the summary stale (re-run, Q36) 99651ms
+     ✓ the derivation's sources: recorded and reported, never failed on (C-0453: a strict digest is red at every stage landing) 19ms
+ ✓ |bench| test/site/timing.test.ts (2 tests) 34574ms
+   ✓ timeSpike: one stamped batch, its figure the gate's p50, R12-4's rows and the hydrology row beside it (2)
+     ✓ relief-60 at the test size, seed 1, built readings: a stamped result, re-queued (never judged), every stage timed 18595ms
+     ✓ the coarse configuration times its own grid: the hydrology row at the coarser cell 15976ms
+ ✓ |bench| test/skeleton/corpus.test.ts (4 tests) 353ms
+ ✓ |bench| test/skeleton/medial.test.ts (2 tests) 1601ms
+   ✓ the sampled medial axis over the committed corpus (C-0176): never split by the pruning, one cycle per hole (2)
+     ✓ every one of the 2 000 footprints: resolved, connected, exactly h independent cycles for its h holes, every node inside 1593ms
+skeleton (roof): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton (spine): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton: inputs opened 2 (outside plat/: 0); summary ../../../../../../tmp/plat-m0a12-n0Emhd/summary-a.json; full report /tmp/plat-m0a12-n0Emhd/out-a/skeleton-corpus.json
+skeleton (roof): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton (spine): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton: inputs opened 2 (outside plat/: 0); summary ../../../../../../tmp/plat-m0a12-n0Emhd/s1.json; full report /tmp/plat-m0a12-n0Emhd/o1/skeleton-corpus.json
+skeleton (roof): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton (spine): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton: inputs opened 2 (outside plat/: 0); summary ../../../../../../tmp/plat-m0a12-n0Emhd/s2.json; full report /tmp/plat-m0a12-n0Emhd/o2/skeleton-corpus.json
+skeleton (roof): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton: inputs opened 2 (outside plat/: 0); summary ../../../../../../tmp/plat-m0a12-n0Emhd/summary-b.json; full report /tmp/plat-m0a12-n0Emhd/out-b/skeleton-corpus.json
+skeleton (roof): 4 faces — 3 validated, 1 downgrades (25.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — FAIL
+skeleton (spine): 4 faces — 4 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton: inputs opened 2 (outside plat/: 0); summary ../../../../../../tmp/plat-m0a12-n0Emhd/summary-c.json; full report /tmp/plat-m0a12-n0Emhd/out-c/skeleton-corpus.json
+skeleton: unknown argument "--fast"; usage: corepack pnpm bench -- skeleton [--use roof|spine|both] [--timing [--rounds N] [--idle-ms N] [--every-ms N]] | --generate
+skeleton: --use takes roof, spine or both; usage: corepack pnpm bench -- skeleton [--use roof|spine|both] [--timing [--rounds N] [--idle-ms N] [--every-ms N]] | --generate
+skeleton: bad argument; usage: corepack pnpm bench -- skeleton [--use roof|spine|both] [--timing [--rounds N] [--idle-ms N] [--every-ms N]] | --generate
+skeleton: bad argument; usage: corepack pnpm bench -- skeleton [--use roof|spine|both] [--timing [--rounds N] [--idle-ms N] [--every-ms N]] | --generate
+skeleton: --generate takes no other argument; usage: corepack pnpm bench -- skeleton [--use roof|spine|both] [--timing [--rounds N] [--idle-ms N] [--every-ms N]] | --generate
+skeleton: wrote 2000 footprints (seed 20261004) to ../../../../../../tmp/plat-m0a12-n0Emhd/gen/footprints.json; sha256 ba127abb3a1452970703644acf63251e5c1331afe88de7b6b959a576b901161d
+ ✓ |bench| test/skeleton/runner.test.ts (13 tests) 2631ms
+   ✓ the corpus runner opens no path outside plat/ (the file-open log, C-0067) (4)
+     ✓ bench -- skeleton reads only the fixture folder inside plat/, logs every file it reads, and writes only its outputs 550ms
+   ✓ the counts are reproducible run to run (seeded corpus, pure runner) (1)
+     ✓ two runs over the committed corpus give identical reports, and two dispatcher runs identical summaries 1440ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/site/summary.test.ts > the summary is anchored to what it was derived on (hardening round S3, Q36) > the canary CITY record re-derived on this tree is the run's: a stage change that moves it makes the summary stale (re-run, Q36)
+AssertionError: relief-60 coarse seed 46 moved: re-run the summary (Q36): expected '50a5ae297bb98afdfa25dae0e100cc4d23bb5…' to be 'eb2046ddce3ce2c1d605e075f6b0228c8d28d…' // Object.is equality
+
+Expected: "eb2046ddce3ce2c1d605e075f6b0228c8d28d3a4d3d5fd743ac9bd6db6b0e2b0"
+Received: "50a5ae297bb98afdfa25dae0e100cc4d23bb54dd39beb3bb0d5d5486be0fecd4"
+
+ ❯ test/site/summary.test.ts:258:119
+    256|     const r = runSpikeTask({ fixture: c.fixture, config: c.config as '…
+    257|     expect(Object.values(r.record.stages).every((o) => o === 'ok'), JS…
+    258|     expect(recordDigest(r.record), `${c.fixture} ${c.config} seed ${St…
+       |                                                                                                                       ^
+    259|   });
+    260|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 43 passed (44)
+   Start at  23:28:54
+   Duration  320.75s (tests 97%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-010.json

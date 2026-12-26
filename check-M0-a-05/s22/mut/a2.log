@@ -1,0 +1,353 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s22/m2/plat
+
+ ❯ |kernel| test/insert/step3-5/rewalk.test.ts (12 tests | 1 failed) 154ms
+   ✓ the records' life under insertion (6)
+     ✓ the first ring into an empty arena makes the first L0 face (kind 0, no owner, stage 0, no parent) 35ms
+     ✓ a split face's two parts both inherit its kind, owner and stage rank (§2.2 rule 4) 24ms
+     ✓ a floating ring is a new face and a hole of the face round it; a chain joining the hole to the outer ring removes the hole 11ms
+     ✓ an antenna changes the ring of the face it enters (one record, its ring longer) 3ms
+     ✓ the first L1 edge in an L0 face materialises its L1 records; an L2 edge in a region with no L1 record materialises the L1 own child it needs as a parent 9ms
+     ✓ §13.1: Euler characteristic after every insertion; output simple; nesting by index (a street grid, level by level) 42ms
+   ✓ kept finer records are re-parented into the part that holds them (rewalk(touched) directly) (3)
+     ✓ the L2 ring K stays nested in the western part; the journal lists exactly the L2 records whose parent changed (§3.6 step 5: "the commit record lists them") 6ms
+     ✓ K in the eastern part instead (so in one of the two arenas the split record keeps the part that does not hold K): K follows the part that holds it, and the journal lists it at L2 3ms
+     ✓ the re-walk's undo log gives every re-parented record its parent back (a refused chain's rollback runs it, C-0177 (8)) 2ms
+   ✓ the re-walk's refusal (1)
+     ✓ a chain of a batch above L0 leaving every L0 face: E_LEVEL, nothing written 4ms
+   ✓ a face record made by the raw primitive is walked by the oracles alike (support check) 2ms
+   ❯ LINE 7 (round S16): the level-n records round the new edges are asked REACH past them (MK) (1)
+     × an L1 triangle of new edges alone inside the frame walk's 6 cm dip: three L1 records — the square (the triangle its hole), the corner, the triangle 10ms
+ ❯ |kernel| test/insert/step3-5/clearGround.test.ts (23 tests | 16 failed) 21634ms
+   ❯ the counts (round S22; C-0047: never a clock) (5)
+     ✓ as the module stands: 135 readings, 12 of them for face records 37ms
+     ✓ LINE 1: a chain of 100 edges in one face asks the index for face records 7 times in the re-walk, not 100 22ms
+     × LINE 1: a record whose hole ring lies outside the box it is entered with is taken where a reading an edge finds it 105ms
+     ✓ LINE 2: the same chain of 101 points over clear ground asks 135 readings, not 1 705, and charges the same work 56ms
+     ✓ LINE 2: every work limit inside three clear segments and at the chain's end is refused as the old way refuses it, or passes as it does 241ms
+   ❯ LINES 1 and 2 (round S22): fewer readings, the same insertion (18)
+     × B-FUZZ's random family: the two ways leave the same, under a work limit too 494ms
+     × gen.ts's constructive sequences: the two ways leave the same, under a work limit too 50ms
+     × chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the shortcut is taken 396ms
+     ✓ register/fix1-case1.json, 1 case: the two ways leave the same 95ms
+     ✓ register/fix1-case2.json, 1 case: the two ways leave the same 51ms
+     × register/n43a-buffer.json, 1 case: the two ways leave the same 547ms
+     × register/n43b-s25.json, 1 case: the two ways leave the same 113ms
+     × register/n43b-s60.json, 1 case: the two ways leave the same 222ms
+     × register/pass2.json, 4 cases: the two ways leave the same 2874ms
+     × register/s12-forms.json, 6 cases: the two ways leave the same 120ms
+     × register/s14-rescues.json, 10 cases: the two ways leave the same 630ms
+     × register/s15-routerset.json, 14 cases: the two ways leave the same 1852ms
+     × register/s18-gates.json, 14 cases: the two ways leave the same 1911ms
+     ✓ register/s5-register.json, 5 cases: the two ways leave the same 7471ms
+     × register/s5-rescues.json, 9 cases: the two ways leave the same 388ms
+     × register/s6-lifecycle.json, 14 cases: the two ways leave the same 1311ms
+     × register/s6-register.json, 4 cases: the two ways leave the same 762ms
+     × register/s9-register.json, 5 cases: the two ways leave the same 1885ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > the counts (round S22; C-0047: never a clock) > LINE 1: a record whose hole ring lies outside the box it is entered with is taken where a reading an edge finds it
+AssertionError: chain 1, the kernel against the old way: line 1: {"ok":false,"code":"E_INVARIANT","detail":"insert: the L1 record 1 lies under the L0 face 0 that a region of the L1 batch would be materialised from (§2.2 rule  | now: {"ok":true,"value":{"placed":[7,8,10]},"warnings":[{"code":"W_ACUTE_CORNER","count":1,"at":{"x":0,"y":3900}}]}
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:193:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > B-FUZZ's random family: the two ways leave the same, under a work limit too
+Error: Property failed after 19 tests
+{ seed: 20261226, path: "18", endOnFailure: true }
+Counterexample: [[{"level":0,"cls":"mandatory","points":[[1563,291],[1611,639],[1590,642],[1542,294]],"closed":true},{"level":0,"cls":"mandatory","points":[[629.5,1027],[680.5,1860],[2571,1208.499999],[171,1494.25],[2951,2488],[3617.5,1910],[1163.5,1479],[1722,1697.499999],[215.5,3523],[1637.5,3258.499999]],"closed":false},{"level":0,"cls":"optional","points":[[2881,1831],[3052,1923.5],[422,996],[3114.5,1493],[1733,769],[699,2051.25],[812,1643.25],[502,1550],[1867.5,2057],[2517,1076]],"closed":false}],{"level":1,"cls":"mandatory","points":[[2261.499999,490.25],[3582,3403.5],[713,2957],[2163,3473.5],[2119,1865.5],[285.5,2877.25],[700,3046],[2064,896]],"closed":true},1.1190078515648888e-55]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/clearGround.test.ts:229:8
+    227|
+    228|   it('B-FUZZ\'s random family: the two ways leave the same, under a wo…
+    229|     fc.assert(fc.property(fc.array(chainCase(coarseLevel, 0), { maxLen…
+       |        ^
+    230|       agree('framed', [...[...base].sort((a, b) => a.level - b.level),…
+    231|     }), { ...FUZZ_PARAMS, numRuns: Math.ceil(RUNS / 5) });
+
+Caused by: AssertionError: chain 2, the kernel against the old way: line 2: work 362 [["insert.points",10],["insert.attractQueries",258],["insert.crossings",21],["insert.placementCandidates",21],["tx.facesWalked",52]] | now: work 349 [["insert.points",10],["insert.attractQueries",258],["insert.crossings",21],["insert.placementCandidates",21],["tx.facesWalked",39]]
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:230:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > gen.ts's constructive sequences: the two ways leave the same, under a work limit too
+Error: Property failed after 1 tests
+{ seed: 20261226, path: "0", endOnFailure: true }
+Counterexample: [855160376,5.4e-323]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/clearGround.test.ts:236:8
+    234|
+    235|   it('gen.ts\'s constructive sequences: the two ways leave the same, u…
+    236|     fc.assert(fc.property(fc.integer({ min: 1, max: 0x7fffffff }), sha…
+       |        ^
+    237|       const rnd = generator(seed);
+    238|       const n = intIn(rnd, 1, 6);
+
+Caused by: AssertionError: chain 3, the kernel against the old way: line 1: {"ok":false,"code":"E_INVARIANT","detail":"insert: the L3 record 0 lies under the L2 face 1 that a region of the L3 batch would be materialised from (§2.2 rule  | now: {"ok":true,"value":{"placed":[11,12,13,15,16]},"warnings":[]}
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:240:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the shortcut is taken
+Error: Property failed after 15 tests
+{ seed: 20261226, path: "14", endOnFailure: true }
+Counterexample: [210859208,1.4271151566447869e-273,0.9989999999999997]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/clearGround.test.ts:249:8
+    247|
+    248|   it('chains over mostly empty ground, every level: the two ways leave…
+    249|     fc.assert(fc.property(fc.integer({ min: 1, max: 0x7fffffff }), sha…
+       |        ^
+    250|       const rnd = generator(seed);
+    251|       const n = intIn(rnd, 1, 4);
+
+Caused by: AssertionError: chain 1, the kernel against the old way: line 1: {"ok":false,"code":"E_INVARIANT","detail":"insert: the L1 record 2 lies under the L0 face 0 that a region of the L1 batch would be materialised from (§2.2 rule  | now: {"ok":true,"value":{"placed":[13,14,15,16,17,18,19,20,21,8,23,24,25,25]},"warnings":[{"code":"W_ATTRACTED","count":4,"at":{"x":2485,"y":343}},{"code":"W_STRETCH
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:253:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/n43a-buffer.json, 1 case: the two ways leave the same
+AssertionError: chain 118, the kernel against the old way: line 2: work 47 [["insert.points",2],["insert.attractQueries",27],["insert.placementCandidates",2],["insert.crossings",1],["tx.facesWalked",15]] | now: work 41 [["insert.points",2],["insert.attractQueries",27],["insert.placementCandidates",2],["insert.crossings",1],["tx.facesWalked",9]]
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:292:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/n43b-s25.json, 1 case: the two ways leave the same
+AssertionError: chain 26, the kernel against the old way: line 2: work 2185 [["insert.points",2],["insert.attractQueries",423],["insert.crossings",41],["insert.placementCandidates",1700],["tx.facesWalked",19]] | now: work 2179 [["insert.points",2],["insert.attractQueries",423],["insert.crossings",41],["insert.placementCandidates",1700],["tx.facesWalked",13]]
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:292:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/n43b-s60.json, 1 case: the two ways leave the same
+AssertionError: chain 16, the kernel against the old way: line 2: work 52 [["insert.points",2],["insert.attractQueries",30],["insert.crossings",3],["insert.placementCandidates",3],["tx.facesWalked",14]] | now: work 49 [["insert.points",2],["insert.attractQueries",30],["insert.crossings",3],["insert.placementCandidates",3],["tx.facesWalked",11]]
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:292:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/pass2.json, 4 cases: the two ways leave the same
+AssertionError: chain 2, the kernel against the old way: line 1: {"ok":false,"code":"E_INVARIANT","detail":"insert: the L2 record 38 lies under the L1 face 0 that a region of the L2 batch would be materialised from (§2.2 rule | now: {"ok":true,"value":{"placed":[333,334,335]},"warnings":[{"code":"W_ATTRACTED","count":12,"at":{"x":1622,"y":567}},{"code":"W_STRETCH_SHARED","count":3,"at":{"x"
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:292:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s12-forms.json, 6 cases: the two ways leave the same
+AssertionError: chain 0, the kernel against the old way: line 1: {"ok":false,"code":"E_INVARIANT","detail":"insert: the L4 record 1 lies under the L3 face 6 that a region of the L4 batch would be materialised from (§2.2 rule  | now: {"ok":true,"value":{"placed":[20,29,31,27]},"warnings":[{"code":"W_ATTRACTED","count":2,"at":{"x":2679,"y":2638}},{"code":"W_STRETCH_SHARED","count":2,"at":{"x"
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:292:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s14-rescues.json, 10 cases: the two ways leave the same
+AssertionError: chain 6, the kernel against the old way: line 1: {"ok":false,"code":"E_INVARIANT","detail":"insert: no route from (1425, 2942) to (2328, 1020) keeps clearance (§3.10) within the fidelity bound (N-43); class D  | now: {"ok":true,"value":{"placed":[26,27,30,33,35,39]},"warnings":[{"code":"W_ATTRACTED","count":4,"at":{"x":2192,"y":1479}},{"code":"W_ACUTE_CORNER","count":1,"at":
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:292:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s15-routerset.json, 14 cases: the two ways leave the same
+AssertionError: chain 46, the kernel against the old way: line 2: work 42 [["insert.points",2],["insert.attractQueries",22],["insert.crossings",2],["insert.placementCandidates",2],["tx.facesWalked",14]] | now: work 38 [["insert.points",2],["insert.attractQueries",22],["insert.crossings",2],["insert.placementCandidates",2],["tx.facesWalked",10]]
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:292:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s18-gates.json, 14 cases: the two ways leave the same
+AssertionError: chain 9, the kernel against the old way: line 2: work 17127 [["insert.points",2],["insert.attractQueries",9002],["insert.placementCandidates",7931],["insert.crossings",180],["tx.facesWalked",12]] | now: work 17124 [["insert.points",2],["insert.attractQueries",9002],["insert.placementCandidates",7931],["insert.crossings",180],["tx.facesWalked",9]]
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:292:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s5-rescues.json, 9 cases: the two ways leave the same
+AssertionError: chain 1, the kernel against the old way: line 1: {"ok":true,"value":{"placed":[11,12]},"warnings":[{"code":"W_PLACED","count":3,"at":{"x":1865,"y":1599}}]} | now: {"ok":true,"value":{"placed":[11,12]},"warnings":[{"code":"W_ATTRACTED","count":1,"at":{"x":1533,"y":2252}}]}
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:292:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s6-lifecycle.json, 14 cases: the two ways leave the same
+AssertionError: chain 2, the kernel against the old way: line 2: work 69 [["insert.points",5],["insert.attractQueries",48],["insert.crossings",2],["insert.placementCandidates",2],["tx.facesWalked",12]] | now: work 70 [["insert.points",5],["insert.attractQueries",48],["insert.crossings",2],["insert.placementCandidates",2],["tx.facesWalked",13]]
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:292:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s6-register.json, 4 cases: the two ways leave the same
+AssertionError: chain 4, the kernel against the old way: line 2: work 15452 [["insert.points",2],["insert.attractQueries",9870],["insert.placementCandidates",5373],["tx.facesWalked",207]] | now: work 15453 [["insert.points",2],["insert.attractQueries",9870],["insert.placementCandidates",5373],["tx.facesWalked",208]]
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:292:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s9-register.json, 5 cases: the two ways leave the same
+AssertionError: chain 3, the kernel against the old way: line 1: {"ok":false,"code":"E_INVARIANT","detail":"insert: no route from (3309, 2149) to (3244, 2259) keeps clearance (§3.10) within the fidelity bound (N-43); class V  | now: {"ok":true,"value":{"placed":[35,36,37]},"warnings":[{"code":"W_ATTRACTED","count":7,"at":{"x":3311,"y":2386}},{"code":"W_PLACED","count":4,"at":{"x":3308,"y":2
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:292:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/17]⎯
+
+ FAIL  |kernel| test/insert/step3-5/rewalk.test.ts > LINE 7 (round S16): the level-n records round the new edges are asked REACH past them (MK) > an L1 triangle of new edges alone inside the frame walk's 6 cm dip: three L1 records — the square (the triangle its hole), the corner, the triangle
+AssertionError: expected [ +0, 1, 2, 3 ] to have a length of 3 but got 4
+
+- Expected
++ Received
+
+- 3
++ 4
+
+ ❯ test/insert/step3-5/rewalk.test.ts:282:19
+    280|     expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    281|     const after = facesAt(p, 1 as Level);
+    282|     expect(after).toHaveLength(3);
+       |                   ^
+    283|     expect(chainJournal(t).materialised).toEqual([]);
+    284|     expect(chainJournal(t).faces[1].created).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/17]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  17 failed | 18 passed (35)
+   Start at  03:42:46
+   Duration  23.82s (tests 93%, transform 6%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/mut/a2.json

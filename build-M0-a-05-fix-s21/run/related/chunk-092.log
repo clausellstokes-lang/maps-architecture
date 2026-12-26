@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |testkit| test/oracles/budget.test.ts (10 tests) 3868ms
+   ✓ polygon-clipping runs under a step budget (KI-6) (7)
+     ✓ the register’s oracleHang case H-offsetFace-6101: its buffer call answers under another turn and agrees with Clipper2 1084ms
+     ✓ the register’s oracleHang case end to end: the harness’s oracleOffset on its face terminates and both oracles agree 1376ms
+     ✓ agreement-buffer’s case at PLAT_FUZZ_SEED=1595 (1 000 runs): answered under the 270° turn and agrees with Clipper2 1333ms
+ ✓ |testkit| test/oracles/crosscheck.test.ts (5 tests) 83ms
+ ✓ |testkit| test/oracles/load.test.ts (4 tests) 33ms
+ ✓ |testkit| test/oracles/region-check.test.ts (9 tests) 334ms
+ ✓ |testkit| test/oracles/regression.test.ts (11 tests) 120ms
+stdout | test/oracles/report.test.ts > the comparison harness reports both shares and the draw count > end to end on random booleans and buffers: every case judged against each oracle, recorded once under its operation
+oracles/report: {"unattractedDrawMin":100000,"ops":{"buffer":{"draws":500,"unattracted":308,"attracted":192,"unattractedPass":308,"attractedPass":47,"unattractedShare":0.616,"attractedShare":0.384,"failures":{"invalid":145},"refusals":{},"unjudged":0},"difference":{"draws":505,"unattracted":338,"attracted":167,"unattractedPass":336,"attractedPass":54,"unattractedShare":0.6693069306930693,"attractedShare":0.3306930693069307,"failures":{"invalid":113,"faces":2},"refusals":{},"unjudged":0},"intersection":{"draws":491,"unattracted":326,"attracted":165,"unattractedPass":324,"attractedPass":72,"unattractedShare":0.6639511201629328,"attractedShare":0.3360488798370672,"failures":{"invalid":93,"faces":2},"refusals":{},"unjudged":0},"union":{"draws":522,"unattracted":325,"attracted":197,"unattractedPass":324,"attractedPass":77,"unattractedShare":0.6226053639846744,"attractedShare":0.3773946360153257,"failures":{"invalid":120,"faces":1},"refusals":{},"unjudged":0},"xor":{"draws":482,"unattracted":317,"attracted":165,"unattractedPass":316,"attractedPass":38,"unattractedShare":0.6576763485477178,"attractedShare":0.34232365145228216,"failures":{"invalid":127,"faces":1},"refusals":{},"unjudged":0}}}
+
+ ✓ |testkit| test/oracles/report.test.ts (5 tests) 23064ms
+   ✓ the comparison harness reports both shares and the draw count (5)
+     ✓ end to end on random booleans and buffers: every case judged against each oracle, recorded once under its operation 22938ms
+
+ Test Files  6 passed (6)
+      Tests  44 passed (44)
+   Start at  16:44:49
+   Duration  33.20s (tests 85%, transform 8%, import 6%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-092.json

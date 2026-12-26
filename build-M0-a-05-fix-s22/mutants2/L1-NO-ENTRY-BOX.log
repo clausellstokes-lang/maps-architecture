@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/clearGround.test.ts (23 tests | 1 failed) 56886ms
+   ❯ the counts (round S22; C-0047: never a clock) (5)
+     × LINE 1: a record whose hole ring lies outside the box it is entered with is taken where a reading an edge finds it 27ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 34 passed (35)
+   Start at  00:54:15
+   Duration  58.62s (tests 98%, transform 2%, import 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > the counts (round S22; C-0047: never a clock) > LINE 1: a record whose hole ring lies outside the box it is entered with is taken where a reading an edge finds it
+AssertionError: chain 1, the kernel against the old way: line 4: journal {"vertices":[7,8,9,10,11],"pairs":[7,8,11,13],"split":[7,8,0,11],"steiner":2,"changed":[{"item":{"kind":2,"level":1,"slot":1},"homeBefore":-1,"successor | now: journal {"vertices":[7,8,9,10,11],"pairs":[7,8,11,13],"split":[7,8,0,11],"steiner":2,"changed":[{"item":{"kind":2,"level":1,"slot":1},"homeBefore":-1,"successor
+ ❯ test/insert/step3-5/clearGround.test.ts:95:43
+     93|   counts.before += asked.all;
+     94|   own.forEach((o, i) => {
+     95|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     96|   });
+     97|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:94:7
+ ❯ test/insert/step3-5/clearGround.test.ts:193:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

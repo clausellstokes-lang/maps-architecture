@@ -1,0 +1,73 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/backbone/classify.test.ts (6 tests) 12ms
+ ✓ |layout| test/backbone/commit.test.ts (23 tests) 2675ms
+   ✓ commitRoutes' validation and fallback (C-0236 (12)) (3)
+     ✓ counts only the shares between ways: a street laid along the plaza's side next to its attach point is no braid (smallSite 5; c-03 S3) 2160ms
+ ✓ |layout| test/backbone/frame.test.ts (7 tests) 7096ms
+   ✓ S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) (6)
+     ✓ 3535584350: gate:0/out's site given up with no other site in the band — re-solved round it, served dry to the frame 1196ms
+     ✓ 1192931101: no deck beyond the frame in the graph; the ladder never fires and every part is laid with no span 3115ms
+     ✓ 3207739920: gate:1/out's site given up, the band's other site unusable, no path — unserved by rule, and S4's report lists it 609ms
+     ✓ 3418200249: gate:0/out spans bridge:1 on the deck's wet edges only — 11 points, the span after the third 522ms
+     ✓ 22: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*) 606ms
+     ✓ 3418200249: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*) 532ms
+   ✓ the run's gate records where the first wall crosses the river (c-03 S6; Q275) (1)
+     ✓ 6: every gate the wall names has its record after S4, its two water gates as S3 wrote them 512ms
+ ✓ |layout| test/backbone/graph.test.ts (29 tests) 778ms
+   ✓ a fold whose join crosses the kept course (c-03 S5; Q187 (b)) (9)
+     ✓ any two simple lattice courses: the folded part is simple, keeps its pins and held points in order, and is the routed one where no fold is taken 338ms
+   ✓ a merge that makes a route cross itself (c-03 S5) (6)
+     ✓ any two simple lattice courses, their junctions merged at 20 m: each is simple and keeps its pins and held points where the merge puts them (c-03 S6; N-s5-2) 365ms
+ ✓ |layout| test/backbone/junctions.test.ts (5 tests) 11ms
+ ✓ |layout| test/backbone/route.test.ts (18 tests) 625ms
+ ✓ |layout| test/backbone/simple.test.ts (1 test) 18205ms
+   ✓ no committed S4 way meets itself except at its ends (c-03 S5) (1)
+     ✓ at any seed of the small sites and frames; and S4 refuses none of them for a way that branches 18203ms
+ ✓ |layout| test/backbone/smooth.test.ts (5 tests) 11ms
+ ✓ |layout| test/backbone/span.test.ts (4 tests) 5202ms
+   ✓ a route through a crossing site lays the span and the Bridge becomes built (C-0076) (4)
+     ✓ seed 1: the span through the two deck_end vertices, the Bridge built, the far site still a site 2194ms
+     ✓ seed 2: the span through the two deck_end vertices, the Bridge built, the far site still a site 1474ms
+     ✓ seed 3: the span through the two deck_end vertices, the Bridge built, the far site still a site 1461ms
+ ✓ |layout| test/backbone/spines.test.ts (12 tests) 15511ms
+   ✓ the attach end: a spur past the attach point is cut (Q52 A on the small flat frame) (4)
+     ✓ 4078456246: S4 commits, every way one simple path, the spur's node not on the committed course 850ms
+     ✓ 1104735897: S4 commits, every way one simple path, the spur's node not on the committed course 512ms
+     ✓ 2787492733: S4 commits, every way one simple path, the spur's node not on the committed course 468ms
+     ✓ 1625622056: S4 commits, every way one simple path, the spur's node not on the committed course 423ms
+   ✓ the gate end: a corridor node beyond the committed wall is dropped (Q52 A on EP-20's frame) (3)
+     ✓ 1334794515: S4 commits, every way one simple path, each inward part's points inside the wall 899ms
+     ✓ 3068986432: S4 commits, every way one simple path, each inward part's points inside the wall 731ms
+     ✓ 3296267945: S4 commits, every way one simple path, each inward part's points inside the wall 625ms
+   ✓ the gate end's hold never lays a way along the wall uncounted (c-03 S4; C-0236 (9)) (5)
+     ✓ small river 9: the join along the spike is refused, the part kept as given — no way on the wall, the part counted 3734ms
+     ✓ small river 1192931101: a join crossing the wall elsewhere is refused, the part kept as given and counted 2654ms
+     ✓ EP-20 3068986432: the outward way the insertion lays along the wall is read from the arena and counted 639ms
+     ✓ small river 238: a way laid along the wall against its direction is counted from the arena 3219ms
+     ✓ EP-20 121: a way laid along the wall against its direction is counted from the arena 751ms
+ ✓ |layout| test/backbone/stage.test.ts (12 tests) 7310ms
+   ✓ S4 as a Stage (§4.1, §14) (3)
+     ✓ commits one declared L1 batch of insertChain ops, independent: handed in reverse they make the same arena 3351ms
+   ✓ S4's gate list (§2.7; c-03 S6, Q275) (1)
+     ✓ hands on every gate of S3's commit: the main ones with their way and junction, then the others as S3 wrote them, in its order 1350ms
+   ✓ the base NetworkStrategy, its S4 part (§4.12) (1)
+     ✓ grows stage 1 as runS4 does; refuses a later stage (S5b, M0-c-04) and a run without the slice 1326ms
+   ✓ routesFromSlice's off-gate count (C-0236 (9)) (1)
+     ✓ counts each outward part that meets the wall off its gate, and each inward one 1265ms
+ ✓ |layout| test/backbone/water.test.ts (7 tests) 6505ms
+   ✓ a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2) (2)
+     ✓ seed 1: the through-road ends at its last dry lattice node, its frame end; no way meets the river 2086ms
+     ✓ seed 2: the through-road ends at its last dry lattice node, its frame end; no way meets the river 1413ms
+   ✓ F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3) (1)
+     ✓ seed 1: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path 1319ms
+   ✓ a gate route that revisits a node reaches the commit as a simple path (C-0250; integration g12 B-3, B-4) (2)
+     ✓ seed 1: a spur on the inward part is cut and S4 commits every way as one open path 1659ms
+
+ Test Files  12 passed (12)
+      Tests  129 passed (129)
+   Start at  19:30:51
+   Duration  76.57s (tests 85%, import 8%, transform 6%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s21/related/chunk-021.json

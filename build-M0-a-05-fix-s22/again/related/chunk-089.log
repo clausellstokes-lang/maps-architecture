@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |testkit| test/layout/districts/collinear-chain.test.ts (3 tests) 6603ms
+   ✓ S6 on a boundary with collinear vertices (N-56 (2)) (3)
+     ✓ seed 1165799859: the collinear kind is taken — S6 commits the clean outline’s perimeter 2845ms
+     ✓ a natural outline with a collinear vertex (seed 103): S6 commits the merged outline’s perimeter — the shift the round makes, by rule 1526ms
+     ✓ self-touching 2191303060 was the collinear defect (its outline carries two collinear vertices): now absorbed; coincident 2708765650 (the ring given twice) absorbed on the buffer rung since round S4 2229ms
+ ✓ |testkit| test/layout/districts/renumber.test.ts (2 tests) 2265ms
+   ✓ S6’s batch through the issue-order harness (M0-d-08) (2)
+     ✓ commits bit for bit alike: fresh, again, slots reversed, slots renumbered 1289ms
+     ✓ every grower’s turns reproduce under a slot renumbering: the same turn log, seeds, districts and seams 973ms
+stdout | test/layout/growth-s5cd/bar-1.test.ts > the S5 bar on the flat fixture, seeds 1 – 6 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"1-6","junctions":{"p5":75.63588239200763,"median":92.51744859103935,"share4":0.01937046004842615},"drift":{"windows":0,"p50":null,"over90":0},"seeds":[{"seed":1,"p5":70.86877099597154,"median":92.82461493034462,"share4":0,"grown":59},{"seed":2,"p5":80.86688332720209,"median":91.56587927845521,"share4":0,"grown":60},{"seed":3,"p5":79.07165915782,"median":91.25409865246661,"share4":0.015384615384615385,"grown":55},{"seed":4,"p5":64.28480071729325,"median":92.49081739775913,"share4":0.08108108108108109,"grown":59},{"seed":5,"p5":77.33354576069296,"median":93.0016694216088,"share4":0.013888888888888888,"grown":61},{"seed":6,"p5":77.73382892572208,"median":93.21526901597595,"share4":0,"grown":54}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-1.test.ts (7 tests) 58260ms
+   ✓ the S5 bar on the flat fixture, seeds 1 – 6 (7)
+     ✓ seed 1 11894ms
+     ✓ seed 2 10620ms
+     ✓ seed 3 9336ms
+     ✓ seed 4 9815ms
+     ✓ seed 5 8210ms
+     ✓ seed 6 8270ms
+stdout | test/layout/growth-s5cd/bar-2.test.ts > the S5 bar on the flat fixture, seeds 7 – 12 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"7-12","junctions":{"p5":75.37095081496875,"median":92.04136315855351,"share4":0.03132530120481928},"drift":{"windows":0,"p50":null,"over90":0},"seeds":[{"seed":7,"p5":74.67511161104238,"median":92.95204531888204,"share4":0.05970149253731343,"grown":51},{"seed":8,"p5":75.24221694205687,"median":92.27344760419153,"share4":0.014285714285714285,"grown":57},{"seed":9,"p5":77.4799057535864,"median":92.42595537602402,"share4":0.043478260869565216,"grown":57},{"seed":10,"p5":67.26874981902567,"median":90.6780005983062,"share4":0.04225352112676056,"grown":55},{"seed":11,"p5":80.68767193637294,"median":91.98410890231811,"share4":0,"grown":55},{"seed":12,"p5":71.53435533923846,"median":92.39382458788359,"share4":0.02857142857142857,"grown":53}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-2.test.ts (7 tests) 56469ms
+   ✓ the S5 bar on the flat fixture, seeds 7 – 12 (7)
+     ✓ seed 7 10107ms
+     ✓ seed 8 9731ms
+     ✓ seed 9 9510ms
+     ✓ seed 10 7636ms
+     ✓ seed 11 9516ms
+     ✓ seed 12 9877ms
+stdout | test/layout/growth-s5cd/bar-3.test.ts > the S5 bar on the flat fixture, seeds 13 – 18 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"13-18","junctions":{"p5":75.24173597463958,"median":92.41525474555135,"share4":0.029411764705882353},"drift":{"windows":0,"p50":null,"over90":0},"seeds":[{"seed":13,"p5":79.08009745994873,"median":91.97722274300153,"share4":0.014705882352941176,"grown":57},{"seed":14,"p5":76.32878274352427,"median":91.38140464268778,"share4":0.024691358024691357,"grown":67},{"seed":15,"p5":69.29113248554256,"median":92.63574663685512,"share4":0.027777777777777776,"grown":57},{"seed":16,"p5":66.61281003670406,"median":91.78858725973689,"share4":0.04225352112676056,"grown":57},{"seed":17,"p5":76.42094191035285,"median":92.7466488408198,"share4":0.025974025974025976,"grown":62},{"seed":18,"p5":77.20539236315022,"median":92.96245776897369,"share4":0.0410958904109589,"grown":53}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-3.test.ts (7 tests) 64279ms
+   ✓ the S5 bar on the flat fixture, seeds 13 – 18 (7)
+     ✓ seed 13 12154ms
+     ✓ seed 14 10965ms
+     ✓ seed 15 10400ms
+     ✓ seed 16 10524ms
+     ✓ seed 17 9805ms
+     ✓ seed 18 10349ms
+stdout | test/layout/growth-s5cd/bar-4.test.ts > the S5 bar on the flat fixture, seeds 19 – 24 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"19-24","junctions":{"p5":65.0570868477075,"median":92.13300747507358,"share4":0.05057471264367816},"drift":{"windows":0,"p50":null,"over90":0},"seeds":[{"seed":19,"p5":61.457637693693044,"median":92.13576620982823,"share4":0.05333333333333334,"grown":62},{"seed":20,"p5":79.07633074695322,"median":91.176679862752,"share4":0.04411764705882353,"grown":59},{"seed":21,"p5":52.598575258309474,"median":92.06536158557942,"share4":0.07792207792207792,"grown":59},{"seed":22,"p5":74.83167095084765,"median":92.70874873498362,"share4":0.05555555555555555,"grown":53},{"seed":23,"p5":75.77086695470815,"median":92.26472052539452,"share4":0.029411764705882353,"grown":53},{"seed":24,"p5":63.50294211378288,"median":92.21050695377647,"share4":0.04,"grown":60}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-4.test.ts (7 tests) 57693ms
+   ✓ the S5 bar on the flat fixture, seeds 19 – 24 (7)
+     ✓ seed 19 11418ms
+     ✓ seed 20 9283ms
+     ✓ seed 21 10017ms
+     ✓ seed 22 9219ms
+     ✓ seed 23 9002ms
+     ✓ seed 24 8639ms
+
+ Test Files  6 passed (6)
+      Tests  33 passed (33)
+   Start at  03:08:58
+   Duration  252.26s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-089.json

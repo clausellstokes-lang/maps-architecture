@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |testkit| test/ladders/chain-bugs.test.ts (1 test) 3806ms
+   ✓ a chain fixture’s run carries its chain’s bugs (hardening round S2, notes row 2) (1)
+     ✓ wall/redraw’s run leaves bugs 1 beside its rung leaf; stageLadderCoverage over that row alone reports bugs 1, not covered 3803ms
+ ✓ |testkit| test/ladders/chain.test.ts (6 tests) 81837ms
+   ✓ the replaced adapters reproduce the registered ones (no option) (2)
+     ✓ the small flat town (60 ha walled, seed 1) through S8: S3, S4, S5, S6 with the fields, S8 replaced — the same digests and report 56807ms
+     ✓ the small river town (seed 2) through S4: S3 and S4 replaced over S1’s river and crossing sites — the same digests and report 18650ms
+   ✓ the cut and the overrides (3)
+     ✓ cut after S3: every base stage stays in the order, S4 – S8 write nothing, their stage-end digests S3’s 1338ms
+     ✓ S8’s district filter keeps the named district alone 5035ms
+ ✓ |testkit| test/ladders/coverage.test.ts (17 tests) 149752ms
+   ✓ the combined report (C-0109) (5)
+     ✓ every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered 149403ms
+ ✓ |testkit| test/ladders/lifecycle.test.ts (2 tests) 75ms
+ ✓ |testkit| test/ladders/plain.test.ts (1 test) 126611ms
+   ✓ the plain flat fixture (runBase(FLAT_BLUEPRINT, 1)) (1)
+     ✓ reaches no stage rung outside F-CUT; F-CUT’s rungs counted (the baseline); bugs empty 126608ms
+ ✓ |testkit| test/ladders/rungs-growth.test.ts (12 tests) 60844ms
+   ✓ the plain chain (1)
+     ✓ plain/chain — the small flat town through S6 and the fields: no stage code at all 8115ms
+   ✓ F-WALL’s gate rungs and F-WORK on S3’s slice (3)
+     ✓ wall/redraw — two picks at one node: the later is re-drawn from its next candidate, and both stand 2790ms
+     ✓ wall/drop — the later pick ranks only the same node: three re-draws, then dropped and reported 2960ms
+     ✓ work/route-s3 — route.nodes’ limit 1: every gate route unserved, work_cut with the count 2002ms
+   ✓ F-NUM, F-WORK and F-BUDGET-STAGE on S5’s Stage objects (6)
+     ✓ growth/re-propose — proposal 2 refused E_BELOW_MIN_EDGE at attempt 0: re-proposed from the next attempt stream, and it stands 5681ms
+     ✓ growth/reject — proposal 2 refused at every attempt: re-proposed once, then rejected with a report line 6222ms
+     ✓ work/growth — growth.proposals floor 12: the queue closes at 12, work_cut with the count 5864ms
+     ✓ budget/top-up — stage 3 (unwalled) short by 30 %: one top-up, its shortfall reported 5587ms
+     ✓ budget/accept — stage 3 (unwalled) short by 75 %: one top-up, then the shortfall left accepted and reported (§5.2’s order; notes row 3) 5829ms
+     ✓ budget/accept, the walled form — stage 1 (walled) short by 50 %: its top-up is M1’s, the shortfall accepted and reported 2810ms
+   ✓ F-WORK on S6’s Stage object and the fields’ pass 1 (2)
+     ✓ work/grower — grower.turns floor 5: the grower stops at 5 turns, the leftover rule assigns the rest, work_cut 6605ms
+     ✓ work/fields — field.cells floor 1 000: the fields one step coarser, work_cut with the count 6371ms
+
+ Test Files  6 passed (6)
+      Tests  39 passed (39)
+   Start at  16:37:53
+   Duration  432.69s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-087.json

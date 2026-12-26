@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |kernel| test/tx/order.test.ts (14 tests) 906ms
+ ✓ |kernel| test/tx/profiles.test.ts (16 tests) 171ms
+ ✓ |kernel| test/tx/readable.test.ts (21 tests) 1244ms
+ ✓ |kernel| test/tx/record.test.ts (3 tests) 102ms
+stdout | test/tx/records.test.ts > S10 line 4 (Q78): between two ops of a batch each level's live records own disjoint rings
+S10 line 4: ops 940, refused 200, between two ops 19
+
+ ✓ |kernel| test/tx/records.test.ts (101 tests) 2496ms
+ ✓ |kernel| test/tx/refused.test.ts (10 tests) 108ms
+ ✓ |kernel-tiny| test/tx/order.test.ts (14 tests) 853ms
+ ✓ |kernel-tiny| test/tx/profiles.test.ts (16 tests) 172ms
+ ✓ |kernel-tiny| test/tx/readable.test.ts (21 tests) 1225ms
+ ✓ |kernel-tiny| test/tx/record.test.ts (3 tests) 116ms
+stdout | test/tx/records.test.ts > S10 line 4 (Q78): between two ops of a batch each level's live records own disjoint rings
+S10 line 4: ops 940, refused 200, between two ops 19
+
+ ✓ |kernel-tiny| test/tx/records.test.ts (101 tests) 2402ms
+ ✓ |kernel-tiny| test/tx/refused.test.ts (10 tests) 93ms
+
+ Test Files  12 passed (12)
+      Tests  330 passed (330)
+   Start at  15:53:41
+   Duration  17.74s (tests 61%, transform 23%, import 13%, setup 3%)
+
+    Isolate  12 workers spawned · ~114ms startup each (spawn + environment, per file)
+             at least ~1.26s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-039.json

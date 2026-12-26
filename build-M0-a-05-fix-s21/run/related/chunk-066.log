@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |layout| test/siting/rounded.test.ts (23 tests) 6261ms
+   ✓ landShare: the weight of the chosen land over the weight of the ground (4)
+     ✓ the same nodes in another order of indices give the same shares, bit for bit 598ms
+   ✓ the land is the nearest any level gives (4)
+     ✓ over 200 drawn connected choices, with water, held nodes and land asked beside what was chosen 1560ms
+     ✓ at the jump, where a part cut off joins again whole, the smaller miss is taken: less land or more 2271ms
+   ✓ the shapes, flat ground, a reach of 150 m (9)
+     ✓ the flat fixture's stage 1: the same land, and the points on the roads gone 1306ms
+ ✓ |layout| test/siting/selection.test.ts (9 tests) 16971ms
+   ✓ levelSet answers as on a fresh field, whatever it was asked before (7)
+     ✓ after S3 to S5 of the small fixture every stage holds the level set a fresh field gives 5008ms
+   ✓ no source of the package writes what a kept selection stands on (2)
+     ✓ no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 6128ms
+     ✓ it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value 5029ms
+ ✓ |layout| test/siting/threshold.test.ts (5 tests) 901ms
+   ✓ stageThreshold equals the reading by node numbers (5)
+     ✓ the flat fixture's own field, at its stages' lands and beyond them 636ms
+ ✓ |model| test/digest/canonical.test.ts (2 tests) 7ms
+ ✓ |model| test/digest/leaf.test.ts (18 tests) 34ms
+ ✓ |model| test/digest/model.test.ts (64 tests) 1195ms
+
+ Test Files  6 passed (6)
+      Tests  121 passed (121)
+   Start at  16:26:38
+   Duration  35.71s (tests 73%, transform 17%, import 9%, setup 1%)
+
+  Transform  |model| transforming modules took 2.28s · 50% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-066.json

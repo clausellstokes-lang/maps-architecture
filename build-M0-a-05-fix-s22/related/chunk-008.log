@@ -1,0 +1,81 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+stdout | test/plan-first/town-fusion-river.test.ts > fusion, with a river: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first fusion river: {"districts":227,"replayed":227,"faces":1978,"lines":2866,"farLines":398,"ends":5732,"junctionEnds":4973,"levelZeroEnds":21,"levelZeroWays":0,"seams":0,"twoSeamLines":0,"portals":0,"runs":2866,"runPortals":0,"bounding":0,"seamAt":0,"seamByFarSide":0,"junctionRows":4066,"cuts":1529,"refusedBoth":1,"takenOut":4,"lanes":1524,"slits":0,"lanePortals":0,"crossroads":0,"sequences":3632,"sequenceCuts":20814,"sequenceArms":5186}; stopped []
+
+ ✓ |bench| test/plan-first/town-fusion-river.test.ts (13 tests) 390542ms
+   ✓ fusion, with a river: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 37016ms
+     ✓ seed 2 41422ms
+     ✓ seed 3 38451ms
+     ✓ seed 4 34029ms
+     ✓ seed 5 28502ms
+     ✓ seed 6 34359ms
+     ✓ seed 7 32909ms
+     ✓ seed 8 33778ms
+     ✓ seed 9 22395ms
+     ✓ seed 10 32922ms
+     ✓ seed 11 31534ms
+     ✓ seed 12 23216ms
+stdout | test/plan-first/town-fusion.test.ts > fusion: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first fusion: {"districts":94,"replayed":94,"faces":1525,"lines":2491,"farLines":218,"ends":4982,"junctionEnds":4321,"levelZeroEnds":0,"levelZeroWays":0,"seams":0,"twoSeamLines":0,"portals":0,"runs":2491,"runPortals":0,"bounding":0,"seamAt":0,"seamByFarSide":0,"junctionRows":3657,"cuts":1340,"refusedBoth":2,"takenOut":1,"lanes":1337,"slits":0,"lanePortals":0,"crossroads":0,"sequences":1504,"sequenceCuts":8813,"sequenceArms":1594}; stopped []
+
+ ✓ |bench| test/plan-first/town-fusion.test.ts (13 tests) 168831ms
+   ✓ fusion: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 14369ms
+     ✓ seed 2 14946ms
+     ✓ seed 3 15870ms
+     ✓ seed 4 14220ms
+     ✓ seed 5 14647ms
+     ✓ seed 6 13849ms
+     ✓ seed 7 15373ms
+     ✓ seed 8 12108ms
+     ✓ seed 9 14311ms
+     ✓ seed 10 13195ms
+     ✓ seed 11 13120ms
+     ✓ seed 12 12810ms
+stdout | test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first integrated river: {"districts":96,"replayed":96,"faces":2414,"lines":2948,"farLines":272,"ends":5896,"junctionEnds":5310,"levelZeroEnds":45,"levelZeroWays":0,"seams":734,"twoSeamLines":108,"portals":1353,"runs":2948,"runPortals":1644,"bounding":1110,"seamAt":40006,"seamByFarSide":296,"junctionRows":4722,"cuts":1985,"refusedBoth":4,"takenOut":3,"lanes":1978,"slits":0,"lanePortals":313,"crossroads":0,"sequences":1536,"sequenceCuts":9156,"sequenceArms":1444}; stopped []
+
+ ✓ |bench| test/plan-first/town-integrated-river.test.ts (13 tests) 430356ms
+   ✓ integrated, with a river: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 41571ms
+     ✓ seed 2 49400ms
+     ✓ seed 3 46609ms
+     ✓ seed 4 33476ms
+     ✓ seed 5 31306ms
+     ✓ seed 6 37007ms
+     ✓ seed 7 35018ms
+     ✓ seed 8 33556ms
+     ✓ seed 9 23327ms
+     ✓ seed 10 33433ms
+     ✓ seed 11 35688ms
+     ✓ seed 12 29952ms
+stdout | test/plan-first/town-integrated.test.ts > integrated: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first integrated: {"districts":96,"replayed":96,"faces":2278,"lines":3146,"farLines":320,"ends":6292,"junctionEnds":5580,"levelZeroEnds":0,"levelZeroWays":0,"seams":1092,"twoSeamLines":214,"portals":2112,"runs":3146,"runPortals":2386,"bounding":1466,"seamAt":39625,"seamByFarSide":150,"junctionRows":4849,"cuts":1990,"refusedBoth":5,"takenOut":3,"lanes":1982,"slits":0,"lanePortals":370,"crossroads":0,"sequences":1536,"sequenceCuts":9086,"sequenceArms":1334}; stopped []
+
+ ✓ |bench| test/plan-first/town-integrated.test.ts (13 tests) 217803ms
+   ✓ integrated: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 20959ms
+     ✓ seed 2 19028ms
+     ✓ seed 3 16713ms
+     ✓ seed 4 17681ms
+     ✓ seed 5 18085ms
+     ✓ seed 6 17076ms
+     ✓ seed 7 21326ms
+     ✓ seed 8 17638ms
+     ✓ seed 9 18186ms
+     ✓ seed 10 19208ms
+     ✓ seed 11 15757ms
+     ✓ seed 12 16137ms
+ ✓ |bench| test/profile/analysers.test.ts (11 tests) 13ms
+profile: --seed is required; usage: corepack pnpm bench -- profile --seed N [--run fusion|integrated] [--stage S8] [--mode plain|cpu|count] [--cuts] [--window N] [--out DIR] [--tag T] [--interval µs] [--top N] [--frame-ha N --walled-ha N] [--no-cut-count] [--load-max L] [--load-wait S] [--fns a,b] [--joint A>B] [--exclude F]
+ ✓ |bench| test/profile/entry.test.ts (15 tests) 10ms
+
+ Test Files  6 passed (6)
+      Tests  78 passed (78)
+   Start at  23:28:15
+   Duration  1216.74s (tests 99%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-008.json

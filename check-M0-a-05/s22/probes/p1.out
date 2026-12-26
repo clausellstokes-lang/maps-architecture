@@ -1,0 +1,2 @@
+probe p1: 1500 cases, 9073 chains (7914 committed), 3000 limited runs (2999 hit the limit); index readings 9021061 before, 7891715 now
+probe p1: 1152 limited runs over twelve seeds, all equal

@@ -1,0 +1,26 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |bench| test/fusion/derive.test.ts (12 tests) 41480ms
+   ✓ both runs (9)
+     ✓ the restart guard counts a registered stage the order never ran 4929ms
+ ✓ |bench| test/fusion/drift.test.ts (27 tests) 131768ms
+   ✓ S8 ≡ S9 on the river fixture (N-59’s routed finding; C-0437 (3), (4)) (2)
+     ✓ base river seeds 2 and 4 (900 ha, 30 ha walled): no block beyond the bound — S9’s block read where L2 holds no record (the L1 face itself) and its faces’ pinched holes loop by loop 114359ms
+     ✓ flat fusion seed 5 (test size): a split child whose kerb falls in two parts holds a seed in each; the record’s counts are its blocks’ (C-0439 (3), C-0570) 16541ms
+ ✓ |bench| test/fusion-ng/phase-b.test.ts (6 tests) 6882ms
+   ✓ phase b: S8 on synthetic hood outlines (5)
+     ✓ each hood runs as one district through S1 + S8: its blocks, its lanes, the outline as the arena holds it with every lane junction on it 3539ms
+     ✓ a recalibrated cut table reaches S8 in the real hood stage (S8Input.tables.cut, C-0442 (6)): the shipped table given explicitly changes nothing, settings.flattenM 30 changes the hood's lanes and blocks 3294ms
+ ✓ |bench| test/fusion-ng/planted.test.ts (4 tests) 787ms
+   ✓ a hood S8 refuses (the M0-c-07 notes' row 3) (1)
+     ✓ the real hood run records S8's refusal; the run clause fails, the hood is left out of the statistics, the census classes it LAWFUL / MAKE-IT-SUCCEED with its seed 758ms
+ ✓ |bench| test/fusion-ng/tables.test.ts (8 tests) 73ms
+ ✓ |bench| test/fusion-ng/verdicts.test.ts (10 tests) 67ms
+
+ Test Files  6 passed (6)
+      Tests  67 passed (67)
+   Start at  02:01:16
+   Duration  191.81s (tests 95%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-005.json

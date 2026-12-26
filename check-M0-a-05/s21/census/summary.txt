@@ -1,0 +1,21 @@
+seed 5150117: exit codes {'base': '0', 'tree': '0', 'off': '0'}
+  constructive: base (10000, 0, 1, 1) tree (10000, 0, 1, 1) off (10000, 0, 1, 1)  classes equal base/tree: True
+  mandatory: base (10000, 1, 0, 1) tree (10000, 1, 0, 1) off (10000, 1, 0, 1)  classes equal base/tree: True
+  random: base (10000, 3, 0, 3) tree (10000, 3, 0, 3) off (10000, 3, 0, 3)  classes equal base/tree: True
+  insertions logged: base 90994, tree 90994, off 90994 (equal lengths: True); refused: base 19031, tree 19031, off 19031
+  base vs tree: outcomes (code, class, detail) that differ: 0 []; arena hashes that differ (the rows): 9964
+  base vs the tree with the write off: lines that differ at all (hash included): 0 []
+seed 88120431: exit codes {'base': '0', 'tree': '0', 'off': '0'}
+  constructive: base (10000, 1, 0, 1) tree (10000, 1, 0, 1) off (10000, 1, 0, 1)  classes equal base/tree: True
+  mandatory: base (10000, 0, 0, 0) tree (10000, 0, 0, 0) off (10000, 0, 0, 0)  classes equal base/tree: True
+  random: base (10000, 0, 0, 0) tree (10000, 0, 0, 0) off (10000, 0, 0, 0)  classes equal base/tree: True
+  insertions logged: base 90736, tree 90736, off 90736 (equal lengths: True); refused: base 19084, tree 19084, off 19084
+  base vs tree: outcomes (code, class, detail) that differ: 0 []; arena hashes that differ (the rows): 9872
+  base vs the tree with the write off: lines that differ at all (hash included): 0 []
+seed 20261225: exit codes {'base': '0', 'tree': '0', 'off': '0'}
+  constructive: base (10000, 0, 0, 0) tree (10000, 0, 0, 0) off (10000, 0, 0, 0)  classes equal base/tree: True
+  mandatory: base (10000, 0, 0, 0) tree (10000, 0, 0, 0) off (10000, 0, 0, 0)  classes equal base/tree: True
+  random: base (10000, 1, 0, 1) tree (10000, 1, 0, 1) off (10000, 1, 0, 1)  classes equal base/tree: True
+  insertions logged: base 91030, tree 91030, off 91030 (equal lengths: True); refused: base 19100, tree 19100, off 19100
+  base vs tree: outcomes (code, class, detail) that differ: 0 []; arena hashes that differ (the rows): 9817
+  base vs the tree with the write off: lines that differ at all (hash included): 0 []

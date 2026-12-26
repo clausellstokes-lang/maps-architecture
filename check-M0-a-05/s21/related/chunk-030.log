@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/planner/corner.test.ts (15 tests) 852ms
+   ✓ T37-1: the corner K (3)
+     ✓ sits at o + (λ − 2o) · b from A on the first leg — at least o from both ends — with b the corner draw 341ms
+ ✓ |layout| test/infill/planner/determinism.test.ts (12 tests) 245ms
+ ✓ |layout| test/infill/planner/ends.test.ts (22 tests) 285ms
+ ✓ |layout| test/infill/planner/faceset.test.ts (8 tests) 478ms
+ ✓ |layout| test/infill/planner/fillet.test.ts (9 tests) 599ms
+   ✓ T38-1: fillets on lane and street cuts only (2)
+     ✓ a way cut rounds some kept corners on the face set and keeps the rest sharp by the draw 306ms
+ ✓ |layout| test/infill/planner/frame.test.ts (7 tests) 28ms
+ ✓ |layout| test/infill/planner/holed.test.ts (8 tests) 244ms
+ ✓ |layout| test/infill/planner/sides.test.ts (15 tests) 102ms
+ ✓ |layout| test/infill/planner/start.test.ts (30 tests) 554ms
+ ✓ |layout| test/infill/planner/tau.test.ts (15 tests) 267ms
+ ✓ |layout| test/infill/plan/town.test.ts (8 tests) 1616ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1424ms
+ ✓ |layout| test/pipeline/base/door.test.ts (2 tests) 12212ms
+   ✓ the base's `onBatch` sees the runner's batch door as it sees the façade (Q39; M0-x-02 notes 31, 33) (2)
+     ✓ a batch through the door and one through the façade are listed once each, in order, with equal fields; a refused batch and one that wrote nothing read committed false by either way 8700ms
+     ✓ a declared batch (an ops list) reads the form declared through the door as through the façade 3509ms
+
+ Test Files  12 passed (12)
+      Tests  151 passed (151)
+   Start at  20:02:32
+   Duration  30.03s (tests 62%, import 18%, transform 17%, setup 2%)
+
+    Isolate  12 workers spawned · ~153ms startup each (spawn + environment, per file)
+             at least ~1.68s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s21/related/chunk-030.json

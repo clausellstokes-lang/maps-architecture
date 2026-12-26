@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s22/m2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1769424861 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1769424861 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/zzProbeS22f.test.ts (14 tests | 1 failed | 13 skipped) 50ms
+   ❯ LINE 5: the rule on the search's own call (`portSearch`) (6)
+     × zz probe f (e9): at one distance, the lower y stands at the higher x: the lower y is the seat 47ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/zzProbeS22f.test.ts > LINE 5: the rule on the search's own call (`portSearch`) > zz probe f (e9): at one distance, the lower y stands at the higher x: the lower y is the seat
+AssertionError: expected [ [ 1984, 2012 ], [ 3500, 2000 ] ] to deeply equal [ [ 2012, 1984 ], [ 3500, 2000 ] ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  [
+    [
+-     2012,
+      1984,
++     2012,
+    ],
+    [
+      3500,
+      2000,
+    ],
+
+ ❯ test/insert/step3-5/zzProbeS22f.test.ts:244:93
+    242|
+    243|   it('zz probe f (e9): at one distance, the lower y stands at the high…
+    244|     expect(ends(search(stubs(0, [2012, 1984], [1984, 2012]), 0, [2000,…
+       |                                                                                             ^
+    245|     expect(ends(search(stubs(0, [2012, 1984], [1984, 2012]), 0, FAR, […
+    246|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 skipped (14)
+   Start at  07:56:20
+   Duration  1.97s (transform 83%, import 11%, tests 3%, setup 2%)
+

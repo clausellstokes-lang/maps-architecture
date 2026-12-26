@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |tables| test/scaffold/smoke.test.ts (3 tests) 19ms
+ ✓ |tables| test/workLimits/law.test.ts (13 tests) 88ms
+ ✓ |tables| test/workLimits/report.test.ts (5 tests) 343ms
+   ✓ the F-WORK report (5)
+     ✓ property: totals add up, each rate is cuts × 1 000 ÷ batches, and input order never changes the report 334ms
+ ✓ |tables| test/workLimits/table.test.ts (40 tests) 287ms
+ ✓ |testkit| test/constructive/cases.test.ts (327 tests) 4828ms
+   ✓ every M0 case's generator, 1000 draws (139)
+     ✓ limit/cap-rebuild-threshold yields lattice input snap accepts, its witness holding 413ms
+ ✓ |testkit| test/constructive/coverage.test.ts (9 tests) 41ms
+
+ Test Files  6 passed (6)
+      Tests  397 passed (397)
+   Start at  02:59:51
+   Duration  15.48s (transform 43%, tests 38%, import 18%, setup 1%)
+
+  Transform  |tables| transforming modules took 2.27s · 52% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+  Transform  |testkit| transforming modules took 4.02s · 39% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-075.json

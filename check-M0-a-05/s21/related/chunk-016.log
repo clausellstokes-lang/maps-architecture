@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/invariants/expect.test.ts (10 tests) 150ms
+ ✓ |kernel| test/invariants/fixtures.test.ts (145 tests) 1393ms
+ ✓ |kernel| test/invariants/fuzz.test.ts (16 tests) 3072ms
+   ✓ B-FUZZ: the suite on every batch of the fuzz runs (12)
+     ✓ seed 6: no batch the oracles accept is refused by the suite; every arena passes the CI sweep 370ms
+     ✓ seed 10: no batch the oracles accept is refused by the suite; every arena passes the CI sweep 433ms
+   ✓ §13.2 cost model: a count that grows with the arena fails (2)
+     ✓ an L2 lane inside the corner block, then its removal: the same checked counts at k = 4, 8, 12, 16 (an interior block in each) 474ms
+   ✓ B-FUZZ: the suite on warp steps (M0-a-13's moves), the held set and the moved vertices as its context (1)
+     ✓ 48 warp cases over random arrangements: no valid step refused by the suite; every arena passes the CI sweep 509ms
+ ✓ |kernel| test/io/compact.test.ts (5 tests) 2506ms
+   ✓ compactSlots (§3.9, §3.3) (5)
+     ✓ is dense, keeps the arena as it is, and leaves the original untouched 612ms
+     ✓ keeps every stored start, renamed: each vertex's out, each face's outer half-edge and hole entries (C-0207 (10)) 679ms
+     ✓ numbers slots canonically: an arena and its reload compact to the same tables 347ms
+     ✓ the next random batch does the same on the compacted copy as on the original 593ms
+ ✓ |kernel| test/io/corrupt.test.ts (16 tests) 236ms
+ ✓ |kernel| test/io/digests.test.ts (2 tests) 970ms
+   ✓ the loaded arena's per-level route digests (§3.9, M0-d-04) (2)
+     ✓ equal the original's on every level, recomputed and maintained, over random arenas 922ms
+ ✓ |kernel| test/io/format.test.ts (4 tests) 67ms
+ ✓ |kernel| test/io/outer-ring.test.ts (3 tests) 85ms
+ ✓ |kernel| test/io/roundtrip.test.ts (13 tests) 7379ms
+   ✓ the arena block round trip (§13.1, §3.9) (10)
+     ✓ loads the chunks in any order: partitions are taken level by level, key by key (§3.9 *Load*) 1478ms
+     ✓ a loaded arena takes further batches as the original does: same arena after each, and round-trips again 959ms
+     ✓ random batch arenas (default mix): save → load → save byte-identical, equal, every hard invariant 2638ms
+     ✓ random batch arenas (along mix): save → load → save byte-identical, equal, every hard invariant 2011ms
+ ✓ |kernel| test/medial/axis.test.ts (27 tests) 76467ms
+   ✓ medialAxis — a holed face is a graph with h cycles (5)
+     ✓ h = 1 … 4 holes, rotated and placed anywhere, holes in either orientation: connected, exactly h independent cycles 3663ms
+     ✓ M0-a-11's §13.1 holed polygons at seeds 1, 2 and 3 (1 000 each; holes 50 cm and more from the other rings, corners ≥ 6°): resolved, connected, exactly h cycles 56830ms
+     ✓ every face whose rings keep 8 – 60 cm from each other (holes and a slot of one ring), rotated anywhere: resolved, connected, exactly h cycles 3617ms
+   ✓ medialAxis — narrow passages (the pieces near another ring refined, C-0176 (1)) (4)
+     ✓ below the bound the construction cannot resolve the passage (C-0176 (4)): a hole 2 – 4 cm from the outer ring (pieces stuck at the 8 cm floor), or 5 – 7 cm from it all round (the refinement's bound reached), is answered, unresolved, every node inside and no arc meeting a ring 719ms
+   ✓ medialAxis — §3.11 and the refusals (7)
+     ✓ never throws on random lattice ring sets (self-crossing, repeated, touching): every node inside by the even–odd rule, no arc meeting a ring 10571ms
+ ✓ |kernel| test/num/api-surface.test.ts (4 tests) 23ms
+ ✓ |kernel| test/num/equivalence.test.ts (25 tests) 2922ms
+   ✓ N-3: the crossing-number sites ≡ exact.ts's reading for each (open / closed / strict; even–odd / non-zero; lattice / doubled) (4)
+     ✓ on 3 000 small random ring sets against every lattice and doubled query of their box 1406ms
+     ✓ on the fuzz arenas: every level's face rings, alone and as one ring set, against vertices, doubled vertices and edge midpoints 597ms
+   ✓ N-4: every spelt constant holds its one home's value; every div is divScaled (3)
+     ✓ each site's constant equals its home's, or the site imports the name 365ms
+
+ Test Files  12 passed (12)
+      Tests  270 passed (270)
+   Start at  19:27:57
+   Duration  104.98s (tests 92%, import 4%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s21/related/chunk-016.json

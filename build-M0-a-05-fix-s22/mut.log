@@ -1,0 +1,5 @@
+L2-OWN	KILLED	1	clearGround.test.ts: d, every level: the two ways leave the same, under a work limit too; the shortcut is taken
+L2-FINER	ALIVE	0	
+L2-SHORT-LAST	ALIVE	0	
+L5-NO-FINER	KILLED	1	gateEnds.test.ts:  a vertex of level ≤ n before a nearer finer one on a route; a finer one alone is the seat
+L5-REOPENS	KILLED	1	gateEnds.test.ts: `) > a seat given up after a refused path opens no ring again: the search has nothing left

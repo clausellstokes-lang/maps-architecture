@@ -1,0 +1,357 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -937991422 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-937991422 draws the same cases (Q96, C-0057)
+stdout | test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > main ladder at seed 20261112: 10000 networks
+LADDER main 20261112 ladder: 10000 networks, 10000 committed; reads rung 1 / 2 / both refused 23007 / 0 / 0; operations 18704 / 0 / 0, doomed 0; engine runs 18704 of 18704 operations, at most 1; second rungs against the copy 0, problems 0; faces 23007: exact 22247, within 1 cm 48, within the bound 702, beyond 10; difference pieces 854, faces with one not thin 12; mixed faces 0; refused by cause {}; Q90's class 0; inexact first-rung faces {"within the bound; UNCLASSED":15,"within the bound; (i) (iii)":685,"within the bound; (iv)":2,"within the bound; (i) (iii) (iv)":43,"within the bound; (i) (iv)":2,"beyond the bound; (i) (iii)":6,"beyond the bound; UNCLASSED":2,"within the bound; (i)":3,"beyond the bound; (i)":2}; closings {"along":30,"folded":16,"pinned":2}
+
+stdout | test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > main unswitched at seed 20261112: 100 networks served the construction in one run, the ladder beside every read
+LADDER main 20261112 unswitched: 100 networks, 100 committed; reads rung 1 / 2 / both refused 0 / 193 / 0; operations 0 / 183 / 0, doomed 0; engine runs 183 of 183 operations, at most 1; second rungs against the copy 0, problems 0; faces 193: exact 189, within 1 cm 0, within the bound 4, beyond 0; difference pieces 5, faces with one not thin 0; mixed faces 0; refused by cause {}; Q90's class 0; inexact first-rung faces {}; closings {"along":2}
+WATCH main: reads 580 (bandUnion's 193); rungs 1 / 2 / refused on both 387 / 0 / 0; first rung refused {}; lays off X 139 (184 pieces, 4 not thin); L1 lays with a finer record within attractCm 0 of 193 (0 records); a lay: 82.98 work units, 1.19 insertions, 4.59 vertices against X's 5.09; ms a read: exact 0.51, lay 1.08, served 2.39
+WATCH thick face 1 (L1): 3701,3168 3984,3411 4000,3424 4000,3491
+WATCH thick face 1 (L2): 3701,3168 3984,3411 4000,3424 4000,3491
+WATCH thick face 2 (L1): 3912,2194 3982,2203 3961,3880
+WATCH thick face 2 (L2): 3912,2194 3982,2203 3961,3880
+
+stdout | test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > widened ladder at seed 20261112: 2000 networks
+LADDER widened 20261112 ladder: 2000 networks, 2000 committed; reads rung 1 / 2 / both refused 5674 / 1 / 0; operations 3999 / 1 / 0, doomed 0; engine runs 4001 of 4000 operations, at most 2; second rungs against the copy 1, problems 0; faces 5675: exact 5292, within 1 cm 29, within the bound 350, beyond 4; difference pieces 545, faces with one not thin 8; mixed faces 3; refused by cause {}; Q90's class 0; inexact first-rung faces {"within the bound; (i) (iii) (iv)":21,"within the bound; (i) (iii)":356,"beyond the bound; (i) (iii)":4}; closings {"along":5,"folded":20}
+
+stdout | test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > widened unswitched at seed 20261112: 100 networks served the construction in one run, the ladder beside every read
+LADDER widened 20261112 unswitched: 100 networks, 98 committed; reads rung 1 / 2 / both refused 0 / 276 / 1; operations 0 / 196 / 2, doomed 0; engine runs 198 of 198 operations, at most 1; second rungs against the copy 0, problems 0; faces 272: exact 248, within 1 cm 7, within the bound 17, beyond 0; difference pieces 27, faces with one not thin 1; mixed faces 0; refused by cause {"kerb: UNLAID_DEEP, no-route":1,"corridorUnion: UNLAID_DEEP, no-route":1,"corridorUnion: a dangling tip (N-57 (2))":1}; Q90's class 0; inexact first-rung faces {}; closings {}
+WATCH widened: reads 823 (bandUnion's 272); rungs 1 / 2 / refused on both 551 / 0 / 0; first rung refused {}; lays off X 346 (790 pieces, 40 not thin); L1 lays with a finer record within attractCm 0 of 277 (0 records); a lay: 96.69 work units, 2.05 insertions, 10.98 vertices against X's 12.82; ms a read: exact 0.82, lay 1.86, served 9.46
+WATCH thick face 0 (L1): 2700,703 2711,713 4000,1927 4000,1965 3990,1956 2691,733 2681,724
+WATCH thick face 0 (L2): 2700,703 2711,713 4000,1927 4000,1965 3990,1956 2691,733 2681,724
+WATCH thick face 0 (L1): 3,322 18,331 2204,2982 524,1001 0,345 0,323
+WATCH thick face 0 (L2): 3,322 18,331 2204,2982 524,1001 0,345 0,323
+WATCH thick face 3 (L1): 2455,2544 3700,2544 3715,2548 3725,2559 3729,2573 3700,2573
+WATCH thick face 3 (L1): 2455,2544 2455,2573 2426,3700 2426,2573 2430,2559 2441,2548
+WATCH thick face 3 (L1): 3729,2573 3729,3700 3725,3715 3715,3725 3700,3729 3700,3700
+WATCH thick face 3 (L1): 2426,3700 2455,3700 3700,3729 2455,3729 2441,3725 2430,3715
+WATCH thick face 3 (L2): 2455,2544 3700,2544 3715,2548 3725,2559 3729,2573 3700,2573
+WATCH thick face 3 (L2): 2455,2544 2455,2573 2426,3700 2426,2573 2430,2559 2441,2548
+WATCH thick face 3 (L2): 3729,2573 3729,3700 3725,3715 3715,3725 3700,3729 3700,3700
+WATCH thick face 3 (L2): 2426,3700 2455,3700 3700,3729 2455,3729 2441,3725 2430,3715
+WATCH thick face 0 (L1): 3726,0 2010,1835 3759,0 3792,0 3776,17 2027,1852 2011,1869 1976,1836 1993,1818
+WATCH thick face 0 (L2): 3726,0 2010,1835 3759,0 3792,0 3776,17 2027,1852 2011,1869 1976,1836 1993,1818
+WATCH thick face 1 (L1): 0,1621 377,1796 385,1831 405,1841 415,1949 411,1955 405,1951 354,1801
+WATCH thick face 1 (L2): 0,1621 377,1796 385,1831 405,1841 415,1949 411,1955 405,1951 354,1801
+WATCH thick face 1 (L1): 3399,2552 4000,3008 4000,3044 3982,3030
+WATCH thick face 1 (L2): 3399,2552 4000,3008 4000,3044 3982,3030
+WATCH thick face 1 (L1): 1749,0 1767,0 1068,2583 1379,2797 1349,3700 1349,2798 1058,2598 1051,2589 1051,2578
+WATCH thick face 1 (L1): 1349,3700 2690,3700 2712,3715 3094,4000 2702,3730 1379,3730 1364,3726 1353,3715
+
+ ❯ |kernel| test/arr/bands/ladderfuzz.test.ts (6 tests | 2 failed) 338268ms
+   ❯ LINE 6 (A): the B-FUZZ bands population on the ladder (6)
+     ✓ the literals are within the rulings' bounds: second-rung reads ≤ 9, operations ≤ 44, refused on both ≤ 4, the second rung reached; no mixed face is thick 3ms
+     × the thin bar has teeth: a second-rung commit moved 30 cm is not thin against the read of any mixed face that has a block, and unmoved it is (the first mixed network of the run) 674ms
+     × main ladder at seed 20261112: 10000 networks 219028ms
+     ✓ main unswitched at seed 20261112: 100 networks served the construction in one run, the ladder beside every read 2969ms
+     ✓ widened ladder at seed 20261112: 2000 networks 102441ms
+     ✓ widened unswitched at seed 20261112: 100 networks served the construction in one run, the ladder beside every read 13152ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > the thin bar has teeth: a second-rung commit moved 30 cm is not thin against the read of any mixed face that has a block, and unmoved it is (the first mixed network of the run)
+AssertionError: expected 0 to be greater than 0
+ ❯ test/arr/bands/ladderfuzz.test.ts:106:32
+    104|     };
+    105|     const [plain, moved] = [judged(0), judged(30)];
+    106|     expect(plain.mixed.length).toBeGreaterThan(0);
+       |                                ^
+    107|     expect(plain.thick).toEqual([]);
+    108|     expect(moved.mixed.length).toBe(plain.mixed.length);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/arr/bands/ladderfuzz.test.ts > LINE 6 (A): the B-FUZZ bands population on the ladder > main ladder at seed 20261112: 10000 networks
+AssertionError: expected [] to deeply equal [ [ 222, 'bandUnion', null ], …(53) ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     222,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     466,
+-     "kerb",
+-     2,
+-   ],
+-   [
+-     466,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     466,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     921,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     1169,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     1173,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     1216,
+-     "kerb",
+-     1,
+-   ],
+-   [
+-     1216,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     1452,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     1695,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     1710,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     1821,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     1940,
+-     "kerb",
+-     2,
+-   ],
+-   [
+-     1940,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     1998,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     2166,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     2991,
+-     "kerb",
+-     1,
+-   ],
+-   [
+-     2991,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     3063,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     3063,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     3097,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     3201,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     3398,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     3433,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     3711,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     4059,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     4178,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     4482,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     4518,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     4587,
+-     "kerb",
+-     1,
+-   ],
+-   [
+-     5014,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     5697,
+-     "kerb",
+-     1,
+-   ],
+-   [
+-     5697,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     5697,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     5917,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     6042,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     6157,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     6261,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     6732,
+-     "kerb",
+-     0,
+-   ],
+-   [
+-     6732,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     6925,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     7466,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     7704,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     7843,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     7988,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     8048,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     8342,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     8969,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     9479,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     9494,
+-     "corridorUnion",
+-     null,
+-   ],
+-   [
+-     9637,
+-     "bandUnion",
+-     null,
+-   ],
+-   [
+-     9893,
+-     "kerb",
+-     3,
+-   ],
+-   [
+-     9893,
+-     "corridorUnion",
+-     null,
+-   ],
+- ]
++ []
+
+ ❯ test/arr/bands/ladderfuzz.test.ts:134:64
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  03:14:50
+   Duration  339.89s (tests 100%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/ladder.json

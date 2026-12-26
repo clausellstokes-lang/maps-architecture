@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |layout| test/infill/plan/town.test.ts (8 tests) 1250ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1116ms
+ ✓ |layout| test/infill/planner/corner.test.ts (15 tests) 690ms
+ ✓ |layout| test/infill/planner/determinism.test.ts (12 tests) 171ms
+ ✓ |layout| test/infill/planner/ends.test.ts (22 tests) 176ms
+ ✓ |layout| test/infill/planner/faceset.test.ts (8 tests) 378ms
+ ✓ |layout| test/infill/planner/fillet.test.ts (9 tests) 470ms
+
+ Test Files  6 passed (6)
+      Tests  74 passed (74)
+   Start at  02:54:10
+   Duration  10.59s (transform 41%, tests 32%, import 24%, setup 2%)
+
+  Transform  |layout| transforming modules took 4.02s · 41% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-060.json

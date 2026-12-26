@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+stdout | test/oracles/agreement.test.ts > the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter > booleans: union, intersection, difference, xor under both fill rules
+oracles/booleans: seed 20261225 — 10000 of 10000 cases compared and agree; refusals {} (cap 10; replay with PLAT_FUZZ_SEED=20261225); face counts equal on 9982; worst |Δ| ÷ perimeter 0.0810 cm
+
+stdout | test/oracles/agreement.test.ts > the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter > buffers: round, square and miter joins; round, square and flat ends; uniform and per-point half-widths
+oracles/buffers: seed 20261225 — 10000 of 10000 cases compared and agree; refusals {} (cap 10; replay with PLAT_FUZZ_SEED=20261225); face counts equal on 10000; worst |Δ| ÷ perimeter 0.1846 cm
+
+ ✓ |testkit| test/oracles/agreement.test.ts (2 tests) 94396ms
+   ✓ the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter (2)
+     ✓ booleans: union, intersection, difference, xor under both fill rules 53116ms
+     ✓ buffers: round, square and miter joins; round, square and flat ends; uniform and per-point half-widths 41265ms
+ ✓ |testkit| test/oracles/budget-arm.test.ts (2 tests) 45ms
+ ✓ |testkit| test/oracles/budget.test.ts (10 tests) 3451ms
+   ✓ polygon-clipping runs under a step budget (KI-6) (7)
+     ✓ the register’s oracleHang case H-offsetFace-6101: its buffer call answers under another turn and agrees with Clipper2 1041ms
+     ✓ the register’s oracleHang case end to end: the harness’s oracleOffset on its face terminates and both oracles agree 1234ms
+     ✓ agreement-buffer’s case at PLAT_FUZZ_SEED=1595 (1 000 runs): answered under the 270° turn and agrees with Clipper2 1099ms
+ ✓ |testkit| test/oracles/crosscheck.test.ts (5 tests) 85ms
+ ✓ |testkit| test/oracles/load.test.ts (4 tests) 35ms
+ ✓ |testkit| test/oracles/region-check.test.ts (9 tests) 306ms
+
+ Test Files  6 passed (6)
+      Tests  32 passed (32)
+   Start at  03:11:49
+   Duration  103.49s (tests 96%, transform 2%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-092.json

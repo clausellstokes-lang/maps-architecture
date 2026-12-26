@@ -1,0 +1,105 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/faces/loadSubdivision.fuzz.test.ts > random planned faces > a record read off the doors' result is proved, loaded, and leaves the same arena: 0 refusals
+loadSubdivision on random planned faces: {"drawn":9228,"loaded":7253,"holes":4240,"slits":592,"coarse":4478,"level1":4093,"spurs":3732,"inner":6092,"finer":2545,"rows":6008,"two":1151}
+
+stdout | test/faces/loadSubdivision.fuzz.test.ts > random planned faces > a lawful record with one or two of its numbers changed is refused, writing nothing, or leaves a valid arena: 0 throws, 0 silent faults
+changed records: {"refused":49302,"loaded":7674}, refused by [["shape",33241],["outline",8861],["bend",2409],["twice",1884],["area",1166],["sign",705],["meet",632],["far",122],["open",83],["rotation",74],["nesting",71],["clearance",42],["attract",12]]
+
+ ✓ |kernel| test/faces/loadSubdivision.fuzz.test.ts (3 tests) 175033ms
+   ✓ random planned faces (3)
+     ✓ a record read off the doors' result is proved, loaded, and leaves the same arena: 0 refusals 83901ms
+     ✓ a lawful record with one or two of its numbers changed is refused, writing nothing, or leaves a valid arena: 0 throws, 0 silent faults 57835ms
+     ✓ 10³ loads one after another into one arena: the whole-arena checks after them, the listener's digests as recomputed 33294ms
+ ✓ |kernel| test/faces/loadSubdivision.test.ts (21 tests) 661ms
+stdout | test/faces/netRecord.test.ts > LINE 3: the record of a net's cuts, loaded, is the same cuts made one by one > on PLAT_FUZZ_RUNS / 10 fuzz faces cut 1 to 20 times
+netRecord: {"records":1085,"cuts":8012,"joins":536,"splits":8478,"twice":618,"shared":634,"uncut":158,"rows":4970,"coarse":429,"wanted":634,"most":18}
+
+ ✓ |kernel| test/faces/netRecord.test.ts (10 tests) 35984ms
+   ✓ LINE 3: the record of a net's cuts, loaded, is the same cuts made one by one (1)
+     ✓ on PLAT_FUZZ_RUNS / 10 fuzz faces cut 1 to 20 times 35863ms
+ ✓ |kernel| test/faces/proveSubdivision.test.ts (45 tests) 420ms
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain random: 6076 committed, 3924 refused; bound-caused counted 0 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 0; certified 0, open 0) (cap 9, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain constructive: coincident 4455, collinear 5344, endpoint 3427, graze 4555, random 13680, ring 3635, shallow 4249, vee 3093, zigzag 2710; bound-caused counted 1 (E_INVARIANT 1, optional E_BELOW_MIN_EDGE N-43 0; certified 1, open 0) (cap 5, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) > a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid
+mandatory chains: E_DEGENERATE 464, E_KEPT 1090, E_LEVEL 663, E_OUT_OF_RANGE 682, ok 7100
+chains refused for N-43 B's bound (no route in bound, N-37, N-43, N-44; its own line, N-40): counted 1 (E_INVARIANT 1, optional E_BELOW_MIN_EDGE N-43 0; certified 0, open 1) (cap 6, N-46 (3), C-0221)
+
+ ✓ |kernel| test/insert/step3-5/bfuzz.test.ts (15 tests) 376100ms
+   ✓ B-FUZZ: insertChain (§13.1, the item's exit bar here) (12)
+     ✓ random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing 234861ms
+     ✓ the random family's seed 31337, its 3 624th case replayed (N-43 A, C-0215): 0 crashes, 0 invalid outputs, every chain committed in bound 304ms
+     ✓ the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing 80515ms
+   ✓ §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) (1)
+     ✓ a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid 50082ms
+   ✓ N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row) (1)
+     ✓ 400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena 8002ms
+   ✓ B-FUZZ constructive (item 130 (e)): a chain given again under its own key is absorbed as its run (1)
+     ✓ a mandatory way polyline given again, each point moved up to 36 cm off its placed vertex: committed, nothing added 1488ms
+ ✓ |kernel| test/insert/step3-5/certificate.test.ts (23 tests) 15972ms
+   ✓ LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut (17)
+     ✓ T1 (two runs that share no vertex, 1 cm apart; mutant C-SHARE): connected, and the chain commits, judged; cut with that rule off 338ms
+     ✓ T2 (an arm split through a neighbour another segment gives; mutant C-ALONE): connected, and the chain commits, judged; cut with that rule off 369ms
+     ✓ 5501/random/3980/way:x: connected before the gate route commits it 1471ms
+     ✓ trio-classC-capture: connected before the gate route commits it 309ms
+     ✓ -6007/random/2617/way:b1: connected before the gate route commits it 459ms
+     ✓ 5501/mandatory/3455/way:m: connected before the gate route commits it 2595ms
+     ✓ -6203/mandatory/299/way:b0: connected before the gate route commits it 1447ms
+     ✓ 20261013/mandatory/7785/way:b1: connected before the gate route commits it 1533ms
+     ✓ 5501/mandatory/3455/way:m again with no seat admitted by a partner: cut (mutant C-PAIR) 2241ms
+   ✓ LINE 3 (round S18): what the certificate leaves open (1)
+     ✓ a refusal cut only without the leak join — a cell joined past a route vertex an arc may pass — stays open (mutant C-LEAK: cut) 546ms
+   ✓ LINE 3 (round S18): what the certificate cuts (5)
+     ✓ -8009/mandatory/9892/way:m: cut by the unsplittable arm (1673, 1343)–(3144, 2538) L0 unsplittable, and refused for the bound 1210ms
+     ✓ integrated-999: cut by the unsplittable arm (-80450, 37397)–(-80658, 37491) L0 unsplittable, and refused for the bound 303ms
+     ✓ site-relief-60-default-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 920ms
+     ✓ site-relief-60-coarse-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 697ms
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain random: 6076 committed, 3924 refused; bound-caused counted 0 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 0; certified 0, open 0) (cap 9, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain constructive: coincident 4455, collinear 5344, endpoint 3427, graze 4555, random 13680, ring 3635, shallow 4249, vee 3093, zigzag 2710; bound-caused counted 1 (E_INVARIANT 1, optional E_BELOW_MIN_EDGE N-43 0; certified 1, open 0) (cap 5, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) > a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid
+mandatory chains: E_DEGENERATE 464, E_KEPT 1090, E_LEVEL 663, E_OUT_OF_RANGE 682, ok 7100
+chains refused for N-43 B's bound (no route in bound, N-37, N-43, N-44; its own line, N-40): counted 1 (E_INVARIANT 1, optional E_BELOW_MIN_EDGE N-43 0; certified 0, open 1) (cap 6, N-46 (3), C-0221)
+
+ ✓ |kernel-tiny| test/insert/step3-5/bfuzz.test.ts (15 tests) 438738ms
+   ✓ B-FUZZ: insertChain (§13.1, the item's exit bar here) (12)
+     ✓ random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing 277667ms
+     ✓ the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing 94026ms
+   ✓ §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) (1)
+     ✓ a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid 57201ms
+   ✓ N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row) (1)
+     ✓ 400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena 7505ms
+   ✓ B-FUZZ constructive (item 130 (e)): a chain given again under its own key is absorbed as its run (1)
+     ✓ a mandatory way polyline given again, each point moved up to 36 cm off its placed vertex: committed, nothing added 1549ms
+ ✓ |kernel-tiny| test/insert/step3-5/certificate.test.ts (23 tests) 16868ms
+   ✓ LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut (17)
+     ✓ T2 (an arm split through a neighbour another segment gives; mutant C-ALONE): connected, and the chain commits, judged; cut with that rule off 329ms
+     ✓ 5501/random/3980/way:x: connected before the gate route commits it 1604ms
+     ✓ trio-classC-capture: connected before the gate route commits it 507ms
+     ✓ -6007/random/2617/way:b1: connected before the gate route commits it 377ms
+     ✓ 5501/mandatory/3455/way:m: connected before the gate route commits it 2691ms
+     ✓ -6203/mandatory/299/way:b0: connected before the gate route commits it 1505ms
+     ✓ 20261013/mandatory/7785/way:b1: connected before the gate route commits it 1581ms
+     ✓ 5501/mandatory/3455/way:m again with no seat admitted by a partner: cut (mutant C-PAIR) 2577ms
+   ✓ LINE 3 (round S18): what the certificate leaves open (1)
+     ✓ a refusal cut only without the leak join — a cell joined past a route vertex an arc may pass — stays open (mutant C-LEAK: cut) 529ms
+   ✓ LINE 3 (round S18): what the certificate cuts (5)
+     ✓ -8009/mandatory/9892/way:m: cut by the unsplittable arm (1673, 1343)–(3144, 2538) L0 unsplittable, and refused for the bound 1207ms
+     ✓ integrated-999: cut by the unsplittable arm (-80450, 37397)–(-80658, 37491) L0 unsplittable, and refused for the bound 408ms
+     ✓ site-relief-60-default-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 866ms
+     ✓ site-relief-60-coarse-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 868ms
+
+ Test Files  8 passed (8)
+      Tests  155 passed (155)
+   Start at  18:41:48
+   Duration  1065.90s (tests 100%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s21/near/chunk-000.json

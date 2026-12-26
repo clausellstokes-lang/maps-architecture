@@ -1,0 +1,19 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |layout| test/infill/planner/frame.test.ts (7 tests) 30ms
+ ✓ |layout| test/infill/planner/holed.test.ts (8 tests) 173ms
+ ✓ |layout| test/infill/planner/sides.test.ts (15 tests) 125ms
+ ✓ |layout| test/infill/planner/start.test.ts (30 tests) 445ms
+ ✓ |layout| test/infill/planner/tau.test.ts (15 tests) 236ms
+ ✓ |layout| test/pipeline/base/door.test.ts (2 tests) 8614ms
+   ✓ the base's `onBatch` sees the runner's batch door as it sees the façade (Q39; M0-x-02 notes 31, 33) (2)
+     ✓ a batch through the door and one through the façade are listed once each, in order, with equal fields; a refused batch and one that wrote nothing read committed false by either way 6219ms
+     ✓ a declared batch (an ops list) reads the form declared through the door as through the façade 2392ms
+
+ Test Files  6 passed (6)
+      Tests  77 passed (77)
+   Start at  02:54:22
+   Duration  16.55s (tests 61%, transform 23%, import 14%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-061.json

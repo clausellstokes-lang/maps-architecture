@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/census-src
+
+
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  01:48:00
+   Duration  415.25s (tests 100%)
+

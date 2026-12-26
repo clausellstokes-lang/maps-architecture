@@ -1,0 +1,52 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s22/m0/plat
+
+stdout | test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > B-FUZZ's random family: the two ways leave the same, under a work limit too
+round S22, the random family: 2002 cases, 2004 under a work limit (2004 hit it); index readings 840042 before, 718680 now
+
+stdout | test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > gen.ts's constructive sequences: the two ways leave the same, under a work limit too
+round S22, the constructive family: 2000 cases, 2000 under a work limit (2000 hit it); index readings 545925 before, 457210 now
+
+stdout | test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the shortcut is taken
+round S22, empty ground: 2000 cases, 4000 under a work limit (4000 hit it); index readings 916224 before, 732998 now
+
+ ✓ |kernel| test/insert/step3-5/clearGround.test.ts (23 tests) 165888ms
+   ✓ LINES 1 and 2 (round S22): fewer readings, the same insertion (18)
+     ✓ B-FUZZ's random family: the two ways leave the same, under a work limit too 40739ms
+     ✓ gen.ts's constructive sequences: the two ways leave the same, under a work limit too 30726ms
+     ✓ chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the shortcut is taken 51875ms
+     ✓ register/n43a-buffer.json, 1 case: the two ways leave the same 436ms
+     ✓ register/pass2.json, 4 cases: the two ways leave the same 3357ms
+     ✓ register/s14-rescues.json, 10 cases: the two ways leave the same 4028ms
+     ✓ register/s15-routerset.json, 14 cases: the two ways leave the same 8688ms
+     ✓ register/s18-gates.json, 14 cases: the two ways leave the same 10605ms
+     ✓ register/s5-register.json, 5 cases: the two ways leave the same 6561ms
+     ✓ register/s5-rescues.json, 9 cases: the two ways leave the same 778ms
+     ✓ register/s6-lifecycle.json, 14 cases: the two ways leave the same 3271ms
+     ✓ register/s6-register.json, 4 cases: the two ways leave the same 1532ms
+     ✓ register/s9-register.json, 5 cases: the two ways leave the same 2202ms
+stdout | test/insert/step3-5/gateEnds.test.ts > LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 > (iii) ring sets drawn round the triangles, every point moved up to 3, 10, 30 or 80 cm: every committed bridge ends on its two vertices
+LINE 5 (iii): 200 ring sets, 116 bridges, 15 committed, each on its two vertices
+
+ ✓ |kernel| test/insert/step3-5/gateEnds.test.ts (13 tests) 44084ms
+   ✓ LINE 5 (i): through the door of tx/, at L1 in an L0 frame, each side of the triangles a way of its own (2)
+     ✓ the chain between two standing vertices, as asked: refused E_INVARIANT, nothing written 928ms
+     ✓ the chain between two standing vertices, reversed: refused E_INVARIANT, nothing written 673ms
+   ✓ LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 (3)
+     ✓ (ii) an end asked 10 cm beside its standing vertex, where a free landing is reached sooner: on the vertex, or refused 3833ms
+     ✓ (iii) two ring sets whose bridges the rule at the start alone would leave beside their end vertices 683ms
+     ✓ (iii) ring sets drawn round the triangles, every point moved up to 3, 10, 30 or 80 cm: every committed bridge ends on its two vertices 37532ms
+stdout | test/insert/step3-5/takenBack.test.ts > LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log > drawn batches with refused chains: given up, bit for bit; committed, never refused for a coarser level's index
+LINE 4: 2000 batches, 2907 chains refused in them, 1442 batches committed with both a refused chain and one that stood
+
+ ✓ |kernel| test/insert/step3-5/takenBack.test.ts (6 tests) 33109ms
+   ✓ LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log (6)
+     ✓ (c) the bands' network 7 988 at seed 20261112: corridorUnion and bandUnion commit, nothing refused 470ms
+     ✓ drawn batches with refused chains: given up, bit for bit; committed, never refused for a coarser level's index 32545ms
+
+ Test Files  3 passed (3)
+      Tests  42 passed (42)
+   Start at  05:38:48
+   Duration  245.73s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/probes/full-88120431.json

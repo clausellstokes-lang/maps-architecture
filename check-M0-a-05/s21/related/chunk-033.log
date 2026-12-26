@@ -1,0 +1,52 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 3443ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 2047ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 524ms
+     ✓ seed 7: the slice's plaza is at the nucleus and its vertices are the attach points 375ms
+     ✓ seed 20251005: the slice's plaza is at the nucleus and its vertices are the attach points 351ms
+ ✓ |layout| test/siting/rings.test.ts (7 tests) 8143ms
+   ✓ the walls drawn by the town's key (4)
+     ✓ is the town's own whatever its size and its frame, and the run's as the bare fixture's 7662ms
+ ✓ |layout| test/siting/rounded.test.ts (23 tests) 6413ms
+   ✓ landShare: the weight of the chosen land over the weight of the ground (4)
+     ✓ the same nodes in another order of indices give the same shares, bit for bit 671ms
+   ✓ the land is the nearest any level gives (4)
+     ✓ over 200 drawn connected choices, with water, held nodes and land asked beside what was chosen 1563ms
+     ✓ at the jump, where a part cut off joins again whole, the smaller miss is taken: less land or more 2335ms
+   ✓ the shapes, flat ground, a reach of 150 m (9)
+     ✓ the flat fixture's stage 1: the same land, and the points on the roads gone 1276ms
+ ✓ |layout| test/siting/selection.test.ts (9 tests) 20144ms
+   ✓ levelSet answers as on a fresh field, whatever it was asked before (7)
+     ✓ after S3 to S5 of the small fixture every stage holds the level set a fresh field gives 5505ms
+   ✓ no source of the package writes what a kept selection stands on (2)
+     ✓ no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 7098ms
+     ✓ it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value 6716ms
+ ✓ |layout| test/siting/threshold.test.ts (5 tests) 866ms
+   ✓ stageThreshold equals the reading by node numbers (5)
+     ✓ the flat fixture's own field, at its stages' lands and beyond them 612ms
+ ✓ |model| test/digest/canonical.test.ts (2 tests) 8ms
+ ✓ |model| test/digest/leaf.test.ts (18 tests) 34ms
+ ✓ |model| test/digest/model.test.ts (64 tests) 1343ms
+ ✓ |model| test/digest/records.test.ts (9 tests) 12903ms
+   ✓ the synthetic schema-shaped CITY workload (C-0015) (2)
+     ✓ runs: both trees built, finalised and recomputed, equal 5539ms
+   ✓ the bars' harness and record shape (timing phase only) (1)
+     ✓ emits its record, stamped contended here, with the oracle run alongside 3966ms
+   ✓ naming records and the persisted roots (2)
+     ✓ the persisted roots of syntheticCity(1) are the golden's: the model root and layers, the records root and nodes (N-c1-3) 3029ms
+ ✓ |model| test/identity/address.test.ts (9 tests) 181ms
+ ✓ |model| test/identity/city.test.ts (3 tests) 3310ms
+   ✓ §6.1 distinctness: lineage hashes distinct over a synthetic city of more than 10⁵ entities (3)
+     ✓ mints more than 10⁵ entities with 0 lineage-hash collisions in the census 1771ms
+     ✓ holds a pair differing in each lane alone, so the census guards every lane of the encoder 1500ms
+ ✓ |model| test/identity/lineage.test.ts (12 tests) 88ms
+
+ Test Files  12 passed (12)
+      Tests  169 passed (169)
+   Start at  20:12:38
+   Duration  70.47s (tests 83%, transform 9%, import 8%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s21/related/chunk-033.json

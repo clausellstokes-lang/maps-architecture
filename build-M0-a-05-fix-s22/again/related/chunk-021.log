@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |kernel| test/arr/booleans-buffers/second-try.test.ts (11 tests) 2705ms
+   ✓ the overlay first: a region it gives is its own, and the engine is never called (2)
+     ✓ booleans, buffer, offsetFace and insetRing on inputs the overlay commits 375ms
+   ✓ Q222: S6’s overlay at relief-60 seed 183 (1)
+     ✓ the overlay refuses for want of a route; booleans commits, its ring 50 m from the boundary at every vertex 2043ms
+ ✓ |kernel| test/digest/levelDigest.test.ts (94 tests) 3498ms
+   ✓ the update on slots: many operations in one batch, slots freed and taken again (C-0569) (16)
+     ✓ 200 lanes cut by splitFace: in one batch, and in 200 batches, the digests are the recomputed ones and each other's 846ms
+ ✓ |kernel| test/dmath/properties.test.ts (7 tests) 50ms
+ ✓ |kernel| test/dmath/readers.test.ts (6 tests) 46ms
+ ✓ |kernel| test/arr/booleans-buffers/offset-inset.test.ts (22 tests) 4492ms
+   ✓ offsetFace (§3.7: face − ⋃ buffer(edgeᵢ, dᵢ)) (10)
+     ✓ a run of edges shorter than the setback: every point kept lies at least d from every edge (round ends, C-0196 (3)) 353ms
+   ✓ §13.1 properties (2)
+     ✓ insetRing empties monotonically: each inset inside the one before, the area never growing, once collapsed always collapsed 1086ms
+     ✓ offset(−d) ∘ offset(+d) ⊆ original (within the snap, perimeter × 1 cm; within perimeter × √2 · attractCm where a step moved a feature, §3.7 — the perimeter of both sets) 2485ms
+ ✓ |kernel| test/arr/booleans-buffers/onepass.test.ts (21 tests) 3771ms
+   ✓ a crossing is rounded once, to its nearest lattice point, a half away from zero (§3.2 (1)) (3)
+     ✓ equals the exact quotient at every size up to the lattice’s edge, whichever segment comes first and whichever way each runs 368ms
+   ✓ the region is what the operands’ own winding numbers say, and its rings are valid (1)
+     ✓ over random operands, every operation and both fill rules 2007ms
+   ✓ the operands’ order: rings permuted or started elsewhere give the same bytes (1)
+     ✓ over random operands at every size 610ms
+   ✓ one operand, two, five; one reader, several (2)
+     ✓ several readers in one call get what one call each gives, at k = 1, 2 and 5, under both rules 562ms
+
+ Test Files  6 passed (6)
+      Tests  161 passed (161)
+   Start at  02:21:15
+   Duration  18.67s (tests 82%, transform 10%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-021.json

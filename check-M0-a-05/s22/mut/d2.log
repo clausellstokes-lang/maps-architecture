@@ -1,0 +1,103 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s22/m2/plat
+
+ ❯ |kernel| test/insert/step3-5/takenBack.test.ts (6 tests | 2 failed) 981ms
+   ❯ LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log (6)
+     ✓ (a) a refused chain that made a coarser record, then a lawful one: the batch commits, and the log after the refusal is as long as before it 49ms
+     ✓ (b) the same batch given up after the refused chain: arena, index and version bit for bit as before it 13ms
+     ✓ (c) the bands' network 7 988 at seed 20261112: corridorUnion and bandUnion commit, nothing refused 554ms
+     × (d) a refused chain with a live item among its writes, on a packed index, then the batch given up: bit for bit 36ms
+     ✓ (d) the same with a lawful chain after it: the batch commits 18ms
+     × drawn batches with refused chains: given up, bit for bit; committed, never refused for a coarser level's index 306ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/takenBack.test.ts > LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log > (d) a refused chain with a live item among its writes, on a packed index, then the batch given up: bit for bit
+AssertionError: expected 0 to be greater than 0
+ ❯ test/insert/step3-5/takenBack.test.ts:101:18
+     99|     });
+    100|     expect(said(r)).toBe('E_INVARIANT given up');
+    101|     expect(live).toBeGreaterThan(0);
+       |                  ^
+    102|     expect(whole(p)).toBe(before);
+    103|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/insert/step3-5/takenBack.test.ts > LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log > drawn batches with refused chains: given up, bit for bit; committed, never refused for a coarser level's index
+Error: Property failed after 12 tests
+{ seed: 20261226, path: "11", endOnFailure: true }
+Counterexample: [508933044]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/takenBack.test.ts:119:8
+    117|   it('drawn batches with refused chains: given up, bit for bit; commit…
+    118|     const seen = { batches: 0, refused: 0, afterARefusal: 0 };
+    119|     fc.assert(fc.property(fc.integer({ min: 1, max: 0x7fffffff }), (se…
+       |        ^
+    120|       const build = (keep: boolean): void => {
+    121|         const rnd = generator(seed);
+
+Caused by: AssertionError: expected 'v0\nframe {"widthCm":200000,"heightCm…' to be 'v0\nframe {"widthCm":200000,"heightCm…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -95,14 +95,14 @@
+  tomb 
+  cells []
+  large 
+  entries []
+  static 1
+- tomb 
+- cells []
+- large 
+- entries []
++ tomb 4294967300,8589934592
++ cells [[562950272188416,[4294967300]]]
++ large 8589934592
++ entries [[4294967300,{"key":4294967300,"partition":1,"box":{"minX":3837.29,"minY":29.29,"maxX":3970.71,"maxY":91.71},"cells":[562950272188416]}],[8589934592,{"key":8589934592,"partition":1,"box":{"minX":-0.71,"minY":-0.71,"maxX":4000.71,"maxY":4000.71},"cells":null}]]
+  static 
+  tomb 
+  cells []
+  large 
+  entries []
+@@ -115,11 +115,11 @@
+  tomb 
+  cells []
+  large 
+  entries []
+  part 0  tree 12:0,1,2,5,6,7,4294967296,4294967297,4294967298,4294967299,4294967301,8589934592 
+- part 1  tree 4:3,4,4294967300,8589934592 
++ part 1  tree 4:3,4,4294967300,8589934592 4294967300,8589934592
+  byKey [["",0]]
+  byKey [["",1]]
+  byKey []
+  byKey []
+  byKey []
+
+ ❯ build test/insert/step3-5/takenBack.test.ts:147:28
+ ❯ test/insert/step3-5/takenBack.test.ts:156:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/insert/step3-5/takenBack.test.ts:119:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  03:54:05
+   Duration  3.00s (transform 55%, tests 35%, import 9%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/mut/d2.json

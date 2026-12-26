@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/base
+
+ ❯ |kernel| test/arr/booleans-buffers/buffer.test.ts (28 tests | 1 failed) 6768ms
+   ❯ a property over random chains: valid output covering every chain point, inside the half-width (4)
+     × Q211: the chain the scratch overlay finds no route on gives one ring that holds every clause 411ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > a property over random chains: valid output covering every chain point, inside the half-width > Q211: the chain the scratch overlay finds no route on gives one ring that holds every clause
+AssertionError: expected { ok: true, …(2) } to match object { Object (ok, code, ...) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "E_INVARIANT",
+-   "detail": StringMatching /^insert: no route from/,
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ test/arr/booleans-buffers/buffer.test.ts:286:79
+    284|
+    285|   it('Q211: the chain the scratch overlay finds no route on gives one …
+    286|     expect(buffer([Q211.chain], Q211.w, 'round', 'round', { by: 'overl…
+       |                                                                               ^
+    287|     const r = buffer([Q211.chain], Q211.w, 'round', 'round');
+    288|     expect(brokenClause(Q211.chain, Q211.w, r)).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 passed (28)
+   Start at  16:52:45
+   Duration  8.43s (tests 82%, transform 15%, import 3%)
+

@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |layout| test/growth/s5ab/proof.test.ts (3 tests) 8240ms
+   ✓ S5a's strips with the pond's stop withheld (N-16) (3)
+     ✓ handed every stop, the strips are laid and keep off the pond and the puddle 3264ms
+     ✓ the puddle's stop withheld: a setback edge crossing it between two dry vertices refuses the strips' batch, nothing written 2530ms
+     ✓ the pond's stop withheld: a setback vertex in the pond refuses the strips' batch, nothing written 2439ms
+ ✓ |layout| test/growth/s5ab/q173.test.ts (8 tests | 6 skipped) 216326ms
+   ✓ Q173: the boundary S5a hands the stage-2 trace is clean, and the trace commits with every gate of it at its point (8)
+     ✓ relief-60 default seed 118 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point 38329ms
+     ✓ relief-3000 default seed 32 (was E_INVARIANT trace: gate gate:7 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point 177993ms
+ ✓ |layout| test/growth/s5ab/resettle.test.ts (5 tests) 4527ms
+   ✓ resettleT (5)
+     ✓ equals a full recompute over the extended road set, lowering exactly the nodes whose T falls (60 road sets) 4394ms
+ ✓ |layout| test/growth/s5ab/site.test.ts (4 tests) 875320ms
+   ✓ the gate squares that folded against each other: the seeds commit S5 (relief-3000, CITY; C-0475 (1)) (4)
+     ✓ relief-3000 default seed 162: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 264470ms
+     ✓ relief-3000 default seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 204067ms
+     ✓ relief-3000 coarse seed 162: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 219898ms
+     ✓ relief-3000 coarse seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 186881ms
+ ✓ |layout| test/growth/s5ab/span.test.ts (15 tests) 40871ms
+   ✓ S5a: a stage boundary crossing a bridge's span (N-54 (3)) (15)
+     ✓ the gate is the bridgehead on the stage's side, the span stays one edge between its deck ends 3408ms
+     ✓ a refused trace leaves the arena as it found it: no gate split, the span whole, the version unchanged 7225ms
+     ✓ a boundary crossing the span twice (no single deck end on the stage's side) is refused, nothing written 1678ms
+     ✓ a finger of the boundary across the span with neither deck end inside is refused, named verbatim, nothing written (carried: the trace beneath a deck is M3a's) 1771ms
+     ✓ a crossing in the water off every span is refused, nothing written 1404ms
+     ✓ a trace whose wall crosses a span over the water is refused in its own batch by the chord proof, nothing written 1698ms
+     ✓ a trace whose wall would put a vertex on a span is refused in its own batch by the span proof, nothing written (the pond withheld: a caller's miss) 1680ms
+     ✓ an outline crossing the dry approach edge 3 m before the bridgehead: the gate split at the crossing, the strips off the pond, the span whole 2792ms
+     ✓ an outline crossing the way 20 m before the bridge: the strips end at the banks, none in the pond 3202ms
+     ✓ the trace makes one callback batch and the strips one, after the gate plan; nothing else is opened 2691ms
+     ✓ two gates at one bridgehead are refused, named, nothing written 1447ms
+     ✓ a crossing 20 cm from the far deck end gates at that deck end (the vertex snap first), the span whole 2578ms
+     ✓ a crossing 40 cm from a way vertex takes that vertex as its gate; nothing split beside it 2515ms
+     ✓ a stage-3 trace over the water after stage 2's water gates commits with the lowest free ones, gate:w2 and gate:w3 4005ms
+     ✓ strips that would break a span are refused in their own batch, no setback line written (the pond withheld: a caller's miss) 2769ms
+ ✓ |layout| test/growth/s5ab/spawn.test.ts (6 tests) 621ms
+   ✓ mainRoadCount (1)
+     ✓ walled: the land law on the land inside the enceinte; unwalled: one per 450 m of boundary at CITY 572ms
+
+ Test Files  6 passed (6)
+      Tests  35 passed | 6 skipped (41)
+   Start at  16:00:10
+   Duration  1153.74s (tests 99%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-052.json

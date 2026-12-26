@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/tiers/manifest.test.ts (11 tests) 319ms
+ ✓ |bench| test/tiers/status.test.ts (18 tests) 73ms
+bundle.test: built the production bundle in 792 ms (17493403 bytes); its --list ran in 521 ms
+ ✓ |bench| test/timing-phase/bundle.test.ts (13 tests) 1520ms
+   ✓ (a) the production bundle: built by the recipe, its --list answers production (RL10 (a); Q8: no bar runs) (1)
+     ✓ builds with no error, no __name and the flag defined; 'node <bundle> --list' from outside plat/ exits 0 with the thirteen ids and its build line 'production' 1449ms
+ ✓ |bench| test/timing-phase/groups.test.ts (15 tests) 89ms
+ ✓ |bench| test/timing-phase/preflight.test.ts (48 tests) 2938ms
+   ✓ the harness probe's child (the units' own loader) (1)
+     ✓ says whether an index exports `run`, whatever it prints as it loads, and gives the load error of one that fails 2547ms
+ ✓ |bench| test/timing-phase/receipts.test.ts (17 tests) 300ms
+ ✓ |bench| test/timing-phase/rules.test.ts (21 tests) 131ms
+ ✓ |bench| test/timing-phase/scoreStates.test.ts (12 tests) 4668ms
+   ✓ by source: the committed score is named by its guards, its state test and the helper alone (2)
+     ✓ no other file under bench/test names it 620ms
+   ✓ by running: the default file null (5)
+     ✓ the harness, on this machine and on a planted quiet one 1434ms
+     ✓ bench -- timing, with and without --batch 794ms
+   ✓ by running: the default file written (5)
+     ✓ the harness, on this machine and on a planted quiet one 742ms
+     ✓ bench -- timing, with and without --batch 795ms
+script.test: the live table's other named processes (listed, not judged): the real detector: process: MainThread (pid 17083) at ≥ 10 % CPU; process: MainThread (pid 17910) at ≥ 10 % CPU; process: MainThread (pid 17940) at ≥ 10 % CPU; the second table: process: MainThread (pid 17083) at ≥ 10 % CPU; process: MainThread (pid 17910) at ≥ 10 % CPU; process: MainThread (pid 17940) at ≥ 10 % CPU
+ ✓ |bench| test/timing-phase/script.test.ts (22 tests) 460ms
+tiers.test: the real tier:pr manifest inside the bundle: 10 built job(s), 63 unit(s) a run
+ ✓ |bench| test/timing-phase/tiers.test.ts (18 tests) 6436ms
+   ✓ the REAL tier:pr manifest inside the measuring process (Q262): a bundle of the phase's own recipe, run by plain node, with a planted executor (1)
+     ✓ no job fails to load; every unit of every built job is asked for in both runs; reportProblems finds nothing wrong with pr-whole.json 6271ms
+wiring.test: the gate table's Chromium bundle (production option): {"build":"production","from":"the Chromium worker's bundle (M0-d-06's buildCrossHostBundles with { production: true }, C-0466), scanned","debugFlagLeft":false,"keepNames":0}, 1970932 bytes
+ ✓ |bench| test/timing-phase/wiring.test.ts (9 tests) 1065ms
+   ✓ the Chromium leg's stage table (C-0082): the gates' calls, bundled for the browser by M0-d-06's bundler (3)
+     ✓ the table bundles for the node and browser legs (esbuild only; no browser is launched) 563ms
+     ✓ the timing phase's Chromium bundle (bundleCache: M0-d-06's production option, C-0466) scans production: the free flag gone, no __name 465ms
+stdout | test/worklimits/entry.test.ts > the coefficients are reproducible from the same reports > the shipped workLimits.json is exactly version 2 (the hand-over pending) or exactly the v3 hand-over
+workLimits.json: version 2 — the hand-over (fixtures/workLimits.v3.json) waits on the session’s ruling (C-0445)
+
+ ✓ |bench| test/worklimits/entry.test.ts (23 tests) 1061ms
+
+ Test Files  12 passed (12)
+      Tests  227 passed (227)
+   Start at  06:41:57
+   Duration  35.27s (tests 57%, import 25%, transform 17%, setup 1%)
+
+     Import  |bench| 571 modules were evaluated 5524 times · 8.45s total, 25% of tracked time
+             ~7.57s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/related/chunk-006.json

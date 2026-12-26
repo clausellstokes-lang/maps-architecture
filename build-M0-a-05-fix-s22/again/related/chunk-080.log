@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |testkit| test/determinism/permute.test.ts (10 tests) 11451ms
+   ✓ the bar: op permutation on every declared-form fixture of M0-a-06 and M0-a-07 gives identical results (6)
+     ✓ M0-a-06's batch fixtures (sequences.json): every declared batch, reversed and in 8 random orders 826ms
+     ✓ crowded ends (attraction, the order-sensitive rule): six declared batches of 6 – 16 chains, 24 orders each 2126ms
+     ✓ M0-a-07's partitioners as declared ops: splitFace, radialSplit, ringBand, claimSubFace; mergeFaces with splitFace 396ms
+     ✓ M0-a-07's inline declared fixture (claim.test: pinVertices + splitFace) and its other ops declared: connectHole, absorbSliver (hardening round S1, N-6) 454ms
+     ✓ the constructive set in the declared form: each case's run of same-level insertions one declared batch, reversed and in 8 random orders (hardening round S1, N-7) 7388ms
+ ✓ |testkit| test/determinism/print.test.ts (6 tests) 344ms
+ ✓ |testkit| test/determinism/renumber.test.ts (20 tests) 11024ms
+   ✓ renumberSlots(plat, seed): the same arena under other slot numbers (9)
+     ✓ permutes every slot table (vertex, pair, face per level, role row), moving slots (vertices, pairs, faces of some level), and leaves the original unchanged 326ms
+   ✓ the bar: renumbering + next op gives identical output on every constructive arena (§13.1, §16 M0 (a)) (5)
+     ✓ every M0 constructive case that builds an arena, two draws each: fresh, again, reversed and renumbered slots before every batch 6891ms
+     ✓ a case's later steps run whole under renumbering: removals, inserts after a rebuild, a query or an S9 step, district rebuilds (hardening round S1, N-4) 933ms
+     ✓ geom/cut-through-vertex reaches its own refusal (the face found off the cut, N-5), and no constructive batch throws in the harness 737ms
+     ✓ the constructive arenas commit: most next ops write, and none differs from its renumbered run 798ms
+     ✓ with the stored starts re-drawn too (past the clause, C-0199 (2)): the arena after every batch is identical 480ms
+ ✓ |testkit| test/edge/cells.test.ts (5 tests) 30218ms
+   ✓ the frame column's cells (B-EDGE, PLAT_EDGE_SEEDS = 10) (5)
+     ✓ cell/cliff×frame 793ms
+     ✓ cell/river×frame 425ms
+     ✓ cell/bridge×frame 22654ms
+     ✓ cell/wall×frame 6339ms
+ ✓ |testkit| test/edge/classes.test.ts (16 tests) 3673ms
+   ✓ §13.1's per-class degenerate inputs (B-EDGE, PLAT_EDGE_SEEDS = 10) (16)
+     ✓ class/F-WORK/zero-length 629ms
+     ✓ class/F-WORK/zero-area 613ms
+     ✓ class/F-WORK/self-touching 849ms
+     ✓ class/F-WORK/collinear 497ms
+     ✓ class/F-WORK/coincident 461ms
+ ✓ |testkit| test/edge/control.test.ts (13 tests) 15688ms
+   ✓ the harness's pieces leave the base's run unchanged (the real stages, no mock stage) (2)
+     ✓ the S5 driver reproduces the registered S5 adapter: the same stage-end digests, report and S5 outputs 15001ms
+     ✓ an unplanted façade (a plant that never fires) leaves every stage-end digest as the plain chain 562ms
+
+ Test Files  6 passed (6)
+      Tests  70 passed (70)
+   Start at  03:00:24
+   Duration  82.82s (tests 88%, transform 7%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-080.json

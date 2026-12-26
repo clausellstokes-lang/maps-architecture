@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+stdout | test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > B-FUZZ's random family: the two ways leave the same, under a work limit too
+round S22, the random family: 2002 cases, 2004 under a work limit (2003 hit it); index readings 818433 before, 699173 now
+
+stdout | test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > gen.ts's constructive sequences: the two ways leave the same, under a work limit too
+round S22, the constructive family: 2000 cases, 2000 under a work limit (2000 hit it); index readings 560996 before, 471318 now
+
+stdout | test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the shortcut is taken
+round S22, empty ground: 2000 cases, 4000 under a work limit (4000 hit it); index readings 946748 before, 763469 now
+
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  01:08:19
+   Duration  214.44s (tests 99%, transform 1%)
+

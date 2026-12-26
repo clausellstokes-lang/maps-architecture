@@ -1,0 +1,58 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/insert/step1-2/attract.test.ts (25 tests) 119ms
+stdout | test/insert/step1-2/bfuzz.test.ts > B-FUZZ: attractVertex (the attraction class; the bound of §3.6 Existing geometry wins) > never throws; the arena keeps §3.10’s rows; an incoming vertex moves at most √2 · attractCm but by the placement’s fallback, which lands on the nearer endpoint of its exact position’s sub-edge; a split vertex lies on its route
+B-FUZZ attractVertex: 9555 written cases; placement fallbacks 0
+
+stdout | test/insert/step1-2/bfuzz.test.ts > B-FUZZ: near-frame split sequences (§3.10 after every split; the split’s own ends, C-0284) > never throws; after every split of a chord meeting the frame at a shallow corner §3.10 holds; a split whose ends cannot clear lands on an end, writing nothing; a refusal writes nothing
+B-FUZZ near-frame splits: 64242 splits, 28951 written, 34549 on an edge whose ends cannot clear once split
+
+ ✓ |kernel| test/insert/step1-2/bfuzz.test.ts (4 tests) 36771ms
+   ✓ B-FUZZ: attractVertex (the attraction class; the bound of §3.6 Existing geometry wins) (1)
+     ✓ never throws; the arena keeps §3.10’s rows; an incoming vertex moves at most √2 · attractCm but by the placement’s fallback, which lands on the nearer endpoint of its exact position’s sub-edge; a split vertex lies on its route 6079ms
+   ✓ B-FUZZ: splitThrough (sequences of splits; the listed placement property) (1)
+     ✓ never throws; every placed vertex lies within 0.71 cm of its edge’s route and ≥ minEdge from the edge’s endpoints; a refusal writes nothing 5911ms
+   ✓ B-FUZZ: placePoint (the placement rule; crossings included) (1)
+     ✓ never throws, writes nothing, and every answer keeps (i) and (ii) 4463ms
+   ✓ B-FUZZ: near-frame split sequences (§3.10 after every split; the split’s own ends, C-0284) (1)
+     ✓ never throws; after every split of a chord meeting the frame at a shallow corner §3.10 holds; a split whose ends cannot clear lands on an end, writing nothing; a refusal writes nothing 20314ms
+ ✓ |kernel| test/insert/step1-2/decimate.test.ts (17 tests) 2184ms
+   ✓ B-FUZZ: decimate on random chains (§13.1 (1); the item’s exit bar, PLAT_FUZZ_RUNS) (1)
+     ✓ never throws; a result keeps step 1’s contract and equals the reference decimation; a refusal is the class code exactly where the reference keeps fewer than two points 2166ms
+ ✓ |kernel| test/insert/step1-2/closed.test.ts (17 tests) 158ms
+ ✓ |kernel| test/insert/step1-2/growth.test.ts (6 tests) 2097ms
+   ✓ a split at a table’s doubling (N-53 (1)) (6)
+     ✓ property: a run of splits from full tables through two doublings equals the same run at large capacity, split by split 2048ms
+ ✓ |kernel| test/insert/step1-2/classes.test.ts (18 tests) 17ms
+ ✓ |kernel-tiny| test/insert/step1-2/attract.test.ts (25 tests) 123ms
+stdout | test/insert/step1-2/bfuzz.test.ts > B-FUZZ: attractVertex (the attraction class; the bound of §3.6 Existing geometry wins) > never throws; the arena keeps §3.10’s rows; an incoming vertex moves at most √2 · attractCm but by the placement’s fallback, which lands on the nearer endpoint of its exact position’s sub-edge; a split vertex lies on its route
+B-FUZZ attractVertex: 9555 written cases; placement fallbacks 0
+
+stdout | test/insert/step1-2/bfuzz.test.ts > B-FUZZ: near-frame split sequences (§3.10 after every split; the split’s own ends, C-0284) > never throws; after every split of a chord meeting the frame at a shallow corner §3.10 holds; a split whose ends cannot clear lands on an end, writing nothing; a refusal writes nothing
+B-FUZZ near-frame splits: 64242 splits, 28951 written, 34549 on an edge whose ends cannot clear once split
+
+ ✓ |kernel-tiny| test/insert/step1-2/bfuzz.test.ts (4 tests) 36888ms
+   ✓ B-FUZZ: attractVertex (the attraction class; the bound of §3.6 Existing geometry wins) (1)
+     ✓ never throws; the arena keeps §3.10’s rows; an incoming vertex moves at most √2 · attractCm but by the placement’s fallback, which lands on the nearer endpoint of its exact position’s sub-edge; a split vertex lies on its route 6196ms
+   ✓ B-FUZZ: splitThrough (sequences of splits; the listed placement property) (1)
+     ✓ never throws; every placed vertex lies within 0.71 cm of its edge’s route and ≥ minEdge from the edge’s endpoints; a refusal writes nothing 5646ms
+   ✓ B-FUZZ: placePoint (the placement rule; crossings included) (1)
+     ✓ never throws, writes nothing, and every answer keeps (i) and (ii) 4409ms
+   ✓ B-FUZZ: near-frame split sequences (§3.10 after every split; the split’s own ends, C-0284) (1)
+     ✓ never throws; after every split of a chord meeting the frame at a shallow corner §3.10 holds; a split whose ends cannot clear lands on an end, writing nothing; a refusal writes nothing 20634ms
+ ✓ |kernel-tiny| test/insert/step1-2/decimate.test.ts (17 tests) 2016ms
+   ✓ B-FUZZ: decimate on random chains (§13.1 (1); the item’s exit bar, PLAT_FUZZ_RUNS) (1)
+     ✓ never throws; a result keeps step 1’s contract and equals the reference decimation; a refusal is the class code exactly where the reference keeps fewer than two points 1999ms
+ ✓ |kernel-tiny| test/insert/step1-2/closed.test.ts (17 tests) 163ms
+ ✓ |kernel-tiny| test/insert/step1-2/growth.test.ts (6 tests) 2054ms
+   ✓ a split at a table’s doubling (N-53 (1)) (6)
+     ✓ property: a run of splits from full tables through two doublings equals the same run at large capacity, split by split 2003ms
+ ✓ |kernel-tiny| test/insert/step1-2/classes.test.ts (18 tests) 14ms
+
+ Test Files  12 passed (12)
+      Tests  174 passed (174)
+   Start at  06:01:37
+   Duration  88.25s (tests 95%, transform 3%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/near/chunk-000.json

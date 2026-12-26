@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |layout| test/siting/decks.test.ts (8 tests) 86903ms
+   ✓ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (7)
+     ✓ the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 9850ms
+     ✓ the small river frame at seed 27 (M0-c-03 N-c1c-3) 16400ms
+     ✓ the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 28898ms
+     ✓ the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) 6706ms
+     ✓ the small river frame at seed 765046355 (Q52 D) 8898ms
+     ✓ the small river frame at seed 914597522 (Q52 D) 6720ms
+     ✓ the small river frame at seed 3484178840 (Q52 D) 9325ms
+ ✓ |layout| test/siting/field.test.ts (8 tests) 563ms
+   ✓ the field T (6)
+     ✓ the water-pull term at weight 0 is byte-identical to the term absent; at a positive weight it lowers T 356ms
+ ✓ |layout| test/siting/fixture.test.ts (11 tests) 687ms
+   ✓ the land law (§4.2 S3 (4)) (4)
+     ✓ takes stage 1's land: 7 gates at the fixture's 137.5 ha, and the slice draws that many 561ms
+ ✓ |layout| test/siting/fwall.test.ts (10 tests) 2390ms
+   ✓ F-WALL's gate rungs (C-0085) (10)
+     ✓ a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 366ms
+     ✓ a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to the rim (N-c1c-3) 691ms
+     ✓ a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 890ms
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1648ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (10)
+     ✓ seed 1: N gates, each on the level set at its route's first point at T = t₁, none shared 376ms
+ ✓ |layout| test/siting/geom.test.ts (4 tests) 357ms
+
+ Test Files  6 passed (6)
+      Tests  63 passed (63)
+   Start at  16:24:55
+   Duration  102.06s (tests 92%, transform 4%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-064.json

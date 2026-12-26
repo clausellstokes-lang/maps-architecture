@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |testkit| test/crosshost/browser-stub.test.ts (4 tests) 712ms
+   ✓ the browser leg's time limit bounds the page's answer (row 5) (3)
+     ✓ an answer that never comes fails the run at timeoutMs, workers off and on, and the page is closed 628ms
+ ✓ |testkit| test/crosshost/carried.test.ts (2 tests) 1888ms
+   ✓ carried cross-architecture clauses (2)
+     ✓ M0-d-02's lanes: the same lane counts and H128s on every Node leg, workers off and on, equal to the arm64-written vectors 746ms
+     ✓ M0-a-10's regularFit doubles and M0-a-12's circumcentres: bit-identical on every leg that runs here, the others blocked with their reason 1140ms
+ ✓ |testkit| test/crosshost/digest.test.ts (5 tests) 8ms
+ ✓ |testkit| test/crosshost/fixture.test.ts (3 tests) 16ms
+ ✓ |testkit| test/crosshost/kat-anchor.test.ts (8 tests) 4152ms
+   ✓ the known-answer stages digest computed values, not the expected columns (8)
+     ✓ dmath.kat: every expected value altered leaves the digest unchanged and moves the expected-column digest 373ms
+     ✓ xoshiro.kat: each of its vector files altered alone, every line of it, leaves the digest unchanged 399ms
+     ✓ dmath.kat: each of its vector files altered alone, every line of it, leaves the digest unchanged 1550ms
+     ✓ on every Node leg here, workers off and on: the altered inputs give the clean cells, which differ from the altered expected digests 1581ms
+crosshost kernel: node-arm64/off:blocked node-arm64/on:blocked node-x64-rosetta/off:ran node-x64-rosetta/on:ran chromium/off:blocked chromium/on:blocked firefox/off:blocked firefox/on:blocked webkit/off:blocked webkit/on:blocked → incomplete
+ ✓ |testkit| test/crosshost/legs.test.ts (7 tests) 4448ms
+   ✓ the five legs × workers on / off on the kernel fixtures (7)
+     ✓ the runner's own Node (vitest's, in process) gives the same cells as the legs 807ms
+
+ Test Files  6 passed (6)
+      Tests  29 passed (29)
+   Start at  16:30:01
+   Duration  22.77s (tests 51%, transform 28%, import 20%, setup 1%)
+
+  Transform  |testkit| transforming modules took 6.07s · 28% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-077.json

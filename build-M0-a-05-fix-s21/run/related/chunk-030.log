@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |kernel| test/insert/step3-5/ownPoint.test.ts (34 tests) 53755ms
+   ✓ Q236: a long chain whose every point is another entity's crossing (2)
+     ✓ a ring of 351 points on a radius of 18 m, each crossed by a short line of one entity: a row a point; the lines removed, the arena is the ring inserted alone 33840ms
+     ✓ a ring of 287 points on a radius of 15 m, each crossed by a short line of one entity: a row a point; the lines removed, the arena is the ring inserted alone 19069ms
+ ✓ |kernel| test/insert/step3-5/promote.test.ts (9 tests) 214ms
+ ✓ |kernel| test/insert/step3-5/q104.test.ts (14 tests) 2491ms
+   ✓ Q104's residual, sub-classes A and B (notBuilt #4, C-0456; REPORTED): no vertex can stand on F's boundary within the fidelity bound of the contact (7)
+     ✓ seed 4, draw 9 373: no seat on F = 5's boundary within 2 · √2 · attractCm of the contact (3984, 2017) — corridorUnion refused N-57 (2), nothing written 346ms
+     ✓ seed 1, draw 8 419: no seat on F = 1's boundary within 2 · √2 · attractCm of the contact (20, 2116) — corridorUnion refused N-57 (2), nothing written 387ms
+ ✓ |kernel| test/insert/step3-5/reentry.test.ts (57 tests) 1000ms
+ ✓ |kernel| test/insert/step3-5/register.test.ts (5 tests) 667ms
+   ✓ N-43: the S3 closing check's repros, on the S4 router (and S5's third pass, C-0217) (3)
+     ✓ N-43 A (n43a-buffer, the buffer group of s3-inflight seed 770804368): all 161 chains commit within the bound, the arena valid — s157 no longer leaves a vertex within minEdge of a split edge, s160 no longer throws 313ms
+ ✓ |kernel| test/insert/step3-5/rewalk.test.ts (12 tests) 150ms
+ ✓ |kernel-tiny| test/insert/step3-5/ownPoint.test.ts (34 tests) 55460ms
+   ✓ Q236: a long chain whose every point is another entity's crossing (2)
+     ✓ a ring of 351 points on a radius of 18 m, each crossed by a short line of one entity: a row a point; the lines removed, the arena is the ring inserted alone 35102ms
+     ✓ a ring of 287 points on a radius of 15 m, each crossed by a short line of one entity: a row a point; the lines removed, the arena is the ring inserted alone 19682ms
+ ✓ |kernel-tiny| test/insert/step3-5/promote.test.ts (9 tests) 174ms
+ ✓ |kernel-tiny| test/insert/step3-5/q104.test.ts (14 tests) 2207ms
+   ✓ Q104's residual, sub-classes A and B (notBuilt #4, C-0456; REPORTED): no vertex can stand on F's boundary within the fidelity bound of the contact (7)
+     ✓ seed 4, draw 9 373: no seat on F = 5's boundary within 2 · √2 · attractCm of the contact (3984, 2017) — corridorUnion refused N-57 (2), nothing written 380ms
+     ✓ seed 1, draw 8 419: no seat on F = 1's boundary within 2 · √2 · attractCm of the contact (20, 2116) — corridorUnion refused N-57 (2), nothing written 344ms
+ ✓ |kernel-tiny| test/insert/step3-5/reentry.test.ts (57 tests) 908ms
+ ✓ |kernel-tiny| test/insert/step3-5/register.test.ts (5 tests) 548ms
+ ✓ |kernel-tiny| test/insert/step3-5/rewalk.test.ts (12 tests) 118ms
+
+ Test Files  12 passed (12)
+      Tests  262 passed (262)
+   Start at  15:50:35
+   Duration  125.52s (tests 95%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-030.json

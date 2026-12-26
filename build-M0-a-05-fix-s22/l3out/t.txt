@@ -1,0 +1,1 @@
+end {"cases":1000,"asked":4,"fine":2,"out":0,"ends":{"E_INVARIANT":2,"ok":2}}

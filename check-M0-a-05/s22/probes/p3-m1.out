@@ -1,0 +1,14 @@
+integrated-751: last chain [[57853,80850],[57875,80875]] level 0; asked (57875, 80875) is a point of it; the vertex at (57875, 80875): 41 (level 0), 0.0 cm from the asked point
+integrated-751: E_INVARIANT insert: no route from (57853, 80850) to (57875, 80875) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route's farthest vertex (57932, 80820), 79.1 cm off
+integrated-751: equal to the s15 register's refusal: true
+integrated-751: search {"pa":[57853,80850],"pb":[57875,80875],"ra":0,"rb":0,"ports":32,"lostPorts":0,"starts":1,"startAt":[[57853,80850,39]],"seatA":[57853,80850,39],"seatB":[57875,80875,41],"arcsBefore":0,"arcs":243,"over":false,"reached":13}
+integrated-751: search {"pa":[57853,80850],"pb":[57875,80875],"ra":0,"rb":0,"ports":32,"lostPorts":0,"starts":1,"startAt":[[57853,80850,39]],"seatA":[57853,80850,39],"seatB":[57875,80875,41],"arcsBefore":0,"arcs":243,"over":false,"reached":13}
+flat-8: last chain [[-83683,16569],[-83771,16062]] level 0; asked (-83683, 16569) is a point of it; the vertex at (-83676, 16571): 60 (level 0), 7.3 cm from the asked point
+flat-8: E_INVARIANT insert: no route from (-83676, 16571) to (-83752, 16074) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route's farthest vertex (-83737, 16773), 211.0 cm off
+flat-8: equal to the s15 register's refusal: true
+flat-8: search {"pa":[-83683,16569],"pb":[-83771,16062],"ra":0,"rb":0,"ports":59,"noTarget":true,"starts":1}
+flat-8: search {"pa":[-83683,16569],"pb":[-83771,16062],"ra":0,"rb":1352,"ports":59,"lostPorts":0,"starts":1,"startAt":[[-83676,16571,60]],"seatA":[-83676,16571,60],"seatB":null,"arcsBefore":0,"arcs":106,"over":false,"reached":15}
+flat-8: search {"pa":[-83683,16569],"pb":[-83771,16062],"ra":0,"rb":5408,"ports":59,"lostPorts":0,"starts":1,"startAt":[[-83676,16571,60]],"seatA":[-83676,16571,60],"seatB":null,"arcsBefore":106,"arcs":106,"over":false,"reached":15}
+flat-8: search {"pa":[-83683,16569],"pb":[-83771,16062],"ra":0,"rb":0,"ports":59,"noTarget":true,"starts":1}
+flat-8: search {"pa":[-83683,16569],"pb":[-83771,16062],"ra":0,"rb":1352,"ports":59,"lostPorts":0,"starts":1,"startAt":[[-83676,16571,60]],"seatA":[-83676,16571,60],"seatB":null,"arcsBefore":0,"arcs":106,"over":false,"reached":15}
+flat-8: search {"pa":[-83683,16569],"pb":[-83771,16062],"ra":0,"rb":5408,"ports":59,"lostPorts":0,"starts":1,"startAt":[[-83676,16571,60]],"seatA":[-83676,16571,60],"seatB":null,"arcsBefore":106,"arcs":106,"over":false,"reached":15}

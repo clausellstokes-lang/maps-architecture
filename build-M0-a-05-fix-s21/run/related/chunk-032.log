@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |kernel| test/invariants/expect.test.ts (10 tests) 142ms
+ ✓ |kernel| test/invariants/fixtures.test.ts (145 tests) 1201ms
+ ✓ |kernel| test/invariants/fuzz.test.ts (16 tests) 2574ms
+   ✓ B-FUZZ: the suite on every batch of the fuzz runs (12)
+     ✓ seed 10: no batch the oracles accept is refused by the suite; every arena passes the CI sweep 378ms
+   ✓ §13.2 cost model: the faces the suite reads stay within a constant × touched faces (1)
+     ✓ every checked batch of 12 fuzz runs reads ≤ 12 × max(1, touched) faces 308ms
+   ✓ §13.2 cost model: a count that grows with the arena fails (2)
+     ✓ an L2 lane inside the corner block, then its removal: the same checked counts at k = 4, 8, 12, 16 (an interior block in each) 348ms
+   ✓ B-FUZZ: the suite on warp steps (M0-a-13's moves), the held set and the moved vertices as its context (1)
+     ✓ 48 warp cases over random arrangements: no valid step refused by the suite; every arena passes the CI sweep 440ms
+ ✓ |kernel| test/io/compact.test.ts (5 tests) 2205ms
+   ✓ compactSlots (§3.9, §3.3) (5)
+     ✓ is dense, keeps the arena as it is, and leaves the original untouched 630ms
+     ✓ keeps every stored start, renamed: each vertex's out, each face's outer half-edge and hole entries (C-0207 (10)) 583ms
+     ✓ the next random batch does the same on the compacted copy as on the original 495ms
+ ✓ |kernel| test/io/corrupt.test.ts (16 tests) 201ms
+ ✓ |kernel| test/io/digests.test.ts (2 tests) 824ms
+   ✓ the loaded arena's per-level route digests (§3.9, M0-d-04) (2)
+     ✓ equal the original's on every level, recomputed and maintained, over random arenas 783ms
+
+ Test Files  6 passed (6)
+      Tests  194 passed (194)
+   Start at  15:52:06
+   Duration  11.06s (tests 70%, transform 16%, import 13%, setup 2%)
+
+    Isolate  6 workers spawned · ~111ms startup each (spawn + environment, per file)
+             at least ~555ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-032.json

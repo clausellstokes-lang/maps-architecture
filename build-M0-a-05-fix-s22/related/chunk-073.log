@@ -1,0 +1,23 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |site| test/water/outfalls.test.ts (7 tests) 23ms
+ ✓ |site| test/water/references-row.test.ts (9 tests) 1501ms
+   ✓ Q31: S1 evaluates and reports its declared stage-end row references-resolve (9)
+     ✓ the honest twin: one evaluation reported, passing (the line reads pass with count 1); the row finds zero problems over the committed references 442ms
+ ✓ |site| test/water/rings.test.ts (12 tests) 20ms
+ ✓ |site| test/water/slow-rings.test.ts (19 tests) 2381ms
+   ✓ Q20 class A: the lawful SMALL_RIVER river commits on the seeds S1 refused (N-56 (1)) (7)
+     ✓ seed 2651453823: S1 commits the river on the kernel's proved ring, every hard row green, its shore clear 481ms
+ ✓ |site| test/water/stage.test.ts (10 tests) 2970ms
+   ✓ §4.1's S1 row under a hand-built StageContext (C-0123) (10)
+     ✓ the outer ring is the first L0 chain, committed alone: every L0 face has a boundary before any water exists 423ms
+     ✓ deterministic: two runs on fresh arenas give the same arena, water, sites, land and outfalls 1516ms
+ ✓ |tables| test/cell/cell.test.ts (75 tests) 85ms
+
+ Test Files  6 passed (6)
+      Tests  132 passed (132)
+   Start at  00:26:10
+   Duration  15.05s (tests 49%, transform 34%, import 15%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-073.json

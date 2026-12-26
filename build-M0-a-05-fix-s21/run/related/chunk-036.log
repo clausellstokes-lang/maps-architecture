@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |kernel| test/skeleton/tolerant.test.ts (10 tests) 256ms
+stdout | test/skeleton/translation.test.ts > bounding-box-relative coordinates: the skeleton does not depend on where the face lies (§3.8) > the same rings near the origin and near the lattice’s four far corners give the same skeleton
+[M0-a-11 translation] face sets 417, moved runs validated 1664, downgrades 4, max |Δ| 4.656612873077393e-10 cm
+
+ ✓ |kernel| test/skeleton/translation.test.ts (2 tests) 5634ms
+   ✓ bounding-box-relative coordinates: the skeleton does not depend on where the face lies (§3.8) (2)
+     ✓ the same rings near the origin and near the lattice’s four far corners give the same skeleton 3324ms
+     ✓ the engine reads the rings less their bounding-box corner: its input vertices span from (0, 0) 2308ms
+ ✓ |kernel| test/skeleton/validator.test.ts (12 tests) 23ms
+ ✓ |kernel| test/skeleton/worklimit.test.ts (6 tests) 2348ms
+   ✓ the work limit: 4 · (n + r) + 64 events (§3.8, F-WORK) (6)
+     ✓ inputs built for many events stay inside the law: combs of reflex teeth and holed polygons 2324ms
+ ✓ |kernel| test/tx/chains.test.ts (4 tests) 151ms
+ ✓ |kernel| test/tx/clauses.test.ts (16 tests) 195ms
+ ✓ |kernel-tiny| test/tx/chains.test.ts (4 tests) 145ms
+ ✓ |kernel-tiny| test/tx/clauses.test.ts (16 tests) 178ms
+
+ Test Files  8 passed (8)
+      Tests  70 passed (70)
+   Start at  15:52:52
+   Duration  15.30s (tests 63%, import 17%, transform 17%, setup 2%)
+
+    Isolate  8 workers spawned · ~124ms startup each (spawn + environment, per file)
+             at least ~865ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-036.json

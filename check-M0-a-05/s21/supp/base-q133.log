@@ -1,0 +1,19 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s21/mb/plat
+
+ ✓ |layout| test/districts/q133.test.ts (8 tests) 197666ms
+   ✓ Q133 and Q122’s S6 class: the captured perimeter inputs stand on their rungs (C-0458) (7)
+     ✓ B1 (integrated 195, relief-60 172): the overlay’s correct ring now passes the sum check — the overlay rung 10584ms
+     ✓ A on the site spike (relief-60 183 in both configurations, relief-3000 77): the refused overlay is made in one exact pass — the overlay rung 3953ms
+     ✓ A and B2 on the long run (751: A’s bridge over collapsed segments, the overlay rung; 253: B2’s 9° spike, the buffer rung) 20994ms
+     ✓ x-06’s self-touching plant (3009257304, unlawful input: two counter-clockwise lobes meeting at one vertex): the buffer rung stands, the lobes’ union offset 1559ms
+     ✓ the remaining captured inputs of the long run stand on the rung the fixture names 30403ms
+   ✓ Q133: the long run’s eight seeds derive through S6 and commit (the base pipeline, S8 dropped) (1)
+     ✓ seeds 73 195 243 253 310 476 751 999: no bug, S6's districts hold every coarse face inside a simple perimeter; the buffer rung reported where it stood 130163ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  20:40:53
+   Duration  202.21s (tests 98%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s21/supp/base-q133.json

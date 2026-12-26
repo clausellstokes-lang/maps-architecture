@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |testkit| test/oracles/adapters.test.ts (41 tests) 249ms
+ ✓ |testkit| test/layout/infill-fabric/commit-clause.test.ts (5 tests) 3841ms
+   ✓ T34-1’s commit clause on the M0 (b) face set (5)
+     ✓ curved: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 1361ms
+     ✓ round-joined: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 906ms
+     ✓ triangular: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 766ms
+     ✓ C-shaped: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 467ms
+     ✓ holed: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 337ms
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 5749ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 2982ms
+   ✓ blocks and lanes keyed by the cell (§6.3) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a lineage whose unit is one of the district’s cells 1130ms
+     ✓ a district’s lanes and blocks do not depend on a district after it in lineage order 1633ms
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 259ms
+ ✓ |testkit| test/layout/infill-fabric/relocate.test.ts (3 tests) 15728ms
+   ✓ S8 after a refusal that re-walked the face (C-0243) (3)
+     ✓ F-CUT holed #330 (seed 1): the rung after the 'floor' refusal cuts the live face 563ms
+     ✓ F-CUT holed #464 (seed 1): the rung after the 'floor' refusal cuts the live face 1995ms
+     ✓ holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold 13167ms
+ ✓ |testkit| test/layout/infill-fabric/squared.test.ts (7 tests) 353ms
+
+ Test Files  6 passed (6)
+      Tests  64 passed (64)
+   Start at  03:11:15
+   Duration  33.24s (tests 81%, transform 10%, import 8%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-091.json

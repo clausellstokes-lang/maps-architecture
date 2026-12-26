@@ -1,0 +1,77 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/clearGround.test.ts (22 tests | 3 failed) 55173ms
+   ❯ LINES 1 and 2 (round S22): fewer readings, the same insertion (18)
+     × chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the shortcut is taken 1306ms
+     × register/pass2.json, 4 cases: the two ways leave the same 2606ms
+     × register/s9-register.json, 5 cases: the two ways leave the same 519ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 31 passed (34)
+   Start at  21:37:04
+   Duration  57.62s (tests 97%, transform 2%, import 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the shortcut is taken
+Error: Property failed after 49 tests
+{ seed: 20261225, path: "48", endOnFailure: true }
+Counterexample: [1145109489,4.765059729343267e-147,1.2885087341645754e-169]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/clearGround.test.ts:231:8
+    229|
+    230|   it('chains over mostly empty ground, every level: the two ways leave…
+    231|     fc.assert(fc.property(fc.integer({ min: 1, max: 0x7fffffff }), sha…
+       |        ^
+    232|       const rnd = generator(seed);
+    233|       const n = intIn(rnd, 1, 3);
+
+Caused by: AssertionError: chain 0, the kernel against the old way: line 2: work 218 [["insert.points",12],["insert.attractQueries",180],["insert.crossings",2],["insert.placementCandidates",4],["tx.facesWalked",20]] | now: work 211 [["insert.points",12],["insert.attractQueries",173],["insert.crossings",2],["insert.placementCandidates",4],["tx.facesWalked",20]]
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:235:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/pass2.json, 4 cases: the two ways leave the same
+AssertionError: chain 1, the kernel against the old way: line 2: work 3795 [["insert.points",326],["insert.attractQueries",3258],["insert.placementCandidates",37],["insert.crossings",2],["tx.facesWalked",172]] | now: work 3787 [["insert.points",326],["insert.attractQueries",3250],["insert.placementCandidates",37],["insert.crossings",2],["tx.facesWalked",172]]
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:272:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s9-register.json, 5 cases: the two ways leave the same
+AssertionError: chain 0, the kernel against the old way: line 2: work 3455 [["insert.points",313],["insert.attractQueries",2780],["insert.placementCandidates",188],["insert.crossings",4],["tx.facesWalked",170]] | now: work 3431 [["insert.points",313],["insert.attractQueries",2756],["insert.placementCandidates",188],["insert.crossings",4],["tx.facesWalked",170]]
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:272:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

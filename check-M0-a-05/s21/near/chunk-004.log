@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/tx/removals.test.ts (32 tests) 340ms
+ ✓ |kernel| test/tx/shape.test.ts (30 tests) 564ms
+ ✓ |kernel-tiny| test/tx/removals.test.ts (32 tests) 399ms
+ ✓ |kernel-tiny| test/tx/shape.test.ts (30 tests) 573ms
+
+ Test Files  4 passed (4)
+      Tests  124 passed (124)
+   Start at  18:45:06
+   Duration  5.83s (transform 47%, tests 36%, import 15%, setup 3%)
+
+    Isolate  4 workers spawned · ~120ms startup each (spawn + environment, per file)
+             at least ~359ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s21/near/chunk-004.json

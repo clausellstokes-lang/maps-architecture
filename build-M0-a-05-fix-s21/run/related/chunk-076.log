@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |testkit| test/constructive/indexes.test.ts (13 tests) 1695ms
+   ✓ index/slot-reuse-stage reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 534ms
+   ✓ index/slot-reuse-districts reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 798ms
+ ✓ |testkit| test/constructive/numeric.test.ts (17 tests) 542ms
+ ✓ |testkit| test/constructive/profiles.test.ts (15 tests) 1119ms
+   ✓ remove/split-rejoin-profile composed with the kernel (integration-g7 B-1) (2)
+     ✓ split then re-joined, the original profile bit for bit on 200 draws 877ms
+ ✓ |testkit| test/constructive/replay.test.ts (140 tests) 3045ms
+   ✓ the fixtures insertion could erase survive their insertion prefix on M0-a-04 / 05's insertChain (6)
+     ✓ move/warp-kerb-near-vertex: the named geometry stands at the fixture’s step 352ms
+     ✓ remove/promotion-near-finer-vertex: the named geometry stands at the fixture’s step 337ms
+ ✓ |testkit| test/crosshost/answers.test.ts (3 tests) 1856ms
+   ✓ the runner checks the thread a Node leg's answer names (3)
+     ✓ a leg that never answers is killed at the time limit and failed with "no answer within <ms> ms" 1518ms
+ ✓ |testkit| test/crosshost/blocked.test.ts (5 tests) 1233ms
+   ✓ a browser absent from the cache is blocked by the no-download rule, never faked (5)
+     ✓ plans each browser leg blocked, naming the absent executable inside the empty cache 484ms
+     ✓ a run with the empty cache: the browser runs blocked with no cells, the Node legs ran, the folder still empty, verdict incomplete 741ms
+
+ Test Files  6 passed (6)
+      Tests  193 passed (193)
+   Start at  16:29:46
+   Duration  21.89s (tests 45%, transform 30%, import 23%, setup 1%)
+
+  Transform  |testkit| transforming modules took 6.38s · 30% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-076.json

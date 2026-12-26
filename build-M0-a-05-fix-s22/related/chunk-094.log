@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |testkit| test/parity/ngfaces.test.ts (9 tests) 24ms
+ ✓ |testkit| test/parity/parity.test.ts (35 tests) 58ms
+ ✓ |testkit| test/runner/constructive.test.ts (154 tests) 48265ms
+   ✓ every M0 case of the constructive set runs against the kernel and returns its stated outcome (C-0110) (136)
+     ✓ limit/no-input-offsetface-empty 1273ms
+     ✓ limit/cap-rebuild-threshold 41845ms
+     ✓ the run over the whole set counts the known findings apart, none stale, none pending 809ms
+ ✓ |testkit| test/runner/deferred.test.ts (9 tests) 5236ms
+   ✓ the report's deferred counts equal M0-k-02's tags (C-0038) (5)
+     ✓ the counts report and its summary carry the same deferred counts 306ms
+   ✓ the summary names each ladder fixture whole and reports the oracle draw guard (the hardening round S1: N-12, N-13) (2)
+     ✓ §13.1's ≥ 10⁵ unattracted draws are reported per oracle primitive (met at this size, projected to 10⁶), never asserted 4337ms
+ ✓ |testkit| test/runner/judges.test.ts (31 tests) 15113ms
+   ✓ splitFace: the children tile the PARENT (C-0240 (1); §13.1 integer area2 equality) (6)
+     ✓ the fuzz primitive: a child shrunk behind the split is invalid on every split, for the tiling 404ms
+   ✓ the whole-arena sweep after every writer (§13.1 "checked after every operation") (3)
+     ✓ corridorUnion: a write behind the commit (an edge pulled across the frame) is caught by the sweep 1409ms
+   ✓ a writer's typed result: a refusal must keep the arena, a mandatory chain is never refused for precision (6)
+     ✓ insertChain: a refusal returned after the batch committed (a refused batch that writes) is caught 320ms
+     ✓ corridorUnion: a refusal returned after the batch committed (a refused batch that writes) is caught 2173ms
+   ✓ the sampled determinism harnesses (M0-d-08, one input in 97) (2)
+     ✓ a renumbering divergence is caught on every sampled input 1466ms
+     ✓ a permutation divergence is caught on every sampled input 1491ms
+   ✓ the services' judges catch a planted wrong value (6)
+     ✓ offsetFace (offsetFace planted) 3348ms
+     ✓ kerb (kerb planted) 1389ms
+     ✓ query (query planted) 307ms
+     ✓ encodeArena (encodeArena planted) 323ms
+     ✓ tileRings (tileRings planted) 306ms
+ ✓ |testkit| test/runner/ladders.test.ts (9 tests) 492ms
+   ✓ the kernel ladders’ coverage table (§13.1; C-0085, C-0109) (7)
+     ✓ names the two kernel ladders and nothing of the stage ladders 479ms
+
+ Test Files  6 passed (6)
+      Tests  247 passed (247)
+   Start at  00:40:52
+   Duration  78.06s (tests 89%, transform 5%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-094.json

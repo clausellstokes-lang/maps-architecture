@@ -1,0 +1,90 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/ladders/coverage.test.ts (17 tests) 142209ms
+   ✓ the combined report (C-0109) (5)
+     ✓ every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered 141857ms
+ ✓ |testkit| test/ladders/lifecycle.test.ts (2 tests) 68ms
+ ✓ |testkit| test/ladders/plain.test.ts (1 test) 116377ms
+   ✓ the plain flat fixture (runBase(FLAT_BLUEPRINT, 1)) (1)
+     ✓ reaches no stage rung outside F-CUT; F-CUT’s rungs counted (the baseline); bugs empty 116373ms
+ ✓ |testkit| test/ladders/rungs-growth.test.ts (12 tests) 48533ms
+   ✓ the plain chain (1)
+     ✓ plain/chain — the small flat town through S6 and the fields: no stage code at all 7028ms
+   ✓ F-WALL’s gate rungs and F-WORK on S3’s slice (3)
+     ✓ wall/redraw — two picks at one node: the later is re-drawn from its next candidate, and both stand 2425ms
+     ✓ wall/drop — the later pick ranks only the same node: three re-draws, then dropped and reported 2364ms
+     ✓ work/route-s3 — route.nodes’ limit 1: every gate route unserved, work_cut with the count 1736ms
+   ✓ F-NUM, F-WORK and F-BUDGET-STAGE on S5’s Stage objects (6)
+     ✓ growth/re-propose — proposal 2 refused E_BELOW_MIN_EDGE at attempt 0: re-proposed from the next attempt stream, and it stands 4552ms
+     ✓ growth/reject — proposal 2 refused at every attempt: re-proposed once, then rejected with a report line 4809ms
+     ✓ work/growth — growth.proposals floor 12: the queue closes at 12, work_cut with the count 4415ms
+     ✓ budget/top-up — stage 3 (unwalled) short by 30 %: one top-up, its shortfall reported 4634ms
+     ✓ budget/accept — stage 3 (unwalled) short by 75 %: one top-up, then the shortfall left accepted and reported (§5.2’s order; notes row 3) 4750ms
+     ✓ budget/accept, the walled form — stage 1 (walled) short by 50 %: its top-up is M1’s, the shortfall accepted and reported 2239ms
+   ✓ F-WORK on S6’s Stage object and the fields’ pass 1 (2)
+     ✓ work/grower — grower.turns floor 5: the grower stops at 5 turns, the leftover rule assigns the rest, work_cut 4688ms
+     ✓ work/fields — field.cells floor 1 000: the fields one step coarser, work_cut with the count 4889ms
+ ✓ |testkit| test/ladders/rungs-river.test.ts (9 tests) 4997ms
+   ✓ F-RIVER on S1’s RiverStrategy (5)
+     ✓ river/sink — a 3 m sink on the valley’s axis: carved deeper (rung 1, tier 2), within carveMaxCm, delivered full 374ms
+     ✓ work/hydro — hydro.cells floor 1: the hydrology one step coarser (R12-5’s cell), work_cut with the count 394ms
+   ✓ F-WALL’s trace rungs on the registered EnceinteStrategy (3)
+     ✓ wall/reoffset — a 60 m notch whose walls the pull brings together: the re-offset rung holds 1855ms
+     ✓ wall/union-simplify — a bent slot whose walls the smoothing carries over each other, a gate on its wall: the re-offset loses the gate, the union-simplify holds 1864ms
+ ✓ |testkit| test/ladders/rungs-route.test.ts (4 tests) 43931ms
+   ✓ F-ROUTE on S4’s Stage object (the small river town, seed 2) (4)
+     ✓ route/another-site — the nearest site given up, the route re-solved: another_site held; the water-bound inward part unserved 18861ms
+     ✓ route/slope — through’s grade limit 0.01 %: the re-solve relaxes through → primary, held 8455ms
+     ✓ route/unserved — every class limited: through → primary → track → path, then the destination unserved (no path) 8347ms
+     ✓ work/route-s4 — route.nodes’ limit 1: the re-solve is cut, work_cut with the count, then unserved (F-WORK, C-0085) 8265ms
+ ✓ |testkit| test/ladders/rungs-s8.test.ts (12 tests) 18856ms
+   ✓ each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) (7)
+     ✓ cut/reflex — the L’s top face is split at its reflex vertex first: the pre-cut takes, nothing else 1244ms
+     ✓ cut/antenna — the small flat town (seed 5): a face whose ring carries a dead-end way’s antenna is split from its tip 8261ms
+   ✓ S8’s warnings in the generation report (§5.4) (1)
+     ✓ the small flat town (seed 2) through the base chain, S8 on one district: the report’s S8 entry holds every code and count of the district’s record, no other stage any of them 6511ms
+   ✓ F-WORK on S8’s cut counters (C-0085) (1)
+     ✓ work/cut — two districts under cut.recursionDepth floor 2: the recursion stops at depth 2, work_cut with the count, the faces there blocks 464ms
+   ✓ the plain district and the reader (3)
+     ✓ plain/s8 — a 200 m × 150 m rectangle district takes no F-CUT rung beyond (a) at attempt 0, no work_cut 398ms
+     ✓ plain/s8-convex — a regular hexagon district (110 m radius; convex, not a rectangle) takes no F-CUT rung beyond (a) at attempt 0, no work_cut (notes row 8) 1396ms
+ ✓ |testkit| test/ladders/table.test.ts (15 tests) 31ms
+ ✓ |testkit| test/layout/districts/collinear-chain.test.ts (3 tests) 6313ms
+   ✓ S6 on a boundary with collinear vertices (N-56 (2)) (3)
+     ✓ seed 1165799859: the collinear kind is taken — S6 commits the clean outline’s perimeter 2589ms
+     ✓ a natural outline with a collinear vertex (seed 103): S6 commits the merged outline’s perimeter — the shift the round makes, by rule 1518ms
+     ✓ self-touching 2191303060 was the collinear defect (its outline carries two collinear vertices): now absorbed; coincident 2708765650 (the ring given twice) absorbed on the buffer rung since round S4 2203ms
+ ✓ |testkit| test/layout/districts/renumber.test.ts (2 tests) 2507ms
+   ✓ S6’s batch through the issue-order harness (M0-d-08) (2)
+     ✓ commits bit for bit alike: fresh, again, slots reversed, slots renumbered 1413ms
+     ✓ every grower’s turns reproduce under a slot renumbering: the same turn log, seeds, districts and seams 1091ms
+stdout | test/layout/growth-s5cd/bar-1.test.ts > the S5 bar on the flat fixture, seeds 1 – 6 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"1-6","junctions":{"p5":75.63588239200763,"median":92.51744859103935,"share4":0.01937046004842615},"drift":{"windows":0,"p50":null,"over90":0},"seeds":[{"seed":1,"p5":70.86877099597154,"median":92.82461493034462,"share4":0,"grown":59},{"seed":2,"p5":80.86688332720209,"median":91.56587927845521,"share4":0,"grown":60},{"seed":3,"p5":79.07165915782,"median":91.25409865246661,"share4":0.015384615384615385,"grown":55},{"seed":4,"p5":64.28480071729325,"median":92.49081739775913,"share4":0.08108108108108109,"grown":59},{"seed":5,"p5":77.33354576069296,"median":93.0016694216088,"share4":0.013888888888888888,"grown":61},{"seed":6,"p5":77.73382892572208,"median":93.21526901597595,"share4":0,"grown":54}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-1.test.ts (7 tests) 58913ms
+   ✓ the S5 bar on the flat fixture, seeds 1 – 6 (7)
+     ✓ seed 1 12142ms
+     ✓ seed 2 10235ms
+     ✓ seed 3 9686ms
+     ✓ seed 4 10182ms
+     ✓ seed 5 8485ms
+     ✓ seed 6 8089ms
+stdout | test/layout/growth-s5cd/bar-2.test.ts > the S5 bar on the flat fixture, seeds 7 – 12 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"7-12","junctions":{"p5":75.37095081496875,"median":92.04136315855351,"share4":0.03132530120481928},"drift":{"windows":0,"p50":null,"over90":0},"seeds":[{"seed":7,"p5":74.67511161104238,"median":92.95204531888204,"share4":0.05970149253731343,"grown":51},{"seed":8,"p5":75.24221694205687,"median":92.27344760419153,"share4":0.014285714285714285,"grown":57},{"seed":9,"p5":77.4799057535864,"median":92.42595537602402,"share4":0.043478260869565216,"grown":57},{"seed":10,"p5":67.26874981902567,"median":90.6780005983062,"share4":0.04225352112676056,"grown":55},{"seed":11,"p5":80.68767193637294,"median":91.98410890231811,"share4":0,"grown":55},{"seed":12,"p5":71.53435533923846,"median":92.39382458788359,"share4":0.02857142857142857,"grown":53}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-2.test.ts (7 tests) 54978ms
+   ✓ the S5 bar on the flat fixture, seeds 7 – 12 (7)
+     ✓ seed 7 9071ms
+     ✓ seed 8 9614ms
+     ✓ seed 9 9317ms
+     ✓ seed 10 7704ms
+     ✓ seed 11 9464ms
+     ✓ seed 12 9722ms
+
+ Test Files  12 passed (12)
+      Tests  91 passed (91)
+   Start at  07:40:56
+   Duration  511.17s (tests 98%, import 1%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/related/chunk-044.json

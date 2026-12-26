@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |testkit| test/scaffold/smoke.test.ts (3 tests) 15ms
+ ✓ |testkit| test/scanner/scanner.test.ts (76 tests) 8474ms
+   ✓ a deny-list at the committed size (N-36: one load per run, every class a digest-keyed set) (1)
+     ✓ a synthetic list at the committed counts loads and the planted hits are found on it 8144ms
+
+ Test Files  2 passed (2)
+      Tests  79 passed (79)
+   Start at  16:45:33
+   Duration  13.90s (tests 62%, transform 27%, import 10%)
+
+  Transform  |testkit| transforming modules took 3.69s · 27% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-095.json

@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |site| test/water/faces.test.ts (8 tests) 543ms
+   ✓ §4.2 S1 (8): water faces with shore and bank edges; land components by flood fill (7)
+     ✓ note 4: a part holding no course point deep inside it is seeded from an interior point; a part with no point 1 m inside is dropped and reported, never silent 408ms
+ ✓ |site| test/water/hardening-s4.test.ts (6 tests) 17658ms
+   ✓ Q114: a bank outfall the snap moves across a hydro cell edge takes the cell holding its moved point (2)
+     ✓ seed 1 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 567ms
+     ✓ seed 2 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 461ms
+   ✓ Q115: SMALL_RIVER seeds 1890815356 and 2893352673 — the fast ring's `near the edge` is the river's own bank grazing the edge; the kernel's ring commits (lawful) (2)
+     ✓ seed 2893352673: a course point lies its half-width plus 18 cm inside the edge; the fast ring is refused `near the edge`, the kernel's ring commits with every hard row green, nothing refused 351ms
+   ✓ Q122 (S1): a ring the clean leaves under SLIVER_AREA_CM2 is dropped before the proofs — relief-3000 seed 184 commits (2)
+     ✓ relief-3000 (default configuration) seed 184: the river's fast ring refused `a pocket inside a pocket`, the kernel's ring commits — S1 no longer refuses the lawful river 16090ms
+ ✓ |site| test/water/hardening-s5.test.ts (4 tests) 9ms
+ ✓ |site| test/water/outfalls-rows.test.ts (8 tests) 8222ms
+   ✓ a body's cells by rows give the outfalls the reading of every side gives: hand-built water (5)
+     ✓ a body no centre lies in, one off the grid, one of two parts, and none at all 464ms
+     ✓ rings drawn on the half-cell lattice, crossing themselves or not 1841ms
+   ✓ the river fixtures' outfalls (3)
+     ✓ seed 2, rolling: the same list, no centre read against every side 1212ms
+     ✓ seed 5, hilly: the same list, no centre read against every side 3640ms
+ ✓ |site| test/water/outfalls.test.ts (7 tests) 27ms
+ ✓ |site| test/water/references-row.test.ts (9 tests) 1834ms
+   ✓ Q31: S1 evaluates and reports its declared stage-end row references-resolve (9)
+     ✓ the honest twin: one evaluation reported, passing (the line reads pass with count 1); the row finds zero problems over the committed references 446ms
+     ✓ a context with no sink still evaluates the row: the breach is refused all the same, the honest run commits 311ms
+
+ Test Files  6 passed (6)
+      Tests  42 passed (42)
+   Start at  16:29:11
+   Duration  34.67s (tests 84%, transform 9%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-072.json

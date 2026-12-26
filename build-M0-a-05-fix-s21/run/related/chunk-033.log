@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |kernel| test/io/format.test.ts (4 tests) 85ms
+ ✓ |kernel| test/io/outer-ring.test.ts (3 tests) 81ms
+ ✓ |kernel| test/io/roundtrip.test.ts (13 tests) 7108ms
+   ✓ the arena block round trip (§13.1, §3.9) (10)
+     ✓ loads the chunks in any order: partitions are taken level by level, key by key (§3.9 *Load*) 1552ms
+     ✓ a loaded arena takes further batches as the original does: same arena after each, and round-trips again 1001ms
+     ✓ random batch arenas (default mix): save → load → save byte-identical, equal, every hard invariant 2574ms
+     ✓ random batch arenas (along mix): save → load → save byte-identical, equal, every hard invariant 1645ms
+ ✓ |kernel| test/medial/axis.test.ts (27 tests) 74040ms
+   ✓ medialAxis — a holed face is a graph with h cycles (5)
+     ✓ h = 1 … 4 holes, rotated and placed anywhere, holes in either orientation: connected, exactly h independent cycles 2965ms
+     ✓ M0-a-11's §13.1 holed polygons at seeds 1, 2 and 3 (1 000 each; holes 50 cm and more from the other rings, corners ≥ 6°): resolved, connected, exactly h cycles 54325ms
+     ✓ every face whose rings keep 8 – 60 cm from each other (holes and a slot of one ring), rotated anywhere: resolved, connected, exactly h cycles 4186ms
+   ✓ medialAxis — narrow passages (the pieces near another ring refined, C-0176 (1)) (4)
+     ✓ below the bound the construction cannot resolve the passage (C-0176 (4)): a hole 2 – 4 cm from the outer ring (pieces stuck at the 8 cm floor), or 5 – 7 cm from it all round (the refinement's bound reached), is answered, unresolved, every node inside and no arc meeting a ring 715ms
+   ✓ medialAxis — §3.11 and the refusals (7)
+     ✓ never throws on random lattice ring sets (self-crossing, repeated, touching): every node inside by the even–odd rule, no arc meeting a ring 10837ms
+ ✓ |kernel| test/num/api-surface.test.ts (4 tests) 23ms
+ ✓ |kernel| test/num/equivalence.test.ts (25 tests) 3078ms
+   ✓ N-3: the crossing-number sites ≡ exact.ts's reading for each (open / closed / strict; even–odd / non-zero; lattice / doubled) (4)
+     ✓ on 3 000 small random ring sets against every lattice and doubled query of their box 1442ms
+     ✓ on the fuzz arenas: every level's face rings, alone and as one ring set, against vertices, doubled vertices and edge midpoints 704ms
+   ✓ N-4: every spelt constant holds its one home's value; every div is divScaled (3)
+     ✓ each site's constant equals its home's, or the site imports the name 356ms
+
+ Test Files  6 passed (6)
+      Tests  76 passed (76)
+   Start at  15:52:08
+   Duration  91.18s (tests 93%, import 4%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-033.json

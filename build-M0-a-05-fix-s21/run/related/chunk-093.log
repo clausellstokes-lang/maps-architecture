@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |testkit| test/oracles/rings.test.ts (10 tests) 491ms
+   ✓ the face count after snapping (§3.7) (4)
+     ✓ agrees with the loop count on simple rings 425ms
+ ✓ |testkit| test/oracles/split.test.ts (10 tests) 13985ms
+   ✓ the split decision reads the warning list only (7)
+     ✓ gives the verdict the split of its warnings whatever the geometry, ours and the oracle 8325ms
+   ✓ a planted 2 cm shift in ours fails the unattracted comparison (3)
+     ✓ booleans: ours with every boundary point moved 2 cm out or in fails; ours unshifted passes 2800ms
+     ✓ buffers: ours buffered 2 cm wider fails; the other oracle’s buffer passes 2832ms
+ ✓ |testkit| test/parity/check.test.ts (16 tests) 75ms
+ ✓ |testkit| test/parity/metrics.test.ts (27 tests) 489ms
+   ✓ R4 on block OBB axes (C-0018) (3)
+     ✓ uniformly random orientations give ≈ 0 407ms
+ ✓ |testkit| test/parity/ngfaces.test.ts (9 tests) 27ms
+ ✓ |testkit| test/parity/parity.test.ts (35 tests) 61ms
+
+ Test Files  6 passed (6)
+      Tests  107 passed (107)
+   Start at  16:45:07
+   Duration  25.32s (tests 62%, transform 23%, import 14%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-093.json

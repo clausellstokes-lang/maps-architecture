@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |kernel| test/digest/levelDigest.test.ts (94 tests) 4157ms
+   ✓ the update on slots: many operations in one batch, slots freed and taken again (C-0569) (16)
+     ✓ 200 lanes cut by splitFace: in one batch, and in 200 batches, the digests are the recomputed ones and each other's 954ms
+ ✓ |kernel| test/dmath/properties.test.ts (7 tests) 52ms
+ ✓ |kernel| test/dmath/readers.test.ts (6 tests) 38ms
+ ✓ |kernel| test/arr/booleans-buffers/offset-inset.test.ts (22 tests) 4500ms
+   ✓ offsetFace (§3.7: face − ⋃ buffer(edgeᵢ, dᵢ)) (10)
+     ✓ a run of edges shorter than the setback: every point kept lies at least d from every edge (round ends, C-0196 (3)) 354ms
+   ✓ §13.1 properties (2)
+     ✓ insetRing empties monotonically: each inset inside the one before, the area never growing, once collapsed always collapsed 945ms
+     ✓ offset(−d) ∘ offset(+d) ⊆ original (within the snap, perimeter × 1 cm; within perimeter × √2 · attractCm where a step moved a feature, §3.7 — the perimeter of both sets) 2685ms
+ ✓ |kernel| test/arr/booleans-buffers/onepass.test.ts (21 tests) 3795ms
+   ✓ a crossing is rounded once, to its nearest lattice point, a half away from zero (§3.2 (1)) (3)
+     ✓ equals the exact quotient at every size up to the lattice’s edge, whichever segment comes first and whichever way each runs 356ms
+   ✓ the region is what the operands’ own winding numbers say, and its rings are valid (1)
+     ✓ over random operands, every operation and both fill rules 2053ms
+   ✓ the operands’ order: rings permuted or started elsewhere give the same bytes (1)
+     ✓ over random operands at every size 625ms
+   ✓ one operand, two, five; one reader, several (2)
+     ✓ several readers in one call get what one call each gives, at k = 1, 2 and 5, under both rules 538ms
+ ✓ |kernel| test/arr/booleans-buffers/second-try.test.ts (11 tests) 3258ms
+   ✓ the overlay first: a region it gives is its own, and the engine is never called (2)
+     ✓ booleans, buffer, offsetFace and insetRing on inputs the overlay commits 523ms
+   ✓ Q222: S6’s overlay at relief-60 seed 183 (1)
+     ✓ the overlay refuses for want of a route; booleans commits, its ring 50 m from the boundary at every vertex 2426ms
+
+ Test Files  6 passed (6)
+      Tests  161 passed (161)
+   Start at  23:44:32
+   Duration  20.72s (tests 80%, transform 13%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-021.json

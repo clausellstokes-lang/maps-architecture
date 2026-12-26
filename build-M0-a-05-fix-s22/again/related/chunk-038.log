@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |kernel| test/tx/dryrun.test.ts (13 tests) 383ms
+ ✓ |kernel| test/tx/expect.test.ts (9 tests) 128ms
+ ✓ |kernel| test/tx/fixtures.test.ts (5 tests) 242ms
+ ✓ |kernel| test/tx/forms.test.ts (39 tests) 372ms
+ ✓ |kernel| test/tx/fuzz.test.ts (60 tests) 2601ms
+ ✓ |kernel| test/tx/hardening.test.ts (15 tests) 691ms
+   ✓ S7: a batch on an arena whose index was rebuilt (every record in a partition, as after a load, §3.9) commits as on the incremental index (3)
+     ✓ regression 51 × 15 485 863 (default mix), 20 batches 328ms
+ ✓ |kernel-tiny| test/tx/dryrun.test.ts (13 tests) 335ms
+ ✓ |kernel-tiny| test/tx/expect.test.ts (9 tests) 120ms
+ ✓ |kernel-tiny| test/tx/fixtures.test.ts (5 tests) 297ms
+ ✓ |kernel-tiny| test/tx/forms.test.ts (39 tests) 391ms
+ ✓ |kernel-tiny| test/tx/fuzz.test.ts (60 tests) 2608ms
+ ✓ |kernel-tiny| test/tx/hardening.test.ts (15 tests) 737ms
+   ✓ S7: a batch on an arena whose index was rebuilt (every record in a partition, as after a load, §3.9) commits as on the incremental index (3)
+     ✓ regression 51 × 15 485 863 (default mix), 20 batches 307ms
+
+ Test Files  12 passed (12)
+      Tests  282 passed (282)
+   Start at  02:27:26
+   Duration  17.37s (tests 57%, transform 25%, import 15%, setup 3%)
+
+  Transform  |kernel| transforming modules took 2.16s · 27% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-038.json

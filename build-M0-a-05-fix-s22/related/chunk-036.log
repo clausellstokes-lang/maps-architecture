@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |kernel| test/skeleton/spikeclass.test.ts (46 tests) 961ms
+   ✓ the spike class: events within 1 mm and 1 cm coalesced at the event validate (§3.8; Q180 (a), hardening round S7) (46)
+     ✓ fusion river seed 7 water #0 (4): validates for every use it failed on, byte for byte 434ms
+stdout | test/skeleton/spur.test.ts > property: exact spurs anywhere change nothing but the edge map (N-52 (3)) > rectangles, L, T and notched shapes and holed polygons with 1 – 4 random spurs, reseated
+[M0-a-11 spur property] 530 faces, 1312 spurs: 530 validated, 0 downgraded (each as its spur-free face)
+
+ ✓ |kernel| test/skeleton/spur.test.ts (18 tests) 5175ms
+   ✓ property: exact spurs anywhere change nothing but the edge map (N-52 (3)) (1)
+     ✓ rectangles, L, T and notched shapes and holed polygons with 1 – 4 random spurs, reseated 5130ms
+ ✓ |kernel| test/skeleton/tolerant.test.ts (10 tests) 262ms
+stdout | test/skeleton/translation.test.ts > bounding-box-relative coordinates: the skeleton does not depend on where the face lies (§3.8) > the same rings near the origin and near the lattice’s four far corners give the same skeleton
+[M0-a-11 translation] face sets 417, moved runs validated 1664, downgrades 4, max |Δ| 4.656612873077393e-10 cm
+
+ ✓ |kernel| test/skeleton/translation.test.ts (2 tests) 6144ms
+   ✓ bounding-box-relative coordinates: the skeleton does not depend on where the face lies (§3.8) (2)
+     ✓ the same rings near the origin and near the lattice’s four far corners give the same skeleton 3561ms
+     ✓ the engine reads the rings less their bounding-box corner: its input vertices span from (0, 0) 2580ms
+ ✓ |kernel| test/skeleton/validator.test.ts (12 tests) 26ms
+ ✓ |kernel| test/skeleton/worklimit.test.ts (6 tests) 2487ms
+   ✓ the work limit: 4 · (n + r) + 64 events (§3.8, F-WORK) (6)
+     ✓ inputs built for many events stay inside the law: combs of reflex teeth and holed polygons 2469ms
+
+ Test Files  6 passed (6)
+      Tests  94 passed (94)
+   Start at  23:50:56
+   Duration  18.32s (tests 86%, transform 8%, import 5%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-036.json

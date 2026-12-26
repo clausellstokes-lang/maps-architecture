@@ -1,0 +1,24 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |site| test/terrain/range.test.ts (8 tests) 2121ms
+   ✓ the one door (the checker's source facts) (2)
+     ✓ no source of @plat/site writes an Int32Array's cells but range.ts (a type-checked scan) 2013ms
+ ✓ |site| test/terrain/raster.test.ts (10 tests) 358ms
+ ✓ |site| test/terrain/relief-bar.test.ts (3 tests) 727ms
+   ✓ §13.1 / §16 M0 (e): the relief fixtures (the exit bar) (3)
+     ✓ the same bar at TOWN and METROPOLIS: the 3 000 m fixture stores unclamped, the 40 000 m one clamps and counts 340ms
+ ✓ |site| test/terrain/resources.test.ts (17 tests) 438ms
+ ✓ |site| test/terrain/sampler.test.ts (7 tests) 171ms
+ ✓ |site| test/terrain/strategy.test.ts (13 tests) 2008ms
+   ✓ baseTerrain.terrain(bp, ctx, k) (§4.12) (8)
+     ✓ two runs of one blueprint and seed are byte-identical; another seed gives another terrain 1214ms
+   ✓ S1 (1)'s heightfield mechanism (§4.2 S1 (1)) (5)
+     ✓ adds the fine octave inside the frame (the built extent at S1) only: the margin is the coarse grid's bilinear refinement 405ms
+
+ Test Files  6 passed (6)
+      Tests  58 passed (58)
+   Start at  00:24:43
+   Duration  11.30s (tests 55%, import 22%, transform 21%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-071.json

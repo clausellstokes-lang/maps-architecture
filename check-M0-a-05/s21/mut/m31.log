@@ -1,0 +1,2000 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s21/m2/plat
+
+ ❯ |kernel| test/insert/step3-5/ownPoint.test.ts (34 tests | 16 failed) 53007ms
+   ❯ LINE 1: a chain's own point on another chain's run carries (shape, entity) (12)
+     × the straight fixture — C along A's run through an own point: exactly one row; A removed, the arena is C inserted alone 75ms
+     × the other way round: C removed, the row goes with it and the flag restores A's edge 22ms
+     × an own point where the other chain only crosses 26ms
+     × an own point where the other chain only ends (the end a split of a third run, which goes first) 22ms
+     × an own point on a split vertex that stood before; the chain that made it goes first, then the run it split 23ms
+     × a rider on one side: C shares x up to the point and leaves it there 10ms
+     ✓ a point where the chain ends, and one it passes twice: no row (its rows are not on exactly two edges) 26ms
+     ✓ a chain of two entities: one row each 12ms
+     ✓ two roles of one entity, the second with an own point where another chain crosses the first: one row 22ms
+     ✓ a second role of the entity through the same own point: the row stands for both, never twice 13ms
+     ✓ an identical copy of a chain: no row, no vertex and no edge more — the points carry no flag 12ms
+     ✓ N-23's P3: a third chain attached at an own point and removed leaves the arena as before it 61ms
+   ❯ LINE 1: a bend of the path is the chain's own point; a vertex within 0.71 cm of its line is not (12)
+     × a segment led through a split vertex 1 cm above its line: one row; the vertex stays the chain's when the others go 14ms
+     × a segment led through a split vertex 1 cm below its line: one row; the vertex stays the chain's when the others go 20ms
+     × a segment led through a split vertex 5 cm above its line: one row; the vertex stays the chain's when the others go 16ms
+     × a segment led through a split vertex 5 cm below its line: one row; the vertex stays the chain's when the others go 33ms
+     × a segment led through a split vertex 14 cm above its line: one row; the vertex stays the chain's when the others go 16ms
+     × a segment led through a split vertex 14 cm below its line: one row; the vertex stays the chain's when the others go 15ms
+     × a segment led through a split vertex 25 cm above its line: one row; the vertex stays the chain's when the others go 13ms
+     × a segment led through a split vertex 25 cm below its line: one row; the vertex stays the chain's when the others go 13ms
+     ✓ two bends on one segment: two rows 37ms
+     ✓ three bends on one segment, the middle one the farthest: three rows (both halves are judged) 30ms
+     ✓ two vertices 1 cm off the line, equally far: one row, at the lower lattice point — in either direction of the chain 38ms
+     ✓ four plain crossings on a slanted chain, each off its line by less than the hot pixel: no row; the crossings gone, the chain as inserted alone 45ms
+   ✓ LINE 1: the level view — edges, rows and vertices of the batch's level or coarser alone decide (4)
+     ✓ one L1 entity inserted twice over a finer L3 chain: no row of it, and none at all 10ms
+     ✓ a second role of an L1 entity with an own point where a finer L2 chain ends: no row — nobody else is there at L1 11ms
+     ✓ a finer vertex the farthest from the segment: passed over — no L1 row on an L3 vertex 15ms
+     ✓ a finer vertex the farthest from the segment splits no span: the bends beside it are judged as if it were not there 23ms
+   ✓ LINE 1: a chain given again is the run it already is (§3.6, item 130 (e)): a row only where this insertion laid an edge (3)
+     ✓ e crossed twice, then given again through all four points: the arena unchanged; both crossings gone, e as inserted alone 30ms
+     ✓ e ends on c and is then given on from there: one row, at the seam 21ms
+     ✓ the same over an old crossing: a row at the seam, none at the crossing 14ms
+   ❯ Q236: a long chain whose every point is another entity's crossing (2)
+     × a ring of 351 points on a radius of 18 m, each crossed by a short line of one entity: a row a point; the lines removed, the arena is the ring inserted alone 33836ms
+     × a ring of 287 points on a radius of 15 m, each crossed by a short line of one entity: a row a point; the lines removed, the arena is the ring inserted alone 18424ms
+   ✓ LINE 3: `opts.knots` refuses the kernel-internal role (1)
+     ✓ a `shape` knot throws before anything is read, charged or written; its text 6ms
+ ❯ |kernel| test/insert/step3-5/shapeOracle.test.ts (10 tests | 2 failed) 120ms
+   ❯ the oracles of the `shape` row (10)
+     ✓ a row taken out by hand is missing, by name; dissolvableProblems says so too 37ms
+     ✓ a row of a third entity, or of the other chain, does not stand for the missing one 9ms
+     ✓ an own point dissolved for want of its row is reported while its chain runs there 15ms
+     × a removal that ends the row takes the point off the list: A gone (M3), or C gone (M1) 14ms
+     ✓ an idle row: of an entity that is not at the vertex, on a vertex without the flag, and of one alone there 8ms
+     ✓ a row planted at a plain crossing guards something, but no insertion was due it: one too many 5ms
+     ✓ one too many is asked of an exact ledger alone: not after an entity's second insertion, a rekey or a new start 10ms
+     ✓ a row lost by a rekey is missing where ONE role of the entity passes the point 7ms
+     × where the roles of the entity only meet at the point, a rekey role by role ends its row and none is asked for; the point stays 10ms
+     ✓ `ins` notes its insertion as watchInsertion does; a refusal notes nothing 6ms
+ ❯ |kernel| test/insert/step3-5/ownPoint.fuzz.test.ts (1 test | 1 failed) 68ms
+   ❯ B-FUZZ insertChain: the kind own-point (round S21, LINE 4) (1)
+     × own points on another chain's run, then the chains taken away in random order: every own point keeps its row while it is due one, no row stands idle, the arena valid 66ms
+stdout | test/insert/step3-5/snapRound.test.ts > §13.1: snap rounding idempotent and terminating within 3 passes > every segment's routing ends within 3 passes (W_SNAP_PASSES never reported), over 1 500 random multi-chain arenas
+snap rounding: the most passes any segment took 2; 4694 crossings resolved
+
+stdout | test/insert/step3-5/snapRound.test.ts > the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry wins), reproduced in order > ≈ 6.4 % of cut endpoints attracted, displaced p50 ≈ 13 cm and at most attractCm; every resulting edge ≥ 25.5 cm
+Chaikin×2 spines: median segment 8.06 m over 2596; 2930 cut endpoints, 6.55 % attracted, displaced p50 13.3 cm, at most 25.6 cm; shortest resulting edge 26.02 cm (§3.6: 7.9 m, 6.38 %, 12.9 cm, 26 cm, 25.6 cm)
+
+ ✓ |kernel| test/insert/step3-5/snapRound.test.ts (25 tests) 9015ms
+   ✓ §13.1: snap rounding idempotent and terminating within 3 passes (2)
+     ✓ re-inserting a chain's rounded output (each run of its edges) into the arena it made changes nothing (content, slots and index alike), over 400 random arenas 1159ms
+     ✓ every segment's routing ends within 3 passes (W_SNAP_PASSES never reported), over 1 500 random multi-chain arenas 5302ms
+   ✓ the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry wins), reproduced in order (1)
+     ✓ ≈ 6.4 % of cut endpoints attracted, displaced p50 ≈ 13 cm and at most attractCm; every resulting edge ≥ 25.5 cm 2487ms
+stdout | test/insert/step3-5/insertChain.test.ts > insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) > prints a contended figure over 2 000 two-point proposals into a street grid
+CONTENDED (informative, never a gate; §12.1): 1472.0 µs per proposal over 2 000 (1953 committed) under vitest's transform
+
+ ✓ |kernel| test/insert/step3-5/insertChain.test.ts (18 tests) 3337ms
+   ✓ insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) (1)
+     ✓ prints a contended figure over 2 000 two-point proposals into a street grid 3006ms
+ ❯ |kernel| test/insert/step3-5/lifecycle.test.ts (33 tests | 8 failed) 2989ms
+   ❯ N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) (15)
+     ✓ the register holds one case per kind 2ms
+     ✓ plain (random, pass 1, 1 chain): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 59ms
+     ✓ control-faces (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 37ms
+     × control-content (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 25ms
+     ✓ control-refused (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 287ms
+     ✓ stretch (random, pass 1, 1 chain): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 7ms
+     ✓ placed-pass1 (random, pass 1, 1 chain): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 35ms
+     × sliver-route (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 52ms
+     ✓ relanded (random, pass 1, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 357ms
+     × split-route (constructive, pass 2, 6 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 200ms
+     × pass3 (constructive, pass 3, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 91ms
+     × pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 567ms
+     ✓ pass3-optional (constructive, pass 3, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 135ms
+     ✓ pass2-optional (random, pass 2, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 281ms
+     × pass3-free (constructive, pass 3, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 66ms
+   ❯ RQ2: a lane ended on an own point of the pass4 case's last chain, and removed, leaves the arena as before it (2)
+     × at (3134, 2551); then the chain removed whole restores the other run exactly 364ms
+     × at (2567, 2363); then the chain removed whole restores the other run exactly 372ms
+   ✓ N-55 (5): insertChain on a closed transaction throws — the overlay of a committed or a rejected batch (C-0302) (2)
+     ✓ on a committed batch's overlay: throws "the transaction is closed"; the arena bit for bit and its version as they were 5ms
+     ✓ on a rejected batch's overlay: throws "the transaction is closed"; the arena bit for bit and its version as they were 3ms
+   ✓ N-55 (2), Q10: a chain's own fold-back point carries no split flag (§2.2 rule 3; C-0302) (5)
+     ✓ case 5317's kerb: placed[2] is a live degree-2 vertex at (2431, 2890) on the kerb's own edges, carrying no VERTEX_SPLIT; no dissolvable vertex 2ms
+     ✓ a later chain attached at the fold-back's vertex and removed in a later batch restores the arena exactly (print, chunk refs, level digests); the vertex stays 5ms
+     ✓ the control: the same point landing on ANOTHER chain's edge splits it with the flag kept, and that chain's removal dissolves the split — the edge as before 4ms
+     ✓ the second control: a chain [[1000,1500],[1500,2500],[2000,1500]] crossing one base edge twice keeps both crossings' flags; its removal dissolves both 6ms
+     ✓ the second control: a chain [[2000,1500],[1500,2500],[1000,1500]] crossing one base edge twice keeps both crossings' flags; its removal dissolves both 6ms
+   ✓ N-22: ownShapeVertex on a second op of the chain's key — the pair and the level clauses keep the split flag (§2.2 rule 3; C-0302) (3)
+     ✓ the pair clause: a second `base:0` op landing on the first op's edge at (2431, 2890) splits it with the flag kept 2ms
+     ✓ the level clause, east to west: an L2 `base:0` V crossing the key's L1 run twice keeps both crossings' split flags 3ms
+     ✓ the level clause, west to east: an L2 `base:0` V crossing the key's L1 run twice keeps both crossings' split flags 3ms
+   ✓ C-0284 (3): a split's own-end breach is refused by the placement rule before insertChain's retired wrappers could see it (C-0302) (6)
+     ✓ splitBreaksClearance is the placement rule's (iii) at the split's ends: equal to splitEndsBreachClearance on every edge, both ways, of the shallow corner and its control 4ms
+     ✓ step 3's landing at L1 (planLanding, the contact, join or leave point door): a position on P–E lands on P by the placement's own fallback, W_PLACED — no split planned 2ms
+     ✓ step 2 at L1 (insertChain's land, the attraction door): a chain point 6 cm off P–E lands on P, W_PLACED; no vertex written on P–E; §3.10 holds 2ms
+     ✓ step 3's landing at L2 (planLanding, the contact, join or leave point door): a position on P–E lands on P by the placement's own fallback, W_PLACED — no split planned 1ms
+     ✓ step 2 at L2 (insertChain's land, the attraction door): a chain point 6 cm off P–E lands on P, W_PLACED; no vertex written on P–E; §3.10 holds 1ms
+     ✓ the control: P 30 cm inside the frame — the same chain point splits P–E (the placement places it), §3.10 holds 2ms
+ ❯ |kernel| test/tx/shape.test.ts (30 tests | 22 failed) 398ms
+   ❯ S10 line 1: the shape rows, kept, stripped and settled by one rule (M1 – M4) (15)
+     × (a) C removed whole: M1 — the row goes, v dissolves, the arena equals A alone 53ms
+     × (b) A removed while C lives: M3 — the row and the flag go, the arena equals C inserted alone 14ms
+     ❯ (c) a chain D crossing at v (degree 4), A removed: M4 — row and flag kept (2)
+       × then D removed: M3 — equal to C alone 39ms
+       × then C removed: M1 and the flag — equal to D alone 20ms
+     × (d) a stretch of C through v removed: the interior rows go and their vertices dissolve 12ms
+     × (e) a stretch of C ending at v removed: M1 at the end — the row goes 8ms
+     × (f) C rekeyed from v on: M1 at the cut — the row goes 9ms
+     × (g) one role of C's two removed: C still passes on its other role — the row is kept; the other removed: equal to A alone 17ms
+     × (h) a finer rider along A from its end to v, leaving there, removed: the batch commits, v keeps its flag and its row (M4) 12ms
+     ✓ (i) a third chain attached at v, then removed: v survives, the arena equal to before it 13ms
+     ✓ (j) clearFiner over an L2 C along an L1 A: the row goes with C and A's route is restored 18ms
+     × (k) C rekeyed, v interior to the moved part: (shape, C) becomes (shape, K) and is kept 15ms
+     ❯ (l) a warp step clears a flag with no removal at the vertex: M2 at the commit (2)
+       × v's neighbour on its run moved ((b′), the log's `unflagged`): the row goes 13ms
+       × v itself moved (the log's `moved` alone): the row goes 6ms
+     × (m) C on a third edge at v (a later chain of its entity under another role): kept by M4 through an unrelated removal at v, and after that chain goes 16ms
+   ❯ S10 line 1: the rule runs before the vertices' step (rule 3 (c)), for every caller of the rewrite (1)
+     × two faces merged across the run A and C share: every edge at v goes at once, the row with them, and v is freed 8ms
+   ❯ S10 line 1: the rule is read in the row's level view — a finer level decides nothing about a coarser row (3)
+     × a rider on one side, leaving at v: A's removal settles L1 as without it, and its own removal moves no L1 digest 11ms
+     × a rider through v: A's removal settles L1 as without it, and its own removal moves no L1 digest 10ms
+     × a chain crossing at v: A's removal settles L1 as without it, and its own removal moves no L1 digest 12ms
+   ❯ S10 line 1: the on-stretch reading looks through the shape rows that leave with the batch (1)
+     × three junctions on A, the middle one first, C's own points on all three: the outer chains gone, C removed — the middle vertex keeps its flag (its run is A's), and A is restored when its chain goes 15ms
+   ❯ S10 line 1: the fail-safe beside it (1)
+     × C and K each guarded at one crossing, C rekeyed to K: the row K holds there stands for both (no throw), and goes with K 10ms
+   ❯ S11 line 11: a rekey of one role of an entity leaves the entity's shape row where another of its roles passes (6)
+     ✓ the kerb finer than the row: the L3 batch strips no L2 row — e keeps it, K has its own at L3 6ms
+     × both roles at one level: e keeps the row, K has its own; K and then A removed: e's point stands as its own, flag and rows gone 9ms
+     × a batch coarser than the chain it moves: K's row is of the chain's level, so it guards K's point when e and A go 9ms
+     × a point of the finer role alone, on the straight edge of the one rekeyed: K gets no row there 7ms
+     ✓ a row of a level at which no other chain of e passes is not e's to keep: it moves, so an L3 batch refuses it (E_LEVEL) 6ms
+     ✓ read in the row's level view: e stays on a finer role alone — the row moves with the coarser one, as before 6ms
+   ✓ S10 line 2: a shape row names no feature — it neither keeps a kernel pin nor drops one (§2.2 rule 3 (b)) (2)
+     ✓ PIN-SHAPE: a pinned junction with a shape row beside it, the junction stripped — the pin goes, the row stays 5ms
+     ✓ PIN-SHAPE2: a pinned vertex carrying only (shape, C), the row stripped by clearFiner — the pin is kept 11ms
+   ✓ S10 line 6: no caller strips a shape row by name (1)
+     ✓ REF-SHAPE: removeEdges on a VertexRef of role `shape` throws and changes nothing, whether or not the key stands 4ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 49 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the shape rows, kept, stripped and settled by one rule (M1 – M4) > (a) C removed whole: M1 — the row goes, v dissolves, the arena equals A alone
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/tx/shape.test.ts:105:21
+    103|     const p = guarded();
+    104|     const rec = drop(p, 'base:C');
+    105|     expect(gone(p)).toBe(true);
+       |                     ^
+    106|     expect(snapshot(p)).toEqual(alone([[A, 'base:A']]));
+    107|     expect(rec.roles.map((k) => `${k.role}/${k.entity}`)).toContain('s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the shape rows, kept, stripped and settled by one rule (M1 – M4) > (b) A removed while C lives: M3 — the row and the flag go, the arena equals C inserted alone
+AssertionError: expected [ 'base:C' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "base:C",
++ ]
+
+ ❯ test/tx/shape.test.ts:115:23
+    113|     const rec = drop(p, 'base:A');
+    114|     expect(vertex(p)).toBe(v);
+    115|     expect(shapes(p)).toEqual([]);
+       |                       ^
+    116|     expect(split(p)).toBe(false);
+    117|     expect(rec.unflagged).toContain(v);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the shape rows, kept, stripped and settled by one rule (M1 – M4) > (c) a chain D crossing at v (degree 4), A removed: M4 — row and flag kept > then D removed: M3 — equal to C alone
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+@@ -1,7 +1,7 @@
+  {
+-   "digests": "[[2295768828,3418651099,2598960651,2619266952],[3389942516,1435846665,1802467466,2025375655],[436324159,1740011187,3879214057,2341369384],[1073886516,1438617366,1003385088,1273846219],[373219645,785343847,2430993250,2616894401]]",
++   "digests": "[[2295768828,3418651099,2598960651,2619266952],[3389942516,1435846665,1802467466,2025375655],[2507432471,725486724,3873739458,1486488996],[4279164098,176507576,2701990415,2392005844],[941643368,1161508158,2342109958,2737027972]]",
+    "faces": [
+      1,
+      1,
+      1,
+      0,
+@@ -16,12 +16,12 @@
+  f0 0,0 4000,0 4000,4000 0,4000 |  k0 o- s0 p(-)
+  f1 0,0 4000,0 4000,4000 0,4000 |  k0 o- s0 p(0,0 4000,0 4000,4000 0,4000)
+  f2 0,0 4000,0 4000,4000 0,4000 | 1800,2915 499,2966 1800,2915 3142,2862 k0 o- s0 p(0,0 4000,0 4000,4000 0,4000)
+  v 0,0 L0 f0 []
+  v 0,4000 L0 f0 []
+- v 1800,2915 L2 f0 []
++ v 1800,2915 L2 f4 [56/base:C/2/0]
+  v 3142,2862 L2 f0 []
+  v 4000,0 L0 f0 []
+  v 4000,4000 L0 f0 []
+  v 499,2966 L2 f0 []",
+-   "refs": "[[2623305186,3104731117,1449910449,1472455918],[4082520917,603881716,569785259,2943891513]]",
++   "refs": "[[2623305186,3104731117,1449910449,1472455918],[1273050090,1466781262,3251233985,262011331]]",
+  }
+
+ ❯ test/tx/shape.test.ts:136:27
+    134|       const p = crossed();
+    135|       drop(p, 'base:D');
+    136|       expect(snapshot(p)).toEqual(alone([[C, 'base:C']]));
+       |                           ^
+    137|     });
+    138|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the shape rows, kept, stripped and settled by one rule (M1 – M4) > (c) a chain D crossing at v (degree 4), A removed: M4 — row and flag kept > then C removed: M1 and the flag — equal to D alone
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+  {
+-   "digests": "[[2295768828,3418651099,2598960651,2619266952],[3389942516,1435846665,1802467466,2025375655],[2698821196,62487403,2190479468,1822264330],[2071334168,2092637288,2543346009,4238932627],[4166197749,755714743,1791945469,2946192921]]",
++   "digests": "[[2295768828,3418651099,2598960651,2619266952],[3389942516,1435846665,1802467466,2025375655],[1153637909,3488284105,920904444,3992416335],[644239844,3983394078,2769446079,1683572077],[123170915,875017342,3205198111,514244599]]",
+    "faces": [
+      1,
+      1,
+      1,
+      0,
+      0,
+    ],
+    "print": "e 0,0-0,4000 L0 [9/terrain:1/0/0]
+  e 0,0-4000,0 L0 [9/terrain:1/0/0]
+  e 0,4000-4000,4000 L0 [9/terrain:1/0/0]
+- e 1800,1500-1800,3600 L2 [28/base:D/2/0]
++ e 1800,1500-1800,2915 L2 [28/base:D/2/0]
++ e 1800,2915-1800,3600 L2 [28/base:D/2/0]
+  e 4000,0-4000,4000 L0 [9/terrain:1/0/0]
+  f0 0,0 4000,0 4000,4000 0,4000 |  k0 o- s0 p(-)
+  f1 0,0 4000,0 4000,4000 0,4000 |  k0 o- s0 p(0,0 4000,0 4000,4000 0,4000)
+- f2 0,0 4000,0 4000,4000 0,4000 | 1800,1500 1800,3600 k0 o- s0 p(0,0 4000,0 4000,4000 0,4000)
++ f2 0,0 4000,0 4000,4000 0,4000 | 1800,1500 1800,2915 1800,3600 1800,2915 k0 o- s0 p(0,0 4000,0 4000,4000 0,4000)
+  v 0,0 L0 f0 []
+  v 0,4000 L0 f0 []
+  v 1800,1500 L2 f0 []
++ v 1800,2915 L2 f4 [56/base:C/2/0]
+  v 1800,3600 L2 f0 []
+  v 4000,0 L0 f0 []
+  v 4000,4000 L0 f0 []",
+-   "refs": "[[2623305186,3104731117,1449910449,1472455918],[1142244090,83899952,2688602122,632556503]]",
++   "refs": "[[2623305186,3104731117,1449910449,1472455918],[1059127467,3707267873,578780639,4265365196]]",
+  }
+
+ ❯ test/tx/shape.test.ts:142:27
+    140|       const p = crossed();
+    141|       drop(p, 'base:C');
+    142|       expect(snapshot(p)).toEqual(alone([[D, 'base:D']]));
+       |                           ^
+    143|     });
+    144|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the shape rows, kept, stripped and settled by one rule (M1 – M4) > (d) a stretch of C through v removed: the interior rows go and their vertices dissolve
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/tx/shape.test.ts:151:29
+    149|     commit(p, L2, (o) => removeEdges(o, stretchOf('base:C', own[0], ow…
+    150|     valid(p);
+    151|     expect(gone(p, own[1])).toBe(true);
+       |                             ^
+    152|     expect(gone(p)).toBe(true);
+    153|     // The two ends: C on one edge each (M1).
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the shape rows, kept, stripped and settled by one rule (M1 – M4) > (e) a stretch of C ending at v removed: M1 at the end — the row goes
+AssertionError: expected [ 'base:C' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "base:C",
++ ]
+
+ ❯ test/tx/shape.test.ts:162:23
+    160|     commit(p, L2, (o) => removeEdges(o, stretchOf('base:C', V, C[2])));
+    161|     valid(p);
+    162|     expect(shapes(p)).toEqual([]);
+       |                       ^
+    163|   });
+    164|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the shape rows, kept, stripped and settled by one rule (M1 – M4) > (f) C rekeyed from v on: M1 at the cut — the row goes
+AssertionError: expected [ 'base:C' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "base:C",
++ ]
+
+ ❯ test/tx/shape.test.ts:169:23
+    167|     commit(p, L2, (o) => retypeEdges(o, stretchOf('base:C', V, C[2]) a…
+    168|     valid(p);
+    169|     expect(shapes(p)).toEqual([]);
+       |                       ^
+    170|   });
+    171|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the shape rows, kept, stripped and settled by one rule (M1 – M4) > (g) one role of C's two removed: C still passes on its other role — the row is kept; the other removed: equal to A alone
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+  {
+-   "digests": "[[2295768828,3418651099,2598960651,2619266952],[3389942516,1435846665,1802467466,2025375655],[3324547254,1956744842,628272192,879938576],[2329210833,1206173004,290945416,1742142269],[1916137919,3994862711,2051786327,1584016813]]",
++   "digests": "[[2295768828,3418651099,2598960651,2619266952],[3389942516,1435846665,1802467466,2025375655],[2584011979,2602394831,1060116266,4035368451],[100415757,409882982,3784898120,2529661083],[1040500703,3924798413,1972108349,3613807897]]",
+    "faces": [
+      1,
+      1,
+      1,
+      0,
+      0,
+    ],
+    "print": "e 0,0-0,4000 L0 [9/terrain:1/0/0]
+  e 0,0-4000,0 L0 [9/terrain:1/0/0]
+  e 0,4000-4000,4000 L0 [9/terrain:1/0/0]
++ e 1800,2915-3142,2862 L2 [28/base:A/2/0]
+  e 4000,0-4000,4000 L0 [9/terrain:1/0/0]
+- e 499,2966-3142,2862 L2 [28/base:A/2/0]
++ e 499,2966-1800,2915 L2 [28/base:A/2/0]
+  f0 0,0 4000,0 4000,4000 0,4000 |  k0 o- s0 p(-)
+  f1 0,0 4000,0 4000,4000 0,4000 |  k0 o- s0 p(0,0 4000,0 4000,4000 0,4000)
+- f2 0,0 4000,0 4000,4000 0,4000 | 3142,2862 499,2966 k0 o- s0 p(0,0 4000,0 4000,4000 0,4000)
++ f2 0,0 4000,0 4000,4000 0,4000 | 1800,2915 499,2966 1800,2915 3142,2862 k0 o- s0 p(0,0 4000,0 4000,4000 0,4000)
+  v 0,0 L0 f0 []
+  v 0,4000 L0 f0 []
++ v 1800,2915 L2 f4 [56/base:C/2/0]
+  v 3142,2862 L2 f0 []
+  v 4000,0 L0 f0 []
+  v 4000,4000 L0 f0 []
+  v 499,2966 L2 f0 []",
+-   "refs": "[[2623305186,3104731117,1449910449,1472455918],[662165485,98601851,1441842002,4263953033]]",
++   "refs": "[[2623305186,3104731117,1449910449,1472455918],[347140703,2591286759,272505978,567702675]]",
+  }
+
+ ❯ test/tx/shape.test.ts:181:25
+    179|     expect(split(p)).toBe(true);
+    180|     drop(p, 'base:C');
+    181|     expect(snapshot(p)).toEqual(alone([[A, 'base:A']]));
+       |                         ^
+    182|   });
+    183|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the shape rows, kept, stripped and settled by one rule (M1 – M4) > (h) a finer rider along A from its end to v, leaving there, removed: the batch commits, v keeps its flag and its row (M4)
+AssertionError: expected [ 'base:C', 'base:R' ] to deeply equal [ 'base:C' ]
+
+- Expected
++ Received
+
+  [
+    "base:C",
++   "base:R",
+  ]
+
+ ❯ test/tx/shape.test.ts:192:23
+    190|     expect(degreeAt(p, V[0], V[1])).toBe(3);
+    191|     drop(p, 'base:R');
+    192|     expect(shapes(p)).toEqual(['base:C']);
+       |                       ^
+    193|     expect(split(p)).toBe(true);
+    194|     drop(p, 'base:C', 1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the shape rows, kept, stripped and settled by one rule (M1 – M4) > (k) C rekeyed, v interior to the moved part: (shape, C) becomes (shape, K) and is kept
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+  {
+-   "digests": "[[2295768828,3418651099,2598960651,2619266952],[3389942516,1435846665,1802467466,2025375655],[3324547254,1956744842,628272192,879938576],[2329210833,1206173004,290945416,1742142269],[1916137919,3994862711,2051786327,1584016813]]",
++   "digests": "[[2295768828,3418651099,2598960651,2619266952],[3389942516,1435846665,1802467466,2025375655],[2495611029,2288718257,2650276592,3699683033],[556069119,3322174013,559749233,36047547],[4027529820,1878248769,1984686987,2377112972]]",
+    "faces": [
+      1,
+      1,
+      1,
+      0,
+      0,
+    ],
+    "print": "e 0,0-0,4000 L0 [9/terrain:1/0/0]
+  e 0,0-4000,0 L0 [9/terrain:1/0/0]
+  e 0,4000-4000,4000 L0 [9/terrain:1/0/0]
++ e 1800,2915-3142,2862 L2 [28/base:A/2/0]
+  e 4000,0-4000,4000 L0 [9/terrain:1/0/0]
+- e 499,2966-3142,2862 L2 [28/base:A/2/0]
++ e 499,2966-1800,2915 L2 [28/base:A/2/0]
+  f0 0,0 4000,0 4000,4000 0,4000 |  k0 o- s0 p(-)
+  f1 0,0 4000,0 4000,4000 0,4000 |  k0 o- s0 p(0,0 4000,0 4000,4000 0,4000)
+- f2 0,0 4000,0 4000,4000 0,4000 | 3142,2862 499,2966 k0 o- s0 p(0,0 4000,0 4000,4000 0,4000)
++ f2 0,0 4000,0 4000,4000 0,4000 | 1800,2915 499,2966 1800,2915 3142,2862 k0 o- s0 p(0,0 4000,0 4000,4000 0,4000)
+  v 0,0 L0 f0 []
+  v 0,4000 L0 f0 []
++ v 1800,2915 L2 f4 [56/base:K/2/0]
+  v 3142,2862 L2 f0 []
+  v 4000,0 L0 f0 []
+  v 4000,4000 L0 f0 []
+  v 499,2966 L2 f0 []",
+-   "refs": "[[2623305186,3104731117,1449910449,1472455918],[662165485,98601851,1441842002,4263953033]]",
++   "refs": "[[2623305186,3104731117,1449910449,1472455918],[638867820,3350543567,312328482,4083203941]]",
+  }
+
+ ❯ test/tx/shape.test.ts:222:25
+    220|     expect(split(p)).toBe(true);
+    221|     drop(p, 'base:K');
+    222|     expect(snapshot(p)).toEqual(alone([[A, 'base:A']]));
+       |                         ^
+    223|   });
+    224|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the shape rows, kept, stripped and settled by one rule (M1 – M4) > (l) a warp step clears a flag with no removal at the vertex: M2 at the commit > v's neighbour on its run moved ((b′), the log's `unflagged`): the row goes
+AssertionError: expected [ 'base:C' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "base:C",
++ ]
+
+ ❯ test/tx/shape.test.ts:241:25
+    239|       expect(rec.moved).not.toContain(v);
+    240|       expect(split(p)).toBe(false);
+    241|       expect(shapes(p)).toEqual([]);
+       |                         ^
+    242|       expect(rec.roles.map((k) => `${k.role}/${k.entity}`)).toContain(…
+    243|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the shape rows, kept, stripped and settled by one rule (M1 – M4) > (l) a warp step clears a flag with no removal at the vertex: M2 at the commit > v itself moved (the log's `moved` alone): the row goes
+AssertionError: expected [ 8 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   8,
++ ]
+
+ ❯ test/tx/shape.test.ts:252:38
+    250|       expect(rec.unflagged).not.toContain(v);
+    251|       expect(p.vertices.flags[v] & VERTEX_SPLIT).toBe(0);
+    252|       expect(rowsOn(p, 'vertex', v)).toEqual([]);
+       |                                      ^
+    253|     });
+    254|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the shape rows, kept, stripped and settled by one rule (M1 – M4) > (m) C on a third edge at v (a later chain of its entity under another role): kept by M4 through an unrelated removal at v, and after that chain goes
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+  {
+-   "digests": "[[2295768828,3418651099,2598960651,2619266952],[3389942516,1435846665,1802467466,2025375655],[3324547254,1956744842,628272192,879938576],[2329210833,1206173004,290945416,1742142269],[1916137919,3994862711,2051786327,1584016813]]",
++   "digests": "[[2295768828,3418651099,2598960651,2619266952],[3389942516,1435846665,1802467466,2025375655],[2584011979,2602394831,1060116266,4035368451],[100415757,409882982,3784898120,2529661083],[1040500703,3924798413,1972108349,3613807897]]",
+    "faces": [
+      1,
+      1,
+      1,
+      0,
+      0,
+    ],
+    "print": "e 0,0-0,4000 L0 [9/terrain:1/0/0]
+  e 0,0-4000,0 L0 [9/terrain:1/0/0]
+  e 0,4000-4000,4000 L0 [9/terrain:1/0/0]
++ e 1800,2915-3142,2862 L2 [28/base:A/2/0]
+  e 4000,0-4000,4000 L0 [9/terrain:1/0/0]
+- e 499,2966-3142,2862 L2 [28/base:A/2/0]
++ e 499,2966-1800,2915 L2 [28/base:A/2/0]
+  f0 0,0 4000,0 4000,4000 0,4000 |  k0 o- s0 p(-)
+  f1 0,0 4000,0 4000,4000 0,4000 |  k0 o- s0 p(0,0 4000,0 4000,4000 0,4000)
+- f2 0,0 4000,0 4000,4000 0,4000 | 3142,2862 499,2966 k0 o- s0 p(0,0 4000,0 4000,4000 0,4000)
++ f2 0,0 4000,0 4000,4000 0,4000 | 1800,2915 499,2966 1800,2915 3142,2862 k0 o- s0 p(0,0 4000,0 4000,4000 0,4000)
+  v 0,0 L0 f0 []
+  v 0,4000 L0 f0 []
++ v 1800,2915 L2 f4 [56/base:C/2/0]
+  v 3142,2862 L2 f0 []
+  v 4000,0 L0 f0 []
+  v 4000,4000 L0 f0 []
+  v 499,2966 L2 f0 []",
+-   "refs": "[[2623305186,3104731117,1449910449,1472455918],[662165485,98601851,1441842002,4263953033]]",
++   "refs": "[[2623305186,3104731117,1449910449,1472455918],[347140703,2591286759,272505978,567702675]]",
+  }
+
+ ❯ test/tx/shape.test.ts:271:25
+    269|     expect(split(p)).toBe(true);
+    270|     drop(p, 'base:C', L2, 'shore');
+    271|     expect(snapshot(p)).toEqual(alone([[A, 'base:A']]));
+       |                         ^
+    272|   });
+    273| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the rule runs before the vertices' step (rule 3 (c)), for every caller of the rewrite > two faces merged across the run A and C share: every edge at v goes at once, the row with them, and v is freed
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/tx/shape.test.ts:285:26
+    283|     commit(p, L2, (o) => mergeFaces(o, faceAt(p, L2, 2000, 500), faceA…
+    284|     valid(p);
+    285|     expect(gone(p, MID)).toBe(true);
+       |                          ^
+    286|     expect(snapshot(p)).toEqual(before);
+    287|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the rule is read in the row's level view — a finer level decides nothing about a coarser row > a rider on one side, leaving at v: A's removal settles L1 as without it, and its own removal moves no L1 digest
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the rule is read in the row's level view — a finer level decides nothing about a coarser row > a rider through v: A's removal settles L1 as without it, and its own removal moves no L1 digest
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the rule is read in the row's level view — a finer level decides nothing about a coarser row > a chain crossing at v: A's removal settles L1 as without it, and its own removal moves no L1 digest
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      3418651099,
+      2598960651,
+      2619266952,
+    ],
+    [
+-     219009323,
+-     3563840851,
+-     3736115145,
+-     719333029,
++     4287591042,
++     3469258838,
++     1497498970,
++     505602835,
+    ],
+  ]
+
+ ❯ test/tx/shape.test.ts:307:35
+    305|       drop(p, 'base:A', 1);
+    306|       const want = alone([[C, 'base:C', 1]]);
+    307|       expect(coarse(snapshot(p))).toEqual(coarse(want));
+       |                                   ^
+    308|       drop(p, 'base:R');
+    309|       expect(snapshot(p)).toEqual(want);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the on-stretch reading looks through the shape rows that leave with the batch > three junctions on A, the middle one first, C's own points on all three: the outer chains gone, C removed — the middle vertex keeps its flag (its run is A's), and A is restored when its chain goes
+AssertionError: expected [ false, false, false ] to deeply equal [ true, false, true ]
+
+- Expected
++ Received
+
+  [
+-   true,
+    false,
+-   true,
++   false,
++   false,
+  ]
+
+ ❯ test/tx/shape.test.ts:332:39
+    330|     expect(at.map((q) => shapes(p, q))).toEqual([['base:C'], ['base:C'…
+    331|     drop(p, 'base:C');
+    332|     expect(at.map((q) => gone(p, q))).toEqual([true, false, true]);
+       |                                       ^
+    333|     expect(split(p, at[1])).toBe(true);
+    334|     drop(p, 'x:1');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S10 line 1: the fail-safe beside it > C and K each guarded at one crossing, C rekeyed to K: the row K holds there stands for both (no throw), and goes with K
+AssertionError: expected [ 'base:K' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "base:K",
++ ]
+
+ ❯ test/tx/shape.test.ts:350:23
+    348|     expect(shapes(p)).toEqual(['base:K']);
+    349|     drop(p, 'base:K');
+    350|     expect(shapes(p)).toEqual([]);
+       |                       ^
+    351|     drop(p, 'base:B');
+    352|     expect(snapshot(p)).toEqual(alone([[A, 'base:A']]));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S11 line 11: a rekey of one role of an entity leaves the entity's shape row where another of its roles passes > both roles at one level: e keeps the row, K has its own; K and then A removed: e's point stands as its own, flag and rows gone
+AssertionError: expected [ 'base:K L2', 'base:e L2' ] to deeply equal [ 'base:e L2' ]
+
+- Expected
++ Received
+
+  [
++   "base:K L2",
+    "base:e L2",
+  ]
+
+ ❯ test/tx/shape.test.ts:404:26
+    402|     expect(shapeRows(p)).toEqual(['base:K L2', 'base:e L2']);
+    403|     drop(p, 'base:K', 2, 'kerb');
+    404|     expect(shapeRows(p)).toEqual(['base:e L2']);
+       |                          ^
+    405|     drop(p, 'base:A', 1);
+    406|     expect(shapes(p, AT)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S11 line 11: a rekey of one role of an entity leaves the entity's shape row where another of its roles passes > a batch coarser than the chain it moves: K's row is of the chain's level, so it guards K's point when e and A go
+AssertionError: expected [ 'base:K L3', 'base:e L2' ] to deeply equal [ 'base:K L3' ]
+
+- Expected
++ Received
+
+  [
+    "base:K L3",
++   "base:e L2",
+  ]
+
+ ❯ test/tx/shape.test.ts:418:26
+    416|     expect(shapeRows(p)).toEqual(['base:K L3', 'base:e L2']);
+    417|     drop(p, 'base:e', 2);
+    418|     expect(shapeRows(p)).toEqual(['base:K L3']);
+       |                          ^
+    419|     drop(p, 'base:A', 1);
+    420|     const q = framed();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/49]⎯
+
+ FAIL  |kernel| test/tx/shape.test.ts > S11 line 11: a rekey of one role of an entity leaves the entity's shape row where another of its roles passes > a point of the finer role alone, on the straight edge of the one rekeyed: K gets no row there
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/tx/shape.test.ts:436:25
+    434|     expect(shapeRows(p)).toEqual(['base:e L3']);
+    435|     drop(p, 'base:e', 3, 'kerb');
+    436|     expect(gone(p, AT)).toBe(true);
+       |                         ^
+    437|   });
+    438|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/lifecycle.test.ts > N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) > control-content (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests)
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "an idle shape row: way:1 at (2198, 2712) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:1 at (1812, 2149) L2: its entity is on 0 of the vertex's edges",
++   "one shape row too many: way:1 at (2198, 2712) L2",
++   "one shape row too many: way:1 at (1812, 2149) L2",
++ ]
+
+ ❯ test/insert/step3-5/lifecycle.test.ts:149:38
+    147|       expect(rm.ok, rm.ok ? '' : `${rm.code} ${rm.detail}`).toBe(true);
+    148|       expect(allProblems(p)).toEqual([]);
+    149|       expect(dissolvableProblems(p)).toEqual([]);
+       |                                      ^
+    150|       const keys = rowKeys(p);
+    151|       expect([...keys].filter((k) => k.includes(`/${last.entity}/`))).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/lifecycle.test.ts > N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) > sliver-route (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests)
+AssertionError: E_INVARIANT clearance: the vertex (2263, 3305) stands within minEdge of the edge (2344, 3169)–(2242, 3319) (§3.10): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/lifecycle.test.ts:147:61
+    145|       // The remove path: the chain's own rows removed in a later batc…
+    146|       const rm = tx(p, spec(last.level), (o) => removeEdges(o, { role:…
+    147|       expect(rm.ok, rm.ok ? '' : `${rm.code} ${rm.detail}`).toBe(true);
+       |                                                             ^
+    148|       expect(allProblems(p)).toEqual([]);
+    149|       expect(dissolvableProblems(p)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/lifecycle.test.ts > N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) > split-route (constructive, pass 2, 6 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests)
+AssertionError: E_INVARIANT clearance: the vertex (3756, 3429) stands within minEdge of the edge (2193, 958)–(3739, 3448) (§3.10): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/lifecycle.test.ts:147:61
+    145|       // The remove path: the chain's own rows removed in a later batc…
+    146|       const rm = tx(p, spec(last.level), (o) => removeEdges(o, { role:…
+    147|       expect(rm.ok, rm.ok ? '' : `${rm.code} ${rm.detail}`).toBe(true);
+       |                                                             ^
+    148|       expect(allProblems(p)).toEqual([]);
+    149|       expect(dissolvableProblems(p)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/lifecycle.test.ts > N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) > pass3 (constructive, pass 3, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests)
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "an idle shape row: way:1 at (2523, 1126) L1: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:1 at (2711, 1104) L1: its entity is on 0 of the vertex's edges",
++   "one shape row too many: way:1 at (2523, 1126) L1",
++   "one shape row too many: way:1 at (2711, 1104) L1",
++ ]
+
+ ❯ test/insert/step3-5/lifecycle.test.ts:149:38
+    147|       expect(rm.ok, rm.ok ? '' : `${rm.code} ${rm.detail}`).toBe(true);
+    148|       expect(allProblems(p)).toEqual([]);
+    149|       expect(dissolvableProblems(p)).toEqual([]);
+       |                                      ^
+    150|       const keys = rowKeys(p);
+    151|       expect([...keys].filter((k) => k.includes(`/${last.entity}/`))).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/lifecycle.test.ts > N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) > pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests)
+AssertionError: expected [ …(20) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "an idle shape row: way:b2 at (2794, 2212) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:b2 at (2739, 2166) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:b2 at (2720, 2203) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:b2 at (2706, 2138) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:b2 at (2567, 2363) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:b2 at (2529, 2381) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:b2 at (2375, 2456) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:b2 at (2686, 2305) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:b2 at (3082, 2508) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:b2 at (3134, 2551) L2: its entity is on 0 of the vertex's edges",
++   "one shape row too many: way:b2 at (2794, 2212) L2",
++   "one shape row too many: way:b2 at (2739, 2166) L2",
++   "one shape row too many: way:b2 at (2720, 2203) L2",
++   "one shape row too many: way:b2 at (2706, 2138) L2",
++   "one shape row too many: way:b2 at (2567, 2363) L2",
++   "one shape row too many: way:b2 at (2529, 2381) L2",
++   "one shape row too many: way:b2 at (2375, 2456) L2",
++   "one shape row too many: way:b2 at (2686, 2305) L2",
++   "one shape row too many: way:b2 at (3082, 2508) L2",
++   "one shape row too many: way:b2 at (3134, 2551) L2",
++ ]
+
+ ❯ test/insert/step3-5/lifecycle.test.ts:149:38
+    147|       expect(rm.ok, rm.ok ? '' : `${rm.code} ${rm.detail}`).toBe(true);
+    148|       expect(allProblems(p)).toEqual([]);
+    149|       expect(dissolvableProblems(p)).toEqual([]);
+       |                                      ^
+    150|       const keys = rowKeys(p);
+    151|       expect([...keys].filter((k) => k.includes(`/${last.entity}/`))).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/lifecycle.test.ts > N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) > pass3-free (constructive, pass 3, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests)
+AssertionError: E_INVARIANT clearance: the vertex (2326, 1883) stands within minEdge of the edge (2324, 1858)–(1780, 2360) (§3.10): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/lifecycle.test.ts:147:61
+    145|       // The remove path: the chain's own rows removed in a later batc…
+    146|       const rm = tx(p, spec(last.level), (o) => removeEdges(o, { role:…
+    147|       expect(rm.ok, rm.ok ? '' : `${rm.code} ${rm.detail}`).toBe(true);
+       |                                                             ^
+    148|       expect(allProblems(p)).toEqual([]);
+    149|       expect(dissolvableProblems(p)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/lifecycle.test.ts > RQ2: a lane ended on an own point of the pass4 case's last chain, and removed, leaves the arena as before it > at (3134, 2551); then the chain removed whole restores the other run exactly
+ FAIL  |kernel| test/insert/step3-5/lifecycle.test.ts > RQ2: a lane ended on an own point of the pass4 case's last chain, and removed, leaves the arena as before it > at (2567, 2363); then the chain removed whole restores the other run exactly
+AssertionError: expected [ …(20) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "an idle shape row: way:b2 at (2794, 2212) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:b2 at (2739, 2166) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:b2 at (2720, 2203) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:b2 at (2706, 2138) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:b2 at (2567, 2363) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:b2 at (2529, 2381) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:b2 at (2375, 2456) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:b2 at (2686, 2305) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:b2 at (3082, 2508) L2: its entity is on 0 of the vertex's edges",
++   "an idle shape row: way:b2 at (3134, 2551) L2: its entity is on 0 of the vertex's edges",
++   "one shape row too many: way:b2 at (2794, 2212) L2",
++   "one shape row too many: way:b2 at (2739, 2166) L2",
++   "one shape row too many: way:b2 at (2720, 2203) L2",
++   "one shape row too many: way:b2 at (2706, 2138) L2",
++   "one shape row too many: way:b2 at (2567, 2363) L2",
++   "one shape row too many: way:b2 at (2529, 2381) L2",
++   "one shape row too many: way:b2 at (2375, 2456) L2",
++   "one shape row too many: way:b2 at (2686, 2305) L2",
++   "one shape row too many: way:b2 at (3082, 2508) L2",
++   "one shape row too many: way:b2 at (3134, 2551) L2",
++ ]
+
+ ❯ test/insert/step3-5/lifecycle.test.ts:188:64
+    186|         const r = tx(p, spec(last.level), (o) => removeEdges(o, { role…
+    187|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    188|         expect([...allProblems(p), ...dissolvableProblems(p)]).toEqual…
+       |                                                                ^
+    189|         expect(snapshot(p)).toEqual(want);
+    190|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/ownPoint.fuzz.test.ts > B-FUZZ insertChain: the kind own-point (round S21, LINE 4) > own points on another chain's run, then the chains taken away in random order: every own point keeps its row while it is due one, no row stands idle, the arena valid
+Error: Property failed after 1 tests
+{ seed: 20261225, path: "0", endOnFailure: true }
+Counterexample: [16]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/ownPoint.fuzz.test.ts:108:8
+    106|     const refused = new Map<string, number>();
+    107|     const add = (m: Map<string, number>, k: string): void => void m.se…
+    108|     fc.assert(
+       |        ^
+    109|       fc.property(fc.integer({ min: 1, max: 0x7fffffff }), (seed) => {
+    110|         const rnd = generator(seed);
+
+Caused by: AssertionError: {"op":"stretch","what":"a stretch","entity":"own:0","from":[2959,1575],"to":[1391,174]}: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "an idle shape row: own:1 at (2291, 978) L2: the vertex carries no split flag",
++   "one shape row too many: own:1 at (2291, 978) L2",
++ ]
+
+ ❯ test/insert/step3-5/ownPoint.fuzz.test.ts:140:42
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/insert/step3-5/ownPoint.fuzz.test.ts:108:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/ownPoint.test.ts > LINE 1: a chain's own point on another chain's run carries (shape, entity) > the straight fixture — C along A's run through an own point: exactly one row; A removed, the arena is C inserted alone
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "references-resolve: the shape row of C at (1800, 2915) (L2) guards nothing: no other chain is at the vertex",
++ ]
+
+ ❯ judge test/insert/step3-5/ownPoint.test.ts:28:36
+     26| function judge(p: Plat): void {
+     27|   expect(allProblems(p)).toEqual([]);
+     28|   expect(hardProblems(checkCI(p))).toEqual([]);
+       |                                    ^
+     29|   expect(shapeProblems(p)).toEqual([]);
+     30|   expect(decodeArena(encodeArena(p), p.key).ok).toBe(true);
+ ❯ drop test/insert/step3-5/ownPoint.test.ts:45:3
+ ❯ test/insert/step3-5/ownPoint.test.ts:72:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/ownPoint.test.ts > LINE 1: a chain's own point on another chain's run carries (shape, entity) > the other way round: C removed, the row goes with it and the flag restores A's edge
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "references-resolve: the shape row of C at (1800, 2915) (L2) guards nothing: its chain is on 0 of the vertex's edges",
++ ]
+
+ ❯ judge test/insert/step3-5/ownPoint.test.ts:28:36
+     26| function judge(p: Plat): void {
+     27|   expect(allProblems(p)).toEqual([]);
+     28|   expect(hardProblems(checkCI(p))).toEqual([]);
+       |                                    ^
+     29|   expect(shapeProblems(p)).toEqual([]);
+     30|   expect(decodeArena(encodeArena(p), p.key).ok).toBe(true);
+ ❯ drop test/insert/step3-5/ownPoint.test.ts:45:3
+ ❯ test/insert/step3-5/ownPoint.test.ts:81:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/ownPoint.test.ts > LINE 1: a chain's own point on another chain's run carries (shape, entity) > an own point where the other chain only crosses
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "references-resolve: the shape row of C at (1800, 2000) (L2) guards nothing: no other chain is at the vertex",
++ ]
+
+ ❯ judge test/insert/step3-5/ownPoint.test.ts:28:36
+     26| function judge(p: Plat): void {
+     27|   expect(allProblems(p)).toEqual([]);
+     28|   expect(hardProblems(checkCI(p))).toEqual([]);
+       |                                    ^
+     29|   expect(shapeProblems(p)).toEqual([]);
+     30|   expect(decodeArena(encodeArena(p), p.key).ok).toBe(true);
+ ❯ drop test/insert/step3-5/ownPoint.test.ts:45:3
+ ❯ test/insert/step3-5/ownPoint.test.ts:92:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/ownPoint.test.ts > LINE 1: a chain's own point on another chain's run carries (shape, entity) > an own point where the other chain only ends (the end a split of a third run, which goes first)
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "references-resolve: the shape row of C at (1000, 2000) (L2) guards nothing: the vertex is not split",
++ ]
+
+ ❯ judge test/insert/step3-5/ownPoint.test.ts:28:36
+     26| function judge(p: Plat): void {
+     27|   expect(allProblems(p)).toEqual([]);
+     28|   expect(hardProblems(checkCI(p))).toEqual([]);
+       |                                    ^
+     29|   expect(shapeProblems(p)).toEqual([]);
+     30|   expect(decodeArena(encodeArena(p), p.key).ok).toBe(true);
+ ❯ drop test/insert/step3-5/ownPoint.test.ts:45:3
+ ❯ test/insert/step3-5/ownPoint.test.ts:103:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/ownPoint.test.ts > LINE 1: a chain's own point on another chain's run carries (shape, entity) > an own point on a split vertex that stood before; the chain that made it goes first, then the run it split
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "references-resolve: the shape row of C at (1800, 2000) (L2) guards nothing: the vertex is not split",
++ ]
+
+ ❯ judge test/insert/step3-5/ownPoint.test.ts:28:36
+     26| function judge(p: Plat): void {
+     27|   expect(allProblems(p)).toEqual([]);
+     28|   expect(hardProblems(checkCI(p))).toEqual([]);
+       |                                    ^
+     29|   expect(shapeProblems(p)).toEqual([]);
+     30|   expect(decodeArena(encodeArena(p), p.key).ok).toBe(true);
+ ❯ drop test/insert/step3-5/ownPoint.test.ts:45:3
+ ❯ test/insert/step3-5/ownPoint.test.ts:118:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/ownPoint.test.ts > LINE 1: a chain's own point on another chain's run carries (shape, entity) > a rider on one side: C shares x up to the point and leaves it there
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "references-resolve: the shape row of C at (1800, 2000) (L2) guards nothing: the vertex is not split",
++ ]
+
+ ❯ judge test/insert/step3-5/ownPoint.test.ts:28:36
+     26| function judge(p: Plat): void {
+     27|   expect(allProblems(p)).toEqual([]);
+     28|   expect(hardProblems(checkCI(p))).toEqual([]);
+       |                                    ^
+     29|   expect(shapeProblems(p)).toEqual([]);
+     30|   expect(decodeArena(encodeArena(p), p.key).ok).toBe(true);
+ ❯ drop test/insert/step3-5/ownPoint.test.ts:45:3
+ ❯ test/insert/step3-5/ownPoint.test.ts:128:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/ownPoint.test.ts > LINE 1: a bend of the path is the chain's own point; a vertex within 0.71 cm of its line is not > a segment led through a split vertex 1 cm above its line: one row; the vertex stays the chain's when the others go
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "references-resolve: the shape row of C at (1800, 2001) (L2) guards nothing: the vertex is not split",
++ ]
+
+ ❯ judge test/insert/step3-5/ownPoint.test.ts:28:36
+     26| function judge(p: Plat): void {
+     27|   expect(allProblems(p)).toEqual([]);
+     28|   expect(hardProblems(checkCI(p))).toEqual([]);
+       |                                    ^
+     29|   expect(shapeProblems(p)).toEqual([]);
+     30|   expect(decodeArena(encodeArena(p), p.key).ok).toBe(true);
+ ❯ drop test/insert/step3-5/ownPoint.test.ts:45:3
+ ❯ test/insert/step3-5/ownPoint.test.ts:196:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/ownPoint.test.ts > LINE 1: a bend of the path is the chain's own point; a vertex within 0.71 cm of its line is not > a segment led through a split vertex 1 cm below its line: one row; the vertex stays the chain's when the others go
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "references-resolve: the shape row of C at (1800, 1999) (L2) guards nothing: the vertex is not split",
++ ]
+
+ ❯ judge test/insert/step3-5/ownPoint.test.ts:28:36
+     26| function judge(p: Plat): void {
+     27|   expect(allProblems(p)).toEqual([]);
+     28|   expect(hardProblems(checkCI(p))).toEqual([]);
+       |                                    ^
+     29|   expect(shapeProblems(p)).toEqual([]);
+     30|   expect(decodeArena(encodeArena(p), p.key).ok).toBe(true);
+ ❯ drop test/insert/step3-5/ownPoint.test.ts:45:3
+ ❯ test/insert/step3-5/ownPoint.test.ts:196:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/ownPoint.test.ts > LINE 1: a bend of the path is the chain's own point; a vertex within 0.71 cm of its line is not > a segment led through a split vertex 5 cm above its line: one row; the vertex stays the chain's when the others go
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "references-resolve: the shape row of C at (1800, 2005) (L2) guards nothing: the vertex is not split",
++ ]
+
+ ❯ judge test/insert/step3-5/ownPoint.test.ts:28:36
+     26| function judge(p: Plat): void {
+     27|   expect(allProblems(p)).toEqual([]);
+     28|   expect(hardProblems(checkCI(p))).toEqual([]);
+       |                                    ^
+     29|   expect(shapeProblems(p)).toEqual([]);
+     30|   expect(decodeArena(encodeArena(p), p.key).ok).toBe(true);
+ ❯ drop test/insert/step3-5/ownPoint.test.ts:45:3
+ ❯ test/insert/step3-5/ownPoint.test.ts:196:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/ownPoint.test.ts > LINE 1: a bend of the path is the chain's own point; a vertex within 0.71 cm of its line is not > a segment led through a split vertex 5 cm below its line: one row; the vertex stays the chain's when the others go
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "references-resolve: the shape row of C at (1800, 1995) (L2) guards nothing: the vertex is not split",
++ ]
+
+ ❯ judge test/insert/step3-5/ownPoint.test.ts:28:36
+     26| function judge(p: Plat): void {
+     27|   expect(allProblems(p)).toEqual([]);
+     28|   expect(hardProblems(checkCI(p))).toEqual([]);
+       |                                    ^
+     29|   expect(shapeProblems(p)).toEqual([]);
+     30|   expect(decodeArena(encodeArena(p), p.key).ok).toBe(true);
+ ❯ drop test/insert/step3-5/ownPoint.test.ts:45:3
+ ❯ test/insert/step3-5/ownPoint.test.ts:196:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/ownPoint.test.ts > LINE 1: a bend of the path is the chain's own point; a vertex within 0.71 cm of its line is not > a segment led through a split vertex 14 cm above its line: one row; the vertex stays the chain's when the others go
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "references-resolve: the shape row of C at (1800, 2014) (L2) guards nothing: the vertex is not split",
++ ]
+
+ ❯ judge test/insert/step3-5/ownPoint.test.ts:28:36
+     26| function judge(p: Plat): void {
+     27|   expect(allProblems(p)).toEqual([]);
+     28|   expect(hardProblems(checkCI(p))).toEqual([]);
+       |                                    ^
+     29|   expect(shapeProblems(p)).toEqual([]);
+     30|   expect(decodeArena(encodeArena(p), p.key).ok).toBe(true);
+ ❯ drop test/insert/step3-5/ownPoint.test.ts:45:3
+ ❯ test/insert/step3-5/ownPoint.test.ts:196:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/ownPoint.test.ts > LINE 1: a bend of the path is the chain's own point; a vertex within 0.71 cm of its line is not > a segment led through a split vertex 14 cm below its line: one row; the vertex stays the chain's when the others go
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "references-resolve: the shape row of C at (1800, 1986) (L2) guards nothing: the vertex is not split",
++ ]
+
+ ❯ judge test/insert/step3-5/ownPoint.test.ts:28:36
+     26| function judge(p: Plat): void {
+     27|   expect(allProblems(p)).toEqual([]);
+     28|   expect(hardProblems(checkCI(p))).toEqual([]);
+       |                                    ^
+     29|   expect(shapeProblems(p)).toEqual([]);
+     30|   expect(decodeArena(encodeArena(p), p.key).ok).toBe(true);
+ ❯ drop test/insert/step3-5/ownPoint.test.ts:45:3
+ ❯ test/insert/step3-5/ownPoint.test.ts:196:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/ownPoint.test.ts > LINE 1: a bend of the path is the chain's own point; a vertex within 0.71 cm of its line is not > a segment led through a split vertex 25 cm above its line: one row; the vertex stays the chain's when the others go
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "references-resolve: the shape row of C at (1800, 2025) (L2) guards nothing: the vertex is not split",
++ ]
+
+ ❯ judge test/insert/step3-5/ownPoint.test.ts:28:36
+     26| function judge(p: Plat): void {
+     27|   expect(allProblems(p)).toEqual([]);
+     28|   expect(hardProblems(checkCI(p))).toEqual([]);
+       |                                    ^
+     29|   expect(shapeProblems(p)).toEqual([]);
+     30|   expect(decodeArena(encodeArena(p), p.key).ok).toBe(true);
+ ❯ drop test/insert/step3-5/ownPoint.test.ts:45:3
+ ❯ test/insert/step3-5/ownPoint.test.ts:196:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/ownPoint.test.ts > LINE 1: a bend of the path is the chain's own point; a vertex within 0.71 cm of its line is not > a segment led through a split vertex 25 cm below its line: one row; the vertex stays the chain's when the others go
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "references-resolve: the shape row of C at (1800, 1975) (L2) guards nothing: the vertex is not split",
++ ]
+
+ ❯ judge test/insert/step3-5/ownPoint.test.ts:28:36
+     26| function judge(p: Plat): void {
+     27|   expect(allProblems(p)).toEqual([]);
+     28|   expect(hardProblems(checkCI(p))).toEqual([]);
+       |                                    ^
+     29|   expect(shapeProblems(p)).toEqual([]);
+     30|   expect(decodeArena(encodeArena(p), p.key).ok).toBe(true);
+ ❯ drop test/insert/step3-5/ownPoint.test.ts:45:3
+ ❯ test/insert/step3-5/ownPoint.test.ts:196:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/ownPoint.test.ts > Q236: a long chain whose every point is another entity's crossing > a ring of 351 points on a radius of 18 m, each crossed by a short line of one entity: a row a point; the lines removed, the arena is the ring inserted alone
+AssertionError: expected [ …(351) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "references-resolve: the shape row of ring at (3800, 2000) (L1) guards nothing: the vertex is not split",
++   "references-resolve: the shape row of ring at (3799, 2054) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3798, 2084) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3796, 2117) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3794, 2147) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3791, 2178) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3788, 2208) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3784, 2238) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3780, 2268) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3775, 2298) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3770, 2328) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3764, 2358) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3757, 2391) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3750, 2421) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3742, 2453) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3734, 2483) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3725, 2514) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3716, 2543) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3706, 2574) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3696, 2603) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3685, 2633) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3674, 2662) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3662, 2691) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3650, 2719) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3636, 2751) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3622, 2780) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3608, 2809) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3594, 2836) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3579, 2864) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3564, 2891) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3549, 2917) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3533, 2943) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3517, 2969) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3500, 2995) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3483, 3020) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3465, 3046) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3446, 3072) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3427, 3097) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3406, 3124) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3384, 3151) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3362, 3177) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3341, 3201) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3320, 3224) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3299, 3246) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3252, 3293) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3230, 3314) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3206, 3336) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3180, 3359) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3157, 3379) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3130, 3401) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3106, 3420) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3081, 3439) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3057, 3457) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3032, 3475) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3007, 3492) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2981, 3509) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2955, 3526) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2927, 3543) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2900, 3559) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2873, 3574) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2846, 3589) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2819, 3603) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2791, 3617) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2761, 3631) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2733, 3644) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2705, 3656) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2677, 3668) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2649, 3679) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2620, 3690) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2591, 3700) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2562, 3710) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2531, 3720) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2501, 3729) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2472, 3737) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2442, 3745) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2409, 3753) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2378, 3760) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2348, 3766) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2317, 3772) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2287, 3777) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2255, 3782) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2225, 3786) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2191, 3790) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2160, 3793) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2122, 3796) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2088, 3798) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2058, 3799) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2026, 3800) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1995, 3800) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1946, 3799) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1916, 3798) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1883, 3796) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1853, 3794) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1822, 3791) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1792, 3788) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1762, 3784) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1732, 3780) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1702, 3775) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1672, 3770) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1642, 3764) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1609, 3757) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1579, 3750) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1547, 3742) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1517, 3734) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1486, 3725) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1457, 3716) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1426, 3706) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1397, 3696) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1367, 3685) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1338, 3674) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1309, 3662) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1281, 3650) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1249, 3636) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1220, 3622) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1191, 3608) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1164, 3594) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1136, 3579) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1109, 3564) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1083, 3549) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1057, 3533) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1031, 3517) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1005, 3500) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (980, 3483) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (954, 3465) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (928, 3446) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (903, 3427) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (876, 3406) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (849, 3384) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (823, 3362) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (799, 3341) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (776, 3320) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (754, 3299) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (707, 3252) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (686, 3230) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (664, 3206) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (641, 3180) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (621, 3157) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (599, 3130) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (580, 3106) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (561, 3081) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (543, 3057) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (525, 3032) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (508, 3007) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (491, 2981) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (474, 2955) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (457, 2927) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (441, 2900) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (426, 2873) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (411, 2846) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (397, 2819) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (383, 2791) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (369, 2761) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (356, 2733) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (344, 2705) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (332, 2677) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (321, 2649) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (310, 2620) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (300, 2591) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (290, 2562) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (280, 2531) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (271, 2501) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (263, 2472) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (255, 2442) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (247, 2409) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (240, 2378) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (234, 2348) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (228, 2317) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (223, 2287) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (218, 2255) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (214, 2225) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (210, 2191) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (207, 2160) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (204, 2122) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (202, 2088) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (201, 2058) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (200, 2026) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (200, 1995) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (201, 1946) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (202, 1916) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (204, 1883) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (206, 1853) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (209, 1822) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (212, 1792) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (216, 1762) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (220, 1732) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (225, 1702) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (230, 1672) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (236, 1642) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (243, 1609) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (250, 1579) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (258, 1547) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (266, 1517) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (275, 1486) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (284, 1457) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (294, 1426) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (304, 1397) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (315, 1367) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (326, 1338) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (338, 1309) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (350, 1281) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (364, 1249) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (378, 1220) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (392, 1191) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (406, 1164) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (421, 1136) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (436, 1109) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (451, 1083) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (467, 1057) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (483, 1031) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (500, 1005) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (517, 980) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (535, 954) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (554, 928) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (573, 903) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (594, 876) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (616, 849) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (638, 823) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (659, 799) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (680, 776) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (701, 754) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (748, 707) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (770, 686) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (794, 664) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (820, 641) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (843, 621) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (870, 599) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (894, 580) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (919, 561) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (943, 543) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (968, 525) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (993, 508) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1019, 491) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1045, 474) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1073, 457) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1100, 441) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1127, 426) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1154, 411) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1181, 397) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1209, 383) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1239, 369) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1267, 356) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1295, 344) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1323, 332) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1351, 321) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1380, 310) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1409, 300) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1438, 290) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1469, 280) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1499, 271) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1528, 263) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1558, 255) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1591, 247) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1622, 240) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1652, 234) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1683, 228) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1713, 223) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1745, 218) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1775, 214) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1809, 210) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1840, 207) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1878, 204) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1912, 202) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1942, 201) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1974, 200) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2005, 200) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2054, 201) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2084, 202) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2117, 204) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2147, 206) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2178, 209) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2208, 212) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2238, 216) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2268, 220) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2298, 225) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2328, 230) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2358, 236) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2391, 243) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2421, 250) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2453, 258) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2483, 266) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2514, 275) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2543, 284) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2574, 294) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2603, 304) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2633, 315) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2662, 326) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2691, 338) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2719, 350) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2751, 364) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2780, 378) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2809, 392) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2836, 406) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2864, 421) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2891, 436) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2917, 451) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2943, 467) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2969, 483) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2995, 500) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3020, 517) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3046, 535) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3072, 554) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3097, 573) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3124, 594) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3151, 616) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3177, 638) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3201, 659) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3224, 680) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3246, 701) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3293, 748) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3314, 770) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3336, 794) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3359, 820) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3379, 843) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3401, 870) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3420, 894) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3439, 919) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3457, 943) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3475, 968) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3492, 993) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3509, 1019) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3526, 1045) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3543, 1073) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3559, 1100) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3574, 1127) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3589, 1154) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3603, 1181) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3617, 1209) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3631, 1239) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3644, 1267) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3656, 1295) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3668, 1323) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3679, 1351) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3690, 1380) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3700, 1409) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3710, 1438) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3720, 1469) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3729, 1499) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3737, 1528) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3745, 1558) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3753, 1591) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3760, 1622) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3766, 1652) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3772, 1683) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3777, 1713) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3782, 1745) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3786, 1775) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3790, 1809) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3793, 1840) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3796, 1878) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3798, 1912) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3799, 1942) (L1) guards nothing: no other chain is at the vertex",
++ ]
+
+ ❯ judge test/insert/step3-5/ownPoint.test.ts:28:36
+     26| function judge(p: Plat): void {
+     27|   expect(allProblems(p)).toEqual([]);
+     28|   expect(hardProblems(checkCI(p))).toEqual([]);
+       |                                    ^
+     29|   expect(shapeProblems(p)).toEqual([]);
+     30|   expect(decodeArena(encodeArena(p), p.key).ok).toBe(true);
+ ❯ drop test/insert/step3-5/ownPoint.test.ts:45:3
+ ❯ test/insert/step3-5/ownPoint.test.ts:355:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/ownPoint.test.ts > Q236: a long chain whose every point is another entity's crossing > a ring of 287 points on a radius of 15 m, each crossed by a short line of one entity: a row a point; the lines removed, the arena is the ring inserted alone
+AssertionError: expected [ …(287) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "references-resolve: the shape row of ring at (3500, 2000) (L1) guards nothing: the vertex is not split",
++   "references-resolve: the shape row of ring at (3499, 2049) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3498, 2080) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3496, 2111) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3493, 2143) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3490, 2174) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3486, 2205) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3481, 2237) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3476, 2268) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3470, 2299) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3463, 2331) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3455, 2364) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3447, 2395) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3438, 2427) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3428, 2459) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3418, 2489) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3407, 2520) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3396, 2549) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3384, 2578) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3371, 2609) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3357, 2639) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3343, 2668) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3327, 2699) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3312, 2727) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3296, 2755) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3280, 2782) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3263, 2809) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3246, 2835) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3227, 2863) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3208, 2889) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3188, 2916) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3168, 2941) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3146, 2968) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3125, 2992) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3101, 3019) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3079, 3042) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3054, 3067) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3026, 3094) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3002, 3116) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2977, 3138) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2952, 3159) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2926, 3180) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2901, 3199) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2874, 3219) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2847, 3238) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2820, 3256) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2792, 3274) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2764, 3291) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2736, 3307) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2707, 3323) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2678, 3338) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2650, 3352) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2620, 3366) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2590, 3379) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2561, 3391) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2531, 3403) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2501, 3414) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2471, 3424) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2440, 3434) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2410, 3443) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2380, 3451) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2349, 3459) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2318, 3466) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2284, 3473) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2251, 3479) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2219, 3484) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2188, 3488) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2156, 3492) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2124, 3495) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2093, 3497) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2059, 3499) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2024, 3500) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1992, 3500) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1951, 3499) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1920, 3498) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1889, 3496) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1857, 3493) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1826, 3490) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1795, 3486) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1763, 3481) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1732, 3476) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1701, 3470) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1669, 3463) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1636, 3455) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1605, 3447) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1573, 3438) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1541, 3428) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1511, 3418) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1480, 3407) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1451, 3396) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1422, 3384) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1391, 3371) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1361, 3357) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1332, 3343) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1301, 3327) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1273, 3312) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1245, 3296) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1218, 3280) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1191, 3263) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1165, 3246) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1137, 3227) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1111, 3208) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1084, 3188) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1059, 3168) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1032, 3146) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1008, 3125) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (981, 3101) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (958, 3079) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (933, 3054) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (906, 3026) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (884, 3002) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (862, 2977) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (841, 2952) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (820, 2926) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (801, 2901) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (781, 2874) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (762, 2847) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (744, 2820) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (726, 2792) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (709, 2764) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (693, 2736) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (677, 2707) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (662, 2678) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (648, 2650) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (634, 2620) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (621, 2590) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (609, 2561) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (597, 2531) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (586, 2501) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (576, 2471) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (566, 2440) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (557, 2410) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (549, 2380) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (541, 2349) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (534, 2318) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (527, 2284) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (521, 2251) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (516, 2219) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (512, 2188) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (508, 2156) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (505, 2124) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (503, 2093) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (501, 2059) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (500, 2024) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (500, 1992) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (501, 1951) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (502, 1920) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (504, 1889) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (507, 1857) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (510, 1826) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (514, 1795) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (519, 1763) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (524, 1732) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (530, 1701) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (537, 1669) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (545, 1636) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (553, 1605) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (562, 1573) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (572, 1541) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (582, 1511) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (593, 1480) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (604, 1451) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (616, 1422) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (629, 1391) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (643, 1361) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (657, 1332) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (673, 1301) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (688, 1273) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (704, 1245) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (720, 1218) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (737, 1191) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (754, 1165) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (773, 1137) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (792, 1111) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (812, 1084) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (832, 1059) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (854, 1032) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (875, 1008) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (899, 981) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (921, 958) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (946, 933) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (974, 906) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (998, 884) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1023, 862) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1048, 841) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1074, 820) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1099, 801) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1126, 781) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1153, 762) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1180, 744) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1208, 726) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1236, 709) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1264, 693) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1293, 677) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1322, 662) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1350, 648) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1380, 634) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1410, 621) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1439, 609) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1469, 597) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1499, 586) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1529, 576) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1560, 566) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1590, 557) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1620, 549) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1651, 541) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1682, 534) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1716, 527) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1749, 521) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1781, 516) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1812, 512) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1844, 508) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1876, 505) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1907, 503) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1941, 501) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (1976, 500) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2008, 500) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2049, 501) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2080, 502) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2111, 504) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2143, 507) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2174, 510) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2205, 514) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2237, 519) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2268, 524) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2299, 530) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2331, 537) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2364, 545) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2395, 553) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2427, 562) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2459, 572) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2489, 582) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2520, 593) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2549, 604) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2578, 616) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2609, 629) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2639, 643) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2668, 657) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2699, 673) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2727, 688) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2755, 704) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2782, 720) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2809, 737) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2835, 754) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2863, 773) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2889, 792) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2916, 812) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2941, 832) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2968, 854) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (2992, 875) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3019, 899) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3042, 921) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3067, 946) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3094, 974) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3116, 998) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3138, 1023) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3159, 1048) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3180, 1074) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3199, 1099) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3219, 1126) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3238, 1153) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3256, 1180) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3274, 1208) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3291, 1236) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3307, 1264) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3323, 1293) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3338, 1322) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3352, 1350) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3366, 1380) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3379, 1410) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3391, 1439) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3403, 1469) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3414, 1499) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3424, 1529) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3434, 1560) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3443, 1590) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3451, 1620) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3459, 1651) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3466, 1682) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3473, 1716) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3479, 1749) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3484, 1781) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3488, 1812) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3492, 1844) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3495, 1876) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3497, 1907) (L1) guards nothing: no other chain is at the vertex",
++   "references-resolve: the shape row of ring at (3499, 1941) (L1) guards nothing: the vertex is not split",
++ ]
+
+ ❯ judge test/insert/step3-5/ownPoint.test.ts:28:36
+     26| function judge(p: Plat): void {
+     27|   expect(allProblems(p)).toEqual([]);
+     28|   expect(hardProblems(checkCI(p))).toEqual([]);
+       |                                    ^
+     29|   expect(shapeProblems(p)).toEqual([]);
+     30|   expect(decodeArena(encodeArena(p), p.key).ok).toBe(true);
+ ❯ drop test/insert/step3-5/ownPoint.test.ts:45:3
+ ❯ test/insert/step3-5/ownPoint.test.ts:355:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/shapeOracle.test.ts > the oracles of the `shape` row > a removal that ends the row takes the point off the list: A gone (M3), or C gone (M1)
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "an idle shape row: C at (1800, 2915) L2: its entity is on 0 of the vertex's edges",
++   "one shape row too many: C at (1800, 2915) L2",
++ ]
+
+ ❯ test/insert/step3-5/shapeOracle.test.ts:72:30
+     70|   it('a removal that ends the row takes the point off the list: A gone…
+     71|     drop(p, 'C');
+     72|     expect(shapeProblems(p)).toEqual([]);
+       |                              ^
+     73|     const q = framed();
+     74|     put(q, A, 'A');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/49]⎯
+
+ FAIL  |kernel| test/insert/step3-5/shapeOracle.test.ts > the oracles of the `shape` row > where the roles of the entity only meet at the point, a rekey role by role ends its row and none is asked for; the point stays
+AssertionError: expected [ 'D@1800,2915/L2', 'y@1800,2915/L2' ] to deeply equal [ 'y@1800,2915/L2' ]
+
+- Expected
++ Received
+
+  [
++   "D@1800,2915/L2",
+    "y@1800,2915/L2",
+  ]
+
+ ❯ test/insert/step3-5/shapeOracle.test.ts:153:26
+    151|     const q = met();
+    152|     rekey(q, ['kerb', ROLE], 'C', 'D');
+    153|     expect(shapeRows(q)).toEqual(['y@1800,2915/L2']);
+       |                          ^
+    154|     expect(q.vertices.flags[vertexAtPoint(q, ...V)] & VERTEX_SPLIT).no…
+    155|     renamed(q, 'C', 'D');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/49]⎯
+
+
+ Test Files  5 failed | 2 passed (7)
+      Tests  49 failed | 102 passed (151)
+   Start at  17:52:32
+   Duration  73.33s (tests 95%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s21/mut/m31.json

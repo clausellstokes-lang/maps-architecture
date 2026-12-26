@@ -1,0 +1,124 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |kernel| test/arr/bands/exactread.test.ts (6 tests) 1127ms
+   ✓ LINE 2: the exact read — X with its spine map and splits, writing nothing, refusing typed (6)
+     ✓ (i), (ii), (iv) every live L1 face of line 8's fixtures 494ms
+     ✓ (i), (ii), (iv) the corpus: 10 B-FUZZ chord networks, three S8-style cuts each 568ms
+ ❯ |kernel| test/arr/bands/hardening-s15.test.ts (15 tests | 1 failed) 1760ms
+   ❯ B-NEST (the S14 closing check’s blocker): the nesting oracle reads each ring’s depth parity — a kerb island inside a hole of kerb(F) is well nested (2)
+     ✓ outer ⊃ hole ⊃ outer is well nested; an outer ring inside an outer ring with no hole between, a hole inside a hole or inside nothing, is a fault 3ms
+     × the widened B-FUZZ family’s network 561 (NEAR #1 of the S14 check; three overlapping ring ways): kerb(F) of the frame face is the frame, one hole round the bands’ union and a 1 436 cm² island inside it — corridorUnion commits it so 344ms
+   ✓ the start-cap rule (the smoke’s Q60 class and fusion 21; §3.7’s ends): a spine’s end on another chain’s line — a T-junction — takes no cap; every reader of ends follows it (4)
+     ✓ a lane in the neighbour face starting at a vertex on F’s zero-width edge (a setback line): kerb(F) = F there — no round bite across the line — and corridorUnion’s block is F 15ms
+     ✓ every reader of ends: a lane whose first segment is 50 cm long starts on F’s zero-width edge — the census’s post-condition reads F’s vertex at the lane’s start on its flat end, not 120 cm deep in the next vertex’s join (river integrated 4’s face 19, CENSUS_DEEP) 11ms
+     ✓ the T-junction into a narrower spine (fusion 21: hw 233.2 starting on hw 157.8): the wider lane’s cap no longer overhangs the narrower band into F 18ms
+     ✓ a FREE end keeps its declared cap (a dead end’s turning head; bandUnion’s dead-end cap, notes row 43): the lane starts on the spine (no cap there) and ends inside F (round) 11ms
+   ✓ line 1 (the smoke’s KEPT_DEEP class, (a)): a part’s held cycle runs along each segment’s own held edges — never back round the part through its other placed vertices (kerb.ts `rowPath`) (3)
+     ✓ fusion 4 face 1015 (district:cb5t8yvkp46x0): the read round S14 refused KEPT_DEEP at part 88 (−159.74, 7452) — the strip of way:9v7nb4krsm5be’s segment whose inner side the arena holds as 7 sub-edges — reads, and S9 commits it 727ms
+     ✓ integrated 4 face 1422 (district:fw3g616078gbw): the 6-against-6 hop tie the lattice order broke the wrong way — round S14 refused KEPT_DEEP at part 8 (−30507.08, 42830.5) — reads, and S9 commits it 153ms
+     ✓ fusion 1 face 559 (block:3fhrnvq8q9jy0’s face): the 2-against-2 tie on the round join at F’s vertex 20 — round S14’s kerb held F’s vertex (−29028, 53796) on way:0bn7zbp1cnetr’s centreline, a needle 171.6 cm deep that S9 folded (the smoke’s 170.93 cm) — is gone 111ms
+   ✓ line 3 (the attraction-radius straddle, (b)): a part’s corner within minEdge of a corner an earlier part of its spine run was held off is laid at that vertex (kerb.ts `coincident`) (3)
+     ✓ integrated 10 face 665 (block:71kx740v1n6nh’s face): the strip’s corner held 24.8 cm off at (43137, −76766), the next strip’s 1.4 cm away left 26.2 cm off — round S14 kept the wedge between them, a needle to F’s vertex (43016, −76636) on way:d0452rfb7n1sp’s centreline (176.6 cm; S9 folded it: the smoke’s 176.39 cm); now held at one vertex, no needle 82ms
+     ✓ only an ATTRACTION holds a point off: a point merged into its own run’s exact vertex is no hold-off, and the reads round S14 made there stand — a dead end’s round cap keeps its arc, not its centreline end (notes row 113) 56ms
+     ✓ a point held off FARTHER than attractCm (§3.6’s placement fallback) holds nothing off: the face wholly inside its bands stays empty, no needle to a way’s bend (notes row 113) 11ms
+   ✓ line 2 (the start-cap rule, (c) and (d)) on the smoke’s faces: a lane’s start on F’s zero-width edge, or on a narrower spine, bites no round cap out of F (3)
+     ✓ river integrated 2 face 192 (Q60, block:223ebebtrn8m3): way:72aqbdpft7199 starts at F’s vertex (24354, 4071) on a seam / setback line — round S14’s kerb carried its start cap, an arc of radius 172.6 cm, into F; now none 106ms
+     ✓ river integrated 4 face 9 (block:a7rbrrfn5c1t9): way:3dp6cgg39cxpr starts at F’s vertex (13908, −18344) on F’s zero-width edge — round S14 bit a 151 cm cap out of F; now kerb(F) is F, committed whole 37ms
+     ✓ fusion 21 face 576 (block:b3xpcp1x3fad2): way:b3n1efpggn7ps (hw 233.2) starts on the narrower way:brhahesh2amgg (hw 157.8) at F’s vertex (30578, 21378) — round S14’s start cap overhung the narrower band by 75.4 cm; now kerb(F) runs straight on along that band’s edge 70ms
+ ✓ |kernel| test/arr/bands/hardening-s16.test.ts (6 tests) 1637ms
+   ✓ B-SIMPLE (the S15 closing check’s blocker): row 127’s profiled lane across two ring ways — kerb(F) simple, clear of the lane’s band, committed as read (3)
+     ✓ ring 1 at half-width 1 (row 127’s shrunk counterexample): every face’s kerb(F) is simple, holds no vertex deeper than attractCm in way:0’s band, and corridorUnion commits exactly it 666ms
+     ✓ ring 1 at half-width 20 (the check’s variant P127v): every face’s kerb(F) is simple, holds no vertex deeper than attractCm in way:0’s band, and corridorUnion commits exactly it 378ms
+     ✓ ring 1 at half-width 60 (the check’s variant P127v): every face’s kerb(F) is simple, holds no vertex deeper than attractCm in way:0’s band, and corridorUnion commits exactly it 584ms
+ ✓ |kernel| test/arr/bands/hardening-s17.test.ts (26 tests) 1887ms
+   ✓ the guard on rings that truly cross (round S17): a proper crossing, or a run along one another off F’s bridges, refused RING_CROSSES (7)
+     ✓ bandCore’s `pieces` seam (the engine’s write): a fold: down x = 3000 from the frame and later up it again (y 1500 – 3000), no proper crossing — refused RING_CROSSES, the arena put back 508ms
+     ✓ bandCore’s `pieces` seam (the engine’s write): two pieces crossing each other properly (each simple, the frame between them) — refused RING_CROSSES, the arena put back 319ms
+     ✓ bandCore’s `pieces` seam (the engine’s write): an island crossing itself (a bow-tie) — refused RING_CROSSES, the arena put back 350ms
+ ❯ |kernel| test/arr/bands/hardening.test.ts (25 tests | 1 failed) 2323ms
+   ✓ KI-1 (notes row 1; C-0212 (8), C-0218 (5)): no spur left in a committed corridor or band face (5)
+     ✓ seed 20261011 draw 1043: a wedge split’s foot on a spine 15 cm from the L0 frame — its leg to the foot taken out, the leg J → K kept 255ms
+     ✓ seed 20261011 draw 2345: a kerb spike thinner than attractCm whose insertion retraced a stretch — the tip edge taken out, the block as before 370ms
+     ✓ seed 20261011 draw 3066: a spur of two edges loses both (its tip edge first); at L3 bandUnion leaves none either 238ms
+     ✓ seed 20261011 draws 5811 and 6773: no spur at L2, and none in bandUnion’s band at L3 (a split foot by the frame; a kerb sliver’s retrace) 128ms
+     ✓ an along chord laid back onto its own piece (B-FUZZ at seed -1784686652, found by this round’s self-check): the tip a spur taken out, the closing read without it — committed, no throw 111ms
+   ✓ note 28 (notes rows 28, 34; C-0327 (3)): a block beyond 2·√2·attractCm of kerb(F) with no closing — the wrong unions made right (3)
+     ✓ seed 1012 draw 4066: kerb(F)’s corner triangles (472 × 552 cm and 866 × 1 084 cm) are committed as blocks, not band 190ms
+     ✓ seed 1012 draw 8706: a junction wedge 204 cm deep in way:1’s band is band, not a block 36ms
+     ✓ seed 20261011 draw 8999: the strip of way:1 along the frame (42 cm deep in way:0’s band) is band; seed 1012 draw 6781: the corner block is a block 104ms
+   ✓ row 23 (notes rows 22, 23; C-0281 (1)): a junction whose every target the guard dropped splits to J’s nearest kerb point (1)
+     ✓ seed 20261011 draw 3620, face 2: J = (17, 1389) — the wedge and the straight-through split both cross the block; J → its nearest kerb point (0, 1370) 190ms
+   ✓ row 24 (notes row 24, XR1): the retry after the first corner target (1)
+     ✓ seed 20261011 draw 390, face 1: target (i)’s wedge crosses the block, the wedge through the kerb point nearest the meeting point is drawn 13ms
+   ✓ row 21 X11 (notes row 21; DONE per plan, its fixture re-targeted under S9’s read): the splice of a target the guard dropped is taken out of the kerb (1)
+     ✓ seed 20261011 draw 268, face 2: target (ii)’s wedge through the kerb point spliced nearest the meeting point crosses the block — dropped, its splice taken out; kerb(F) without it, the straight-through split from J = (3975, 2802) drawn 33ms
+   ❯ Q58 / Q59 (the census’s MAKE-IT-SUCCEED classes; C-0349 (4), J348 (4)): replayed under round S13’s engine (3)
+     ✓ Q58: seed 20261011 draw 8897 (0-based; 8898 1-based) commits — corridorUnion (with an along closing) and bandUnion 173ms
+     ✓ Q59: seed 20261011 draw 7644 (0-based; 7645 1-based) commits — no N-57 (2) refusal 170ms
+     × Q58’s partner: seed 20261011 draw 1524 (0-based; 1525 1-based) refuses UNLAID_DEEP, insertChain’s by cause (a run with no route), nothing written 234ms
+   ✓ K34 (notes row 3): the near filter keeps a non-bounding segment of a bounding spine that reaches F (1)
+     ✓ a way bounding F that leaves F’s boundary and turns back 40 cm beyond F’s box: its round end, inside its half-width of F, bites kerb(F) 16ms
+   ✓ K35 (notes row 4): a kerb edge is on F’s boundary only within the 1 cm boundary reading (ON_BOUNDARY_SQ) (1)
+     ✓ a kerb edge 5 cm off and parallel to a spine-less boundary is an outline piece of its own (inserted); one within 1 cm is F’s edge 0ms
+   ✓ K05 / R04 (notes rows 5, 18): the kerb’s final rings — spikes dropped, each canonical, in compareRings order (2)
+     ✓ splitsOn on a recorded region with a zero-width spike and its rings out of order: the spike dropped, the rings sorted (raw) 3ms
+     ✓ kerb() of the turn-away face (corridor.test.ts’s fixture: the split end spliced in) — its raw rings 16ms
+   ✓ the closing’s guards (notes rows 27, 30, 31; N-57 (2)): each pinned on a hand-built face (6)
+     ✓ pinContact: a vertex already at the contact is the pin, nothing written (C9) 3ms
+     ✓ pinContact: a contact on another face’s boundary is not pinned from this face — the route piece’s ends must lie on its rings (C7) 2ms
+     ✓ closeEnds: a tip whose contact stands 25 cm from a shore vertex is closed ALONG the run to that vertex, never by a chord pinned 25 cm off its contact (N3: the pin within the contact’s 1 cm and the hot pixel, not attractCm) 3ms
+     ✓ closeEnds: an end with two edges is no tip — nothing closed, no re-run asked (C6) 3ms
+     ✓ closeEnds asks for the pinned-first re-run where no closing goes in — a tip beyond 2·√2·attractCm, or one the run cannot reach — never a refusal (N12) 3ms
+     ✓ runVertex: the run’s first vertex with no other piece’s contact between — the far end where a contact stands on the near side (N6) 2ms
+   ✓ L21 (docs/M0-FIX-QUEUE.md; N-57 (4)): the kerb read before its T-junctions exist and the commit after them — the long edge’s offset per block (1)
+     ✓ a long spine read alone (S8), lanes then inserted as T-junctions on it, the corridors committed (S9): every block’s long edge at the spine’s half-width, offset 0 22ms
+ ✓ |kernel| test/arr/bands/kerb.test.ts (8 tests) 360ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/hardening-s15.test.ts > B-NEST (the S14 closing check’s blocker): the nesting oracle reads each ring’s depth parity — a kerb island inside a hole of kerb(F) is well nested > the widened B-FUZZ family’s network 561 (NEAR #1 of the S14 check; three overlapping ring ways): kerb(F) of the frame face is the frame, one hole round the bands’ union and a 1 436 cm² island inside it — corridorUnion commits it so
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ test/arr/bands/hardening-s15.test.ts:65:27
+     63|     const k = readL1(n.p, 1, ws);
+     64|     if (typeof k === 'string') throw new Error(k);
+     65|     expect(k.kerb.length).toBe(3);
+       |                           ^
+     66|     expect(normals(k.kerb)).toEqual(['0,0 4000,0 4000,4000 0,4000', ho…
+     67|     // the engine's read is well nested (outer 1 > hole 0 > island 1),…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/arr/bands/hardening.test.ts > Q58 / Q59 (the census’s MAKE-IT-SUCCEED classes; C-0349 (4), J348 (4)): replayed under round S13’s engine > Q58’s partner: seed 20261011 draw 1524 (0-based; 1525 1-based) refuses UNLAID_DEEP, insertChain’s by cause (a run with no route), nothing written
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/arr/bands/hardening.test.ts:253:18
+    251|     const b0 = state(p);
+    252|     const r = tx(p, spec(2, AT_S9), (o) => corridorUnion(o, faces, ws)…
+    253|     expect(r.ok).toBe(false);
+       |                  ^
+    254|     if (r.ok) return;
+    255|     expect(r.detail).toBe(UNLAID_DEEP);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 84 passed (86)
+   Start at  15:44:48
+   Duration  13.05s (tests 74%, transform 14%, import 10%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-017.json

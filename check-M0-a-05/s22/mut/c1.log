@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s22/m1/plat
+
+stdout | test/insert/step3-5/gateEnds.test.ts > LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 > (iii) ring sets drawn round the triangles, every point moved up to 3, 10, 30 or 80 cm: every committed bridge ends on its two vertices
+LINE 5 (iii): 20 ring sets, 13 bridges, 4 committed, each on its two vertices
+
+ ❯ |kernel| test/insert/step3-5/gateEnds.test.ts (13 tests | 1 failed) 9736ms
+   ✓ LINE 5 (i): through the door of tx/, at L1 in an L0 frame, each side of the triangles a way of its own (2)
+     ✓ the chain between two standing vertices, as asked: refused E_INVARIANT, nothing written 817ms
+     ✓ the chain between two standing vertices, reversed: refused E_INVARIANT, nothing written 537ms
+   ✓ LINE 5 (ii), (iii): through support.ts's transaction shell, at L0 (3)
+     ✓ (ii) an end asked 10 cm beside its standing vertex, where a free landing is reached sooner: on the vertex, or refused 3826ms
+     ✓ (iii) two ring sets whose bridges the rule at the start alone would leave beside their end vertices 756ms
+     ✓ (iii) ring sets drawn round the triangles, every point moved up to 3, 10, 30 or 80 cm: every committed bridge ends on its two vertices 3368ms
+   ❯ LINE 3 (round S22): a written gate path with an edge outside every L0 face is undone and searched past (1)
+     × s22/outside-the-frame, handed a path to its end outside the frame first: written, refused, the next one lands on the frame and commits as without it 134ms
+   ✓ LINE 5 (iv): the two cases round S18 committed — the search gives no path from the vertex step 2 names (2)
+     ✓ integrated-751: asked at (57875, 80875), it belongs on (57875, 80875); neither reading of the pass finds one path 112ms
+     ✓ flat-8: asked at (-83683, 16569), it belongs on (-83676, 16571); neither reading of the pass finds one path 159ms
+   ✓ LINE 5: the rule on the search's own call (`portSearch`) (5)
+     ✓ the nearest vertex within 26 cm, inclusive; one farther off is no seat, the end keeps its input point 5ms
+     ✓ of two the nearer; at one distance the lower y, then the lower x 6ms
+     ✓ a vertex of level ≤ n before a nearer finer one on a route; a finer one alone is the seat 6ms
+     ✓ a seat given up after a refused path opens no ring again: the search has nothing left 1ms
+     ✓ the vertex the other end is joined at is no seat: the next nearest is, else the end keeps its rings 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 3 (round S22): a written gate path with an edge outside every L0 face is undone and searched past > s22/outside-the-frame, handed a path to its end outside the frame first: written, refused, the next one lands on the frame and commits as without it
+AssertionError: E_INVARIANT insert: no route from (3087, 1822) to (4070, 2241) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route's farthest vertex (3895, 2019), 135.6 cm off: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/gateEnds.test.ts:180:55
+    178|     searches.length = 0;
+    179|     const r = insert(p, last);
+    180|     expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+       |                                                       ^
+    181|     if (!r.ok) return;
+    182|     expect(searches).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  03:53:58
+   Duration  11.33s (tests 87%, transform 11%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/mut/c1.json

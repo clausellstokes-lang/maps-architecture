@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |tables| test/workLimits/report.test.ts (5 tests) 344ms
+   ✓ the F-WORK report (5)
+     ✓ property: totals add up, each rate is cuts × 1 000 ÷ batches, and input order never changes the report 334ms
+ ✓ |tables| test/workLimits/table.test.ts (40 tests) 241ms
+ ✓ |testkit| test/constructive/cases.test.ts (327 tests) 6378ms
+   ✓ every M0 case's generator, 1000 draws (139)
+     ✓ limit/cap-rebuild-threshold yields lattice input snap accepts, its witness holding 589ms
+ ✓ |testkit| test/constructive/coverage.test.ts (9 tests) 29ms
+ ✓ |testkit| test/constructive/deferred.test.ts (60 tests) 119ms
+ ✓ |testkit| test/constructive/halvings.test.ts (3 tests) 527ms
+   ✓ limit/cap-move-halvings: p beyond attractCm, every halving failing (N-2) (3)
+     ✓ is green on the kernel: a no-op after exactly 8 halvings, on seeds 0 … 39 491ms
+
+ Test Files  6 passed (6)
+      Tests  444 passed (444)
+   Start at  16:29:39
+   Duration  20.98s (transform 41%, tests 38%, import 20%, setup 1%)
+
+  Transform  |tables| transforming modules took 2.26s · 62% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+  Transform  |testkit| transforming modules took 5.93s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-075.json

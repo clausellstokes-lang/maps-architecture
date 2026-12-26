@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |kernel| test/insert/step3-5/stretch.test.ts (60 tests) 930ms
+   ✓ LINE 5 (round S18): in the fifth pass an anchor of the bound's reach changes no step-3 contact (r8 read once) (1)
+     ✓ 2 000 segments over 40 random arenas: the same obstacle with and without the anchor; the anchor alone moves some outside the fifth pass 617ms
+stdout | test/insert/step3-5/takenBack.test.ts > LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log > drawn batches with refused chains: given up, bit for bit; committed, never refused for a coarser level's index
+LINE 4: 2000 batches, 3036 chains refused in them, 1488 batches committed with both a refused chain and one that stood
+
+ ✓ |kernel| test/insert/step3-5/takenBack.test.ts (6 tests) 31448ms
+   ✓ LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log (6)
+     ✓ (c) the bands' network 7 988 at seed 20261112: corridorUnion and bandUnion commit, nothing refused 463ms
+     ✓ drawn batches with refused chains: given up, bit for bit; committed, never refused for a coarser level's index 30892ms
+ ✓ |kernel-tiny| test/insert/step3-5/stretch.test.ts (60 tests) 931ms
+   ✓ LINE 5 (round S18): in the fifth pass an anchor of the bound's reach changes no step-3 contact (r8 read once) (1)
+     ✓ 2 000 segments over 40 random arenas: the same obstacle with and without the anchor; the anchor alone moves some outside the fifth pass 615ms
+stdout | test/insert/step3-5/takenBack.test.ts > LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log > drawn batches with refused chains: given up, bit for bit; committed, never refused for a coarser level's index
+LINE 4: 2000 batches, 3036 chains refused in them, 1488 batches committed with both a refused chain and one that stood
+
+ ✓ |kernel-tiny| test/insert/step3-5/takenBack.test.ts (6 tests) 31663ms
+   ✓ LINE 4 (round S22, Q332): a refused chain's dead writes leave the batch's index log (6)
+     ✓ (c) the bands' network 7 988 at seed 20261112: corridorUnion and bandUnion commit, nothing refused 439ms
+     ✓ drawn batches with refused chains: given up, bit for bit; committed, never refused for a coarser level's index 31131ms
+
+ Test Files  4 passed (4)
+      Tests  132 passed (132)
+   Start at  01:23:12
+   Duration  69.37s (tests 94%, transform 4%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/near/chunk-005.json

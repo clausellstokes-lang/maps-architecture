@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |testkit| test/runner/planted.test.ts (15 tests) 32072ms
+   ✓ a planted throw, a planted hang and a planted self-intersecting output are caught and counted (11)
+     ✓ a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep 551ms
+     ✓ remove ∘ insert is counted judged per level, every level shown, 0 included (N-1) 552ms
+     ✓ each service's judge catches its planted wrong output (a value the service never returns) 568ms
+     ✓ negative controls: nothing planted, nothing counted 475ms
+   ✓ an edge under minEdge: lawful in a second try’s result, told by a replay, and in no other (M0-a-08’s hardening round S6) (3)
+     ✓ the inputs whose overlay is refused — offsetFace 634, buffer 815 — give a valid result 22936ms
+     ✓ the exact pass’s result planted where the overlay commits is held to minEdge 1735ms
+     ✓ a short edge planted in a committed offsetFace’s result is caught 4217ms
+ ✓ |testkit| test/runner/primitives.test.ts (31 tests) 11378ms
+   ✓ B-FUZZ over every kernel primitive (§13.1) (31)
+     ✓ insertChain: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 492ms
+     ✓ corridorUnion: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1983ms
+     ✓ offsetFace: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 2430ms
+     ✓ kerb: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1013ms
+     ✓ buffer: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1224ms
+     ✓ insertChain: the sampled renumbering and permutation harnesses ran (M0-d-08), and remove ∘ insert is judged 1470ms
+     ✓ a run is a function of (family, index): twice the same report, and [first, first + n) a slice of a longer run 318ms
+ ✓ |testkit| test/scaffold/smoke.test.ts (3 tests) 9ms
+ ✓ |testkit| test/scanner/scanner.test.ts (76 tests) 7654ms
+   ✓ a deny-list at the committed size (N-36: one load per run, every class a digest-keyed set) (1)
+     ✓ a synthetic list at the committed counts loads and the planted hits are found on it 7360ms
+
+ Test Files  4 passed (4)
+      Tests  125 passed (125)
+   Start at  03:13:33
+   Duration  59.01s (tests 87%, transform 8%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-095.json

@@ -1,0 +1,26 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |site| test/hydro/strategy.test.ts (9 tests) 562ms
+   ✓ baseRivers.rivers(bp, terrain, water, ctx, k) (§4.12) (8)
+     ✓ two runs of one blueprint and seed are byte-identical; the water and the terrain arrays alike 415ms
+ ✓ |site| test/hydro/surface.test.ts (7 tests) 870ms
+   ✓ the river's surface (§4.2 S1 (3); C-0175 (1)) (7)
+     ✓ outlets are the open border; walls are never admitted; levels within the cap of the height; parents lead down to an outlet 818ms
+ ✓ |site| test/scaffold/smoke.test.ts (3 tests) 12ms
+ ✓ |site| test/terrain/primitives.test.ts (11 tests) 256ms
+ ✓ |site| test/terrain/range.test.ts (8 tests) 2576ms
+   ✓ the one door (the checker's source facts) (2)
+     ✓ no source of @plat/site writes an Int32Array's cells but range.ts (a type-checked scan) 2440ms
+ ✓ |site| test/terrain/raster.test.ts (10 tests) 363ms
+
+ Test Files  6 passed (6)
+      Tests  48 passed (48)
+   Start at  16:27:27
+   Duration  11.23s (tests 45%, transform 28%, import 25%, setup 2%)
+
+  Transform  |site| transforming modules took 2.88s · 28% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-070.json

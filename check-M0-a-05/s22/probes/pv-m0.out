@@ -1,0 +1,9 @@
+union [T1, T2, T3] with [], engine default: 3 rings, area 682701 cm2
+union [T1, T2, T3] with [], engine exact: 3 rings, area 682701 cm2
+union [T1, T2, T3] with [], engine overlay: E_INVARIANT insert: no route from (-2129, 3199) to (-2177, 3151) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): th
+union [T1, T2] with [T3], engine default: 3 rings, area 685464 cm2
+union [T1, T2] with [T3], engine exact: 3 rings, area 685464 cm2
+union [T1, T2] with [T3], engine overlay: E_INVARIANT insert: no route from (-2129, 3199) to (-2177, 3151) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): th
+union [T1] with [T2, T3], engine default: 2 rings, area 683625 cm2
+union [T1] with [T2, T3], engine exact: 2 rings, area 683625 cm2
+union [T1] with [T2, T3], engine overlay: E_INVARIANT insert: no route from (-2129, 3199) to (-2177, 3151) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): th

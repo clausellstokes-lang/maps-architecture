@@ -1,0 +1,333 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/clearGround.test.ts (22 tests | 19 failed) 15033ms
+   ❯ the counts (round S22; C-0047: never a clock) (4)
+     × LINE 2: the same chain of 101 points over clear ground asks 135 readings, not 1 705, and charges the same work 81ms
+     × LINE 2: every work limit inside three clear segments and at the chain's end is refused as the old way refuses it, or passes as it does 49ms
+   ❯ LINES 1 and 2 (round S22): fewer readings, the same insertion (18)
+     × B-FUZZ's random family: the two ways leave the same, under a work limit too 153ms
+     × gen.ts's constructive sequences: the two ways leave the same, under a work limit too 43ms
+     × chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the shortcut is taken 67ms
+     × register/fix1-case1.json, 1 case: the two ways leave the same 142ms
+     × register/fix1-case2.json, 1 case: the two ways leave the same 56ms
+     × register/n43a-buffer.json, 1 case: the two ways leave the same 720ms
+     × register/n43b-s25.json, 1 case: the two ways leave the same 167ms
+     × register/n43b-s60.json, 1 case: the two ways leave the same 252ms
+     × register/pass2.json, 4 cases: the two ways leave the same 295ms
+     × register/s12-forms.json, 6 cases: the two ways leave the same 181ms
+     × register/s14-rescues.json, 10 cases: the two ways leave the same 699ms
+     × register/s15-routerset.json, 14 cases: the two ways leave the same 618ms
+     × register/s18-gates.json, 14 cases: the two ways leave the same 3461ms
+     × register/s5-rescues.json, 9 cases: the two ways leave the same 46ms
+     × register/s6-lifecycle.json, 14 cases: the two ways leave the same 4ms
+     × register/s6-register.json, 4 cases: the two ways leave the same 676ms
+     × register/s9-register.json, 5 cases: the two ways leave the same 403ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  19 failed | 15 passed (34)
+   Start at  21:29:31
+   Duration  17.65s (tests 88%, transform 9%, import 2%)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > the counts (round S22; C-0047: never a clock) > LINE 2: the same chain of 101 points over clear ground asks 135 readings, not 1 705, and charges the same work
+AssertionError: expected 706 to be 804 // Object.is equality
+
+- Expected
++ Received
+
+- 804
++ 706
+
+ ❯ test/insert/step3-5/clearGround.test.ts:183:23
+    181|     const before = count('as before');
+    182|     expect([own.all, before.all]).toEqual([135, 1705]);
+    183|     expect(own.total).toBe(before.total);
+       |                       ^
+    184|   });
+    185|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > the counts (round S22; C-0047: never a clock) > LINE 2: every work limit inside three clear segments and at the chain's end is refused as the old way refuses it, or passes as it does
+AssertionError: expected '{"ok":false,"code":"E_WORK_LIMIT","de…' to be '{"ok":false,"code":"E_WORK_LIMIT","de…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -4,28 +4,28 @@
+  journal {"vertices":[],"pairs":[],"split":[],"steiner":0,"changed":[]}
+  chain {"newPairs":[],"sharedPairs":[],"promoted":[],"faces":[{"created":[],"changed":[],"removed":[]},{"created":[],"changed":[],"removed":[]},{"created":[],"changed":[],"removed":[]},{"created":[],"changed":[],"removed":[]},{"created":[],"changed":[],"removed":[]}],"materialised":[],"passes":0}
+  log []
+  v0
+  frame {"widthCm":200000,"heightCm":200000,"aspect":1,"marginShare":0.3}
+- slots {"vertex":{"top":13,"free":4,"live":4},"pair":{"top":12,"free":4,"live":4},"face":[{"top":1,"free":-1,"live":1},{"top":0,"free":-1,"live":0},{"top":0,"free":-1,"live":0},{"top":0,"free":-1,"live":0},{"top":0,"free":-1,"live":0}],"role":{"top":12,"free":4,"live":4},"holesTop":[0,0,0,0,0]}
++ slots {"vertex":{"top":14,"free":4,"live":4},"pair":{"top":13,"free":4,"live":4},"face":[{"top":1,"free":-1,"live":1},{"top":0,"free":-1,"live":0},{"top":0,"free":-1,"live":0},{"top":0,"free":-1,"live":0},{"top":0,"free":-1,"live":0}],"role":{"top":13,"free":4,"live":4},"holesTop":[0,0,0,0,0]}
+- vertices.x 64:0,4000,4000,0,3500,3442,3271,3001,2654,2255,1837,1431,1069,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
++ vertices.x 64:0,4000,4000,0,3500,3442,3271,3001,2654,2255,1837,1431,1069,781,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+- vertices.y 64:0,0,4000,4000,2000,2415,2797,3117,3350,3478,3491,3388,3176,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
++ vertices.y 64:0,0,4000,4000,2000,2415,2797,3117,3350,3478,3491,3388,3176,2873,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+- vertices.out 64:0,1,3,5,5,6,7,8,9,10,11,12,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1
++ vertices.out 64:0,1,3,5,5,6,7,8,9,10,11,12,13,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1
+  vertices.level 64:0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+  vertices.flags 64:0,0,0,0,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
+  halfEdges.origin 128:0,1,1,2,2,3,3,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1
+- halfEdges.next 128:2,7,4,1,6,3,0,5,5,-1,6,-1,7,-1,8,-1,9,-1,10,-1,11,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1
++ halfEdges.next 128:2,7,4,1,6,3,0,5,5,-1,6,-1,7,-1,8,-1,9,-1,10,-1,11,-1,12,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1
+  halfEdges.prev 128:6,3,0,5,2,7,4,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1
+  halfEdges.level 64:0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+  roles.edgeFirst 64:0,1,2,3,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1
+  roles.vertexFirst 64:-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1
+  roles.kind 64:9,9,9,9,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535,65535
+  roles.entity 64:0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1
+  roles.level 64:0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+  roles.ordinal 64:0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+  roles.nextInSet 64:-2,-3,-4,-5,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1
+- roles.nextSameKey 64:-1,0,1,2,5,6,7,8,9,10,11,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1
++ roles.nextSameKey 64:-1,0,1,2,5,6,7,8,9,10,11,12,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1
+  roles.head.k0 32:0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+  roles.head.k1 32:0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,589824,0,0,0,0,0,0,0,0,0,0
+  roles.head.first 32:-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,3,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1
+  roles.head.count 1
+  faces[0].outer 16:0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1
+
+ ❯ test/insert/step3-5/clearGround.test.ts:193:24
+    191|     const codes = limits.map((limit) => {
+    192|       const own = walk('the kernel', 'framed', [c], limit)[0];
+    193|       expect(own.text).toBe(walk('as before', 'framed', [c], limit)[0]…
+       |                        ^
+    194|       return own.ok;
+    195|     });
+ ❯ test/insert/step3-5/clearGround.test.ts:191:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > B-FUZZ's random family: the two ways leave the same, under a work limit too
+Error: Property failed after 3 tests
+{ seed: 20261225, path: "2", endOnFailure: true }
+Counterexample: [[],{"level":0,"cls":"optional","points":[[2741.499999,1225],[2741.499999,1225],[689,3590],[689,3590],[678.25,2276.499999],[436.5,1380],[436.5,1380],[390,612.5],[3846.5,1940]],"closed":false},1.593771303894335e-9]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/clearGround.test.ts:211:8
+    209|
+    210|   it('B-FUZZ\'s random family: the two ways leave the same, under a wo…
+    211|     fc.assert(fc.property(fc.array(chainCase(coarseLevel, 0), { maxLen…
+       |        ^
+    212|       agree('framed', [...[...base].sort((a, b) => a.level - b.level),…
+    213|     }), { ...FUZZ_PARAMS, numRuns: Math.ceil(RUNS / 5) });
+
+Caused by: AssertionError: chain 0, the kernel against the old way: line 2: work 59 [["insert.points",9],["insert.attractQueries",42],["insert.crossings",1],["insert.placementCandidates",1],["tx.facesWalked",6]] | now: work 60 [["insert.points",9],["insert.attractQueries",43],["insert.crossings",1],["insert.placementCandidates",1],["tx.facesWalked",6]]
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:212:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > gen.ts's constructive sequences: the two ways leave the same, under a work limit too
+Error: Property failed after 2 tests
+{ seed: 20261225, path: "1", endOnFailure: true }
+Counterexample: [2147483630,4.4e-323]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/clearGround.test.ts:218:8
+    216|
+    217|   it('gen.ts\'s constructive sequences: the two ways leave the same, u…
+    218|     fc.assert(fc.property(fc.integer({ min: 1, max: 0x7fffffff }), sha…
+       |        ^
+    219|       const rnd = generator(seed);
+    220|       const n = intIn(rnd, 1, 6);
+
+Caused by: AssertionError: chain 2, the kernel against the old way: line 2: work 48 [["insert.points",6],["insert.attractQueries",37],["tx.facesWalked",5]] | now: work 52 [["insert.points",6],["insert.attractQueries",41],["tx.facesWalked",5]]
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:222:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > chains over mostly empty ground, every level: the two ways leave the same, under a work limit too; the shortcut is taken
+Error: Property failed after 2 tests
+{ seed: 20261225, path: "1", endOnFailure: true }
+Counterexample: [2147483630,4.4e-323,3.5e-323]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/clearGround.test.ts:231:8
+    229|
+    230|   it('chains over mostly empty ground, every level: the two ways leave…
+    231|     fc.assert(fc.property(fc.integer({ min: 1, max: 0x7fffffff }), sha…
+       |        ^
+    232|       const rnd = generator(seed);
+    233|       const n = intIn(rnd, 1, 3);
+
+Caused by: AssertionError: chain 0, the kernel against the old way: line 2: work 68 [["insert.points",10],["insert.attractQueries",53],["insert.placementCandidates",1],["tx.facesWalked",4]] | now: work 72 [["insert.points",10],["insert.attractQueries",57],["insert.placementCandidates",1],["tx.facesWalked",4]]
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:235:7
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/fix1-case1.json, 1 case: the two ways leave the same
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/fix1-case2.json, 1 case: the two ways leave the same
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/n43a-buffer.json, 1 case: the two ways leave the same
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/n43b-s25.json, 1 case: the two ways leave the same
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/n43b-s60.json, 1 case: the two ways leave the same
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s15-routerset.json, 14 cases: the two ways leave the same
+AssertionError: chain 0, the kernel against the old way: line 2: work 31 [["insert.points",4],["insert.attractQueries",25],["tx.facesWalked",2]] | now: work 33 [["insert.points",4],["insert.attractQueries",27],["tx.facesWalked",2]]
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:272:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/pass2.json, 4 cases: the two ways leave the same
+AssertionError: chain 0, the kernel against the old way: line 2: work 3280 [["insert.points",301],["insert.attractQueries",2832],["insert.placementCandidates",27],["insert.crossings",4],["tx.facesWalked",116]] | now: work 3291 [["insert.points",301],["insert.attractQueries",2843],["insert.placementCandidates",27],["insert.crossings",4],["tx.facesWalked",116]]
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:272:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s12-forms.json, 6 cases: the two ways leave the same
+AssertionError: chain 0, the kernel against the old way: line 2: work 171 [["insert.points",5],["insert.attractQueries",154],["tx.facesWalked",12]] | now: work 172 [["insert.points",5],["insert.attractQueries",155],["tx.facesWalked",12]]
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:272:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/19]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s14-rescues.json, 10 cases: the two ways leave the same
+AssertionError: chain 0, the kernel against the old way: line 2: work 36 [["insert.points",6],["insert.attractQueries",28],["tx.facesWalked",2]] | now: work 37 [["insert.points",6],["insert.attractQueries",29],["tx.facesWalked",2]]
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:272:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/19]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s18-gates.json, 14 cases: the two ways leave the same
+AssertionError: chain 0, the kernel against the old way: line 2: work 161 [["insert.points",10],["insert.attractQueries",78],["insert.placementCandidates",64],["insert.crossings",2],["tx.facesWalked",7]] | now: work 162 [["insert.points",10],["insert.attractQueries",79],["insert.placementCandidates",64],["insert.crossings",2],["tx.facesWalked",7]]
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:272:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/19]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s5-rescues.json, 9 cases: the two ways leave the same
+AssertionError: chain 0, the kernel against the old way: line 2: work 2639 [["insert.points",6],["insert.attractQueries",649],["insert.crossings",80],["insert.placementCandidates",1886],["tx.facesWalked",18]] | now: work 2640 [["insert.points",6],["insert.attractQueries",650],["insert.crossings",80],["insert.placementCandidates",1886],["tx.facesWalked",18]]
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:272:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/19]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s6-lifecycle.json, 14 cases: the two ways leave the same
+AssertionError: chain 0, the kernel against the old way: line 2: work 29 [["insert.points",6],["insert.attractQueries",21],["tx.facesWalked",2]] | now: work 30 [["insert.points",6],["insert.attractQueries",22],["tx.facesWalked",2]]
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:272:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/19]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s6-register.json, 4 cases: the two ways leave the same
+AssertionError: chain 0, the kernel against the old way: line 2: work 61 [["insert.points",6],["insert.attractQueries",46],["insert.crossings",1],["insert.placementCandidates",1],["tx.facesWalked",7]] | now: work 63 [["insert.points",6],["insert.attractQueries",48],["insert.crossings",1],["insert.placementCandidates",1],["tx.facesWalked",7]]
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:272:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/19]⎯
+
+ FAIL  |kernel| test/insert/step3-5/clearGround.test.ts > LINES 1 and 2 (round S22): fewer readings, the same insertion > register/s9-register.json, 5 cases: the two ways leave the same
+AssertionError: chain 0, the kernel against the old way: line 2: work 3417 [["insert.points",313],["insert.attractQueries",2742],["insert.placementCandidates",188],["insert.crossings",4],["tx.facesWalked",170]] | now: work 3431 [["insert.points",313],["insert.attractQueries",2756],["insert.placementCandidates",188],["insert.crossings",4],["tx.facesWalked",170]]
+ ❯ test/insert/step3-5/clearGround.test.ts:89:43
+     87|   counts.before += asked.all;
+     88|   own.forEach((o, i) => {
+     89|     if (o.text !== before[i].text) expect.fail(`chain ${i}, the kernel…
+       |                                           ^
+     90|   });
+     91|   const total = own[own.length - 1].total;
+ ❯ agree test/insert/step3-5/clearGround.test.ts:88:7
+ ❯ test/insert/step3-5/clearGround.test.ts:272:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/19]⎯
+

@@ -1,0 +1,51 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |testkit| test/edge/ep01-s5a.test.ts (6 tests) 66135ms
+   ✓ EP-01 at S5a (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5a/zero-length 14691ms
+     ✓ EP-01/S5a/zero-area 12878ms
+     ✓ EP-01/S5a/self-touching 13402ms
+     ✓ EP-01/S5a/collinear 15135ms
+     ✓ EP-01/S5a/coincident 10022ms
+ ✓ |testkit| test/edge/ep01-s5b.test.ts (6 tests) 100165ms
+   ✓ EP-01 at S5b (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5b/zero-length 33199ms
+     ✓ EP-01/S5b/zero-area 13298ms
+     ✓ EP-01/S5b/self-touching 27284ms
+     ✓ EP-01/S5b/collinear 11670ms
+     ✓ EP-01/S5b/coincident 14703ms
+ ✓ |testkit| test/edge/ep01-s5c.test.ts (6 tests) 60076ms
+   ✓ EP-01 at S5c (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5c/zero-length 14598ms
+     ✓ EP-01/S5c/zero-area 12038ms
+     ✓ EP-01/S5c/self-touching 11124ms
+     ✓ EP-01/S5c/collinear 11038ms
+     ✓ EP-01/S5c/coincident 11271ms
+ ✓ |testkit| test/edge/ep01-s5d.test.ts (6 tests) 133164ms
+   ✓ EP-01 at S5d (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5d/zero-length 28773ms
+     ✓ EP-01/S5d/zero-area 24112ms
+     ✓ EP-01/S5d/self-touching 24939ms
+     ✓ EP-01/S5d/collinear 26620ms
+     ✓ EP-01/S5d/coincident 28713ms
+ ✓ |testkit| test/edge/ep01-s6-s8.test.ts (11 tests) 66392ms
+   ✓ EP-01 at S6 and S8 (B-EDGE, PLAT_EDGE_SEEDS = 10) (11)
+     ✓ EP-01/S6/zero-length 11210ms
+     ✓ EP-01/S6/zero-area 19669ms
+     ✓ EP-01/S6/self-touching 11484ms
+     ✓ EP-01/S6/collinear 10092ms
+     ✓ EP-01/S6/coincident 9747ms
+     ✓ EP-01/S8/zero-length 956ms
+     ✓ EP-01/S8/zero-area 1143ms
+     ✓ EP-01/S8/self-touching 962ms
+     ✓ EP-01/S8/collinear 658ms
+     ✓ EP-01/S8/coincident 463ms
+ ✓ |testkit| test/edge/handling.test.ts (8 tests) 127ms
+
+ Test Files  6 passed (6)
+      Tests  43 passed (43)
+   Start at  16:30:35
+   Duration  436.76s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-081.json

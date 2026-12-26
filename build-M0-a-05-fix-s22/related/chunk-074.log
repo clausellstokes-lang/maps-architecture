@@ -1,0 +1,20 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |tables| test/loader/bands.test.ts (15 tests) 30ms
+ ✓ |tables| test/loader/ladder.test.ts (24 tests) 43ms
+ ✓ |tables| test/loader/loader.test.ts (44 tests) 45ms
+ ✓ |tables| test/data/census.test.ts (5 tests) 12ms
+ ✓ |tables| test/data/golden.test.ts (14 tests) 9ms
+ ✓ |tables| test/data/tables.test.ts (34 tests) 86ms
+
+ Test Files  6 passed (6)
+      Tests  136 passed (136)
+   Start at  00:26:13
+   Duration  5.80s (transform 51%, import 40%, tests 5%, setup 4%, worker 1%)
+
+  Transform  |tables| transforming modules took 2.52s · 51% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/related/chunk-074.json

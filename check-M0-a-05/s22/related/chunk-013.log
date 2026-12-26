@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/geom/bfuzz.test.ts (11 tests) 2000ms
+   ✓ B-FUZZ: the geometry services (§13.1) (11)
+     ✓ lir: positive finite extents strictly inside the ring (even–odd), or `collinear` / `empty` 450ms
+     ✓ sampleBoundary: every vertex sampled, consecutive samples at most a step apart 889ms
+ ✓ |kernel| test/geom/boundary.test.ts (17 tests) 292ms
+ ✓ |kernel| test/geom/curves.test.ts (7 tests) 150ms
+ ✓ |kernel| test/geom/hex-lattice.test.ts (11 tests) 867ms
+ ✓ |kernel| test/geom/hull-obb.test.ts (9 tests) 434ms
+ ✓ |kernel| test/geom/lir.test.ts (7 tests) 1076ms
+   ✓ lir (§3.1, §3.4, §13.1) (7)
+     ✓ LIR inside the face: on random simple rings, the rectangle lies strictly inside and has positive extents 692ms
+ ✓ |kernel| test/geom/path.test.ts (5 tests) 313ms
+ ✓ |kernel| test/geom/regular-fit.test.ts (7 tests) 547ms
+   ✓ regularFit — item 45 (§3.4, §13.1) (7)
+     ✓ every rotation of the vertex order and its reversal give identical targets, centre, radius and phase, bit for bit 318ms
+ ✓ |kernel| test/geom/side-runs.test.ts (9 tests) 20ms
+ ✓ |kernel| test/hash/types.test.ts (2 tests) 5ms
+ ✓ |kernel| test/index/items.test.ts (8 tests) 594ms
+   ✓ faceArea2 (§3.10’s area measure, homed beside faceRouteRings; C-0345) (1)
+     ✓ equals the faces’ and the invariant suite’s copies on every face of the fixtures and of the fuzz arenas 555ms
+ ✓ |kernel| test/insert/step1-2/closed.test.ts (17 tests) 154ms
+ ✓ |kernel-tiny| test/insert/step1-2/closed.test.ts (17 tests) 155ms
+
+ Test Files  13 passed (13)
+      Tests  127 passed (127)
+   Start at  06:49:31
+   Duration  13.32s (tests 56%, transform 24%, import 16%, setup 3%)
+
+    Isolate  13 workers spawned · ~110ms startup each (spawn + environment, per file)
+             at least ~1.32s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s22/related/chunk-013.json

@@ -1,0 +1,26 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+ ✓ |model| test/match/way.test.ts (10 tests) 104ms
+ ✓ |model| test/stage/stage.test.ts (16 tests) 106ms
+ ✓ |model| test/schema/schema.test.ts (5 tests) 17ms
+ ✓ |model| test/scaffold/smoke.test.ts (3 tests) 11ms
+ ✓ |model| test/records/records.test.ts (5 tests) 6ms
+ ✓ |site| test/hydro/pipeline.test.ts (16 tests) 2640ms
+   ✓ priorityFlood (§4.2 S1 (3)) (3)
+     ✓ equals the exact minimal depression-free surface on random grids (integers in, integers out) 498ms
+   ✓ resolveFlats and d8 (§2.3 Flats) (6)
+     ✓ every flat drains to its spill point through flatRank: rank falls strictly at equal height to a 0 that drains 1315ms
+   ✓ accumulate (2)
+     ✓ each cell counts itself and every cell draining through it; the off-grid outlets carry every cell 697ms
+
+ Test Files  6 passed (6)
+      Tests  55 passed (55)
+   Start at  02:57:57
+   Duration  9.18s (transform 43%, tests 34%, import 20%, setup 2%)
+
+  Transform  |model| transforming modules took 2.03s · 53% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-069.json

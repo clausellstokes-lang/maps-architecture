@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/final
+
+ ✓ |kernel| test/skeleton/golden.test.ts (11 tests) 6150ms
+   ✓ §3.8 *Decision*: the tolerant reading’s water class pinned by a whole face on every reader (hardening round S4) (3)
+     ✓ relief-60 seed 3’s water face, roof: only the tolerant reading finishes, and its validated skeleton is byte for byte 2164ms
+     ✓ relief-60 seed 3’s water face, spine: only the tolerant reading finishes, and its validated skeleton is byte for byte 1993ms
+     ✓ relief-60 seed 3’s water face, regions: only the tolerant reading finishes, and its validated skeleton is byte for byte 1970ms
+ ✓ |kernel| test/skeleton/known.test.ts (11 tests) 25ms
+stdout | test/skeleton/property.test.ts > property: every output validated with every arc inside the face, or the reader’s typed downgrade (§13.1) > random star-shaped faces with 0 – 2 holes, every use
+[M0-a-11 property] validated 697, contract refusals 303, other downgrades 0
+
+ ✓ |kernel| test/skeleton/property.test.ts (1 test) 828ms
+   ✓ property: every output validated with every arc inside the face, or the reader’s typed downgrade (§13.1) (1)
+     ✓ random star-shaped faces with 0 – 2 holes, every use 827ms
+stdout | test/skeleton/roof.test.ts > the GEO-8 case: a 1 cm edit never flips a ridge on a convex near-rectangle > every snapped rotated square takes one apex on the exact path (the skeleton path’s count reported)
+[M0-a-11 GEO-8] snapped rotated squares with one apex: exact path 2000/2000, skeleton path 2000/2000 (descriptive)
+
+ ✓ |kernel| test/skeleton/roof.test.ts (16 tests) 603ms
+ ✓ |kernel| test/skeleton/spikeclass.test.ts (46 tests) 849ms
+   ✓ the spike class: events within 1 mm and 1 cm coalesced at the event validate (§3.8; Q180 (a), hardening round S7) (46)
+     ✓ fusion river seed 7 water #0 (4): validates for every use it failed on, byte for byte 387ms
+stdout | test/skeleton/spur.test.ts > property: exact spurs anywhere change nothing but the edge map (N-52 (3)) > rectangles, L, T and notched shapes and holed polygons with 1 – 4 random spurs, reseated
+[M0-a-11 spur property] 530 faces, 1312 spurs: 530 validated, 0 downgraded (each as its spur-free face)
+
+ ✓ |kernel| test/skeleton/spur.test.ts (18 tests) 4436ms
+   ✓ property: exact spurs anywhere change nothing but the edge map (N-52 (3)) (1)
+     ✓ rectangles, L, T and notched shapes and holed polygons with 1 – 4 random spurs, reseated 4392ms
+
+ Test Files  6 passed (6)
+      Tests  103 passed (103)
+   Start at  15:52:41
+   Duration  15.62s (tests 86%, transform 7%, import 5%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s21/run/related/chunk-035.json

@@ -1,0 +1,82 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/final
+
+stdout | test/kernel/arr-booleans-buffers/agreement-buffer.test.ts > buffer agrees with both oracles, split by attraction (§3.7, §13.1) > buffer: round, square and miter joins; round, square and flat ends; one or per-point half-widths
+arr/buffer: seed 20261225 — 1000 cases — drawn 1000 (unattracted 265, share 0.265; attracted 735, share 0.735); passed 265 + 735; refusals {"polygon-clipping":3} by step {"polygon-clipping/own":3} (counted 0 of cap 1, not asserted: a replay seed, excluded 3, every oracle on its own operands {}); unjudged 0; settled {}; W_PLACED cases 156 (failed 0); stretch beyond √2·attractCm 101 (failed 0, farthest 1396.0 cm); snap-rounded {}; sources {"arb-chain-sparse":385,"arb-chain":282,"further/buffer-flat-ends":8,"arb-stroke":129,"further/buffer-miter-joins":11,"arb-thin":71,"arb-near-collinear":75,"limit/no-input-buffer-empty":25,"further/buffer-square-joins":14}; guard 100; our engine: refusals that reached a caller 0, second tries insertChain's 2, own 0; setup refusals 0 (not asserted: the test's own insertion) {"second/insertChain/E_INVARIANT":2} (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+
+ ✓ |testkit| test/kernel/arr-booleans-buffers/agreement-buffer.test.ts (1 test) 93119ms
+   ✓ buffer agrees with both oracles, split by attraction (§3.7, §13.1) (1)
+     ✓ buffer: round, square and miter joins; round, square and flat ends; one or per-point half-widths 93103ms
+stdout | test/kernel/arr-bands/harness.test.ts > arr-bands judge: ours held to the hard ring checks on every case (Q84; M0-k-03 N1) > an unattracted case: an invalid ours that passes compareSplit against the oracle fails the verdict
+arr-bands/op: 1 cases — drawn 1 (unattracted 1, share 1.000; attracted 0); passed 1 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"fam":1}; guard 1
+
+stdout | test/kernel/arr-bands/harness.test.ts > arr-bands judge: ours held to the hard ring checks on every case (Q84; M0-k-03 N1) > the control: a valid ours of the same region passes the judge and the verdict
+arr-bands/op: 1 cases — drawn 1 (unattracted 1, share 1.000; attracted 0); passed 1 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"fam":1}; guard 1
+
+ ✓ |testkit| test/kernel/arr-bands/harness.test.ts (7 tests) 60ms
+ ✓ |testkit| test/kernel/arr-bands/representation.test.ts (2 tests) 13414ms
+   ✓ kerb and corridorUnion read the geometry and the ids, never the representation (§3.3, C-0207 (5), C-0230) (2)
+     ✓ the integration check’s repros: the same kerb and the same S9 commit on the loaded and start-re-drawn copies 3105ms
+     ✓ M0-k-02’s M0 constructive set at seeds 0 and 1: no arena’s band ops tell its copies apart 10306ms
+stdout | test/kernel/arr-booleans-buffers/agreement-booleans.test.ts > booleans agree with both oracles, split by attraction (§3.7, §13.1) > union: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case
+arr/union: seed 20261225 — 1000 cases — drawn 1000 (unattracted 593, share 0.593; attracted 407, share 0.407); passed 593 + 407; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {}; W_PLACED cases 0 (failed 0); stretch beyond √2·attractCm 1 (failed 0, farthest 61.2 cm); snap-rounded {}; sources {"arb":655,"arb-shifted":325,"limit/no-input-booleans-empty":20}; guard 100; our engine: refusals that reached a caller 0, second tries insertChain's 0, own 0; setup refusals 0 (not asserted: the test's own insertion) {} (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+
+stdout | test/kernel/arr-booleans-buffers/agreement-booleans.test.ts > booleans agree with both oracles, split by attraction (§3.7, §13.1) > intersection: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case
+arr/intersection: seed 20261225 — 1000 cases — drawn 1000 (unattracted 593, share 0.593; attracted 407, share 0.407); passed 593 + 407; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {}; W_PLACED cases 0 (failed 0); stretch beyond √2·attractCm 2 (failed 0, farthest 48.1 cm); snap-rounded {"clipper2":3}; sources {"arb":655,"arb-shifted":325,"limit/no-input-booleans-empty":20}; guard 100; our engine: refusals that reached a caller 0, second tries insertChain's 0, own 0; setup refusals 0 (not asserted: the test's own insertion) {} (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+
+stdout | test/kernel/arr-booleans-buffers/agreement-booleans.test.ts > booleans agree with both oracles, split by attraction (§3.7, §13.1) > difference: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case
+arr/difference: seed 20261225 — 1000 cases — drawn 1000 (unattracted 593, share 0.593; attracted 407, share 0.407); passed 593 + 407; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {}; W_PLACED cases 0 (failed 0); stretch beyond √2·attractCm 0 (failed 0, farthest 0.0 cm); snap-rounded {"clipper2":1}; sources {"arb":655,"arb-shifted":325,"limit/no-input-booleans-empty":20}; guard 100; our engine: refusals that reached a caller 0, second tries insertChain's 0, own 0; setup refusals 0 (not asserted: the test's own insertion) {} (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+
+stdout | test/kernel/arr-booleans-buffers/agreement-booleans.test.ts > booleans agree with both oracles, split by attraction (§3.7, §13.1) > xor: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case
+arr/xor: seed 20261225 — 1000 cases — drawn 1000 (unattracted 593, share 0.593; attracted 407, share 0.407); passed 593 + 407; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {}; W_PLACED cases 0 (failed 0); stretch beyond √2·attractCm 0 (failed 0, farthest 0.0 cm); snap-rounded {"clipper2":1}; sources {"arb":655,"arb-shifted":325,"limit/no-input-booleans-empty":20}; guard 100; our engine: refusals that reached a caller 0, second tries insertChain's 0, own 0; setup refusals 0 (not asserted: the test's own insertion) {} (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+
+ ✓ |testkit| test/kernel/arr-booleans-buffers/agreement-booleans.test.ts (4 tests) 29416ms
+   ✓ booleans agree with both oracles, split by attraction (§3.7, §13.1) (4)
+     ✓ union: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case 8707ms
+     ✓ intersection: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case 6267ms
+     ✓ difference: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case 6788ms
+     ✓ xor: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case 7640ms
+stdout | test/kernel/arr-booleans-buffers/agreement-faces.test.ts > offsetFace and insetRing agree with the oracles’ own constructions (§3.4, §3.7 Insets) > offsetFace: face − ⋃ buffer(edgeᵢ, dᵢ) through each oracle’s buffer and difference
+arr/offsetFace: seed 20261225 — 1000 cases — drawn 1000 (unattracted 221, share 0.221; attracted 779, share 0.779); passed 221 + 779; refusals {"polygon-clipping":2} by step {"polygon-clipping/own":2} (counted 0 of cap 1, not asserted: a replay seed, excluded 2, every oracle on its own operands {}); unjudged 0; settled {}; W_PLACED cases 268 (failed 0); stretch beyond √2·attractCm 13 (failed 0, farthest 154.8 cm); snap-rounded {}; sources {"arb":925,"limit/no-input-offsetface-empty":75}; guard 100; our engine: refusals that reached a caller 0, second tries insertChain's 6, own 0; setup refusals 0 (not asserted: the test's own insertion) {"second/insertChain/E_INVARIANT":6} (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+
+stdout | test/kernel/arr-booleans-buffers/agreement-faces.test.ts > offsetFace and insetRing agree with the oracles’ own constructions (§3.4, §3.7 Insets) > insetRing: the half-plane intersection through each oracle’s difference; E_NON_CONVEX exactly on the non-convex faces
+arr/insetRing: seed 20261225 — 1000 cases — drawn 939 (unattracted 939, share 1.000; attracted 0, share 0.000); passed 939 + 0; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {"E_NON_CONVEX on a non-convex face":42,"arena refused the face":19}; W_PLACED cases 0 (failed 0); stretch beyond √2·attractCm 0 (failed 0, farthest 0.0 cm); snap-rounded {}; sources {"arb":802,"limit/no-input-insetring-empty":39,"further/inset-negative":43,"further/inset-zero":55}; guard 100; our engine: refusals that reached a caller 0, second tries insertChain's 0, own 0; setup refusals 0 (not asserted: the test's own insertion) {} (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+
+ ✓ |testkit| test/kernel/arr-booleans-buffers/agreement-faces.test.ts (2 tests) 206584ms
+   ✓ offsetFace and insetRing agree with the oracles’ own constructions (§3.4, §3.7 Insets) (2)
+     ✓ offsetFace: face − ⋃ buffer(edgeᵢ, dᵢ) through each oracle’s buffer and difference 201273ms
+     ✓ insetRing: the half-plane intersection through each oracle’s difference; E_NON_CONVEX exactly on the non-convex faces 5297ms
+stdout | test/kernel/arr-booleans-buffers/exact.test.ts > the exact pass agrees with both oracles (§3.7, §13.1; hardening round S6) > union: nonzero and evenodd over the agreement's cases
+arr/union: seed 20261225 — 1000 cases — drawn 1000 (unattracted 1000, share 1.000; attracted 0, share 0.000); passed 1000 + 0; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {}; W_PLACED cases 0 (failed 0); stretch beyond √2·attractCm 0 (failed 0, farthest 0.0 cm); snap-rounded {"clipper2":155,"polygon-clipping":161,"clipper2/shard":32,"polygon-clipping/shard":35,"clipper2/touch":15,"polygon-clipping/touch":16}; sources {"arb":655,"arb-shifted":325,"limit/no-input-booleans-empty":20}; guard 100; our engine: refusals that reached a caller 0, second tries insertChain's 0, own 0; setup refusals 0 (not asserted: the test's own insertion) {} (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+arr/union, the exact pass: 0 face counts apart after the shard rule (not asserted: a replay seed) []
+
+stdout | test/kernel/arr-booleans-buffers/exact.test.ts > the exact pass agrees with both oracles (§3.7, §13.1; hardening round S6) > intersection: nonzero and evenodd over the agreement's cases
+arr/intersection: seed 20261225 — 1000 cases — drawn 1000 (unattracted 1000, share 1.000; attracted 0, share 0.000); passed 1000 + 0; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {}; W_PLACED cases 0 (failed 0); stretch beyond √2·attractCm 0 (failed 0, farthest 0.0 cm); snap-rounded {"clipper2":6}; sources {"arb":655,"arb-shifted":325,"limit/no-input-booleans-empty":20}; guard 100; our engine: refusals that reached a caller 0, second tries insertChain's 0, own 0; setup refusals 0 (not asserted: the test's own insertion) {} (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+arr/intersection, the exact pass: 0 face counts apart after the shard rule (not asserted: a replay seed) []
+
+stdout | test/kernel/arr-booleans-buffers/exact.test.ts > the exact pass agrees with both oracles (§3.7, §13.1; hardening round S6) > difference: nonzero and evenodd over the agreement's cases
+arr/difference: seed 20261225 — 1000 cases — drawn 1000 (unattracted 1000, share 1.000; attracted 0, share 0.000); passed 1000 + 0; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {}; W_PLACED cases 0 (failed 0); stretch beyond √2·attractCm 0 (failed 0, farthest 0.0 cm); snap-rounded {"clipper2":95,"polygon-clipping":100,"clipper2/shard":18,"polygon-clipping/shard":19,"clipper2/touch":7,"polygon-clipping/touch":10}; sources {"arb":655,"arb-shifted":325,"limit/no-input-booleans-empty":20}; guard 100; our engine: refusals that reached a caller 0, second tries insertChain's 0, own 0; setup refusals 0 (not asserted: the test's own insertion) {} (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+arr/difference, the exact pass: 0 face counts apart after the shard rule (not asserted: a replay seed) []
+
+stdout | test/kernel/arr-booleans-buffers/exact.test.ts > the exact pass agrees with both oracles (§3.7, §13.1; hardening round S6) > xor: nonzero and evenodd over the agreement's cases
+arr/xor: seed 20261225 — 1000 cases — drawn 1000 (unattracted 1000, share 1.000; attracted 0, share 0.000); passed 1000 + 0; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {}; W_PLACED cases 0 (failed 0); stretch beyond √2·attractCm 0 (failed 0, farthest 0.0 cm); snap-rounded {"clipper2":159,"polygon-clipping":162,"clipper2/shard":32,"polygon-clipping/shard":35,"clipper2/touch":15,"polygon-clipping/touch":16}; sources {"arb":655,"arb-shifted":325,"limit/no-input-booleans-empty":20}; guard 100; our engine: refusals that reached a caller 0, second tries insertChain's 0, own 0; setup refusals 0 (not asserted: the test's own insertion) {} (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+arr/xor, the exact pass: 0 face counts apart after the shard rule (not asserted: a replay seed) []
+
+stdout | test/kernel/arr-booleans-buffers/exact.test.ts > the exact pass agrees with both oracles (§3.7, §13.1; hardening round S6) > buffer: every join and end over the agreement’s cases
+arr/buffer: seed 20261225 — 1000 cases — drawn 1000 (unattracted 1000, share 1.000; attracted 0, share 0.000); passed 1000 + 0; refusals {"polygon-clipping":3} by step {"polygon-clipping/own":3} (counted 0 of cap 1, not asserted: a replay seed, excluded 3, every oracle on its own operands {}); unjudged 0; settled {}; W_PLACED cases 0 (failed 0); stretch beyond √2·attractCm 0 (failed 0, farthest 0.0 cm); snap-rounded {"clipper2":11,"polygon-clipping":10,"clipper2/touch":2,"polygon-clipping/touch":2,"clipper2/shard":1,"polygon-clipping/shard":1}; sources {"arb-chain-sparse":385,"arb-chain":282,"further/buffer-flat-ends":8,"arb-stroke":129,"further/buffer-miter-joins":11,"arb-thin":71,"arb-near-collinear":75,"limit/no-input-buffer-empty":25,"further/buffer-square-joins":14}; guard 100; our engine: refusals that reached a caller 0, second tries insertChain's 0, own 0; setup refusals 0 (not asserted: the test's own insertion) {} (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+arr/buffer, the exact pass: 0 face counts apart after the shard rule (not asserted: a replay seed) []
+
+ ✓ |testkit| test/kernel/arr-booleans-buffers/exact.test.ts (7 tests) 25763ms
+   ✓ the exact pass agrees with both oracles (§3.7, §13.1; hardening round S6) (7)
+     ✓ union: nonzero and evenodd over the agreement's cases 3038ms
+     ✓ intersection: nonzero and evenodd over the agreement's cases 739ms
+     ✓ difference: nonzero and evenodd over the agreement's cases 1582ms
+     ✓ xor: nonzero and evenodd over the agreement's cases 2983ms
+     ✓ buffer: every join and end over the agreement’s cases 17363ms
+
+ Test Files  6 passed (6)
+      Tests  23 passed (23)
+   Start at  03:02:43
+   Duration  373.88s (tests 99%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s22/again/related/chunk-085.json

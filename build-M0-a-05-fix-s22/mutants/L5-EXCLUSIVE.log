@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s22/plat
+
+ ❯ |kernel| test/insert/step3-5/gateEnds.test.ts (13 tests | 1 failed) 11727ms
+   ❯ LINE 5: the rule on the search's own call (`portSearch`) (5)
+     × the nearest vertex within 26 cm, inclusive; one farther off is no seat, the end keeps its input point 22ms
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 163 passed (164)
+   Start at  21:47:00
+   Duration  33.21s (tests 93%, transform 5%, import 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 5: the rule on the search's own call (`portSearch`) > the nearest vertex within 26 cm, inclusive; one farther off is no seat, the end keeps its input point
+AssertionError: expected [ [ 2000, 2000 ], [ 3500, 2000 ] ] to deeply equal [ [ 1974, 2000 ], [ 3500, 2000 ] ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    [
+-     1974,
++     2000,
+      2000,
+    ],
+    [
+      3500,
+      2000,
+
+ ❯ test/insert/step3-5/gateEnds.test.ts:237:79
+    235|
+    236|   it('the nearest vertex within 26 cm, inclusive; one farther off is n…
+    237|     expect(ends(search(stubs(0, [1974, 2000]), 0, [2000, 2000], FAR).n…
+       |                                                                               ^
+    238|     expect(ends(search(stubs(0, [1974, 2001]), 0, [2000, 2000], FAR).n…
+    239|     expect(ends(search(stubs(0, [1974, 2000]), 0, FAR, [2000, 2000]).n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
