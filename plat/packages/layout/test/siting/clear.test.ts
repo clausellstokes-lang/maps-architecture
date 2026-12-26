@@ -108,7 +108,8 @@ describe("the stage-1 boundary keeps the plaza clear (Q122's siting share; C-049
         expect(s.levelSet.landCm2).toBe(Math.max(s.threshold.landCm2, held));
         expect(s.levelSet.rings).toBe(1);
       }),
-      { numRuns: 40 },
+      // The example is a town whose held nodes are more than t₁'s land (1.41 ha for 1.19): few of the seeds drawn are.
+      { numRuns: 40, examples: [[1_992_177, 6]] },
     );
   });
 

@@ -89,8 +89,9 @@ function expectOnePointEach(s: S3Slice, faces: readonly Ring[]): void {
 
 /**
  * Commits the slice on its hand-built ponds, by both forms of the wall (enceinte/commit.ts `traceWithStrips`). The trace on the
- * outline holds each gate at the slice's own point. The course may slide a gate along its route (C-0650): its vertex stands where
- * the slice the commit hands on names it, clear of every shore too. `course` is what the report says of it.
+ * outline holds each gate at the slice's own point. The course slides the gates along their routes (C-0650), on every site here
+ * that it is laid on: a vertex stands where the slice the commit hands on names it, off the slice's own point and clear of every
+ * shore too. `course` is what the report says of it.
  */
 function expectCommits(s: S3Slice, faces: readonly Ring[], course: { laid: boolean; why: string | null } = { laid: true, why: null }): void {
   for (const asked of [false, true]) {
@@ -103,7 +104,9 @@ function expectCommits(s: S3Slice, faces: readonly Ring[], course: { laid: boole
     if (!r.ok) return;
     expect(r.value.traced.report.course).toMatchObject(asked ? course : { laid: false, why: 'few points' });
     const { gates } = r.value.slice;
-    if (!(asked && course.laid)) expect(gates).toEqual(s.gates);
+    const slid = asked && course.laid;
+    for (const [i, g] of gates.entries()) expect(g.at.x !== s.gates[i].at.x || g.at.y !== s.gates[i].at.y, `gate ${String(g.ordinal)} slid`).toBe(slid);
+    if (!slid) expect(gates).toEqual(s.gates);
     expect(gates.map((g) => g.ordinal)).toEqual(s.gates.map((g) => g.ordinal));
     for (const g of gates) {
       expect(verticesWith(plat, 'gate', `gate:${String(g.ordinal)}`)).toEqual([g.at]);
@@ -121,6 +124,7 @@ function expectOnlyMoved(dry: S3Slice, s: S3Slice, g: Gate): void {
   expect(s.levelSet.contour).toEqual(dry.levelSet.contour);
   // The pond is a river far from the town (C-0800): it bounds nothing, and the report alone tells of it.
   expect(s.bank).toBeNull();
+  expect(s.report.river?.rivers.map((r) => r.role)).toEqual(['far']);
   expect({ ...s.report, river: undefined }).toEqual({ ...dry.report, river: undefined });
   expect(s.gates).toEqual(dry.gates.map((q) => (q.ordinal === g.ordinal ? { ...q, at: to } : q)));
   expect(s.levelSet.outline).toEqual(swapped(dry.levelSet.outline, g.at, to));
