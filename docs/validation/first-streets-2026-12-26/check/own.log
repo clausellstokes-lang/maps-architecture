@@ -1,0 +1,57 @@
+{
+ "fails": [],
+ "prop1": {
+  "draws": 20000,
+  "pairsNearWithoutCommonPoint": 0,
+  "secondCallNotSameObjects": 0,
+  "firstBad": []
+ },
+ "fuzz1": {
+  "draws": 20000,
+  "changed": 17854,
+  "placeTwice": 0,
+  "pinLost": 0,
+  "notIdempotent": 0,
+  "orderBroken": 0,
+  "heldCopied": 0,
+  "leftNear": 11966,
+  "maxMs": 4,
+  "threw": []
+ },
+ "plainLoop": {
+  "free": [
+   "0,0",
+   "2500,0",
+   "20000,2500"
+  ],
+  "notFree": [
+   "0,0",
+   "2500,0",
+   "20000,2500"
+  ],
+  "unclear": [
+   "0,0",
+   "2500,0",
+   "20000,2500"
+  ]
+ },
+ "rim4": {
+  "nodes": 7438,
+  "rimNodes": 349,
+  "draws": 500,
+  "differs": 0,
+  "noneReached": 3,
+  "everyNodeRound": 0,
+  "wetTaken": 2,
+  "theWayRoundDecides": 184,
+  "first": []
+ },
+ "edge5": {
+  "draws": 5000,
+  "differs": 0,
+  "cutMoved": 1392,
+  "cutStayedAtAWetNode": 2383,
+  "firstNodeRim": "ok",
+  "first": []
+ }
+}

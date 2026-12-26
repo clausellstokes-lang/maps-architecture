@@ -50,18 +50,19 @@ describe("commitRoutes' validation and fallback (C-0236 (12))", () => {
       order: 0,
       part: 'inward',
       class: 'primary',
-      points: [{ at: P(0, 0), pin: 'attach', pinId: 'plaza:0' }, ...[2500, 5000, 7500, 10000, 12500, 15000, 17500].map((x) => ({ at: P(x, 0) })), { at: P(20000, 0), pin: 'gate', pinId: 'gate:0' }],
+      points: [{ at: P(0, 0), pin: 'attach', pinId: 'plaza:0' }, ...[2500, 5000, 7500, 10000, 12500, 15000, 17500].map((x) => ({ at: P(x, 0), held: true })), { at: P(20000, 0), pin: 'gate', pinId: 'gate:0' }],
       spans: [],
       from: { kind: 'plaza', id: 'plaza:0' },
       to: { kind: 'gate', id: 'gate:0' },
     };
-    // 20 cm off the first route from x = 50 m to 150 m, joined at its two ends by diagonals.
+    // 20 cm off the first route from x = 50 m to 150 m, joined at its two ends by diagonals. The points of both are held, so neither
+    // gives way to the other's and the graph does not join them (c-03 S8).
     const outward: S4Route = {
       id: 'b',
       order: 1,
       part: 'outward',
       class: 'through',
-      points: [{ at: P(2500, 6000), pin: 'gate', pinId: 'gate:1' }, ...[5000, 7500, 10000, 12500, 15000].map((x) => ({ at: P(x, 20) })), { at: P(17500, 6000), pin: 'frame' }],
+      points: [{ at: P(2500, 6000), pin: 'gate', pinId: 'gate:1' }, ...[5000, 7500, 10000, 12500, 15000].map((x) => ({ at: P(x, 20), held: true })), { at: P(17500, 6000), pin: 'frame' }],
       spans: [],
       from: { kind: 'gate', id: 'gate:1' },
       to: { kind: 'bearing', bearingCdeg: 0 as Cdeg },
@@ -246,10 +247,10 @@ describe("a route part's spur is cut before the graph: the way stays one simple 
     for (const x of c.value.spines) expect(selfContacts(x)).toEqual([]);
     return c.value.graph.routes[0].points.map((p) => key(p.at));
   };
-  it("a shortcut that crosses the part's own course is cut there; the part is kept as given where the loop holds a held point", { timeout: 60_000 }, () => {
+  it("a shortcut that crosses the part's own course is cut there; where the loop holds a held point the street runs through that one alone", { timeout: 60_000 }, () => {
     expect(selfContacts(poked().points.map((p) => p.at))).toEqual([]);
     expect(graphOf(poked())).toEqual(['0,10000', '0,20', '5000,6', '4000,5000', '4000,10000']);
-    expect(graphOf(poked({ held: true }))).toEqual(poked().points.map((p) => key(p.at)));
+    expect(graphOf(poked({ held: true }))).toEqual(['0,10000', '0,20', '15000,5000', '4000,5000', '4000,10000']);
   });
   it("the cut's new join keeps off the plaza too: across it the part stays as given, beside it the cut is made (c-03 S6; N-s5c-1)", { timeout: 60_000 }, () => {
     // At x = 2 400 – 2 600 the shortcut (0, 20) → (15 000, 0) runs at y 17, the new join (0, 20) → (5 000, 6) at 13.
@@ -457,8 +458,13 @@ describe('a town whose street would pass itself within attractCm is committed (c
     it('of another street, though the boxes of the two stand apart', { timeout: 60_000 }, () => {
       const straight = part('gate:a', 0, [pt(0, 0, attach), pt(10000, 0), pt(20000, 0, { pin: 'gate', pinId: 'gate:a' })]);
       const below = (y: number): S4Route => part('gate:b', 1, [pt(4000, -9000, attach), pt(5000, y, { held: true }), pt(6000, -9000, { pin: 'gate', pinId: 'gate:b' })]);
-      expect(run(straight, below(-26))).toEqual({ batches: 1, unsmoothed: 2 });
+      // Within 26 cm on the courses as they come the two share the point (c-03 S8).
+      expect(run(straight, below(-26))).toEqual({ batches: 1, unsmoothed: 0 });
       expect(run(straight, below(-27))).toEqual({ batches: 1, unsmoothed: 0 });
+      // Once smoothed only: the bow of this one, 20 cm high, stands 27 cm from the other's held point and is cut lower, to within 26; at 37 it stays clear.
+      const bowed = part('gate:a', 0, [pt(0, 0, attach), pt(5000, 20), pt(10000, 0), pt(20000, 0, { pin: 'gate', pinId: 'gate:a' })]);
+      expect(run(bowed, below(-7))).toEqual({ batches: 1, unsmoothed: 2 });
+      expect(run(bowed, below(-17))).toEqual({ batches: 1, unsmoothed: 0 });
     });
   });
 });

@@ -1,0 +1,1 @@
+{"id": "M111", "line": 1, "file": "graph.ts", "what": "the pin not copied", "killed": true, "stage": "s1", "by": ["test/backbone/meet.test.ts > two streets that meet off the lattice share a point (row Q301) a pin within 26 cm of the other street is a point of it; at 27 it is not"], "rc": [1], "n": 1}

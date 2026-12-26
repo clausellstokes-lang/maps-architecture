@@ -1,0 +1,54 @@
+Read by the managing child at the pause, with the check's own readers, from the finished runs.
+
+## bars.py /home/user/maps-scratch/waves/check-M0-c-03/count/base-main,/home/user/maps-scratch/waves/check-M0-c-03/count/base-more /home/user/maps-scratch/waves/check-M0-c-03/count/tree-main,/home/user/maps-scratch/waves/check-M0-c-03/count/tree-more
+towns: base 1280 tree 1280 on both 1280
+base: refused or thrown or a stage's refusal logged 0 []; bugs 0; crossings without a junction 1; way vertices of two ways without a junction row 0; chain ends within 26 cm of a chain that does not hold them 6 in 3 towns; ways that branch 0; unsmoothed 51; unserved 21
+   roads short of the edge by more than 1 m: 7 [('river:21', 'gate:4/out', 2925), ('rivert:30', 'gate:2/out', 2934), ('smallriver:13', 'gate:1/out', 2496), ('smallriver:170', 'gate:1/out', 2406), ('smallriver:2', 'gate:1/out', 1743), ('smallriver:227', 'gate:1/out', 2553), ('smallriver:8', 'gate:0/out', 2787)]
+   roads led to the bank's node or a rim node: 77; over 2 times the straight line: [('smallriver:58', 'gate:0/out', 6.29, 1161, 'bank')]; over 2.5: [('smallriver:58', 'gate:0/out', 6.29, 1161, 'bank')]; over 3 (any target): 323
+tree: refused or thrown or a stage's refusal logged 0 []; bugs 0; crossings without a junction 0; way vertices of two ways without a junction row 0; chain ends within 26 cm of a chain that does not hold them 0 in 0 towns; ways that branch 0; unsmoothed 41; unserved 21
+   roads short of the edge by more than 1 m: 5 [('smallriver:13', 'gate:1/out', 2496), ('smallriver:170', 'gate:1/out', 2406), ('smallriver:2', 'gate:1/out', 1743), ('smallriver:227', 'gate:1/out', 2553), ('smallriver:8', 'gate:0/out', 2787)]
+   roads led to the bank's node or a rim node: 77; over 2 times the straight line: []; over 2.5: []; over 3 (any target): 322
+S3 differs: 0 | roots S1..S3 differ: 0
+moved (S4 digest): 8 ['r3000t:19', 'r3000t:61', 'r3000t:64', 'r3000t:81', 'r3000t:89', 'river:21', 'rivert:30', 'smallriver:58']
+   r3000t:19 base {'cross': 0, 'near': [], 'noJ': 0, 'short': [], 'led': [], 'uns': '0/10'}
+   r3000t:19 tree {'cross': 0, 'near': [], 'noJ': 0, 'short': [], 'led': [], 'uns': '0/9'}
+   r3000t:61 base {'cross': 0, 'near': [([21236, -10515], 13.1), ([21236, -10515], 13.1)], 'noJ': 0, 'short': [], 'led': [], 'uns': '3/10'}
+   r3000t:61 tree {'cross': 0, 'near': [], 'noJ': 0, 'short': [], 'led': [], 'uns': '1/9'}
+   r3000t:64 base {'cross': 0, 'near': [([2252, -21813], 0), ([2252, -21813], 0)], 'noJ': 0, 'short': [], 'led': [], 'uns': '3/10'}
+   r3000t:64 tree {'cross': 0, 'near': [], 'noJ': 0, 'short': [], 'led': [], 'uns': '1/9'}
+   r3000t:81 base {'cross': 0, 'near': [([19910, 13303], 12.7), ([19910, 13303], 12.7)], 'noJ': 0, 'short': [], 'led': [], 'uns': '3/10'}
+   r3000t:81 tree {'cross': 0, 'near': [], 'noJ': 0, 'short': [], 'led': [], 'uns': '1/9'}
+   r3000t:89 base {'cross': 1, 'near': [], 'noJ': 0, 'short': [], 'led': [], 'uns': '3/10'}
+   r3000t:89 tree {'cross': 0, 'near': [], 'noJ': 0, 'short': [], 'led': [], 'uns': '0/9'}
+   river:21 base {'cross': 0, 'near': [], 'noJ': 0, 'short': [('gate:4/out', 2925)], 'led': [('gate:4/out', 1.24, 2645, [-247075, 73472])], 'uns': '0/10'}
+   river:21 tree {'cross': 0, 'near': [], 'noJ': 0, 'short': [], 'led': [('gate:4/out', 1.24, 2690, [-250000, 76894])], 'uns': '0/10'}
+   rivert:30 base {'cross': 0, 'near': [], 'noJ': 0, 'short': [('gate:2/out', 2934)], 'led': [('gate:2/out', 1.09, 1469, [-147066, -4244])], 'uns': '0/8'}
+   rivert:30 tree {'cross': 0, 'near': [], 'noJ': 0, 'short': [], 'led': [('gate:2/out', 1.09, 1512, [-150000, -1091])], 'uns': '0/8'}
+   smallriver:58 base {'cross': 0, 'near': [], 'noJ': 0, 'short': [], 'led': [('gate:0/out', 6.29, 1161, [8021, 27386])], 'uns': '1/6'}
+   smallriver:58 tree {'cross': 0, 'near': [], 'noJ': 0, 'short': [], 'led': [('gate:0/out', 1.41, 386, [-27386, 2404])], 'uns': '0/4'}
+towns not moved whose roads out read the same: 1272 of 1272
+
+## reds.py cmp /home/user/maps-scratch/waves/check-M0-c-03/near-tree /home/user/maps-scratch/waves/check-M0-c-03/near-base
+files the base ran: 15; reds of the tree in other files, not compared: 0
+tree reds 26, base reds 26, on both with the same words 26
+
+## reds.py cmp /home/user/maps-scratch/waves/check-M0-c-03/neigh-tree /home/user/maps-scratch/waves/check-M0-c-03/neigh-base
+files the base ran: 10; reds of the tree in other files, not compared: 121
+tree reds 42, base reds 42, on both with the same words 42
+
+## s5.py /home/user/maps-scratch/waves/check-M0-c-03/count/s5-base /home/user/maps-scratch/waves/check-M0-c-03/count/s5-tree
+216 216 towns; with a refusal: base 0 tree 0
+later roads: base 307 tree 307 ; short of the edge by more than 1 m: base 1 tree 2
+r3000t:19 S4 moved  S5 root moved roads that differ: [] short [] -> [] [] []
+river:21 S4 moved later roads moved S5 root moved roads that differ: ['way:67'] short [] -> [('way:67', 2925)] [] []
+rivert:30 S4 moved  S5 root moved roads that differ: [] short [] -> [] [] []
+smallriver:58 S4 moved  S5 root moved roads that differ: [] short [] -> [] [] []
+short on the tree: [('r60t:11', [('way:6', 901)]), ('river:21', [('way:67', 2925)])]
+
+## madecmp.py
+base 6000 refused 463 threw 0 second batch 0 held point off the street 1076 road off the street 412
+proto 6000 refused 153 threw 0 second batch 0 held point off the street 758 road off the street 259
+base commits, proto refuses [(85, True, True, "S4: the spines' batch was refused (E_INVARIANT: (way, way:0)")]
+proto commits, base refuses 311
+both commit, course differs 927
+still refused by Counter({(True, True): 141, (True, False): 12})

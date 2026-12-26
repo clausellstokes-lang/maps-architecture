@@ -1,0 +1,26 @@
+import { test } from 'vitest';
+import { writeFileSync } from 'node:fs';
+import { joinMeetings } from '../../src/backbone/graph.js';
+import { segD2 } from '../../src/enceinte/plane.js';
+test('prop', () => {
+  let s = 777; const rnd = (n: number): number => { s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff; return (s >>> 8) % n; };
+  const lines: string[] = [];
+  for (const mode of ['shared', 'near']) {
+    let bad = 0, common = 0, idem = 0; const ex: string[] = [];
+    for (let t = 0; t < 20000; t += 1) {
+      const near = (): { x: number; y: number } => ({ x: rnd(51) - 25, y: rnd(51) - 25 });
+      const N = { x: 0, y: 0 }; const mids = mode === 'shared' ? [N, N, near()] : [near(), near(), near()];
+      const o = [[0, 1, 2], [0, 2, 1], [2, 0, 1]][t % 3];
+      const rs = o.map((m, k) => ({ id: `r${k}`, order: k, part: 'inward', class: 'arterial', points: [{ x: rnd(8000) - 4000, y: -3000 - rnd(3000) }, mids[m], { x: rnd(8000) - 4000, y: 3000 + rnd(3000) }].map((at) => ({ at })), spans: [] }) as never);
+      const j = joinMeetings(rs); if (joinMeetings(j).some((r, i) => r !== j[i])) idem += 1;
+      const a = j as unknown as { points: { at: { x: number; y: number } }[] }[];
+      const sets = a.map((r) => new Set(r.points.map((p) => `${p.at.x},${p.at.y}`)));
+      if ([...sets[0]].some((q) => sets[1].has(q) && sets[2].has(q))) common += 1;
+      let ok = true;
+      for (let i = 0; i < 3; i += 1) for (let j = i + 1; j < 3; j += 1) if (![...sets[i]].some((q) => sets[j].has(q))) for (let m = 0; m + 1 < a[i].points.length; m += 1) for (let n = 0; n + 1 < a[j].points.length; n += 1) if (segD2(a[i].points[m].at as never, a[i].points[m + 1].at as never, a[j].points[n].at as never, a[j].points[n + 1].at as never) <= 676) ok = false;
+      if (!ok) { bad += 1; if (ex.length < 2) ex.push(JSON.stringify([rs, a].map((x) => (x as typeof a).map((r) => r.points.map((p) => [p.at.x, p.at.y]))))); }
+    }
+    lines.push(`${mode} all three common ${common}, a pair near without a common point ${bad}, a second call changes ${idem} ${ex.join(' ')}`);
+  }
+  writeFileSync('/home/user/maps-scratch/waves/trial/prop.txt', lines.join('\n') + '\n');
+});

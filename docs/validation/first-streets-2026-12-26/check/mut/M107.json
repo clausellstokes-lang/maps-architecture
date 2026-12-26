@@ -1,0 +1,1 @@
+{"id": "M107", "line": 1, "file": "graph.ts", "what": "an end gives its place within 25 cm only", "killed": true, "stage": "s1", "by": ["test/backbone/meet.test.ts > two streets that meet off the lattice share a point (row Q301) a crossing that the rounding brings within 26 cm of an end takes the place of that end, in both streets"], "rc": [1], "n": 1}
