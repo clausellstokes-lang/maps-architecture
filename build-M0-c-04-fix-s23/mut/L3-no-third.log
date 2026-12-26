@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/asked-again.test.ts (10 tests | 1 failed | 8 skipped) 2253ms
+   ❯ the land by the older wall asked for once more, and once more by half (LINE 3) (6)
+     × the second comes clear of the older wall and holds 6 to 7 % too much: half serves, within 3 % 2250ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (10)
+   Start at  06:21:55
+   Duration  5.79s (transform 50%, tests 40%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.84s · 50% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -667608049 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-667608049 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/asked-again.test.ts > the land by the older wall asked for once more, and once more by half (LINE 3) > the second comes clear of the older wall and holds 6 to 7 % too much: half serves, within 3 %
+AssertionError: expected [ 0.9264667600902277, …(1) ] to have a length of 3 but got 2
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ test/growth/s5ab/asked-again.test.ts:96:17
+     94|     for (const seed of [8, 13]) {
+     95|       const { r, at } = asked(dryTown(seed));
+     96|       expect(r).toHaveLength(3);
+       |                 ^
+     97|       expect(r[0]).toBeLessThan(0.95);
+     98|       expect(r[1]).toBeGreaterThan(1.06);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

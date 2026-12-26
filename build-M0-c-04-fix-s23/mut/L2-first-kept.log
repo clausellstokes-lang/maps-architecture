@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/asked-again.test.ts (10 tests | 1 failed | 9 skipped) 7479ms
+   ❯ the first edge, shared, before the trace (LINE 2) (4)
+     × a made town whose larger edge gives neither: the first edge joined to the older wall; the count stays as it was asked 7471ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  06:19:02
+   Duration  10.95s (tests 69%, transform 26%, import 4%)
+
+  Transform  |layout| transforming modules took 2.84s · 26% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 934498071 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=934498071 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/asked-again.test.ts > the first edge, shared, before the trace (LINE 2) > a made town whose larger edge gives neither: the first edge joined to the older wall; the count stays as it was asked
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ onFirst test/growth/s5ab/asked-again.test.ts:163:26
+    161|     for (const p of s.picks) expect(outline.has(`${String(p.at.x)},${S…
+    162|     for (const r of s.roads) expect(s.gates.filter((q) => q.way === r.…
+    163|     expect('first' in s).toBe(false);
+       |                          ^
+    164|     const inside = landWhere(g, (i) => insideRing(s.wall ?? [], g.slic…
+    165|     expect(Math.abs((s.shared?.land.heldCm2 ?? 0) - inside)).toBeLessT…
+ ❯ test/growth/s5ab/asked-again.test.ts:175:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

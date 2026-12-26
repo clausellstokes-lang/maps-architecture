@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/one-gate.test.ts (12 tests | 1 failed) 433ms
+   ❯ the refusal names the end that has no joint (4)
+     × an end whose joint is found only back on the stretch itself has one, and is not named beside the other 82ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (12)
+   Start at  06:20:56
+   Duration  3.81s (transform 75%, import 12%, tests 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.77s · 75% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -177512033 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-177512033 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/one-gate.test.ts > the refusal names the end that has no joint > an end whose joint is found only back on the stretch itself has one, and is not named beside the other
+AssertionError: expected [ 'from', 'to' ] to deeply equal [ 'from' ]
+
+- Expected
++ Received
+
+  [
+    "from",
++   "to",
+  ]
+
+ ❯ test/growth/s5ab/one-gate.test.ts:65:77
+     63|     const t = 15_000 / Math.hypot(b.x - a.x, b.y - a.y);
+     64|     const gate = P(Math.round(a.x + t * (b.x - a.x)), Math.round(a.y +…
+     65|     expect((shut([ditch(-90, -5)], [gate], [pen]) ?? []).map((e) => e.…
+       |                                                                             ^
+     66|   });
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/served.test.ts (9 tests | 1 failed | 8 skipped) 9612ms
+   ❯ ground between the shared line and the edge of the stage before (6)
+     × without a gate there it is no land of the last stage; its hectares are taken elsewhere, and its place is still in the record of the stage before 9594ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  06:23:26
+   Duration  13.10s (tests 74%, transform 22%, import 4%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1833906136 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1833906136 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/served.test.ts > ground between the shared line and the edge of the stage before > without a gate there it is no land of the last stage; its hectares are taken elsewhere, and its place is still in the record of the stage before
+AssertionError: expected 4.366571058634172 to be less than or equal to 0.05412658773652742
+ ❯ last test/growth/s5ab/served.test.ts:67:56
+     65|   // A cluster one of the stage's new roads drops counts: no other lan…
+     66|   const loose = (s3.outside?.clusters.clusters ?? []).reduce((s, c) =>…
+     67|   expect(Math.abs(b.landCm2 / HA_CM2 + loose - asked)).toBeLessThanOrE…
+       |                                                        ^
+     68|   return { s3, before, started, was };
+     69| }
+ ❯ test/growth/s5ab/served.test.ts:84:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

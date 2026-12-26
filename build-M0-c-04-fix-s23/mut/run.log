@@ -1,0 +1,23 @@
+L1-end-twice	RED	Tests  1 failed | 11 skipped (12)	AssertionError: expected [ 6, 5, 4 ] to deeply equal [ 6, 5 ]
+L1-shut-first-pass	RED	Tests  1 failed | 1 passed (12)	AssertionError: expected [ 'from', 'to' ] to deeply equal [ 'from' ]
+L2-larger-reading	SURVIVED	Tests  4 passed | 6 skipped (10)	
+L3-no-third	RED	Tests  1 failed | 8 skipped (10)	AssertionError: expected [ 0.9264667600902277, …(1) ] to have a length of 3 but got 2
+L3-all-again	RED	Tests  1 failed | 9 skipped (10)	AssertionError: expected 2.219190097197629 to be less than 0.001
+L3-last-stands	RED	Tests  1 failed | 9 skipped (10)	AssertionError: expected 2 to be +0 // Object.is equality
+L3-later-of-two	RED	Tests  1 failed | 9 skipped (10)	AssertionError: expected 2 to be 1 // Object.is equality
+L3-third-always	RED	Tests  1 failed | 8 skipped (10)	AssertionError: expected [ 3, 1 ] to deeply equal [ 2, 1 ]
+L3-third-from-8	RED	Tests  1 failed | 8 skipped (10)	AssertionError: expected [ 0.9264667600902277, …(1) ] to have a length of 3 but got 2
+L3-first-thrown-away	RED	Tests  1 failed | 9 skipped (10)	AssertionError: expected +0 to be 2 // Object.is equality
+L4-foot-not-read	RED	Tests  1 failed (1)	AssertionError: expected 17 to be +0 // Object.is equality
+L4-foot-alone	RED	Tests  1 failed (1)	AssertionError: expected [] to have a length of 1 but got +0
+L5-kept	RED	Tests  1 failed | 8 skipped (9)	AssertionError: expected 65 to be +0 // Object.is equality
+L5-rows-too	SURVIVED	Tests  1 passed | 8 skipped (9)	
+L5-hectares-lost	RED	Tests  1 failed | 8 skipped (9)	AssertionError: expected 4.366571058634172 to be less than or equal to 0.05412658773652742
+L5-by-distance	RED	Tests  1 failed | 8 skipped (9)	AssertionError: expected 52 to be +0 // Object.is equality
+L5-served-dropped	RED	Tests  1 failed | 7 skipped (9)	AssertionError: expected 81 to be +0 // Object.is equality
+L5-from-5-ha	RED	Tests  1 failed | 8 skipped (9)	AssertionError: expected 65 to be +0 // Object.is equality
+L5-street-not-read	RED	Tests  1 failed | 8 skipped (9)	AssertionError: expected false to be true // Object.is equality
+L5-street-within	RED	Tests  1 failed | 8 skipped (9)	AssertionError: expected 81 to be +0 // Object.is equality
+L5-folded-loses	RED	Tests  1 failed | 8 skipped (9)	AssertionError: expected [ 2, null, false ] to deeply equal [ 2, null, true ]
+L5-record-of-before	SURVIVED	Tests  1 passed | 8 skipped (9)	
+L5-field-reads-all	RED	Tests  1 failed | 8 skipped (9)	AssertionError: expected 64.30238623099457 to be close to 60.78415802812029, received difference is 3.5182282028742833, but expected 5e-7

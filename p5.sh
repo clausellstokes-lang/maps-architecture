@@ -1,0 +1,1 @@
+bash /home/user/maps-architecture/tools/session/seat/j2towns.sh /home/user/maps-scratch/step0 /home/user/maps-scratch/waves/step0-p5 3 "river 62" "relief-60c 1" "river 8" "relief-60 38" "river 239" "relief-60 1" "flat 8" > /home/user/maps-scratch/waves/p5.log 2>&1

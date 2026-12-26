@@ -1,0 +1,89 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/base
+
+ ❯ |layout| test/growth/s5ab/growth.test.ts (13 tests | 3 failed) 100499ms
+   ❯ S5a / S5b on the CITY fixture (7)
+     ✓ every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T) 36559ms
+     × the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled 10307ms
+     ✓ the S5b roads: ways after S4's, a T junction on a standing way, an end at the frame, rows in the arena 18ms
+     ✓ T is one field: stage 1 stands on S3's, stage 2 reads it as made anew of S4's roads, S5b re-settles that one, never a new one; the ribbon's own is another 10527ms
+     ✓ pins the junction each S5b road leaves on seed 2 10348ms
+     ✓ each S5b road's op carries its way's lineage key (§6.3) 3890ms
+     ✓ is deterministic: the same seed grows the same stages, roads, gates and walls 8631ms
+   ✓ the steps and the Stage declarations (3)
+     ✓ s5bStage(k) then s5aStage(k) are runS5ab's steps: declared, S5, the town root's growth.mainroad and growth.weight streams 3640ms
+     ✓ a wall across every course: every destination unserved invalid, its faults named, no road committed 3841ms
+     ✓ a stage capped with nothing to add folds into the last stage with land, its quota with it 3939ms
+   ❯ S5a / S5b on the frames whose stages take the other branches (3)
+     × N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 2769ms
+     × a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2) 3966ms
+     ✓ a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (a made case) 2057ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the CITY fixture > the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled
+AssertionError: expected 7 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 7
+
+ ❯ test/growth/s5ab/growth.test.ts:43:24
+     41|     if (s1.boundary !== null) expect(withPins(s1.boundary, []).set.sel…
+     42|     // Stage 2: N_2 = 8 by the land law on 220 ha, c = 7 (S4's seven a…
+     43|     expect(s2.count.n).toBe(8);
+       |                        ^
+     44|     expect(s2.crossings.length).toBe(7);
+     45|     expect(s2.roads.length).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1)
+AssertionError: expected 1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ 1
+
+ ❯ test/growth/s5ab/growth.test.ts:298:62
+    296|     expect(s2.count.n).toBeLessThanOrEqual(s2.crossings.length);
+    297|     expect([s2.picks.length, s2.short, s2.roads.length]).toEqual([0, 0…
+    298|     expect(s2.gates.filter((x) => x.kind === 'main').length).toBe(s2.c…
+       |                                                              ^
+    299|   });
+    300|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2)
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 2: stage 2: N_k 7 is not the land law on 199.9977416864688 ha",
++ ]
+
+ ❯ test/growth/s5ab/growth.test.ts:304:27
+    302|     // The land shared evenly: with one great suburb seed 2's ring has…
+    303|     const g = grow(flatFixture(2, { frameAreaHa: 240, walledHa: 200, .…
+    304|     expect(violations(g)).toEqual([]);
+       |                           ^
+    305|     const s3 = g.growth.stages[2];
+    306|     expect(s3.boundary?.capped).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 10 passed (13)
+   Start at  07:25:28
+   Duration  104.67s (tests 96%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/onbase/growth.json

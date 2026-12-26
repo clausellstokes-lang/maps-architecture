@@ -1,0 +1,15 @@
+--- a/plat/packages/layout/src/pipeline/base.ts
++++ b/plat/packages/layout/src/pipeline/base.ts
+@@ -733,10 +733,10 @@
+   const wall = o.walls.at(-1);
+   if (!o.ribbon || wall === undefined) return ok(edge);
+   const { points, water } = input.slice.lattice;
+-  const laid = [...input.state.stages].reverse().find((st) => st.wall !== null)?.trace ?? input.commit;
+   return townOutline(edge, {
+     wall: wall.line as readonly LatticePoint[],
+-    chords: laid.waterGates.map((g) => g.bankAt),
++    // The older wall's too: where the two walls are one line over the water its gate serves both (M0-c-04 S16).
++    chords: [input.commit, ...input.state.stages.flatMap((st) => (st.trace === null ? [] : [st.trace]))].flatMap((t) => t.waterGates.map((g) => g.bankAt)),
+     water: waterRings(input.water, kernel, GROUND).flatMap((r) => [r.ring, ...(r.holes ?? [])] as LatticePoint[][]),
+     dry: points.filter((_, i) => selected[i] === 1 && water[i] === 0),
+   }, kernel);

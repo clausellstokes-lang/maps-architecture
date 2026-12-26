@@ -1,0 +1,133 @@
+900/90 s1 asked [ 56.3, 33.8, 12.3 ] in walls [ 55.48, 119.29 ]
+   k 1 true [
+  'asked',  56.25,
+  'land',   56.24,
+  'encl',   0,
+  'folded', false
+]  null roads 0 n 5
+   k 2 true [
+  'asked',  119.99,
+  'land',   120,
+  'encl',   56.24,
+  'folded', false
+] {"len":[],"why":"the line runs near the older wall nowhere long enough","added":29.99} null roads 1 n 6
+   k 3 false [
+  'asked',  102.27,
+  'land',   120.05,
+  'encl',   120,
+  'folded', false
+]  null roads 3 n 9
+400/60 s1 asked [ 37.5, 22.5, 8.2 ] in walls [ 36.75, 64.36 ]
+   k 1 true [
+  'asked',  37.5,
+  'land',   37.51,
+  'encl',   0,
+  'folded', false
+]  null roads 0 n 4
+   k 2 true [
+  'asked',  80.46,
+  'land',   80.49,
+  'encl',   37.51,
+  'folded', false
+] {"len":[756,270],"why":null,"added":20.46} null roads 1 n 5
+   k 3 false [
+  'asked',  68.18,
+  'land',   80.54,
+  'encl',   80.49,
+  'folded', false
+]  null roads 2 n 7
+400/60 s1 one asked [ 28.9, 31.1, 28.7 ] in walls [ 27.93, 63.98 ]
+   k 1 true [
+  'asked',  28.87,
+  'land',   28.85,
+  'encl',   0,
+  'folded', false
+]  null roads 0 n 4
+   k 2 true [
+  'asked',  73.1,
+  'land',   73.13,
+  'encl',   28.85,
+  'folded', false
+] {"len":[508],"why":null,"added":13.1} null roads 1 n 5
+   k 3 false [
+  'asked',  88.71,
+  'land',   87.25,
+  'encl',   73.13,
+  'folded', false
+]  null roads 2 n 7
+400/60 s2 asked [ 37.5, 22.5, 8.2 ] in walls [ 36.64, 59.38 ]
+   k 1 true [
+  'asked',  37.5,
+  'land',   37.51,
+  'encl',   0,
+  'folded', false
+]  null roads 0 n 4
+   k 2 true [
+  'asked',  60,
+  'land',   60.03,
+  'encl',   37.51,
+  'folded', false
+] {"len":[],"why":"all of the edge is near the older wall","added":0} null roads 1 n 5
+   k 3 false [
+  'asked',  68.18,
+  'land',   67.33,
+  'encl',   60.03,
+  'folded', false
+]  null roads 2 n 7
+CITY s2 asked [ 137.5, 82.5, 30 ] in walls [ 136.34, 221.16 ]
+   k 1 true [
+  'asked',  137.5,
+  'land',   137.48,
+  'encl',   0,
+  'folded', false
+]  null roads 0 n 7
+   k 2 true [
+  'asked',  232.72,
+  'land',   232.74,
+  'encl',   137.48,
+  'folded', false
+] {"len":[790],"why":null,"added":12.72} null roads 1 n 8
+   k 3 false [
+  'asked',  250,
+  'land',   248.01,
+  'encl',   232.74,
+  'folded', false
+]  null roads 4 n 12
+240/200 s2 asked [ 125, 75, 27.3 ] in walls [ 123.57, 199.78 ]
+   k 1 true [
+  'asked',  125,
+  'land',   124.98,
+  'encl',   0,
+  'folded', false
+]  null roads 0 n 6
+   k 2 true [
+  'asked',  211.37,
+  'land',   211.36,
+  'encl',   124.98,
+  'folded', false
+] {"len":[535,772],"why":null,"added":11.37} null roads 2 n 8
+   k 3 false [
+  'asked',  227.27,
+  'land',   216.29,
+  'encl',   211.36,
+  'folded', false
+]  null roads 3 n 13
+900 s1 asked [ 137.5, 82.5, 30 ] in walls [ 137.21, 243.62 ]
+   k 1 true [
+  'asked',  137.5,
+  'land',   137.48,
+  'encl',   0,
+  'folded', false
+]  null roads 0 n 7
+   k 2 true [
+  'asked',  244.65,
+  'land',   244.65,
+  'encl',   137.48,
+  'folded', false
+] {"len":[],"why":null,"added":24.65} null roads 1 n 8
+   k 3 false [
+  'asked',  250,
+  'land',   249.58,
+  'encl',   244.65,
+  'folded', false
+]  null roads 5 n 13

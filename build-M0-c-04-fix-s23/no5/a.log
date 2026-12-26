@@ -1,0 +1,124 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/nofoot
+
+ ❯ |layout| test/growth/s5ab/growth.test.ts (13 tests | 3 failed) 110659ms
+   ❯ S5a / S5b on the CITY fixture (7)
+     ✓ every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T) 38508ms
+     ✓ the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled 13308ms
+     ✓ the S5b roads: ways after S4's, a T junction on a standing way, an end at the frame, rows in the arena 15ms
+     ✓ T is one field: stage 1 stands on S3's, stage 2 reads it as made anew of S4's roads, S5b re-settles that one, never a new one; the ribbon's own is another 12703ms
+     × pins the junction each S5b road leaves on seed 2 12292ms
+     ✓ each S5b road's op carries its way's lineage key (§6.3) 3484ms
+     ✓ is deterministic: the same seed grows the same stages, roads, gates and walls 6695ms
+   ✓ the steps and the Stage declarations (3)
+     ✓ s5bStage(k) then s5aStage(k) are runS5ab's steps: declared, S5, the town root's growth.mainroad and growth.weight streams 3957ms
+     ✓ a wall across every course: every destination unserved invalid, its faults named, no road committed 3593ms
+     ✓ a stage capped with nothing to add folds into the last stage with land, its quota with it 4261ms
+   ❯ S5a / S5b on the frames whose stages take the other branches (3)
+     × N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 5335ms
+     × a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2) 4675ms
+     ✓ a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (a made case) 1822ms
+ ✓ |layout| test/growth/s5ab/far-bank-towns.test.ts (6 tests) 88786ms
+   ✓ the far bank hangs on the town by its bridge, and has streets (3)
+     ✓ relief-60 CITY 11 (19.5 ha stood 67 m apart, and nobody built on them) 14549ms
+     ✓ river CITY 190 (32.8 ha, 62 m apart) 18756ms
+     ✓ river CITY 207 (18.2 ha, 61 m apart) 16149ms
+   ✓ what the round leaves as it was, by the digests of the tree before it (2)
+     ✓ no wall and no gate moves: flat CITY 5, and the three towns by a river here 5304ms
+     ✓ relief-60 CITY 12, whose far bank hung on the town already and whose bridge's road stood second or first: the last stage as it was 18919ms
+   ✓ the bridge's road among the first two (1)
+     ✓ river CITY 31: drawn fourth, it stands second, and the far bank has 20 ha and more; by the drawn order, under 10 15104ms
+ ❯ |layout| test/growth/s5ab/towns-flat.test.ts (11 tests | 1 failed) 283742ms
+   ❯ flat CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     ✓ flat 1 37955ms
+     ✓ flat 2 12992ms
+     ✓ flat 3 43925ms
+     ✓ flat 4 11429ms
+     ✓ flat 5 11467ms
+     ✓ flat 6 38995ms
+     ✓ flat 7 33352ms
+     × flat 8 39527ms
+     ✓ flat 9 42871ms
+     ✓ flat 10 11224ms
+     ✓ together: rows on most, five or more clusters a town, 0.05 to 0.12 of the land outside at the middle 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the CITY fixture > pins the junction each S5b road leaves on seed 2
+AssertionError: expected [ 'way:14 way:7 -53423,-50782', …(4) ] to deeply equal [ 'way:14 way:7 -53423,-50782', …(4) ]
+
+- Expected
++ Received
+
+  [
+    "way:14 way:7 -53423,-50782",
+    "way:15 way:11 -3498,196769",
+    "way:16 way:1 -160658,132466",
+-   "way:17 way:3 139547,-148215",
+-   "way:18 way:7 -167040,-199438",
++   "way:17 way:7 -167040,-199438",
++   "way:18 way:3 139547,-148215",
+  ]
+
+ ❯ test/growth/s5ab/growth.test.ts:142:17
+    140|     const g = cityGrown(2, TWO);
+    141|     const got = g.growth.stages.flatMap((s) => s.roads.map((r) => `${r…
+    142|     expect(got).toEqual(FROM_SEED_2);
+       |                 ^
+    143|   });
+    144|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1)
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 1: stage 3: land 12005277159.96178 vs asked 10227272700: more than one cell apart",
++ ]
+
+ ❯ test/growth/s5ab/growth.test.ts:293:27
+    291|   it('N_k ≤ c: a walled stage whose arterials already cross it as ofte…
+    292|     const g = grow(flatFixture(1, { frameAreaHa: 900, walledHa: 90, ..…
+    293|     expect(violations(g)).toEqual([]);
+       |                           ^
+    294|     const s2 = g.growth.stages[1];
+    295|     expect(s2.walled).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2)
+AssertionError: expected 0 to be greater than 0
+ ❯ test/growth/s5ab/growth.test.ts:311:22
+    309|     expect(s3.count.n).toBeGreaterThan(s3.crossings.length);
+    310|     expect(s3.short).toBe(s3.count.n - s3.crossings.length - s3.picks.…
+    311|     expect(s3.short).toBeGreaterThan(0);
+       |                      ^
+    312|   });
+    313|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-flat.test.ts > flat CITY 1 to 10, their walls drawn, S1 to S6 > flat 8
+AssertionError: way:144: expected 773.4003134775324 to be less than or equal to 500
+ ❯ test/growth/s5ab/towns-case.ts:87:128
+     85|           for (const p of (ways.get(s.way.id) ?? []).flat()) {
+     86|             if (land.some((r) => insideRing(r, p))) continue;
+     87|             expect(Math.min(...land.map((r) => ringDist(p, r)), ...(b.…
+       |                                                                                                                                ^
+     88|           }
+     89|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 26 passed (30)
+   Start at  07:33:51
+   Duration  490.12s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/no5/a.json

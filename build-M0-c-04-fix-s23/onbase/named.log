@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/base
+
+ ❯ |layout| test/growth/s5ab/towns-named.test.ts (13 tests | 1 failed) 302304ms
+   ✓ flat towns by name (3)
+     ✓ CITY 3: each road has 0.561 of the one before, the first number of a stream of its own; of eight two are bare, the largest holds 0.40 17404ms
+     ✓ CITY 2: three bare gates of eight, the largest road 0.47 of the land, and no row 3924ms
+     ✓ CITY 5: two rows, of 85 and 280 m 3867ms
+   ❯ a share of 0.45 outside, on ten towns (10)
+     ✓ flat 2: no land of a road farther out than 1 225 m, and none short 6770ms
+     ✓ flat 3: no land of a road farther out than 1 225 m, and none short 28285ms
+     ✓ flat 10: no land of a road farther out than 1 225 m, and none short 6574ms
+     ✓ river 1: no land of a road farther out than 1 225 m, and none short 39936ms
+     ✓ river 2: no land of a road farther out than 1 225 m, and none short 11946ms
+     ✓ river 4: no land of a road farther out than 1 225 m, and none short 16243ms
+     × river 8: no land of a road farther out than 1 225 m, and none short 47699ms
+     ✓ relief-60 3: no land of a road farther out than 1 225 m, and none short 60747ms
+     ✓ relief-60 5: no land of a road farther out than 1 225 m, and none short 17169ms
+     ✓ relief-60 7: no land of a road farther out than 1 225 m, and none short 41724ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-named.test.ts > a share of 0.45 outside, on ten towns > river 8: no land of a road farther out than 1 225 m, and none short
+AssertionError: expected 16915010330.371056 to be greater than 17800000000
+ ❯ test/growth/s5ab/towns-named.test.ts:67:43
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  07:27:13
+   Duration  305.79s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/onbase/named.json

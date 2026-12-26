@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/served.test.ts (9 tests | 1 failed | 8 skipped) 5300ms
+   ❯ ground between the shared line and the edge of the stage before (6)
+     × where the last stage finds no land at all and is folded, the enclosure stays the whole selection 5287ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  06:24:42
+   Duration  8.69s (tests 62%, transform 30%, import 7%)
+
+  Transform  |layout| transforming modules took 2.59s · 30% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 542355455 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=542355455 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/served.test.ts > ground between the shared line and the edge of the stage before > where the last stage finds no land at all and is folded, the enclosure stays the whole selection
+AssertionError: expected [ 2, null, false ] to deeply equal [ 2, null, true ]
+
+- Expected
++ Received
+
+  [
+    2,
+    null,
+-   true,
++   false,
+  ]
+
+ ❯ test/growth/s5ab/served.test.ts:126:76
+    124|     const m = mainRoadsStep(g, 3, mainRoadStream(g.slice));
+    125|     if (!m.ok) throw new Error(m.detail);
+    126|     expect([m.value.foldedInto, m.value.boundary, g.enclosure === befo…
+       |                                                                            ^
+    127|   });
+    128|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,75 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/base
+
+ ❯ |layout| test/growth/s5cd/seeds.test.ts (3 tests | 3 failed) 29168ms
+   ❯ Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect (3)
+     × seed 2: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 14044ms
+     × seed 3: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 7739ms
+     × seed 6: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 7382ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/seeds.test.ts > Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect > seed 2: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing
+AssertionError: expected 51 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 51
+
+ ❯ test/growth/s5cd/seeds.test.ts:156:27
+    154|       // The replay is the registered composition: the same S5 root, a…
+    155|       expect(t.root).toBe(plain.root);
+    156|       expect(plain.draws).toBe(0);
+       |                           ^
+    157|       expect(t.draws).toBe(0);
+    158|       expect(plain.s5?.growth.map((g) => [g.k, g.seeds, g.proposalsMad…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/growth/s5cd/seeds.test.ts > Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect > seed 3: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing
+AssertionError: expected 44 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 44
+
+ ❯ test/growth/s5cd/seeds.test.ts:156:27
+    154|       // The replay is the registered composition: the same S5 root, a…
+    155|       expect(t.root).toBe(plain.root);
+    156|       expect(plain.draws).toBe(0);
+       |                           ^
+    157|       expect(t.draws).toBe(0);
+    158|       expect(plain.s5?.growth.map((g) => [g.k, g.seeds, g.proposalsMad…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/growth/s5cd/seeds.test.ts > Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect > seed 6: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing
+AssertionError: expected 67 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 67
+
+ ❯ test/growth/s5cd/seeds.test.ts:156:27
+    154|       // The replay is the registered composition: the same S5 root, a…
+    155|       expect(t.root).toBe(plain.root);
+    156|       expect(plain.draws).toBe(0);
+       |                           ^
+    157|       expect(t.draws).toBe(0);
+    158|       expect(plain.s5?.growth.map((g) => [g.k, g.seeds, g.proposalsMad…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  07:32:50
+   Duration  37.03s (tests 80%, transform 18%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/onbase/seeds.json

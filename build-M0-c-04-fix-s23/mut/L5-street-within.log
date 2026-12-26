@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/served.test.ts (9 tests | 1 failed | 8 skipped) 5621ms
+   ❯ ground between the shared line and the edge of the stage before (6)
+     × a street inside the wall does not keep the ground beyond it, though the node nearest to it lies there 5608ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  06:24:32
+   Duration  9.52s (tests 60%, transform 33%, import 6%)
+
+  Transform  |layout| transforming modules took 3.13s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2061804966 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2061804966 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/served.test.ts > ground between the shared line and the edge of the stage before > a street inside the wall does not keep the ground beyond it, though the node nearest to it lies there
+AssertionError: expected 81 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 81
+
+ ❯ last test/growth/s5ab/served.test.ts:53:93
+     51|   expect(s2.boundary?.set.selected === before).toBe(true);
+     52|   const gone = new Set(was.filter((p) => !p.served).flatMap((p) => p.n…
+     53|   expect(before.reduce((n, v, i) => n + (started[i] !== (gone.has(i) ?…
+       |                                                                                             ^
+     54|   if (gone.size === 0) expect(started === before).toBe(true);
+     55|   // All of the stage reads that one enclosure: its field holds it at …
+ ❯ test/growth/s5ab/served.test.ts:146:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

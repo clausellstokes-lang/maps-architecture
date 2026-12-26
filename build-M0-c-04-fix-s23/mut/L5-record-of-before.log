@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/served.test.ts (9 tests | 1 failed | 8 skipped) 4923ms
+   ❯ ground between the shared line and the edge of the stage before (6)
+     × without a gate there it is no land of the last stage; its hectares are taken elsewhere, and its place is still in the record of the stage before 4910ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  06:35:13
+   Duration  9.08s (tests 55%, transform 38%, import 6%)
+
+  Transform  |layout| transforming modules took 3.38s · 38% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 805548165 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=805548165 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/served.test.ts > ground between the shared line and the edge of the stage before > without a gate there it is no land of the last stage; its hectares are taken elsewhere, and its place is still in the record of the stage before
+AssertionError: expected 65 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 65
+
+ ❯ last test/growth/s5ab/served.test.ts:53:69
+     51|   // The stage before keeps its record; what goes is each unserved pie…
+     52|   expect(s2.boundary?.set.selected === own).toBe(true);
+     53|   expect(own.reduce((n, v, i) => n + (v !== before[i] ? 1 : 0), 0)).to…
+       |                                                                     ^
+     54|   const gone = new Set(was.filter((p) => !p.served).flatMap((p) => p.n…
+     55|   expect(before.reduce((n, v, i) => n + (started[i] !== (gone.has(i) ?…
+ ❯ test/growth/s5ab/served.test.ts:88:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

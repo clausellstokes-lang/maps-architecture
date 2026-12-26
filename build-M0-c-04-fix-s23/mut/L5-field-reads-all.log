@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/served.test.ts (9 tests | 1 failed | 8 skipped) 5200ms
+   ❯ ground between the shared line and the edge of the stage before (6)
+     × without a gate there it is no land of the last stage; its hectares are taken elsewhere, and its place is still in the record of the stage before 5193ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  06:25:05
+   Duration  8.75s (tests 61%, transform 32%, import 7%)
+
+  Transform  |layout| transforming modules took 2.76s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -109886630 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-109886630 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/served.test.ts > ground between the shared line and the edge of the stage before > without a gate there it is no land of the last stage; its hectares are taken elsewhere, and its place is still in the record of the stage before
+AssertionError: expected 64.30238623099457 to be close to 60.78415802812029, received difference is 3.5182282028742833, but expected 5e-7
+ ❯ last test/growth/s5ab/served.test.ts:57:35
+     55|   // All of the stage reads that one enclosure: its field holds it at …
+     56|   const { boundary: b } = s3;
+     57|   expect(b.enclosureCm2 / HA_CM2).toBeCloseTo(landHa(g, started), 6);
+       |                                   ^
+     58|   expect([...gone].filter((i) => b.source.T[i] === 0)).toEqual([]);
+     59|   // The rows along the wall are not judged by it: the ground of each …
+ ❯ test/growth/s5ab/served.test.ts:84:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

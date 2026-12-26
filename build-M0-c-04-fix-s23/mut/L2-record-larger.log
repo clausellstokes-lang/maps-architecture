@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/asked-again.test.ts (10 tests | 1 failed | 9 skipped) 8147ms
+   ❯ the first edge, shared, before the trace (LINE 2) (4)
+     × a made town whose larger edge gives neither: the first edge joined to the older wall; the count stays as it was asked 8131ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  06:18:28
+   Duration  12.21s (tests 68%, transform 28%, import 4%)
+
+  Transform  |layout| transforming modules took 3.35s · 28% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2141475942 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2141475942 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/asked-again.test.ts > the first edge, shared, before the trace (LINE 2) > a made town whose larger edge gives neither: the first edge joined to the older wall; the count stays as it was asked
+AssertionError: expected [ false, 6508789924.723358, true ] to deeply equal [ true, 6000000000, true ]
+
+- Expected
++ Received
+
+  [
+-   true,
+-   6000000000,
++   false,
++   6508789924.723358,
+    true,
+  ]
+
+ ❯ onFirst test/growth/s5ab/asked-again.test.ts:154:105
+    152|   function onFirst(g: GrowthState, s: GrowthStage & { boundary: StageB…
+    153|     expect(made.length).toBeGreaterThan(1);
+    154|     expect([s.boundary.set === made[0].set, s.boundary.askedCm2, g.enc…
+       |                                                                                                         ^
+    155|     expect(s.shared).toMatchObject({ why: null, land: { addedCm2: 0, a…
+    156|     expect(s.shared?.stretches.length).toBeGreaterThan(0);
+ ❯ test/growth/s5ab/asked-again.test.ts:175:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

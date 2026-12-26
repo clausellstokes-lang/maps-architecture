@@ -1,0 +1,8 @@
+echo $$ > /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/chain/chain.pid
+W=/home/user/maps-scratch/waves/build-M0-c-04-fix-s23; D=$W/chain
+cd $W/base; node_modules/.bin/vitest run --maxWorkers=1 packages/layout/test/enceinte/bend.test.ts > $D/bend-base.log 2>&1; echo $? > $D/bend-base.rc
+until [ -e $W/three.done ] && [ -e $W/s8.done ] && [ -e $W/small.done ] && [ -e $W/census-nofoot.done ]; do sleep 10; done
+cd $W/tree2; node_modules/.bin/tsx --conditions=plat-source $W/probe/bar.mts 1 100 > $D/bar-mend.log 2>&1; echo $? > $D/bar-mend.rc
+N=$(python3 /home/user/maps-architecture/tools/test_budget.py)
+cd $W/final2; bash /home/user/maps-architecture/tools/session/near.sh $W/final2 $W/near $N $(cd $W/final2 && ls packages/layout/test/growth/s5ab/*.test.ts | grep -v "bar-[1-5]") > $D/near.log 2>&1; echo $? > $D/near.rc
+touch $D/chain.done

@@ -1,0 +1,123 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/final
+
+ ❯ |layout| test/enceinte/laid.test.ts (32 tests | 2 failed) 42298ms
+   ✓ traceBase takes a laid line as it is (7)
+     ✓ point for point, sides of 8 m and corners among them; the report says that nothing else ran 248ms
+     ✓ refused: a line that touches itself, one through the core, one that leaves the core outside 17ms
+     ✓ refused: a gate whose two sides meet at less than 100 degrees; at 101 it stands, and the angle is the gate's alone 94ms
+     ✓ refused: a side past 40 m of the edge — measured from the edge handed over, never from the line 186ms
+     ✓ a side 0.8 m long at 39.95 m from the edge keeps the band: where the bound clears nothing the side is measured 92ms
+     ✓ refused: a side over water that is no crossing handed over; with its crossing the same line has its water gate 116ms
+     ✓ refused: a gate that is no point of the line (read back once the batch has committed: the caller's batch undoes it) 34ms
+   ❯ stage 1 on its course (`traceWithStrips`) (10)
+     ✓ flat 1: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street 3962ms
+     ✓ flat 1: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told 7500ms
+     × river 13: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street 5199ms
+     ✓ river 13: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told 14119ms
+     ✓ trace and strips are one batch, each form of the line a batch of its own; the slice given is not written 3595ms
+     ✓ a course whose gate its street does not cross, or whose gate stands off its route, is not taken 1468ms
+     ✓ a street that crosses the line off every gate is counted, once a place, and is no ground to fall back 694ms
+     ✓ the insertion's refusal of the laid line is the reason, its code and its text 609ms
+     ✓ its numbers are walls.json's, its clearance the outer strip's width 1350ms
+     ✓ on a cone the line leaves the edge for the ground above it and keeps the band, every gate on it 1117ms
+   ❯ the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) (12)
+     × seed 1: no vertex of the wall nearer to it than the outer strip's width 222ms
+     ✓ seed 2: no vertex of the wall nearer to it than the outer strip's width 178ms
+     ✓ seed 3: no vertex of the wall nearer to it than the outer strip's width 116ms
+     ✓ seed 4: no vertex of the wall nearer to it than the outer strip's width 206ms
+     ✓ seed 5: no vertex of the wall nearer to it than the outer strip's width 165ms
+     ✓ seed 6: no vertex of the wall nearer to it than the outer strip's width 113ms
+     ✓ seed 7: no vertex of the wall nearer to it than the outer strip's width 89ms
+     ✓ seed 8: no vertex of the wall nearer to it than the outer strip's width 120ms
+     ✓ seed 9: no vertex of the wall nearer to it than the outer strip's width 146ms
+     ✓ seed 10: no vertex of the wall nearer to it than the outer strip's width 208ms
+     ✓ seed 11: no vertex of the wall nearer to it than the outer strip's width 180ms
+     ✓ seed 3675333415: no vertex of the wall nearer to it than the outer strip's width 145ms
+   ✓ the parts (3)
+     ✓ partsOfBatch: a part's refusal, passed on, undoes every part; a declared batch inside is refused; reads and writes are the kernel's 4ms
+     ✓ streetCrossings: the passages from one side to the other, a corner met counted once, a touch not at all 1ms
+     ✓ streetAbout: 150 m each way at the least where the street is so long, the whole of it where it is not 0ms
+ ✓ |layout| test/enceinte/repair.test.ts (35 tests) 219863ms
+   ✓ LINE 1: the course follows a curved shore by the shore's own corners (11)
+     ✓ river-190-2: an edge along a river has its course, no side over water, none shorter than a metre 3071ms
+     ✓ river-239-1: an edge along a river has its course, no side over water, none shorter than a metre 1651ms
+     ✓ river-413-1: an edge along a river has its course, no side over water, none shorter than a metre 3742ms
+     ✓ cure-relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 30116ms
+     ✓ relief-60-44-1: an edge along a river has its course, no side over water, none shorter than a metre 3064ms
+     ✓ relief-60c-17-2: an edge along a river has its course, no side over water, none shorter than a metre 1490ms
+     ✓ relief-60c-44-1: an edge along a river has its course, no side over water, none shorter than a metre 2994ms
+     ✓ relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 34387ms
+     ✓ relief-60c-95-1: an edge along a river has its course, no side over water, none shorter than a metre 35787ms
+     ✓ a pond that reaches 38 m inside the edge: the wall goes round it, no two of its points close enough to touch 377ms
+     ✓ an edge that keeps off the water, or on level ground without any: not a byte moves 575ms
+   ✓ LINE 2: a bank the edge comes back to stands for the edge in the band (2)
+     ✓ the course returns the stretch, from where the edge meets the bank to where it leaves it, and lays the wall on that bank 855ms
+     ✓ a crossing gives none: neither its chord nor an edge without water 694ms
+   ✓ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (22)
+     ✓ relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 6598ms
+     ✓ relief-60-156-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 36475ms
+     ✓ relief-60-coarse-153-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 19620ms
+     ✓ relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight 8362ms
+     ✓ flat-1-wall1: no side is cut beside a gate, and not a byte moves 716ms
+     ✓ relief-3000-7-wall1: no side is cut beside a gate, and not a byte moves 365ms
+     ✓ relief-3000-8-wall1: no side is cut beside a gate, and not a byte moves 829ms
+     ✓ relief-60-1-wall2: no side is cut beside a gate, and not a byte moves 3858ms
+     ✓ relief-60-5-wall2: no side is cut beside a gate, and not a byte moves 1528ms
+     ✓ relief-60-42-wall2: no side is cut beside a gate, and not a byte moves 7491ms
+     ✓ relief-60-156-wall2: no side is cut beside a gate, and not a byte moves 8411ms
+     ✓ relief-60-coarse-197-wall1: no side is cut beside a gate, and not a byte moves 3957ms
+     ✓ river-9-wall2: no side is cut beside a gate, and not a byte moves 1198ms
+ ✓ |layout| test/enceinte/oneroad.test.ts (14 tests) 1151ms
+ ✓ |layout| test/enceinte/q173sites.test.ts (8 tests | 7 skipped) 17031ms
+   ✓ Q173 / Q187 (a): the eight runs commit S5's stage-2 trace, every gate crossed at its floor or above (C-0556) (8)
+     ✓ relief-60 default seed 118 (before the round: branches): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 17029ms
+ ✓ |layout| test/enceinte/pull.test.ts (6 tests) 65ms
+ ✓ |layout| test/enceinte/joined.test.ts (3 tests) 9642ms
+   ✓ a wall laid on an older wall's line (3)
+     ✓ the older wall's water gates serve it: laid whole, no water gate of its own, both walls' rows on each gate's edge 5358ms
+     ✓ without the older line it is refused as today, before anything is written 4219ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > stage 1 on its course (`traceWithStrips`) > river 13: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street
+AssertionError: expected 4 to be greater than 4
+ ❯ test/enceinte/laid.test.ts:181:36
+    179|       const key = (q: LatticePoint): string => `${String(q.x)},${Strin…
+    180|       const edges = edgesOf(t.plat).filter((e) => e.rows.some((r) => r…
+    181|       expect(t.slice.gates.length).toBeGreaterThan(4);
+       |                                    ^
+    182|       t.slice.gates.forEach((g, i) => {
+    183|         expect(t.slice.gateSites[i].at).toEqual(g.at);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) > seed 1: no vertex of the wall nearer to it than the outer strip's width
+AssertionError: expected { laid: false, …(3) } to match object { laid: true }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "laid": true,
++   "laid": false,
+  }
+
+ ❯ test/enceinte/laid.test.ts:332:45
+    330|     it(`seed ${String(seed)}: no vertex of the wall nearer to it than …
+    331|       const t = derived(EP20, seed, 'S3');
+    332|       expect(t.commit.traced.report.course).toMatchObject({ laid: true…
+       |                                             ^
+    333|       const frame = t.slice.site.frameRing;
+    334|       for (const q of closedChain(t.plat, WALL)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 89 passed | 7 skipped (98)
+   Start at  06:23:29
+   Duration  297.35s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/three/chunk-002.json

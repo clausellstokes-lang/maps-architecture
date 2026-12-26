@@ -1,0 +1,4 @@
+river:239 bugs 0 districts 40 gate:w0 enceinte:1 edges 1 SHARED; gate:w1 enceinte:1 edges 1; gate:w2 enceinte:2 edges 1
+river:62 bugs 0 districts 27 
+river:8 bugs 0 districts 35 
+river:23 bugs 0 districts 30 

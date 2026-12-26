@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/final
+
+ ✓ |layout| test/growth/s5cd/legality.test.ts (49 tests) 53ms
+ ✓ |layout| test/growth/s5cd/prune.test.ts (6 tests) 27512ms
+   ✓ the prune and trim on the CITY town (frame 900 ha) (5)
+     ✓ seed 1: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 7517ms
+     ✓ seed 2: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 6450ms
+     ✓ seed 3: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 6075ms
+     ✓ an arterial handed to the trim as a provisional street is never trimmed 7457ms
+ ✓ |layout| test/growth/s5cd/locator.test.ts (8 tests) 43830ms
+   ✓ faceLocator equals pointLocate on the CITY fixture (2)
+     ✓ for every cell and its three neighbour points 40919ms
+     ✓ every vertex of level 1 or coarser lies on an edge of level 1 or coarser 2678ms
+ ✓ |layout| test/growth/s5cd/heading.test.ts (9 tests) 86ms
+ ❯ |layout| test/growth/s5cd/ribbon.test.ts (2 tests | 2 failed) 6052ms
+   ❯ S5d's top-up reads the field its stage was laid by, and keeps what the boundary says of itself (2)
+     × a ribbon: its own field; the grown boundary is a ribbon's 3553ms
+     × any other unwalled stage: T, on the lattice the stage was laid on; no ribbon 2496ms
+ ✓ |layout| test/growth/s5cd/reach.test.ts (1 test) 6136ms
+   ✓ S5d's top-up lays the edge with its stage's reach over water (1)
+     ✓ hands on the reach the stage's boundary carries, and none where it carries none 6135ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/ribbon.test.ts > S5d's top-up reads the field its stage was laid by, and keeps what the boundary says of itself > a ribbon: its own field; the grown boundary is a ribbon's
+ FAIL  |layout| test/growth/s5cd/ribbon.test.ts > S5d's top-up reads the field its stage was laid by, and keeps what the boundary says of itself > any other unwalled stage: T, on the lattice the stage was laid on; no ribbon
+AssertionError: expected 10035069366.352182 to be greater than 10035069366.352182
+ ❯ test/growth/s5cd/ribbon.test.ts:41:32
+     39|         expect(grown?.ribbon).toBe(ribbon ? true : undefined);
+     40|         expect(grown !== null && 'ribbon' in grown).toBe(ribbon);
+     41|         expect(grown?.landCm2).toBeGreaterThan(b.landCm2);
+       |                                ^
+     42|       }
+     43|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 73 passed (75)
+   Start at  07:20:45
+   Duration  90.88s (tests 93%, transform 4%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/three/chunk-014.json

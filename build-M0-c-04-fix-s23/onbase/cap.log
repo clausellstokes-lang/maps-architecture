@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/base
+
+ ✓ |layout| test/growth/s5cd/capacity.test.ts (13 tests) 84011ms
+   ✓ the plain fixture takes no top-up (the stand-in demand, C-0016) (7)
+     ✓ seed 1 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: every stage within 5 %, no top-up, a whole report 7350ms
+     ✓ seed 2 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: every stage within 5 %, no top-up, a whole report 4596ms
+     ✓ seed 1 {}: every stage within 5 %, no top-up, a whole report 27325ms
+     ✓ the ramp reaches as far as the land grown so far: no built face of a walled stage is priced at 0, however small the first wall (Q293) 3662ms
+   ✓ the top-up (F-BUDGET-STAGE) (5)
+     ✓ an unwalled stage short by > 5 % takes ONE top-up: its level set grows, S5c grows the rim, the remainder is reported 6675ms
+     ✓ the rim’s streets continue the stage’s acceptance index: their lineage keys are the stage’s next, none reused (§6.3) 16185ms
+     ✓ a stage within 5 % takes none 8518ms
+     ✓ a walled stage short by > 5 % accepts and reports its shortfall (its arc’s re-trace is M1’s); its boundary unchanged 2832ms
+     ✓ a capped stage (no reachable land left) takes none: its shortfall reported 6818ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  07:31:17
+   Duration  91.20s (tests 92%, transform 7%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/onbase/cap.json

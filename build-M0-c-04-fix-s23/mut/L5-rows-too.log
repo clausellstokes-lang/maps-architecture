@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/served.test.ts (9 tests | 1 failed | 8 skipped) 17704ms
+   ❯ towns of the base's own families (3)
+     × river CITY 62: the two suburbs behind the town, 5.5 and 4.6 ha between a wall with no gate and the river, and two pieces of 0.9 and 0.6, are gone; the pocket beside one that no road reaches is not filled 17690ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  06:34:51
+   Duration  21.29s (tests 84%, transform 14%, import 2%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2045001116 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2045001116 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/served.test.ts > towns of the base's own families > river CITY 62: the two suburbs behind the town, 5.5 and 4.6 ha between a wall with no gate and the river, and two pieces of 0.9 and 0.6, are gone; the pocket beside one that no road reaches is not filled
+AssertionError: expected 4.709013133077885 to be less than 0.2
+ ❯ last test/growth/s5ab/served.test.ts:65:48
+     63|   const roads = new Set([...g.outward, ...g.stages.flatMap((s) => s.ro…
+     64|   const beside = Uint8Array.from(b.field.T, (t, i) => (t === 0 && star…
+     65|   expect(Math.abs(landHa(g, beside) - rowsHa)).toBeLessThan(0.2);
+       |                                                ^
+     66|   // The hectares are laid elsewhere: the land of all three stages is …
+     67|   const asked = g.slice.site.land.stagesHa.reduce((s, ha) => s + ha, 0…
+ ❯ test/growth/s5ab/served.test.ts:162:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

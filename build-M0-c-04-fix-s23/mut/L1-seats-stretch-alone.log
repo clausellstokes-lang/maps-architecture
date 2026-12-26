@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/one-gate.test.ts (11 tests | 1 failed | 10 skipped) 102ms
+   ❯ the refusal names the end that has no joint (3)
+     × and which places of the older wall its seats reach: the stretch and 250 m on, at both ends 96ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 skipped (11)
+   Start at  06:17:39
+   Duration  3.07s (transform 81%, import 14%, tests 3%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.39s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 735884584 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=735884584 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/one-gate.test.ts > the refusal names the end that has no joint > and which places of the older wall its seats reach: the stretch and 250 m on, at both ends
+AssertionError: expected [ true, true, false, false, …(3) ] to deeply equal [ true, true, true, true, false, …(2) ]
+
+- Expected
++ Received
+
+  [
+    true,
+    true,
+-   true,
+-   true,
++   false,
++   false,
+    false,
+    false,
+    false,
+  ]
+
+ ❯ test/growth/s5ab/one-gate.test.ts:62:82
+     60|     const [e] = shut([ditch(5, 90)]) ?? [];
+     61|     // 250 m are 35.8 degrees of the older wall; the stretch ends at 3…
+     62|     expect([0, 38, 70, -70, 80, -80, 180].map((d) => e.seats(polar(40_…
+       |                                                                                  ^
+     63|   });
+     64|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

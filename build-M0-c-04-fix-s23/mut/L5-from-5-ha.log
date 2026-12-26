@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/served.test.ts (9 tests | 1 failed | 8 skipped) 4850ms
+   ❯ ground between the shared line and the edge of the stage before (6)
+     × without a gate there it is no land of the last stage; its hectares are taken elsewhere, and its place is still in the record of the stage before 4846ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  06:24:12
+   Duration  8.12s (tests 61%, transform 33%, import 6%)
+
+  Transform  |layout| transforming modules took 2.63s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1517652766 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1517652766 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/served.test.ts > ground between the shared line and the edge of the stage before > without a gate there it is no land of the last stage; its hectares are taken elsewhere, and its place is still in the record of the stage before
+AssertionError: expected 65 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 65
+
+ ❯ last test/growth/s5ab/served.test.ts:53:93
+     51|   expect(s2.boundary?.set.selected === before).toBe(true);
+     52|   const gone = new Set(was.filter((p) => !p.served).flatMap((p) => p.n…
+     53|   expect(before.reduce((n, v, i) => n + (started[i] !== (gone.has(i) ?…
+       |                                                                                             ^
+     54|   if (gone.size === 0) expect(started === before).toBe(true);
+     55|   // All of the stage reads that one enclosure: its field holds it at …
+ ❯ test/growth/s5ab/served.test.ts:84:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

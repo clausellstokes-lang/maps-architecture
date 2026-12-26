@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/base
+
+ ✓ |layout| test/growth/s5ab/towns-flat.test.ts (11 tests) 343729ms
+   ✓ flat CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     ✓ flat 1 40502ms
+     ✓ flat 2 12483ms
+     ✓ flat 3 48835ms
+     ✓ flat 4 12551ms
+     ✓ flat 5 12792ms
+     ✓ flat 6 39788ms
+     ✓ flat 7 40839ms
+     ✓ flat 8 53412ms
+     ✓ flat 9 64934ms
+     ✓ flat 10 17583ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  07:25:28
+   Duration  347.83s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/onbase/flat.json

@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/asked-again.test.ts (10 tests | 1 failed | 9 skipped) 8594ms
+   ❯ the first edge, shared, before the trace (LINE 2) (4)
+     × a made town whose larger edge gives neither: the first edge joined to the older wall; the count stays as it was asked 8566ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  06:34:38
+   Duration  12.18s (tests 72%, transform 24%, import 4%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1199882389 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1199882389 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/asked-again.test.ts > the first edge, shared, before the trace (LINE 2) > a made town whose larger edge gives neither: the first edge joined to the older wall; the count stays as it was asked
+AssertionError: expected 2616.783156199651 to be less than 1
+ ❯ test/growth/s5ab/asked-again.test.ts:194:79
+    192|     expect(joins.course?.edge === edge).toBe(true);
+    193|     expect(joins.course?.streets.length).toBe(s.gates.length);
+    194|     for (const x of joins.course?.streets ?? []) expect(ringDist(x.at,…
+       |                                                                               ^
+    195|     const [larger, own] = [made[1].set.outline, edge].map((l) => readN…
+    196|     const read = joins.near[joins.near.length - 1].stretches.map((x) =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

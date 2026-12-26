@@ -1,0 +1,7 @@
+r60:13 0 asked [ 137.5, 82.5, 30 ]
+  k 1 true [ 137.5, 137.48, 0, 0 ] 
+  k 2 true [ 220, 220.02, 137.48, 0 ] {"n":0,"w":"no clear side between the two walls at an end of the stretch about (-19411, 82542)","l":{"askedCm2":22000000000,"addedCm2":0,"heldCm2":22051171843.86127}}
+  k 3 false [ 250, 248.28, 220.02, 1.74 ] 
+flat:2 0 asked [ 220, 166.6 ]
+  k 1 true [ 220, 220.02, 0, 0 ] 
+  k 2 false [ 386.58, 369.79, 220.02, 14.5 ] 

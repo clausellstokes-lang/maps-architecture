@@ -1,0 +1,97 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/final
+
+ ✓ |layout| test/growth/s5ab/far-bank.test.ts (12 tests) 126502ms
+   ✓ the land outside is read on the stage's own lattice (LINE 1) (5)
+     ✓ a river of 60 m: land beyond it, no farther than the bridge's road reaches, none on the quay; the same after S5d has let the stage grow on 8400ms
+     ✓ a river of 290 m: land beyond it, no farther than the bridge's road reaches, none on the quay; the same after S5d has let the stage grow on 5156ms
+     ✓ a river of 310 m: none beyond it, and the stage names the bridge, none on the quay; the same after S5d has let the stage grow on 5222ms
+     ✓ a row on every stretch of the wall: none takes ground of the quay, where the whole lattice would give it some 16811ms
+     ✓ no loose cluster on the quay: as many as the wall allows, on six towns 30347ms
+   ✓ the bridge's road among the first two that share the land outside (LINE 2) (5)
+     ✓ drawn fourth of five it changes places with the second, and no other road moves 4910ms
+     ✓ drawn first or second it stays where it is 9702ms
+     ✓ drawn last, where the last falls out for want of land, its gate does not stand bare: the exchange comes before 4667ms
+     ✓ over a bridge of 310 m no road leads to land of the stage: none moves 9661ms
+     ✓ where the river bounds no wall the order is the drawn one 10050ms
+   ✓ the far bank hangs on the town by its bridge (LINE 4) (2)
+     ✓ rivers of 60, 150 and 250 m: the stage is one part, all of it in its outline, and of the quay the road's own nodes alone are open 16922ms
+     ✓ a road over a bridge of more than 300 m alone keeps none of the quay open 4654ms
+ ❯ |layout| test/growth/s5ab/foot.test.ts (4 tests | 1 failed) 629924ms
+   ✓ a walled stage: off the line its own wall will stand on (2)
+     ✓ the frame open only back along the wall: no point of the road beyond 80 m from its gate within 45 m of the edge, inside or out 8589ms
+     ✓ where the land outside is a neck of 45 m beside the edge the road goes through it all the same, and near its gate the foot is no bar 4620ms
+   ❯ a stage without a wall: off the last wall (1)
+     × its ring shut, each road leaves a standing road outside and stays 45 m clear of the wall to the frame, from 260 m off it and round to its far side among them 16740ms
+   ✓ the river family (1)
+     ✓ river CITY 1 to 20: at most half of the metres at a wall's foot, and no more roads missing 599965ms
+ ✓ |layout| test/growth/s5ab/field-anew.test.ts (2 tests) 22665ms
+   ✓ the field T as S5 begins (2)
+     ✓ a road beyond its gate laid elsewhere: the second stage's edge bulges along the new course, and not along the old 19650ms
+     ✓ no course laid again: S3's own field to the last bit, with a pull and without 3014ms
+ ❯ |layout| test/growth/s5ab/far-bank-towns.test.ts (6 tests | 1 failed) 126214ms
+   ✓ the far bank hangs on the town by its bridge, and has streets (3)
+     ✓ relief-60 CITY 11 (19.5 ha stood 67 m apart, and nobody built on them) 19268ms
+     ✓ river CITY 190 (32.8 ha, 62 m apart) 24376ms
+     ✓ river CITY 207 (18.2 ha, 61 m apart) 21833ms
+   ❯ what the round leaves as it was, by the digests of the tree before it (2)
+     ✓ no wall and no gate moves: flat CITY 5, and the three towns by a river here 9258ms
+     × relief-60 CITY 12, whose far bank hung on the town already and whose bridge's road stood second or first: the last stage as it was 25555ms
+   ✓ the bridge's road among the first two (1)
+     ✓ river CITY 31: drawn fourth, it stands second, and the far bank has 20 ha and more; by the drawn order, under 10 25918ms
+ ✓ |layout| test/growth/s5ab/fork-foot.test.ts (1 test) 7184ms
+   ✓ a fork off the foot of the last wall (1)
+     ✓ where the only way runs along the wall the fork is laid all the same; where one runs off its foot that is taken, though the one along it is shorter 7182ms
+ ✓ |layout| test/growth/s5ab/far-bank-more.test.ts (7 tests) 163116ms
+   ✓ the far bank hangs on the town by its bridge, and has streets: river CITY (7)
+     ✓ 23 28993ms
+     ✓ 31 33404ms
+     ✓ 42 21803ms
+     ✓ 84 32241ms
+     ✓ 91 24264ms
+     ✓ 413 14196ms
+     ✓ 76, whose river bounds no wall: one part 8204ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank-towns.test.ts > what the round leaves as it was, by the digests of the tree before it > relief-60 CITY 12, whose far bank hung on the town already and whose bridge's road stood second or first: the last stage as it was
+AssertionError: expected [ '535f9e825133', 'a0cb16a6158f' ] to deeply equal [ '535f9e825133', '9f227028c076' ]
+
+- Expected
++ Received
+
+  [
+    "535f9e825133",
+-   "9f227028c076",
++   "a0cb16a6158f",
+  ]
+
+ ❯ test/growth/s5ab/far-bank-towns.test.ts:39:46
+     37|     const g = through(RELIEF_60, 12);
+     38|     expect(bankOfTown(g)).not.toBeNull();
+     39|     expect([walledDigest(g), lastDigest(g)]).toEqual(['535f9e825133', …
+       |                                              ^
+     40|   });
+     41| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/growth/s5ab/foot.test.ts > a stage without a wall: off the last wall > its ring shut, each road leaves a standing road outside and stays 45 m clear of the wall to the frame, from 260 m off it and round to its far side among them
+AssertionError: expected 1 to be greater than 4
+ ❯ test/growth/s5ab/foot.test.ts:115:23
+    113|     }
+    114|     // The stage's own edge, on which no wall will stand, is no line t…
+    115|     expect(byTheEdge).toBeGreaterThan(4);
+       |                       ^
+    116|   });
+    117| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 30 passed (32)
+   Start at  06:38:43
+   Duration  1088.42s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/three/chunk-006.json

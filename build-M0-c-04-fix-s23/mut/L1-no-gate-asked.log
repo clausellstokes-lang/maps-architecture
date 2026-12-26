@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/one-gate.test.ts (11 tests | 1 failed | 9 skipped) 5939ms
+   ❯ a road by hand from a gate on the stretch, out between the two walls (7)
+     × a road whose gate lies out of the reach of the seats is not taken back; and where one of two ends has none to take back, neither is 5926ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (11)
+   Start at  06:14:44
+   Duration  9.96s (tests 61%, transform 34%, import 5%)
+
+  Transform  |layout| transforming modules took 3.29s · 34% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 266587131 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=266587131 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/one-gate.test.ts > a road by hand from a gate on the stretch, out between the two walls > a road whose gate lies out of the reach of the seats is not taken back; and where one of two ends has none to take back, neither is
+AssertionError: expected [ 7, 5 ] to deeply equal [ 7 ]
+
+- Expected
++ Received
+
+  [
+    7,
++   5,
+  ]
+
+ ❯ test/growth/s5ab/one-gate.test.ts:166:28
+    164|       seen.turn = (_n, s) => ('why' in s && s.shut !== undefined ? { .…
+    165|       const s2 = traced(g);
+    166|       expect(seen.streets).toEqual([7]);
+       |                            ^
+    167|       expect(s2.shared).toMatchObject({ stretches: [], why: expect.str…
+    168|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/asked-again.test.ts (10 tests | 1 failed | 6 skipped) 7732ms
+   ❯ the first edge, shared, before the trace (LINE 2) (4)
+     × a made town whose larger edge gives neither: the first edge joined to the older wall; the count stays as it was asked 7725ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (10)
+   Start at  06:17:47
+   Duration  10.76s (tests 73%, transform 23%, import 4%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -492584398 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-492584398 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/asked-again.test.ts > the first edge, shared, before the trace (LINE 2) > a made town whose larger edge gives neither: the first edge joined to the older wall; the count stays as it was asked
+AssertionError: expected [ false, 6508789924.723358, false ] to deeply equal [ true, 6000000000, true ]
+
+- Expected
++ Received
+
+  [
+-   true,
+-   6000000000,
+-   true,
++   false,
++   6508789924.723358,
++   false,
+  ]
+
+ ❯ onFirst test/growth/s5ab/asked-again.test.ts:154:105
+    152|   function onFirst(g: GrowthState, s: GrowthStage & { boundary: StageB…
+    153|     expect(made.length).toBeGreaterThan(1);
+    154|     expect([s.boundary.set === made[0].set, s.boundary.askedCm2, g.enc…
+       |                                                                                                         ^
+    155|     expect(s.shared).toMatchObject({ why: null, land: { addedCm2: 0, a…
+    156|     expect(s.shared?.stretches.length).toBeGreaterThan(0);
+ ❯ test/growth/s5ab/asked-again.test.ts:175:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

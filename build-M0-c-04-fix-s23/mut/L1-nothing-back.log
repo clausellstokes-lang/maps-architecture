@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/one-gate.test.ts (11 tests | 1 failed | 9 skipped) 5751ms
+   ❯ a road by hand from a gate on the stretch, out between the two walls (7)
+     × at one end, either: its crossing of the later line is taken back, the walls are one line past the gate, and the course was asked twice 5739ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (11)
+   Start at  06:14:05
+   Duration  9.66s (tests 61%, transform 33%, import 6%)
+
+  Transform  |layout| transforming modules took 3.16s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 18499951 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=18499951 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/one-gate.test.ts > a road by hand from a gate on the stretch, out between the two walls > at one end, either: its crossing of the later line is taken back, the walls are one line past the gate, and the course was asked twice
+AssertionError: expected { stretches: [], …(3) } to match object { why: null, oneGate: [ { …(2) } ] }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "oneGate": [
+-     {
+-       "gate": "gate:90",
+-       "way": "way:90",
+-     },
+-   ],
+-   "why": null,
++   "why": "no clear side between the two walls at an end of the stretch about (-15553, -25467)",
+  }
+
+ ❯ oneFor test/growth/s5ab/one-gate.test.ts:82:21
+     80| /** What a town with one gate for both walls keeps: that gate on the s…
+     81| function oneFor(g: GrowthState, s2: GrowthStage, ways: readonly string…
+     82|   expect(s2.shared).toMatchObject({ why: null, oneGate: ways.map((way)…
+       |                     ^
+     83|   expect(s2.shared?.stretches).toHaveLength(1);
+     84|   expect(s2.gates.filter((q) => q.way !== null && ways.includes(q.way)…
+ ❯ test/growth/s5ab/one-gate.test.ts:106:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

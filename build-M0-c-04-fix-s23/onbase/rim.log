@@ -1,0 +1,277 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/base
+
+ ❯ |layout| test/growth/s5cd/rim.test.ts (5 tests | 5 failed) 41226ms
+   ❯ S5d's rim hands the trim provisional streets (the small fixture, seed 1, stage 3 asked for four times its land) (2)
+     × the trim runs on the rim's record, which holds provisional streets, each on its own one-armed `end` row 10ms
+     × the trim cuts each at the GROWN boundary and leaves none provisional; the prune then takes the short dangling ones 9ms
+   ❯ S5d's rim: a street of several steps keeps the part on its main road (Q247) (3)
+     × seed 28: way:23 10499ms
+     × seed 54: way:23 10885ms
+     × seed 31: `way:55`, a lane that the trim cuts to 32 cm, stays: for their length secondaries alone are pruned (N-s8c-4) 8230ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim hands the trim provisional streets (the small fixture, seed 1, stage 3 asked for four times its land) > the trim runs on the rim's record, which holds provisional streets, each on its own one-armed `end` row
+AssertionError: expected [ 'way:48', 'way:49', 'way:50', …(6) ] to deeply equal [ 'way:22', 'way:23', 'way:24', …(4) ]
+
+- Expected
++ Received
+
+  [
+-   "way:22",
+-   "way:23",
+-   "way:24",
+-   "way:27",
+-   "way:28",
+-   "way:29",
+-   "way:30",
++   "way:48",
++   "way:49",
++   "way:50",
++   "way:51",
++   "way:52",
++   "way:53",
++   "way:55",
++   "way:56",
++   "way:57",
+  ]
+
+ ❯ test/growth/s5cd/rim.test.ts:69:52
+     67|     expect(calls.map((c) => c.k)).toEqual([1, 2, 3, 3]);
+     68|     expect(calls[3].record).toBe(rim);
+     69|     expect(calls[3].provisional.map((p) => p.way)).toEqual(['way:22', …
+       |                                                    ^
+     70|     for (const p of calls[3].provisional) expect(p).toEqual(onOwnEndRo…
+     71|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim hands the trim provisional streets (the small fixture, seed 1, stage 3 asked for four times its land) > the trim cuts each at the GROWN boundary and leaves none provisional; the prune then takes the short dangling ones
+AssertionError: expected [ …(9) ] to deeply equal [ …(7) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "way:22",
++     "way:48",
+      "cut, then pruned",
+    ],
+    [
+-     "way:23",
+-     "cut, then pruned",
++     "way:49",
++     "cut and kept",
+    ],
+    [
+-     "way:24",
++     "way:50",
+      "cut and kept",
+    ],
+    [
+-     "way:27",
++     "way:51",
+      "cut and kept",
+    ],
+    [
+-     "way:28",
++     "way:52",
++     "cut, then pruned",
++   ],
++   [
++     "way:53",
+      "cut, then pruned",
+    ],
+    [
+-     "way:29",
++     "way:55",
++     "cut and kept",
++   ],
++   [
++     "way:56",
+      "cut and kept",
+    ],
+    [
+-     "way:30",
++     "way:57",
+      "cut and kept",
+    ],
+  ]
+
+ ❯ test/growth/s5cd/rim.test.ts:115:19
+    113|       fates.push([t.way, 'cut and kept']);
+    114|     }
+    115|     expect(fates).toEqual([
+       |                   ^
+    116|       ['way:22', 'cut, then pruned'],
+    117|       ['way:23', 'cut, then pruned'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 28: way:23
+AssertionError: expected [ undefined, undefined ] to deeply equal [ 59826, 9609 ]
+
+- Expected
++ Received
+
+  [
+-   59826,
+-   9609,
++   undefined,
++   undefined,
+  ]
+
+ ❯ test/growth/s5cd/rim.test.ts:139:43
+    137|     const t = d.rimPrune?.trimmed.find((q) => q.way === id);
+    138|     expect.soft(d.rimPrune?.refused).toEqual({});
+    139|     expect.soft([t?.cutAt.x, t?.cutAt.y]).toEqual(cut);
+       |                                           ^
+    140|     expect.soft(t?.removedCm).toBeCloseTo(removed, 2);
+    141|     expect.soft(d.rimPrune?.pruned.some((q) => q.way === id)).toBe(fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 28: way:23
+AssertionError: expected undefined to be close to 910.724, received difference is NaN, but expected 0.005
+ ❯ test/growth/s5cd/rim.test.ts:140:31
+    138|     expect.soft(d.rimPrune?.refused).toEqual({});
+    139|     expect.soft([t?.cutAt.x, t?.cutAt.y]).toEqual(cut);
+    140|     expect.soft(t?.removedCm).toBeCloseTo(removed, 2);
+       |                               ^
+    141|     expect.soft(d.rimPrune?.pruned.some((q) => q.way === id)).toBe(fal…
+    142|     const st = d.rim?.streets.find((s) => s.way.id === id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 28: way:23
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 54: way:23
+Error: rim.test: way:23 is lost
+ ❯ test/growth/s5cd/rim.test.ts:143:33
+    141|     expect.soft(d.rimPrune?.pruned.some((q) => q.way === id)).toBe(fal…
+    142|     const st = d.rim?.streets.find((s) => s.way.id === id);
+    143|     if (st === undefined) throw new Error(`rim.test: ${id} is lost`);
+       |                                 ^
+    144|     expect.soft([st.points.length - 1, st.provisional, st.ends]).toEqu…
+    145|     expect.soft(polyLength(st.points)).toBeCloseTo(kept, 0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 54: way:23
+AssertionError: expected [ undefined, undefined ] to deeply equal [ -55601, 19040 ]
+
+- Expected
++ Received
+
+  [
+-   -55601,
+-   19040,
++   undefined,
++   undefined,
+  ]
+
+ ❯ test/growth/s5cd/rim.test.ts:139:43
+    137|     const t = d.rimPrune?.trimmed.find((q) => q.way === id);
+    138|     expect.soft(d.rimPrune?.refused).toEqual({});
+    139|     expect.soft([t?.cutAt.x, t?.cutAt.y]).toEqual(cut);
+       |                                           ^
+    140|     expect.soft(t?.removedCm).toBeCloseTo(removed, 2);
+    141|     expect.soft(d.rimPrune?.pruned.some((q) => q.way === id)).toBe(fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 54: way:23
+AssertionError: expected undefined to be close to 1241.364, received difference is NaN, but expected 0.005
+ ❯ test/growth/s5cd/rim.test.ts:140:31
+    138|     expect.soft(d.rimPrune?.refused).toEqual({});
+    139|     expect.soft([t?.cutAt.x, t?.cutAt.y]).toEqual(cut);
+    140|     expect.soft(t?.removedCm).toBeCloseTo(removed, 2);
+       |                               ^
+    141|     expect.soft(d.rimPrune?.pruned.some((q) => q.way === id)).toBe(fal…
+    142|     const st = d.rim?.streets.find((s) => s.way.id === id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 31: `way:55`, a lane that the trim cuts to 32 cm, stays: for their length secondaries alone are pruned (N-s8c-4)
+AssertionError: expected undefined to deeply equal { x: 61851, y: -7252 }
+
+- Expected:
+{
+  "x": 61851,
+  "y": -7252,
+}
+
++ Received:
+undefined
+
+ ❯ test/growth/s5cd/rim.test.ts:160:77
+    158|     const d = g.run.capacity[2];
+    159|     expect.soft(d.rimPrune?.refused).toEqual({});
+    160|     expect.soft(d.rimPrune?.trimmed.find((q) => q.way === 'way:55')?.c…
+       |                                                                             ^
+    161|     expect.soft(d.rimPrune?.pruned.map((q) => q.way)).toEqual(['way:54…
+    162|     const st = d.rim?.streets.find((s) => s.way.id === 'way:55');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 31: `way:55`, a lane that the trim cuts to 32 cm, stays: for their length secondaries alone are pruned (N-s8c-4)
+AssertionError: expected [ 'way:43', 'way:42' ] to deeply equal [ 'way:54', 'way:46', 'way:37', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "way:54",
+-   "way:46",
+-   "way:37",
+-   "way:29",
+-   "way:26",
++   "way:43",
++   "way:42",
+  ]
+
+ ❯ test/growth/s5cd/rim.test.ts:161:55
+    159|     expect.soft(d.rimPrune?.refused).toEqual({});
+    160|     expect.soft(d.rimPrune?.trimmed.find((q) => q.way === 'way:55')?.c…
+    161|     expect.soft(d.rimPrune?.pruned.map((q) => q.way)).toEqual(['way:54…
+       |                                                       ^
+    162|     const st = d.rim?.streets.find((s) => s.way.id === 'way:55');
+    163|     expect.soft([st?.way.class, st?.ends, st?.provisional, Math.round(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 31: `way:55`, a lane that the trim cuts to 32 cm, stays: for their length secondaries alone are pruned (N-s8c-4)
+AssertionError: expected [ undefined, undefined, undefined, +0 ] to deeply equal [ 'lane', 'dead', false, 32 ]
+
+- Expected
++ Received
+
+  [
+-   "lane",
+-   "dead",
+-   false,
+-   32,
++   undefined,
++   undefined,
++   undefined,
++   0,
+  ]
+
+ ❯ test/growth/s5cd/rim.test.ts:163:103
+    161|     expect.soft(d.rimPrune?.pruned.map((q) => q.way)).toEqual(['way:54…
+    162|     const st = d.rim?.streets.find((s) => s.way.id === 'way:55');
+    163|     expect.soft([st?.way.class, st?.ends, st?.provisional, Math.round(…
+       |                                                                                                       ^
+    164|   });
+    165| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  07:32:39
+   Duration  47.35s (tests 88%, transform 11%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/onbase/rim.json

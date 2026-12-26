@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/served.test.ts (9 tests | 1 failed | 8 skipped) 17804ms
+   ❯ towns of the base's own families (3)
+     × relief-60 CITY 38: 2.8 ha beside a road that passes 47 m off and never enters it are gone; the 5.6 ha that road runs through stay 17790ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  06:23:40
+   Duration  21.48s (tests 84%, transform 14%, import 3%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 158712930 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=158712930 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/served.test.ts > towns of the base's own families > relief-60 CITY 38: 2.8 ha beside a road that passes 47 m off and never enters it are gone; the 5.6 ha that road runs through stay
+AssertionError: expected 52 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 52
+
+ ❯ last test/growth/s5ab/served.test.ts:53:93
+     51|   expect(s2.boundary?.set.selected === before).toBe(true);
+     52|   const gone = new Set(was.filter((p) => !p.served).flatMap((p) => p.n…
+     53|   expect(before.reduce((n, v, i) => n + (started[i] !== (gone.has(i) ?…
+       |                                                                                             ^
+     54|   if (gone.size === 0) expect(started === before).toBe(true);
+     55|   // All of the stage reads that one enclosure: its field holds it at …
+ ❯ test/growth/s5ab/served.test.ts:179:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

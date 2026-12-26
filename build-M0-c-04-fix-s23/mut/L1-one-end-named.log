@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/one-gate.test.ts (11 tests | 1 failed | 8 skipped) 308ms
+   ❯ the refusal names the end that has no joint (3)
+     × the last end, the first, or both, each with the gate of the line's own that stands next beyond it 301ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (11)
+   Start at  06:17:43
+   Duration  3.25s (transform 76%, import 13%, tests 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.38s · 76% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1090122015 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1090122015 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/one-gate.test.ts > the refusal names the end that has no joint > the last end, the first, or both, each with the gate of the line's own that stands next beyond it
+AssertionError: expected [ [ +0, 'from', +0 ] ] to deeply equal [ [ +0, 'from', +0 ], [ +0, 'to', 2 ] ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,6 @@
+    [
+      0,
+      "from",
+      0,
+    ],
+-   [
+-     0,
+-     "to",
+-     2,
+-   ],
+  ]
+
+ ❯ test/growth/s5ab/one-gate.test.ts:55:42
+     53|     expect(told(shut([ditch(5, 90)]))).toEqual([[0, 'to', 2]]);
+     54|     expect(told(shut([ditch(-90, -5)]))).toEqual([[0, 'from', 0]]);
+     55|     expect(told(shut([ditch(-90, 90)]))).toEqual([[0, 'from', 0], [0, …
+       |                                          ^
+     56|     expect(told(shut([ditch(-90, 90)], []))).toEqual([[0, 'from', -1],…
+     57|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

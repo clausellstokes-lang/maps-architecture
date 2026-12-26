@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/final
+
+ ✓ |layout| test/pipeline/core/rows.test.ts (13 tests) 140ms
+ ✓ |layout| test/pipeline/base/watermask.test.ts (9 tests) 12838ms
+   ✓ the water mask by rows, on hand-built water (5)
+     ✓ equals it on star-shaped lakes with an island, every vertex on the half-cell lattice 2491ms
+   ✓ the water mask by rows, on the registered S1's water (4)
+     ✓ the river on plain ground, seed 1: the same array, no point located, one walk a face 1783ms
+     ✓ the river with an estuary, seed 2: the same array, no point located, one walk a face 1792ms
+     ✓ the river on rolling ground, seed 1: the same array, no point located, one walk a face 2216ms
+     ✓ the river and a tributary on hilly ground, seed 3: the same array, no point located, one walk a face 4492ms
+ ✓ |layout| test/pipeline/core/order.test.ts (13 tests) 88ms
+ ✓ |layout| test/pipeline/core/registry.test.ts (12 tests) 17ms
+ ✓ |layout| test/pipeline/base/view.test.ts (3 tests) 31432ms
+   ✓ the base reads the run's one tables view (Q99, J480; x-04 S2, C-0464) (3)
+     ✓ runBase with no view: the arena, S6 and its sited features read the registered view the runner gives the stages 15804ms
+     ✓ runBase handed a view: the arena, S6 and its sited features read that very view 15619ms
+ ✓ |layout| test/pipeline/core/rows-base.test.ts (2 tests) 19324ms
+   ✓ the base table declares no row without an evaluator (Q32 walker) (2)
+     ✓ on the flat fixture every declared stage-end row of every base stage is reported at its end, and the guard refuses nothing 19305ms
+
+ Test Files  6 passed (6)
+      Tests  52 passed (52)
+   Start at  07:22:37
+   Duration  71.25s (tests 91%, transform 5%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/three/chunk-017.json

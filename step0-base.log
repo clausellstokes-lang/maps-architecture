@@ -1,0 +1,7 @@
+river 62 : river 62 0 j2 11.5s {"S1":1237,"S3":3126,"S4":442,"S5":6570} walls 4+0 off0 6+0 off0 
+river 239 : river 239 0 j2 13.9s {"S1":1447,"S3":2733,"S4":483,"S5":9122} walls 5+2 off0 8+2 off2 
+relief-60c 1 : relief-60c 1 0 j2 15.0s {"S1":3479,"S3":3604,"S4":600,"S5":7113} walls 5+0 off0 5+0 off0 
+flat 8 : flat 8 0 j2 8.5s {"S1":234,"S3":1413,"S4":572,"S5":6158} walls 6+0 off0 7+0 off0 
+river 8 : river 8 0 j2 10.2s {"S1":902,"S3":1802,"S4":658,"S5":6746} walls 6+0 off0 8+0 off0 
+relief-60 1 : relief-60 1 0 j2 17.8s {"S1":4032,"S3":3961,"S4":563,"S5":9097} walls 5+0 off0 7+0 off0 
+ALL DONE

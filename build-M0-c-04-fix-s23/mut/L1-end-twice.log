@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/one-gate.test.ts (12 tests | 1 failed | 11 skipped) 6179ms
+   ❯ a road by hand from a gate on the stretch, out between the two walls (7)
+     × an end is cured once: where it has no joint without that crossing either, the next one beyond it stays, and two lines stand 6171ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+   Start at  06:20:45
+   Duration  9.68s (tests 65%, transform 30%, import 5%)
+
+  Transform  |layout| transforming modules took 2.86s · 30% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1335988083 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1335988083 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/one-gate.test.ts > a road by hand from a gate on the stretch, out between the two walls > an end is cured once: where it has no joint without that crossing either, the next one beyond it stays, and two lines stand
+AssertionError: expected [ 6, 5, 4 ] to deeply equal [ 6, 5 ]
+
+- Expected
++ Received
+
+  [
+    6,
+    5,
++   4,
+  ]
+
+ ❯ test/growth/s5ab/one-gate.test.ts:164:26
+    162|     };
+    163|     const s2 = traced(g);
+    164|     expect(seen.streets).toEqual([6, 5]);
+       |                          ^
+    165|     expect(s2.shared).toMatchObject({ why: 'no joint', stretches: [] }…
+    166|     expect(s2.gates.map((q) => q.way)).toContain('way:90');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

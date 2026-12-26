@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s23/plat
+
+ ❯ |layout| test/growth/s5ab/asked-again.test.ts (10 tests | 1 failed | 9 skipped) 2442ms
+   ❯ the land by the older wall asked for once more, and once more by half (LINE 3) (6)
+     × the second comes clear of the older wall and holds 6 to 7 % too much: half serves, within 3 % 2435ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  06:22:02
+   Duration  6.01s (transform 49%, tests 42%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.84s · 49% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -892104524 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-892104524 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/asked-again.test.ts > the land by the older wall asked for once more, and once more by half (LINE 3) > the second comes clear of the older wall and holds 6 to 7 % too much: half serves, within 3 %
+AssertionError: expected 2.219190097197629 to be less than 0.001
+ ❯ asked test/growth/s5ab/asked-again.test.ts:88:66
+     86|     const outside = made[0].landCm2 / HA_CM2 - r[0] * own;
+     87|     if (more.length > 0) expect(Math.abs(lost[0] - outside)).toBeLessT…
+     88|     if (more.length > 1) expect(Math.abs(lost[1] - outside / 2)).toBeL…
+       |                                                                  ^
+     89|     expect((s.shared?.land.addedCm2 ?? 0) / HA_CM2).toBeCloseTo(askedH…
+     90|     return { r, at: standing(s), s };
+ ❯ test/growth/s5ab/asked-again.test.ts:95:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

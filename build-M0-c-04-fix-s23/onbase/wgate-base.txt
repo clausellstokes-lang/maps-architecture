@@ -1,0 +1,4 @@
+river:62 bugs 0 districts 30 
+river:8 bugs 0 districts 35 
+river:23 bugs 0 districts 31 
+river:31 bugs 0 districts 33 

@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/base
+
+ ✓ |layout| test/growth/s5cd/ribbon.test.ts (2 tests) 9648ms
+   ✓ S5d's top-up reads the field its stage was laid by, and keeps what the boundary says of itself (2)
+     ✓ a ribbon: its own field; the grown boundary is a ribbon's 5832ms
+     ✓ any other unwalled stage: T, on the lattice the stage was laid on; no ribbon 3815ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  07:32:20
+   Duration  16.91s (tests 58%, transform 37%, import 4%)
+
+  Transform  |layout| transforming modules took 6.17s · 37% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s23/onbase/ribbon.json
