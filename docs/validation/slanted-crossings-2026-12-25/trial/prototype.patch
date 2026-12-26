@@ -1,0 +1,927 @@
+diff --git a/plat/packages/layout/src/enceinte/course.ts b/plat/packages/layout/src/enceinte/course.ts
+index fd32f25a..53cb801f 100644
+--- a/plat/packages/layout/src/enceinte/course.ts
++++ b/plat/packages/layout/src/enceinte/course.ts
+@@ -28,9 +28,9 @@
+ import type { LatticePoint } from '@plat/kernel';
+ import { dmath } from '@plat/kernel';
+ import { quot } from '../siting/geom.js';
+-import { area2, bandLimit, crossParams, dist, distToRing, footOn, inside, lat, openRing, segD2, segmentsCross, selfTouches, sideDeparture, thereAndBack, TOUCH_CM } from './plane.js';
++import { area2, bandLimit, crossParams, dist, distToRing, footOn, inside, lat, loopOf, openRing, pointOn as between, roundOf, segD2, segmentsCross, selfTouches, sideDeparture, thereAndBack, TOUCH_CM, type Loop } from './plane.js';
+ import type { XY } from './types.js';
+-import { chordInWater, crossWater, settleChord, type VerticesIn, type WaterCrossing, type WaterRing } from './water.js';
++import { chordInWater, crossWater, isSlant, settleChord, squareCrossing, TURN_ABOUT, type VerticesIn, type WaterCrossing, type WaterRing } from './water.js';
+ import { wetSides } from './wet.js';
+ 
+ /** A street through the wall: its place on the edge and its polyline near it. */
+@@ -81,7 +81,7 @@ export interface CourseHeld {
+   readonly at: 'gate' | 'water';
+   /** The street's index, or the crossing's in `crossings`. */
+   readonly index: number;
+-  readonly why: 'missed' | 'far' | 'unslid' | 'outward';
++  readonly why: 'missed' | 'far' | 'unslid' | 'outward' | 'slant';
+   readonly turnCdeg?: number;
+ }
+ 
+@@ -170,6 +170,16 @@ const PUSH_STEPS = 60;
+ /** The laws' repair: its rounds, the shortest stretch of the edge halved (cm). */
+ const HALVING_ROUNDS = 10;
+ const HALVING_MIN_CM = 150;
++/** A corner sharper than this is softened to this where a quarter of the way does it, at most so many of them (degrees). */
++const SHARP_DEG = 60;
++const SOFT_DEG = 45;
++/** Such a corner stands on the edge, and one of the stops beside it so far off it (cm). */
++const ON_EDGE_CM = 100;
++const OFF_EDGE_CM = 1200;
++const SOFT_SHARES = [0.25, 0.5, 0.75, 1] as const;
++const SOFT_ROUNDS = 8;
++/** A side is cut for standing too near a walked bank only on a stretch as long as this (cm). */
++const WALK_CUT_CM = 3000;
+ /**
+  * A side that breaks a law over a stretch no longer than this takes the edge's own corners there (cm): where the edge
+  * follows a shore no chord of a short curved stretch keeps off the water. 1 000 to 8 000 give the same nine walls.
+@@ -181,7 +191,6 @@ const CORNER_CLEAR_CM = 100;
+ const LONG_SIDE = 1.1;
+ 
+ const keyOf = (p: XY): string => `${String(p.x)},${String(p.y)}`;
+-const between = (a: XY, b: XY, t: number): XY => ({ x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) });
+ 
+ /** The turn from the side a → b to the side c → d in degrees, outward positive on a counter-clockwise line. */
+ function turnDeg(a: XY, b: XY, c: XY, d: XY): number {
+@@ -192,58 +201,6 @@ function turnDeg(a: XY, b: XY, c: XY, d: XY): number {
+   return dmath.atan2(ux * vy - uy * vx, ux * vx + uy * vy) * DEG_PER_RAD;
+ }
+ 
+-/** A closed line read by arc length. */
+-interface Loop {
+-  readonly length: number;
+-  /** The arc length of each point. */
+-  readonly along: Float64Array;
+-  /** The point at arc length s, read round the line. */
+-  at(s: number): XY;
+-  /** The arc length of the line's point nearest p. */
+-  of(p: XY): number;
+-}
+-
+-function loopOf(pts: readonly XY[]): Loop {
+-  const n = pts.length;
+-  const along = new Float64Array(n + 1);
+-  for (let i = 0; i < n; i += 1) along[i + 1] = along[i] + dist(pts[i], pts[i + 1 === n ? 0 : i + 1]);
+-  const length = along[n];
+-  return {
+-    length,
+-    along,
+-    at: (s) => {
+-      const u = roundOf(s, length);
+-      let lo = 0;
+-      let hi = n;
+-      while (hi - lo > 1) {
+-        const m = (lo + hi) >> 1;
+-        if (along[m] <= u) lo = m;
+-        else hi = m;
+-      }
+-      const l = along[lo + 1] - along[lo];
+-      return between(pts[lo], pts[lo + 1 === n ? 0 : lo + 1], l < 1 ? 0 : quot(u - along[lo], l, 'length', 'course arc'));
+-    },
+-    of: (p) => {
+-      let best = Infinity;
+-      let s = 0;
+-      for (let i = 0; i < n; i += 1) {
+-        const f = footOn(p, pts[i], pts[i + 1 === n ? 0 : i + 1]);
+-        if (f.d2 < best) {
+-          best = f.d2;
+-          s = along[i] + f.t * (along[i + 1] - along[i]);
+-        }
+-      }
+-      return s;
+-    },
+-  };
+-}
+-
+-/** s brought into [0, length). */
+-function roundOf(s: number, length: number): number {
+-  const u = s % length;
+-  return u < 0 ? u + length : u;
+-}
+-
+ /** What does not change from one laying to the next. */
+ interface Ground {
+   readonly input: CourseInput;
+@@ -253,6 +210,8 @@ interface Ground {
+   readonly limit: number;
+   /** The crossings as `crossWater` gave them. */
+   readonly found: readonly WaterCrossing[];
++  /** The corners of the line where it walks a bank (`squareCrossing`), by their keys. */
++  readonly walked: ReadonlySet<string>;
+   /** The banks that stand for the edge in the band, as `crossWater` gave them. */
+   readonly shores: readonly (readonly LatticePoint[])[];
+   /** The standing ways' segments near the edge. */
+@@ -265,11 +224,17 @@ interface Ground {
+   framed(p: XY): boolean;
+   /** Does the side ab come too near a line of `apart`? */
+   tooNear(a: XY, b: XY): boolean;
++  /** Does the side ab come nearer to a walked bank than the line about it does? */
++  nearWalk(a: XY, b: XY): boolean;
+   /** Is p in water, within 2 m of the core, or not `framed`? */
+   barred(p: XY): boolean;
+ }
+ 
+-function groundOf(input: CourseInput): Ground | null {
++/** The crossings that are taken the short way, by their index, each turned about a share of its chord (`squareCrossing`). */
++type Squares = readonly { readonly index: number; readonly about: number }[];
++
++/** `square`: the crossings that are taken the short way. Null: fewer than three points, or no short way. */
++function groundOf(input: CourseInput, square: Squares = []): Ground | null {
+   const open = openRing(input.edge);
+   if (open.length < 3) return null;
+   const edge = area2(open) < 0 ? [open[0], ...open.slice(1).reverse()] : open;
+@@ -299,11 +264,35 @@ function groundOf(input: CourseInput): Ground | null {
+   const framed = (p: XY): boolean => frame === undefined || (inside(frame.ring, p) && distToRing(p, frame.ring) >= frame.clearanceCm);
+   const barred = (p: XY): boolean => !framed(p) || input.waters.some((w) => inside(w.ring, p)) || input.core.some((c) => inside(c, p) || distToRing(p, c) < CORE_CLEAR_CM);
+   const limit = bandLimit(input.bandCm);
+-  const tooNear = nearnessOf(input, edge);
++  const tooNear = nearnessOf(input.apart, input.bandCm, edge);
+   // A river as wide as the band would leave the town's own bank out of it, and the wall can stand nowhere else.
+   const lines = [edge, ...made.shores.map(thereAndBack)];
+   const inBand = (a: XY, b: XY): boolean => lines.some((l) => sideDeparture(a, b, l, limit) <= limit);
+-  return { input, crossed: made.ring, loop: loopOf(made.ring), limit, found: made.crossings, shores: made.shores, segments, within, inBand, framed, tooNear, barred };
++  let crossed = made.ring;
++  const found = [...made.crossings];
++  const shores = [...made.shores];
++  const reserved = wetSides(input.core, 0);
++  const walked = new Set<string>();
++  const walks: { ring: readonly XY[]; cm: number }[] = [];
++  for (const { index: i, about } of square) {
++    if (!found[i].chord) return null;
++    const free = (a: XY, b: XY): boolean =>
++      (!framed(a) || framed(b)) && !tooNear(a, b) && !input.core.some((k) => distToRing(b, k) < CORE_CLEAR_CM) && !reserved.over(a, b) && !input.core.some((k) => k.some((q, j) => segmentsCross(a, b, q, k[j + 1 === k.length ? 0 : j + 1]))) && !segments.some(([u, v]) => segmentsCross(a, b, u, v));
++    const stops = [...input.streets.map((s) => s.at), ...found.flatMap((o, j) => (j === i ? [] : [o.entry, o.exit]))];
++    const r = squareCrossing(crossed, found[i], input.waters, { edge, bandCm: input.bandCm, near: input.near, stops, free }, about);
++    if (r === null) return null;
++    crossed = r.ring;
++    found[i] = r.crossing;
++    for (const { bank, line, offCm, corners } of r.walks) {
++      walks.push({ ring: thereAndBack(bank), cm: offCm });
++      shores.push(line);
++      lines.push(thereAndBack(line));
++      for (const p of corners) walked.add(keyOf(p));
++    }
++  }
++  // A walked bank asks its distance of the wall as far as the line about it keeps it: at the crossing it asks none.
++  const nearWalk = nearnessOf(walks, input.bandCm, crossed);
++  return { input, crossed, loop: loopOf(crossed), limit, found, walked, shores, segments, within, inBand, framed, tooNear, nearWalk, barred };
+ }
+ 
+ /**
+@@ -311,18 +300,18 @@ function groundOf(input: CourseInput): Ground | null {
+  * less 50 cm. One the edge stands on or touches asks nothing, nor does one farther from the edge than the band and `cm`: no side of the
+  * wall comes so near to it.
+  */
+-function nearnessOf(input: CourseInput, edge: readonly XY[]): (a: XY, b: XY) => boolean {
++function nearnessOf(apart: CourseInput['apart'], bandCm: number, edge: readonly XY[]): (a: XY, b: XY) => boolean {
+   const asked: { readonly u: XY; readonly v: XY; readonly cm: number }[] = [];
+-  for (const { ring, cm } of input.apart ?? []) {
++  for (const { ring, cm } of apart ?? []) {
+     ring.forEach((u, i) => {
+       const v = ring[i + 1 === ring.length ? 0 : i + 1];
+       let own = Infinity;
+       edge.forEach((p, j) => {
+         const q = edge[j + 1 === edge.length ? 0 : j + 1];
+-        if (!boxesWithin(p, q, u, v, input.bandCm + cm)) return;
++        if (!boxesWithin(p, q, u, v, bandCm + cm)) return;
+         own = Math.min(own, Math.sqrt(segD2(u, v, p, q)));
+       });
+-      if (own <= input.bandCm + cm && own > APART_SLACK_CM) asked.push({ u, v, cm: Math.min(cm, own - APART_SLACK_CM) });
++      if (own <= bandCm + cm && own > APART_SLACK_CM) asked.push({ u, v, cm: Math.min(cm, own - APART_SLACK_CM) });
+     });
+   }
+   return (a, b) => asked.some(({ u, v, cm }) => boxesWithin(a, b, u, v, cm) && segD2(a, b, u, v) < cm * cm);
+@@ -599,14 +588,14 @@ function pull(g: Ground, corners: readonly Corner[], chords: readonly (readonly
+     let c = crossingsOf(a, b) === corners[q].gates ? 0 : BREACH_COST;
+     if (![0.25, 0.5, 0.75].every((t) => g.within(between(a, b, t), g.limit - NEAR_LIMIT_CM))) c += BREACH_COST;
+     if (wet.over(a, b) || besideWet(a, b)) c += BREACH_COST;
+-    if (g.tooNear(a, b)) c += BREACH_COST;
++    if (g.tooNear(a, b) || g.nearWalk(a, b)) c += BREACH_COST;
+     return c;
+   };
+   const allowed = (q: number, o: number): boolean => {
+     if (o === 0) return true;
+     if (!corners[q].free || o > top || o < -corners[q].inward) return false;
+     const p = place(q, o);
+-    return !g.barred(p) && g.within(p, g.limit);
++    return !g.barred(p) && !g.nearWalk(p, p) && g.within(p, g.limit);
+   };
+ 
+   // (1) The dynamic programme round the ring, over pairs of neighbouring offsets, from the inside outward.
+@@ -800,7 +789,7 @@ function pull(g: Ground, corners: readonly Corner[], chords: readonly (readonly
+     let held = false;
+     vars.forEach((q, i) => {
+       const p = Q(q);
+-      if (!g.barred(p) && g.within(p, g.limit) && breachesAt(q) <= before[i] + 1) return;
++      if (!g.barred(p) && !g.nearWalk(p, p) && g.within(p, g.limit) && breachesAt(q) <= before[i] + 1) return;
+       x[q] = was[q];
+       still.add(q);
+       held = true;
+@@ -856,14 +845,15 @@ interface Stop {
+ type Uncounted = Omit<Course, 'counts'>;
+ type Laid =
+   | { readonly ok: true; readonly course: Uncounted; readonly centres: readonly XY[]; readonly steps: number }
+-  | { readonly ok: false; readonly why: CourseWhy; readonly nearest?: number; readonly steps: number };
++  | { readonly ok: false; readonly why: CourseWhy; readonly nearest?: number; readonly steps: number; readonly eased?: boolean };
+ 
+-/** One laying, its points centred on `at`, a place a street; `unslid`: the crossings that no slide holds for. */
+-function layOnce(g: Ground, crossings: readonly WaterCrossing[], unslid: readonly number[], at: readonly XY[]): Laid {
++/** One laying, its points centred on `at`, a place a street; `plain`: without `besideLeft` and `softened`; an answer that is none says whether they moved a point (`eased`); `unslid`: the crossings that no slide holds for. */
++function layOnce(g: Ground, crossings: readonly WaterCrossing[], unslid: readonly number[], at: readonly XY[], plain: boolean): Laid {
+   const { input, loop, limit } = g;
+   const { streets, waters, core, bandCm, pointSpacingCm: spacing } = input;
+   const length = loop.length;
+-  const no = (why: CourseWhy, steps = 0): Laid => ({ ok: false, why, steps });
++  let eased = false;
++  const no = (why: CourseWhy, steps = 0): Laid => ({ ok: false, why, steps, eased });
+   const held: CourseHeld[] = unslid.map((index) => ({ at: 'water', index, why: 'unslid' }));
+ 
+   // The anchors stand where the crossings as found and the gates lie on the crossed edge.
+@@ -929,7 +919,7 @@ function layOnce(g: Ground, crossings: readonly WaterCrossing[], unslid: readonl
+       for (const [j, p] of [[a, pa], [b, pb]] as const) {
+         const { normal } = corners[ids.indexOf(j)];
+         const out = { x: p.x + PUSH_CM * normal.x, y: p.y + PUSH_CM * normal.y };
+-        if (!g.within(out, limit) || g.barred(out)) continue;
++        if (!g.within(out, limit) || g.barred(out) || g.nearWalk(out, out)) continue;
+         placed.set(j, out);
+         moved = true;
+       }
+@@ -1004,7 +994,7 @@ function layOnce(g: Ground, crossings: readonly WaterCrossing[], unslid: readonl
+     const cut = new Set<number>();
+     stops.forEach((a, i) => {
+       const b = stops[(i + 1) % n];
+-      if (isChord(a.at, b.at) || stretchOf(stops, i) < HALVING_MIN_CM || (g.inBand(a.at, b.at) && !water.over(a.at, b.at) && !cutsCore(a.at, b.at) && !g.tooNear(a.at, b.at))) return;
++      if (isChord(a.at, b.at) || stretchOf(stops, i) < HALVING_MIN_CM || (g.inBand(a.at, b.at) && !water.over(a.at, b.at) && !cutsCore(a.at, b.at) && !g.tooNear(a.at, b.at) && !(stretchOf(stops, i) >= WALK_CUT_CM && g.nearWalk(a.at, b.at)))) return;
+       if (a.kind === 'gate' && b.kind === 'gate' && stops.some((p) => p.kind !== 'gate')) {
+         // A point between two gates would be a corner beside both: their straight side is cut beyond the first gate of the
+         // row and beyond the last, wherever a point there keeps its distance from the gate and from the next stop.
+@@ -1039,6 +1029,8 @@ function layOnce(g: Ground, crossings: readonly WaterCrossing[], unslid: readonl
+       if (go > CORNER_CLEAR_CM && go < gap - CORNER_CLEAR_CM) corners.push({ p, s: loop.along[j], go });
+     });
+     corners.sort((p, q) => p.go - q.go);
++    const walk = corners.filter(({ p }) => g.walked.has(keyOf(p)));
++    if (walk.length > 0) return walk.map(({ p, s }) => ({ at: p, s, kind: 'set' }));
+     if (gap <= CORNER_STRETCH_CM && corners.length > 0) return corners.map(({ p, s }) => ({ at: p, s, kind: 'set' }));
+     const go = cutAt(a, b, gap);
+     const near = corners.find((q) => Math.abs(q.go - go) <= CORNER_CLEAR_CM);
+@@ -1088,10 +1080,144 @@ function layOnce(g: Ground, crossings: readonly WaterCrossing[], unslid: readonl
+     }
+     return again ? out : stops;
+   };
++  /**
++   * The gates beside a gate left at its old place put once more: that gate is a bend of the line, and one beside it stands on the
++   * straight side from it to the next stop. A gate that finds no place on those sides is left at its old place too, and is a bend for the rest.
++   * Not where the line would then touch itself, or break a law on more sides than before.
++   */
++  const besideLeft = (stops: Stop[]): Stop[] => {
++    if (plain) return stops;
++    const was = { gates: [...gates], unplaced: new Map(unplaced) };
++    const put = putBesideLeft(stops);
++    if (put === stops) return stops;
++    if ((!selfTouches(put.map((p) => p.at)) || selfTouches(stops.map((p) => p.at))) && cutSides(put).size <= cutSides(stops).size) {
++      eased = true;
++      return put;
++    }
++    gates.splice(0, gates.length, ...was.gates);
++    unplaced.clear();
++    was.unplaced.forEach((v, q) => unplaced.set(q, v));
++    return stops;
++  };
++  const putBesideLeft = (stops: Stop[]): Stop[] => {
++    const left = (p: Stop): boolean => p.kind === 'gate' && unplaced.has(p.street as number);
++    let now = stops;
++    let any = false;
++    for (let k = 0; k < streets.length; k += 1) {
++      const start = now.findIndex((p) => p.kind !== 'gate');
++      if (start < 0) return now;
++      const ring = [...now.slice(start), ...now.slice(0, start), now[start]];
++      const out: Stop[] = [];
++      let more = false;
++      let from = 0;
++      for (let to = 1; to < ring.length; to += 1) {
++        if (ring[to].kind === 'gate') continue;
++        const run = ring.slice(from, to);
++        from = to;
++        const bends = [...run.filter((p) => p.kind !== 'gate' || left(p)), ring[to]];
++        const others = run.filter((p) => p.kind === 'gate' && !left(p));
++        if (others.length === 0 || bends.length === 2) {
++          out.push(...run);
++          continue;
++        }
++        any = true;
++        const put = others.map((p) => {
++          const street = p.street as number;
++          const cut = putGate(street, bends.map((q) => q.at), false);
++          if (cut === null) more = true;
++          const side = cut === null ? Math.max(0, bends.slice(1, -1).filter((q) => roundOf(q.s - run[0].s, length) <= roundOf(p.s - run[0].s, length)).length) : cut.side;
++          const a = bends[side];
++          const s = cut === null ? p.s : a.s + cut.share * roundOf(bends[side + 1].s - a.s, length);
++          return { side, off: dist(gates[street], a.at), stop: { ...p, at: gates[street], s } };
++        });
++        bends.slice(0, -1).forEach((a, side) => out.push(a, ...put.filter((q) => q.side === side).sort((p, q) => p.off - q.off).map((q) => q.stop)));
++      }
++      if (!any) return stops;
++      now = out;
++      if (!more) return now;
++    }
++    return now;
++  };
++  line = besideLeft(line);
++  /** How many places of the stops' sides lie on a standing way and at no gate. */
++  const offGate = (stops: readonly Stop[]): number =>
++    stops.reduce((sum, a, i) => {
++      const b = stops[(i + 1) % stops.length];
++      return sum + g.segments.filter(([u, v]) => {
++        const x = crossParams(u, v, a.at, b.at);
++        return x !== null && !gates.some((p) => dist(p, between(u, v, x.t)) < 100);
++      }).length;
++    }, 0);
++  /**
++   * A corner sharper than `SHARP_DEG` at a point that is neither a gate nor a crossing's end is drawn toward the straight line between the
++   * nearest stops beside it that are no gates, by the least quarter of the way that leaves no corner there over `SOFT_DEG`, or the quarter that leaves the least
++   * one; the gates beside it are put again. Not where a side then breaks a law it kept, or a gate loses its place.
++   */
++  const softened = (stops: Stop[]): Stop[] => {
++    let now = stops;
++    const banks = new Set(crossings.flatMap((x) => [keyOf(x.entry), keyOf(x.exit)]));
++    const free = (p: Stop): boolean => p.kind !== 'gate' && !banks.has(keyOf(p.at));
++    const turnAtStop = (l: readonly Stop[], i: number): number => {
++      const p = l[i].at;
++      return Math.abs(turnDeg(l[(i + l.length - 1) % l.length].at, p, p, l[(i + 1) % l.length].at));
++    };
++    /** How far a stop stands from the crossed edge. */
++    const off = (p: Stop): number => dist(p.at, loop.at(loop.of(p.at)));
++    const sharpSum = (l: readonly Stop[]): number => l.reduce((sum, p, i) => sum + (p.kind === 'gate' || free(p) ? Math.max(0, turnAtStop(l, i) - SHARP_DEG) : 0), 0);
++    for (let k = 0; k < SOFT_ROUNDS; k += 1) {
++      const n = now.length;
++      const sharp = now.map((p, i) => ({ i, t: free(p) ? turnAtStop(now, i) : 0 })).filter(({ t }) => t > SHARP_DEG).sort((p, q) => q.t - p.t || p.i - q.i);
++      let taken: Stop[] | null = null;
++      for (const { i, t } of sharp) {
++        let a = (i + n - 1) % n;
++        while (now[a].kind === 'gate' && a !== i) a = (a + n - 1) % n;
++        let b = (i + 1) % n;
++        while (now[b].kind === 'gate' && b !== i) b = (b + 1) % n;
++        // Beside a crossing the wall's next points hold the crossing from turning outward.
++        if (a === i || b === i || a === b || banks.has(keyOf(now[a].at)) || banks.has(keyOf(now[b].at))) continue;
++        // Along a walked bank every such corner is the course's own; elsewhere one that stands on the edge while a neighbour stands well off it.
++        const walks = [now[a], now[i], now[b]].some((q) => g.walked.has(keyOf(q.at)));
++        if (!walks && (off(now[i]) > ON_EDGE_CM || Math.max(off(now[a]), off(now[b])) < OFF_EDGE_CM)) continue;
++        const p = now[i];
++        const foot = footOn(p.at, now[a].at, now[b].at).at;
++        const was = { broken: cutSides(now).size, off: offGate(now), sharp: sharpSum(now), gates: [...gates], unplaced: new Map(unplaced) };
++        let best: { stops: Stop[]; turn: number; gates: LatticePoint[]; unplaced: Map<number, 'missed' | 'far'> } | null = null;
++        for (const share of SOFT_SHARES) {
++          const moved: Stop = { at: lat(between(p.at, foot, share)), s: p.s, kind: 'set' };
++          const cand = besideLeft(putAgain(now.map((q, j) => (j === i ? moved : q))));
++          const j = cand.indexOf(moved);
++          const about = j < 0 ? [] : [-3, -2, -1, 0, 1, 2, 3].map((d) => (j + d + cand.length) % cand.length);
++          const turn = Math.max(...about.filter((q) => cand[q].kind === 'gate' || free(cand[q])).map((q) => turnAtStop(cand, q)));
++          if (j >= 0 && turn < (best?.turn ?? t) && !g.barred(moved.at) && unplaced.size <= was.unplaced.size && cutSides(cand).size <= was.broken && offGate(cand) <= was.off && sharpSum(cand) < was.sharp) {
++            best = { stops: cand, turn, gates: [...gates], unplaced: new Map(unplaced) };
++          }
++          const back = best !== null && best.turn <= SOFT_DEG ? best : null;
++          gates.splice(0, gates.length, ...was.gates);
++          unplaced.clear();
++          was.unplaced.forEach((v, q) => unplaced.set(q, v));
++          if (back !== null) break;
++        }
++        if (best === null) continue;
++        gates.splice(0, gates.length, ...best.gates);
++        unplaced.clear();
++        best.unplaced.forEach((v, q) => unplaced.set(q, v));
++        taken = best.stops;
++        break;
++      }
++      if (taken === null) break;
++      now = taken;
++    }
++    return now;
++  };
+   for (let round = 0; round < HALVING_ROUNDS; round += 1) {
+     const cut = cutSides(line);
+     if (cut.size === 0) break;
+-    line = putAgain(line.flatMap((a, i) => (cut.has(i) ? [a, ...pointsOf(a, line[i + 1 === line.length ? 0 : i + 1], stretchOf(line, i))] : [a])));
++    line = besideLeft(putAgain(line.flatMap((a, i) => (cut.has(i) ? [a, ...pointsOf(a, line[i + 1 === line.length ? 0 : i + 1], stretchOf(line, i))] : [a]))));
++  }
++  if (!plain) {
++    const soft = softened(line);
++    if (soft !== line) eased = true;
++    line = soft;
+   }
+   // The gates left at their old places, in the ring's order.
+   const missed: number[] = [];
+@@ -1121,7 +1247,7 @@ function layOnce(g: Ground, crossings: readonly WaterCrossing[], unslid: readonl
+   const over = out.findIndex((a, i) => !isChord(a, after(i)) && water.over(a, after(i)));
+   if (over >= 0) {
+     const gaps = crossings.map((c) => segD2(out[over], after(over), c.entry, c.exit));
+-    return { ok: false, why: 'over water', ...(gaps.length === 0 ? {} : { nearest: gaps.indexOf(Math.min(...gaps)) }), steps };
++    return { ok: false, why: 'over water', eased, ...(gaps.length === 0 ? {} : { nearest: gaps.indexOf(Math.min(...gaps)) }), steps };
+   }
+   // A core left outside breaks the law as one cut through does.
+   if (out.some((a, i) => cutsCore(a, after(i))) || core.some((c) => c.length > 0 && !inside(out, c[0]))) return no('over the core', steps);
+@@ -1200,17 +1326,21 @@ function inSideOrder(line: readonly Stop[], length: number): Stop[] {
+  * came to stand; the second is kept unless its list of reasons is the longer, or it failed. A laying with a side over water
+  * is laid again without the slide of the crossing nearest that side, and so on for the next found so; then with none.
+  */
+-export function layCourse(input: CourseInput): Course | { readonly why: CourseWhy } {
+-  const g = groundOf(input);
+-  if (g === null) return { why: 'few points' };
+-  const slides = input.crossingSlideCm > 0 ? g.found.map((c) => slideCrossing(g, c)) : g.found;
++function layOn(g: Ground): Course | { readonly why: CourseWhy } {
++  const { input } = g;
++  const slides = input.crossingSlideCm > 0 ? g.found.map((c) => (c.squared === true ? c : slideCrossing(g, c))) : g.found;
+   const unheld = g.found.flatMap((_, i) => (slides[i] === null ? [i] : []));
+   const layings: CourseLaying[] = [];
+   let best: Uncounted | null = null;
+   let at: readonly XY[] = input.streets.map((s) => s.at);
+   for (const pass of [0, 1]) {
+     const lay = (unslid: readonly number[]): Laid => {
+-      const laid = layOnce(g, g.found.map((c, i) => (unslid.includes(i) ? c : (slides[i] ?? c))), unheld, at);
++      const crossings = g.found.map((c, i) => (unslid.includes(i) ? c : (slides[i] ?? c)));
++      let laid = layOnce(g, crossings, unheld, at, false);
++      if (!laid.ok && laid.eased === true) {
++        const plain = layOnce(g, crossings, unheld, at, true);
++        if (plain.ok) laid = plain;
++      }
+       layings.push({ pass, unslid, newtonSteps: laid.steps });
+       return laid;
+     };
+@@ -1234,6 +1364,64 @@ export function layCourse(input: CourseInput): Course | { readonly why: CourseWh
+   return best === null ? { why: 'few points' } : { ...best, counts: { layings } };
+ }
+ 
++/**
++ * The course of a wall (`layOn`), and a crossing that comes out longer than `SLANT_RATIO` times the river's width there taken the
++ * short way: the wall is laid once more about the edge with that crossing squared (`squareCrossing`), one crossing after the other. Where no short way holds, or no
++ * course lies on it, the crossing stays as it was and is told (`slant`). An edge no course lies on is laid once more with
++ * every such crossing of its own squared.
++ */
++export function layCourse(input: CourseInput): Course | { readonly why: CourseWhy } {
++  const g = groundOf(input);
++  if (g === null) return { why: 'few points' };
++  type Laying = Course | { readonly why: CourseWhy };
++  const lay = (square: Squares): Laying | null => {
++    const h = groundOf(input, square);
++    return h === null ? null : layOn(h);
++  };
++  let best: Laying = layOn(g);
++  let square: Squares = [];
++  /** The gates that lost their place, and by how much the gates and crossings turn outward over 10 degrees (centidegrees). */
++  const faults = (c: Course): readonly [number, number] => [c.held.filter((h) => h.at === 'gate' && (h.why === 'missed' || h.why === 'far')).length, c.held.reduce((sum, h) => sum + Math.max(0, (h.turnCdeg ?? 0) - 100 * OUTWARD_DEG), 0)];
++  /** Crossing `index` squared beside those that are: about its middle, and where that leaves the wall with more faults than it had, about the place that leaves the fewest. */
++  const squared = (index: number): { square: Squares; course: Course } | null => {
++    const had = 'why' in best ? null : faults(best);
++    let found: { square: Squares; course: Course; faults: readonly [number, number] } | null = null;
++    for (const about of TURN_ABOUT) {
++      const next = [...square, { index, about }];
++      const course = lay(next);
++      if (course === null || 'why' in course) continue;
++      const f = faults(course);
++      if (found === null || f[0] < found.faults[0] || (f[0] === found.faults[0] && f[1] < found.faults[1])) found = { square: next, course, faults: f };
++      if (had !== null && f[0] <= had[0] && f[1] <= had[1]) break;
++    }
++    return found;
++  };
++  if ('why' in best) {
++    // No course on the edge: laid with every long crossing of its own squared about its middle.
++    square = g.found.flatMap((c, index) => (isSlant(input.waters, c) ? [{ index, about: TURN_ABOUT[0] }] : []));
++    const next = square.length === 0 ? null : lay(square);
++    if (next === null || 'why' in next) return best;
++    best = next;
++  }
++  const kept: number[] = [];
++  for (let k = 0; k < g.found.length; k += 1) {
++    const now = best;
++    const i = now.crossings.findIndex((c, j) => !square.some((q) => q.index === j) && !kept.includes(j) && isSlant(input.waters, c));
++    if (i < 0) break;
++    const next = squared(i);
++    if (next === null) {
++      kept.push(i);
++      continue;
++    }
++    square = next.square;
++    best = next.course;
++  }
++  if (kept.length === 0) return best;
++  const held = [...best.held];
++  for (const index of kept) held.push({ at: 'water', index, why: 'slant' });
++  return { ...best, held };
++}
++
+ /** The part of a terrain `heightAt` reads. */
+ export interface HeightGrid {
+   readonly cellCm: number;
+diff --git a/plat/packages/layout/src/enceinte/plane.ts b/plat/packages/layout/src/enceinte/plane.ts
+index 37b89d56..2f79ea3f 100644
+--- a/plat/packages/layout/src/enceinte/plane.ts
++++ b/plat/packages/layout/src/enceinte/plane.ts
+@@ -412,3 +412,58 @@ export function clipOutside(line: readonly XY[], closed: boolean, regions: reado
+   }
+   return pieces;
+ }
++
++/** The point of the segment ab at the share t of its way. */
++export const pointOn = (a: XY, b: XY, t: number): XY => ({ x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) });
++
++/** A closed line read by arc length. */
++export interface Loop {
++  readonly length: number;
++  /** The arc length of each point. */
++  readonly along: Float64Array;
++  /** The point at arc length s, read round the line. */
++  at(s: number): XY;
++  /** The arc length of the line's point nearest p. */
++  of(p: XY): number;
++}
++
++export function loopOf(pts: readonly XY[]): Loop {
++  const n = pts.length;
++  const along = new Float64Array(n + 1);
++  for (let i = 0; i < n; i += 1) along[i + 1] = along[i] + dist(pts[i], pts[i + 1 === n ? 0 : i + 1]);
++  const length = along[n];
++  return {
++    length,
++    along,
++    at: (s) => {
++      const u = roundOf(s, length);
++      let lo = 0;
++      let hi = n;
++      while (hi - lo > 1) {
++        const m = (lo + hi) >> 1;
++        if (along[m] <= u) lo = m;
++        else hi = m;
++      }
++      const l = along[lo + 1] - along[lo];
++      return pointOn(pts[lo], pts[lo + 1 === n ? 0 : lo + 1], l < 1 ? 0 : quot(u - along[lo], l, 'length', 'course arc'));
++    },
++    of: (p) => {
++      let best = Infinity;
++      let s = 0;
++      for (let i = 0; i < n; i += 1) {
++        const f = footOn(p, pts[i], pts[i + 1 === n ? 0 : i + 1]);
++        if (f.d2 < best) {
++          best = f.d2;
++          s = along[i] + f.t * (along[i + 1] - along[i]);
++        }
++      }
++      return s;
++    },
++  };
++}
++
++/** s brought into [0, length). */
++export function roundOf(s: number, length: number): number {
++  const u = s % length;
++  return u < 0 ? u + length : u;
++}
+diff --git a/plat/packages/layout/src/enceinte/water.ts b/plat/packages/layout/src/enceinte/water.ts
+index 4295b2d7..1a00e586 100644
+--- a/plat/packages/layout/src/enceinte/water.ts
++++ b/plat/packages/layout/src/enceinte/water.ts
+@@ -42,10 +42,11 @@
+ // * A walk back over shore the ring already follows. A route that starts beside a graze can walk back along the points
+ //   the graze laid, and the wall goes out and comes back on one line. The walk is cut back to the farthest of its points
+ //   the ring already holds on that side of the crossing (§3.6 step 4's rule for a route that re-enters its own path).
+-import { LATTICE, orient2d, type Kernel, type LatticePoint, type PlatKey, type Polygon } from '@plat/kernel';
++import { dmath, LATTICE, orient2d, type Kernel, type LatticePoint, type PlatKey, type Polygon } from '@plat/kernel';
+ import { generatedLifecycle, type Id, type Lifecycle, type WaterSet } from '@plat/model';
+ import { GROUND_KEY } from '@plat/site';
+-import { bandLimit, ccw, crossParams, d2, dist, distToRing, inside, lat, openRing, sideHolds, TOUCH_CM } from './plane.js';
++import { area2, bandLimit, ccw, crossParams, d2, dist, distToRing, inside, lat, loopOf, openRing, pointOn, roundOf, sideDeparture, sideHolds, thereAndBack, TOUCH_CM } from './plane.js';
++import { quot } from '../siting/geom.js';
+ import type { WaterGate, XY } from './types.js';
+ import { WET_TOL_CM, wetSides, type WetSides } from './wet.js';
+ 
+@@ -79,6 +80,8 @@ export interface WaterCrossing {
+    * banks are shore points the trace walked to, `course` their chord.
+    */
+   readonly routed?: boolean;
++  /** True when the crossing was longer than `SLANT_RATIO` times the river's width there and was taken the short way (`squareCrossing`). */
++  readonly squared?: boolean;
+ }
+ 
+ /** The band a crossing may be routed within (C-0324): the boundary as given and the search band (cm). */
+@@ -657,6 +660,318 @@ function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, wat
+   return { ring: placed, crossings: settled, keep: keptOf(keep, crossings, settled), shores, again: [] };
+ }
+ 
++/** A crossing is at most this many times as long as the river is wide there (our own choice, no source gives it). */
++export const SLANT_RATIO = 1.5;
++/** The river's width at a crossing is read through these shares of its chord, in so many directions round a half circle. */
++const WIDTH_SHARES = [0.25, 0.5, 0.75] as const;
++const WIDTH_DIRECTIONS = 60;
++const DIRECTIONS: readonly XY[] = Array.from({ length: WIDTH_DIRECTIONS }, (_, i) => {
++  const a = quot(i * 3.141592653589793, WIDTH_DIRECTIONS, 'count', 'width direction');
++  return { x: dmath.cos(a), y: dmath.sin(a) };
++});
++/** The walked stretch keeps so far off its bank: as the wall's strips are wide, outside and inside (cm; walls.json `era.default`). */
++export const WALK_OUTER_CM = 1500;
++export const WALK_INNER_CM = 800;
++/** The turning: its step and its halvings. */
++const TURN_STEP_DEG = 1;
++const TURN_HALVINGS = 20;
++/** The points a long chord may be turned about, as shares of it from its entry, in the order they are tried. */
++export const TURN_ABOUT = [0.5, 0.25, 0.75] as const;
++/** How far back the wall may leave the edge, and the steps it is looked for by (cm). */
++const LEAVE_REACH_CM = 15_000;
++const LEAVE_STEP_CM = 100;
++/** The points of the walked stretch stand so far apart at most (cm); where there is no room they stand at these shares of the distance. */
++const WALK_STEP_CM = 200;
++/** An end this near a corner of the shore takes the corner (cm), as a slid one does. */
++const SHORE_CORNER_CM = 50;
++/** The edge stands for so much of the wall's way before a walked bank, and after it (cm). */
++const LEAD_CM = 10_000;
++const ROOM_SHARES = [1, 0.75, 0.5, 0.25, 0.05] as const;
++/** The wall leaves the edge no nearer than this to a gate or another crossing (cm). */
++const STOP_CLEAR_CM = 500;
++
++/**
++ * How wide the river is where the chord ab crosses it (cm): the shortest chord from bank to bank through the chord's quarter, middle or
++ * three-quarter point. An island is no bank: a crossing runs from outer bank to outer bank, and beside an island's tip a square one would
++ * pass for a slant. Infinity where no such point lies in the water, or no chord through one ends within ab's length of ab.
++ */
++export function riverWidth(w: Pick<WaterRing, 'ring'>, a: XY, b: XY): number {
++  const l = dist(a, b);
++  const x0 = Math.min(a.x, b.x) - l;
++  const x1 = Math.max(a.x, b.x) + l;
++  const y0 = Math.min(a.y, b.y) - l;
++  const y1 = Math.max(a.y, b.y) + l;
++  // A shorter chord than ab through a point of ab lies within l of it.
++  const sides: [XY, XY][] = [];
++  w.ring.forEach((c, i) => {
++    const d = w.ring[i + 1 === w.ring.length ? 0 : i + 1];
++    if (Math.max(c.x, d.x) < x0 || Math.min(c.x, d.x) > x1 || Math.max(c.y, d.y) < y0 || Math.min(c.y, d.y) > y1) return;
++    sides.push([c, d]);
++  });
++  let best = Infinity;
++  for (const t of WIDTH_SHARES) {
++    const p = pointOn(a, b, t);
++    if (!inside(w.ring, p)) continue;
++    for (const u of DIRECTIONS) {
++      let ahead = Infinity;
++      let behind = Infinity;
++      for (const [c, d] of sides) {
++        const oc = u.x * (c.y - p.y) - u.y * (c.x - p.x);
++        const od = u.x * (d.y - p.y) - u.y * (d.x - p.x);
++        if (oc > 0 === od > 0) continue;
++        // A side that runs along the direction within a centimetre is cut at its first point.
++        const s = Math.abs(oc - od) < 1 ? 0 : quot(oc, oc - od, 'area', 'width cut');
++        const at = u.x * (c.x + s * (d.x - c.x) - p.x) + u.y * (c.y + s * (d.y - c.y) - p.y);
++        if (at >= 0) ahead = Math.min(ahead, at);
++        else behind = Math.min(behind, -at);
++      }
++      if (ahead + behind < best) best = ahead + behind;
++    }
++  }
++  return best;
++}
++
++/** The water face a crossing lies on: of its body's, the one whose bank its entry stands on (settled within 26 cm, and rounded). */
++export function faceOf(waters: readonly WaterRing[], c: Pick<WaterCrossing, 'body' | 'entry'>): WaterRing {
++  const own = waters.filter((o) => o.body === c.body);
++  return own.find((o) => distToRing(c.entry, o.ring) < 30) ?? own[0];
++}
++
++/** Is the crossing longer than `SLANT_RATIO` times the river's width there? */
++export function isSlant(waters: readonly WaterRing[], c: WaterCrossing): boolean {
++  return c.chord && dist(c.entry, c.exit) > SLANT_RATIO * riverWidth(faceOf(waters, c), c.entry, c.exit);
++}
++
++/** What a crossing is squared by, besides the line and the water. */
++export interface SquareInput {
++  /** The edge as given and its band (cm). */
++  readonly edge: readonly XY[];
++  readonly bandCm: number;
++  readonly near: VerticesIn;
++  /** The gates and the other crossings' banks: the wall does not leave the edge beyond the first of them on either side. */
++  readonly stops: readonly XY[];
++  /** One condition more on every new side of the wall (the core, the frame, the standing ways). */
++  readonly free?: (a: XY, b: XY) => boolean;
++}
++
++/** One end's walk along its bank. */
++export interface BankWalked {
++  /** The stretch of bank walked, and what stands for the edge in the band there: the edge up to the bank, and that stretch. */
++  readonly bank: readonly LatticePoint[];
++  readonly line: LatticePoint[];
++  /** How far off the bank the wall keeps where there is room (cm), and the corners it walks by, the crossing's end not among them. */
++  readonly offCm: number;
++  readonly corners: readonly LatticePoint[];
++}
++
++/**
++ * A crossing longer than `SLANT_RATIO` times the river's width taken the short way: both ends walk along their banks to the chord through
++ * its point `about` (a share of it) that is short enough, the least turn first. Where a bank is walked the wall stands off
++ * it by its strips' width, or as far as there is room, on dry land, and comes to the bank at the crossing. Returns the line with the
++ * crossing so made and the walked stretches of bank, which stand for the edge in the band; null where no pair holds.
++ */
++export function squareCrossing(line: readonly LatticePoint[], c: WaterCrossing, waters: readonly WaterRing[], s: SquareInput, about: number): { ring: LatticePoint[]; crossing: WaterCrossing; walks: BankWalked[] } | null {
++  const w = faceOf(waters, c);
++  const bank = loopOf(w.ring);
++  const at = loopOf(line);
++  const i0 = line.findIndex((p, i) => keyOf(p) === keyOf(c.entry) && keyOf(line[i + 1 === line.length ? 0 : i + 1]) === keyOf(c.exit));
++  if (i0 < 0) return null;
++  const limit = bandLimit(s.bandCm);
++  const reach = dist(c.entry, c.exit);
++  const s0 = bank.of(c.entry);
++  const s1 = bank.of(c.exit);
++  const water = wetSides(waters.map((o) => o.ring), waters.length);
++  const shore = new Set<string>();
++  for (const o of waters) for (const ring of [o.ring, ...(o.holes ?? [])]) for (const q of ring) shore.add(keyOf(q));
++  // Along the bank with the ring the water lies to the left of a counter-clockwise ring.
++  const leftWater = area2(w.ring) > 0;
++
++  // Where the wall leaves the edge before the crossing and takes it again after it, for a distance off the bank.
++  const leave = (from: number, way: 1 | -1, off: number): number => {
++    let go = 0;
++    for (; go < Math.min(LEAVE_REACH_CM, at.length * 0.25); go += LEAVE_STEP_CM) {
++      const p = at.at(from + way * go);
++      if (distToRing(p, w.ring) >= off && !inside(w.ring, p)) break;
++      const q = at.at(from + way * (go + LEAVE_STEP_CM));
++      if (s.stops.some((z) => dist(z, q) < STOP_CLEAR_CM)) break;
++      if (distToRing(q, w.ring) >= off && !inside(w.ring, q)) {
++        // The place itself, not the step after it: the wall stands still when the edge moves by a centimetre.
++        let lo = go;
++        let hi = go + LEAVE_STEP_CM;
++        for (let h = 0; h < 12; h += 1) {
++          const mid = (lo + hi) * 0.5;
++          const m = at.at(from + way * mid);
++          if (distToRing(m, w.ring) >= off && !inside(w.ring, m)) hi = mid;
++          else lo = mid;
++        }
++        return hi;
++      }
++    }
++    return go;
++  };
++  const corners = [w.ring, ...(w.holes ?? [])].flat();
++  const cornered = (p: LatticePoint): LatticePoint => {
++    let best = p;
++    let far = SHORE_CORNER_CM;
++    for (const q of corners) {
++      const d = dist(p, q);
++      if (d < far) {
++        far = d;
++        best = lat(q);
++      }
++    }
++    return best;
++  };
++  const xs = w.ring.map((p, i): readonly [XY, XY] => [p, w.ring[i + 1 === w.ring.length ? 0 : i + 1]]);
++  const angle0 = dmath.atan2(c.exit.y - c.entry.y, c.exit.x - c.entry.x);
++  /** The chord of the water through m, turned by so many degrees from the crossing as found: its first shores behind and ahead. */
++  const chordAt = (m: XY, deg: number): { a: XY; b: XY } | null => {
++    const t = angle0 + quot(deg * 3.141592653589793, 180, 'count', 'turned chord');
++    const far = 2 * reach;
++    const end = (way: 1 | -1): XY | null => {
++      const z = { x: m.x + way * far * dmath.cos(t), y: m.y + way * far * dmath.sin(t) };
++      let best = Infinity;
++      for (const [p, q] of xs) {
++        if (Math.max(p.x, q.x) < Math.min(m.x, z.x) || Math.min(p.x, q.x) > Math.max(m.x, z.x) || Math.max(p.y, q.y) < Math.min(m.y, z.y) || Math.min(p.y, q.y) > Math.max(m.y, z.y)) continue;
++        const x = crossParams(m, z, p, q);
++        if (x !== null && x.t < best) best = x.t;
++      }
++      return best === Infinity ? null : pointOn(m, z, best);
++    };
++    const a = end(-1);
++    const b = end(1);
++    return a === null || b === null ? null : { a, b };
++  };
++  /** `chordAt`'s chord where it is short enough, and stays so when both its ends take a corner of the shore. */
++  const short = (m: XY, deg: number): { a: XY; b: XY } | null => {
++    const x = chordAt(m, deg);
++    return x !== null && dist(x.a, x.b) <= SLANT_RATIO * riverWidth(w, x.a, x.b) - 2 * SHORE_CORNER_CM ? x : null;
++  };
++  /** The chords through m that are short enough after the least turn to the one side and to the other, the lesser turn first. */
++  const turned = (m: XY): { a: XY; b: XY }[] => {
++    const out: { deg: number; x: { a: XY; b: XY } }[] = [];
++    for (const way of [1, -1]) {
++      let hi = TURN_STEP_DEG;
++      let x = short(m, way * hi);
++      for (; x === null && hi < 90; x = short(m, way * hi)) hi += TURN_STEP_DEG;
++      if (x === null) continue;
++      let lo = hi - TURN_STEP_DEG;
++      for (let h = 0; h < TURN_HALVINGS; h += 1) {
++        const mid = (lo + hi) * 0.5;
++        const y = short(m, way * mid);
++        if (y === null) lo = mid;
++        else {
++          hi = mid;
++          x = y;
++        }
++      }
++      out.push({ deg: hi, x });
++    }
++    return out.sort((p, q) => p.deg - q.deg).map((o) => o.x);
++  };
++  /** The walked stretch of bank from the place `from` (`way` with the ring or against it), so many cm. */
++  const stretch = (from: number, way: 1 | -1, cm: number): LatticePoint[] => {
++    const on = w.ring.flatMap((p, i) => {
++      const go = roundOf(way * (bank.along[i] - from), bank.length);
++      return go > 0 && go < cm ? [{ p, go }] : [];
++    }).sort((p, q) => p.go - q.go);
++    return openLine([lat(bank.at(from)), ...on.map(({ p }) => p), lat(bank.at(from + way * cm))]);
++  };
++  /** One end's way: from where the wall leaves the edge, off the bank, to the end `end` at the place `to` of the bank. */
++  const leg = (first: XY, way: 1 | -1, off: number, to: number, end: LatticePoint, bands: readonly (readonly XY[])[], entry: boolean): LatticePoint[] | null => {
++    const holds = (a: XY, b: XY): boolean => !water.over(a, b) && bands.some((l) => sideDeparture(a, b, l, limit) <= limit) && (s.free === undefined || (entry ? s.free(a, b) : s.free(b, a)));
++    const from = bank.of(first);
++    const cm = roundOf(way * (to - from), bank.length);
++    const out = [lat(first)];
++    if (cm < bank.length * 0.5) {
++      const land = way > 0 === leftWater ? 1 : -1;
++      const n = Math.max(0, Math.ceil(quot(cm - off, WALK_STEP_CM, 'length', 'walk points')));
++      for (let j = 1; j <= n; j += 1) {
++        const u = from + way * quot(j * (cm - off), n, 'count', 'walk point');
++        const p = bank.at(u);
++        const a = bank.at(u - way * 500);
++        const b = bank.at(u + way * 500);
++        const l = dist(a, b);
++        if (l < 1) continue;
++        const nx = land * quot(b.y - a.y, l, 'length', 'walk normal');
++        const ny = -land * quot(b.x - a.x, l, 'length', 'walk normal');
++        const last = out[out.length - 1];
++        const room = ROOM_SHARES.map((r) => ({ q: lat({ x: p.x + r * off * nx, y: p.y + r * off * ny }), r })).find(({ q, r }) => distToRing(q, w.ring) >= 0.6 * r * off && dist(q, last) > 100 && (q.x - last.x) * (b.x - a.x) + (q.y - last.y) * (b.y - a.y) > 0 && holds(last, q));
++        if (room !== undefined) out.push(room.q);
++      }
++    }
++    // The points nearest the end fall out until the wall comes to it dry.
++    while (!holds(out[out.length - 1], end)) {
++      if (out.length === 1) return null;
++      out.pop();
++    }
++    // Drawn taut: from each point straight to the farthest one that is reached no nearer the bank than the points between stand.
++    const taut = [out[0]];
++    for (let i = 0; i < out.length - 1; ) {
++      let j = out.length - 1;
++      for (; j > i + 1; j -= 1) {
++        const least = Math.min(...out.slice(i + 1, j).map((p) => distToRing(p, w.ring)), distToRing(out[i], w.ring), distToRing(out[j], w.ring));
++        const n = Math.ceil(quot(dist(out[i], out[j]), 200, 'length', 'taut samples'));
++        if (holds(out[i], out[j]) && Array.from({ length: n }, (_, k) => pointOn(out[i], out[j], quot(k, n, 'count', 'taut sample'))).every((p) => distToRing(p, w.ring) >= 0.85 * least)) break;
++      }
++      taut.push(out[j]);
++      i = j;
++    }
++    return taut;
++  };
++
++  /** How an end came along its bank: with the ring (1) or against it, and how far. */
++  const walkTo = (from: number, p: XY): { way: 1 | -1; go: number } => {
++    const d = roundOf(bank.of(p) - from, bank.length);
++    return d <= bank.length * 0.5 ? { way: 1, go: d } : { way: -1, go: bank.length - d };
++  };
++  const m = pointOn(c.entry, c.exit, about);
++  for (const x of inside(w.ring, m) ? turned(m) : []) {
++    const set = settleChord(cornered(lat(x.a)), cornered(lat(x.b)), w, shore, s.near);
++    if (!set.clear || !chordInWater(w, set.entry, set.exit) || dist(set.entry, set.exit) > SLANT_RATIO * riverWidth(w, set.entry, set.exit)) continue;
++    const a = walkTo(s0, set.entry);
++    const b = walkTo(s1, set.exit);
++    if (a.go > 2 * reach || b.go > 2 * reach) continue;
++    if (sideDeparture(set.entry, set.exit, s.edge, limit) > limit || (s.free !== undefined && !s.free(set.entry, set.exit))) continue;
++    const shores = [stretch(s0, a.way, a.go), stretch(s1, b.way, b.go)];
++    const lead = (from: number, way: 1 | -1): LatticePoint[] => {
++      const on = line.flatMap((p, i) => {
++        const go = roundOf(way * (at.along[i] - from), at.length);
++        return go > 0 && go < LEAD_CM ? [{ p, go }] : [];
++      }).sort((p, q) => q.go - p.go);
++      return [lat(at.at(from + way * LEAD_CM)), ...on.map(({ p }) => p)];
++    };
++    const walks = [openLine([...lead(at.along[i0], -1), ...shores[0]]), openLine([...lead(at.along[i0] + reach, 1), ...shores[1]])];
++    const bands = [s.edge, ...walks.filter((_, i) => shores[i].length > 1).map(thereAndBack)];
++    // The wall goes with the entry's walk and against the exit's; the inside is on its left.
++    const offOf = (way: 1 | -1): number => (way > 0 === leftWater ? WALK_INNER_CM : WALK_OUTER_CM);
++    const offA = offOf(a.way);
++    const offB = offOf(b.way > 0 ? -1 : 1);
++    const goA = leave(at.along[i0], -1, offA);
++    const goB = leave(at.along[i0] + reach, 1, offB);
++    const into = leg(at.at(at.along[i0] - goA), a.way, offA, s0 + a.way * a.go, set.entry, bands, true);
++    if (into === null) continue;
++    const from = leg(at.at(at.along[i0] + reach + goB), b.way, offB, s1 + b.way * b.go, set.exit, bands, false);
++    if (from === null) continue;
++    const rest = line
++      .map((p, i) => ({ p, go: roundOf(at.along[i] - (at.along[i0] + reach + goB), at.length) }))
++      .filter(({ go }) => go > TOUCH_CM && go < at.length - reach - goA - goB - TOUCH_CM)
++      .sort((p, q) => p.go - q.go)
++      .map(({ p }) => p);
++    // Opened where the line opened, where that point stands.
++    const start = rest.indexOf(line[0]);
++    const ring = openRing([...rest.slice(Math.max(0, start)), ...into, set.entry, set.exit, ...from.reverse(), ...rest.slice(0, Math.max(0, start))]);
++    const crossing: WaterCrossing = { body: c.body, entry: set.entry, exit: set.exit, chord: true, clear: true, course: [set.entry, set.exit], ...(c.routed === true ? { routed: true } : {}), squared: true };
++    return { ring, crossing, walks: [{ bank: shores[0], line: walks[0], offCm: offA, corners: into.slice(1) }, { bank: shores[1], line: walks[1], offCm: offB, corners: from.slice(0, -1) }].filter((o) => o.bank.length > 1) };
++  }
++  return null;
++}
++
++/** An open line without a point twice in a row. */
++function openLine(pts: readonly LatticePoint[]): LatticePoint[] {
++  return pts.filter((p, i) => i === 0 || keyOf(p) !== keyOf(pts[i - 1]));
++}
++
+ /** Where each bank the settling moved stands now, by the key of its place before. */
+ function movedBanks(before: readonly WaterCrossing[], after: readonly WaterCrossing[]): Map<string, LatticePoint> {
+   const moved = new Map<string, LatticePoint>();

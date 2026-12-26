@@ -1,0 +1,143 @@
+THE FIGURES OF THE TRIAL (M0-c-02 S18). Measured on 95423756; the prototype is prototype.patch. A crossing is written length/river width = ratio, metres.
+
+1. EVERY WALL THAT MOVES, of 504 laid with `layCourse` on its stored input (seed-wall): crossings; corners over 60 degrees; held; walled land in ha
+
+relief-60-17-2
+  base  52/52=1.0 84/52=1.63 ; corners none ; held none ; 221.89
+  now   52/52=1.0 77/52=1.48 ; corners none ; held none ; 222.04
+relief-60-20-2
+  base  80/22=3.65 20/20=1.0 ; corners none ; held none ; 221.88
+  now   32/22=1.45 20/20=1.0 ; corners none ; held none ; 221.81
+relief-60-23-1
+  base  190/35=5.39 37/37=1.0 ; corners none ; held none ; 49.88
+  now   52/35=1.47 37/37=1.0 ; corners none ; held none ; 50.08
+relief-60-31-1
+  base   ; corners none ; held gate 0 outward 25.2 ; 45.48
+  now    ; corners none ; held gate 0 outward 28.8 ; 45.50
+relief-60-31-2
+  base  59/24=2.45 24/24=1.0 ; corners none ; held none ; 220.97
+  now   35/24=1.46 24/24=1.0 ; corners none ; held none ; 220.99
+relief-60-32-1
+  base   ; corners [72] ; held gate 0 far 71.7 ; 86.72
+  now    ; corners none ; held gate 0 outward 17.1 ; 86.50
+relief-60-38-1
+  base  43/43=1.0 46/28=1.63 ; corners none ; held none ; 106.59
+  now   43/43=1.0 42/28=1.46 ; corners none ; held none ; 107.01
+relief-60c-13-2
+  base  25/25=1.0 78/26=2.99 ; corners none ; held none ; 223.16
+  now   25/25=1.0 38/26=1.46 ; corners none ; held none ; 223.11
+relief-60c-17-2
+  base  78/52=1.5 52/52=1.0 ; corners none ; held none ; 223.67
+  now   77/52=1.48 52/52=1.0 ; corners none ; held none ; 223.63
+relief-60c-233-2
+  base  371/36=10.29 35/35=1.01 20/20=1.01 19/19=1.0 ; corners none ; held water 0 unslid 17.4 ; 224.14
+  now   53/36=1.47 35/35=1.01 20/20=1.01 19/19=1.0 ; corners none ; held none ; 224.49
+relief-60c-32-1
+  base   ; corners [72] ; held gate 0 far 71.7 ; 86.72
+  now    ; corners none ; held gate 0 outward 17.1 ; 86.50
+relief-60c-38-2
+  base  92/44=2.07 29/28=1.0 ; corners none ; held none ; 225.42
+  now   65/44=1.48 29/28=1.0 ; corners none ; held none ; 225.28
+relief-60c-88-2
+  base  40/39=1.0 94/40=2.37 316/40=7.82 41/41=1.0 ; corners none ; held none ; 222.88
+  now   40/39=1.0 58/40=1.47 59/40=1.48 41/41=1.0 ; corners none ; held none ; 223.41
+relief-60c-9-2
+  base  22/22=1.0 68/23=3.01 ; corners none ; held gate 0 outward 11.2, water 0 outward 13.4 ; 219.38
+  now   22/22=1.0 33/23=1.46 ; corners none ; held none ; 219.24
+river-11-1
+  base  118/21=5.7 18/18=1.0 ; corners none ; held none ; 222.41
+  now   57/39=1.47 18/18=1.0 ; corners none ; held none ; 222.62
+river-190-2
+  base  43/43=1.0 207/42=4.92 ; corners none ; held none ; 221.55
+  now   43/43=1.0 62/42=1.48 ; corners none ; held none ; 221.27
+river-37-1
+  base   ; corners [87] ; held gate 3 outward 31.2 ; 78.99
+  now    ; corners none ; held gate 3 outward 10.6 ; 78.87
+river-413-2
+  base  102/54=1.89 35/34=1.0 ; corners none ; held none ; 227.94
+  now   80/54=1.48 35/34=1.0 ; corners none ; held none ; 228.28
+river-44-1
+  base   ; corners [87] ; held gate 0 outward 32.1 ; 221.93
+  now    ; corners none ; held gate 0 outward 10.4 ; 221.83
+river-62-2
+  base  41/29=1.38 30/30=1.0 116/40=2.92 40/40=1.0 28/28=1.01 36/29=1.25 ; corners [-77, -64] ; held none ; 226.59
+  now   41/29=1.38 30/30=1.0 58/40=1.47 40/40=1.0 28/28=1.01 36/29=1.25 ; corners [-76, -64] ; held none ; 226.63
+
+2. S1 TO S5 on the 48 towns with a wall over water or a wall that moves (town measurer): S5 in ms, base and prototype run one after the other, three at a time, for the 15 towns with a long crossing
+
+relief-60-17: S5 6695 -> 8068; ways 320 -> 321; off a gate 0 -> 0
+relief-60-20: S5 6291 -> 8478; ways 218 -> 218; off a gate 0 -> 0
+relief-60-23: S5 7442 -> 7472; ways 169 -> 166; off a gate 0 -> 0
+relief-60-31: S5 7588 -> 9981; ways 312 -> 321; off a gate 0 -> 0
+relief-60-38: S5 6606 -> 8023; ways 195 -> 199; off a gate 0 -> 0
+relief-60c-13: S5 6681 -> 8923; ways 186 -> 186; off a gate 0 -> 0
+relief-60c-17: S5 7439 -> 9645; ways 306 -> 303; off a gate 0 -> 0
+relief-60c-233: S5 14344 -> 35957; ways 305 -> 301; off a gate 0 -> 0
+relief-60c-38: S5 6476 -> 9230; ways 232 -> 232; off a gate 0 -> 0
+relief-60c-88: S5 7304 -> 12994; ways 245 -> 245; off a gate 0 -> 0
+relief-60c-9: S5 7254 -> 12033; ways 247 -> 247; off a gate 0 -> 0
+river-11: S5 2375 -> 2724; ways 283 -> 285; off a gate 0 -> 0
+river-190: S5 8320 -> 11256; ways 172 -> 172; off a gate 0 -> 0
+river-413: S5 6623 -> 8770; ways 223 -> 223; off a gate 0 -> 0
+river-62: S5 6579 -> 10679; ways 199 -> 197; off a gate 0 -> 0
+
+3. MADE SITES (pins of the entry), base and prototype
+
+S8 chord: 136.8 -> 44.0
+S8 room: 16.6 3.0 -> 14.0 8.0
+S8 place: 40557,-6819 39443,6819 -> 41261,-1802 38739,1802
+S8 sharpest: 53 -> 53
+S12 chord: 68.1 -> 44.0
+S12 room: 0.0 0.0 -> 12.8 8.0
+S12 place: 40831,-3302 39169,3302 -> 41132,-1886 38868,1886
+S12 sharpest: 46 -> 46
+S60 chord: 352.0 -> 89.0
+S60 room: 19.3 15.6 -> 12.2 14.5
+S60 place: 40557,-17592 39443,17592 -> 42513,-3674 37487,3674
+S60 sharpest: 60 -> 62
+MIRROR: 68.1 / 0.0 0.0 -> 44.0 / 8.0 15.0
+SQUARE ENOUGH: 1084 30.2 -> 1084 30.2
+GATE 90: 68.1 {"x":39678,"y":9000} -> 44.0 {"x":38794,"y":9000}
+GATES -62 100: a street in a crossing undefined -> a street in a crossing undefined
+ROAD: 68.1 crossed 0 -> 44.0 crossed 0
+TOLD: 68.1 [] -> 68.1 [{"at":"water","index":1,"why":"slant"}]
+CORE: 68.1 -> 44.0
+PLAIN: 39.0 144.3 shores 0 -> 39.0 144.3 shores 0
+WIDTH: NaN NaN NaN -> 30.0 30.0 30.0
+LEFT: - -> 43000,41000 70.8 | 43380,37138 -0.0 [[0,"missed",7030],[1,"outward",3096]]
+(place: centimetres; room: the least distance off the bank of the wall's corners within 90 m of either end; the base's room figures were read with the other end counted)
+
+4. STEADINESS: the greatest move of the wall (cm) when each point of the edge moves by up to 1 cm, three draws
+
+base: relief-60-23-1 3 4 2; relief-60-31-2 2 2 5; relief-60-38-1 5 4 2; river-190-2 1 3 1; river-413-2 2 3 3; relief-60c-13-2 20 48 1; relief-60c-17-2 2 2 2; relief-60c-9-2 2 2 2; river-11-1 3 2 2; relief-60-17-2 4 26 4; relief-60-20-2 1 1 1; relief-60c-38-2 2 7 2; relief-60c-88-2 45 1 9; river-62-2 6 7 3
+prototype: relief-60-23-1 2 3 4; relief-60-31-2 16 26 11; relief-60-38-1 2 7 1462; river-190-2 125 125 127; river-413-2 2 4 3; relief-60c-13-2 1 2 1; relief-60c-17-2 2 4 2; relief-60c-9-2 4 1 2; river-11-1 6 5 6; relief-60-17-2 152 1 4; relief-60-20-2 1 4 4; relief-60c-38-2 16 15 15; relief-60c-88-2 15 6 6; river-62-2 7 13 9
+
+5. 900 MADE SQUARES
+
+base: laid 872, gates 3484, left at old place 330, left gate corner over 60 280, bent beside a left one 200, bent beside a left one, untold 193, point corner over 60 154, no course: over water 28, bent, no left one beside 21, bent, no left one beside, untold 21
+prototype without LINE 2: laid 872, gates 3484, left at old place 328, left gate corner over 60 189, no course: over water 28, point corner over 60 146, bent beside a left one 7, bent beside a left one, untold 7, bent, no left one beside 1, bent, no left one beside, untold 1
+prototype: laid 872, gates 3484, left at old place 324, left gate corner over 60 189, no course: over water 27, point corner over 60 134, bent beside a left one 6, bent beside a left one, untold 6, bent, no left one beside 1, bent, no left one beside, untold 1, no course: touches itself 1
+
+6. MUTANTS OF THE PROTOTYPE: what changes on the made sites and the stored walls of the pins (first 330 characters)
+
+## ratio 3 | S8 chord: 44.0 -> 89.0 ;; S8 room: 14.0 8.0 -> 16.0 14.5 ;; S8 place: 41261,-1802 38739,1802 -> 40903,-4357 39097,4357 ;; S12 chord: 44.0 -> 68.1 ;; S12 room: 12.8 8.0 -> 13.5 5.0 ;; S12 place: 41132,-1886 38868,1886 -> 40831,-3302 39169,3302 ;; S60 chord: 89.0 -> 179.0 ;; S60 room: 12.2 14.5 -> 30.9 14.5 ;; S60 pla
+## ratio 1.05 | S8 chord: 44.0 -> 30.5 ;; S8 room: 14.0 8.0 -> 14.5 14.5 ;; S8 place: 41261,-1802 38739,1802 -> 41447,-482 38553,482 ;; S8 sharpest: 53 -> 60 ;; S12 chord: 44.0 -> 30.5 ;; S12 room: 12.8 8.0 -> 14.5 14.5 ;; S12 place: 41132,-1886 38868,1886 -> 41410,-581 38590,581 ;; S12 sharpest: 46 -> 60 ;; S60 chord: 89.0 -> 6
+## walks on the bank | S8 room: 14.0 8.0 -> 13.2 4.7 ;; S12 room: 12.8 8.0 -> 12.7 5.5 ;; S60 room: 12.2 14.5 -> 13.9 3.6 ;; S60 sharpest: 62 -> 63 ;; MIRROR: 44.0 / 8.0 15.0 -> 44.0 / 5.8 28.6 ;; GATE 90: 44.0 {"x":38794,"y":9000} -> 44.0 {"x":39582,"y":9000} ;; TOLD: 68.1 [{"at":"water","index":1,"why":"slant"}] -> 44.0 [] ;; 
+## outside and inside swapped | S8 room: 14.0 8.0 -> 8.0 7.5 ;; S8 sharpest: 53 -> 54 ;; S12 room: 12.8 8.0 -> 8.0 4.2 ;; S60 room: 12.2 14.5 -> 15.0 7.5 ;; S60 sharpest: 62 -> 61 ;; MIRROR: 44.0 / 8.0 15.0 -> 44.0 / 5.6 8.0 ;; GATE 90: 44.0 {"x":38794,"y":9000} -> 44.0 {"x":39187,"y":9000} ;; river-11-1: 57 18 | 93 points | ove
+## bank not told | relief-60-23-1: 52 37 | 50 points | over 60:  |  -> 190 37 | 45 points | over 60:  | water0slant ;; relief-60c-88-2: 40 58 59 41 | 106 points | over 60:  |  -> 40 58 60 41 | 105 points | over 60:  |
+## roads not asked | GATES -62 100: a street in a crossing undefined -> 44.0 [{"x":41619,"y":-6200},{"x":38913,"y":10000},{"x":-40446,"y":0}] ;; TOLD: 68.1 [{"at":"water","index":1,"why":"slant"}] -> 44.0 []
+## core not asked | CORE: 44.0 -> 68.1
+## gates no stop | GATE 90: 44.0 {"x":38794,"y":9000} -> 68.1 {"x":39678,"y":9000}
+## slid afterwards | S8 chord: 44.0 -> 30.1 ;; S8 room: 14.0 8.0 -> 8.8 8.0 ;; S8 place: 41261,-1802 38739,1802 -> 41261,-1802 38333,-1087 ;; S8 sharpest: 53 -> 71 ;; S12 chord: 44.0 -> 30.1 ;; S12 room: 12.8 8.0 -> 7.4 7.4 ;; S12 place: 41132,-1886 38868,1886 -> 41739,967 38868,1886 ;; S12 sharpest: 46 -> 75 ;; S60 chord: 89.0 
+## not told | TOLD: 68.1 [{"at":"water","index":1,"why":"slant"}] -> 68.1 []
+## one crossing only | relief-60c-88-2: 40 58 59 41 | 106 points | over 60:  |  -> 40 58 316 41 | 96 points | over 60:  |
+## distance not kept | S8 room: 14.0 8.0 -> 14.0 4.6 ;; S12 room: 12.8 8.0 -> 12.8 6.2 ;; S60 room: 12.2 14.5 -> 12.2 2.7 ;; MIRROR: 44.0 / 8.0 15.0 -> 44.0 / 7.2 22.5 ;; GATE 90: 44.0 {"x":38794,"y":9000} -> 44.0 {"x":39582,"y":9000} ;; river-11-1: 57 18 | 93 points | over 60:  |  -> 57 18 | 91 points | over 60:  |  ;; relief-6
+## pushed to the bank | river-190-2: 43 62 | 94 points | over 60:  |  -> 43 62 | 96 points | over 60:  |
+## only the middle | CORE: 44.0 -> 68.1 ;; relief-60-23-1: 52 37 | 50 points | over 60:  |  -> 54 37 | 49 points | over 60:  | water0outward2867 ;; relief-60c-88-2: 40 58 59 41 | 106 points | over 60:  |  -> 40 58 60 41 | 107 points | over 60:  | water2outward2310 ;; relief-60-38-1: 43 42 | 63 points | over 60:  |  -> 43 42 | 63
+## only the lesser turn | relief-60-20-2: 32 20 | 97 points | over 60:  |  -> 32 20 | 95 points | over 60:  |  ;; relief-60c-13-2: 25 38 | 106 points | over 60:  |  -> 25 35 | 103 points | over 60: -65 |  ;; relief-60c-88-2: 40 58 59 41 | 106 points | over 60:  |  -> 40 58 60 41 | 103 points | over 60:  |
+## SOFT off | relief-60-20-2: 32 20 | 97 points | over 60:  |  -> 32 20 | 97 points | over 60: -66 |  ;; relief-60c-9-2: 22 33 | 95 points | over 60:  |  -> 22 33 | 96 points | over 60: -88 96 | gate0outward1068 water0outward1060 water1outward1322 ;; relief-60-32-1:  | 57 points | over 60:  | gate0outward1707 ->  | 57 points | o
+## SOFT 90 | relief-60-20-2: 32 20 | 97 points | over 60:  |  -> 32 20 | 97 points | over 60: -66 |  ;; relief-60-32-1:  | 57 points | over 60:  | gate0outward1707 ->  | 57 points | over 60: 72 | gate0far7167 ;; river-37-1:  | 53 points | over 60:  | gate3outward1061 ->  | 54 points | over 60: 87 | gate3outward3124 ;; river-44-1
+## SOFT all the way | relief-60-32-1:  | 57 points | over 60:  | gate0outward1707 ->  | 57 points | over 60: 72 | gate0far7167 ;; river-37-1:  | 53 points | over 60:  | gate3outward1061 ->  | 54 points | over 60: 87 | gate3outward3124 ;; river-44-1:  | 92 points | over 60:  | gate0outward1038 ->  | 93 points | over 60: 87 | gate
+## SOFT beside a crossing | GREEN
+## SOFT gates not put again | relief-60-32-1:  | 57 points | over 60:  | gate0outward1707 ->  | 57 points | over 60: 72 | gate0far7167 ;; river-37-1:  | 53 points | over 60:  | gate3outward1061 ->  | 54 points | over 60:  | gate3outward3517 ;; river-44-1:  | 92 points | over 60:  | gate0outward1038 ->  | 93 points | over 60:  | 
+## SOFT on edge not asked | river-20-1:  | 42 points | over 60: 63 |  ->  | 42 points | over 60:  |  ;; relief-60c-233-1:  | 50 points | over 60: 80 67 |  ->  | 54 points | over 60: 69 | gate3outward1089
