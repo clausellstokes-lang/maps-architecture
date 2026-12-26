@@ -1,0 +1,9 @@
+gully key 1 bearing 0 126 true 0 fresh 126 true 0
+gully key 2 bearing 0 126 true 0 fresh 126 true 0
+gully key 3 bearing 0 126 true 0 fresh 126 true 0
+valleyWithCrater key 2 bearing 0 98 true 0 fresh 98 true 0
+valleyWithGully key 3 bearing 4000 100 true 0 fresh 100 true 0
+relief-3000 key 19 bearing 27000 270 true 0 fresh 270 true 0
+relief-3000 key 31 bearing 27000 90 true 0 fresh 144 true 0
+relief-3000 key 2 bearing 27000 172 true 0 fresh 172 true 0
+relief-3000 key 4 bearing 27000 632 true 0 fresh 632 true 0
