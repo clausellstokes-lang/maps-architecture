@@ -1831,3 +1831,11 @@ C-0800 (4)). The laws of the title, dry gates on dry edges and none lost, are as
 | `gates`: F-WORK (C-0085) … | T | the drawn walls: at flat CITY 1 the way out of pick 3 steps back onto its way in and is searched twice, both searches on the one limit (C-0249) | 1 | 4; the title asks first that no way out steps back | 4: 1, 2, 3 and 5 have such a pick | a search stopped one label late: 51 for 50 |
 
 `wide.test.ts` runs 230 s, as on the base: three green titles of it (river CITY 1 to 20, the towns of LINE 7, flat CITY 1 to 20) take 224 s. None is of the batch and none was touched.
+
+### The batch's gates
+
+* **NEAR at full strength** (`near-build-1/`, seed 927501316: `test/siting`, `test/enceinte`, testkit's `test/ladders`, 66 files): 828 green, 75 red. 72 of them stand with the same words on the base's list (`reds-j3e.txt`; for the ladders, which it leaves out, `logs/ladders-base.json` of a copy of the base). The other three, each run
+  again on a copy of the base: `clear.test.ts` 'every slice of the item's small sites …' is red there under the same seed with the same case, `[1999006, 6]` (135 316 469 for 129 903 811 cm²); `bank.test.ts` 'so too at a deck that runs along no axis …' and `laid.test.ts` 'trace and strips are one batch …' end after 4.9 to
+  5.7 s in both trees, on either side of their limit of 5 s, and are green with a longer one.
+* **The batch's fifteen files at ten draws** (seed 779804154): 235 green, 2 red, the two readings of sources in `selection.test.ts` named above, which `reds-j3e.txt` has too.
+* `lint` 0, `build` 0, the content scan 0 unreviewed.

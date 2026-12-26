@@ -218,5 +218,5 @@ and none of them has a route that enters the stage again: the file holds F-RIVER
 |---|---|---|---|---|---|
 | (none red) | – | – | – | – | – |
 
-**The folder's reds on the base, for the session** (no title of this batch; 14, `logs/ladders-base.json`): `coverage` 1 (S8 F-CUT antenna), `plain` 1, `rungs-growth` 7 (each with 'S3 F-WALL drop' beside its rung: the small flat town's first wall is smaller since the towns draw their walls, Q293, and a gate is dropped as a
+**The folder's reds on the base, for the session** (no title of this batch; 15, `logs/ladders-base.json`): `coverage` 1 (S8 F-CUT antenna), `plain` 1, `rungs-growth` 8 (each with 'S3 F-WALL drop' beside its rung: the small flat town's first wall is smaller since the towns draw their walls, Q293, and a gate is dropped as a
 twin, C-0603), `rungs-route` 4 (the small river town of seed 2 leaves another road: another_site and the water's `unserved` are gone), `rungs-s8` 1.
