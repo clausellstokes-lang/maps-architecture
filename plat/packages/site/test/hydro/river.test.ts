@@ -987,7 +987,7 @@ describe('tributaries, by the same rule from secondary inlets', () => {
     expect(mainCells.has(ej * g.cols + ei)).toBe(true);
   });
 
-  it('a tributary down a steep gully into the river: its meandered courses fail three re-traces, and its descent line, re-traced from its inlet, stops beside the river and joins it — flowTo, outfall join, the confluence on the river’s course (hardening round S3, note N-s2c-4)', () => {
+  it('a tributary down a steep gully into the river: its meandered courses fail three re-traces, and its descent line, re-traced from its inlet, stops beside the river and joins it — flowTo, outfall join, the confluence on the river’s course (hardening round S3, note N-s2c-4); its knots are the line’s, no longer every cell’s centre (hardening round S7, Q400 (c))', () => {
     // valleyWithGully: the tributary's line runs down the gully's axis from the east edge into the river's corridor;
     // every meandered course climbs a wall past the cap. The line re-trace descends the tributary's own surface, whose
     // outlets include the river it joins: it ends beside the river (a confluence), never on through it to the frame.
@@ -1008,13 +1008,18 @@ describe('tributaries, by the same rule from secondary inlets', () => {
       // Four re-traces on attempt 0, the last from the inlet (knot 0): the line's.
       const uses = r.report.ladderUses.filter((u) => u.entity === trib.id && u.name === 'retrace');
       expect([seed, coarse, uses.length, uses[3]?.value, uses.every((u) => u.key === 'S1/water.river@town')]).toEqual([seed, coarse, 4, 0, true]);
-      // The line's knots: the cells' centres of the hydrology grid (no offset), from the inlet to the confluence.
+      // The line's knots, from the inlet to the confluence, westward, and in the gully (300 m and
+      // more east of the river's axis) within half the control spacing of its own axis, at the cells' centres of the hydrology grid or off them. Before round S7 every cell's centre was one.
       const g = r.terrain.hydro;
       const controls = trib.controls ?? [];
-      for (const k of controls.slice(1)) {
-        expect((k.at.x - g.originX - g.cellCm / 2) % g.cellCm).toBe(0);
-        expect((k.at.y - g.originY - g.cellCm / 2) % g.cellCm).toBe(0);
+      const off = controls.slice(1).filter((k) => (k.at.x - g.originX - g.cellCm / 2) % g.cellCm !== 0 || (k.at.y - g.originY - g.cellCm / 2) % g.cellCm !== 0);
+      expect(off.length).toBeGreaterThan(0);
+      expect(controls.length).toBeLessThan(rasterise(g, courseOf(trib), true).cells.length / 2);
+      for (let k = 1; k < controls.length; k += 1) {
+        expect(controls[k].at.x).toBeLessThan(controls[k - 1].at.x);
+        if (controls[k].at.x > 30_000) expect(Math.abs(controls[k].at.y - 1250)).toBeLessThanOrEqual(CITY.controlSpacingCm / 2 + g.cellCm / 2);
       }
+      expect(courseOf(trib)).toEqual(smoothed(controls.map((k) => ({ x: k.at.x, y: k.at.y }))));
       // The confluence: the course ends at the centre of a cell of the river's course on the hydrology grid.
       const course = courseOf(trib);
       const end = course[course.length - 1];

@@ -1,0 +1,14 @@
+river 13
+relief-60 3
+relief-60 13
+river 17
+relief-60 25
+relief-3000 2
+relief-3000c 2
+river 1
+river 2
+relief-60 42
+relief-60 54
+relief-60c 34
+relief-3000 8
+relief-3000 25

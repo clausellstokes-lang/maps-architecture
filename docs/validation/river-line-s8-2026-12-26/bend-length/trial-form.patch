@@ -1,0 +1,140 @@
+--- b/plat/packages/site/src/hydro/strategy.ts	2026-12-26 06:48:43.187214013 +0000
++++ w/plat/packages/site/src/hydro/strategy.ts	2026-12-26 06:56:34.502833534 +0000
+@@ -487,13 +487,14 @@
+     // The river: F-RIVER's inlet rung over attempts 0 … 2.
+     const mainId = riverId('river', 0);
+     let mainEdge: 0 | 1 | 2 | 3 | -1 = -1;
+-    type Candidate = { trace: RiverTrace; attempt: number; core: boolean; edge: 0 | 1 | 2 | 3; dist2: number; course: XY[] };
++    type Candidate = { again: (spacingCm: number, hold: boolean) => RiverTrace; trace: RiverTrace; attempt: number; core: boolean; edge: 0 | 1 | 2 | 3; dist2: number; course: XY[] };
+     let chosen: Candidate | null = null;
+     let fallback: Candidate | null = null;
+     for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
+       const s = streamOf(attempt);
+       const { inlet, edge } = inletOf(field, reach, frameHalf, request.inflowBearingCdeg, s.shift, -1, params.carveMaxCm);
+-      const trace = traceRiver(field, inlet, new MeanderDraws(s.stream), { terrain, carveMaxCm: params.carveMaxCm, spacingCm: params.controlSpacingCm, clearanceCm: params.riverBandCm[0], reach, sees });
++      const draws = new MeanderDraws(s.stream);
++      const trace = traceRiver(field, inlet, draws, { terrain, carveMaxCm: params.carveMaxCm, spacingCm: params.controlSpacingCm, clearanceCm: params.riverBandCm[0], reach, sees });
+       for (const e of trace.events) {
+         ladderUses.push({ cause: 'F-RIVER', rung: e.rung === 'carve' ? 1 : 2, name: e.rung, tier: 2, entity: mainId, key: keyOf(attempt), value: e.value });
+       }
+@@ -502,7 +503,7 @@
+       const delivered = trace.ok ? trace.course : truncated(terrain, trace.course, trace.cutAt, params.carveMaxCm);
+       const dist2 = centreDist2(delivered);
+       const core = dist2 <= coreR * coreR;
+-      const cand = { trace, attempt, core, edge, dist2, course: delivered };
++      const cand = { again: (spacingCm: number, hold: boolean) => ((draws.strict = (globalThis as any).process.env.STRICT === '1'), 0) || traceRiver(field, inlet, draws, { terrain, carveMaxCm: params.carveMaxCm, spacingCm, hold, clearanceCm: params.riverBandCm[0], reach, sees }), trace, attempt, core, edge, dist2, course: delivered };
+       if (trace.ok && core) {
+         chosen = cand;
+         break;
+@@ -514,6 +515,26 @@
+     if (main !== null) {
+       mainEdge = main.edge;
+       const fits = main.trace.ok;
++      let sp = params.controlSpacingCm;
++      let why = '';
++      if (fits && main.trace.end.kind === 'frame' && (globalThis as any).process?.env.WMIN !== undefined) {
++        const E = (globalThis as any).process.env;
++        const middle = nearestMiddle(main.trace.course, sees);
++        if (middle >= 0) {
++          const own = corridorOf(field, main.trace.course, -1, undefined);
++          const w = widthsOf(field, params, main.trace.course, [], { cells: own.cells, bedCm: runningMin(field, own.cells), exit: -1 }, params.riverBandCm, cellCm, false, sees)[middle];
++          const wide = w * 3.5 > sp;
++          const narrow = w * 6 < sp;
++          if (wide) sp = Math.round(w * Number(E.WMIN));
++          if (narrow) sp = Math.min(sp, Math.max(Math.round(w * Number(E.WMAX)), 3 * field.grid.cellCm));
++          if (sp !== params.controlSpacingCm) {
++            const t = main.again(sp, wide && E.HOLD === '1');
++            const d2 = centreDist2(t.course);
++            if (t.ok && t.end.kind === 'frame' && (!main.core || d2 <= coreR * coreR)) { main.trace = t; main.course = t.course; main.dist2 = d2; why = 'yes'; } else why = 'refused';
++          }
++        }
++      }
++      (globalThis as any).__MAIN = { sp: [sp / 100], why, scale: main.trace.scale, events: main.trace.events.filter((e) => e.rung === 'retrace').length, k: main.trace.knots.map((k) => [Math.round(k.base.x), Math.round(k.base.y), Math.round(k.offsetCm)]) };
+       let course = main.course;
+       const estuary = request.mouth === 'estuary' || request.mouth === 'delta';
+       const bed = (c: readonly XY[]): boolean => planCarve(terrain, c, params.carveMaxCm).firstExceed < 0;
+@@ -698,18 +719,37 @@
+   return ok({ water: { bodies: [...water.bodies, ...bodies], bridges: water.bridges }, report }, warnings);
+ }
+ 
+-/**
+- * A course eased at its banks' points (./ease.ts), read on the widths it would have: the accumulation beside the corridors
+- * already laid (`others`) and its own (null for a course cut short, which has none), on a copy of the field.
+- */
+-function easedCourse(field: HydroField, params: HydroParams, course: XY[], others: readonly Corridor[], own: Corridor | null, band: readonly [number, number], cellCm: number, estuary: boolean, sees: (p: XY) => boolean, fits: (course: readonly XY[]) => boolean): XY[] {
++/** The course vertex on the map nearest the map's middle, or -1. */
++function nearestMiddle(course: readonly XY[], sees: (p: XY) => boolean): number {
++  let best = -1;
++  let bestD = Infinity;
++  course.forEach((q, v) => {
++    const d = q.x * q.x + q.y * q.y;
++    if (d < bestD && sees(q)) {
++      best = v;
++      bestD = d;
++    }
++  });
++  return best;
++}
++
++/** The widths a course would have beside `others` with its own corridor, read on a copy of the field. */
++function widthsOf(field: HydroField, params: HydroParams, course: readonly XY[], others: readonly Corridor[], own: Corridor | null, band: readonly [number, number], cellCm: number, estuary: boolean, sees: (p: XY) => boolean): number[] {
+   const copy: HydroField = { ...field, filledCm: field.filledCm.slice(), flowDir: field.flowDir.slice(), flatRank: field.flatRank.slice(), flowAccum: field.flowAccum.slice() };
+   const all = own === null ? others : [...others, own];
+   if (all.length > 0) {
+     recomputeCorridors(copy, all);
+     accumulate(copy);
+   }
+-  const widths = widthProfile(copy, params, course, own === null ? null : own.cells, band, cellCm, estuary, sees);
++  return widthProfile(copy, params, course, own === null ? null : own.cells, band, cellCm, estuary, sees);
++}
++
++/**
++ * A course eased at its banks' points (./ease.ts), read on the widths it would have: the accumulation beside the corridors
++ * already laid (`others`) and its own (null for a course cut short, which has none), on a copy of the field.
++ */
++function easedCourse(field: HydroField, params: HydroParams, course: XY[], others: readonly Corridor[], own: Corridor | null, band: readonly [number, number], cellCm: number, estuary: boolean, sees: (p: XY) => boolean, fits: (course: readonly XY[]) => boolean): XY[] {
++  const widths = widthsOf(field, params, course, others, own, band, cellCm, estuary, sees);
+   return easeBends(course, widths, sees, (c) => firstSelfTouch(c, band[0]) === null && fits(c)).course;
+ }
+ 
+--- b/plat/packages/site/src/hydro/trace.ts	2026-12-26 06:34:44.688896225 +0000
++++ w/plat/packages/site/src/hydro/trace.ts	2026-12-26 06:56:34.499151079 +0000
+@@ -56,6 +56,8 @@
+   carveMaxCm: number;
+   /** river.controlSpacingM, cm. */
+   spacingCm: number;
++  /** Keep the spacing when a re-trace halves the offsets. */
++  hold?: boolean;
+   /** The self-touch clearance: the class band's narrowest channel (C-0173 (5)). */
+   clearanceCm: number;
+   /** The arena's half-extent about the frame's centre (frame + margin). */
+@@ -85,6 +87,7 @@
+   closed?: number[];
+ }
+ 
++const HOLD_SHARE = Number((globalThis as any).process?.env.HOLDS ?? 1);
+ /** A trace's outcome. */
+ export interface RiverTrace {
+   /** The course fits: no self-touch, no cut past the cap, an outlet reached. */
+@@ -125,8 +128,10 @@
+       this.sides.push(side);
+       this.shares.push(MEANDER_MIN_SHARE + (1 - MEANDER_MIN_SHARE) * u2);
+     }
++    if (this.strict) return { side: k % 2 === 0 ? 1 : -1, share: 0.7 + 0.3 * this.shares[k] };
+     return { side: this.sides[k], share: this.shares[k] };
+   }
++  strict = false;
+   /** The draws made so far, over and over: what reads them takes no number more from the stream, which a tributary shares. */
+   again(): Pick<MeanderDraws, 'get'> {
+     const n = this.sides.length - 1;
+@@ -304,8 +309,8 @@
+   opts: TraceOptions,
+ ): Knot[] {
+   // The spacing of this try: the control spacing at scale 1, halved with the offsets at every re-trace (C-0175 (4)).
+-  const sp = opts.spacingCm * scale;
+-  const half = sp * 0.5;
++  const sp = opts.hold === true ? Math.max(opts.spacingCm * scale, Math.min(opts.spacingCm, opts.spacingCm * HOLD_SHARE)) : opts.spacingCm * scale;
++  const half = opts.spacingCm * scale * 0.5;
+   const sp2 = sp * sp;
+   const half2 = half * half;
+   const tol = KNOT_DEVIATION_CELLS * g.cellCm;

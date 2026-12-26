@@ -1,0 +1,534 @@
+diff --git a/plat/packages/site/src/hydro/ease.ts b/plat/packages/site/src/hydro/ease.ts
+new file mode 100644
+index 00000000..28c596d0
+--- /dev/null
++++ b/plat/packages/site/src/hydro/ease.ts
+@@ -0,0 +1,206 @@
++// The river's line made fit to draw (M0-e-02 S7, Q400): the course eased where its own bank would bend to a point.
++//
++// A bank stands half the river's width from the course. Where the course bends tighter than that, the inner bank's two
++// sides meet in a corner: a point in place of a bend. `easeBends` reads the two banks the course will have (the offset
++// points at the half-width, without those the river itself covers) and, where one turns by more than a right angle over
++// arms of BANK_ARM_CM, draws the course's stretch there out: its vertices at EASE_STEP_CM, each moved towards the middle
++// of its neighbours, again and again, until the bank turns less than BANK_EASED_COS asks and the course still fits
++// (no touch, no cut past the cap). A stretch no easing fits stays as it is. Off the map nothing is read.
++import { arcLengths, lengthQuotient, pointAtArc, pointSegDist2, type XY } from './course.js';
++import { BANK_ARM_CM, BANK_CLEAR_COS, BANK_EASED_COS, BANK_POINT_COS, EASE_ROUNDS, EASE_STEP_CM } from './params.js';
++
++/** A place where a bank turns to a point: the arc length of the course beside it, and the turn's cosine. */
++export interface BankPoint {
++  arc: number;
++  cos: number;
++}
++
++/** The half-width at arc length s, between the vertices' own. */
++function halfAt(arcs: Float64Array, widths: readonly number[], s: number, hint: { i: number }): number {
++  let i = hint.i;
++  while (i < arcs.length - 2 && arcs[i + 1] < s) i += 1;
++  while (i > 0 && arcs[i] > s) i -= 1;
++  hint.i = i;
++  const len = arcs[i + 1] - arcs[i];
++  const t = len >= 1 ? Math.min(1, Math.max(0, lengthQuotient(s - arcs[i], len))) : 0;
++  return (widths[i] + (widths[i + 1] - widths[i]) * t) * 0.5;
++}
++
++/** The course's points at EASE_STEP_CM between two arc lengths, with their half-widths. */
++function sampled(course: readonly XY[], arcs: Float64Array, widths: readonly number[], a: number, b: number): { p: XY[]; h: number[]; s: number[] } {
++  const p: XY[] = [];
++  const h: number[] = [];
++  const s: number[] = [];
++  const hint = { i: 0 };
++  for (let u = a; u <= b; u += EASE_STEP_CM) {
++    h.push(halfAt(arcs, widths, u, hint));
++    const i = hint.i;
++    const len = arcs[i + 1] - arcs[i];
++    const t = len >= 1 ? Math.min(1, Math.max(0, lengthQuotient(u - arcs[i], len))) : 0;
++    p.push({ x: course[i].x + (course[i + 1].x - course[i].x) * t, y: course[i].y + (course[i + 1].y - course[i].y) * t });
++    s.push(u);
++  }
++  return { p, h, s };
++}
++
++/** The bank on one side of sampled course points: the offset points the river does not cover, with their sample. */
++function bankOf(p: readonly XY[], h: readonly number[], side: 1 | -1): { q: XY[]; at: number[] } {
++  const q: XY[] = [];
++  const at: number[] = [];
++  const n = p.length;
++  for (let i = 1; i + 1 < n; i += 1) {
++    const dx = p[i + 1].x - p[i - 1].x;
++    const dy = p[i + 1].y - p[i - 1].y;
++    const len = Math.sqrt(dx * dx + dy * dy);
++    if (len < 1) continue;
++    const m = { x: p[i].x - lengthQuotient(dy * side * h[i], len), y: p[i].y + lengthQuotient(dx * side * h[i], len) };
++    const reach = Math.ceil(lengthQuotient(4 * h[i], EASE_STEP_CM)) + 4;
++    let covered = false;
++    for (let k = Math.max(0, i - reach); k + 1 < n && k <= i + reach && !covered; k += 1) {
++      const c = Math.min(h[k], h[k + 1]) - 50;
++      covered = pointSegDist2(m, p[k], p[k + 1]) < c * c;
++    }
++    if (covered) continue;
++    q.push(m);
++    at.push(i);
++  }
++  return { q, at };
++}
++
++/** The bank's sharpest turn over arms of BANK_ARM_CM between two samples of the course, or null below the bar. */
++function sharpest(bank: { q: XY[]; at: number[] }, from: number, to: number, bar: number): { at: number; cos: number } | null {
++  const { q, at } = bank;
++  if (q.length < 3) return null;
++  const arcs = arcLengths(q);
++  const last = arcs[arcs.length - 1];
++  let best: { at: number; cos: number } | null = null;
++  for (let i = 1; i + 1 < q.length; i += 1) {
++    if (at[i] < from || at[i] > to || arcs[i] < BANK_ARM_CM || last - arcs[i] < BANK_ARM_CM) continue;
++    // the point itself and, where the bank leaps over a corner the river covers, the leap's middle
++    for (const s of at[i + 1] - at[i] > 1 ? [arcs[i], (arcs[i] + arcs[i + 1]) * 0.5] : [arcs[i]]) {
++      const v = pointAtArc(q, arcs, s);
++      const a = pointAtArc(q, arcs, s - BANK_ARM_CM);
++      const b = pointAtArc(q, arcs, s + BANK_ARM_CM);
++      const ux = v.x - a.x;
++      const uy = v.y - a.y;
++      const wx = b.x - v.x;
++      const wy = b.y - v.y;
++      const l = Math.sqrt((ux * ux + uy * uy) * (wx * wx + wy * wy));
++      const cos = l < 1 ? 1 : lengthQuotient(ux * wx + uy * wy, l);
++      if (cos < bar && (best === null || cos < best.cos)) best = { at: at[i], cos };
++    }
++  }
++  return best;
++}
++
++/** The places of a course where a bank turns to a point (its cosine below `bar`), in course order, those within `sees`. */
++export function bankPoints(course: readonly XY[], widths: readonly number[], sees: (p: XY) => boolean, bar = BANK_POINT_COS, from = 0, to = Infinity): BankPoint[] {
++  if (course.length < 3) return [];
++  const arcs = arcLengths(course);
++  const total = arcs[arcs.length - 1];
++  const { p, h, s } = sampled(course, arcs, widths, Math.max(0, from), Math.min(total, to));
++  const n = p.length;
++  const found: BankPoint[] = [];
++  // the course's own turn first, over arms a little longer than the bank's: where it is slight no bank bends to a point
++  let i = 0;
++  while (i < n) {
++    const arm = Math.max(2, Math.round(lengthQuotient(h[i] + BANK_ARM_CM, EASE_STEP_CM)));
++    const a = p[Math.max(0, i - arm)];
++    const b = p[Math.min(n - 1, i + arm)];
++    const ux = p[i].x - a.x;
++    const uy = p[i].y - a.y;
++    const wx = b.x - p[i].x;
++    const wy = b.y - p[i].y;
++    const dot = ux * wx + uy * wy;
++    if ((dot > 0 && dot * dot > 0.5 * (ux * ux + uy * uy) * (wx * wx + wy * wy)) || !sees(p[i])) {
++      i += 1;
++      continue;
++    }
++    const lo = Math.max(0, i - 5 * arm);
++    const hi = Math.min(n, i + 6 * arm);
++    const cut = { p: p.slice(lo, hi), h: h.slice(lo, hi) };
++    let hit: { at: number; cos: number } | null = null;
++    for (const side of [1, -1] as const) {
++      const x = sharpest(bankOf(cut.p, cut.h, side), i - lo - 1, i - lo + arm, bar);
++      if (x !== null && (hit === null || x.cos < hit.cos)) hit = x;
++    }
++    if (hit !== null) found.push({ arc: s[lo + hit.at], cos: hit.cos });
++    i += arm;
++  }
++  return found;
++}
++
++/** What an easing did: the course and its widths (one per vertex), the places eased and the places it left. */
++export interface Eased {
++  course: XY[];
++  widths: number[];
++  eased: number;
++  left: number;
++}
++
++/** The course eased at each place where its bank would bend to a point (the header); the same arrays when there is none. */
++export function easeBends(course: XY[], widths: number[], sees: (p: XY) => boolean, fits: (course: readonly XY[]) => boolean): Eased {
++  let cur = course;
++  let w = widths;
++  let eased = 0;
++  const left: XY[] = [];
++  for (let guard = 0; guard < 64; guard += 1) {
++    const arcs = arcLengths(cur);
++    const total = arcs[arcs.length - 1];
++    const hit = bankPoints(cur, w, sees).find((q) => {
++      const at = pointAtArc(cur, arcs, q.arc);
++      return !left.some((l) => (l.x - at.x) * (l.x - at.x) + (l.y - at.y) * (l.y - at.y) < 25_000_000);
++    });
++    if (hit === undefined) break;
++    const half = halfAt(arcs, w, hit.arc, { i: 0 });
++    let done: { course: XY[]; widths: number[] } | null = null;
++    // first well below the bar, then, where no easing comes so far, just below it
++    for (const [span, bar] of [BANK_EASED_COS, BANK_CLEAR_COS].flatMap((c) => [3, 5, 8, 12].map((arms) => [2 * half + arms * BANK_ARM_CM, c] as const))) {
++      const a = Math.max(EASE_STEP_CM, hit.arc - span);
++      const b = Math.min(total - EASE_STEP_CM, hit.arc + span);
++      const cut = sampled(cur, arcs, w, a, b);
++      let p = cut.p;
++      const m = p.length;
++      if (m < 5) break;
++      // how far a vertex gives way: half in the middle of the stretch, less and less towards its ends, so that the eased
++      // stretch runs into the course as it was without a corner
++      const give = p.map((_, k) => {
++        const t = Math.min(1, lengthQuotient(Math.min(k, m - 1 - k) * EASE_STEP_CM, 0.5 * span));
++        return 0.5 * t * t * (3 - 2 * t) * t;
++      });
++      let rounds = 0;
++      for (const upTo of EASE_ROUNDS) {
++        for (; rounds < upTo; rounds += 1) p = p.map((q, k) => (k === 0 || k === m - 1 ? q : { x: q.x + ((p[k - 1].x + p[k + 1].x) * 0.5 - q.x) * give[k], y: q.y + ((p[k - 1].y + p[k + 1].y) * 0.5 - q.y) * give[k] }));
++        const next: XY[] = [];
++        const nw: number[] = [];
++        const put = (q: XY, width: number): void => {
++          const x = Math.round(q.x);
++          const y = Math.round(q.y);
++          const l = next[next.length - 1];
++          if (l !== undefined && l.x === x && l.y === y) return;
++          next.push({ x, y });
++          nw.push(width);
++        };
++        for (let k = 0; k < cur.length; k += 1) if (arcs[k] < a) put(cur[k], w[k]);
++        p.forEach((q, k) => { put(q, Math.round(2 * cut.h[k])); });
++        for (let k = 0; k < cur.length; k += 1) if (arcs[k] > cut.s[m - 1]) put(cur[k], w[k]);
++        // the banks of the stretch alone, read with as much of the course before and after it as they need
++        const narc = arcLengths(next);
++        const end = b + half + narc[narc.length - 1] - total;
++        const about = 6 * (half + BANK_ARM_CM);
++        if (bankPoints(next, nw, sees, bar, a - about, end + about).some((q) => q.arc > a - half && q.arc < end)) continue;
++        if (!fits(next)) break;
++        done = { course: next, widths: nw };
++        break;
++      }
++      if (done !== null) break;
++    }
++    if (done === null) left.push(pointAtArc(cur, arcs, hit.arc));
++    else {
++      cur = done.course;
++      w = done.widths;
++      eased += 1;
++    }
++  }
++  return { course: cur, widths: w, eased, left: left.length };
++}
+diff --git a/plat/packages/site/src/hydro/params.ts b/plat/packages/site/src/hydro/params.ts
+index 02a8c120..358a964d 100644
+--- a/plat/packages/site/src/hydro/params.ts
++++ b/plat/packages/site/src/hydro/params.ts
+@@ -55,6 +55,30 @@ export const ESTUARY_FACTOR = 2.5;
+  */
+ export const BANK_EASE_SHARE = 0.125;
+ 
++/**
++ * A bank's bend (hardening round S7, Q400): a bank that turns by more than a right angle (cosine BANK_POINT_COS) over arms
++ * of BANK_ARM_CM bends to a point; the course there is eased until it turns by less than BANK_EASED_COS (some 80 degrees),
++ * its vertices at EASE_STEP_CM, after EASE_ROUNDS rounds of smoothing at the most.
++ */
++export const BANK_ARM_CM = 3000;
++export const BANK_POINT_COS = 0;
++export const BANK_EASED_COS = 0.17;
++export const BANK_CLEAR_COS = 0.05;
++export const EASE_STEP_CM = 500;
++export const EASE_ROUNDS: readonly number[] = Object.freeze([4, 8, 16, 32, 64, 128, 256, 512, 1024]);
++
++/** The river's width grows at most WIDEN_MAX times over WIDEN_CM of its course (hardening round S7, Q400). */
++export const WIDEN_CM = 6000;
++export const WIDEN_MAX = 1.5;
++export const WIDEN_EASED = 1.3;
++
++/** The last try's knots (hardening round S7, Q400): the scales tried cell by cell before the cells' centres themselves, the cells about a failure that go one scale down, and the tries at the most. */
++/** A last try with less of its course on the map than this stays on the cells' centres (hardening round S7). */
++export const LOOSE_SEEN_CM = 40_000;
++export const LOOSE_SCALES: readonly number[] = Object.freeze([1, 0.5, 0.25]);
++export const LOOSE_REACH = 3;
++export const LOOSE_TRIES = 160;
++
+ /** One rung's hydrology and river cells (terrain.json) in the units the code reads. */
+ export interface HydroParams {
+   rung: BaseRung;
+diff --git a/plat/packages/site/src/hydro/strategy.ts b/plat/packages/site/src/hydro/strategy.ts
+index b029e6c7..6baea362 100644
+--- a/plat/packages/site/src/hydro/strategy.ts
++++ b/plat/packages/site/src/hydro/strategy.ts
+@@ -17,12 +17,13 @@ import { RAD_PER_CDEG } from '../terrain/primitives.js';
+ import { isBaseRung, siteFrame, TOWN_ROOT } from '../terrain/strategy.js';
+ import type { SiteEnv } from '../terrain/types.js';
+ import { carveJoint, JointBed, planCarve, rasterGeom } from './carve.js';
+-import { arcLengths, cellAt, cellIndexAt, lengthQuotient, pointSegDist2, rasterise, type GridGeom, type XY } from './course.js';
++import { arcLengths, cellAt, cellIndexAt, firstSelfTouch, lengthQuotient, pointSegDist2, rasterise, type GridGeom, type XY } from './course.js';
+ import { accumulate, d8, recomputeCorridors, type Corridor, type D8Result } from './d8.js';
++import { easeBends } from './ease.js';
+ import { cellCount, D8_DX, D8_DY, hydroField, invCols, invOfCols, onBorder, rowOf, type HydroField } from './field.js';
+ import { resolveFlats, type FlatsResult } from './flats.js';
+ import { priorityFlood, type FloodResult } from './flood.js';
+-import { BANK_EASE_SHARE, CORE_SHARE, ESTUARY_FACTOR, ESTUARY_LENGTH_M, hydroParams, type HydroParams } from './params.js';
++import { BANK_EASE_SHARE, CORE_SHARE, ESTUARY_FACTOR, ESTUARY_LENGTH_M, hydroParams, WIDEN_CM, WIDEN_EASED, WIDEN_MAX, type HydroParams } from './params.js';
+ import { riverSurface, surfaceCapCm, type RiverSurface } from './surface.js';
+ import { descentLine, edgePoint, inletMasks, knotVertices, MeanderDraws, traceRiver, type Inlet, type RiverTrace } from './trace.js';
+ import type { RiverBlueprint, RiverLadderUse, RiverOptions, RiverOutcome, RiverReport, RiverRequest, RiverRequested, RiverRun, RiverStrategy } from './types.js';
+@@ -405,6 +406,8 @@ export function runRivers(bp: RiverBlueprint, terrain: Terrain, water: WaterSet,
+   const params = hydroParams(ctx.tables, rung);
+   const reach = arenaReach(frame.value);
+   const frameHalf = { x: frame.value.widthCm * 0.5, y: frame.value.heightCm * 0.5 };
++  // the map's own ground: what lies beyond the frame is on no map, and is left as it is
++  const sees = (q: XY): boolean => Math.abs(q.x) <= frameHalf.x && Math.abs(q.y) <= frameHalf.y;
+   const extent = rasterGeom(terrain);
+   const ladderUses: RiverLadderUse[] = [];
+   const requested: RiverRequested[] = [];
+@@ -490,7 +493,7 @@ export function runRivers(bp: RiverBlueprint, terrain: Terrain, water: WaterSet,
+     for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
+       const s = streamOf(attempt);
+       const { inlet, edge } = inletOf(field, reach, frameHalf, request.inflowBearingCdeg, s.shift, -1, params.carveMaxCm);
+-      const trace = traceRiver(field, inlet, new MeanderDraws(s.stream), { terrain, carveMaxCm: params.carveMaxCm, spacingCm: params.controlSpacingCm, clearanceCm: params.riverBandCm[0], reach });
++      const trace = traceRiver(field, inlet, new MeanderDraws(s.stream), { terrain, carveMaxCm: params.carveMaxCm, spacingCm: params.controlSpacingCm, clearanceCm: params.riverBandCm[0], reach, sees });
+       for (const e of trace.events) {
+         ladderUses.push({ cause: 'F-RIVER', rung: e.rung === 'carve' ? 1 : 2, name: e.rung, tier: 2, entity: mainId, key: keyOf(attempt), value: e.value });
+       }
+@@ -511,7 +514,12 @@ export function runRivers(bp: RiverBlueprint, terrain: Terrain, water: WaterSet,
+     if (main !== null) {
+       mainEdge = main.edge;
+       const fits = main.trace.ok;
+-      const course = main.course;
++      let course = main.course;
++      if (fits && main.trace.end.kind === 'frame') {
++        course = easedCourse(field, params, course, terrain, cellCm, request.mouth === 'estuary' || request.mouth === 'delta', sees);
++        if (course !== main.course && (!main.core || centreDist2(course) <= coreR * coreR)) main.trace = { ...main.trace, course };
++        else course = main.course;
++      }
+       let corridor: number[] | null = null;
+       if (fits && main.trace.end.kind === 'frame') {
+         const cor = corridorOf(field, course, -1, undefined);
+@@ -548,6 +556,7 @@ export function runRivers(bp: RiverBlueprint, terrain: Terrain, water: WaterSet,
+           spacingCm: params.controlSpacingCm,
+           clearanceCm: params.tributaryBandCm[0],
+           reach,
++          sees,
+           ...(joinable ? { stop: stopMask } : {}),
+         });
+         for (const e of trace.events) {
+@@ -603,7 +612,7 @@ export function runRivers(bp: RiverBlueprint, terrain: Terrain, water: WaterSet,
+     const carves: { course: XY[]; halfWidthCm: number[] }[] = [];
+     for (let k = 0; k < plans.length; k += 1) {
+       const p = plans[k];
+-      const widths = widthProfile(field, params, p.course, p.corridor, p.band, cellCm, p.mouth);
++      const widths = widthProfile(field, params, p.course, p.corridor, p.band, cellCm, p.mouth, sees);
+       profiles.push(widths);
+       // A course not laid (cut back to two vertices and still past the cap beside the others) is not carved, as
+       // carveCourse's refusal left it before this round.
+@@ -662,6 +671,17 @@ export function runRivers(bp: RiverBlueprint, terrain: Terrain, water: WaterSet,
+   return ok({ water: { bodies: [...water.bodies, ...bodies], bridges: water.bridges }, report }, warnings);
+ }
+ 
++/** The river's course eased at its banks' points (./ease.ts), read on the widths it would have: its own corridor's accumulation, on a copy of the field. */
++function easedCourse(field: HydroField, params: HydroParams, course: XY[], terrain: Terrain, cellCm: number, estuary: boolean, sees: (p: XY) => boolean): XY[] {
++  const copy: HydroField = { ...field, filledCm: field.filledCm.slice(), flowDir: field.flowDir.slice(), flatRank: field.flatRank.slice(), flowAccum: field.flowAccum.slice() };
++  const cor = corridorOf(copy, course, -1, undefined);
++  recomputeCorridors(copy, [{ cells: cor.cells, bedCm: runningMin(copy, cor.cells), exit: -1 }]);
++  accumulate(copy);
++  const widths = widthProfile(copy, params, course, cor.cells, params.riverBandCm, cellCm, estuary, sees);
++  const out = easeBends(course, widths, sees, (c) => firstSelfTouch(c, params.riverBandCm[0]) === null && planCarve(terrain, c, params.carveMaxCm).firstExceed < 0);
++  return out.course;
++}
++
+ /** §5.1's tier of a delivered trace: 3 after the inlet rung (an attempt), 2 after a carve or re-trace, else 0. */
+ function tierOf(trace: RiverTrace, attempt: number): number {
+   if (attempt > 0) return 3;
+@@ -712,6 +732,36 @@ export function easeWidths(widths: readonly number[], arcs: ArrayLike<number>):
+   return out;
+ }
+ 
++/**
++ * A width profile whose growth over any WIDEN_CM of its course is at most WIDEN_MAX times (hardening round S7, Q400): from
++ * the last vertex up, the width at a vertex is at least the width WIDEN_CM downstream over WIDEN_MAX. The easing's slope is
++ * the same for every width, so a narrow river could still double within a house row; this bounds it by the river's own
++ * width. A profile without such a growth is returned as it is. The map (`sees`)
++ * decides only whether the limit acts: once it does, the whole profile is raised, so no width falls downstream.
++ */
++export function limitGrowth(widths: number[], arcs: ArrayLike<number>, sees: (v: number) => boolean): number[] {
++  const out = [...widths];
++  /** From the last vertex up: the least width each vertex may have for a growth of `most`; `act` is told it. */
++  const pass = (most: number, act: (v: number, least: number) => void): void => {
++    let j = out.length - 1;
++    for (let v = out.length - 2; v >= 0; v -= 1) {
++      while (j > v && arcs[j] - arcs[v] > WIDEN_CM) j -= 1;
++      let ahead = out[j];
++      if (j + 1 < out.length) ahead += (out[j + 1] - out[j]) * lengthQuotient(arcs[v] + WIDEN_CM - arcs[j], arcs[j + 1] - arcs[j]);
++      act(v, Math.round(lengthQuotient(ahead * 1024, most * 1024)));
++    }
++  };
++  let grows = false;
++  pass(WIDEN_MAX, (v, least) => {
++    if (least > out[v] && sees(v)) grows = true;
++  });
++  if (!grows) return widths;
++  pass(WIDEN_EASED, (v, least) => {
++    if (least > out[v]) out[v] = least;
++  });
++  return out;
++}
++
+ /**
+  * The width profile (§4.2 S1 (3)): at each course vertex w0 · acc^0.4 from the accumulation of its hydrology cell
+  * (on a corridor, the corridor cell's), never narrower than upstream (O1 (b): width never decreases downstream),
+@@ -719,7 +769,7 @@ export function easeWidths(widths: readonly number[], arcs: ArrayLike<number>):
+  * most BANK_EASE_SHARE of the course gone (`easeWidths`). Last, the basic estuary widens the last ESTUARY_LENGTH_M of the
+  * eased profile to ESTUARY_FACTOR times.
+  */
+-export function widthProfile(field: HydroField, params: HydroParams, course: readonly XY[], corridor: readonly number[] | null, band: readonly [number, number], cellCm: number, estuary: boolean): number[] {
++export function widthProfile(field: HydroField, params: HydroParams, course: readonly XY[], corridor: readonly number[] | null, band: readonly [number, number], cellCm: number, estuary: boolean, sees: (p: XY) => boolean = () => true): number[] {
+   const g = field.grid;
+   const onCorridor = new Map<number, number>();
+   if (corridor !== null) corridor.forEach((c, k) => onCorridor.set(c, k));
+@@ -739,7 +789,7 @@ export function widthProfile(field: HydroField, params: HydroParams, course: rea
+     law.push(law.length > 0 && law[law.length - 1] > w ? law[law.length - 1] : w);
+   }
+   const arcs = arcLengths(course);
+-  const out = easeWidths(law, arcs);
++  const out = limitGrowth(easeWidths(law, arcs), arcs, (v) => sees(course[v]));
+   if (estuary && course.length > 1) {
+     const total = arcs[arcs.length - 1];
+     const e = ESTUARY_LENGTH_M * 100;
+diff --git a/plat/packages/site/src/hydro/trace.ts b/plat/packages/site/src/hydro/trace.ts
+index 75108862..6e383ffc 100644
+--- a/plat/packages/site/src/hydro/trace.ts
++++ b/plat/packages/site/src/hydro/trace.ts
+@@ -37,10 +37,10 @@ import { ratio, type Stream } from '@plat/kernel';
+ import type { HydroGrid, Terrain } from '@plat/model';
+ import { cellCentre } from '../terrain/grid.js';
+ import { planCarve, rasterGeom, type CarvePlan } from './carve.js';
+-import { cellIndexAt, chaikin, firstSelfTouch, pointSegDist2, rasterise, rounded, type GridGeom, type XY } from './course.js';
++import { arcLengths, cellIndexAt, chaikin, firstSelfTouch, pointSegDist2, rasterise, rounded, type GridGeom, type XY } from './course.js';
+ import { slopeKey } from './d8.js';
+ import { cellCount, D8_DX, D8_DY, invCols, invOfCols, onBorder, outwardCode, rowOf, type HydroField } from './field.js';
+-import { CHAIKIN_ROUNDS, KNOT_DEVIATION_CELLS, MEANDER_MIN_SHARE, MEANDER_SAME_SIDE, RETRACE_MAX } from './params.js';
++import { CHAIKIN_ROUNDS, KNOT_DEVIATION_CELLS, LOOSE_REACH, LOOSE_SCALES, LOOSE_SEEN_CM, LOOSE_TRIES, MEANDER_MIN_SHARE, MEANDER_SAME_SIDE, RETRACE_MAX } from './params.js';
+ import { NO_PARENT, riverSurface, surfaceCapCm, type RiverSurface } from './surface.js';
+ 
+ /** A river's entry: the border cell it enters by and the point on the arena's edge where it arrives. */
+@@ -60,6 +60,8 @@ export interface TraceOptions {
+   clearanceCm: number;
+   /** The arena's half-extent about the frame's centre (frame + margin). */
+   reach: { x: number; y: number };
++  /** Is a point on the map (inside the frame)? Absent: every point is. */
++  sees?: (p: XY) => boolean;
+   /** Cells beside which a tributary's descent ends (the river it joins: its corridor). */
+   stop?: Uint8Array;
+ }
+@@ -125,6 +127,11 @@ export class MeanderDraws {
+     }
+     return { side: this.sides[k], share: this.shares[k] };
+   }
++  /** The draws made so far, over and over: what reads them takes no number more from the stream, which a tributary shares. */
++  again(): Pick<MeanderDraws, 'get'> {
++    const n = this.sides.length - 1;
++    return { get: (k) => (n < 1 ? { side: 1, share: MEANDER_MIN_SHARE } : this.get(1 + ((k - 1) % n))) };
++  }
+ }
+ 
+ /** The point of a border cell's centre projected onto the arena's edge on its outward side(s). */
+@@ -292,7 +299,7 @@ function knotsAlong(
+   cells: readonly number[],
+   endAt: XY,
+   firstOrdinal: number,
+-  draws: MeanderDraws,
++  draws: Pick<MeanderDraws, 'get'>,
+   scale: number,
+   opts: TraceOptions,
+ ): Knot[] {
+@@ -460,6 +467,11 @@ export function traceRiver(grid: HydroField, inlet: Inlet, stream: Stream | Mean
+   const line = descentLine(grid, surface, inlet.cell, opts.stop, tried);
+   if (line.end.kind === 'stuck') return last;
+   const endAt = lineEnd(g, line, opts.reach);
++  const loose = seenLength(line.cells.map((c) => centreOf(g, c)), opts.sees) < LOOSE_SEEN_CM ? null : looseCourse(g, inlet, line.cells, endAt, draws.again(), opts);
++  if (loose !== null) {
++    events.push({ rung: 'retrace', value: 0, cause: last.failure ?? 'carve' }, ...tried);
++    return { ok: true, failure: null, failAt: -1, cutAt: -1, course: loose.course, knots: loose.knots, plan: loose.plan, end: line.end, scale: 0, events };
++  }
+   const knots: Knot[] = [{ ordinal: 0, at: { x: inlet.at.x, y: inlet.at.y }, base: { x: inlet.at.x, y: inlet.at.y }, offsetCm: 0 }];
+   for (let q = 1; q < line.cells.length; q += 1) {
+     const b = centreOf(g, line.cells[q]);
+@@ -475,6 +487,85 @@ export function traceRiver(grid: HydroField, inlet: Inlet, stream: Stream | Mean
+   return { ok: true, failure: null, failAt: -1, cutAt: -1, course, knots, plan, end: line.end, scale: 0, events };
+ }
+ 
++/** How much of a polyline lies on the map (cm): the segments with both ends on it. */
++function seenLength(points: readonly XY[], sees: ((p: XY) => boolean) | undefined): number {
++  const arcs = arcLengths(points);
++  let sum = 0;
++  for (let i = 1; i < points.length; i += 1) if (sees === undefined || (sees(points[i - 1]) && sees(points[i]))) sum += arcs[i] - arcs[i - 1];
++  return sum;
++}
++
++/**
++ * The last try's course drawn as every other one where the ground lets it (hardening round S7, Q400): the line's knots at
++ * the control spacing with their offsets, at half of both, at a quarter — and the cells' centres themselves only where
++ * none of these fits. Each cell of the line starts at the first scale; where the course fails, the cells about the
++ * failure (both stretches of a touch; the cut past the cap and the place its bed was made) go one scale down, and the
++ * course is drawn again. Null when no try fits: the course through every centre is the caller's.
++ */
++function looseCourse(g: GridGeom, inlet: Inlet, cells: readonly number[], endAt: XY, draws: Pick<MeanderDraws, 'get'>, opts: TraceOptions): { course: XY[]; knots: Knot[]; plan: CarvePlan } | null {
++  const n = cells.length;
++  const start = { x: inlet.at.x, y: inlet.at.y };
++  const centres = cells.map((c) => centreOf(g, c));
++  // per scale, the knots by the index of their base on the line
++  const sets = LOOSE_SCALES.map((scale) => {
++    const by = new Map<number, Knot>();
++    let q = 1;
++    for (const k of knotsAlong(g, start, cells, endAt, 1, draws, scale, opts)) {
++      while (q < n && (centres[q].x !== k.base.x || centres[q].y !== k.base.y)) q += 1;
++      by.set(q, k);
++    }
++    return by;
++  });
++  const level = new Uint8Array(n);
++  const most = LOOSE_SCALES.length;
++  for (let tries = 0; tries < LOOSE_TRIES; tries += 1) {
++    const knots: Knot[] = [{ ordinal: 0, at: start, base: start, offsetCm: 0 }];
++    const of: number[] = [0];
++    for (let q = 1; q < n; q += 1) {
++      const k = level[q] < most ? sets[level[q]].get(q) : { ordinal: 0, at: { x: Math.round(centres[q].x), y: Math.round(centres[q].y) }, base: centres[q], offsetCm: 0 };
++      if (k === undefined) continue;
++      knots.push({ ...k, ordinal: knots.length });
++      of.push(q);
++    }
++    knots.push({ ordinal: knots.length, at: endAt, base: endAt, offsetCm: 0 });
++    of.push(n - 1);
++    const course = rounded(chaikin(knots.map((k) => k.at), CHAIKIN_ROUNDS));
++    const plan = planCarve(opts.terrain, course, opts.carveMaxCm);
++    const touch = course.length >= 4 ? firstSelfTouch(course, opts.clearanceCm) : null;
++    if (touch === null && plan.firstExceed < 0) return { course, knots, plan };
++    const fails: number[] = [];
++    if (touch !== null) fails.push(touch.i, touch.j);
++    if (plan.firstExceed >= 0) {
++      let low = plan.firstExceed;
++      while (low > 0 && plan.vertexBedCm[low - 1] === plan.vertexBedCm[plan.firstExceed]) low -= 1;
++      fails.push(plan.firstExceed, low);
++    }
++    let changed = false;
++    for (const v of fails) {
++      // the line's cell nearest the failing vertex
++      let best = 0;
++      let bestD = Infinity;
++      for (let q = 0; q < n; q += 1) {
++        const dx = centres[q].x - course[v].x;
++        const dy = centres[q].y - course[v].y;
++        const d = dx * dx + dy * dy;
++        if (d < bestD) {
++          bestD = d;
++          best = q;
++        }
++      }
++      for (let q = Math.max(0, best - LOOSE_REACH); q <= Math.min(n - 1, best + LOOSE_REACH); q += 1) {
++        if (level[q] < most) {
++          level[q] += 1;
++          changed = true;
++        }
++      }
++    }
++    if (!changed) return null;
++  }
++  return null;
++}
++
+ /** Where a descent line's course ends: on the arena's edge past its outlet cell, or at the centre of its join or stuck cell. */
+ function lineEnd(g: HydroGrid, line: { cells: readonly number[]; end: RiverTrace['end'] }, reach: { x: number; y: number }): XY {
+   const lastCell = line.cells[line.cells.length - 1];

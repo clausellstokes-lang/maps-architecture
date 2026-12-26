@@ -3,25 +3,32 @@
 // stages are tested under a hand-built StageContext, never through @plat/layout's runner), the river tests' shared
 // trace inputs, and the readers and bars the tests use. The oracles stay the tests' own: `reachOf` states §3.2 (9)'s
 // reach, `D8_STEPS` the D8 table `drainPath` follows — never the package's `arenaReach` or `D8_DX`/`D8_DY`.
-import { createRng, entityKey, seedKey, STAGES, streamFromKey, type Frame, type Hash128 } from '@plat/kernel';
-import type { Cm, HydroGrid, StageContext, Terrain, WaterBody } from '@plat/model';
+import { CONCERNS, createRng, entityKey, seedKey, STAGES, streamFromKey, type Frame, type Hash128, type Stream } from '@plat/kernel';
+import { mintTownRoot, type Cm, type CmArray, type HydroGrid, type PointCm, type StageContext, type Terrain, type WaterBody } from '@plat/model';
 import { rungProfile, tableView, type BaseRung, type TableView } from '@plat/tables';
 import { expect } from 'vitest';
-import { buildTerrain, flatTerrain, GROUND_KEY, hydroGridOver, siteFrame, terrainParams, TOWN_ROOT, type SiteEnv, type SiteRequest } from '../../src/terrain/index.js';
+import { baseTerrain, buildTerrain, flatTerrain, GROUND_KEY, hydroGridOver, siteFrame, terrainParams, TOWN_ROOT, type SiteEnv, type SiteRequest } from '../../src/terrain/index.js';
 import {
   fieldOf,
   hydroParams,
   hydrology,
+  inletOf,
   rasterGeom,
   rasterise,
+  runRivers,
+  traceRiver,
   type HydroField,
   type HydroParams,
   type HydrologyRun,
   type Inlet,
   type RiverBlueprint,
+  type RiverReport,
+  type RiverRequest,
+  type RiverTrace,
   type TraceOptions,
   type XY,
 } from '../../src/hydro/index.js';
+import { waterPolygons } from '../../src/water/index.js';
 import { SMALL } from './fixtures.js';
 
 export const TABLES: TableView = tableView();
@@ -235,4 +242,185 @@ export function drainPath(field: { grid: HydroGrid; flowDir: Uint8Array }, c: nu
 /** A blueprint with a river request over `size`. */
 export function riverBp(size: RiverBlueprint['size'], river: RiverBlueprint['site']['river']): RiverBlueprint {
   return { size, site: { river } };
+}
+
+/** A whole town's ground (hardening round S7, Q400): the river town, and the river on the two reliefs, `c` with R12-5's coarser cells. */
+export type TownKind = 'river' | 'relief-60' | 'relief-60c' | 'relief-3000' | 'relief-3000c';
+/** The town's river: from the west, no mouth (layout's RIVER_BLUEPRINT, restated: a test of @plat/site imports no layout). */
+export const TOWN_RIVER: RiverRequest = { inflowBearingCdeg: 27_000, mouth: 'none' };
+
+/** The S1 context of the town of `seed`: `siteContext` with the town root's minted key, by which the runner draws. */
+export function townContext(seed: number): StageContext<SiteEnv> {
+  const rng = createRng();
+  const key = mintTownRoot(seedKey(seed)).entityKey as Hash128;
+  return {
+    ...siteContext(seed),
+    stream(concern, entity, opts) {
+      if (entity !== TOWN_ROOT) throw new Error(`no entity key for handle ${String(entity)}`);
+      return rng.stream(key, STAGES.S1, concern, opts);
+    },
+  };
+}
+
+/** A town's river as S1 (3) delivers it, and what it was made from. */
+export interface TownRiver {
+  /** The ground before the river, and as `runRivers` leaves it. */
+  before: Terrain;
+  after: Terrain;
+  body: WaterBody;
+  report: RiverReport;
+  /** The hydrology before the river (its field, as the traces read it) and the cell it runs on. */
+  hyd: HydrologyRun;
+  cellCm: number;
+  /** The delivered attempt's inlet, its draws and its trace, made again by the test: the course before any easing. */
+  inlet: Inlet;
+  opts: TraceOptions;
+  trace: RiverTrace;
+  /** That attempt's stream from the trace's first draw on, a new one at every call. */
+  stream(): Stream;
+}
+
+const townRivers = new Map<string, TownRiver>();
+/** The river of a whole town (one run a town and file; read, never write). */
+export function townRiver(kind: TownKind, seed: number): TownRiver {
+  const name = `${kind} ${String(seed)}`;
+  const had = townRivers.get(name);
+  if (had !== undefined) return had;
+  const size: RiverBlueprint['size'] = { rung: 'CITY', aspect: 1 };
+  const relief: SiteRequest = kind === 'river' ? { relief: 'plain' } : kind.startsWith('relief-60') ? RELIEF_60 : RELIEF_3000;
+  const hydroCoarsen = kind.endsWith('c');
+  const ctx = townContext(seed);
+  const made = baseTerrain.terrain({ size, site: { ...relief, river: TOWN_RIVER } } as never, ctx, null as never);
+  if (!made.ok) throw new Error(made.detail);
+  const after = made.value;
+  const before: Terrain = { ...after, heightCm: heightsOf(after), hydro: { ...after.hydro } };
+  const r = runRivers({ size, site: { river: TOWN_RIVER } }, after, { bodies: [], bridges: [] }, ctx, { hydroCoarsen });
+  if (!r.ok) throw new Error(`${r.code} ${r.detail}`);
+  const cellCm = hydroCoarsen ? CITY.hydroCoarseCellCm : CITY.hydroCellCm;
+  const hyd = cityHydrology(before, hydroGridOver(rasterGeom(before), cellCm));
+  const f = frameOf(size);
+  const reach = reachOf(f);
+  const concern = CONCERNS['water.river'];
+  const attempt = r.value.report.rivers[0].attempt;
+  const stream = (): { shift: number | null; left: Stream } => {
+    // A context of its own: a second ask for one stream goes on where the first stopped.
+    const own = townContext(seed);
+    const s = own.stream(concern, TOWN_ROOT, own.streamOpts(concern, TOWN_ROOT, attempt));
+    return { shift: attempt > 0 ? s.float01() : null, left: s };
+  };
+  const s = stream();
+  const { inlet } = inletOf(hyd.field, reach, { x: f.widthCm / 2, y: f.heightCm / 2 }, TOWN_RIVER.inflowBearingCdeg, s.shift, -1, CITY.carveMaxCm);
+  const opts: TraceOptions = { ...traceOpts(before, CITY.riverBandCm[0], CITY, reach), sees: onMap(f) };
+  const out: TownRiver = { before, after, body: r.value.water.bodies[0], report: r.value.report, hyd, cellCm, inlet, opts, trace: traceRiver(hyd.field, inlet, s.left, opts), stream: () => stream().left };
+  townRivers.set(name, out);
+  return out;
+}
+
+/** Whether a point lies inside the frame: on the map. */
+export function onMap(f: Frame): (p: XY) => boolean {
+  return (p) => Math.abs(p.x) <= f.widthCm / 2 && Math.abs(p.y) <= f.heightCm / 2;
+}
+
+/** A river's body over a course and its widths, as S1 (8) reads one. */
+export function riverBody(course: readonly XY[], widths: readonly number[]): WaterBody {
+  const id = 'water:river:0' as WaterBody['id'];
+  return {
+    id,
+    kind: 'river',
+    face: { owner: id, level: 0 },
+    shore: { role: 'shore', entity: id },
+    course: course.map((p) => ({ x: p.x as Cm, y: p.y as Cm }) as PointCm),
+    widthProfile: Int32Array.from(widths) as CmArray,
+    lifecycle: { bornEpoch: 0, bornReason: 'generated' } as unknown as WaterBody['lifecycle'],
+  };
+}
+
+/** The outer rings of a river's water as S1 (8) draws it over the arena: its banks, and the arena's edge where it leaves. */
+export function drawnRings(body: WaterBody, reach: { x: number; y: number }): XY[][] {
+  const p = waterPolygons([body], reach);
+  if (!p.ok) throw new Error(p.detail);
+  return p.value.reaches.flatMap((r) => r.parts.map((part) => part.rings[0].map((q) => ({ x: q.x, y: q.y }))));
+}
+
+/** A ring's points every `stepCm`, with the point `armCm` before and after each along it. */
+function* ringReads(ring: readonly XY[], stepCm: number, armCm: number): Generator<{ a: XY; p: XY; b: XY }> {
+  const closed = [...ring, ring[0]];
+  const arcs = [0];
+  for (let i = 1; i < closed.length; i += 1) arcs.push(arcs[i - 1] + Math.hypot(closed[i].x - closed[i - 1].x, closed[i].y - closed[i - 1].y));
+  const total = arcs[arcs.length - 1];
+  const at = (s: number): XY => {
+    const u = ((s % total) + total) % total;
+    let lo = 0;
+    let hi = arcs.length - 1;
+    while (hi - lo > 1) {
+      const m = (lo + hi) >> 1;
+      if (arcs[m] <= u) lo = m;
+      else hi = m;
+    }
+    const t = arcs[hi] > arcs[lo] ? (u - arcs[lo]) / (arcs[hi] - arcs[lo]) : 0;
+    return { x: closed[lo].x + (closed[hi].x - closed[lo].x) * t, y: closed[lo].y + (closed[hi].y - closed[lo].y) * t };
+  };
+  for (let s = 0; s < total; s += stepCm) yield { a: at(s - armCm), p: at(s), b: at(s + armCm) };
+}
+
+/** How far a turn at p from a to b goes, in degrees (0 straight on, 180 back). */
+export function turnDeg(a: XY, p: XY, b: XY): number {
+  const ux = p.x - a.x;
+  const uy = p.y - a.y;
+  const wx = b.x - p.x;
+  const wy = b.y - p.y;
+  return Math.abs((Math.atan2(ux * wy - uy * wx, ux * wx + uy * wy) * 180) / Math.PI);
+}
+
+/**
+ * The places where a drawn bank bends to a point (Q400 (a), the test's own reading, on the water itself): turns of over 90
+ * degrees over arms of 30 m, read every 4 m, `insideCm` or more inside the map; of turns within 30 m the sharpest.
+ */
+export function bankCorners(rings: readonly (readonly XY[])[], half: number, insideCm = 6000): { x: number; y: number; deg: number }[] {
+  const hits: { x: number; y: number; deg: number }[] = [];
+  for (const ring of rings) {
+    for (const { a, p, b } of ringReads(ring, 400, 3000)) {
+      if (Math.max(Math.abs(p.x), Math.abs(p.y)) > half - insideCm) continue;
+      const deg = turnDeg(a, p, b);
+      if (deg > 90) hits.push({ x: p.x, y: p.y, deg });
+    }
+  }
+  hits.sort((p, q) => q.deg - p.deg);
+  const out: typeof hits = [];
+  for (const h of hits) if (!out.some((o) => Math.hypot(o.x - h.x, o.y - h.y) < 3000)) out.push(h);
+  return out;
+}
+
+/** The share of a drawn bank, 60 m or more inside the map, that runs within 3 degrees of one of the eight directions (Q400 (c)). */
+export function eightWays(rings: readonly (readonly XY[])[], half: number): number {
+  let all = 0;
+  let straight = 0;
+  for (const ring of rings) {
+    for (const { p, b } of ringReads(ring, 400, 400)) {
+      if (Math.max(Math.abs(p.x), Math.abs(p.y)) > half - 6000) continue;
+      const off = ((((Math.atan2(b.y - p.y, b.x - p.x) * 180) / Math.PI) % 45) + 45) % 45;
+      all += 1;
+      if (Math.min(off, 45 - off) <= 3) straight += 1;
+    }
+  }
+  return straight / all;
+}
+
+/**
+ * Whether a course's control points are knots of the line through `centres` (Q400 (c)): the first the inlet and the last the
+ * line's end, each other one within `boundCm` (half the control spacing, GEO-36) of a cell's centre of the line, in the
+ * line's order, no centre twice. Also how many of them stand on their centre itself.
+ */
+export function knotsOfLine(controls: readonly XY[], inlet: XY, centres: readonly XY[], end: XY, boundCm: number): { ordered: boolean; onCentre: number } {
+  const same = (a: XY, b: XY): boolean => a.x === b.x && a.y === b.y;
+  let q = 0;
+  let onCentre = 0;
+  let ordered = same(controls[0], inlet) && same(controls[controls.length - 1], end);
+  for (const k of controls.slice(1, -1)) {
+    q += 1;
+    while (q < centres.length && Math.hypot(centres[q].x - k.x, centres[q].y - k.y) > boundCm) q += 1;
+    if (q >= centres.length) ordered = false;
+    if (centres.some((c) => same(c, k))) onCentre += 1;
+  }
+  return { ordered, onCentre };
 }

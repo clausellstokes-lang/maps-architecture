@@ -1,0 +1,150 @@
+control: 0 red, 88 passed
+1a threshold 60: 4 red, 84 passed
+    ('ease.test.ts', 'the plain river town of seed 13: the inner bank turned by over 120 degrees near (-161, -49', 'AssertionError: expected [ 385, 433, 559, 613 ] to deeply equal []     at /home/')
+    ('ease.test.ts', 'a course whose banks bend to no point comes back as the same array: the river of relief-30', 'AssertionError: expected [ { x: -400000, y: -4800 }, …(1694) ] to be [ { x: -400')
+    ('ease.test.ts', 'past the cap: on ground 20 m higher everywhere but under the course, every eased course wo', 'AssertionError: expected [ { x: -400000, y: +0 }, …(743) ] to be [ { x: -400000,')
+    ('ease.test.ts', 'a turn of 107 degrees of a river 40 m wide: the bank then turns by less than 80 degrees; t', 'AssertionError: expected [ 3, +0 ] to deeply equal [ 1, +0 ]     at /home/user/m')
+1b no easing: 6 red, 82 passed
+    ('ease.test.ts', 'the plain river town of seed 13: the inner bank turned by over 120 degrees near (-161, -49', 'AssertionError: expected [ { x: -16001.456205533783, …(2) } ] to deeply equal []')
+    ('ease.test.ts', 'at the ends of every eased stretch the course turns, over arms of 12 m, by no more than be', 'AssertionError: expected 0 to be greater than 0     at /home/user/maps-scratch/w')
+    ('ease.test.ts', 'the flow arrays the run leaves are those of the delivered course alone — the ground before', "AssertionError: expected [ 'river', 13, true ] to deeply equal [ 'river', 13, fa")
+    ('ease.test.ts', 'past the cap: on ground 20 m higher everywhere but under the course, every eased course wo', 'AssertionError: expected [ { x: -400000, y: +0 }, …(711) ] not to be [ { x: -400')
+    ('ease.test.ts', "on the river itself: a turn drawn out would lie within the clearance of the river's own up", 'AssertionError: expected [ { x: 25000, y: +0 }, …(16) ] not to be [ { x: 25000, ')
+    ('ease.test.ts', "out of the core: the turn is the river's one pass by the frame's centre — the same array c", 'AssertionError: expected 0 to be greater than 500     at /home/user/maps-scratch')
+1c no fade: 1 red, 87 passed
+    ('ease.test.ts', 'at the ends of every eased stretch the course turns, over arms of 12 m, by no more than be', 'AssertionError: expected [ 1, 200, false ] to deeply equal [ 1, 200, true ]     ')
+1d filledCm shared: 3 red, 85 passed
+    ('ease.test.ts', 'the flow arrays the run leaves are those of the delivered course alone — the ground before', 'AssertionError: expected Uint8Array[ 0, 0, 0, 0, 0, 0, 0, …(102401) ] to deeply ')
+    ('last-try.test.ts', 'relief-3000 seed 8: three re-traces fail; of the drawn bank under 0.40 runs within 3 degre', 'Error: accumulate: 2 cells lie on a drainage cycle     at accumulate (/home/user')
+    ('last-try.test.ts', 'the redrawings are bounded: relief-3000 seed 8 needs more than one, and with one allowed t', 'Error: accumulate: 2 cells lie on a drainage cycle     at accumulate (/home/user')
+1e flowDir shared: 1 red, 87 passed
+    ('ease.test.ts', 'the flow arrays the run leaves are those of the delivered course alone — the ground before', 'AssertionError: expected Uint8Array[ 0, 0, 0, 0, 0, 0, 0, …(102401) ] to deeply ')
+1e2 flatRank shared: 1 red, 87 passed
+    ('ease.test.ts', 'the flow arrays the run leaves are those of the delivered course alone — the ground before', 'AssertionError: expected Uint32Array[ 0, 0, 0, 0, 0, 0, 0, …(102401) ] to deeply')
+1e3 flowAccum shared: 0 red, 88 passed
+1f cap check out: 1 red, 87 passed
+    ('ease.test.ts', 'past the cap: on ground 20 m higher everywhere but under the course, every eased course wo', 'AssertionError: expected [ { x: -400000, y: +0 }, …(744) ] to be [ { x: -400000,')
+1g touch check out: 1 red, 87 passed
+    ('ease.test.ts', "on the river itself: a turn drawn out would lie within the clearance of the river's own up", 'AssertionError: expected [ { x: 5000, y: +0 }, …(61) ] to be [ { x: 5000, y: +0 ')
+1h core check out: 1 red, 87 passed
+    ('ease.test.ts', "out of the core: the turn is the river's one pass by the frame's centre — the same array c", 'AssertionError: expected [ { x: 25000, y: +0 }, …(61) ] to be [ { x: 25000, y: +')
+1i off the map read: 9 red, 79 passed
+    ('ease.test.ts', 'the plain river town of seed 13: the inner bank turned by over 120 degrees near (-161, -49', 'AssertionError: expected [ 600, 655 ] to deeply equal []     at /home/user/maps-')
+    ('ease.test.ts', 'a course whose banks bend to no point comes back as the same array: the river of relief-30', 'AssertionError: expected [ { x: -400000, y: -4800 }, …(1696) ] to be [ { x: -400')
+    ('ease.test.ts', 'past the cap: on ground 20 m higher everywhere but under the course, every eased course wo', 'AssertionError: expected { course: [ …(712) ], …(3) } to deeply equal { course: ')
+    ('ease.test.ts', 'off the map nothing is read: the same turn beyond the frame stays', 'AssertionError: expected [ { x: 25000, y: +0 }, …(61) ] to be [ { x: 25000, y: +')
+    ('relief-bar.test.ts', 'Q123: the line re-trace after a third re-trace that failed on a touch (key 19) or on a stu', 'AssertionError: expected [ { x: -400000, y: -116250 }, …(1175) ] to deeply equal')
+    ('widths.test.ts', 'the river of the 3 000 m relief, default cells: the law steps from 2822 to 5217 cm between', 'AssertionError: expected [ 2823, 5219, 433 ] to deeply equal [ 2822, 5217, 515 ]')
+    ('widths.test.ts', 'the same river with an estuary, default cells: the step lies in the last 400 m, and every ', 'AssertionError: expected [ { x: -87803, y: 400000 }, …(1142) ] to deeply equal [')
+    ('widths.test.ts', 'the river of the 3 000 m relief, hydroCoarsen: the law steps from 2593 to 5217 cm between ', 'AssertionError: expected [ 2594, 5217, 388 ] to deeply equal [ 2593, 5217, 388 ]')
+    ('widths.test.ts', 'the same river with an estuary, hydroCoarsen: the step lies in the last 400 m, and every w', 'AssertionError: expected [ { x: -91753, y: 400000 }, …(1553) ] to deeply equal [')
+1j trace keeps its course: 1 red, 87 passed
+    ('ease.test.ts', 'the plain river town of seed 13: the inner bank turned by over 120 degrees near (-161, -49', 'AssertionError: expected [ { x: -400000, y: -0 }, …(89) ] to deeply equal [ { x:')
+1k widths of the stretch lost: 0 red, 88 passed
+2a off-map vertices skipped: 4 red, 84 passed
+    ('widths.test.ts', 'the map decides only whether the limit acts: with the first vertex alone on it every verte', 'AssertionError: expected [ 3077, 2750, 3000, 3250, 3500, …(8) ] to deeply equal ')
+    ('widths.test.ts', 'random growing profiles: where the limit acts no growth over 60 m passes 1.3; else none on', 'Error: Property failed after 2 tests { seed: 1300, path: "1:2:1:1:2:4:2:3:2:2:2:')
+    ('widths.test.ts', "a whole town's river that grew by over 1.9 times within 60 m of its course (the plain rive", 'AssertionError: expected [ Array(528) ] to deeply equal [ Array(528) ]     at /h')
+    ('widths.test.ts', 'no river and no tributary widens in one step: the ten small fixtures, each with a tributar', "AssertionError: expected [ 'valleyWithSide 0 default', …(2) ] to deeply equal [ ")
+2b limit after the estuary: 1 red, 87 passed
+    ('widths.test.ts', "the limit comes before the estuary's widening, whose factor lies on top of it: widths grow", 'AssertionError: expected [ 3000, 3000, 3000, 3000, 3000, …(96) ] to deeply equal')
+2c raise reads the unraised: 5 red, 83 passed
+    ('widths.test.ts', "a river of 20 m that nearly doubles in 80 m at the easing's slope is raised from its end u", 'AssertionError: expected [ 2116, 2308, 2500, 2693, 2885, …(8) ] to deeply equal ')
+    ('widths.test.ts', 'random growing profiles: where the limit acts no growth over 60 m passes 1.3; else none on', 'Error: Property failed after 4 tests { seed: 1300, path: "3:2:3:2:3:2:2:6:6:39:3')
+    ('widths.test.ts', "the limit comes before the estuary's widening, whose factor lies on top of it: widths grow", 'AssertionError: expected [ 2500, 2500, 2500, 2500, 2500, …(96) ] to deeply equal')
+    ('widths.test.ts', "a whole town's river that grew by over 1.9 times within 60 m of its course (the plain rive", 'AssertionError: expected [ Array(528) ] to deeply equal [ Array(528) ]     at /h')
+    ('widths.test.ts', 'no river and no tributary widens in one step: the ten small fixtures, each with a tributar', "AssertionError: expected [ 'valleyWithSide 0 default', …(2) ] to deeply equal [ ")
+2d one constant 1.5: 7 red, 81 passed
+    ('widths.test.ts', "a river of 20 m that nearly doubles in 80 m at the easing's slope is raised from its end u", 'AssertionError: expected [ 2000, 2000, 2167, 2334, 2500, …(8) ] to deeply equal ')
+    ('widths.test.ts', 'the bar is 1.5 times: a growth of exactly that stays, one a centimetre past it is brought ', 'AssertionError: expected [ 3001, 4501 ] to deeply equal [ 3463, 4501 ]     at /h')
+    ('widths.test.ts', 'the map decides only whether the limit acts: with the first vertex alone on it every verte', 'AssertionError: expected [ 2667, 2750, 3000, 3250, 3500, …(8) ] to deeply equal ')
+    ('widths.test.ts', 'random growing profiles: where the limit acts no growth over 60 m passes 1.3; else none on', 'Error: Property failed after 2 tests { seed: 1300, path: "1:1:1:3:1:2:1:1:1:1:1:')
+    ('widths.test.ts', "the limit comes before the estuary's widening, whose factor lies on top of it: widths grow", 'AssertionError: expected [ 2500, 2500, 2500, 2500, 2500, …(96) ] to deeply equal')
+    ('widths.test.ts', "a whole town's river that grew by over 1.9 times within 60 m of its course (the plain rive", 'AssertionError: expected [ Array(528) ] to deeply equal [ Array(528) ]     at /h')
+    ('widths.test.ts', 'no river and no tributary widens in one step: the ten small fixtures, each with a tributar', "AssertionError: expected [ 'valleyWithSide 0 default', …(2) ] to deeply equal [ ")
+2e no limit: 7 red, 81 passed
+    ('widths.test.ts', "a river of 20 m that nearly doubles in 80 m at the easing's slope is raised from its end u", 'AssertionError: expected [ 2000, 2000, 2000, 2000, 2250, …(8) ] to deeply equal ')
+    ('widths.test.ts', 'the bar is 1.5 times: a growth of exactly that stays, one a centimetre past it is brought ', 'AssertionError: expected [ 3000, 4501 ] to deeply equal [ 3463, 4501 ]     at /h')
+    ('widths.test.ts', 'the map decides only whether the limit acts: with the first vertex alone on it every verte', 'AssertionError: expected [ 2500, 2750, 3000, 3250, 3500, …(8) ] to deeply equal ')
+    ('widths.test.ts', 'random growing profiles: where the limit acts no growth over 60 m passes 1.3; else none on', 'Error: Property failed after 2 tests { seed: 1300, path: "1:1:1:3:1:2:1:1:1:1:1:')
+    ('widths.test.ts', "the limit comes before the estuary's widening, whose factor lies on top of it: widths grow", 'AssertionError: expected [ 2500, 2500, 2500, 2500, 2500, …(96) ] to deeply equal')
+    ('widths.test.ts', "a whole town's river that grew by over 1.9 times within 60 m of its course (the plain rive", 'AssertionError: expected [ Array(528) ] to deeply equal [ Array(528) ]     at /h')
+    ('widths.test.ts', 'no river and no tributary widens in one step: the ten small fixtures, each with a tributar', "AssertionError: expected [ 'valleyWithSide 0 default', …(2) ] to deeply equal [ ")
+2f rounded, not up: 6 red, 82 passed
+    ('widths.test.ts', "a river of 20 m that nearly doubles in 80 m at the easing's slope is raised from its end u", 'AssertionError: expected [ 2367, 2367, 2500, 2692, 2885, …(8) ] to deeply equal ')
+    ('widths.test.ts', 'the bar is 1.5 times: a growth of exactly that stays, one a centimetre past it is brought ', 'AssertionError: expected [ 3462, 4501 ] to deeply equal [ 3463, 4501 ]     at /h')
+    ('widths.test.ts', 'random growing profiles: where the limit acts no growth over 60 m passes 1.3; else none on', 'Error: Property failed after 3 tests { seed: 1300, path: "2:3:4:0:0:1:5:2:2:5:5:')
+    ('widths.test.ts', "the limit comes before the estuary's widening, whose factor lies on top of it: widths grow", 'AssertionError: expected [ 2500, 2500, 2500, 2500, 2500, …(96) ] to deeply equal')
+    ('widths.test.ts', "a whole town's river that grew by over 1.9 times within 60 m of its course (the plain rive", 'AssertionError: expected [ Array(528) ] to deeply equal [ Array(528) ]     at /h')
+    ('widths.test.ts', 'no river and no tributary widens in one step: the ten small fixtures, each with a tributar', "AssertionError: expected [ 'valleyWithSide 27000 coarse', …(2) ] to deeply equal")
+2g eased always to 1.3: 5 red, 83 passed
+    ('widths.test.ts', 'the bar is 1.5 times: a growth of exactly that stays, one a centimetre past it is brought ', 'AssertionError: expected [ 3462, 4500 ] to deeply equal [ 3000, 4500 ]     at /h')
+    ('widths.test.ts', 'the map decides only whether the limit acts: with the first vertex alone on it every verte', 'AssertionError: expected [ 3077, 3077, 3077, 3250, 3500, …(8) ] to be [ 2500, 27')
+    ('widths.test.ts', 'random growing profiles: where the limit acts no growth over 60 m passes 1.3; else none on', 'Error: Property failed after 1 tests { seed: 1300, path: "0:0:0:3:0:0:0:0:0:1:1:')
+    ('widths.test.ts', "the limit comes before the estuary's widening, whose factor lies on top of it: widths grow", 'AssertionError: expected [ 3000, 3000, 3000, 3000, 3000, …(96) ] to deeply equal')
+    ('widths.test.ts', 'no river and no tributary widens in one step: the ten small fixtures, each with a tributar', "AssertionError: expected [ 'valley 27000 default', …(2) ] to deeply equal [ 'val")
+3a the bed left out: 7 red, 81 passed
+    ('last-try.test.ts', 'relief-60 seed 13: three re-traces fail; of the drawn bank under 0.33 runs within 3 degree', 'AssertionError: expected 0.7007118539151965 to be less than 0.3333333333333333  ')
+    ('last-try.test.ts', 'relief-3000 seed 8: three re-traces fail; of the drawn bank under 0.40 runs within 3 degre', 'AssertionError: expected 0.5326890278567368 to be less than 0.4     at /home/use')
+    ('last-try.test.ts', "a line with under 400 m of its length on the map keeps the course through every cell's cen", 'AssertionError: expected [ { x: -400000, y: +0 }, …(4167) ] to not deeply equal ')
+    ('last-try.test.ts', 'the redrawings are bounded: relief-3000 seed 8 needs more than one, and with one allowed t', 'AssertionError: expected [ { x: -400000, y: +0 }, …(2823) ] to not deeply equal ')
+    ('relief-bar.test.ts', "Q123: on the 3 000 m relief with the river fixture's bearing (from the west), where no hal", 'AssertionError: expected 326 to be less than 163.5     at /home/user/maps-scratc')
+    ('relief-bar.test.ts', 'Q123: the line re-trace after a third re-trace that failed on a touch (key 19) or on a stu', 'AssertionError: expected 145 to be less than 97.82000000000001     at /home/user')
+    ('widths.test.ts', 'no river and no tributary widens in one step: the ten small fixtures, each with a tributar', 'AssertionError: expected { bodies: 162, jumping: 23, …(2) } to deeply equal { bo')
+3b the whole line goes down: 6 red, 82 passed
+    ('last-try.test.ts', 'relief-3000 seed 8: three re-traces fail; of the drawn bank under 0.40 runs within 3 degre', 'AssertionError: expected 0.5326890278567368 to be less than 0.4     at /home/use')
+    ('last-try.test.ts', 'the redrawings are bounded: relief-3000 seed 8 needs more than one, and with one allowed t', 'AssertionError: expected [ { x: -400000, y: +0 }, …(2823) ] to not deeply equal ')
+    ('relief-bar.test.ts', "Q123: on the 3 000 m relief with the river fixture's bearing (from the west), where no hal", 'AssertionError: expected 326 to be less than 163.5     at /home/user/maps-scratc')
+    ('relief-bar.test.ts', 'Q123: the line re-trace after a third re-trace that failed on a touch (key 19) or on a stu', 'AssertionError: expected 145 to be less than 97.82000000000001     at /home/user')
+    ('river.test.ts', 'a tributary down a steep gully into the river: its meandered courses fail three re-traces,', 'AssertionError: expected 0 to be greater than 0     at /home/user/maps-scratch/w')
+    ('widths.test.ts', 'no river and no tributary widens in one step: the ten small fixtures, each with a tributar', 'AssertionError: expected { bodies: 162, jumping: 26, …(2) } to deeply equal { bo')
+3c fallback refused: 8 red, 80 passed
+    ('last-try.test.ts', "a line with under 400 m of its length on the map keeps the course through every cell's cen", 'AssertionError: expected [ false, 0.125 ] to deeply equal [ true, +0 ]     at /h')
+    ('last-try.test.ts', 'the redrawings are bounded: relief-3000 seed 8 needs more than one, and with one allowed t', 'AssertionError: expected [ false, +0 ] to deeply equal [ true, +0 ]     at /home')
+    ('last-try.test.ts', 'the last try draws no number: the stream a river shares with its tributaries stands where ', 'AssertionError: expected [ 0.125, 3 ] to deeply equal [ +0, 4 ]     at drawnBy (')
+    ('relief-bar.test.ts', "Q123: on the 3 000 m relief with the river fixture's bearing (from the west), where no hal", "AssertionError: expected { id: 'water:river:0', …(7) } to match object { fits: t")
+    ('relief-bar.test.ts', 'Q123: the line re-trace after a third re-trace that failed on a touch (key 19) or on a stu', "AssertionError: expected { id: 'water:river:0', …(7) } to match object { fits: t")
+    ('river.test.ts', 're-trace at its limit (rung 2): a descent line whose own course folds back within the clea', "AssertionError: expected [ [ +0, 'carve' ], …(2) ] to deeply equal [ [ +0, 'carv")
+    ('widths.test.ts', 'a tributary by the same rule: basin, river 320°, tributary 50°, seed 1 — the law steps fro', 'AssertionError: expected [ 773, 1090 ] to deeply equal [ 759, 1083 ]     at /hom')
+    ('widths.test.ts', 'no river and no tributary widens in one step: the ten small fixtures, each with a tributar', 'AssertionError: expected { bodies: 162, jumping: 21, …(2) } to deeply equal { bo')
+3d fresh numbers: 0 red, 88 passed
+3e no loose course: 8 red, 80 passed
+    ('last-try.test.ts', 'relief-60 seed 13: three re-traces fail; of the drawn bank under 0.33 runs within 3 degree', 'AssertionError: expected 0.7007118539151965 to be less than 0.3333333333333333  ')
+    ('last-try.test.ts', 'relief-3000 seed 8: three re-traces fail; of the drawn bank under 0.40 runs within 3 degre', 'AssertionError: expected 0.5326890278567368 to be less than 0.4     at /home/use')
+    ('last-try.test.ts', "a line with under 400 m of its length on the map keeps the course through every cell's cen", 'AssertionError: expected [ { x: -400000, y: +0 }, …(4167) ] to not deeply equal ')
+    ('last-try.test.ts', 'the redrawings are bounded: relief-3000 seed 8 needs more than one, and with one allowed t', 'AssertionError: expected [ { x: -400000, y: +0 }, …(2823) ] to not deeply equal ')
+    ('relief-bar.test.ts', "Q123: on the 3 000 m relief with the river fixture's bearing (from the west), where no hal", 'AssertionError: expected 326 to be less than 163.5     at /home/user/maps-scratc')
+    ('relief-bar.test.ts', 'Q123: the line re-trace after a third re-trace that failed on a touch (key 19) or on a stu', 'AssertionError: expected 145 to be less than 97.82000000000001     at /home/user')
+    ('river.test.ts', 'a tributary down a steep gully into the river: its meandered courses fail three re-traces,', 'AssertionError: expected 0 to be greater than 0     at /home/user/maps-scratch/w')
+    ('widths.test.ts', 'no river and no tributary widens in one step: the ten small fixtures, each with a tributar', 'AssertionError: expected { bodies: 162, jumping: 26, …(2) } to deeply equal { bo')
+3f the bound ignored: 1 red, 87 passed
+    ('last-try.test.ts', 'the redrawings are bounded: relief-3000 seed 8 needs more than one, and with one allowed t', 'AssertionError: expected [ { x: -400000, y: 23750 }, …(1471) ] to deeply equal [')
+3g no least length: 6 red, 82 passed
+    ('last-try.test.ts', "a line with under 400 m of its length on the map keeps the course through every cell's cen", 'AssertionError: expected [ { x: -400000, y: +0 }, …(855) ] to deeply equal [ { x')
+    ('relief-bar.test.ts', "Q123: on the 3 000 m relief with the river fixture's bearing (from the west), where no hal", 'AssertionError: expected [ { x: -400000, y: 166250 }, …(51) ] to deeply equal [ ')
+    ('relief-bar.test.ts', 'Q123: the line re-trace after a third re-trace that failed on a touch (key 19) or on a stu', 'AssertionError: expected [ { x: -400000, y: -116250 }, …(62) ] to deeply equal [')
+    ('river.test.ts', 're-trace at its limit (rung 2): a descent line whose own course folds back within the clea', "AssertionError: expected [ [ +0, 'carve', undefined ], …(3) ] to deeply equal [ ")
+    ('widths.test.ts', 'a tributary by the same rule: basin, river 320°, tributary 50°, seed 1 — the law steps fro', 'AssertionError: expected [ 758, 1065 ] to deeply equal [ 759, 1083 ]     at /hom')
+    ('widths.test.ts', 'no river and no tributary widens in one step: the ten small fixtures, each with a tributar', 'AssertionError: expected { bodies: 162, jumping: 23, …(2) } to deeply equal { bo')
+3h one stretch of a touch: 0 red, 88 passed
+3i the reach nought: 6 red, 82 passed
+    ('last-try.test.ts', 'relief-3000 seed 8: three re-traces fail; of the drawn bank under 0.40 runs within 3 degre', 'AssertionError: expected 0.5326890278567368 to be less than 0.4     at /home/use')
+    ('last-try.test.ts', 'the redrawings are bounded: relief-3000 seed 8 needs more than one, and with one allowed t', 'AssertionError: expected [ { x: -400000, y: +0 }, …(2823) ] to not deeply equal ')
+    ('relief-bar.test.ts', "Q123: on the 3 000 m relief with the river fixture's bearing (from the west), where no hal", 'AssertionError: expected 326 to be less than 163.5     at /home/user/maps-scratc')
+    ('relief-bar.test.ts', 'Q123: the line re-trace after a third re-trace that failed on a touch (key 19) or on a stu', 'AssertionError: expected 145 to be less than 97.82000000000001     at /home/user')
+    ('river.test.ts', 'a tributary down a steep gully into the river: its meandered courses fail three re-traces,', 'AssertionError: expected 0 to be greater than 0     at /home/user/maps-scratch/w')
+    ('widths.test.ts', 'no river and no tributary widens in one step: the ten small fixtures, each with a tributar', 'AssertionError: expected { bodies: 162, jumping: 24, …(2) } to deeply equal { bo')
+--- second pass
+control: 0 red, 88 passed
+1k widths of the stretch lost: 1 red, 87 passed
+    ('ease.test.ts', 'a turn of 107 degrees of a river 40 m wide: the bank then turns by less than 80 degrees; t', 'AssertionError: expected [ +0, 1 ] to include 26     at Proxy.<anonymous> (file:')
+3d fresh numbers: 1 red, 87 passed
+    ('last-try.test.ts', 'the last try draws no number: the stream a river shares with its tributaries stands where ', 'AssertionError: expected [ 90, 144 ] to deeply equal [ 90, 90 ]     at /home/use')
+3h one stretch of a touch: 1 red, 87 passed
+    ('last-try.test.ts', 'relief-3000 seed 8: three re-traces fail; of the drawn bank under 0.40 runs within 3 degre', 'AssertionError: expected [ { ordinal: +0, …(3) }, …(186) ] to have a length of 1')
+3h2 the other stretch of a touch: 1 red, 87 passed
+    ('last-try.test.ts', 'relief-3000 seed 8: three re-traces fail; of the drawn bank under 0.40 runs within 3 degre', 'AssertionError: expected [ { ordinal: +0, …(3) }, …(186) ] to have a length of 1')
+1l a zero with a sign: 0 red, 88 passed
+control: 0 red, 9 passed
+1l a zero with a sign: 1 red, 8 passed
+    ('ease.test.ts', 'a turn of 107 degrees of a river 40 m wide: the bank then turns by less than 80 degrees; t', 'AssertionError: expected [ true, true, false, true ] to deeply equal [ true, tru')

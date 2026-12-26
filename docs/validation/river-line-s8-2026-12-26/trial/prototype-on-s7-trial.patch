@@ -1,0 +1,123 @@
+--- a/plat/packages/site/src/hydro/strategy.ts	2026-12-26 06:34:44.688460836 +0000
++++ b/plat/packages/site/src/hydro/strategy.ts	2026-12-26 07:05:42.253802144 +0000
+@@ -449,7 +449,7 @@
+     const coreR = CORE_SHARE * Math.min(frame.value.widthCm, frame.value.heightCm);
+     const corridors: Corridor[] = [];
+     const stopMask = new Uint8Array(cellCount(field.grid));
+-    const plans: { id: Id; kind: 'river' | 'tributary'; trace: RiverTrace; course: XY[]; corridor: number[] | null; band: readonly [number, number]; mouth: boolean; flowTo?: Id; ordinal: number }[] = [];
++    const plans: { id: Id; kind: 'river' | 'tributary'; trace: RiverTrace; knots?: RiverTrace['knots']; course: XY[]; corridor: number[] | null; band: readonly [number, number]; mouth: boolean; flowTo?: Id; ordinal: number }[] = [];
+     // The joint bed of the delivered courses (hardening round S3, N-s2c-1; ./carve.ts JointBed): the raster before any
+     // carve, each delivered course's chain of raster cells, and the plan whose corridor holds each hydrology cell (a
+     // joining course's receiving course).
+@@ -515,11 +515,16 @@
+       mainEdge = main.edge;
+       const fits = main.trace.ok;
+       let course = main.course;
++      const estuary = request.mouth === 'estuary' || request.mouth === 'delta';
++      const bed = (c: readonly XY[]): boolean => planCarve(terrain, c, params.carveMaxCm).firstExceed < 0;
++      // a course cut short keeps the knots of its cut, read before the easing
++      const cutKnots = fits ? undefined : knotsUpTo(main.trace, course);
+       if (fits && main.trace.end.kind === 'frame') {
+-        course = easedCourse(field, params, course, terrain, cellCm, request.mouth === 'estuary' || request.mouth === 'delta', sees);
+-        if (course !== main.course && (!main.core || centreDist2(course) <= coreR * coreR)) main.trace = { ...main.trace, course };
+-        else course = main.course;
+-      }
++        const own = corridorOf(field, course, -1, undefined);
++        course = easedCourse(field, params, course, [], { cells: own.cells, bedCm: runningMin(field, own.cells), exit: -1 }, params.riverBandCm, cellCm, estuary, sees, bed);
++      } else if (!fits) course = easedCourse(field, params, course, [], null, params.riverBandCm, cellCm, estuary, sees, bed);
++      if (main.core && centreDist2(course) > coreR * coreR) course = main.course;
++      if (fits && course !== main.course) main.trace = { ...main.trace, course };
+       let corridor: number[] | null = null;
+       if (fits && main.trace.end.kind === 'frame') {
+         const cor = corridorOf(field, course, -1, undefined);
+@@ -533,7 +538,7 @@
+       // The river is the first chain: alone on the joint bed its bed is planCarve's, so a course that fits the cap (a
+       // fitting trace, or one `truncated` to three vertices or more) is laid whole, never cut back.
+       chains.push(settled(joint, extent, course, -1));
+-      plans.push({ id: mainId, kind: 'river', trace: main.trace, course, corridor, band: params.riverBandCm, mouth: request.mouth === 'estuary' || request.mouth === 'delta', ordinal: 0 });
++      plans.push({ id: mainId, kind: 'river', trace: main.trace, ...(cutKnots === undefined ? {} : { knots: cutKnots }), course, corridor, band: params.riverBandCm, mouth: request.mouth === 'estuary' || request.mouth === 'delta', ordinal: 0 });
+       const delivered = fits && main.core ? 'full' : 'degraded';
+       requested.push({ feature: 'river', delivered, tier: delivered === 'full' ? tierOf(main.trace, main.attempt) : 4, entity: mainId, ...(delivered === 'full' ? {} : { cause: 'F-RIVER' }) });
+       outcomes.push({ id: mainId, kind: 'river', attempt: main.attempt, fits, reachesCore: main.core, outfall: fits ? 'frame' : 'sink', maxCarveCm: planCarve(terrain, course, params.carveMaxCm).maxCarveCm, corridor: corridor !== null });
+@@ -574,11 +579,33 @@
+       // A degraded tributary — no fitting attempt, or one whose join would cut past the cap — is cut before its failure
+       // and then back until its own chain lies beside the delivered courses within the cap (never trenched).
+       const own = best.trace.ok ? best.trace.course : truncated(terrain, best.trace.course, best.trace.cutAt, params.carveMaxCm);
+-      const laid = settled(joint, extent, own, fits ? joinedCell(best.trace) : -1);
++      const joined = best.trace.end.kind === 'join';
++      const endCell = best.trace.end.cell;
++      const joinedAt = fits ? joinedCell(best.trace) : -1;
++      let line = own;
++      let cutKnots: RiverTrace['knots'] | undefined;
++      const band = params.tributaryBandCm;
++      if (fits) {
++        const cor = corridorOf(field, own, best.trace.end.cell, joined ? stopMask : undefined);
++        if (cor.cells.length > 0) {
++          const receives = cor.exit >= 0 ? corridorOwner[cor.exit] : -1;
++          line = easedCourse(field, params, own, corridors, { cells: cor.cells, bedCm: runningMin(field, cor.cells), exit: joined ? cor.exit : -1 }, band, cellCm, false, sees, (c) => {
++            if (!joint.fits(chainOf(extent, c, joinedAt))) return false;
++            const k = corridorOf(field, c, endCell, joined ? stopMask : undefined);
++            return k.cells.length > 0 && (k.exit >= 0 ? corridorOwner[k.exit] : -1) === receives;
++          });
++          if (line !== own) best = { ...best, trace: { ...best.trace, course: line } };
++        }
++      } else {
++        // cut back first, as `settled` would, so that the easing reads the course that is laid
++        while (line.length > 2 && !joint.fits(chainOf(extent, line, -1))) line = line.slice(0, line.length - 1);
++        cutKnots = line === best.trace.course ? best.trace.knots : knotsUpTo(best.trace, line);
++        line = easedCourse(field, params, line, corridors, null, band, cellCm, false, sees, (c) => joint.fits(chainOf(extent, c, -1)));
++      }
++      const laid = settled(joint, extent, line, joinedAt);
+       chains.push(laid);
+       const course = laid.course;
+       let corridor: number[] | null = null;
+-      const joined = best.trace.end.kind === 'join';
+       if (fits) {
+         const cor = corridorOf(field, course, best.trace.end.cell, joined ? stopMask : undefined);
+         if (cor.cells.length > 0) {
+@@ -595,7 +622,7 @@
+       // tributary. Every stop cell has its owner (both are written in one loop), so a join always names one; were it
+       // ever absent, the field is left out rather than guessed.
+       const receiver = joined && fits ? corridorOwner[best.trace.end.cell] : -1;
+-      plans.push({ id, kind: 'tributary', trace: best.trace, course, corridor, band: params.tributaryBandCm, mouth: false, ...(receiver >= 0 ? { flowTo: plans[receiver].id } : {}), ordinal: t });
++      plans.push({ id, kind: 'tributary', trace: best.trace, ...(cutKnots === undefined ? {} : { knots: cutKnots }), course, corridor, band: params.tributaryBandCm, mouth: false, ...(receiver >= 0 ? { flowTo: plans[receiver].id } : {}), ordinal: t });
+       requested.push({ feature: `river.tributary.${String(t)}`, delivered: fits ? 'full' : 'degraded', tier: fits ? tierOf(best.trace, best.attempt) : 4, entity: id, ...(fits ? {} : { cause: 'F-RIVER' }) });
+       outcomes.push({ id, kind: 'tributary', attempt: best.attempt, fits, reachesCore: true, outfall: fits ? (joined ? 'join' : 'frame') : 'sink', maxCarveCm: planCarve(terrain, course, params.carveMaxCm).maxCarveCm, corridor: corridor !== null });
+     }
+@@ -627,7 +654,7 @@
+       const p = plans[k];
+       const course = p.course;
+       const widths = profiles[k];
+-      const used = course === p.trace.course ? p.trace.knots : knotsUpTo(p.trace, course);
++      const used = p.knots ?? (course === p.trace.course ? p.trace.knots : knotsUpTo(p.trace, course));
+       bodies.push({
+         id: p.id,
+         kind: p.kind,
+@@ -671,15 +698,19 @@
+   return ok({ water: { bodies: [...water.bodies, ...bodies], bridges: water.bridges }, report }, warnings);
+ }
+ 
+-/** The river's course eased at its banks' points (./ease.ts), read on the widths it would have: its own corridor's accumulation, on a copy of the field. */
+-function easedCourse(field: HydroField, params: HydroParams, course: XY[], terrain: Terrain, cellCm: number, estuary: boolean, sees: (p: XY) => boolean): XY[] {
++/**
++ * A course eased at its banks' points (./ease.ts), read on the widths it would have: the accumulation beside the corridors
++ * already laid (`others`) and its own (null for a course cut short, which has none), on a copy of the field.
++ */
++function easedCourse(field: HydroField, params: HydroParams, course: XY[], others: readonly Corridor[], own: Corridor | null, band: readonly [number, number], cellCm: number, estuary: boolean, sees: (p: XY) => boolean, fits: (course: readonly XY[]) => boolean): XY[] {
+   const copy: HydroField = { ...field, filledCm: field.filledCm.slice(), flowDir: field.flowDir.slice(), flatRank: field.flatRank.slice(), flowAccum: field.flowAccum.slice() };
+-  const cor = corridorOf(copy, course, -1, undefined);
+-  recomputeCorridors(copy, [{ cells: cor.cells, bedCm: runningMin(copy, cor.cells), exit: -1 }]);
+-  accumulate(copy);
+-  const widths = widthProfile(copy, params, course, cor.cells, params.riverBandCm, cellCm, estuary, sees);
+-  const out = easeBends(course, widths, sees, (c) => firstSelfTouch(c, params.riverBandCm[0]) === null && planCarve(terrain, c, params.carveMaxCm).firstExceed < 0);
+-  return out.course;
++  const all = own === null ? others : [...others, own];
++  if (all.length > 0) {
++    recomputeCorridors(copy, all);
++    accumulate(copy);
++  }
++  const widths = widthProfile(copy, params, course, own === null ? null : own.cells, band, cellCm, estuary, sees);
++  return easeBends(course, widths, sees, (c) => firstSelfTouch(c, band[0]) === null && fits(c)).course;
+ }
+ 
+ /** §5.1's tier of a delivered trace: 3 after the inlet rung (an attempt), 2 after a carve or re-trace, else 0. */

@@ -3,7 +3,7 @@
 // `hydro` grid, then the river by descent from its inlet with its tributaries, the carve, the corridor's D8 and one
 // accumulation, the width law — writes the flow arrays into the terrain record and returns the water with the rivers
 // added. The steps' order is the design's: hydrology → trace (F-RIVER's carve and re-trace rungs inside, the inlet rung
-// across attempts) → corridor D8 → accumulation once → widths → the carve written into the height raster.
+// across attempts) → the river's course eased where a bank would bend to a point (./ease.ts) → corridor D8 → accumulation once → widths → the carve written into the height raster.
 //
 // The draws (§6.1): `water.river` on the town root, one stream per attempt (attempt 0, then 1 and 2 for F-RIVER's
 // inlet rung, the concern's default cap): an attempt ≥ 1 draws the inlet's shift along its edge first, then every
@@ -17,12 +17,13 @@ import { RAD_PER_CDEG } from '../terrain/primitives.js';
 import { isBaseRung, siteFrame, TOWN_ROOT } from '../terrain/strategy.js';
 import type { SiteEnv } from '../terrain/types.js';
 import { carveJoint, JointBed, planCarve, rasterGeom } from './carve.js';
-import { arcLengths, cellAt, cellIndexAt, lengthQuotient, pointSegDist2, rasterise, type GridGeom, type XY } from './course.js';
+import { arcLengths, cellAt, cellIndexAt, firstSelfTouch, lengthQuotient, pointSegDist2, rasterise, type GridGeom, type XY } from './course.js';
 import { accumulate, d8, recomputeCorridors, type Corridor, type D8Result } from './d8.js';
+import { easeBends } from './ease.js';
 import { cellCount, D8_DX, D8_DY, hydroField, invCols, invOfCols, onBorder, rowOf, type HydroField } from './field.js';
 import { resolveFlats, type FlatsResult } from './flats.js';
 import { priorityFlood, type FloodResult } from './flood.js';
-import { BANK_EASE_SHARE, CORE_SHARE, ESTUARY_FACTOR, ESTUARY_LENGTH_M, hydroParams, type HydroParams } from './params.js';
+import { BANK_EASE_SHARE, CORE_SHARE, ESTUARY_FACTOR, ESTUARY_LENGTH_M, hydroParams, WIDEN_CM, WIDEN_EASED, WIDEN_MAX, type HydroParams } from './params.js';
 import { riverSurface, surfaceCapCm, type RiverSurface } from './surface.js';
 import { descentLine, edgePoint, inletMasks, knotVertices, MeanderDraws, traceRiver, type Inlet, type RiverTrace } from './trace.js';
 import type { RiverBlueprint, RiverLadderUse, RiverOptions, RiverOutcome, RiverReport, RiverRequest, RiverRequested, RiverRun, RiverStrategy } from './types.js';
@@ -405,6 +406,8 @@ export function runRivers(bp: RiverBlueprint, terrain: Terrain, water: WaterSet,
   const params = hydroParams(ctx.tables, rung);
   const reach = arenaReach(frame.value);
   const frameHalf = { x: frame.value.widthCm * 0.5, y: frame.value.heightCm * 0.5 };
+  // The map's own ground: what lies beyond the frame is drawn on no map.
+  const sees = (q: XY): boolean => Math.abs(q.x) <= frameHalf.x && Math.abs(q.y) <= frameHalf.y;
   const extent = rasterGeom(terrain);
   const ladderUses: RiverLadderUse[] = [];
   const requested: RiverRequested[] = [];
@@ -490,7 +493,7 @@ export function runRivers(bp: RiverBlueprint, terrain: Terrain, water: WaterSet,
     for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
       const s = streamOf(attempt);
       const { inlet, edge } = inletOf(field, reach, frameHalf, request.inflowBearingCdeg, s.shift, -1, params.carveMaxCm);
-      const trace = traceRiver(field, inlet, new MeanderDraws(s.stream), { terrain, carveMaxCm: params.carveMaxCm, spacingCm: params.controlSpacingCm, clearanceCm: params.riverBandCm[0], reach });
+      const trace = traceRiver(field, inlet, new MeanderDraws(s.stream), { terrain, carveMaxCm: params.carveMaxCm, spacingCm: params.controlSpacingCm, clearanceCm: params.riverBandCm[0], reach, sees });
       for (const e of trace.events) {
         ladderUses.push({ cause: 'F-RIVER', rung: e.rung === 'carve' ? 1 : 2, name: e.rung, tier: 2, entity: mainId, key: keyOf(attempt), value: e.value });
       }
@@ -511,6 +514,17 @@ export function runRivers(bp: RiverBlueprint, terrain: Terrain, water: WaterSet,
     if (main !== null) {
       mainEdge = main.edge;
       const fits = main.trace.ok;
+      const mouth = request.mouth === 'estuary' || request.mouth === 'delta';
+      // A whole river's course is eased where a bank would bend to a point (hardening round S7, Q400), before anything
+      // reads it. The trace carries the eased course with its knots as they were drawn, so the body's controls are the
+      // trace's, unchanged; beside an eased bend they no longer lie on the course.
+      if (fits && main.trace.end.kind === 'frame') {
+        const eased = easedCourse(field, params, main.course, terrain, cellCm, mouth, sees, main.core ? coreR : Infinity);
+        if (eased !== main.course) {
+          main.course = eased;
+          main.trace = { ...main.trace, course: eased, plan: planCarve(terrain, eased, params.carveMaxCm) };
+        }
+      }
       const course = main.course;
       let corridor: number[] | null = null;
       if (fits && main.trace.end.kind === 'frame') {
@@ -525,7 +539,7 @@ export function runRivers(bp: RiverBlueprint, terrain: Terrain, water: WaterSet,
       // The river is the first chain: alone on the joint bed its bed is planCarve's, so a course that fits the cap (a
       // fitting trace, or one `truncated` to three vertices or more) is laid whole, never cut back.
       chains.push(settled(joint, extent, course, -1));
-      plans.push({ id: mainId, kind: 'river', trace: main.trace, course, corridor, band: params.riverBandCm, mouth: request.mouth === 'estuary' || request.mouth === 'delta', ordinal: 0 });
+      plans.push({ id: mainId, kind: 'river', trace: main.trace, course, corridor, band: params.riverBandCm, mouth, ordinal: 0 });
       const delivered = fits && main.core ? 'full' : 'degraded';
       requested.push({ feature: 'river', delivered, tier: delivered === 'full' ? tierOf(main.trace, main.attempt) : 4, entity: mainId, ...(delivered === 'full' ? {} : { cause: 'F-RIVER' }) });
       outcomes.push({ id: mainId, kind: 'river', attempt: main.attempt, fits, reachesCore: main.core, outfall: fits ? 'frame' : 'sink', maxCarveCm: planCarve(terrain, course, params.carveMaxCm).maxCarveCm, corridor: corridor !== null });
@@ -548,6 +562,7 @@ export function runRivers(bp: RiverBlueprint, terrain: Terrain, water: WaterSet,
           spacingCm: params.controlSpacingCm,
           clearanceCm: params.tributaryBandCm[0],
           reach,
+          sees,
           ...(joinable ? { stop: stopMask } : {}),
         });
         for (const e of trace.events) {
@@ -603,7 +618,7 @@ export function runRivers(bp: RiverBlueprint, terrain: Terrain, water: WaterSet,
     const carves: { course: XY[]; halfWidthCm: number[] }[] = [];
     for (let k = 0; k < plans.length; k += 1) {
       const p = plans[k];
-      const widths = widthProfile(field, params, p.course, p.corridor, p.band, cellCm, p.mouth);
+      const widths = widthProfile(field, params, p.course, p.corridor, p.band, cellCm, p.mouth, sees);
       profiles.push(widths);
       // A course not laid (cut back to two vertices and still past the cap beside the others) is not carved, as
       // carveCourse's refusal left it before this round.
@@ -662,6 +677,23 @@ export function runRivers(bp: RiverBlueprint, terrain: Terrain, water: WaterSet,
   return ok({ water: { bodies: [...water.bodies, ...bodies], bridges: water.bridges }, report }, warnings);
 }
 
+/**
+ * The river's course eased where one of its banks would bend to a point (hardening round S7, Q400; ./ease.ts), or the same
+ * array where none does or no easing fits. The banks are read at the widths the course would have: its own corridor and one
+ * accumulation, on a copy of the field, for `recomputeCorridors` and `accumulate` write four of its arrays in place and the
+ * run's own come later. An eased course must keep what the trace kept: no self-touch at the class's clearance, no cut past
+ * carveMaxCm, and a pass within `coreR` of the frame's centre (the core, for a river that reached it). File-level: shared by path, not part of the package's API (J263 Q1's convention).
+ */
+export function easedCourse(field: HydroField, params: HydroParams, course: XY[], terrain: Terrain, cellCm: number, estuary: boolean, sees: (p: XY) => boolean, coreR = Infinity): XY[] {
+  const copy: HydroField = { ...field, filledCm: field.filledCm.slice(), flatRank: field.flatRank.slice(), flowDir: field.flowDir.slice(), flowAccum: field.flowAccum.slice() };
+  const cor = corridorOf(copy, course, -1, undefined);
+  recomputeCorridors(copy, [{ cells: cor.cells, bedCm: runningMin(copy, cor.cells), exit: -1 }]);
+  accumulate(copy);
+  const widths = widthProfile(copy, params, course, cor.cells, params.riverBandCm, cellCm, estuary, sees);
+  const fits = (c: readonly XY[]): boolean => firstSelfTouch(c, params.riverBandCm[0]) === null && planCarve(terrain, c, params.carveMaxCm).firstExceed < 0 && centreDist2(c) <= coreR * coreR;
+  return easeBends(course, widths, sees, fits).course;
+}
+
 /** §5.1's tier of a delivered trace: 3 after the inlet rung (an attempt), 2 after a carve or re-trace, else 0. */
 function tierOf(trace: RiverTrace, attempt: number): number {
   if (attempt > 0) return 3;
@@ -713,13 +745,46 @@ export function easeWidths(widths: readonly number[], arcs: ArrayLike<number>): 
 }
 
 /**
+ * A width profile held to the river's own size (hardening round S7, Q400): where, at any vertex that `sees`, the width
+ * WIDEN_CM downstream is over WIDEN_MAX times the vertex's own, every vertex from the end up is raised until the width
+ * WIDEN_CM downstream is at most WIDEN_EASED times its own, to the next whole centimetre. The width between two vertices
+ * runs evenly, and past the end it is the last vertex's. The map decides only whether the limit acts, never which vertices
+ * are raised: else a width could fall where the river crosses the map's edge. So none falls downstream where none did, none
+ * is lowered and none passes the largest downstream of it. A profile without such a growth is returned as it is, the same
+ * array. File-level: shared by path, not part of the package's API (J263 Q1's convention).
+ */
+export function limitGrowth(widths: number[], arcs: ArrayLike<number>, sees: (v: number) => boolean): number[] {
+  const out = [...widths];
+  /** Calls `visit` for each vertex from the last up, with the width WIDEN_CM downstream of it as `out` then stands. */
+  const upstream = (visit: (v: number, ahead: number) => void): void => {
+    let j = out.length - 1;
+    for (let v = out.length - 1; v >= 0; v -= 1) {
+      while (j > v && arcs[j] - arcs[v] > WIDEN_CM) j -= 1;
+      let ahead = out[j];
+      if (j + 1 < out.length) ahead += (out[j + 1] - out[j]) * lengthQuotient(arcs[v] + WIDEN_CM - arcs[j], arcs[j + 1] - arcs[j]);
+      visit(v, ahead);
+    }
+  };
+  let acts = false;
+  upstream((v, ahead) => {
+    if (ahead > WIDEN_MAX * out[v] && sees(v)) acts = true;
+  });
+  if (!acts) return widths;
+  upstream((v, ahead) => {
+    if (ahead > WIDEN_EASED * out[v]) out[v] = Math.ceil(lengthQuotient(ahead * 10, WIDEN_EASED * 10));
+  });
+  return out;
+}
+
+/**
  * The width profile (§4.2 S1 (3)): at each course vertex w0 · acc^0.4 from the accumulation of its hydrology cell
  * (on a corridor, the corridor cell's), never narrower than upstream (O1 (b): width never decreases downstream),
  * clamped to the class band. Where that law steps up, the course upstream of the step widens towards it, each bank by at
- * most BANK_EASE_SHARE of the course gone (`easeWidths`). Last, the basic estuary widens the last ESTUARY_LENGTH_M of the
- * eased profile to ESTUARY_FACTOR times.
+ * most BANK_EASE_SHARE of the course gone (`easeWidths`); a river still nearly doubling within a house row or two is widened
+ * further up (`limitGrowth`), if that happens on the map (`sees`; absent, everywhere). Last, the basic estuary widens the
+ * last ESTUARY_LENGTH_M of that profile to ESTUARY_FACTOR times, on top of the limit.
  */
-export function widthProfile(field: HydroField, params: HydroParams, course: readonly XY[], corridor: readonly number[] | null, band: readonly [number, number], cellCm: number, estuary: boolean): number[] {
+export function widthProfile(field: HydroField, params: HydroParams, course: readonly XY[], corridor: readonly number[] | null, band: readonly [number, number], cellCm: number, estuary: boolean, sees: (p: XY) => boolean = () => true): number[] {
   const g = field.grid;
   const onCorridor = new Map<number, number>();
   if (corridor !== null) corridor.forEach((c, k) => onCorridor.set(c, k));
@@ -739,7 +804,7 @@ export function widthProfile(field: HydroField, params: HydroParams, course: rea
     law.push(law.length > 0 && law[law.length - 1] > w ? law[law.length - 1] : w);
   }
   const arcs = arcLengths(course);
-  const out = easeWidths(law, arcs);
+  const out = limitGrowth(easeWidths(law, arcs), arcs, (v) => sees(course[v]));
   if (estuary && course.length > 1) {
     const total = arcs[arcs.length - 1];
     const e = ESTUARY_LENGTH_M * 100;

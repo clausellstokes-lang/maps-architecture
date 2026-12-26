@@ -55,6 +55,47 @@ export const ESTUARY_FACTOR = 2.5;
  */
 export const BANK_EASE_SHARE = 0.125;
 
+/**
+ * The bends of a bank (hardening round S7, Q400; ./ease.ts). A bank bends to a point where it turns by more than a right
+ * angle (its cosine under BANK_POINT_COS) over arms of BANK_ARM_CM. The course there is eased until the bank turns by less
+ * than some 80 degrees (BANK_EASED_COS), or, where no easing comes so far, by less than some 87 (BANK_CLEAR_COS).
+ */
+export const BANK_ARM_CM = 3000;
+export const BANK_POINT_COS = 0;
+export const BANK_EASED_COS = 0.17;
+export const BANK_CLEAR_COS = 0.05;
+
+/**
+ * An eased stretch (hardening round S7, Q400; ./ease.ts): its vertices stand EASE_STEP_CM apart; it reaches, on either
+ * side of the place, the river's width and as many bank arms as EASE_SPANS says, the shortest that serves; it is smoothed
+ * for as many rounds as EASE_ROUNDS says, the fewest that serve. EASE_PLACES bounds the places of one river.
+ */
+export const EASE_STEP_CM = 500;
+export const EASE_SPANS: readonly number[] = Object.freeze([3, 5, 8, 12]);
+export const EASE_ROUNDS: readonly number[] = Object.freeze([4, 8, 16, 32, 64, 128, 256, 512, 1024]);
+export const EASE_PLACES = 64;
+
+/**
+ * The growth of a river's width (hardening round S7, Q400; strategy.ts `limitGrowth`). BANK_EASE_SHARE gives every river
+ * one slope, which nearly doubles a river of 20 m within 60 m. Where the width WIDEN_CM downstream is over WIDEN_MAX times
+ * a vertex's own, the profile is raised until none is over WIDEN_EASED times. Two numbers, so that a river just at the
+ * first is left alone and one past it ends well below it.
+ */
+export const WIDEN_CM = 6000;
+export const WIDEN_MAX = 1.5;
+export const WIDEN_EASED = 1.3;
+
+/**
+ * The last try's knots (hardening round S7, Q400; ./trace.ts). LOOSE_SCALES: the scales of spacing and offsets each cell of
+ * the descent line goes through before its own centre is a knot. LOOSE_REACH: the cells on either side of a failure that go
+ * one scale down with it. LOOSE_TRIES: the redrawings at the most. LOOSE_SEEN_CM: a line with less of its length on the map
+ * keeps its cells' centres.
+ */
+export const LOOSE_SCALES: readonly number[] = Object.freeze([1, 0.5, 0.25]);
+export const LOOSE_REACH = 3;
+export const LOOSE_TRIES = 160;
+export const LOOSE_SEEN_CM = 40_000;
+
 /** One rung's hydrology and river cells (terrain.json) in the units the code reads. */
 export interface HydroParams {
   rung: BaseRung;
