@@ -1741,3 +1741,195 @@ the test size 1 to 40; flat on 240, 300 and 400 ha 1 to 20, river on each 1 to 1
     unwalled stages; `courses` would take it for all by one condition less, and moves two second walls of 204. (4) `docs/ARCHITECTURE.md` §4.4 S5a, S5b and the count: `design-sentences.json`
     has the sentences; of S10's own, the draw by `growth.weight`, `outsideFall` and `outsideLeastHa` is S15's and not built here. (5) A river wider than 300 m under a gate road: the edge is two rings, and
     holds one bank (made ground, 320 m): J896's round.
+
+## Hardening round S15 (lane `build/M0-c-04-fix-s15`, 2026-12-25 – 2026-12-26) — the builder's row-by-row outcome
+
+The session's hardening round S15 of the item (Q268, Q314; J848, J855, J886, J888, J889, J897; J237 (2), J238, J264 / N-58, J290,
+J263 Q1): how the land outside the last wall is shared out. Base: the integration tree at 1a18eb3a. Choices row C-0860, CLEAN-ROOM row
+L-1430. LOANS: of M0-c-05 `growth/proposals.ts`, `prune.ts`, `capacity.ts`; of M0-x-04 `pipeline/base.ts`; `test/pipeline/base/table.test.ts`
+(`streamKeys`); of M0-e-04 `test/districts/ribbon-towns.test.ts`. Scratch: `/home/user/maps-scratch/waves/c04s15/` (`tools/census.mts`, one
+town a process; `run.sh`, `show.py`, `cmp.py`; `mutants.py`, `mut.py`).
+
+**WHAT THE NEXT ROUND READS.** `StageBoundary` (boundary.ts), all three absent where there is none:
+* `lanes`: a list of `GivenLane`, `{ line, way, kind }`, `kind` `'row'` or `'cluster'`, the rows' first; a large cluster has two that begin at one point.
+* `loose`: the clusters' rings, counter-clockwise, those alone that stand (one a later road took is gone, with its lane); `looseCm2`, a field the entry does
+  not name: the land of the clusters that stand, those joined to the edge by a top-up among them. S5d's quota and the option `lessCm2` read it.
+* `source.from`: each node's road by its place in the list. The rows' nodes keep the road they were settled from, their value is 0.
+* THE ORDER of LINE 1's roads is a function of its own, `roadOrder(leaving, old, numbers)`: places in the list, before any falls out; `roadWeights` then
+  gives the weights by rank. S20 puts the bridge's road in between the two.
+* The report is `GrowthStage.outside`: `fall`, `roads` by rank, `rows`, `clusters` (those a road took marked `left: 'road'`, and `fell`, why a row has none).
+
+110. **N-110 LINE 1 — the roads that leave the last wall share the land outside unevenly: FIXED, PINNED.** `roadSources`, `roadOrder`, `roadWeights`,
+    `ribbonField`'s `weights` (boundary.ts); `outsideWall` and `weightStream` (mainRoads.ts); `mainRoadsStep`'s fourth argument; `s5bStage` hands on both streams.
+    **Read of the text where it was silent:** a road's land in the report is counted without the rows' nodes, which are told apart; a road's edges count as road
+    whatever its weight. **Measured** (40 towns of CITY, flat and river 1 to 13, relief-60 1 to 14, drawn walls; the middle, range in brackets): the largest road
+    holds 0.43 of the roads' land (0.23 to 0.66), the two largest 0.70 (0.46 to 0.92), 2 of 8 gates are bare (0 to 4); on 10 of 40 the second in rank or a later one holds
+    the most, as the entry says it may. Flat CITY 3: r 0.561, eight roads, two bare, the largest 0.40; flat CITY 2: three bare, 0.47.
+    **PINS:** `shares.test.ts` (the rank, the weights, the floor read again after each that falls, a shared node; the made town at two turns of the cross: 16.0, 7.5, 4.4, 2.1 and 16.3, 7.5, 4.2,
+    2.1 ha; the number read by place on a list whose second road stays; 64 roads; evenly shared it is S10's ribbon to the last bit), `towns-named.test.ts`, `towns-flat`,
+    `-river` and `-relief-60.test.ts` (30 towns: the earlier stages as with equal weights), `checks.ts` (the field of every ribbon of the 100-seed bar by a search written anew).
+111. **N-111 LINE 2 — a suburb ends at a reach of its own from its gate: FIXED, PINNED.** `ribbonField`'s `reachesCm`, `suburbReach`. The farthest land of a road lies 1 190 m from its
+    gate's node at the middle of the 40 towns, never over 1 200; without the line river CITY 4 at a share of 0.45 goes out 1 757. No town is short.
+    **ONE FIGURE OF THE PIN IS NOT SO:** with 200 ha asked of the made town the fourth road ends 671 m out and not within two steps of its 812; the first three end at 1 200, 1 024 and
+    900. The fourth comes to 812 at 320 ha. The test asks each at the land where it holds. **PINS:** `shares.test.ts` (30 ha: the same edge; 200 ha; the island; one road alone, capped),
+    `towns-named.test.ts` (the ten towns at 0.45, 1 225 m read from the roads' first nodes outside: from the wall's own gate it is up to 1 261, for the enclosure's edge stands up to 60 m off the wall).
+112. **N-112 LINE 3 — rows of plots along the last wall: FIXED, PINNED.** `wallside.ts` (`wallRows`), `outsideWall`; the loan in `proposals.ts` (`layGiven`, `S5cRecord.given`).
+    The 40 towns have 97 rows, five have none, two fell to the share; 215 m long at the middle (64 to 391), 0.032 of the land asked (0 to 0.078); no lane of 84 towns refused; the
+    farthest point of a lane outside the stage's edge 19 m; no lane crosses a main road. Flat CITY 3 has one row of 230 m, CITY 5 two of 85 and 280.
+    **Read of the text:** good ground is asked from 10 m on; two lanes that leave one point share one T (`snapArm`), and a lane that runs across another way has an X there.
+    **ONE ROW OF 97 IS NO DISTRICT'S, NOT MENDED HERE:** flat CITY 9's third, 65 m long. Beside the gate, where the strip stops at the road's corridor, its ground touches the wall's line for a few metres;
+    so `grow.ts` asks 20 m of width of it (`scrapWidthCm`) and not the 10 of land that meets no wall (`apartScrapWidthCm`); it has 19.5, and the wall's strip takes it. The lane stands, the
+    2 900 m² beside it stay bare. CURE, M0-e-04's: `meetsWall` counts a district only where it shares more than some 20 m with the wall's line. Pinned as it is (`towns-case.ts`).
+    **PINS:** `wallside.test.ts`, `given-lanes.test.ts`, the towns.
+113. **N-113 LINE 4 — loose clusters: FIXED, PINNED.** `clusters.ts` (`clusterPlan`, a row's numbers alone; `looseClusters`; `crossedClusters`; `withClusters`; `widerRibbon`, the top-up's), `lessCm2`; the
+    loans: the rings in `growthArea`'s region, features and box, in the trim, in S6's input; the quota and the top-up in `capacity.ts`. The 40 towns: 270 clusters, 7 a town (4 to 8), 0.080 of the
+    land asked (0.045 to 0.142), one 1.4 ha (0.4 to 4.8), 49 of them large, 203 lanes; the farthest house 1 225 m from its gate at the middle, 1 438 at most; no two nearer than 85 m.
+    **What differs from the trial's file, the text ruling:** a road's suburb ends where B1 ends, also after a cluster was laid on it; the distances are read on the exact ring and not on points 10 m
+    apart; 30 m from every lane given before is asked of the plots too (a cluster would have lain over another's lane); water is asked of the faces beside the nodes. A side's two parts
+    overlap by a metre before the union: where they only met along the cut they came apart in the rounding (flat CITY 3). Vertices nearer than a metre are left out of a ring.
+    `landCm2` is the ring's own area, the 2 or 3.5 m over the road in it: that is what is taken off the land asked and off the quota.
+    The edge taken again for less land may bulge by a few metres where it is smoothed anew: river CITY 9 has a cluster 57.6 m from the edge, 60 from the one it was placed by.
+    **THE THREE RULES NEVER TRIED BEFORE** (addendum (5)) each have a made case in `clusters.test.ts`: the 30 m between given lanes, the sharp corner, the lane crossed alone.
+    **LEFT OUT FOR A LATER ROAD: 22 of 292** (7.5 in a hundred; the trial 4.4), at most two a town; the stage is that much short, 6 ha at most (addendum (6): accepted).
+114. **N-114 A LOOSE RING IN S6 AND S8 (addendum (4)), ten towns to S8** (flat 2, 3, 4, 9, 10, river 4, 8, relief-60 3, 5, 6; S8 refused nothing, no ground left uncut). On the 40 towns every ring with a main road
+    through it and plots on both hands is TWO districts (135 of 135), one on a lane, or with plots on one hand, ONE (135 of 135). The two are 0.19 to 2.6 ha each, and the road is
+    the border between them: the map shows a road through a hamlet, as it would with one district, and each side is cut into blocks by itself; nothing else is seen. It is no fault, and no rule here can mend it: S6 counts them beside
+    the law's number (`report.apart`). Should they be one, the cure is M0-e-04's: within a ring a merge across a street (`alone` in `grow.ts` forbids it). A ring with plots on one hand of a main
+    road leaves the 3.5 m over the road open (0.05 to 0.12 ha, under the 1 000 m² of a scrap).
+    Blocks: 2 to 17 a cluster, 2 to 3 on a small one. Outside the wall 20 blocks of 8 259 on the ten are over 7 000 m², the largest 10 011: 17 of them one-plot sides of clusters, which S8 does not cut across, as a row (J889).
+    M0-e-06 samples the settlement's inside by `S6Output.perimeter`, which holds no ring: its receipts do not see the clusters. Named, no more.
+115. **N-115 THE REFUSAL CENSUS (J264 (4), J290), 84 towns, before → after: 0 → 0.** Flat and river CITY 1 to 13, relief-60 CITY 1 to 14, relief-60 at the test size 1 to 20, flat and
+    river on 240, 300 and 400 ha 1 to 4 each, drawn walls, S1 to S6. The walls and their gates are the same on all 84, and so are the count of main roads asked, the roads laid (202), `short` (2) and `unserved` (0); the older roads' and
+    streets' lines are the same to 2 cm on 30 of them (a new T or X on one is laid on the lattice, and its line with it). The count of districts inside is within one of
+    the law's on all 84. Families `growth.*` and the item's registers draw nothing new. No lawful input is refused; a cluster or a row that finds no place, and a lane the arrangement declines, are reported and stop nothing.
+116. **N-116 the mutants: 57, 57 red**, in three mirrors (since deleted), each against the file that pins it (`mut/*.rc`, `mut/*.log` in the scratch).
+
+    | mutant | red in |
+    |---|---|
+    | LINE 1: the weight for its root; the weights on the start values; later roads among the old; the number by rank; the bare part lost; the whole town's land; the picks' stream (7, the entry's) | `shares`, `towns-named` |
+    | the stage hands on the picks' stream; a shared node the later road's; the block of 64 (3) | `growth`, `shares`, `towns-named` |
+    | LINE 2: from the plaza; the weight for its root; one reach; along the cost; the enclosure's values lost; the cut after the threshold (6, the entry's) | `shares` |
+    | no reach asked by the stage (1) | `towns-named`, river 4: 1 757 m |
+    | LINE 3: the land from the row's start; on top of the share; the lane at 20 m; after the queue; streets on the lane; the chance anew; the block cut short; the first dropped; the whole town; before its gate; the drawn length (11, the entry's) | `wallside`, `given-lanes`, `towns-flat` |
+    | the lane of a road along the face from the crossing; stretch 0 at the ring's first gate; a top-up's lanes (3) | `wallside`, `top-up` |
+    | LINE 4: one depth; the whole range; the middle cut; the start; the lane straight; on top of the share; by the count that stand; the gap from the gate; the outline's box; the strip; the seam; the sides alike (12, the entry's) | `clusters`, `top-up`, `towns-flat` |
+    | no 30 m between lanes; plots on a lane; the sharp corner; the lane crossed alone; the crossed cluster kept (5) | `clusters`, `towns-flat` |
+    | the rings no edge; the trim at the outline; on the quota; the top-up's asking; the rim in the rings; a met ring left; on the water; none large by rule; the 80 m (9) | `top-up`, `clusters` |
+
+    The strip (4k) was laid as the entry describes it, from the middle to each ring: red at `towns-flat` 1, for the edge then lies farther out than it may.
+117. **N-117 the gates, on the final files (2026-12-26).** `install --frozen-lockfile`, lint (`probe-red ok`) and build exit 0; the content scan 0 unreviewed. **NEAR at full strength**
+    (`test/growth`, `test/districts`, `test/pipeline/base`; seed 792768501): 78 files, 774 passed, 37 red. 29 stand in the base's list; the other eight are the eight of `s5cd` in N-118. Of `s5ab` seven are red, all the base's (`held` ×4, `held-coarse` 197,
+    `later-course` relief-3000 11, `later-towns` 240 ha); the 100-seed bar is green over the shared fields.
+    The two files of `test/growth` that read sources from disk at 1 000 runs: 24 passed (seed -1298986217). RELATED@1000 was not run (the round's order).
+118. **N-118 the six neighbour folders at 10 runs (seed 779804154), every red with its clause.** 1 845 passed, 75 red: 60 stand in the base's list, three were an assertion this seat had added to `towns-case.ts` while the run stood (eased: a lane at a corner of the wall lies up to 15 cm farther out; green in NEAR). NEW against `reds-j3b.txt`, twelve:
+    * `enceinte/bend.test.ts`, river at the test size 2 (the chord of `gate:w2` in two pieces), and `infill/plan/judge.test.ts` ('split', more than ten of 10 runs): THE BASE'S, with the same
+      words (run there). The first is no named town's luck: since the edge is S6's perimeter itself (M0-e-04 S8), it runs over the river across the wall's chord 4 m from the bank, and S6 lays a vertex on it.
+    * two of our own, re-stated: `s5ab/held.test.ts` relief-60 13 (the set laid again must be asked for the clusters' land less) and `s5ab/later-towns.test.ts` river 9 (land up to 265 m from a road where 250 was allowed:
+      LINE 2, a capped suburb is wider).
+    * `s5cd/capacity.test.ts` ×4 — LINE 4: the stand-in demand and the top-up's asking are the quota LESS the clusters' land; the tests ask for the whole. In the fourth the wider edge also makes good a
+      cluster that a road took (1.8 ha).
+    * `s5cd/edge.test.ts`, flat 86 and 31 — LINE 4: the test reads the last stage's edge alone, and 32 and 30 points of streets stand in the clusters' rings. With the rings and the given lanes read too no street of
+      either runs more than 0.1 m off the land.
+    * `s5cd/prune.test.ts` seed 3 (and seed 2, red before, with other words) — LINE 4: a cut at a ring is read as 240 m off the edge.
+    * `s5cd/rim.test.ts` seed 31 (`way:55`) — a named street of a stage that is another now.
+    Red before with other words, all of `s5cd` (`rim` ×2, `seeds` 2, 3, 6, `trim` ×3, `prune` 2): the last stage of a named town is another. None shows a broken rule.
+119. **N-119 for the session.** (1) M0-c-05's tests of N-118, on the chain's last tree: `capacity` (quota less `boundary.looseCm2`), `edge` and `prune` (`[outline, ...loose]` and the lanes). (2) M0-e-04: `meetsWall` (N-112),
+    and whether a hamlet on a road is one district (N-114). (3) M0-e-06: the clusters are in no sample (N-114). (4) A NEW PLACE in M0-work.json: `growth/wallside.ts` and `growth/clusters.ts` are no
+    item's `owns` there; they are recorded as `build-M0-c-04-s15-files`. The loans in M0-c-05's, M0-x-04's and M0-e-04's files are named here and in C-0860 for their records. (5) The bridge's place in the rank (S20): between `roadOrder` and
+    `roadWeights`, in `outsideWall`. (6) One town of 84 (relief-60 at the test size 4) has 0.2 ha of its last stage as an island over the water, in no edge: S10's reach over water and not LINE 2's cut, for the base has three such towns of the 84.
+
+## Closing check of hardening round S15 (lane `check/M0-c-04-close-s15`, 2026-12-26)
+
+Verdict PASS (`checks/M0-c-04-s15.md`). The rows below are notes, none a blocker, each with its handling. The lane's evidence is
+in the verdict file's tables; its scratch (`/home/user/maps-scratch/waves/check-M0-c-04/s15/`) is not under `plat/`.
+
+120. **N-120 LINE 3's record has no `free face` of a patch.** The entry: "the stage's report names p, the stretches, each patch (gate, side,
+    length, depth, land, free face), the dropped ones with the reason, and the lanes' lengths". `WallRow` (wallside.ts 72 – 85) has `stretch`,
+    `gate`, `side`, `fromCm`, `lengthCm`, `depthCm`, `landCm2`, `laneCm`, `dropped`; `RowsReport.stretches` has each stretch's whole length. How much
+    of the face was free and good where the row was laid (what the 60 m is asked of) is computed (`end − begin` against `limit`) and not kept.
+    Nothing reads it: the towns' pin of the bare half of the free face measures the face itself. HANDLING: one more field of `WallRow`
+    (`freeCm`, the free good face from the row's beginning to where it ended or met its limit) in the item's next round that opens wallside.ts
+    (S20); additive, no shift. Not a blocker: no reader, no wrong result.
+121. **N-121 LINE 2's reach is read from where the road leaves the ENCLOSURE, which is the rule; the ten towns' 1 225 m holds there.** The entry's
+    pin says "from the nearest gate"; `towns-named.test.ts` reads it from the roads' first nodes outside the enclosure (`gateNodes`), and the builder
+    (N-111) tells that from the wall's own gate it is up to 1 261 m, the enclosure's edge standing up to 60 m off the wall. The source follows
+    the entry's own definition of the SOURCE. HANDLING: the design's sentence (design-sentences.json) should say "from where its road leaves the
+    walled town's edge", or name the up to 60 m; the session's, when it lays the sentences. PLAUSIBLE (read, not re-measured).
+122. **N-122 the made town's fourth road ends at 812 m at 320 ha asked, not at 200 (the builder's N-111): so it must be.** Uncapped, a road's reach
+    goes with the root of its weight: the fourth's is 0.354 of the first's. At the land where the third just reaches its 900 m (the first's
+    uncapped reach 1 800 m) the fourth stands at 637 m; it comes to 812 m only where the first would stand 2 297 m out. The entry's figure for
+    the fourth at 200 ha was the session's reading and cannot hold with its own weights; the test asks each road at the land where it holds
+    (`shares.test.ts`, 200 ha for three, 320 ha for the fourth). No change asked.
+123. **N-123 SAID AT ONCE — one row of plots is no district's: flat CITY 9's third (65 m), the builder's N-112.** The entry's pin "every row of
+    plots of flat CITY 4, 9 and 10 in a district" holds for every row but this one, and `towns-case.ts` pins it as it is (`['way:19']`). The cause
+    is M0-e-04's (`meetsWall` asks 20 m of width of ground that touches the wall's line for a few metres beside the gate); rule (1) of a
+    hardening round: reported, not built. The lane stands and fronts 2 900 m² of bare ground: seen on the map as a lane with nothing on it.
+    HANDLING: M0-e-04's next round (`meetsWall` by a shared length), with this town as its pin; then the exception in `towns-case.ts` goes.
+124. **N-124 what a ring is in S6 and S8 (the addendum's (4)), the checker's own towns.** S6, 325 rings on 64 towns (flat, river and relief-60 CITY 11 on,
+    relief-60 at the test size 1 to 20, two frames of 400 ha): 176 are one district, 149 two; of the 286 rings up to 2 ha 110 are two; one lattice
+    point of 6 864 inside the rings is no district's. S8 (flat, river and relief-60 11, 21 rings): refused none; a district of a ring has 1 to 12
+    blocks, 1 to 8 on a ring under 2 ha, all `sprawl`; in a ring of two a district is 0.2 to 1.9 ha. The builder's N-114 (two where a main road runs
+    through with plots on both hands) agrees in kind with these counts. Seen on the map: a road through a hamlet, each side cut by itself. Ruled no
+    line of S15 (the managing session, 2026-12-26 01:43Z, (2)). HANDLING: M0-e-04's next round, if one district is wanted (a merge across a street
+    within a ring); M0-e-06's samples do not reach the rings (named).
+125. **N-125 NEAR's reds: 37 at full strength (seed 781420246), none a load flake.** 29 stand on the base's list (`reds-j3b.txt`, by file and title) and
+    are red with the four lines off too. Eight do not, all M0-c-05's `s5cd`: `capacity` ×4 (three read the stand-in demand against the WHOLE quota,
+    line 59 — with `q` less `boundary.looseCm2` the two SMALL towns are green, seed 1 `{}` then meets N-129 at line 62; the fourth asks that a top-up
+    grow by exactly the extra land, where it also asks back the land of a cluster a road took), `edge` flat 31 and 86 (the edge read without the
+    rings; with the rings and the given lanes no street of either is more than 0.23 m off the land), `prune` seed 3 (a cut at a ring read against
+    the outline; with `[outline, ...loose]` seeds 1, 2 and 3 are green), `rim` seed 31 (`way:55`: a named street by its numbers, red with the lines
+    off too). HANDLING: the session's, on the chain's last tree (ruling (4)): `capacity.test.ts` 59 `q − (boundary.looseCm2 ?? 0)`, 62 and 186 a
+    tolerance that N-129 and the taken cluster explain; `edge.test.ts` 270 `rings = [outline, ...loose, wall]` and the given lanes' lines;
+    `prune.test.ts` 97 – 101 over `[outline, ...(boundary.loose ?? [])]`; `rim.test.ts` 157 – 163 re-read on the new town.
+126. **N-126 FOR THE SESSION — one town of the 240 ha frame is refused, in the tree and with the four lines off alike.** `FLAT_BLUEPRINT` (or
+    `RIVER_BLUEPRINT`: the same town there), `size.areaHa` 240, `rings: 'drawn'`, seed 8: S5 ends `E_SELF_INTERSECT` before a street is proposed
+    (every work counter of S5 at 0). Seeds 5, 6 and 7 of that frame and 5 to 8 of 300 and 400 ha are not refused; nor is any of 62 towns at CITY
+    and at the test size. J290: input LAWFUL, geometry OUR OWN INTERMEDIATE, verdict MAKE-IT-SUCCEED. Not this round's (the count is 2 of 24
+    derivations with the lines on and off), and not found by the builder's seeds 1 to 4. No base tree stood on this machine: that the base has it
+    is read from the plain cells (the field S10's to the byte, the round's own pin) and from the base's list, which has the same frame red in
+    `s5ab/later-towns.test.ts`. HANDLING: a queue row for M0-c-04 (S20 or the hardening pass), this town its pin.
+127. **N-127 a missing pin, with its test — a road's reach is its own on a TOWN.** The checker's mutant M2c (`reaches[i] = suburbReach(1, reach)` in
+    `outsideWall`, mainRoads.ts: one reach for all) lived on every pin: `suburbReach` is held by the made town, but the towns ask only that no land
+    lie past 1 225 m and that `farthestCm ≤ reachCm`, and 1 200 m holds them all. The source is right. The test below (tried in a mirror: green on
+    the tree, red with the mutant, 'place 0: expected 120000 to be 104925') is for `packages/layout/test/growth/s5ab/`, as a file of its own or in
+    `towns-named.test.ts`; the managing session lays it (the addendum: a missing test alone fails no round).
+
+    ```ts
+    // A town's roads each end at the reach their own weight gives them (M0-c-04 S15 LINE 2, the wiring in `outsideWall`): the closing
+    // check's mutant M2c (one reach for all, `suburbReach(1, reach)`) lived on every town pin, for 1 200 m holds them all.
+    import { expect, it } from 'vitest';
+    import { FLAT_BLUEPRINT } from '../../../src/index.js';
+    import { suburbReach } from '../../../src/growth/boundary.js';
+    import { shared, throughS5 } from './towns.js';
+
+    it('flat CITY 3: a road with a weight has the reach of that weight, 1 200 m the first and less each next; a bare one has none', { timeout: 240_000 }, () => {
+      const out = shared(throughS5({ ...FLAT_BLUEPRINT, rings: 'drawn' }, 3, {}));
+      const weighed = out.roads.filter((r) => r.weight > 0);
+      expect(weighed.length).toBeGreaterThanOrEqual(2);
+      for (const r of out.roads) expect(r.reachCm, `place ${String(r.place)}`).toBe(r.weight > 0 ? suburbReach(r.weight, [60_000, 120_000]) : 0);
+      expect(weighed[0].reachCm).toBe(120_000);
+      for (let i = 1; i < weighed.length; i += 1) expect(weighed[i].reachCm).toBeLessThan(weighed[i - 1].reachCm);
+      expect(weighed[weighed.length - 1].reachCm).toBeGreaterThan(60_000);
+      for (const r of weighed) expect(r.farthestCm).toBeLessThanOrEqual(r.reachCm);
+    });
+    ```
+128. **N-128 a precaution with no pin: the metre by which a side's first part reaches into its second (`landOf`, clusters.ts 443 – 450).** Mutant M4k1
+    (the pieces returned without the overlap) lived on all 14 files: on every ring of the tests the two bands meet along one edge and the union
+    is one ring without it. The entry promises nothing here; the comment gives the reason (two bands that only meet along an edge may come apart
+    in the rounding where the line bends at the cut). No input is known that needs it. HANDLING: M4 — a property over random row numbers on a
+    bent lane: every standing cluster's `ring` is one ring whose area is its record's land plus the bands over the road, within 1 %.
+129. **N-129 the level set fills lattice nodes between a row of plots and the enclosure, and two records count them.** Where a row stands along the
+    wall, a node on the wall's line that is neither the enclosure's nor the row's lies between nodes at 0 on both hands, and `levelSet` selects
+    it whatever its value. (a) `OutsideRoad.farthestCm` counts it to the road it was settled from: on flat CITY 21 and river CITY 21 one road's
+    `farthestCm` is 1 007 and 968 m against a reach of 850 m — two nodes of 6 967, 1.2 and 3.7 m from the wall's line, their value +∞. No suburb
+    lies past its reach; `towns-case.ts`'s `farthestCm ≤ reachCm` holds on CITY 1 to 10 and would be red on these two. (b) `set.selected` holds
+    more land than `landCm2` / `addedCm2` say (the threshold's): eight cells (0.43 ha of 94) on `fixtureGrown(1, {})`, which is what
+    `s5cd/capacity.test.ts` 62 meets once its line 59 reads the quota less the clusters. These are the nodes inside the wall's course that the
+    last walled edge left out (known, the addendum's (3), mended in S20). HANDLING: S20 — with the edge on the wall's course the gap closes; until
+    then `outsideWall`'s report may skip a node whose `field.T` is +∞ (one condition in the loop at mainRoads.ts 1556 – 1560, no shift of any
+    geometry). Then pin both towns. Not a blocker: no geometry is wrong, the record is off by two nodes in 2 of 62 towns.
+130. **N-130 a ring 53 m from the stage's edge (flat CITY 15), where the text says 60.** The rule reads a cluster's land each 10 m along each side at the
+    road, at half its depth and at its back; a corner of the ring between two such points can stand nearer. Of 323 rings on 62 towns one is under
+    60 m from the edge (53.0), none under 60 m from the wall (65.5 the least), none under 80 m from another (84.7). The made town's pin (none nearer
+    than 60 m) is green. HANDLING: M4, if the 60 m is meant of the ring itself — test the ring's own vertices too in `laid`; a tightening, no
+    wrong result.

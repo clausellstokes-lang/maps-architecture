@@ -24,6 +24,7 @@ import { bandOf, loadTable, type BandCuts } from '@plat/tables';
 import type { EnceinteEnv } from '../enceinte/types.js';
 import { quot } from '../siting/geom.js';
 import { HA_CM2, stageBoundary, type StageBoundary } from './boundary.js';
+import { widerRibbon } from './clusters.js';
 import { growthStart, mainRoadsStep, mainRoadStream, traceStep, type GrowthInput, type GrowthState, type S5Input } from './mainRoads.js';
 import type { XY } from './legality.js';
 import { acceptedStreets, growthStep, growthStreams, keepRecord, type GrowthRuleOptions, type GrowthStreams, type S5cRecord, type StreetGrowOptions } from './proposals.js';
@@ -373,7 +374,8 @@ function clamp01(v: number): number {
  * (by the household shares when it has none).
  */
 export function standInDemand(state: GrowthState, k: number, landCm2: number, builtCm2: number, landByBand: readonly number[], shares: readonly number[]): CapacityDemand {
-  const quota = (state.slice.site.land.stagesHa[k - 1] + (state.folded[k - 1] ?? 0)) * HA_CM2;
+  // The land of a ribbon's loose clusters is the stage's, and in no node: off the quota (M0-c-04 S15).
+  const quota = (state.slice.site.land.stagesHa[k - 1] + (state.folded[k - 1] ?? 0)) * HA_CM2 - (state.stages[k - 1]?.boundary?.looseCm2 ?? 0);
   const share = landCm2 >= 1 ? quot(builtCm2, landCm2, 'area', 'built share') : 0;
   const total = quota * share;
   if (!(builtCm2 >= 1)) return { bandsCm2: shares.map((s) => total * s) };
@@ -438,10 +440,11 @@ export function capacityStep(state: GrowthState, k: number, streams: GrowthStrea
   const site = state.slice.site;
   const stagesHa = site.land.stagesHa.slice();
   stagesHa[k - 1] += quot(extra, HA_CM2, 'count', 'top-up ha');
-  // A ribbon grows on over the field its own boundary was laid by, along the gate roads, and stays one; every other stage over T.
+  // A ribbon grows on over the field its own boundary was laid by, along the gate roads, and stays one, with its lanes and loose
+  // clusters; every other stage over T.
   const ribbon = b.ribbon === true;
-  const wider = stageBoundary(ribbon ? b.source : state.field, k, { stagesHa }, { enclosure: b.set.selected, ...(b.spanReachCm === undefined ? {} : { spanReachCm: b.spanReachCm }) });
-  const grown: StageBoundary = ribbon ? { ...wider, ribbon } : wider;
+  const wider = stageBoundary(ribbon ? b.source : state.field, k, { stagesHa }, { enclosure: b.set.selected, ...(b.spanReachCm === undefined ? {} : { spanReachCm: b.spanReachCm }), ...(b.looseCm2 === undefined ? {} : { lessCm2: b.looseCm2 }) });
+  const grown: StageBoundary = ribbon ? widerRibbon(state.kernel, wider, b) : wider;
   const rungs: BudgetRung[] = [{ cause: 'F-BUDGET-STAGE', rung: 'top_up', shortfallCm2: check.shortfallCm2 }];
   // The rim's streets continue the stage's acceptance index (§6.3; no lineage key reused).
   const rim = growthStep(state, k, streams, { ...opts, boundary: grown, inner: b.set.outline, firstIndex: acceptedStreets(state, k) });

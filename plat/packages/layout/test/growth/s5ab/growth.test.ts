@@ -3,14 +3,14 @@
 // the stage-2 enceinte and its gates, the S5b roads' ways and junctions, T one field re-settled (never recomputed per
 // stage), the run deterministic, the Stage declarations, a folded stage's bookkeeping.
 import { describe, expect, it } from 'vitest';
-import { STAGES, type ConcernId, type Kernel, type KernelTx, type LatticePoint, type StageId, type Stream } from '@plat/kernel';
+import { CONCERNS, STAGES, type ConcernId, type Kernel, type KernelTx, type LatticePoint, type StageId, type Stream } from '@plat/kernel';
 import { lineageHash, TOWN_ROOT, type StageContext } from '@plat/model';
 import { fieldT, flatFixture, type EnceinteEnv } from '../../../src/index.js';
 import { resettleT, stageBoundary, withPins } from '../../../src/growth/boundary.js';
 import { leastCourse } from '../../../src/siting/wide.js';
-import { growthStart, mainRoadsStep, mainRoadStream, runS5ab, s5aStage, s5bStage, traceStep, type GrowthState } from '../../../src/growth/mainRoads.js';
+import { growthStart, mainRoadsStep, mainRoadStream, runS5ab, s5aStage, s5bStage, traceStep, weightStream, type GrowthState } from '../../../src/growth/mainRoads.js';
 import { coursesOf, gapOf, recountC, s5bStatistics, violations } from './checks.js';
-import { baseRun, cityGrown, grow, GROUND, insideRing, P, regimesWith, roleEdges, verticesWith } from './support.js';
+import { baseRun, cityGrown, EVEN_SHARES, gateLawWith, grow, GROUND, insideRing, P, regimesWith, roleEdges, verticesWith } from './support.js';
 
 /** Seed 2's S5b roads: each way, the way it leaves and its junction there (N-20; read on the tree of round S10). */
 const FROM_SEED_2: readonly string[] = [
@@ -179,7 +179,7 @@ describe('S5a / S5b on the CITY fixture', () => {
 });
 
 describe('the steps and the Stage declarations', () => {
-  it('s5bStage(k) then s5aStage(k) are runS5ab\'s steps: declared, S5, the town root\'s growth.mainroad stream', { timeout: 300_000 }, () => {
+  it('s5bStage(k) then s5aStage(k) are runS5ab\'s steps: declared, S5, the town root\'s growth.mainroad and growth.weight streams', { timeout: 300_000 }, () => {
     const site = flatFixture(2, { frameAreaHa: 900, walledHa: 90 });
     const b = baseRun(site);
     const sa = s5aStage(2);
@@ -191,7 +191,7 @@ describe('the steps and the Stage declarations', () => {
       expect(s.inputs).toEqual(['s5.growth']);
       expect(() => s.inputsOf({}, { kind: 'all' } as never)).toThrow(TypeError);
     }
-    expect(sb.streamKeys).toEqual(['growth.mainroad']);
+    expect(sb.streamKeys).toEqual(['growth.mainroad', 'growth.weight']);
     expect(sa.streamKeys).toEqual([]);
     expect(sb.ladder[0].failureClass).toBe('F-ROUTE');
     expect(sa.ladder[0].failureClass).toBe('F-WALL');
@@ -201,13 +201,13 @@ describe('the steps and the Stage declarations', () => {
     const ctx = {
       stream: (concern: ConcernId): Stream => {
         asked.push({ concern });
-        return stream;
+        return concern === CONCERNS['growth.weight'] ? weightStream(b.slice) : stream;
       },
       streamOpts: () => ({ reroll: 0, attempt: 0, epoch: 0, salt: 0 }),
     } as unknown as StageContext<EnceinteEnv>;
     const m = sb.run(sb.inputsOf({ growth: state }, { kind: 'all' } as never), ctx);
     expect(m.ok).toBe(true);
-    expect(asked.length).toBe(1);
+    expect(asked.map((x) => x.concern)).toEqual([CONCERNS['growth.mainroad'], CONCERNS['growth.weight']]);
     const t = sa.run({ growth: state }, ctx);
     expect(t.ok).toBe(true);
     // The stage's selection is the enclosure the next stage reads, and the stage the last with land.
@@ -301,7 +301,8 @@ describe('S5a / S5b on the frames whose stages take the other branches', () => {
   });
 
   it('a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2)', { timeout: 300_000 }, () => {
-    const g = grow(flatFixture(2, { frameAreaHa: 240, walledHa: 200, ...TWO }));
+    // The land shared evenly: with one great suburb seed 2's ring has places left.
+    const g = grow(flatFixture(2, { frameAreaHa: 240, walledHa: 200, ...TWO, tables: gateLawWith(EVEN_SHARES) }));
     expect(violations(g)).toEqual([]);
     const s3 = g.growth.stages[2];
     expect(s3.boundary?.capped).toBe(true);

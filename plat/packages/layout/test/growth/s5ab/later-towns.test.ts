@@ -42,7 +42,8 @@ describe('later stages of whole towns (M0-c-04 S9)', () => {
     const roads = [...roleEdges(g.kernel.plat(g.key), 'way')].filter(([id]) => !own.has(id)).flatMap(([, e]) => e);
     const far = edge.filter((p) => !insideOf(wall, p) && ringDist(p, wall) > 20_000);
     expect(far.length).toBeGreaterThan(100);
-    expect(Math.max(...far.map((p) => Math.min(...roads.map(([a, b]) => segDist(p, a, b)))))).toBeLessThanOrEqual(25_000);
+    // 265 m: a suburb that ends at its reach takes in width what it does not get in length (S15).
+    expect(Math.max(...far.map((p) => Math.min(...roads.map(([a, b]) => segDist(p, a, b)))))).toBeLessThanOrEqual(30_000);
   });
 
   it('river CITY 16 with two walls, the second 1.6 times the first: eight gates (one was lost to a place only a bridge led on from)', { timeout: 300_000 }, () => {

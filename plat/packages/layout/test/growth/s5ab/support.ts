@@ -5,6 +5,7 @@ import { attachIndex, createKernel, createPlat, dest, isHalfEdgeLive, isVertexLi
 import { parseTable, tableView, type TableView } from '@plat/tables';
 import { commitS3Slice, flatFixture, runS4, s3Slice, type FlatFixtureOptions, type S3Commit, type S3Slice, type S4Output, type Site, type SliceOptions } from '../../../src/index.js';
 import { runS5ab, type GrowthState } from '../../../src/growth/mainRoads.js';
+import { tablesWith } from '../../siting/support.js';
 
 export const GROUND: PlatKey = { layer: 'ground', part: 0 };
 
@@ -86,6 +87,21 @@ export function regimesWith(row: string, cell: string, value: number, base: Tabl
     table: (id) => (id === 'regimes' ? regimes : base.table(id)),
   };
 }
+
+/** The tables with cells of walls.json's `gateLaw` at other values, numbers and pairs alike. */
+export function gateLawWith(cells: Readonly<Record<string, number | readonly number[]>>, base: TableView = tablesWith({})): TableView {
+  const t = base.table('walls');
+  const rows: Record<string, Record<string, unknown>> = {};
+  for (const [rk, row] of t.rows) {
+    rows[rk] = {};
+    for (const [ck, c] of row) rows[rk][ck] = rk === 'gateLaw' && ck in cells ? { ...c, value: cells[ck] } : { ...c };
+  }
+  const walls = parseTable('walls', { table: 'walls', version: t.version, section: t.section, rows });
+  return Object.assign(Object.create(base) as TableView, { table: (id: string) => (id === 'walls' ? walls : base.table(id as never)) });
+}
+
+/** The land outside the last wall shared evenly, by its roads alone and with no reach: M0-c-04 S10's own ribbon. */
+export const EVEN_SHARES = { outsideFall: [1, 1], outsideLeastHa: 0, suburbReachM: [90_000, 90_000], lotsChance: [0, 0], looseCount: [0, 0] } as const;
 
 // ---- readers of the committed arena (its own tables) ------------------------------------------------------------------
 
