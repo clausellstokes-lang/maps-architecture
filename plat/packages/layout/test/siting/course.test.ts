@@ -143,8 +143,10 @@ function lawful(s: S3Slice): void {
 }
 
 describe('a street on a made slope (C-0603)', () => {
-  // The seeds at which a course as solved comes within 40 m of another leg of itself.
-  for (const [grade, seeds] of [[0.3, [2, 10]], [0.6, [1, 4, 6, 10, 12]]] as const) {
+  // Towns with the walls their own key draws (Q293): at every seed of these cones the courses as solved come within 40 m of other
+  // legs of themselves, and of 24 looked at at each grade these are the first, 10 and 12 beside them, whose streets all turn back
+  // over 30 times as solved and whose legs all part. At the seeds left out a leg or two stays near, which is counted (below).
+  for (const [grade, seeds] of [[0.3, [3, 10]], [0.6, [5, 6, 7, 10, 12]]] as const) {
     it(`${String(grade * 100)} %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not`, () => {
       for (const seed of seeds) {
         const s = on(grade, seed);
@@ -179,10 +181,13 @@ describe('a street on a made slope (C-0603)', () => {
   });
 
   it('on ground of 100 and 200 % the legs part too', () => {
-    for (const [grade, seed] of [[1, 6], [2, 5], [2, 8]] as const) {
+    // The first seeds of 24 at each grade at which no price leaves a leg near.
+    for (const [grade, seed] of [[1, 7], [2, 5], [2, 7]] as const) {
       const s = on(grade, seed);
+      for (const r of s.solvedRoutes) expect(bends(s.lattice, r.nodes).near).toBeGreaterThan(NEAR_CM);
       lawful(s);
-      expect(s.report.nearCm).toEqual([0, 0, 0]);
+      expect(s.gates).toHaveLength(s.n);
+      expect(s.report.nearCm).toEqual(s.gates.map(() => 0));
     }
   });
 
@@ -255,7 +260,8 @@ describe('a street on a made slope (C-0603)', () => {
   });
 
   it('on tilted CITY ground, a road re-routed outside among them, the same holds', { timeout: 60_000 }, () => {
-    const s = s3Slice(tilted(flatFixture(9, { tables: EVEN }), 0.2, 0.05));
+    // The first of the flat towns, eight looked at, where on this plane one road alone is re-routed.
+    const s = s3Slice(tilted(flatFixture(8, { tables: EVEN }), 0.2, 0.05));
     expect(s.report.gateRungs.map((r) => r.rung)).toEqual(['reroute']);
     expect(s.routes.filter((r, i) => r.nodes.join() !== s.solvedRoutes[i].nodes.join()).length).toBeGreaterThan(2);
     lawful(s);
@@ -322,8 +328,9 @@ describe('a course that needs nothing stands as it is, but for its way through t
 describe('a course keeps off the boundary (C-0604)', () => {
   // The land's grain leads a road along the edge for a few hundred metres, where the wall's strips lie: §4.2 S3 (9) gives a road
   // its gate's corridor through them and no more.
-  it('flat CITY 2, 6, 13, 32 and 33: beyond the fifth node from its gate no course has a node beside the boundary, though one of each town had as solved', { timeout: 60_000 }, () => {
-    for (const seed of [2, 6, 13, 32, 33]) {
+  it('flat CITY 57, 65, 149, 237 and 298: beyond the fifth node from its gate no course has a node beside the boundary, though one of each town had as solved', { timeout: 60_000 }, () => {
+    // With the walls a town's key draws (Q293) few courses as solved run on beside the edge: these are the first five of 298 towns.
+    for (const seed of [57, 65, 149, 237, 298]) {
       const s = s3Slice(flatFixture(seed));
       const far = (nodes: readonly number[], at: number): number => [...nodes.slice(0, Math.max(0, at - 4)), ...nodes.slice(at + 6)].filter((v) => beside(s, v)).length;
       expect(s.solvedRoutes.reduce((a, r) => a + far(r.nodes, leaves(s, r)), 0)).toBeGreaterThan(2);
@@ -337,13 +344,17 @@ describe('a course keeps off the boundary (C-0604)', () => {
     for (const seed of [400, 690]) expect(derived(small, seed).bugs).toEqual([]);
   });
 
-  it('flat CITY 50 and 53: the street inside is not made straight along the wall', { timeout: 60_000 }, () => {
-    for (const [seed, ordinal] of [[50, 2], [53, 1]]) {
+  it('flat CITY 2 and 4: the street inside is not made straight along the wall', { timeout: 60_000 }, () => {
+    // The first two of the flat towns at which a street goes its gate's way again within four steps, and a node of that way stands
+    // beside the boundary; four looked at.
+    for (const [seed, ordinal] of [[2, 4], [4, 5]]) {
       const s = s3Slice(flatFixture(seed));
       const g = s.gates[ordinal];
       const { nodes } = s.routes[ordinal];
       const d = direction(s.lattice, ...g.edge);
       const [u, v] = [nodes[g.routeIndex], nodes[g.routeIndex - 1]];
+      const was = s.solvedRoutes[ordinal].nodes.slice(0, leaves(s, s.solvedRoutes[ordinal]) + 1).slice(-5);
+      expect(was.slice(1).map((w, k) => direction(s.lattice, was[k], w))).toContain(d);
       // Straight on from the gate the next node would stand beside the boundary; the street's own does not.
       expect(beside(s, s.lattice.adjacency[6 * u + ((d + 3) % 6)])).toBe(true);
       expect(beside(s, v)).toBe(false);
@@ -484,7 +495,10 @@ describe('streets that meet, part and meet again are counted (C-0603)', () => {
   });
 
   it('the slice reports them, of its routes as laid: whole routes, one that meets another inside and again in the land among them', () => {
-    const s = on(0.3, 3);
+    const s = on(0.3, 1);
+    // Two of its streets share nodes inside the wall and nodes in the land.
+    const both = (side: number): boolean => s.routes[1].nodes.some((v) => s.levelSet.selected[v] === side && s.routes[0].nodes.includes(v));
+    expect([both(1), both(0)]).toEqual([true, true]);
     expect(s.report.meetAgain).toBe(meetAgain(s.routes));
     expect(s.report.meetAgain).toBe(3);
     expect(s3Slice(smallSite(1, { tables: EVEN })).report.meetAgain).toBe(0);
@@ -492,8 +506,9 @@ describe('streets that meet, part and meet again are counted (C-0603)', () => {
 });
 
 describe('the courses as recorded (round S11)', () => {
-  // What a street pays beside the town's edge, saves on another street and turns at is read here to the node.
-  for (const [grade, seed, digest] of [[0.3, 2, 'b97d73e814379b79'], [0.3, 7, 'c26681de23437517'], [0.6, 6, 'dad8020af1ef4b3f']] as const) {
+  // What a street pays beside the town's edge, saves on another street and turns at is read here to the node. Recorded on the towns
+  // with the walls their key draws (Q293; ledger row L-1202): with two walls and a growth of 1.6 each has the digest of round S11.
+  for (const [grade, seed, digest] of [[0.3, 2, '942ffb861477a69a'], [0.3, 7, 'd8007f27e7dc9428'], [0.6, 6, '62db440e3c99c7f2']] as const) {
     it(`the cone at ${String(grade * 100)} %, seed ${String(seed)}`, () => {
       expect(digestOf(on(grade, seed))).toBe(digest);
     });

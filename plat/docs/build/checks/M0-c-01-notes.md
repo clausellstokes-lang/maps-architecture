@@ -1754,3 +1754,28 @@ The test for N-s20c-1 and -2, whole (for `packages/layout/test/siting/bank.test.
     }
   });
 ```
+
+## Named towns, batch 2 (lane `session/named-towns-2`, 2026-12-26) — courses, decks, edges and picks of the first wall
+
+Tests alone, no source line: 46 red titles of this item's `packages/layout/test/siting/` read again on the towns as they stand (base `wip/wall-joined-3` @ bd8386643). Kinds: D a digest or figure recorded anew after the town's difference was looked at; T a named town that
+no longer shows the title's property, the first seed from 1 upward that does in its place; M a made site built anew; L the pin of a law a later round replaced; F a difference no round declares (left red). Probes and logs: `/home/user/maps-scratch/batch/` (`probe/`, `logs/`, `mut/`).
+
+**The cause of nearly every red of the flat and the made towns is one: the walls a town's key draws** (Q293; ledger row L-1202 (4), of 2026-12-25, after C-0604 had recorded these tests). `flatFixture` without `rings` had two walls and 137.5 of 220 ha in the first; now one wall in three holds all the
+walled land and else the first holds a half to a fifth of it, so `smallSite`'s 18.75 ha are 30, or 6 to 15. **Shown by the digests:** with `rings: { walls: 2, growth: 1.6 }` each of the three recorded cones of `course.test.ts` has round S11's digest to the letter, and flat CITY 2, 6, 13, 32 and 33 the
+courses beside the edge the title speaks of (`probe/cause1.ts`). Called "the drawn walls" below.
+
+**Reds outside the batch's list** (the first run of the fifteen files, seed 1777514879, `logs/first.json`): `selection.test.ts`, the two titles of 'no source of the package writes what a kept selection stands on'. Both name one line, `growth/mainRoads.ts: source.T[u] = 0`, a write into a copy that the line before it
+made (`T: field.T.slice()`): the reading follows names and takes the property for the field's own. They are red on the base alike and were not touched.
+
+### `course.test.ts` (10 titles, all green; 25 s)
+
+| title | kind | cause | old | new | seeds looked at | mutant (all in `src/siting/course.ts`), red |
+|---|---|---|---|---|---|---|
+| flat CITY …: beyond the fifth node from its gate no course has a node beside the boundary | T | the drawn walls | 2, 6, 13, 32, 33 | 57, 65, 149, 237, 298 (5, 6, 3, 4 and 6 nodes beside it as solved, 0 as laid) | 460; more than two such nodes at 9 of them (also 308, 329, 340, 421) | `amiss` always 0: 7 for 0 |
+| flat CITY …: the street inside is not made straight along the wall | T | the drawn walls | 50 gate 2, 53 gate 1 | 2 gate 4, 4 gate 5; the title asks first that the street as solved goes the gate's way again within four steps | 4 | `straightOn` without its reading of `amiss`: true for false |
+| 30 %, the plaza at the top … | T | the drawn walls | cones 2, 10 | 3, 10 | 24: near as solved at all 24; every street over 30 turn-backs at 14; at 1 and 8 a leg stays near (50 m) | the first price a tenth: 3 turn-backs for 2 |
+| 60 %, the plaza at the top … | T | the drawn walls | cones 1, 4, 6, 10, 12 | 5, 6, 7, 10, 12 | 24: near as solved at all; a leg stays near at 1, 2, 3, 4, 13, 14 and later ones, 48 to 167 m, counted and lawful (C-0603: 'what no price parts is counted by gate') | the same: 8 for 2 |
+| on ground of 100 and 200 % the legs part too | T | the drawn walls | cones 100 % 6, 200 % 5 and 8 | 100 % 7, 200 % 5 and 7; the title asks first for near legs at every street as solved | 24 at each grade (on such ground a leg stays near at most seeds) | the same: 164 m for 0 |
+| on tilted CITY ground, a road re-routed outside among them | T | the drawn walls | flat 9 | flat 8 | 24; the first with one reroute and no other rung | the outer search's states not charged: 424 806 for 458 579 |
+| the slice reports them, of its routes as laid … | T | the drawn walls | cone 30 % 3 | cone 30 % 1; the title asks first for shared nodes on both sides of the wall | 24; three pairs at 6 of them | three runs asked for two: 0 for 3 |
+| the cone at 30 %, seed 2; 30 %, seed 7; 60 %, seed 6 | D | the drawn walls: 18.75 ha → 30, 7.4 and 7.2 ha (3 gates → 4, 2, 2) | b97d73e814379b79, c26681de23437517, dad8020af1ef4b3f | 942ffb861477a69a, d8007f27e7dc9428, 62db440e3c99c7f2 | – | a street already taken at 0.75 for 0.7, and the edge's price 3 for 4: all three red under each |
