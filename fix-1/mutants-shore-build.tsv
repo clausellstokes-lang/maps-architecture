@@ -1,0 +1,80 @@
+NEAR0	13 of 38 red
+NEAR0		gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there	AssertionError: expected 'E_SELF_INTERSECT F-WALL: the trace to…' to be 'committed' // Object.is equality	102
+NEAR0		gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there	AssertionError: expected 'E_SELF_INTERSECT F-WALL: the trace to…' to be 'committed' // Object.is equality	102
+NEAR0		gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there	AssertionError: expected 'E_SELF_INTERSECT F-WALL: the trace to…' to be 'committed' // Object.is equality	102
+NEAR0		gate 1, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there	AssertionError: expected 'E_SELF_INTERSECT F-WALL: the trace to…' to be 'committed' // Object.is equality	102
+NEAR0		every gate of the site beside a pond of its own: each moves, and the outline holds them all	AssertionError: expected [ { x: -19524, y: -6506 }, …(2) ] to deeply equal [ { x: -19840, y: -6544 }, …(2) ]	161
+NEAR0		a gate 26.x cm from the shore moves; one a centimetre past 27 cm stands	AssertionError: expected { x: -19524, y: -6506 } to not deeply equal { x: -19524, y: -6506 }	177
+NEAR0		a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it	AssertionError: expected 3884 to be 3876 // Object.is equality	199
+NEAR0		the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge	AssertionError: expected [ 3152, 3153 ] to not deeply equal [ 3152, 3153 ]	209
+NEAR0		small site 1, gate 2: the nearest clear point would carry a node across the outline, so the gate takes the next that holds	AssertionError: expected [ { x: -17085, y: 16468 } ] to deep equally contain { x: -16654, y: 16026 }	269
+NEAR0		small site 1, gate 2: with clear points on that side alone, none holds and the route leaves by another edge	AssertionError: expected [ 4266, 4345 ] to not deeply equal [ 4266, 4345 ]	283
+NEAR0		small site 16, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it	AssertionError: expected [ 3729, 3730 ] to not deeply equal [ 3729, 3730 ]	305
+NEAR0		every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved	AssertionError: expected true to be false // Object.is equality	331
+NEAR0		stands clear of the shore, strictly between the nodes of its own edge, at one point in every record	Error: Property failed after 3 tests	344
+D25	15 of 38 red
+D25		gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there	AssertionError: expected 'E_SELF_INTERSECT F-WALL: the trace to…' to be 'committed' // Object.is equality	102
+D25		gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there	AssertionError: expected 'E_INVARIANT trace: gate gate:0 is not…' to be 'committed' // Object.is equality	102
+D25		gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there	AssertionError: expected 'E_INVARIANT trace: gate gate:1 is not…' to be 'committed' // Object.is equality	102
+D25		gate 1, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there	AssertionError: expected 'E_INVARIANT trace: gate gate:1 is not…' to be 'committed' // Object.is equality	102
+D25		every gate of the site beside a pond of its own: each moves, and the outline holds them all	AssertionError: expected [ { x: -19837, y: -6544 }, …(2) ] to deeply equal [ { x: -19840, y: -6544 }, …(2) ]	161
+D25		a gate 26.x cm from the shore moves; one a centimetre past 27 cm stands	AssertionError: expected { x: -19524, y: -6506 } to not deeply equal { x: -19524, y: -6506 }	177
+D25		a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it	AssertionError: expected 3878 to be 3876 // Object.is equality	199
+D25		the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge	AssertionError: expected [ 3152, 3153 ] to not deeply equal [ 3152, 3153 ]	209
+D25		a gate 10 cm short of either node, the nearest clear point of its line past that node: the point given lies between the two, and none is given where none does	AssertionError: expected { x: 2407, y: +0 } to deeply equal { x: 2404, y: +0 }	238
+D25		a pond whose corner stands abeam of the gate: of two clear points equally far the one towards the inside node	AssertionError: expected { x: 1179, y: +0 } to deeply equal { x: 1177, y: +0 }	252
+D25		small site 1, gate 2: the nearest clear point would carry a node across the outline, so the gate takes the next that holds	AssertionError: expected [ { x: -17085, y: 16468 } ] to deep equally contain { x: -17084, y: 16466 }	269
+D25		small site 1, gate 2: with clear points on that side alone, none holds and the route leaves by another edge	AssertionError: expected [ 4266, 4345 ] to not deeply equal [ 4266, 4345 ]	283
+D25		small site 16, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it	AssertionError: expected [ 3729, 3730 ] to not deeply equal [ 3729, 3730 ]	305
+D25		every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved	AssertionError: expected true to be false // Object.is equality	331
+D25		stands clear of the shore, strictly between the nodes of its own edge, at one point in every record	Error: Property failed after 3 tests	344
+KEEPS	2 of 38 red
+KEEPS		small site 1, gate 2: the nearest clear point would carry a node across the outline, so the gate takes the next that holds	AssertionError: expected [ { x: -17085, y: 16468 } ] to deep equally contain { x: -16432, y: 15798 }	269
+KEEPS		small site 1, gate 2: with clear points on that side alone, none holds and the route leaves by another edge	AssertionError: expected [ 4266, 4345 ] to not deeply equal [ 4266, 4345 ]	283
+DIRIN	5 of 38 red
+DIRIN		gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there	AssertionError: expected { x: 23023, y: 73 } to deeply equal { x: 23834, y: -110 }	149
+DIRIN		gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there	AssertionError: expected { x: -20869, y: 233 } to deeply equal { x: -21699, y: 280 }	149
+DIRIN		every gate of the site beside a pond of its own: each moves, and the outline holds them all	AssertionError: expected [ { x: -18756, y: -8472 }, …(2) ] to deeply equal [ { x: -19840, y: -6544 }, …(2) ]	161
+DIRIN		a gate 10 cm short of either node, the nearest clear point of its line past that node: the point given lies between the two, and none is given where none does	AssertionError: expected null to deeply equal { x: 2404, y: +0 }	238
+DIRIN		small site 1, gate 2: the nearest clear point would carry a node across the outline, so the gate takes the next that holds	AssertionError: expected [ { x: -17085, y: 16468 } ] to deep equally contain { x: -14859, y: 17790 }	269
+GUARD	2 of 38 red
+GUARD		small site 1, gate 2: the nearest clear point would carry a node across the outline, so the gate takes the next that holds	AssertionError: expected [ { x: -17085, y: 16468 } ] to deep equally contain { x: -16432, y: 15798 }	269
+GUARD		small site 1, gate 2: with clear points on that side alone, none holds and the route leaves by another edge	AssertionError: expected [ 4266, 4345 ] to not deeply equal [ 4266, 4345 ]	283
+DIROUT	6 of 38 red
+DIROUT		gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there	AssertionError: expected { x: 24034, y: -155 } to deeply equal { x: 23225, y: 27 }	149
+DIROUT		gate 1, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there	AssertionError: expected { x: -21904, y: 291 } to deeply equal { x: -21074, y: 244 }	149
+DIROUT		a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it	AssertionError: expected { x: 3533, y: -15678 } to deeply equal { x: 3884, y: -15396 }	196
+DIROUT		the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge	AssertionError: expected [ 3152, 3072 ] to not deeply equal [ 3152, 3072 ]	209
+DIROUT		a gate 10 cm short of either node, the nearest clear point of its line past that node: the point given lies between the two, and none is given where none does	AssertionError: expected null to deeply equal { x: 2404, y: +0 }	238
+DIROUT		a pond whose corner stands abeam of the gate: of two clear points equally far the one towards the inside node	AssertionError: expected { x: 1223, y: +0 } to deeply equal { x: 1177, y: +0 }	252
+WET	1 of 38 red
+WET		the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge	AssertionError: expected [ 3152, 3153 ] to not deeply equal [ 3152, 3153 ]	209
+OUT	8 of 38 red
+OUT		gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there	Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): 23834,-110	101
+OUT		gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there	Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): 23225,27	101
+OUT		gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there	Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): -21699,280	101
+OUT		gate 1, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there	Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): -21074,244	101
+OUT		every gate of the site beside a pond of its own: each moves, and the outline holds them all	AssertionError: expected [ { x: -1680, y: -20041 }, …(28) ] to deeply equal [ { x: -1680, y: -20041 }, …(28) ]	162
+OUT		a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it	AssertionError: expected -1 to be greater than or equal to 0	83
+OUT		small site 1, gate 2: the nearest clear point would carry a node across the outline, so the gate takes the next that holds	AssertionError: expected [ { x: -6046, y: -19836 }, …(28) ] to deeply equal [ { x: -6046, y: -19836 }, …(28) ]	126
+OUT		stands clear of the shore, strictly between the nodes of its own edge, at one point in every record	Error: Property failed after 3 tests	344
+FALL	4 of 38 red
+FALL		the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge	AssertionError: expected [ 3152, 3153 ] to not deeply equal [ 3152, 3153 ]	209
+FALL		small site 1, gate 2: with clear points on that side alone, none holds and the route leaves by another edge	AssertionError: expected [ 4266, 4345 ] to not deeply equal [ 4266, 4345 ]	283
+FALL		small site 16, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it	AssertionError: expected [ 3729, 3730 ] to not deeply equal [ 3729, 3730 ]	305
+FALL		every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved	AssertionError: expected true to be false // Object.is equality	331
+OLDSLICE	6 of 38 red
+OLDSLICE		gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there	AssertionError: expected { laid: false, …(3) } to match object { laid: true, why: null }	104
+OLDSLICE		gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there	AssertionError: expected { laid: false, …(3) } to match object { laid: true, why: null }	104
+OLDSLICE		gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there	AssertionError: expected { laid: false, …(3) } to match object { laid: true, why: null }	104
+OLDSLICE		gate 1, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there	AssertionError: expected { laid: false, …(3) } to match object { laid: true, why: null }	104
+OLDSLICE		every gate of the site beside a pond of its own: each moves, and the outline holds them all	AssertionError: expected { laid: false, …(3) } to match object { laid: true, why: null }	104
+OLDSLICE		small site 1, gate 2: the nearest clear point would carry a node across the outline, so the gate takes the next that holds	AssertionError: expected { laid: false, …(3) } to match object { laid: true, why: null }	104
+HANDED	7 of 38 red
+HANDED		gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there	AssertionError: expected [ { ordinal: +0, …(4) }, …(2) ] to deeply equal [ { ordinal: +0, …(4) }, …(2) ]	106
+HANDED		gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there	AssertionError: expected [ { ordinal: +0, …(4) }, …(2) ] to deeply equal [ { ordinal: +0, …(4) }, …(2) ]	106
+HANDED		gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there	AssertionError: expected [ { ordinal: +0, …(4) }, …(2) ] to deeply equal [ { ordinal: +0, …(4) }, …(2) ]	106
+HANDED		gate 1, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there	AssertionError: expected [ { ordinal: +0, …(4) }, …(2) ] to deeply equal [ { ordinal: +0, …(4) }, …(2) ]	106
+HANDED		every gate of the site beside a pond of its own: each moves, and the outline holds them all	AssertionError: expected [ { ordinal: +0, …(4) }, …(2) ] to deeply equal [ { ordinal: +0, …(4) }, …(2) ]	106
+HANDED		small site 1, gate 2: the nearest clear point would carry a node across the outline, so the gate takes the next that holds	AssertionError: expected [ { ordinal: +0, …(4) }, …(2) ] to deeply equal [ { ordinal: +0, …(4) }, …(2) ]	106
+HANDED		small site 16, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it	AssertionError: expected [ { ordinal: +0, …(4) }, …(2) ] to deeply equal [ { ordinal: +0, …(4) }, …(2) ]	106

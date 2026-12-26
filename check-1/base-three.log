@@ -1,0 +1,149 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/base-copy
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -321308686 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-321308686 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/enceinte/bend.test.ts (14 tests | 1 failed) 31851ms
+   ❯ the base RIVER fixture at seed 2, 900 ha, 45 ha walled (Q40; the replay of M0-x-02 s2 finding (b)) (1)
+     × runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 and gate:w3, each one chord from shore to shore, and S6 and S8 run 15890ms
+ ❯ |layout| test/siting/selection.test.ts (13 tests | 4 failed) 17847ms
+   ❯ levelSet answers as on a fresh field, whatever it was asked before (11)
+     × with an unwalled stage's reach over water between, on a town with a river 463ms
+     × beside the rounding the reach over water changes nothing, on a town where the two rules differ 443ms
+   ❯ no source of the package writes what a kept selection stands on (2)
+     × no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 6099ms
+     × it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value 5192ms
+ ❯ |layout| test/siting/bank.test.ts (39 tests | 1 failed) 79085ms
+   ❯ a walled stage grows on its own bank behind a strip of quay (LINE 3) (12)
+     × flat CITY 1, 3, 7 and river CITY 1 to 5 and 8, relief-60 CITY 38 whose plaza stands 20 cm from the river: no river bounds, the slice as recorded 7864ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/bend.test.ts > the base RIVER fixture at seed 2, 900 ha, 45 ha walled (Q40; the replay of M0-x-02 s2 finding (b)) > runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 and gate:w3, each one chord from shore to shore, and S6 and S8 run
+AssertionError: gate:w2: expected [ { h: 2598, level: 1, …(3) }, …(1) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ test/enceinte/bend.test.ts:364:24
+    362|       }
+    363|       const gated = edgesWith(plat, 'wall_gate', g);
+    364|       expect(gated, g).toHaveLength(1);
+       |                        ^
+    365|       expect([k2(gated[0].a), k2(gated[0].b)].sort(), g).toEqual([k2(e…
+    366|       expect(rings.some((w) => wetAlong(w, gated[0].a, gated[0].b)), g…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a walled stage grows on its own bank behind a strip of quay (LINE 3) > flat CITY 1, 3, 7 and river CITY 1 to 5 and 8, relief-60 CITY 38 whose plaza stands 20 cm from the river: no river bounds, the slice as recorded
+AssertionError: expected [ 1, null, '00a6f4d5f45cf2f6', …(1) ] to deeply equal [ 1, null, 'f89500914ea9d57a', …(1) ]
+
+- Expected
++ Received
+
+  [
+    1,
+    null,
+-   "f89500914ea9d57a",
++   "00a6f4d5f45cf2f6",
+    [
+-     "crossed",
++     "far",
+    ],
+  ]
+
+ ❯ test/siting/bank.test.ts:404:94
+    402|       const { slice } = derived(bp, seed, seed === 38 ? { site: (site)…
+    403|       const s = slice as S3Slice;
+    404|       expect([seed, s.bank, digestOf(s), (s.report.river?.rivers ?? []…
+       |                                                                                              ^
+    405|     }
+    406|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > with an unwalled stage's reach over water between, on a town with a river
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ test/siting/selection.test.ts:149:76
+    147|     const want = asked.map((o) => fresh(field, threshold.t, o));
+    148|     expect(asked.map((o) => record(levelSet(f, threshold.t, o)))).toEq…
+    149|     expect(new Set(want.slice(0, 3).map((w) => w.selected.join(''))).s…
+       |                                                                            ^
+    150|     // A rounded stage has its own rule for water: the reach is not re…
+    151|     expect(want[4]).toEqual(want[5]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > beside the rounding the reach over water changes nothing, on a town where the two rules differ
+AssertionError: expected 1 to be greater than 5
+ ❯ test/siting/selection.test.ts:165:24
+    163|     const [spanned, share] = [spannedWater(field, plain.selected, 15_0…
+    164|     const out = [...plain.selected.keys()].filter((i) => plain.selecte…
+    165|     expect(out.length).toBeGreaterThan(5);
+       |                        ^
+    166|   });
+    167|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "growth/mainRoads.ts: source.T[u] = 0",
++ ]
+
+ ❯ test/siting/selection.test.ts:218:22
+    216|   it('no write to a field\'s T, a lattice\'s points, adjacency, water …
+    217|     const r = readKeptArrays();
+    218|     expect(r.writes).toEqual([]);
+       |                      ^
+    219|     expect(r.moved).toEqual([]);
+    220|     // The reading reached the arrays under their other names too.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value
+AssertionError: expected [ …(13) ] to deeply equal [ …(12) ]
+
+- Expected
++ Received
+
+@@ -9,6 +9,7 @@
+    "siting/levelset.ts: f.T = new Float64Array(0)",
+    "siting/levelset.ts: f.lattice.adjacency.set([1], 0)",
+    "siting/levelset.ts: z8(s).reverse()",
+    "siting/levelset.ts: s.contour.length = 0",
+    "siting/levelset.ts: f.lattice.costs.reservations[0].ring.push(f.lattice.points[0])",
++   "growth/mainRoads.ts: source.T[u] = 0",
+  ]
+
+ ❯ test/siting/selection.test.ts:243:22
+    241|     const r = readKeptArrays({ 'siting/levelset.ts': plants.join('\n')…
+    242|     const at = (texts: string[]): string[] => texts.map((x) => `siting…
+    243|     expect(r.writes).toEqual(at([
+       |                      ^
+    244|       's.selected[0] = 1', 'sel[1] = 1', 'a[2] ^= 1', 'points.pop()', …
+    245|       'z8(s).reverse()', 's.contour.length = 0', 'f.lattice.costs.rese…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  6 failed | 60 passed (66)
+   Start at  04:23:58
+   Duration  133.91s (tests 96%, transform 2%, import 1%)
+

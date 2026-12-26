@@ -1,0 +1,18 @@
+16	18.75	3	A	0	1	HOLDS
+16	18.75	3	A	0	-1	gate at {"x":23497,"y":10798}, bounded by 1: [{"widthM":null,"role":"wide"}]
+16	18.75	3	C1	0	319	619	gate at {"x":23497,"y":10798}, bounded by 1: [{"widthM":null,"role":"wide"}]
+16	18.75	3	C2	0	319	-1	HOLDS
+16	18.75	3	A	1	1	HOLDS
+16	18.75	3	A	1	-1	trace E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify ru
+16	18.75	3	A	2	1	gate at {"x":-25911,"y":-6811}, bounded by 1: [{"widthM":null,"role":"wide"}]
+16	18.75	3	A	2	-1	gate at {"x":-25911,"y":-6811}, bounded by 1: [{"widthM":null,"role":"wide"}]
+3	18.75	3	A	0	1	the slice moved
+3	18.75	3	A	0	-1	gate at {"x":-25434,"y":-13729}, bounded by 1: [{"widthM":null,"role":"wide"}]
+3	18.75	3	A	1	1	HOLDS
+3	18.75	3	A	1	-1	gate at {"x":6842,"y":-25186}, bounded by 0: [{"widthM":null,"role":"far"}]
+3	18.75	3	C1	1	319	618	gate at {"x":25085,"y":15083}, bounded by 1: [{"widthM":null,"role":"wide"}]
+3	18.75	3	C2	1	319	-1	HOLDS
+3	18.75	3	A	2	1	gate at {"x":-28038,"y":-8462}, bounded by 1: [{"widthM":null,"role":"wide"}]
+3	18.75	3	A	2	-1	gate at {"x":-28047,"y":-8462}, bounded by 1: [{"widthM":null,"role":"wide"}]
+3	18.75	3	C1	2	318	619	HOLDS
+3	18.75	3	C2	2	318	-1	HOLDS

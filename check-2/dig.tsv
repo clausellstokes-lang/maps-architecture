@@ -1,0 +1,23 @@
+small site 1	new	true	oldrings+nobank=base	true	oldrings alone=base	true	nobank alone=new	true	3	14.43+15.57+14.35		false
+small site 2	new	true	oldrings+nobank=base	true	oldrings alone=base	true	nobank alone=new	true	4	30.00+22.71		false
+small site 3	new	true	oldrings+nobank=base	true	oldrings alone=base	true	nobank alone=new	true	2	7.44+22.56+23.37		false
+small site 7	new	true	oldrings+nobank=base	true	oldrings alone=base	true	nobank alone=new	true	2	7.42+22.58+14.18		false
+small site 11	new	true	oldrings+nobank=base	true	oldrings alone=base	true	nobank alone=new	true	4	30.00+18.65		false
+small site 13	new	true	oldrings+nobank=base	true	oldrings alone=base	true	nobank alone=new	true	2	7.89+22.11+10.98		false
+the capped site 4	new	true	oldrings+nobank=base	true	oldrings alone=base	true	nobank alone=new	true	3	220.00+126.31		false
+small flat frame 81	new	true	oldrings+nobank=base	true	oldrings alone=base	true	nobank alone=new	true	2	2.11+3.89+2.96		false
+small flat frame 136	new	true	oldrings+nobank=base	true	oldrings alone=base	true	nobank alone=new	true	2	2.46+3.54+2.12		false
+small flat frame 1229	new	true	oldrings+nobank=base	true	oldrings alone=base	true	nobank alone=new	true	2	6.00+2.99		false
+small flat frame 1484	new	true	oldrings+nobank=base	true	oldrings alone=base	true	nobank alone=new	true	2	1.23+4.77+3.33		false
+small flat frame 1902	new	true	oldrings+nobank=base	true	oldrings alone=base	true	nobank alone=new	true	2	1.42+4.58+3.31		false
+small flat frame 2402	new	true	oldrings+nobank=base	true	oldrings alone=base	true	nobank alone=new	true	2	1.55+4.45+3.25		false
+small flat frame 2466	new	true	oldrings+nobank=base	true	oldrings alone=base	true	nobank alone=new	true	2	6.00+4.33		false
+small flat frame 2643	new	true	oldrings+nobank=base	true	oldrings alone=base	true	nobank alone=new	true	2	1.63+4.37+2.86		false
+small flat frame 3529	new	true	oldrings+nobank=base	true	oldrings alone=base	true	nobank alone=new	true	2	6.00+2.73		false
+small flat frame 3716	new	true	oldrings+nobank=base	true	oldrings alone=base	true	nobank alone=new	true	2	2.06+3.94+2.69		false
+small flat frame 19818	new	true	oldrings+nobank=base	true	oldrings alone=base	true	nobank alone=new	true	2	1.24+4.76+4.69		false
+river site 3	new	true	oldrings+nobank=base	true	oldrings alone=base	false	nobank alone=new	false	4	7.44+22.56+23.37	[{"widthM":20,"role":"piece","ha":0.1,"depthM":6}]	true
+river site 4	new	true	oldrings+nobank=base	true	oldrings alone=base	false	nobank alone=new	false	3	30.00+17.22	[{"widthM":40,"role":"piece","ha":0,"depthM":0}]	true
+river site 21, deck at 0	new	true	oldrings+nobank=base	true	oldrings alone=base	false	nobank alone=new	false	3	8.44+21.56+22.63	[{"widthM":40,"role":"piece","ha":5.1,"depthM":149}]	true
+river site 21, deck at 200 m	new	true	oldrings+nobank=base	true	oldrings alone=base	false	nobank alone=new	false	3	8.44+21.56+22.63	[{"widthM":40,"role":"piece","ha":0,"depthM":0}]	true
+river site 25	new	true	oldrings+nobank=base	true	oldrings alone=base	false	nobank alone=new	false	3	8.73+21.27+11.76	[{"widthM":40,"role":"piece","ha":2.5,"depthM":161}]	true

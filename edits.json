@@ -1,0 +1,302 @@
+[
+ {
+  "n": 1,
+  "done": true,
+  "what": "[river site 21, deck at 0] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`) and C-0800 (2), the river bounds the town (`piece`); before: 641b4f0c009f5ccb; now: e5588fcfa7e105da; two walls, the first 18.73 → 8.44 ha; gates (m) 0:(76.3,-0.9) 1:(-260.9,16.7) 2:(-33.9,-355.1) → 0:(76.3,-0.9) 1:(-164.5,23.2) 2:(-47.4,-206.6); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times and no bounding river the old digest comes back"
+ },
+ {
+  "n": 2,
+  "done": true,
+  "what": "[river site 21, deck at 200 m] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`) and C-0800 (2), the river bounds the town (`piece`); before: 371b3d1b5b5a7202; now: 99b38e0303921d1e; two walls, the first 18.73 → 8.44 ha; gates (m) 0:(-212.8,195.8) 1:(-30.8,-349.8) 2:(-251.4,-87.7) → 0:(-135.8,105.5) 1:(-44.6,-202.2) 2:(-159.7,-88.6); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times and no bounding river the old digest comes back"
+ },
+ {
+  "n": 3,
+  "done": true,
+  "what": "[river site 25] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`) and C-0800 (2), the river bounds the town (`piece`); before: a6d4d03056e902d5; now: 7005a9494d6e779c; two walls, the first 18.73 → 8.71 ha; gates (m) 0:(170.0,3.3) 1:(-369.0,-1.5) 2:(-16.6,-243.9) → 0:(170.0,3.3) 1:(-207.6,19.2) 2:(-13.9,-150.0); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times and no bounding river the old digest comes back"
+ },
+ {
+  "n": 4,
+  "done": true,
+  "what": "[river site 3] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`) and C-0800 (2), the river bounds the town (`piece`); before: a6eb73c62ed0a599; now: 4a1a59dc97cb42cd; two walls, the first 18.73 → 7.42 ha; gates (m) 0:(-211.8,19.7) 1:(44.5,249.8) 2:(52.7,-257.2) 3:(-165.3,195.8) 4:(-155.1,-266.8) 5:(-218.2,-131.5) → 0:(-128.0,-88.4) 1:(54.5,144.7) 2:(-110.3,87.5) 3:(52.8,-137.6); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times and no bounding river the old digest comes back"
+ },
+ {
+  "n": 5,
+  "done": true,
+  "what": "[river site 4] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`) and C-0800 (2), the river bounds the town (`piece`); before: 5dc5b9edadfae135; now: 2164df52e9e67865; one wall, the first 18.73 → 29.99 ha; gates (m) 0:(220.0,44.4) 1:(-238.4,-44.6) 2:(-80.6,269.2) → 0:(220.0,44.4) 1:(-310.3,-60.8) 2:(55.8,-376.8); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times and no bounding river the old digest comes back"
+ },
+ {
+  "n": 6,
+  "done": true,
+  "what": "[small flat frame 1229] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 5a349590a8550041; now: 0468c5ae8c09e852; one wall, the first 3.73 → 6.01 ha; gates (m) 0:(-61.0,-89.2) 1:(32.9,96.1) → 0:(126.8,64.9) 1:(-135.3,-68.3); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times the old digest comes back"
+ },
+ {
+  "n": 7,
+  "done": true,
+  "what": "[small flat frame 136] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: f0f7327047a72a89; now: c8f6343ad2cf9af7; two walls, the first 3.73 → 2.44 ha; gates (m) 0:(-97.2,35.6) 1:(113.6,-41.7) → 0:(51.8,65.5) 1:(-76.2,-45.0); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times the old digest comes back"
+ },
+ {
+  "n": 8,
+  "done": true,
+  "what": "[small flat frame 1484] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 101c99c36e4dc1ec; now: 8b132e6e44b96d53; two walls, the first 3.73 → 1.24 ha; gates (m) 0:(10.5,105.9) 1:(-3.1,-129.5) → 0:(-55.0,53.8) 1:(31.3,-53.1); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times the old digest comes back"
+ },
+ {
+  "n": 9,
+  "done": true,
+  "what": "[small flat frame 1902] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: e981a536badba6d8; now: 0d66b161019cb6fc; two walls, the first 3.73 → 1.41 ha; gates (m) 0:(72.4,-88.9) 1:(-112.0,22.0) → 0:(-39.8,-65.5) 1:(82.6,20.9); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times the old digest comes back"
+ },
+ {
+  "n": 10,
+  "done": true,
+  "what": "[small flat frame 19818] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: f2aa4347ddf84dbc; now: 6eadbfc4e16074d8; two walls, the first 3.73 → 1.24 ha; gates (m) 0:(-5.1,-119.4) 1:(17.3,101.1) → 0:(44.6,75.4) 1:(-46.0,-55.6); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times the old digest comes back"
+ },
+ {
+  "n": 11,
+  "done": true,
+  "what": "[small flat frame 2402] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 9be2a93cc15f7f0a; now: c1ee75d337891738; two walls, the first 3.73 → 1.57 ha; gates (m) 0:(-123.2,43.4) 1:(100.8,-47.7) → 0:(-11.7,65.4) 1:(56.2,-67.6); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times the old digest comes back"
+ },
+ {
+  "n": 12,
+  "done": true,
+  "what": "[small flat frame 2466] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 7dc82fe27869d207; now: 79564311cac5f8b6; one wall, the first 3.73 → 6.01 ha; gates (m) 0:(53.9,-85.2) 1:(-69.1,89.7) → 0:(125.8,-43.1) 1:(-154.3,41.9); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times the old digest comes back"
+ },
+ {
+  "n": 13,
+  "done": true,
+  "what": "[small flat frame 2643] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: e3632e56582c3810; now: ded0284b92b07d4b; two walls, the first 3.73 → 1.62 ha; gates (m) 0:(62.4,117.9) 1:(-30.6,-89.0) → 0:(70.2,29.9) 1:(-41.6,-53.2); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times the old digest comes back"
+ },
+ {
+  "n": 14,
+  "done": true,
+  "what": "[small flat frame 3529] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 31a1a4ebde776efd; now: 8f784cf9b6ade7c6; one wall, the first 3.73 → 6.01 ha; gates (m) 0:(37.9,111.4) 1:(-39.8,-115.4) → 0:(69.9,127.8) 1:(-83.6,-142.7); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times the old digest comes back"
+ },
+ {
+  "n": 15,
+  "done": true,
+  "what": "[small flat frame 3716] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: e029ace8ee9b5fd7; now: ef34b59882f126d7; two walls, the first 3.73 → 2.06 ha; gates (m) 0:(-61.4,-102.3) 1:(53.6,99.3) → 0:(-43.6,-73.2) 1:(24.4,88.1); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times the old digest comes back"
+ },
+ {
+  "n": 16,
+  "done": true,
+  "what": "[small flat frame 81] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 60379ac109874ee3; now: f23eee288d3a6ac4; two walls, the first 3.73 → 2.11 ha; gates (m) 0:(-107.0,-20.9) 1:(123.2,21.4) → 0:(44.9,-66.1) 1:(-41.4,76.3); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times the old digest comes back"
+ },
+ {
+  "n": 17,
+  "done": true,
+  "what": "[small site 1] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: b2cd2ddc70d495bc; now: 490fd8a8dcbf3d8e; two walls, the first 18.73 → 14.45 ha; gates (m) 0:(187.8,-152.0) 1:(-180.8,90.2) 2:(211.4,104.4) → 0:(125.0,-192.5) 1:(-115.5,157.8) 2:(191.0,86.1); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times the old digest comes back"
+ },
+ {
+  "n": 18,
+  "done": true,
+  "what": "[small site 11] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: b631cdad7bd24b9a; now: a54ba2be33a05a75; one wall, the first 18.73 → 29.99 ha; gates (m) 0:(55.8,-293.1) 1:(-45.2,289.3) 2:(185.4,102.8) → 0:(152.4,-396.5) 1:(-145.4,359.8) 2:(-261.7,-129.8) 3:(202.9,176.8); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times the old digest comes back"
+ },
+ {
+  "n": 19,
+  "done": true,
+  "what": "[small site 13] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: a651ffe8689fda76; now: 7a277b005fa570ba; two walls, the first 18.73 → 7.90 ha; gates (m) 0:(3.9,269.6) 1:(64.2,-215.8) 2:(263.9,17.4) → 0:(-164.4,-39.8) 1:(172.8,61.6); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times the old digest comes back"
+ },
+ {
+  "n": 20,
+  "done": true,
+  "what": "[small site 2] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 78dfdef8920b9122; now: f2470784a7dfed6c; one wall, the first 18.73 → 29.99 ha; gates (m) 0:(242.0,-160.1) 1:(-209.8,155.8) 2:(-134.2,-193.7) → 0:(294.8,-206.3) 1:(-253.7,178.4) 2:(178.9,302.4) 3:(-169.3,-244.2); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times the old digest comes back"
+ },
+ {
+  "n": 21,
+  "done": true,
+  "what": "[small site 3] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 97686d730e85bdc0; now: f3f94e3a3b8c0c1c; two walls, the first 18.73 → 7.42 ha; gates (m) 0:(-216.6,29.7) 1:(216.2,1.1) 2:(-29.6,296.5) → 0:(107.9,-97.1) 1:(-120.7,105.7); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times the old digest comes back"
+ },
+ {
+  "n": 22,
+  "done": true,
+  "what": "[small site 7] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 6d6cd00cbdede741; now: 0fb485de2a4feb17; two walls, the first 18.73 → 7.42 ha; gates (m) 0:(-182.8,183.3) 1:(179.8,-230.2) 2:(206.0,149.0) → 0:(24.1,135.3) 1:(-12.2,-147.4); seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times the old digest comes back"
+ },
+ {
+  "n": 23,
+  "done": true,
+  "what": "[the capped site 4] kind D; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 0b28ded31dfdef20; now: 800b9395b22dddf7; one wall, the first 91.04 → 91.04 ha; gates (m) 0:(-478.0,-43.0) 1:(477.3,49.1) 2:(36.8,-458.2) → 0:(-478.0,-43.0) 1:(477.3,49.1) 2:(36.8,-458.2); the same gates, the land outside the wall alone differs; seeds looked at: its own seed",
+  "pin_and_mutant": "green; no mutant (a digest). Proof of the cause: with two walls grown 1.6 times the old digest comes back"
+ },
+ {
+  "n": 24,
+  "done": true,
+  "what": "[gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there] kind T and L; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); C-0800 (2): a pond with no deck is wider than any limit and may bound the town; and C-0650 (2): the course slides the gates and the commit hands on the slice that names their places; before: small site 16, gate 0: beside the pond its road leaves the stage by another edge now: gate 0 stands at (195.03, -20.01) for (194.27, 2.78); now: small site 8, gate 0, outwards; the commit is asked for twice: without the course (the gate at the slice's own point) and with it (at the point the slice handed on names, clear of the shore); seeds looked at: 8 (293 looked at in all: on none do the four ponds of the old titles hold together)",
+  "pin_and_mutant": "green; NEAR0: red at shore.test.ts:103, AssertionError: expected 'E_SELF_INTERSECT F-WALL: the trace to…' to be 'committed'; DIRIN: red at shore.test.ts:153, AssertionError: expected { x: 23023, y: 73 } to deeply equal { x: 23834, y: -110 }; OUT: red at shore.test.ts:102, Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): 23834,-110; HANDED: red at shore.test.ts:108, AssertionError: gate 0 slid: expected true to be false"
+ },
+ {
+  "n": 25,
+  "done": true,
+  "what": "[gate 1, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there] kind T and L; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); C-0800 (2): a pond with no deck is wider than any limit and may bound the town; and C-0650 (2): the course slides the gates and the commit hands on the slice that names their places; before: small site 16, gate 1: only the committed place differs, (-186.16, 2.54) for (-219.93, 2.93); now: small site 8, gate 1, inwards; the commit is asked for twice: without the course (the gate at the slice's own point) and with it (at the point the slice handed on names, clear of the shore); seeds looked at: 8 (293 looked at in all: on none do the four ponds of the old titles hold together)",
+  "pin_and_mutant": "green; NEAR0: red at shore.test.ts:103, AssertionError: expected 'E_SELF_INTERSECT F-WALL: the trace to…' to be 'committed'; DIROUT: red at shore.test.ts:153, AssertionError: expected { x: -21904, y: 291 } to deeply equal { x: -21074, y: 244 }; OUT: red at shore.test.ts:102, Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): -21074,244; HANDED: red at shore.test.ts:108, AssertionError: gate 0 slid: expected true to be false"
+ },
+ {
+  "n": 26,
+  "done": true,
+  "what": "[gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there] kind T and L; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); C-0800 (2): a pond with no deck is wider than any limit and may bound the town; and C-0650 (2): the course slides the gates and the commit hands on the slice that names their places; before: small site 16, gate 1: only the committed place differs, (-186.86, 2.51) for (-217.90, 2.82); now: small site 8, gate 1, outwards; the commit is asked for twice: without the course (the gate at the slice's own point) and with it (at the point the slice handed on names, clear of the shore); seeds looked at: 8 (293 looked at in all: on none do the four ponds of the old titles hold together)",
+  "pin_and_mutant": "green; NEAR0: red at shore.test.ts:103, AssertionError: expected 'E_SELF_INTERSECT F-WALL: the trace to…' to be 'committed'; DIRIN: red at shore.test.ts:153, AssertionError: expected { x: -20869, y: 233 } to deeply equal { x: -21699, y: 280 }; OUT: red at shore.test.ts:102, Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): -21699,280; HANDED: red at shore.test.ts:108, AssertionError: gate 0 slid: expected true to be false"
+ },
+ {
+  "n": 27,
+  "done": true,
+  "what": "[gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there] kind T and L; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); C-0800 (2): a pond with no deck is wider than any limit and may bound the town; and C-0650 (2): the course slides the gates and the commit hands on the slice that names their places; before: small site 16, gate 2: the trace without the course touches itself there; with it the gate is committed at (-16.02, 183.67) for (-5.22, 209.29); now: small site 8, gate 0, inwards; the commit is asked for twice: without the course (the gate at the slice's own point) and with it (at the point the slice handed on names, clear of the shore); seeds looked at: 8 (293 looked at in all: on none do the four ponds of the old titles hold together; by itself the one at gate 2, outwards, holds on 19 of them, first on small site 32; the rule knows no ordinal, and gate 2 is moved outwards and committed on small site 1, row 30)",
+  "pin_and_mutant": "green; NEAR0: red at shore.test.ts:103, AssertionError: expected 'E_SELF_INTERSECT F-WALL: the trace to…' to be 'committed'; DIROUT: red at shore.test.ts:153, AssertionError: expected { x: 24034, y: -155 } to deeply equal { x: 23225, y: 27 }; OUT: red at shore.test.ts:102, Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): 23225,27; HANDED: red at shore.test.ts:108, AssertionError: gate 0 slid: expected true to be false"
+ },
+ {
+  "n": 28,
+  "done": true,
+  "what": "[every gate of the site beside a pond of its own: each moves, and the outline holds them all] kind L; cause: C-0650 (2): the course slides the gates and the commit hands on the slice that names their places; before: small site 100, the vertices at the slice's points; now: small site 100 still: gate 0 at (-198.40, -65.44) without the course, at (-167.38, -64.56) with it; the slice itself is as before; the commit is asked for twice, as above; seeds looked at: 1",
+  "pin_and_mutant": "green; NEAR0: red at shore.test.ts:165, AssertionError: expected [ { x: -19524, y: -6506 }, …(2) ] to deeply equal [ { x: -19840, y: -6544 }, …(2) ]; OUT: red at shore.test.ts:166, AssertionError: expected [ { x: -1680, y: -20041 }, …(28) ] to deeply equal [ { x: -1680, y: -20041 }, …(28) ]; HANDED: red at shore.test.ts:108, AssertionError: gate 0 slid: expected true to be false"
+ },
+ {
+  "n": 29,
+  "done": true,
+  "what": "[a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it] kind T; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); C-0800 (2): the river bounds the town and the wall stays on its own bank; before: small site 4, x0 241.32 m, crossing (241.12, 44.45); gate 1 now at (-343.94, -76.41); now: small site 17, x0 39.04 m, crossing (38.84, -153.96), the gate at (38.76, -153.96), 28 cm from the bank; the river under the plaza's corner leaves no room for a quay, so it does not bound the town. Either cause alone moves the old gate (deck-old.json); seeds looked at: 17 of 75 (banks at 30 to 60 m, decks at 80 to 200 m)",
+  "pin_and_mutant": "green; NEAR0: red at shore.test.ts:203, AssertionError: expected 3884 to be 3876; D25: red at shore.test.ts:203, AssertionError: expected 3878 to be 3876; DIROUT: red at shore.test.ts:200, AssertionError: expected { x: 3533, y: -15678 } to deeply equal { x: 3884, y: -15396 }"
+ },
+ {
+  "n": 30,
+  "done": true,
+  "what": "[small site 3, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds] kind T; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); C-0800 (2) (on the old walls the pond bounds the town; without either cause the old site holds); before: small site 3, gate 1; now: small site 1, gate 2; the nearest clear point 318 cm off, the next that holds 617 cm off; seeds looked at: 1",
+  "pin_and_mutant": "green; KEEPS: red at shore.test.ts:273, AssertionError: expected [ { x: -17085, y: 16468 } ] to deep equally contain { x: -16432, y: 15798 }; GUARD: red at shore.test.ts:273, AssertionError: expected [ { x: -17085, y: 16468 } ] to deep equally contain { x: -16432, y: 15798 }"
+ },
+ {
+  "n": 31,
+  "done": true,
+  "what": "[small site 3, gate 1: with clear points on that side alone, none holds and the route leaves by another edge] kind T; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`) (on the old walls the old site holds); before: small site 3, gate 1; now: small site 1, gate 2; the nearest clear point 318 cm off, none that holds; seeds looked at: 1",
+  "pin_and_mutant": "green; KEEPS: red at shore.test.ts:287, AssertionError: expected [ 4266, 4345 ] to not deeply equal [ 4266, 4345 ]; GUARD: red at shore.test.ts:287, AssertionError: expected [ 4266, 4345 ] to not deeply equal [ 4266, 4345 ]; FALL: red at shore.test.ts:287, AssertionError: expected [ 4266, 4345 ] to not deeply equal [ 4266, 4345 ]"
+ },
+ {
+  "n": 32,
+  "done": true,
+  "what": "[the bridge × frame family's index 39 (runBase(SMALL_RIVER, 1220771869)): T's selection at t₁ lacks exactly one node near the plaza, the slice's none] kind T; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 1220771869: first wall 3.75 → 1.57 ha, T's set lacks 1 → 5, contour points in the plaza 0 → 8, outline points 0 → 7; now: small river 312; the test asks now that no upward triangle brings the node; seeds looked at: 312 of 5 000",
+  "pin_and_mutant": "green; K11: red at clear.test.ts:47, AssertionError: expected 1 to be +0; MK1: red at clear.test.ts:47, AssertionError: expected 1 to be +0"
+ },
+ {
+  "n": 33,
+  "done": true,
+  "what": "[the item's small flat frame (30 ha, 6 ha walled), seed 19818: T's selection at t₁ lacks exactly two nodes near the plaza, the slice's none (F2)] kind T; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 19818: first wall 3.75 → 1.24 ha, T's set lacks 2 → 10, contour points in the plaza 3 → 11, outline points 2 → 4; now: small flat 94; the test asks now that the triangles which hold a corner bring one of the two only; seeds looked at: 94 of 8 000",
+  "pin_and_mutant": "green; K12: red at clear.test.ts:47, AssertionError: expected 1 to be +0; MK1: red at clear.test.ts:47, AssertionError: expected 2 to be +0"
+ },
+ {
+  "n": 34,
+  "done": true,
+  "what": "[seed 1484: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear] kind T; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 1484: first wall 3.75 → 1.23 ha, T's set lacks 1 → 5, contour points in the plaza 1 → 3, outline points 0 → 2; now: small flat 1097; the first of its form that the rounding alone would leave a node out on, T's set without a pocket, the land t₁'s; seeds looked at: 1097 of 3 000",
+  "pin_and_mutant": "green; MK1: red at clear.test.ts:47, AssertionError: expected 1 to be +0; CAP1: red at clear.test.ts:483, AssertionError: node 318: expected +0 to be 1"
+ },
+ {
+  "n": 35,
+  "done": true,
+  "what": "[seed 1603: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear] kind T; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 1603: first wall 3.75 → 1.30 ha, T's set lacks 1 → 8, contour points in the plaza 2 → 6, outline points 2 → 5; now: small flat 573; the first of its form that the rounding alone would leave a node out on, T's set without a pocket, the land t₁'s; seeds looked at: 573 of 3 000",
+  "pin_and_mutant": "green; MK1: red at clear.test.ts:47, AssertionError: expected 1 to be +0; CAP1: red at clear.test.ts:47, AssertionError: expected 1 to be +0"
+ },
+ {
+  "n": 36,
+  "done": true,
+  "what": "[seed 1635: T's own contour and outline meet the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear] kind T; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 1635: first wall 3.75 → 6.00 ha, T's set lacks 2 → 0, contour points in the plaza 2 → 0, outline points 1 → 0; now: small flat 98; the first of its form that the rounding alone would leave a node out on, T's set without a pocket, the land t₁'s; seeds looked at: 98 of 3 000",
+  "pin_and_mutant": "green; MK1: red at clear.test.ts:47, AssertionError: expected 1 to be +0; CAP1: red at clear.test.ts:47, AssertionError: expected 1 to be +0"
+ },
+ {
+  "n": 37,
+  "done": true,
+  "what": "[seed 1785: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear] kind T, the title goes (C-1022); cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 1785: first wall 3.75 → 6.00 ha, T's set lacks 1 → 0, contour points in the plaza 1 → 0, outline points 0 → 0; now: none of its own: its form is small flat 1097's; one town a form, as the brief asks; seeds looked at: 1097 of 3 000",
+  "pin_and_mutant": "gone; its form: green; MK1: red at clear.test.ts:47, AssertionError: expected 1 to be +0"
+ },
+ {
+  "n": 38,
+  "done": true,
+  "what": "[seed 1902: T's own contour meets the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear] kind T; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 1902: first wall 3.75 → 1.42 ha, T's set lacks 2 → 6, contour points in the plaza 1 → 1, outline points 0 → 0; now: small flat 66; the first of its form that the rounding alone would leave a node out on, T's set without a pocket, the land t₁'s; seeds looked at: 66 of 3 000",
+  "pin_and_mutant": "green; MK1: red at clear.test.ts:47, AssertionError: expected 1 to be +0; CAP1: red at clear.test.ts:47, AssertionError: expected 1 to be +0"
+ },
+ {
+  "n": 39,
+  "done": true,
+  "what": "[seed 2126: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear] kind T, the title goes (C-1022); cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 2126: first wall 3.75 → 6.00 ha, T's set lacks 1 → 0, contour points in the plaza 2 → 0, outline points 2 → 0; now: none of its own: its form is small flat 573's; one town a form, as the brief asks; seeds looked at: 573 of 3 000",
+  "pin_and_mutant": "gone; its form: green; MK1: red at clear.test.ts:47, AssertionError: expected 1 to be +0"
+ },
+ {
+  "n": 40,
+  "done": true,
+  "what": "[seed 2402: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear] kind T, the title goes (C-1022); cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 2402: first wall 3.75 → 1.55 ha, T's set lacks 1 → 7, contour points in the plaza 2 → 8, outline points 3 → 9; now: none of its own: its form is small flat 573's; one town a form, as the brief asks; seeds looked at: 573 of 3 000",
+  "pin_and_mutant": "gone; its form: green; MK1: red at clear.test.ts:47, AssertionError: expected 1 to be +0"
+ },
+ {
+  "n": 41,
+  "done": true,
+  "what": "[seed 2466: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear] kind T, the title goes (C-1022); cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 2466: first wall 3.75 → 6.00 ha, T's set lacks 1 → 0, contour points in the plaza 1 → 0, outline points 0 → 0; now: none of its own: its form is small flat 1097's; one town a form, as the brief asks; seeds looked at: 1097 of 3 000",
+  "pin_and_mutant": "gone; its form: green; MK1: red at clear.test.ts:47, AssertionError: expected 1 to be +0"
+ },
+ {
+  "n": 42,
+  "done": true,
+  "what": "[seed 2689: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear] kind T, the title goes (C-1022); cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 2689: first wall 3.75 → 1.48 ha, T's set lacks 1 → 5, contour points in the plaza 1 → 3, outline points 0 → 0; now: none of its own: its form is small flat 1097's; one town a form, as the brief asks; seeds looked at: 1097 of 3 000",
+  "pin_and_mutant": "gone; its form: green; MK1: red at clear.test.ts:47, AssertionError: expected 1 to be +0"
+ },
+ {
+  "n": 43,
+  "done": true,
+  "what": "[seed 2931: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear] kind T, the title goes (C-1022); cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 2931: first wall 3.75 → 6.00 ha, T's set lacks 1 → 0, contour points in the plaza 1 → 0, outline points 0 → 0; now: none of its own: its form is small flat 1097's; one town a form, as the brief asks; seeds looked at: 1097 of 3 000",
+  "pin_and_mutant": "gone; its form: green; MK1: red at clear.test.ts:47, AssertionError: expected 1 to be +0"
+ },
+ {
+  "n": 44,
+  "done": true,
+  "what": "[seed 324: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear] kind T, the title goes (C-1022); cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 324: first wall 3.75 → 6.00 ha, T's set lacks 1 → 0, contour points in the plaza 1 → 0, outline points 0 → 0; now: none of its own: its form is small flat 1097's; one town a form, as the brief asks; seeds looked at: 1097 of 3 000",
+  "pin_and_mutant": "gone; its form: green; MK1: red at clear.test.ts:47, AssertionError: expected 1 to be +0"
+ },
+ {
+  "n": 45,
+  "done": true,
+  "what": "[Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza] kind T; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 1918289972: first wall 3.75 → 6.00 ha, T's set lacks 1 → 0, contour points in the plaza 2 → 0, outline points 3 → 0; now: two towns: small river 2170 (S3 refused without the clearing; T's set lacks three) and 145 (the river under the plaza; lacks two); no town of 5 000 shows both at once; seeds looked at: 2170 and 145 of 5 000",
+  "pin_and_mutant": "2170 green; MK1: red at clear.test.ts:59, AssertionError: expected [ { cls: 'E_SELF_INTERSECT', …(3) } ] to deeply equal []; HOLD: red at clear.test.ts:59, AssertionError: expected [ { cls: 'E_SELF_INTERSECT', …(3) } ] to deeply equal [] (S3 refuses E_SELF_INTERSECT); 145 green; MK1: red at clear.test.ts:47, AssertionError: expected 1 to be +0; K13: red at clear.test.ts:47, AssertionError: expected 1 to be +0"
+ },
+ {
+  "n": 46,
+  "done": true,
+  "what": "[the item's small flat frame (30 ha, 6 ha walled), seeds 81 and 118: T's own contour cuts a plaza corner; the boundary keeps it clear] kind T; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); before: 81: first wall 3.75 → 2.11 ha, T's set lacks 1 → 4, contour points in the plaza 1 → 1, outline points 0 → 0; 118: first wall 3.75 → 6.00 ha, T's set lacks 1 → 0, contour points in the plaza 1 → 0, outline points 0 → 0; now: small flat 195 and 1183; the test asks too that the rounding alone would leave a node out; seeds looked at: 1 183 of 8 000",
+  "pin_and_mutant": "green; MK1: red at clear.test.ts:47, AssertionError: expected 1 to be +0; K12: red at clear.test.ts:47, AssertionError: expected 1 to be +0"
+ },
+ {
+  "n": 47,
+  "done": true,
+  "what": "[NOT ON THE LIST: every slice of the item's small sites keeps its plaza inside and clear, holds the triangles near it and has t₁'s land] kind L (C-1020); cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`), meeting C-0602 (1): the nodes near the plaza are held, whatever the land; before: land = t₁'s; red at full strength on the base (counterexample [1992177, 6]: 1.41 ha for 1.19); now: land = the greater of t₁'s and the held nodes' own, to the bit; 395 of 8 000 small flat towns and 250 of 4 999 small river towns have the held nodes' land, every other t₁'s; none any other figure; the town of seed 1992177 is asked in every run; seeds looked at: 12 999",
+  "pin_and_mutant": "green; MK1: red at clear.test.ts:101, Error: Property failed after 1 tests; HOLD: red at clear.test.ts:101, Error: Property failed after 1 tests"
+ },
+ {
+  "n": 48,
+  "done": true,
+  "what": "[NOT ON THE LIST (green on the base): the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge] kind T; cause: Q293: each town draws its walls (CLEAN-ROOM L-0994, C-0770; `drawRings`); C-0800 (2); before: small site 4, whose gate 1 no longer stood on a deck edge; now: small site 17, the same gate as the title before it; the title speaks of the same gate; without this it held on a gate far from the river; seeds looked at: 17 of 75",
+  "pin_and_mutant": "green; WET: red at shore.test.ts:213, AssertionError: expected [ 3152, 3153 ] to not deeply equal [ 3152, 3153 ]; FALL: red at shore.test.ts:213, AssertionError: expected [ 3152, 3153 ] to not deeply equal [ 3152, 3153 ]"
+ },
+ {
+  "n": 49,
+  "done": true,
+  "what": "[NOT ON THE LIST (green on the base): small site 16, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it] kind no change of town; cause: C-0650 (4): the course touches itself there and is not taken; before: the commit; now: the commit, asked for twice; the report's reason is held; the helper `expectCommits` is shared; seeds looked at: 1",
+  "pin_and_mutant": "green; NEAR0: red at shore.test.ts:309, AssertionError: expected [ 3729, 3730 ] to not deeply equal [ 3729, 3730 ]; FALL: red at shore.test.ts:309, AssertionError: expected [ 3729, 3730 ] to not deeply equal [ 3729, 3730 ]; HANDED: red at shore.test.ts:108, AssertionError: gate 0 slid: expected true to be false"
+ },
+ {
+  "n": 50,
+  "done": true,
+  "what": "[NOT ON THE LIST (green on the base): the bridge × frame family's index 72 (runBase(SMALL_RIVER, 2973157694)): T's selection at t₁ lacks exactly one node near the plaza, the slice's none] kind premise added; cause: none; before: 2973157694; now: 2973157694; that only the side gap brings the node is asked now, not only told; the rounding holds that node by itself, so K12 is red on small flat 94 and two pins at the interface, not here; seeds looked at: 1",
+  "pin_and_mutant": "green"
+ }
+]

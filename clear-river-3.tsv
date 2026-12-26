@@ -1,0 +1,1800 @@
+1401	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1402	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1403	2.426961	45	45	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1404	1.455814	27	27	25	4	0	4	4	false	true	free	dry	0	....	2	D.D.	true	0
+1405	1.247161	23	24	24	5	0	6	8	false	true	free	dry	1	...D..	2	DG..	true	0
+1406	2.122366	39	39	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1407	1.554565	29	29	24	4	0	7	2	false	true	free	dry	0	....	2	U.D.	true	0
+1408	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+1409	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+1410	6	111	111	27	0	0	0	0	true	true	bank	dry	0		0		true	0
+1411	1.209662	22	23	23	5	0	8	7	false	true	free	dry	0	.....	3	U.D.D.	true	0
+1412	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+1413	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1414	1.839559	34	34	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1415	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1416	2.945084	54	54	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1417	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+1418	1.435877	27	27	26	3	0	0	0	true	true	free	dry	0	.D..	2	..	true	0
+1419	1.446893	27	27	23	4	0	2	3	false	true	free	dry	0	G....	3	G...	true	0
+1420	2.177801	40	40	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1421	1.330316	25	27	27	7	0	6	5	false	true	free	dry	1	D...D....	2	D.D.	true	0
+1422	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1423	1.861331	34	34	23	1	0	1	0	true	true	free	dry	0	.	0		true	0
+1424	2.4172	45	45	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1425	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1426	1.211923	22	24	24	7	0	2	1	false	true	free	dry	0	D...D....	4	D..D..	true	0
+1427	2.086958	39	39	25	3	0	4	1	false	true	free	dry	0	...	0		true	0
+1428	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1429	1.281661	24	24	23	5	0	5	4	false	true	free	dry	0	.....	2	.D.	true	0
+1430	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+1431	1.646538	30	30	22	3	0	0	0	true	true	free	dry	1	.D..	0		true	0
+1432	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1433	6	111	111	27	0	0	0	0	true	true	bank	dry	0		0		true	0
+1434	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+1435	1.30797	24	25	25	7	0	1	0	true	true	free	dry	0	......U.	5	....U.	true	0
+1436	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+1437	1.976462	37	37	26	3	0	4	0	true	true	free	dry	0	U...	0		true	0
+1438	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1439	2.129926	39	39	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1440	2.280292	42	42	27	3	0	1	0	false	true	free	dry	0	...	1	.	true	0
+1441	6	111	111	29	0	0	0	0	true	true	free	dry	0		0		true	0
+1442	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1443	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+1444	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1445	6	111	111	24	0	0	0	0	true	true	bank	dry	0		0		true	0
+1446	6	111	111	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+1447	1.709859	32	32	19	1	0	2	0	true	true	bank	dry	0	.	0		true	0
+1448	1.264177	23	25	25	5	0	6	5	false	true	bank	dry	1	.....	1	.	true	0
+1449	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1450	2.228363	41	41	23	0	0	0	0	true	true	free	dry	1		0		true	0
+1451	2.503887	46	46	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1452	1.525988	28	28	19	0	0	0	0	true	true	free	dry	2		0		true	0
+1453	1.694716	31	31	22	1	0	0	0	true	true	free	dry	0	.	1	.	true	0
+1454	6	111	111	25	0	0	0	0	true	true	bank	dry	0		0		true	0
+1455	2.147194	40	40	18	0	0	0	0	true	true	free	dry	0		0		true	0
+1456	1.860632	34	34	19	1	0	0	0	true	true	free	dry	1	.	0		true	0
+1457	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1458	1.907038	35	35	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1459	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1460	6	111	111	22	0	0	0	0	true	true	bank	dry	0		0		true	0
+1461	1.334154	25	25	19	2	0	4	6	false	true	bank	dry	0	..	0		true	0
+1462	1.45308	27	27	20	2	0	2	0	true	true	free	dry	0	..	0		true	0
+1463	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1464	6	111	111	22	0	0	0	0	true	true	bank	dry	0		0		true	0
+1465	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1466	1.595017	29	29	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1467	1.431132	26	27	27	6	0	6	3	false	true	free	dry	0	D.....U.	3	..U.	true	0
+1468	2.81616	52	52	24	0	0	0	0	true	true	free	dry	0		0		true	0
+1469	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1470	1.61376	30	30	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1471	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1472	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1473	1.485654	27	28	28	7	0	4	3	false	true	free	dry	1	...D..D..	5	.D.D...	true	0
+1474	1.620345	30	30	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1475	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1476	6	111	111	26	0	0	0	0	true	true	bank	dry	0		0		true	0
+1477	2.08369	38	38	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1478	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1479	1.806249	33	33	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1480	1.599432	30	30	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1481	2.71157	50	50	26	2	0	0	0	true	true	free	dry	0	..	0		true	0
+1482	1.304249	24	27	27	9	0	9	9	false	true	free	dry	0	.........	4	....	true	0
+1483	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+1484	1.23222	23	23	20	3	0	4	5	false	true	free	dry	0	U...	1	U.	true	0
+1485	2.256918	42	42	27	1	0	0	0	true	true	bank	dry	2	.	0		true	0
+1486	2.121389	39	39	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1487	1.207477	22	31	31	9	0	4	1	false	true	free	dry	0	.........	9	.........	true	0
+1488	1.519104	28	28	19	2	0	0	0	true	true	free	dry	0	..	0		true	0
+1489	2.235014	41	41	23	2	0	4	2	false	true	free	dry	0	..	0		true	0
+1490	1.556864	29	29	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1491	2.339082	43	43	27	2	0	0	0	true	true	free	dry	2	..	1	.	true	0
+1492	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+1493	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1494	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1495	1.574586	29	29	25	6	0	7	8	false	true	free	dry	0	......	2	..	true	0
+1496	2.110963	39	39	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1497	2.059559	38	38	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1498	2.526357	47	47	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1499	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+1500	1.60964	30	30	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1501	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+1502	6	111	111	24	0	0	0	0	true	true	bank	dry	0		0		true	0
+1503	1.296673	24	24	19	3	0	1	0	true	true	bank	dry	0	...	0		true	0
+1504	1.499219	28	28	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1505	1.815642	34	34	23	1	0	1	0	true	true	free	dry	0	.	0		true	0
+1506	1.772683	33	33	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1507	1.374345	25	25	20	1	0	0	0	true	true	free	dry	2	DG.	0		true	0
+1508	1.404536	26	26	24	5	0	4	5	false	true	free	dry	1	DGW.U.W...	2	DGW.U.	true	0
+1509	1.710907	32	32	23	3	0	3	0	false	true	free	dry	0	...	0		true	0
+1510	1.710809	32	32	24	2	0	0	0	true	true	bank	dry	0	..	0		true	0
+1511	6	111	111	29	0	0	0	0	true	true	free	dry	0		0		true	0
+1512	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1513	1.659963	31	31	19	1	0	1	0	true	true	free	dry	0	.	0		true	0
+1514	1.802801	33	33	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1515	6	111	111	29	0	0	0	0	true	true	bank	dry	0		0		true	0
+1516	2.671597	49	49	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1517	2.61837	48	48	26	0	0	0	0	true	true	free	dry	1		0		true	0
+1518	1.979312	37	37	19	0	0	0	0	true	true	free	dry	1		0		true	0
+1519	2.977802	55	55	20	1	0	0	0	true	true	free	dry	0	W.	0		true	0
+1520	1.400687	26	26	23	4	0	2	0	true	true	free	dry	0	U...D.	1	D.	true	0
+1521	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1522	1.236747	23	23	19	2	0	0	0	true	true	free	dry	0	..	0		true	0
+1523	2.763253	51	51	23	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1524	1.626741	30	30	25	4	0	1	1	false	true	free	dry	0	....	1	.	true	0
+1525	1.451387	27	27	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1526	1.979063	37	37	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1527	1.717704	32	32	24	5	0	7	8	false	true	free	dry	0	D.....	1	U.	true	0
+1528	1.73768	32	32	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1529	2.162167	40	40	18	0	0	0	0	true	true	free	dry	0		0		true	0
+1530	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+1531	1.837497	34	34	23	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1532	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1533	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1534	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1535	1.624462	30	30	30	8	0	2	5	false	true	bank	dry	0	..U......	2	.U.	true	0
+1536	1.346319	25	28	28	9	0	8	8	false	true	free	dry	0	..U.......	5	..U...	true	0
+1537	2.185147	40	40	30	4	0	1	0	true	true	free	dry	0	....	0		true	0
+1538	2.108126	39	39	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1539	6	111	111	28	0	0	0	0	true	true	free	dry	0		0		true	0
+1540	1.337647	25	25	20	3	0	1	0	true	true	free	wet	1	UW.W.W.	0		true	0
+1541	6	111	111	30	0	0	0	0	true	true	free	dry	0		0		true	0
+1542	2.189295	40	40	29	2	0	0	0	true	true	free	dry	1	..	0		true	0
+1543	2.88657	53	53	24	0	0	0	0	true	true	free	dry	1		0		true	0
+1544	1.937482	36	36	25	5	0	9	7	false	true	bank	dry	0	..D...	2	D.U.	true	0
+1545	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1546	2.225675	41	41	22	1	0	0	0	true	true	free	dry	0	G.	0		true	0
+1547	2.214299	41	41	22	0	0	0	0	true	true	bank	dry	0		0		true	0
+1548	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1549	1.524737	28	28	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1550	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+1551	6	111	111	23	0	0	0	0	true	true	bank	dry	0		0		true	0
+1552	1.645481	30	30	28	5	0	2	0	true	true	free	dry	0	.....	2	..	true	0
+1553	1.96448	36	36	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1554	1.340518	25	25	19	1	0	1	0	true	true	free	dry	0	.	0		true	0
+1555	1.533277	28	28	21	3	0	4	2	false	true	free	dry	0	...	1	D.	true	0
+1556	2.282393	42	42	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1557	1.457041	27	27	26	5	0	2	0	true	true	bank	dry	0	.....	1	.	true	0
+1558	1.343617	25	25	25	6	0	5	1	false	true	free	dry	1	.U.....	1	.	true	0
+1559	1.661189	31	31	19	2	0	4	2	false	true	free	dry	0	..	0		true	0
+1560	2.843363	53	53	25	0	0	0	0	true	true	free	dry	1		0		true	0
+1561	1.710413	32	32	19	2	0	1	0	true	true	free	dry	0	..	0		true	0
+1562	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1563	2.333241	43	43	21	0	0	0	0	true	true	bank	dry	0		0		true	0
+1564	1.910497	35	35	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1565	1.977582	37	37	25	2	0	1	1	false	true	free	dry	0	..	0		true	0
+1566	2.068107	38	38	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1567	6	111	111	27	0	0	0	0	true	true	bank	dry	0		0		true	0
+1568	1.993257	37	37	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1569	2.959475	55	55	24	0	0	0	0	true	true	bank	dry	0		0		true	0
+1570	1.703757	31	31	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1571	1.337554	25	25	20	2	0	2	3	false	true	free	dry	1	..	1	D.	true	0
+1572	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+1573	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1574	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1575	2.138625	40	40	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1576	1.611137	30	30	22	4	0	3	4	false	true	free	dry	0	.U.D..	1	U.	true	0
+1577	1.70301	31	31	25	6	0	8	3	false	true	free	dry	0	D......	2	D.U.	true	0
+1578	1.254737	23	23	19	2	0	1	0	true	true	free	dry	0	..	0		true	0
+1579	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1580	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+1581	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+1582	1.616123	30	30	19	2	0	4	3	false	true	free	dry	0	..	0		true	0
+1583	1.394541	26	27	27	6	0	6	5	false	true	free	dry	0	......	3	.D..	true	0
+1584	1.235001	23	23	20	4	0	6	6	false	true	bank	dry	0	....	1	U.	true	0
+1585	1.491787	28	28	19	1	0	2	0	true	true	free	dry	0	.	0		true	0
+1586	1.890712	35	35	21	1	0	2	0	false	true	free	dry	0	.	0		true	0
+1587	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1588	1.933455	36	36	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1589	1.977123	37	37	26	3	0	5	3	false	true	bank	dry	0	...	0		true	0
+1590	2.192291	41	41	27	0	0	0	0	true	true	free	dry	0		0		true	0
+1591	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+1592	2.552686	47	47	22	1	0	1	0	true	true	free	dry	0	.	0		true	0
+1593	1.957733	36	36	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1594	1.911761	35	35	28	2	0	1	0	true	true	free	dry	1	..	0		true	0
+1595	1.509769	28	28	28	8	0	7	3	false	true	bank	dry	0	...G...D..	5	.G..G.D.	true	0
+1596	2.930964	54	54	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1597	1.895043	35	35	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1598	2.351398	43	43	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1599	1.222462	23	23	19	3	0	6	2	false	true	free	dry	0	...	0		true	0
+1600	1.591849	29	29	19	2	0	0	0	true	true	bank	dry	0	..	0		true	0
+1601	2.853466	53	53	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1602	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+1603	1.301671	24	24	20	3	0	2	1	false	true	free	dry	0	...	1	U.	true	0
+1604	2.509767	46	46	17	0	0	0	0	true	true	free	wet	0		0		true	0
+1605	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1606	1.261708	23	23	19	3	0	2	0	true	true	free	dry	0	...	0		true	0
+1607	2.213805	41	41	26	4	0	4	0	true	true	free	dry	0	W..W.W.	0		true	0
+1608	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1609	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1610	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1611	1.754888	32	32	17	0	0	0	0	true	true	free	wet	0		0		true	0
+1612	1.416805	26	29	29	9	0	8	4	false	true	free	dry	0	.........	5	....U.	true	0
+1613	6	111	111	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+1614	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1615	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1616	2.022387	37	37	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1617	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+1618	2.052431	38	38	23	1	0	0	0	true	true	free	dry	0	UG.	0		true	0
+1619	1.209546	22	30	30	10	0	7	4	false	true	free	dry	0	......D...G.	8	....D.G...	false	0
+1620	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+1621	1.698303	31	31	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1622	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1623	1.483623	27	27	20	1	0	0	0	true	true	free	dry	0	D.	1	D.	true	0
+1624	2.125984	39	39	27	2	0	1	0	true	true	free	dry	0	..	1	.	true	0
+1625	1.342142	25	25	18	0	0	0	0	true	true	free	dry	0		0		true	0
+1626	2.542993	47	47	24	0	0	0	0	true	true	free	dry	0		0		true	0
+1627	1.835866	34	34	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1628	1.348352	25	25	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1629	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1630	2.963626	55	55	31	1	0	1	0	true	true	free	dry	0	.	0		true	0
+1631	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+1632	6	111	111	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+1633	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1634	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1635	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1636	1.338895	25	25	23	3	0	7	6	false	true	free	dry	0	...	3	U.D.UG.	true	0
+1637	1.844679	34	34	19	1	0	2	0	true	true	bank	dry	0	.	0		true	0
+1638	2.34862	43	43	24	3	0	4	1	false	true	free	dry	0	D...	1	D.	true	0
+1639	2.063571	38	38	21	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1640	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1641	2.23024	41	41	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1642	1.247733	23	28	28	6	0	0	0	true	true	free	dry	1	......	7	......U.	true	0
+1643	2.245728	41	41	21	1	0	0	0	true	true	free	dry	0	G.	0		true	0
+1644	2.819687	52	52	28	0	0	0	0	true	true	free	dry	1		0		true	0
+1645	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+1646	1.983642	37	37	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1647	2.259131	42	42	28	0	0	0	0	true	true	free	dry	0		0		true	0
+1648	2.26332	42	42	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1649	1.948963	36	36	23	1	0	0	0	true	true	free	wet	0	.	0		true	0
+1650	2.804947	52	52	29	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1651	6	111	111	25	0	0	0	0	true	true	bank	dry	0		0		true	0
+1652	1.643945	30	30	23	3	0	4	2	false	true	free	dry	0	...	1	D.	true	0
+1653	2.907703	54	54	24	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1654	2.464962	46	46	26	0	0	0	0	true	true	free	dry	0		0		true	0
+1655	1.576202	29	29	26	6	0	1	0	true	true	free	dry	0	U......	2	U..	true	0
+1656	1.400864	26	26	19	2	0	1	0	true	true	free	dry	0	..	0		true	0
+1657	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+1658	1.744401	32	32	25	4	0	8	7	false	true	bank	dry	0	.D...	2	D.U.	true	0
+1659	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+1660	1.328128	25	25	22	2	0	4	4	false	true	free	dry	1	..	2	D.U.	true	0
+1661	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+1662	1.759487	33	33	20	2	0	0	0	true	true	free	dry	0	D..	1	D.	true	0
+1663	1.391936	26	26	23	3	0	0	0	true	true	free	dry	0	.G..	1	G.	true	0
+1664	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1665	1.76337	33	33	24	4	0	7	7	false	true	free	dry	0	..W..	0		true	0
+1666	2.605593	48	48	29	0	0	0	0	true	true	bank	dry	2		0		true	0
+1667	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+1668	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1669	1.535794	28	28	19	2	0	3	0	true	true	free	dry	0	..	0		true	0
+1670	2.299778	42	42	26	1	0	0	0	true	true	free	dry	1	.	0		true	0
+1671	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1672	1.430705	26	26	20	1	0	0	0	true	true	free	dry	0	D.	0		true	0
+1673	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1674	1.467394	27	27	24	4	0	5	4	false	true	bank	dry	0	....	2	.U.	true	0
+1675	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+1676	2.117863	39	39	21	1	0	2	0	true	true	free	dry	0	.	0		true	0
+1677	1.939133	36	36	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1678	1.503414	28	28	27	5	0	5	8	false	true	free	dry	0	.....	2	.D.	true	0
+1679	1.859221	34	34	23	1	0	0	0	true	true	free	dry	1	.	0		true	0
+1680	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1681	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1682	2.884555	53	53	26	0	0	0	0	true	true	bank	dry	0		0		true	0
+1683	2.124219	39	39	23	2	0	6	4	false	true	bank	dry	0	..	0		true	0
+1684	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+1685	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1686	1.307592	24	28	28	8	0	3	4	false	true	free	dry	0	........	5	.....	true	0
+1687	1.4107	26	26	25	5	0	1	0	true	true	free	dry	1	.....	3	..D.	true	0
+1688	2.627259	49	49	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1689	2.02068	37	37	22	1	0	0	0	true	true	free	dry	0	D.	0		true	0
+1690	2.277301	42	42	21	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1691	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+1692	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1693	1.387018	26	26	22	4	0	3	2	false	true	free	dry	0	....	3	UG...	true	0
+1694	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1695	1.382621	26	26	22	3	0	2	1	false	true	free	dry	0	...	0		true	0
+1696	1.338666	25	25	19	2	0	2	0	true	true	free	dry	0	..	0		true	0
+1697	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1698	6	111	111	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+1699	1.38399	26	26	22	2	0	2	2	false	true	bank	dry	0	..	1	.	true	0
+1700	1.959649	36	36	30	4	0	2	0	true	true	free	dry	0	....	0		true	0
+1701	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+1702	1.420073	26	28	28	6	0	1	0	true	true	free	dry	0	......	5	...U..	true	0
+1703	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1704	2.128128	39	39	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1705	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+1706	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1707	2.829075	52	52	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1708	1.503323	28	28	22	2	0	3	2	false	true	free	dry	0	..	0		true	0
+1709	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1710	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1711	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+1712	1.558395	29	29	19	1	0	1	0	true	true	bank	dry	0	.	0		true	0
+1713	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+1714	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+1715	2.959321	55	55	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1716	6	111	111	28	0	0	0	0	true	true	free	dry	0		0		true	0
+1717	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1718	2.046501	38	38	27	4	0	4	2	false	true	free	dry	0	G.G...	0		true	0
+1719	1.873154	35	35	20	1	0	1	0	true	true	free	dry	1	.	0		true	0
+1720	2.72008	50	50	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1721	2.042902	38	38	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1722	6	111	111	26	0	0	0	0	true	true	bank	dry	0		0		true	0
+1723	1.794448	33	33	24	3	0	3	2	false	true	free	dry	0	...	0		true	0
+1724	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+1725	1.446019	27	27	22	3	0	3	4	false	true	free	dry	1	.D..	2	.D.	true	0
+1726	1.594653	29	29	24	2	0	2	1	false	true	bank	dry	2	U..	1	U.	true	0
+1727	1.439553	27	27	24	4	0	6	2	false	true	free	dry	0	....	1	U.	true	0
+1728	6	111	111	21	0	0	0	0	true	true	bank	dry	0		0		true	0
+1729	6	111	111	23	0	0	0	0	true	true	free	dry	1		0		true	0
+1730	1.500746	28	28	23	2	0	2	0	true	true	bank	dry	0	UG..	0		true	0
+1731	2.393001	44	44	26	2	0	5	5	false	true	bank	dry	1	..	0		true	0
+1732	1.414022	26	28	28	7	0	5	2	false	true	free	dry	0	..U.....	4	..U..	true	0
+1733	2.434054	45	45	27	3	0	3	0	true	true	free	dry	0	...	0		true	0
+1734	1.771009	33	33	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1735	6	111	111	18	0	0	0	0	true	true	free	wet	0		0		true	0
+1736	6	111	111	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+1737	1.267845	23	23	23	4	0	2	0	true	true	bank	dry	0	.D.DG..	1	D.	true	0
+1738	1.466654	27	27	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1739	1.208163	22	22	21	4	0	2	3	false	true	free	dry	0	....	1	U.	true	0
+1740	1.675893	31	31	24	4	0	5	5	false	true	bank	dry	0	U....	1	U.	true	0
+1741	1.770055	33	33	30	3	0	1	0	true	true	free	dry	1	...	2	.U.	true	0
+1742	1.826213	34	34	19	0	0	0	0	true	true	bank	dry	1		0		true	0
+1743	6	111	111	26	0	0	0	0	true	true	bank	dry	0		0		true	0
+1744	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1745	1.686489	31	31	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1746	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1747	1.276194	24	24	22	4	0	6	10	false	true	free	dry	0	....	2	U..	true	0
+1748	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1749	2.087856	39	39	22	2	0	3	4	false	true	free	dry	0	..	0		true	0
+1750	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1751	1.310228	24	24	23	4	0	2	2	false	true	bank	dry	0	....	2	..	true	0
+1752	1.631237	30	30	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1753	1.972842	36	36	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1754	6	111	111	28	0	0	0	0	true	true	free	dry	0		0		true	0
+1755	1.694439	31	31	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1756	1.507335	28	28	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1757	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1758	1.880664	35	35	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1759	1.270748	23	23	22	4	0	0	0	true	true	free	dry	0	...DG.	2	.DG.	true	0
+1760	1.297732	24	24	22	5	0	3	3	false	true	free	dry	0	.....	3	D...	true	0
+1761	2.732792	50	50	24	0	0	0	0	true	true	bank	dry	0		0		true	0
+1762	1.339972	25	25	19	3	0	2	0	true	true	free	dry	0	U...	1	U.	true	0
+1763	6	111	111	31	0	0	0	0	true	true	free	dry	0		0		true	0
+1764	2.479413	46	46	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1765	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+1766	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1767	2.688197	50	50	25	2	0	0	0	true	true	free	dry	0	..	0		true	0
+1768	1.46938	27	27	20	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1769	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1770	1.395442	26	26	22	4	0	1	0	true	true	free	dry	1	...U.	1	U.	true	0
+1771	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+1772	1.937884	36	36	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1773	1.345861	25	25	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1774	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+1775	1.354672	25	25	25	7	0	4	0	true	true	free	dry	0	....Ww.Ww.GW.	5	.Ww..Ww.GW.	true	0
+1776	2.303453	43	43	21	1	0	2	0	true	true	free	dry	0	.	0		true	0
+1777	2.888268	53	53	30	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1778	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+1779	1.70811	32	32	26	5	0	9	3	false	true	free	dry	0	.....	2	..	true	0
+1780	2.823275	52	52	18	0	0	0	0	true	true	free	dry	0		0		true	0
+1781	2.066967	38	38	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1782	2.603614	48	48	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1783	2.572956	48	48	29	1	0	2	0	true	true	free	dry	0	.	0		true	0
+1784	1.706037	32	32	21	0	0	0	0	true	true	free	dry	1		0		true	0
+1785	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+1786	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1787	2.341966	43	43	25	3	0	1	0	true	true	free	wet	0	...	0		true	0
+1788	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1789	1.498959	28	28	24	2	0	1	0	true	true	free	dry	0	..	1	UG.	true	0
+1790	2.880616	53	53	28	0	0	0	0	true	true	free	dry	0		0		true	0
+1791	6	111	111	16	0	0	0	0	true	true	free	dry	0		0		true	0
+1792	1.586806	29	29	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1793	1.235573	23	23	19	2	0	4	3	false	true	free	dry	0	..	0		true	0
+1794	1.418041	26	30	30	7	0	4	2	false	true	free	dry	0	..U.....	4	....	true	0
+1795	1.601684	30	30	19	0	0	0	0	true	true	bank	dry	2		0		true	0
+1796	6	111	111	30	0	0	0	0	true	true	free	dry	0		0		true	0
+1797	2.91117	54	54	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1798	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+1799	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1800	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1801	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1802	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1803	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1804	2.645596	49	49	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1805	2.836306	52	52	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+1806	6	111	111	15	0	0	0	0	true	true	free	wet	0		0		true	0
+1807	2.956245	55	55	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1808	2.080231	38	38	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1809	6	111	111	24	0	0	0	0	true	true	free	wet	0		0		true	0
+1810	2.028162	37	37	25	2	0	0	0	true	true	free	dry	0	..	0		true	0
+1811	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+1812	2.390816	44	44	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1813	1.756222	32	32	27	2	0	0	0	true	true	free	dry	2	..	0		true	0
+1814	2.866364	53	53	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1815	2.548716	47	47	22	2	0	0	0	true	true	free	dry	0	..	0		true	0
+1816	1.677826	31	31	21	1	0	0	0	true	true	bank	dry	0	D.	0		true	0
+1817	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1818	1.878857	35	35	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1819	1.87621	35	35	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1820	6	111	111	25	0	0	0	0	true	true	bank	dry	0		0		true	0
+1821	1.735242	32	32	20	2	0	4	2	false	true	bank	dry	0	..	0		true	0
+1822	2.489027	46	46	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1823	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+1824	2.096049	39	39	22	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1825	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1826	1.557308	29	29	28	5	0	2	0	true	true	bank	dry	0	.....	0		true	0
+1827	2.003617	37	37	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1828	1.804787	33	33	19	1	0	2	0	true	true	free	dry	0	.	0		true	0
+1829	2.260794	42	42	24	0	0	0	0	true	true	bank	dry	1		0		true	0
+1830	1.224184	23	26	26	7	0	5	1	false	true	free	dry	0	....D..U.	5	..D.D.U.	true	0
+1831	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+1832	1.543454	29	29	19	1	0	0	0	true	true	free	wet	0	.	0		true	0
+1833	1.243765	23	27	27	7	0	4	0	true	true	bank	dry	0	..U.....	6	..U..D..	true	0
+1834	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1835	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1836	1.780035	33	33	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1837	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+1838	1.790121	33	33	26	4	0	1	1	false	true	free	dry	0	U....	0		true	0
+1839	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+1840	2.021199	37	37	25	2	0	2	0	true	true	free	dry	0	..	0		true	0
+1841	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1842	6	111	111	26	0	0	0	0	true	true	free	wet	0		0		true	0
+1843	1.427296	26	26	19	1	0	0	0	true	true	bank	dry	1	.	0		true	0
+1844	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+1845	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1846	6	111	111	28	0	0	0	0	true	true	free	dry	0		0		true	0
+1847	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1848	1.675308	31	31	23	2	0	3	3	false	true	free	dry	0	..	1	U.	true	0
+1849	2.2698	42	42	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1850	1.315388	24	25	25	7	0	7	5	false	true	bank	dry	0	.......	4	...D.	true	0
+1851	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+1852	2.798077	52	52	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1853	1.923001	36	36	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1854	1.305077	24	24	21	4	0	2	0	true	true	free	dry	0	.G...	2	G..	true	0
+1855	2.275604	42	42	28	4	0	0	0	true	true	bank	dry	0	....	0		true	0
+1856	1.990663	37	37	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1857	1.848943	34	34	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1858	1.581822	29	29	25	5	0	1	0	true	true	free	dry	0	.....	1	.	true	0
+1859	1.910226	35	35	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1860	1.541277	28	28	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1861	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1862	2.720125	50	50	17	0	0	0	0	true	true	free	dry	0		0		true	0
+1863	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+1864	2.323028	43	43	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1865	2.216101	41	41	21	1	0	1	0	true	true	free	dry	0	.	0		true	0
+1866	1.349466	25	27	27	6	0	3	1	false	true	free	dry	0	......	2	..	true	0
+1867	1.588469	29	29	21	2	0	2	0	true	true	free	dry	0	..	0		true	0
+1868	1.436524	27	27	19	2	0	3	0	true	true	free	dry	0	..	0		true	0
+1869	6	111	111	23	0	0	0	0	true	true	bank	dry	0		0		true	0
+1870	2.539687	47	47	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1871	2.04057	38	38	25	2	0	1	0	true	true	free	dry	1	..	0		true	0
+1872	1.35504	25	25	19	3	0	3	0	true	true	bank	dry	0	...	0		true	0
+1873	1.537102	28	28	22	4	0	3	2	false	true	free	dry	0	....	0		true	0
+1874	1.225569	23	23	23	4	0	5	0	true	true	bank	dry	0	....	3	U.U.D.	true	0
+1875	2.982477	55	55	25	0	0	0	0	true	true	free	dry	0		0		true	0
+1876	2.739462	51	51	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1877	6	111	111	30	0	0	0	0	true	true	bank	dry	0		0		true	0
+1878	1.734483	32	32	24	2	0	2	1	false	true	free	dry	0	..	0		true	0
+1879	1.308381	24	24	24	7	0	0	1	false	true	free	dry	0	D.U.....U.	4	D.U...	true	0
+1880	1.776325	33	33	20	0	0	0	0	true	true	bank	dry	2		0		true	0
+1881	2.226384	41	41	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1882	2.381661	44	44	24	2	0	0	0	true	true	free	dry	0	..	0		true	0
+1883	1.453119	27	27	27	6	0	7	5	false	true	free	dry	0	...D...	2	U..	true	0
+1884	2.941474	54	54	26	0	0	0	0	true	true	free	dry	0		0		true	0
+1885	1.413255	26	27	27	5	0	0	0	true	true	free	dry	0	....UG.	4	U...UG.	true	0
+1886	2.144185	40	40	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1887	1.345456	25	25	24	3	0	0	0	true	true	free	dry	1	.D..	3	D...	true	0
+1888	2.112407	39	39	30	2	0	1	0	true	true	bank	dry	0	..	0		true	0
+1889	1.520886	28	28	19	3	0	0	0	false	true	free	dry	0	...	0		true	0
+1890	2.410021	45	45	26	2	0	4	6	false	true	free	dry	0	..	0		true	0
+1891	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+1892	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1893	1.87737	35	35	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1894	2.669092	49	49	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1895	1.829166	34	34	24	2	0	2	0	true	true	bank	dry	0	..	1	D.	true	0
+1896	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1897	1.545207	29	29	22	3	0	0	0	true	true	free	dry	2	D...	2	D..	true	0
+1898	2.867634	53	53	25	0	0	0	0	true	true	bank	dry	0		0		true	0
+1899	1.298045	24	26	26	6	0	4	3	false	true	bank	dry	0	......	3	..D.	true	0
+1900	6	111	111	28	0	0	0	0	true	true	free	dry	0		0		true	0
+1901	6	111	111	24	0	0	0	0	true	true	bank	dry	0		0		true	0
+1902	1.417393	26	26	19	1	0	2	0	true	true	free	dry	0	.	0		true	0
+1903	1.423973	26	26	20	3	0	3	1	false	true	free	dry	0	.D..	1	D.	true	0
+1904	1.567174	29	29	26	3	0	4	1	false	true	free	dry	0	...	1	.	true	0
+1905	1.491055	28	28	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+1906	6	111	111	21	0	0	0	0	true	true	bank	dry	0		0		true	0
+1907	1.546493	29	29	19	2	0	2	2	false	true	free	dry	0	..	0		true	0
+1908	2.267869	42	42	25	3	0	1	0	true	true	bank	dry	0	...	0		true	0
+1909	2.324265	43	43	24	2	0	0	0	true	true	free	dry	0	U.D.	0		true	0
+1910	2.089857	39	39	24	1	0	0	0	true	true	free	dry	0	UG.	0		true	0
+1911	6	111	111	29	0	0	0	0	true	true	free	dry	0		0		true	0
+1912	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1913	1.538112	28	28	21	2	0	5	2	false	true	free	dry	0	..	0		true	0
+1914	2.901377	54	54	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1915	2.406737	44	44	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1916	1.492639	28	28	25	4	0	5	2	false	true	bank	dry	0	....	1	D.	true	0
+1917	1.94102	36	36	22	1	0	0	0	true	true	bank	dry	0	.	0		true	0
+1918	1.356512	25	25	24	6	0	4	3	false	true	free	wet	0	W...D.DW..	3	Ww.D.DW.	true	0
+1919	6	111	111	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+1920	1.561632	29	30	30	8	0	3	2	false	true	free	dry	0	....D....	2	..	true	0
+1921	1.843659	34	34	27	4	0	1	0	true	true	bank	dry	0	....	4	....	true	0
+1922	2.679527	50	50	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+1923	1.244117	23	26	26	6	0	4	7	false	true	free	dry	0	U.....U.	5	U....U.	true	0
+1924	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+1925	1.43635	27	27	19	2	0	3	0	true	true	bank	dry	0	..	0		true	0
+1926	2.4064	44	44	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1927	2.309749	43	43	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1928	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1929	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+1930	2.094854	39	39	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1931	6	111	111	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+1932	6	111	111	26	0	0	0	0	true	true	bank	dry	0		0		true	0
+1933	1.814132	34	34	22	2	0	0	0	true	true	free	dry	0	D..	0		true	0
+1934	6	111	111	27	0	0	0	0	true	true	bank	dry	0		0		true	0
+1935	2.317874	43	43	27	2	0	1	0	true	true	free	dry	0	..	0		true	0
+1936	1.303437	24	24	19	2	0	2	1	false	true	free	dry	0	..	0		true	0
+1937	1.257384	23	29	29	9	0	6	2	false	true	free	dry	0	.........	7	D.......	true	0
+1938	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1939	1.271504	23	23	19	2	0	4	2	false	true	free	dry	1	..	0		true	0
+1940	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+1941	6	111	111	22	0	0	0	0	true	true	bank	dry	0		0		true	0
+1942	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+1943	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1944	1.684108	31	31	21	1	0	0	0	true	true	free	dry	1	.	0		true	0
+1945	1.856122	34	34	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1946	2.905534	54	54	26	0	0	0	0	true	true	free	dry	0		0		true	0
+1947	1.52607	28	28	19	1	0	2	0	true	true	bank	dry	0	.	0		true	0
+1948	1.385715	26	26	20	2	0	2	1	false	true	free	dry	0	..	0		true	0
+1949	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1950	2.731286	50	50	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+1951	2.133993	39	39	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1952	1.635573	30	30	20	1	0	1	0	true	true	free	dry	0	.	1	U.	true	0
+1953	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1954	1.657919	31	31	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1955	6	111	111	22	0	0	0	0	true	true	bank	dry	0		0		true	0
+1956	1.77724	33	33	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1957	6	111	111	23	0	0	0	0	true	true	bank	dry	0		0		true	0
+1958	2.058684	38	38	25	0	0	0	0	true	true	free	dry	1		0		true	0
+1959	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1960	1.830057	34	34	23	2	0	0	0	true	true	free	dry	0	..	0		true	0
+1961	1.414785	26	26	20	1	0	0	0	true	true	free	dry	0	DG.	0		true	0
+1962	1.264021	23	30	30	8	0	2	0	true	true	free	dry	0	........	7	.....D..	true	0
+1963	6	111	111	21	0	0	0	0	true	true	bank	dry	0		0		true	0
+1964	2.829375	52	52	26	0	0	0	0	true	true	bank	dry	0		0		true	0
+1965	1.463633	27	27	19	2	0	2	1	false	true	free	dry	1	..	0		true	0
+1966	1.292394	24	24	23	4	0	4	4	false	true	free	dry	1	....	3	D...	true	0
+1967	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1968	1.968836	36	36	24	4	0	2	0	true	true	bank	dry	0	....	0		true	0
+1969	1.227181	23	23	20	4	0	6	8	false	true	free	dry	0	....	0		true	0
+1970	2.674166	49	49	22	0	0	0	0	true	true	free	dry	1		0		true	0
+1971	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1972	1.692624	31	31	24	3	0	2	0	true	true	bank	dry	0	...	1	UG.	true	0
+1973	1.669713	31	31	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1974	6	111	111	17	0	0	0	0	true	true	free	wet	0		0		true	0
+1975	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1976	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1977	1.209568	22	25	25	8	0	2	0	false	true	free	wet	0	W.W....DG...	7	W.W.Ww.Ww.Ww.W..	true	0
+1978	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1979	2.408068	44	44	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1980	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1981	1.987156	37	37	20	0	0	0	0	true	true	free	dry	0		0		true	0
+1982	1.497954	28	28	22	1	0	0	0	true	true	bank	dry	2	.	0		true	0
+1983	1.891069	35	35	20	1	0	1	0	true	true	free	dry	0	.	0		true	0
+1984	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+1985	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+1986	1.637717	30	30	24	3	0	4	5	false	true	free	dry	0	...	0		true	0
+1987	2.722866	50	50	29	0	0	0	0	true	true	free	dry	1		0		true	0
+1988	6	111	111	18	0	0	0	0	true	true	free	dry	0		0		true	0
+1989	1.668797	31	31	19	1	0	0	0	true	true	bank	dry	0	.	0		true	0
+1990	1.505974	28	28	23	3	0	3	6	false	true	free	dry	2	.D..	0		true	0
+1991	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+1992	1.512167	28	28	22	3	0	2	4	false	true	free	dry	0	U.U..	0		true	0
+1993	1.48579	27	27	21	1	0	2	3	false	true	free	dry	1	.	0		true	0
+1994	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+1995	2.911579	54	54	27	0	0	0	0	true	true	free	dry	1		0		true	0
+1996	2.992972	55	55	23	0	0	0	0	true	true	bank	dry	0		0		true	0
+1997	1.671791	31	31	20	2	0	3	2	false	true	free	dry	0	.W.	0		true	0
+1998	6	111	111	18	0	0	0	0	true	true	free	dry	0		0		true	0
+1999	1.434585	27	27	18	0	0	0	0	true	true	free	dry	0		0		true	0
+2000	1.364854	25	25	19	2	0	1	0	true	true	free	dry	0	..	0		true	0
+2001	1.674816	31	31	25	4	0	3	1	false	true	free	dry	0	....	1	.	true	0
+2002	1.454801	27	27	20	2	0	4	2	false	true	free	dry	2	..	0		true	0
+2003	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2004	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2005	1.677655	31	31	24	3	0	0	0	true	true	bank	dry	0	.U.DG.	0		true	0
+2006	1.241879	23	24	24	6	0	6	7	false	true	free	dry	0	U......	2	U.D.	true	0
+2007	1.741291	32	32	21	2	0	0	0	true	true	free	dry	0	G..	1	G.	true	0
+2008	2.676512	49	49	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2009	1.647158	30	30	19	0	0	0	0	true	true	free	dry	1		0		true	0
+2010	2.620536	48	48	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2011	1.988599	37	37	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2012	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2013	1.520441	28	28	24	4	0	0	0	true	true	bank	dry	0	U..D.U.	3	U.D.U.	true	0
+2014	1.356309	25	26	26	5	0	1	0	true	true	free	dry	1	D.G....	3	D.G..	true	0
+2015	2.39233	44	44	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2016	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+2017	1.512267	28	28	16	1	0	1	0	true	true	free	wet	0	.	0		true	0
+2018	1.393449	26	26	21	3	0	1	0	true	true	free	dry	0	.G..	2	.G.	true	0
+2019	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2020	1.348647	25	27	27	6	0	0	0	false	true	free	dry	1	......	4	....	true	0
+2021	1.335259	25	25	23	5	0	9	3	false	true	free	dry	0	....U.	2	D.D.	true	0
+2022	1.950182	36	36	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2023	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2024	1.370976	25	26	26	6	0	3	1	false	true	free	dry	1	......	5	.....	true	0
+2025	1.263308	23	23	19	2	0	0	0	true	true	bank	dry	0	..	0		true	0
+2026	1.9637	36	36	27	3	0	0	0	true	true	free	dry	0	..G.	0		true	0
+2027	2.245242	41	41	28	1	0	0	0	true	true	bank	dry	0	.	0		true	0
+2028	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2029	2.911957	54	54	27	0	0	0	0	true	true	bank	dry	1		0		true	0
+2030	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2031	1.339775	25	25	22	3	0	2	1	false	true	bank	dry	0	.U..	1	U.	true	0
+2032	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2033	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2034	1.201461	22	26	26	9	0	8	6	false	true	free	dry	0	U......D...	5	U...D..	true	0
+2035	2.320353	43	43	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2036	2.716	50	50	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2037	6	111	111	19	0	0	0	0	true	true	free	wet	0		0		true	0
+2038	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+2039	1.401586	26	26	19	1	0	2	0	false	true	free	dry	0	.	0		true	0
+2040	2.269656	42	42	25	2	0	0	0	true	true	free	dry	0	..	0		true	0
+2041	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+2042	1.248597	23	23	19	2	0	1	0	true	true	free	dry	0	..	0		true	0
+2043	1.427425	26	26	24	5	0	4	2	false	true	free	dry	1	....U.	2	.U.	true	0
+2044	1.608566	30	30	25	3	0	2	0	true	true	free	dry	0	...	1	D.	true	0
+2045	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2046	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2047	1.416579	26	26	20	2	0	0	0	true	true	free	dry	0	U..	1	U.	true	0
+2048	1.290832	24	24	24	6	0	6	4	false	true	free	dry	0	U....D..	3	D...	true	0
+2049	2.787406	51	51	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2050	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+2051	1.286559	24	24	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2052	6	111	111	20	0	0	0	0	true	true	free	wet	0		0		true	0
+2053	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2054	2.622897	48	48	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+2055	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+2056	2.362958	44	44	27	1	0	0	0	true	true	bank	dry	0	.	0		true	0
+2057	1.811948	33	33	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2058	1.752045	32	32	19	2	0	1	1	false	true	bank	dry	0	..	0		true	0
+2059	2.317607	43	43	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2060	1.663355	31	31	23	3	0	2	0	true	true	free	dry	0	.W.W.	1	UWw.	true	0
+2061	1.54544	29	29	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2062	6	111	111	29	0	0	0	0	true	true	bank	dry	0		0		true	0
+2063	2.621669	48	48	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2064	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2065	1.68742	31	31	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2066	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+2067	2.287598	42	42	24	2	0	1	0	true	true	free	dry	0	..	0		true	0
+2068	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2069	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2070	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2071	1.330486	25	28	28	8	0	7	4	false	true	free	dry	0	.....D...	4	G.U.D..	true	0
+2072	6	111	111	23	0	0	0	0	true	true	bank	dry	0		0		true	0
+2073	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2074	2.021996	37	37	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2075	1.313224	24	24	19	2	0	1	1	false	true	free	dry	0	..	0		true	0
+2076	1.948735	36	36	25	3	0	4	4	false	true	free	dry	0	...	0		true	0
+2077	1.416326	26	26	19	3	0	2	0	true	true	bank	dry	0	...	0		true	0
+2078	1.936381	36	36	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2079	2.866114	53	53	24	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2080	2.76732	51	51	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2081	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2082	6	111	111	27	0	0	0	0	true	true	bank	dry	0		0		true	0
+2083	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+2084	2.673586	49	49	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2085	6	111	111	24	0	0	0	0	true	true	bank	dry	0		0		true	0
+2086	2.803917	52	52	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2087	1.42033	26	26	19	1	0	1	0	true	true	bank	dry	0	.	0		true	0
+2088	1.343768	25	25	21	3	0	2	0	true	true	free	dry	0	...	0		true	0
+2089	1.314044	24	24	20	2	0	0	0	true	true	free	dry	0	.U.	0		true	0
+2090	1.205686	22	25	25	8	0	8	6	false	true	free	dry	0	........	3	...	true	0
+2091	2.314665	43	43	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2092	1.344989	25	25	21	3	0	4	2	false	true	free	dry	0	...	1	.	true	0
+2093	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2094	1.311244	24	27	27	7	0	4	3	false	true	bank	dry	0	D.......	5	D.U.D...	true	0
+2095	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+2096	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2097	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+2098	2.880402	53	53	26	0	0	0	0	true	true	free	dry	0		0		true	0
+2099	6	111	111	27	0	0	0	0	true	true	bank	dry	0		0		true	0
+2100	2.255201	42	42	21	0	0	0	0	true	true	bank	dry	0		0		true	0
+2101	1.489891	28	28	28	8	0	7	11	false	true	bank	dry	0	D.G......W.	4	D.G..W.	true	0
+2102	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+2103	1.281385	24	25	25	5	0	4	4	false	true	free	dry	0	U....U.	2	U..	false	0
+2104	1.989975	37	37	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+2105	2.048457	38	38	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2106	6	111	111	24	1	0	0	0	true	true	free	dry	0	W.	0		true	0
+2107	2.028912	37	37	26	2	0	3	1	false	true	free	dry	0	..	0		true	0
+2108	2.083056	38	38	25	3	0	1	0	true	true	free	dry	0	...	1	D.	true	0
+2109	1.897863	35	35	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2110	1.214806	22	24	24	7	0	7	3	false	true	bank	dry	1	D.......	5	D.....	true	0
+2111	1.28436	24	24	19	0	0	0	0	true	true	free	dry	2		0		true	0
+2112	1.87774	35	35	24	2	0	3	2	false	true	free	dry	0	..	0		true	0
+2113	1.293108	24	24	19	1	0	1	0	true	true	free	dry	0	.	0		true	0
+2114	1.394507	26	26	19	0	0	0	0	true	true	free	dry	1		0		true	0
+2115	1.382525	26	27	27	5	0	4	4	false	true	free	dry	1	.....	2	D.U.	true	0
+2116	1.552208	29	29	26	4	0	2	0	false	true	free	dry	0	....	1	.	true	0
+2117	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2118	2.441584	45	45	23	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2119	1.411331	26	26	19	1	0	1	0	true	true	free	dry	0	.	0		true	0
+2120	2.132284	39	39	27	3	0	1	0	true	true	free	dry	0	...	0		true	0
+2121	2.838838	52	52	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2122	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2123	1.307488	24	26	26	6	0	6	9	false	true	free	dry	0	......	3	D.UG..	true	0
+2124	2.833242	52	52	26	1	0	1	0	true	true	free	dry	0	.	0		true	0
+2125	2.248834	42	42	26	3	0	8	11	false	true	free	wet	0	W..W.	0		true	0
+2126	6	111	111	26	0	0	0	0	true	true	bank	dry	0		0		true	0
+2127	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2128	1.988759	37	37	22	1	0	3	2	false	true	free	dry	0	.	0		true	0
+2129	2.626882	49	49	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2130	1.735636	32	32	26	5	0	4	2	false	true	free	dry	0	.....	0		true	0
+2131	1.421236	26	26	21	2	0	1	0	true	true	bank	dry	1	.D.	2	D.U.	true	0
+2132	1.3044	24	24	19	2	0	2	2	false	true	free	dry	0	..	0		true	0
+2133	1.917797	35	35	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2134	1.798773	33	33	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2135	6	111	111	26	0	0	0	0	true	true	bank	dry	0		0		true	0
+2136	1.72166	32	32	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2137	6	111	111	17	0	0	0	0	true	true	free	wet	0		0		true	0
+2138	1.586693	29	29	25	6	0	7	8	false	true	free	dry	0	......	1	.	true	0
+2139	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2140	1.516556	28	28	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2141	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2142	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2143	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2144	1.400297	26	26	19	1	0	2	1	false	true	bank	dry	2	.	0		true	0
+2145	2.082828	38	38	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2146	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+2147	1.328738	25	25	21	3	0	2	0	true	true	free	dry	0	..UG.	2	D.UG.	true	0
+2148	1.204724	22	27	27	9	0	5	5	false	true	free	dry	0	.G........	7	D..G.....	false	0
+2149	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2150	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2151	1.854158	34	34	17	0	0	0	0	true	true	free	wet	0		0		true	0
+2152	2.969043	55	55	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2153	6	111	111	28	0	0	0	0	true	true	free	dry	0		0		true	0
+2154	6	111	111	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+2155	2.820699	52	52	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2156	1.305299	24	24	20	3	0	0	0	true	true	free	dry	1	.U..	1	U.	true	0
+2157	1.444219	27	27	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2158	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2159	2.572008	48	48	23	1	0	1	0	true	true	free	dry	0	.	0		true	0
+2160	1.428431	26	26	19	1	0	2	3	false	true	free	dry	0	.	0		true	0
+2161	1.607357	30	30	18	0	0	0	0	true	true	free	dry	0		0		true	0
+2162	1.546531	29	29	26	5	0	8	3	false	true	free	dry	0	.....	1	U.	true	0
+2163	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2164	1.226054	23	31	31	10	0	5	2	false	true	free	dry	0	..........	8	........	true	0
+2165	2.441846	45	45	22	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2166	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2167	1.276101	24	25	25	5	0	2	0	true	true	free	dry	0	D...D..	5	D...D..	true	0
+2168	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2169	2.348068	43	43	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2170	6	111	111	24	3	0	2	0	true	true	free	dry	0	D.W.W.	11	D...W.Ww.W.W.W.W.Ww.Ww.	false	9
+2171	2.297178	42	42	24	0	0	0	0	true	true	free	dry	0		0		true	0
+2172	1.573148	29	29	19	2	0	1	0	true	true	free	dry	0	..	0		true	0
+2173	1.405251	26	26	25	8	0	5	2	false	true	free	dry	0	U.U....D.DG..	2	U.D.	true	0
+2174	1.328058	25	25	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2175	1.54185	28	28	25	3	0	2	0	true	true	free	dry	0	..D.	1	D.	true	0
+2176	6	111	111	25	0	0	0	0	true	true	bank	dry	0		0		true	0
+2177	6	111	111	29	0	0	0	0	true	true	free	dry	0		0		true	0
+2178	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2179	1.2575	23	23	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2180	1.622965	30	30	28	5	0	1	0	true	true	bank	dry	0	.....	2	.D.	true	0
+2181	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+2182	2.220322	41	41	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2183	1.24488	23	29	29	10	0	6	1	false	true	bank	dry	0	.....D.....	7	..DG..D...	true	0
+2184	1.594456	29	29	19	1	0	1	0	true	true	free	dry	0	.	0		true	0
+2185	1.936695	36	36	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2186	1.236141	23	23	20	3	0	2	0	true	true	bank	dry	1	..D.	0		true	0
+2187	1.235011	23	28	28	10	0	9	9	false	true	bank	dry	0	.....G.....	6	....G.D.	true	0
+2188	2.447511	45	45	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2189	1.626842	30	30	20	0	0	0	0	true	true	free	dry	0		1	Uw.	true	0
+2190	1.246682	23	24	24	5	0	4	1	false	true	free	dry	1	U.....	4	U.D...	false	0
+2191	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2192	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+2193	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2194	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+2195	1.771387	33	33	25	4	0	4	3	false	true	free	dry	0	.U...	0		true	0
+2196	2.780222	51	51	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2197	2.008965	37	37	16	0	0	0	0	true	true	free	wet	0		0		true	0
+2198	1.767009	33	33	20	1	0	0	0	true	true	free	dry	0	D.	0		true	0
+2199	2.118035	39	39	28	4	0	7	9	false	true	free	dry	0	....	0		true	0
+2200	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2201	1.447562	27	27	20	2	0	0	0	true	true	bank	dry	0	DG..	0		true	0
+2202	1.397368	26	26	21	2	0	0	0	true	true	bank	dry	0	D.UG.	1	D.	true	0
+2203	2.363535	44	44	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2204	2.52598	47	47	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2205	1.352844	25	25	19	1	0	1	0	true	true	free	dry	0	.	0		true	0
+2206	2.87351	53	53	28	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2207	2.372406	44	44	25	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2208	2.678952	49	49	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2209	6	111	111	24	0	0	0	0	true	true	bank	dry	0		0		true	0
+2210	6	111	111	28	0	0	0	0	true	true	free	dry	0		0		true	0
+2211	1.408638	26	26	21	2	0	0	0	true	true	free	dry	0	..	0		true	0
+2212	6	111	111	22	0	0	0	0	true	true	free	wet	0		0		true	0
+2213	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2214	1.658852	31	31	27	6	0	4	5	false	true	free	dry	0	......	2	..	true	0
+2215	1.898709	35	35	24	2	0	2	0	true	true	free	dry	0	..	0		true	0
+2216	1.614084	30	30	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2217	1.874226	35	35	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2218	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2219	1.344813	25	27	27	7	0	3	4	false	true	free	dry	1	D.......	4	D.U...	true	0
+2220	1.221678	23	23	22	3	0	1	0	true	true	bank	dry	1	...	1	UG.	true	0
+2221	6	111	111	27	0	0	0	0	true	true	bank	dry	0		0		true	0
+2222	2.125953	39	39	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2223	6	111	111	24	0	0	0	0	true	true	bank	dry	0		0		true	0
+2224	6	111	111	23	0	0	0	0	true	true	bank	dry	0		0		true	0
+2225	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2226	1.386039	26	26	25	5	0	1	0	true	true	free	dry	1	.....	5	.....	true	0
+2227	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+2228	2.508565	46	46	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2229	1.684732	31	31	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2230	2.012788	37	37	27	2	0	1	0	true	true	bank	dry	0	..	0		true	0
+2231	1.871915	35	35	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2232	1.8922	35	35	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2233	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+2234	1.39336	26	26	26	7	0	9	5	false	true	free	dry	1	......G.	4	G...G.	true	0
+2235	1.508173	28	28	23	4	0	1	0	true	true	bank	dry	0	DW.D...	0		true	0
+2236	2.734203	51	51	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2237	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2238	1.228663	23	23	20	2	0	0	0	true	true	free	dry	0	.D.	0		true	0
+2239	6	111	111	26	0	0	0	0	true	true	bank	dry	0		0		true	0
+2240	1.387976	26	26	24	3	0	0	0	true	true	free	dry	1	...	2	..	true	0
+2241	2.633973	49	49	21	0	0	0	0	true	true	bank	dry	0		0		true	0
+2242	6	111	111	17	0	0	0	0	true	true	free	wet	0		0		true	0
+2243	6	111	111	29	0	0	0	0	true	true	free	dry	0		0		true	0
+2244	1.233547	23	23	19	2	0	0	0	true	true	free	dry	0	..	0		true	0
+2245	1.2119	22	26	26	7	0	8	3	false	true	bank	dry	0	..D...G.G.	5	.D.G..G.	false	0
+2246	1.75151	32	32	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2247	1.570808	29	29	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2248	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2249	1.70602	32	32	26	3	0	5	1	false	true	bank	dry	0	...	1	U.	true	0
+2250	6	111	111	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+2251	1.655528	31	31	30	6	0	3	0	true	true	free	dry	0	......	3	...	true	0
+2252	1.485762	27	27	19	1	0	0	0	true	true	bank	dry	1	.	0		true	0
+2253	6	111	111	20	0	0	0	0	true	true	free	wet	0		0		true	0
+2254	1.405012	26	26	24	4	0	1	2	false	true	bank	dry	0	..U.U.	2	U.U.	true	0
+2255	1.34364	25	25	19	2	0	1	0	true	true	free	dry	0	..	0		true	0
+2256	2.26438	42	42	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2257	1.514727	28	31	31	9	0	6	0	false	true	free	dry	1	.........	3	...	true	0
+2258	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2259	1.255854	23	25	25	7	0	6	5	false	true	bank	dry	0	..U.....	4	..U.DG.	true	0
+2260	1.782537	33	33	25	3	0	3	3	false	true	bank	dry	1	..G.	0		true	0
+2261	1.223119	23	27	27	8	0	5	4	false	true	free	dry	0	....D....	6	W...D...	true	0
+2262	1.289482	24	24	24	8	0	4	2	false	true	free	dry	0	..U....DG..	2	U.DG.	true	0
+2263	1.395475	26	27	27	8	0	3	2	false	true	free	dry	0	...G.G....	3	...	true	0
+2264	2.097936	39	39	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2265	2.091065	39	39	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2266	2.863195	53	53	28	0	0	0	0	true	true	free	dry	0		0		true	0
+2267	2.800215	52	52	25	0	0	0	0	true	true	free	dry	0		0		true	0
+2268	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2269	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2270	6	111	111	28	0	0	0	0	true	true	free	dry	0		0		true	0
+2271	1.331968	25	25	19	3	0	3	0	true	true	free	dry	0	...	0		true	0
+2272	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+2273	2.054424	38	38	26	3	0	7	7	false	true	free	dry	0	...	0		true	0
+2274	6	111	111	28	0	0	0	0	true	true	free	dry	0		0		true	0
+2275	2.76	51	51	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2276	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2277	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2278	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2279	1.506303	28	28	26	5	0	5	5	false	true	free	dry	0	W.....	1	W.	true	0
+2280	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+2281	1.286503	24	24	19	2	0	4	5	false	true	free	dry	0	..	0		true	0
+2282	1.814664	34	34	21	0	0	0	0	true	true	bank	dry	0		0		true	0
+2283	1.441342	27	28	28	6	0	1	0	false	true	free	dry	0	......	4	....	true	0
+2284	1.246279	23	23	19	3	0	4	2	false	true	free	dry	0	...	0		true	0
+2285	1.295717	24	24	19	3	0	1	0	true	true	free	dry	0	...	0		true	0
+2286	2.667941	49	49	23	0	0	0	0	true	true	free	dry	1		0		true	0
+2287	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2288	1.968725	36	36	27	4	0	1	0	true	true	free	dry	0	....	0		true	0
+2289	1.481196	27	27	19	1	0	0	0	true	true	free	dry	0	DGW.	1	DGW.	true	0
+2290	1.322383	24	24	23	3	0	1	0	true	true	free	dry	0	...	4	U.D...	true	0
+2291	6	111	111	22	0	0	0	0	true	true	bank	dry	0		0		true	0
+2292	2.290727	42	42	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2293	2.243362	41	41	23	2	0	0	0	true	true	free	dry	1	..	0		true	0
+2294	1.595237	29	29	21	1	0	2	0	true	true	bank	dry	0	.	0		true	0
+2295	1.815997	34	34	28	3	0	4	0	true	true	free	dry	0	...	1	.	true	0
+2296	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2297	1.213928	22	28	28	9	0	0	0	true	true	free	dry	1	........U.	6	.....U.	true	0
+2298	1.942099	36	36	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2299	1.390212	26	26	19	1	0	1	0	true	true	free	dry	0	.	0		true	0
+2300	1.863356	34	34	23	3	0	5	2	false	true	free	dry	0	..W.	0		true	0
+2301	2.569415	47	47	26	2	0	4	4	false	true	free	dry	0	..	0		true	0
+2302	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2303	1.737901	32	32	27	3	0	1	1	false	true	free	dry	0	...	0		true	0
+2304	1.531496	28	28	28	6	0	4	3	false	true	bank	dry	0	......	3	.D..	true	0
+2305	1.721437	32	32	23	1	0	0	0	true	true	free	dry	1	.	0		true	0
+2306	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2307	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2308	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2309	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2310	1.385099	26	26	21	5	0	5	2	false	true	free	dry	0	.U...D.	2	U.D.	true	0
+2311	1.747404	32	32	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2312	1.937067	36	36	25	2	0	4	4	false	true	free	dry	0	..	0		true	0
+2313	1.405148	26	26	25	7	0	9	3	false	true	free	dry	0	D.......	1	D.	true	0
+2314	2.209544	41	41	20	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2315	1.274392	24	24	20	3	0	2	0	true	true	free	dry	0	...	1	U.	true	0
+2316	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2317	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+2318	2.287355	42	42	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2319	6	111	111	23	0	0	0	0	true	true	bank	dry	0		0		true	0
+2320	1.840733	34	34	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2321	1.354805	25	25	20	3	0	2	0	true	true	free	dry	0	U...	1	U.	true	0
+2322	6	111	111	24	0	0	0	0	true	true	bank	dry	0		0		true	0
+2323	1.404839	26	26	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2324	1.552694	29	29	24	3	0	0	0	true	true	bank	dry	0	G..UG.	3	..UG.	true	0
+2325	2.530134	47	47	23	1	0	1	0	true	true	free	dry	0	.	0		true	0
+2326	1.592153	29	29	21	1	0	0	0	true	true	free	dry	0	G.	1	G.	true	0
+2327	6	111	111	26	0	0	0	0	true	true	bank	dry	0		0		true	0
+2328	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2329	1.584371	29	29	19	2	0	4	2	false	true	bank	dry	0	..	0		true	0
+2330	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2331	1.25603	23	23	19	2	0	0	0	true	true	free	dry	0	..	0		true	0
+2332	1.226476	23	23	23	5	0	0	0	true	true	free	dry	0	...D.U.	1	U.	true	0
+2333	6	111	111	23	0	0	0	0	true	true	bank	dry	0		0		true	0
+2334	2.716534	50	50	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2335	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2336	2.542189	47	47	26	2	0	1	0	true	true	bank	dry	0	..	0		true	0
+2337	1.445542	27	27	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2338	6	111	111	16	0	0	0	0	true	true	free	wet	0		0		true	0
+2339	1.353564	25	28	28	7	0	4	0	true	true	free	dry	0	.U......	5	..U...	true	0
+2340	6	111	111	23	0	0	0	0	true	true	bank	dry	0		0		true	0
+2341	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2342	1.793095	33	33	26	2	0	1	0	false	true	bank	dry	0	DG..	0		true	0
+2343	1.231656	23	23	22	6	0	8	6	false	true	free	dry	0	.....U.	3	D.D.U.	true	0
+2344	2.627723	49	49	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2345	1.503481	28	28	23	4	0	2	2	false	true	free	dry	0	.U...	0		true	0
+2346	2.071306	38	38	20	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2347	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2348	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+2349	1.347607	25	29	29	8	0	6	0	true	true	free	dry	0	........	5	.....	true	0
+2350	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+2351	1.833294	34	34	25	1	0	2	3	false	true	free	dry	0	.	0		true	0
+2352	6	111	111	23	0	0	0	0	true	true	bank	dry	0		0		true	0
+2353	1.879225	35	35	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2354	1.378481	25	25	23	3	0	0	0	true	true	free	dry	0	U..G.	3	DG.G..	true	0
+2355	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2356	1.466488	27	27	19	1	0	0	0	true	true	bank	dry	0	.	0		true	0
+2357	2.599795	48	48	25	1	0	0	0	true	true	bank	dry	0	.	0		true	0
+2358	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2359	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2360	1.924142	36	36	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2361	1.830693	34	34	25	3	0	1	0	true	true	bank	dry	0	...	0		true	0
+2362	2.719666	50	50	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2363	1.927335	36	36	28	2	0	4	3	false	true	free	dry	0	..	0		true	0
+2364	1.610979	30	30	19	1	0	2	0	true	true	free	dry	0	.	0		true	0
+2365	1.339268	25	25	21	4	0	1	0	true	true	bank	dry	0	....	2	..	true	0
+2366	1.869101	35	35	22	2	0	0	0	true	true	free	dry	0	DW.DW.	0		true	0
+2367	1.645228	30	30	20	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2368	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2369	2.529009	47	47	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2370	1.407868	26	26	19	1	0	2	0	true	true	bank	dry	0	.	0		true	0
+2371	2.709808	50	50	24	0	0	0	0	true	true	bank	dry	1		0		true	0
+2372	2.722795	50	50	20	0	0	0	0	true	true	free	wet	0		0		true	0
+2373	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+2374	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2375	1.609502	30	30	22	3	0	2	1	false	true	free	dry	0	UG...	0		true	0
+2376	2.194001	41	41	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2377	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2378	2.715491	50	50	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2379	2.138583	40	40	20	2	0	2	4	false	true	free	dry	0	..	0		true	0
+2380	1.959896	36	36	26	3	0	2	0	true	true	free	wet	0	W...	1	.	true	0
+2381	1.554707	29	29	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2382	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2383	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2384	2.035806	38	38	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2385	1.36993	25	25	19	2	0	2	0	true	true	free	dry	0	..	0		true	0
+2386	2.892932	53	53	26	2	0	3	4	false	true	bank	dry	1	..	0		true	0
+2387	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2388	1.32793	25	25	21	2	0	0	0	true	true	free	dry	1	.U.	2	DG.U.	true	0
+2389	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2390	1.752442	32	32	29	5	0	6	3	false	true	free	dry	1	...DG..	2	.DG.	true	0
+2391	2.70977	50	50	26	1	0	0	0	true	true	free	dry	1	.	0		true	0
+2392	2.531931	47	47	23	0	0	0	0	true	true	bank	dry	0		0		true	0
+2393	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+2394	2.823197	52	52	23	0	0	0	0	true	true	bank	dry	0		0		true	0
+2395	6	111	111	18	0	0	0	0	true	true	free	wet	0		0		true	0
+2396	1.956797	36	36	26	2	0	0	0	true	true	bank	dry	0	U.D.	0		true	0
+2397	2.298036	42	42	24	4	0	8	9	false	true	free	dry	0	....	0		true	0
+2398	2.63098	49	49	24	0	0	0	0	true	true	free	dry	0		0		true	0
+2399	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2400	1.548999	29	29	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2401	2.158273	40	40	23	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2402	1.551429	29	29	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2403	1.708135	32	32	19	0	0	0	0	true	true	free	dry	1		0		true	0
+2404	1.440638	27	27	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2405	2.413459	45	45	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+2406	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+2407	1.32889	25	25	19	2	0	2	0	true	true	bank	dry	0	..	0		true	0
+2408	1.314121	24	24	24	5	0	10	3	false	true	free	dry	0	.....	3	D..U.	true	0
+2409	2.596947	48	48	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2410	6	111	111	18	0	0	0	0	true	true	free	wet	0		0		true	0
+2411	2.409886	45	45	26	2	0	1	0	true	true	free	wet	0	W.W.	0		true	0
+2412	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2413	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2414	1.958533	36	36	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2415	1.677451	31	31	23	2	0	1	0	true	true	free	dry	0	..	1	D.	true	0
+2416	1.393084	26	26	26	6	0	3	0	true	true	free	dry	0	..D...U.	3	D.D.U.	true	0
+2417	1.494647	28	28	26	5	0	5	8	false	true	free	dry	1	D.....	4	D..U..	true	0
+2418	6	111	111	19	1	0	0	0	true	true	free	dry	0	DGW.	1	DGW.	true	0
+2419	1.616376	30	30	22	2	0	0	0	true	true	free	dry	1	..	0		true	0
+2420	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+2421	1.93209	36	36	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2422	1.803581	33	33	25	4	0	5	2	false	true	free	dry	0	....	0		true	0
+2423	1.40179	26	26	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2424	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2425	2.919163	54	54	26	0	0	0	0	true	true	free	dry	1		0		true	0
+2426	6	111	111	19	0	0	0	0	true	true	free	wet	0		0		true	0
+2427	1.532121	28	28	19	2	0	1	0	true	true	free	dry	0	..	0		true	0
+2428	1.403143	26	26	18	1	0	2	0	true	true	free	dry	0	.	0		true	0
+2429	2.268621	42	42	20	2	0	4	1	false	true	free	wet	0	..	0		true	0
+2430	2.201705	41	41	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2431	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2432	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2433	1.34255	25	25	19	2	0	4	2	false	true	free	dry	0	..	0		true	0
+2434	2.645349	49	49	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2435	1.677032	31	31	22	1	0	0	0	true	true	free	dry	1	G.	1	G.	true	0
+2436	1.31099	24	24	19	2	0	1	0	true	true	free	dry	0	..	0		true	0
+2437	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2438	2.664287	49	49	23	1	0	0	0	true	true	free	dry	0	W.	0		true	0
+2439	1.868858	35	35	24	3	0	2	2	false	true	bank	dry	0	...	0		true	0
+2440	6	111	111	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+2441	1.335396	25	25	23	5	0	4	2	false	true	free	dry	1	U....D.	3	U.D.D.	true	0
+2442	1.445954	27	27	26	5	0	5	2	false	true	bank	dry	0	.....	2	D..	true	0
+2443	2.199499	41	41	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2444	1.637199	30	30	24	3	0	3	4	false	true	free	dry	0	...	1	D.	true	0
+2445	2.13333	39	39	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2446	2.52128	47	47	29	2	0	1	0	true	true	free	dry	0	..	0		true	0
+2447	1.944636	36	36	25	2	0	4	4	false	true	free	dry	0	..	0		true	0
+2448	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2449	1.791535	33	33	31	6	0	1	1	false	true	free	dry	1	......	1	.	true	0
+2450	1.689666	31	31	21	1	0	3	0	false	true	bank	dry	0	.	0		true	0
+2451	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2452	1.673976	31	31	21	1	0	2	3	false	true	bank	dry	0	.	0		true	0
+2453	1.341538	25	25	23	5	0	7	7	false	true	bank	dry	0	U....D.	2	U.D.	true	0
+2454	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2455	1.703324	31	31	19	0	0	0	0	true	true	bank	dry	1		0		true	0
+2456	1.219735	23	24	24	4	0	1	0	true	true	free	dry	1	....	3	..D.	true	0
+2457	2.175111	40	40	31	5	0	3	0	false	true	free	dry	0	.....	0		true	0
+2458	2.231741	41	41	27	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2459	2.236727	41	41	22	0	0	0	0	true	true	free	dry	1		0		true	0
+2460	1.702354	31	31	26	4	0	4	4	false	true	free	dry	0	....	0		true	0
+2461	1.707407	32	32	27	3	0	3	0	true	true	bank	dry	0	...	0		true	0
+2462	1.383271	26	26	26	7	0	6	5	false	true	free	dry	0	...U...U.	2	.U.	true	0
+2463	6	111	111	28	0	0	0	0	true	true	free	dry	0		0		true	0
+2464	6	111	111	28	0	0	0	0	true	true	bank	dry	0		0		true	0
+2465	2.431333	45	45	20	1	0	1	0	true	true	free	dry	0	.	0		true	0
+2466	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2467	2.322547	43	43	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2468	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2469	1.23269	23	23	19	2	0	4	0	true	true	bank	dry	0	..	0		true	0
+2470	6	111	111	29	0	0	0	0	true	true	free	dry	0		0		true	0
+2471	2.435124	45	45	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2472	2.101084	39	39	28	4	0	2	0	true	true	free	dry	0	....	0		true	0
+2473	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2474	2.233149	41	41	27	4	0	3	2	false	true	free	dry	0	....	0		true	0
+2475	2.70364	50	50	23	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2476	2.503089	46	46	25	0	0	0	0	true	true	free	dry	1		0		true	0
+2477	1.442636	27	27	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2478	1.306223	24	24	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2479	2.364143	44	44	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2480	1.408565	26	26	19	1	0	0	0	true	true	free	dry	1	.	0		true	0
+2481	1.412601	26	26	26	6	0	8	7	false	true	free	dry	0	......	4	..D.U.	true	0
+2482	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+2483	1.261822	23	23	19	2	0	3	0	true	true	free	dry	0	..	0		true	0
+2484	6	111	111	29	0	0	0	0	true	true	bank	dry	0		0		true	0
+2485	2.321847	43	43	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2486	2.046852	38	38	24	2	0	1	0	true	true	free	dry	0	..	0		true	0
+2487	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+2488	1.893259	35	35	16	0	0	0	0	true	true	free	wet	0		0		true	0
+2489	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+2490	2.850879	53	53	27	0	0	0	0	true	true	free	dry	1		0		true	0
+2491	1.241199	23	23	19	3	0	5	4	false	true	free	dry	0	...	0		true	0
+2492	1.81999	34	34	27	4	0	1	0	true	true	free	dry	0	....	0		true	0
+2493	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+2494	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+2495	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2496	1.912594	35	35	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2497	1.961652	36	36	20	2	0	2	1	false	true	free	dry	0	.U.	0		true	0
+2498	2.191989	40	40	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2499	1.377688	25	25	19	1	0	2	1	false	true	bank	dry	1	.	0		true	0
+2500	1.220739	23	27	27	8	0	4	4	false	true	bank	dry	0	....U...U.	7	.....U.U.	true	0
+2501	6	111	111	24	2	0	0	0	true	true	free	wet	0	W.W.	0		true	0
+2502	2.767238	51	51	25	0	0	0	0	true	true	free	dry	1		0		true	0
+2503	1.346676	25	25	24	6	0	4	5	false	true	free	dry	0	..D...U.	2	D.U.	true	0
+2504	1.797818	33	33	29	4	0	6	2	false	true	free	dry	0	....	2	.G.	true	0
+2505	1.413756	26	26	26	7	0	3	1	false	true	free	dry	0	.......	5	....DG.	true	0
+2506	2.491948	46	46	23	0	0	0	0	true	true	free	wet	1		0		true	0
+2507	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+2508	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2509	2.033715	38	38	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2510	1.609665	30	30	25	4	0	4	1	false	true	free	dry	0	G....	2	G..	true	0
+2511	1.671167	31	31	20	1	0	0	0	true	true	bank	dry	0	U.	0		true	0
+2512	1.714138	32	32	16	1	0	1	1	false	true	free	wet	0	Ww.	0		true	0
+2513	1.261642	23	23	20	3	0	2	0	true	true	free	dry	0	...	0		true	0
+2514	1.907839	35	35	28	3	0	2	0	true	true	free	dry	0	...	0		true	0
+2515	2.174223	40	40	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2516	1.223433	23	23	19	3	0	6	0	true	true	bank	dry	0	...	0		true	0
+2517	1.317145	24	26	26	5	0	9	5	false	true	free	dry	0	.....	3	D..DG.	true	0
+2518	6	111	111	29	0	0	0	0	true	true	free	dry	0		0		true	0
+2519	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2520	1.326168	25	25	19	2	0	2	0	true	true	free	dry	0	..	0		true	0
+2521	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+2522	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2523	6	111	111	23	0	0	0	0	true	true	bank	dry	0		0		true	0
+2524	1.302336	24	24	19	3	0	5	0	false	true	bank	dry	0	...	0		true	0
+2525	6	111	111	18	0	0	0	0	true	true	free	dry	0		0		true	0
+2526	1.682417	31	31	19	1	0	0	0	true	true	bank	dry	0	.	0		true	0
+2527	1.299013	24	24	19	3	0	4	0	true	true	free	dry	0	...	0		true	0
+2528	6	111	111	22	0	0	0	0	true	true	bank	dry	0		0		true	0
+2529	1.436023	27	27	19	0	0	0	0	true	true	free	dry	1		0		true	0
+2530	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2531	2.257437	42	42	27	1	0	0	0	true	true	bank	dry	0	.	0		true	0
+2532	1.763271	33	33	19	0	0	0	0	true	true	free	dry	1		0		true	0
+2533	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2534	1.644718	30	30	21	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2535	2.958945	55	55	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2536	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+2537	1.309768	24	24	21	3	0	3	1	false	true	bank	dry	2	D..D.	2	D.D.	true	0
+2538	6	111	111	28	0	0	0	0	true	true	free	dry	0		0		true	0
+2539	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2540	2.420628	45	45	25	1	0	1	0	true	true	free	dry	0	.	0		true	0
+2541	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2542	1.830804	34	34	19	1	0	0	0	true	true	bank	dry	0	.	0		true	0
+2543	2.562001	47	47	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2544	6	111	111	21	0	0	0	0	true	true	free	wet	0		0		true	0
+2545	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2546	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+2547	1.547539	29	29	29	8	0	2	2	false	true	free	dry	0	D...U.....	2	D.U.	true	0
+2548	2.022823	37	37	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2549	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2550	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2551	1.591574	29	29	28	6	0	2	0	true	true	bank	dry	1	D......	2	D..	true	0
+2552	1.95696	36	36	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2553	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2554	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2555	2.81755	52	52	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+2556	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+2557	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2558	1.729056	32	32	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2559	1.334705	25	25	22	3	0	0	0	true	true	free	dry	0	.UG..	3	..UG.	true	0
+2560	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2561	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2562	2.505969	46	46	25	2	0	3	0	true	true	bank	dry	0	..	0		true	0
+2563	1.429534	26	26	24	6	0	3	0	true	true	free	dry	1	U...DG.D..	3	U.D..	true	0
+2564	1.316279	24	24	21	3	0	4	2	false	true	free	dry	0	...	2	U.D.	true	0
+2565	1.291605	24	24	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2566	1.825154	34	34	24	2	0	0	0	true	true	bank	dry	0	..	0		true	0
+2567	1.641271	30	30	26	5	0	4	1	false	true	free	dry	0	U.....	0		true	0
+2568	2.013829	37	37	31	5	0	4	3	false	true	free	dry	0	.....	0		true	0
+2569	2.3518	43	43	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2570	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2571	6	111	111	23	0	0	0	0	true	true	bank	dry	0		0		true	0
+2572	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2573	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2574	1.832787	34	34	20	0	0	0	0	true	true	free	wet	0		0		true	0
+2575	1.506452	28	28	23	3	0	3	2	false	true	bank	dry	0	...	3	DG.D.U.	true	0
+2576	1.924677	36	36	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2577	6	111	111	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+2578	1.639582	30	30	27	4	0	3	4	false	true	bank	dry	1	....	1	.	true	0
+2579	6	111	111	29	0	0	0	0	true	true	free	dry	0		0		true	0
+2580	6	111	111	19	0	0	0	0	true	true	free	wet	0		0		true	0
+2581	1.317424	24	25	25	5	0	0	0	false	true	bank	dry	0	.....	4	....	true	0
+2582	1.860512	34	34	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2583	1.861278	34	34	20	1	0	2	2	false	true	free	dry	0	.	0		true	0
+2584	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2585	1.630104	30	30	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2586	1.913781	35	35	24	3	0	4	3	false	true	free	dry	0	...	0		true	0
+2587	1.267514	23	23	23	5	0	8	11	false	true	bank	dry	0	.....	3	..UG.	true	0
+2588	2.037454	38	38	23	2	0	5	5	false	true	free	dry	0	..	0		true	0
+2589	2.221717	41	41	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2590	1.647821	30	30	21	3	0	2	1	false	true	free	dry	0	.U..	1	U.	true	0
+2591	1.210999	22	23	23	8	0	3	0	true	true	free	wet	0	...W.W.W.W.W.	2	W.W.	true	0
+2592	6	111	111	28	0	0	0	0	true	true	bank	dry	0		0		true	0
+2593	6	111	111	22	0	0	0	0	true	true	free	wet	0		0		true	0
+2594	1.389628	26	26	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2595	1.209233	22	22	19	2	0	0	0	true	true	free	dry	0	..	0		true	0
+2596	6	111	111	28	0	0	0	0	true	true	bank	dry	0		0		true	0
+2597	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2598	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2599	1.942872	36	36	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2600	1.231234	23	23	19	1	0	0	0	true	true	free	dry	1	.	0		true	0
+2601	1.331265	25	25	23	6	0	4	5	false	true	free	dry	0	DG..D...U.	4	U..D.U.	true	0
+2602	1.426298	26	26	23	5	0	4	3	false	true	free	dry	0	...U..	3	D.U..	true	0
+2603	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2604	1.780973	33	33	20	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2605	6	111	111	21	0	0	0	0	true	true	bank	dry	0		0		true	0
+2606	1.977921	37	37	23	3	0	1	0	true	true	free	dry	0	D.W.W.	1	D.	true	0
+2607	2.964215	55	55	25	0	0	0	0	true	true	free	dry	0		0		true	0
+2608	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+2609	1.478424	27	27	22	4	0	2	1	false	true	bank	dry	0	...D.	1	D.	true	0
+2610	2.457527	45	45	28	1	0	1	0	true	true	free	dry	0	.	0		true	0
+2611	1.848411	34	34	22	2	0	3	2	false	true	free	dry	0	..	0		true	0
+2612	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2613	2.13615	39	39	25	2	0	1	0	true	true	bank	dry	0	..	0		true	0
+2614	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2615	2.589188	48	48	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2616	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+2617	1.308363	24	25	25	5	0	6	8	false	true	free	dry	0	..D...	3	U.D..	true	0
+2618	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2619	2.407682	44	44	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2620	1.44385	27	28	28	8	0	4	3	false	true	free	dry	0	D........	4	D.U...	true	0
+2621	2.736006	51	51	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2622	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2623	2.22084	41	41	28	2	0	0	0	true	true	free	dry	0	..	0		true	0
+2624	2.485027	46	46	21	0	0	0	0	true	true	bank	dry	0		0		true	0
+2625	2.727815	50	50	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2626	2.730724	50	50	24	0	0	0	0	true	true	free	dry	1		0		true	0
+2627	1.259281	23	23	22	6	0	3	2	false	true	free	wet	1	Ww....w.UW.	4	Ww...UW.	true	0
+2628	2.105748	39	39	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2629	1.755227	32	32	23	3	0	5	2	false	true	free	dry	1	..W.	1	DWw.	true	0
+2630	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2631	2.033267	38	38	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2632	1.207587	22	22	22	3	0	2	3	false	true	free	dry	0	D...	3	D.U.D.	true	0
+2633	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2634	2.125057	39	39	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2635	6	111	111	24	0	0	0	0	true	true	free	wet	0		0		true	0
+2636	6	111	111	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+2637	1.396765	26	26	18	2	0	0	0	true	true	free	wet	0	..	0		true	0
+2638	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2639	2.164338	40	40	24	1	0	3	3	false	true	free	dry	1	.	0		true	0
+2640	1.214383	22	29	29	11	0	6	3	false	true	free	dry	0	..G...D......	8	...G.D....	false	0
+2641	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2642	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2643	1.630745	30	30	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2644	1.809276	33	33	21	1	0	0	0	true	true	bank	dry	0	.	0		true	0
+2645	1.315072	24	27	27	6	0	2	2	false	true	free	dry	0	G.....UG.	5	....UG.	true	0
+2646	6	111	111	23	0	0	0	0	true	true	bank	dry	0		0		true	0
+2647	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2648	2.428996	45	45	28	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2649	2.822553	52	52	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2650	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2651	2.723902	50	50	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2652	2.08307	38	38	26	2	0	4	3	false	true	free	dry	0	..	0		true	0
+2653	1.327405	25	25	19	1	0	0	0	true	true	bank	dry	0	.	0		true	0
+2654	2.269673	42	42	29	1	0	2	0	true	true	free	dry	0	.	0		true	0
+2655	2.002371	37	37	22	2	0	3	4	false	true	free	dry	0	..	0		true	0
+2656	1.565671	29	29	22	2	0	1	0	true	true	bank	dry	0	..	0		true	0
+2657	2.234249	41	41	28	3	0	1	0	true	true	free	dry	0	...	0		true	0
+2658	2.434145	45	45	24	1	0	1	1	false	true	free	dry	0	.	0		true	0
+2659	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2660	2.407848	44	44	28	0	0	0	0	true	true	free	dry	0		0		true	0
+2661	2.163425	40	40	29	2	0	2	0	true	true	bank	dry	0	..	0		true	0
+2662	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2663	2.05001	38	38	21	1	0	1	0	true	true	free	dry	0	.	0		true	0
+2664	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2665	2.243043	41	41	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2666	2.769035	51	51	27	2	0	1	1	false	true	free	dry	0	..	0		true	0
+2667	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+2668	1.827614	34	34	27	5	0	4	4	false	true	free	dry	1	..G...	0		true	0
+2669	1.714333	32	32	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+2670	1.228111	23	23	22	5	0	5	1	false	true	bank	dry	0	.U....	1	U.	true	0
+2671	1.238591	23	23	19	5	0	10	5	false	true	free	dry	0	.....	0		true	0
+2672	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2673	1.969847	36	36	22	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2674	1.546402	29	29	17	2	0	3	2	false	true	free	wet	0	W..	0		true	0
+2675	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2676	6	111	111	18	0	0	0	0	true	true	free	wet	0		0		true	0
+2677	1.728657	32	32	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2678	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2679	1.343555	25	25	19	2	0	2	0	true	true	free	dry	0	..	0		true	0
+2680	2.266742	42	42	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2681	1.760121	33	33	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2682	1.418614	26	26	19	1	0	1	0	true	true	free	dry	1	.	0		true	0
+2683	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2684	1.471794	27	27	21	3	0	2	0	false	true	free	dry	0	...	1	.	true	0
+2685	1.625371	30	30	26	4	0	3	0	true	true	free	dry	0	...U.	0		true	0
+2686	2.011722	37	37	28	2	0	1	0	true	true	free	dry	0	..	0		true	0
+2687	6	111	111	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+2688	1.679093	31	31	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2689	1.479312	27	27	19	2	0	0	0	true	true	free	dry	0	..	0		true	0
+2690	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2691	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2692	2.385169	44	44	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2693	1.495532	28	28	23	3	0	1	0	true	true	free	dry	0	.D..	1	U.	true	0
+2694	2.443612	45	45	20	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2695	1.286989	24	24	22	5	0	4	1	false	true	free	dry	0	.....	2	D..	true	0
+2696	2.780202	51	51	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+2697	1.528972	28	28	22	2	0	1	0	true	true	free	dry	1	.D.	2	..	true	0
+2698	2.165239	40	40	28	3	0	2	1	false	true	free	dry	0	...	0		true	0
+2699	2.155687	40	40	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2700	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2701	1.819342	34	34	22	1	0	1	1	false	true	free	dry	0	.	0		true	0
+2702	1.854417	34	34	24	2	0	0	0	true	true	free	dry	0	..	0		true	0
+2703	1.882973	35	35	21	0	0	0	0	true	true	bank	dry	0		0		true	0
+2704	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2705	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2706	1.585854	29	29	21	2	0	0	0	true	true	free	wet	0	D..	0		true	0
+2707	2.153459	40	40	20	1	0	0	0	true	true	free	dry	0	D.	0		true	0
+2708	1.259067	23	25	25	9	0	7	7	false	true	free	dry	0	........U.	4	...U.	false	0
+2709	1.333088	25	25	19	1	0	2	0	true	true	free	dry	0	.	0		true	0
+2710	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2711	2.051095	38	38	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2712	1.894217	35	35	22	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2713	1.960864	36	36	21	1	0	1	0	true	true	free	dry	0	.	0		true	0
+2714	1.760867	33	33	26	5	0	7	3	false	true	free	dry	0	.....	0		true	0
+2715	2.076411	38	38	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2716	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2717	1.803221	33	33	30	5	0	1	0	true	true	bank	dry	0	DG.....	2	..	true	0
+2718	1.513709	28	28	22	4	0	3	4	false	true	bank	dry	0	....	2	..	true	0
+2719	1.679591	31	31	28	5	0	2	1	false	true	free	dry	0	.U....	3	U...	true	0
+2720	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2721	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2722	6	111	111	29	0	0	0	0	true	true	free	dry	0		0		true	0
+2723	2.002481	37	37	24	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2724	1.680999	31	31	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2725	2.678345	49	49	26	0	0	0	0	true	true	free	dry	0		0		true	0
+2726	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2727	1.442125	27	27	26	7	0	8	8	false	true	free	dry	0	...D....	2	D.D.	true	0
+2728	1.459888	27	27	19	1	0	0	0	true	true	free	dry	1	.	0		true	0
+2729	1.543439	29	29	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2730	1.970414	36	36	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2731	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2732	1.757401	32	32	19	0	0	0	0	true	true	free	dry	1		0		true	0
+2733	2.033208	38	38	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2734	1.482685	27	27	19	1	0	0	0	true	true	free	dry	1	.	0		true	0
+2735	1.961701	36	36	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2736	1.960082	36	36	21	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2737	2.027564	37	37	22	2	0	0	0	true	true	free	dry	0	.U.	0		true	0
+2738	2.172231	40	40	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2739	1.288979	24	24	19	0	0	0	0	true	true	free	dry	1		0		true	0
+2740	1.913877	35	35	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2741	1.496573	28	28	26	5	0	2	0	true	true	free	dry	0	.....	2	..	true	0
+2742	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2743	2.455225	45	45	25	2	0	3	3	false	true	free	dry	0	..	0		true	0
+2744	1.201835	22	22	19	3	0	2	0	true	true	free	dry	0	...	0		true	0
+2745	6	111	111	16	0	0	0	0	true	true	free	wet	0		0		true	0
+2746	6	111	111	27	0	0	0	0	true	true	bank	dry	0		0		true	0
+2747	1.347796	25	26	26	6	0	2	0	true	true	free	dry	0	......	2	..	true	0
+2748	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2749	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2750	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2751	1.24823	23	23	22	5	0	1	0	true	true	free	dry	0	....D.	3	..D.	true	0
+2752	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2753	1.851706	34	34	27	1	0	2	1	false	true	bank	dry	1	.	0		true	0
+2754	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2755	2.623128	48	48	30	2	0	1	0	true	true	free	dry	0	..	0		true	0
+2756	6	111	111	29	0	0	0	0	true	true	free	dry	0		0		true	0
+2757	2.144329	40	40	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2758	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+2759	2.591585	48	48	24	2	0	0	0	true	true	free	dry	0	..	0		true	0
+2760	2.191457	40	40	27	0	0	0	0	true	true	free	dry	0		0		true	0
+2761	1.805847	33	33	22	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2762	6	111	111	27	0	0	0	0	true	true	bank	dry	0		0		true	0
+2763	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+2764	1.479014	27	27	26	5	0	1	0	true	true	free	dry	1	.....	5	.....	true	0
+2765	1.403649	26	26	19	1	0	2	1	false	true	free	dry	0	.	0		true	0
+2766	1.761922	33	33	20	0	0	0	0	true	true	free	dry	0		1	D.	true	0
+2767	1.736945	32	32	18	0	0	0	0	true	true	free	dry	0		0		true	0
+2768	1.693556	31	31	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2769	1.957241	36	36	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2770	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2771	2.863887	53	53	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2772	2.74155	51	51	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2773	1.49611	28	28	19	0	0	0	0	true	true	free	dry	2		0		true	0
+2774	2.876427	53	53	21	0	0	0	0	true	true	free	dry	1		0		true	0
+2775	6	111	111	28	0	0	0	0	true	true	free	dry	0		0		true	0
+2776	1.648695	30	30	21	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2777	2.23142	41	41	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2778	2.8154	52	52	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2779	1.724149	32	32	25	3	0	1	1	false	true	bank	dry	0	D...	0		true	0
+2780	2.308941	43	43	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2781	2.343178	43	43	22	0	0	0	0	true	true	free	dry	1		0		true	0
+2782	1.247	23	24	24	7	0	3	2	false	true	free	dry	0	..U.....	3	U...	true	0
+2783	2.058187	38	38	21	1	0	2	0	true	true	free	wet	0	.	0		true	0
+2784	2.471893	46	46	22	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2785	1.776573	33	33	21	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2786	1.776582	33	33	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2787	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+2788	2.058037	38	38	23	1	0	2	0	true	true	free	dry	0	.	0		true	0
+2789	1.500312	28	28	27	7	0	1	3	false	true	free	dry	0	...U....	2	..	true	0
+2790	1.581244	29	29	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2791	1.874268	35	35	28	5	0	5	5	false	true	free	dry	0	..U...	0		true	0
+2792	2.408038	44	44	26	2	0	0	0	true	true	free	dry	0	.D.	0		true	0
+2793	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2794	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2795	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+2796	1.690474	31	31	29	5	0	3	0	false	true	free	dry	0	.....	1	.	true	0
+2797	1.2913	24	24	23	3	0	1	0	true	true	free	dry	0	...	1	.	true	0
+2798	2.646845	49	49	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2799	1.677941	31	31	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2800	2.002309	37	37	22	3	0	3	2	false	true	free	dry	0	...	1	.	true	0
+2801	1.235724	23	26	26	6	0	8	8	false	true	free	dry	0	......	4	U...U.	true	0
+2802	1.736281	32	32	20	1	0	0	0	true	true	free	dry	0	U.	0		true	0
+2803	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+2804	6	111	111	28	0	0	0	0	true	true	free	dry	0		0		true	0
+2805	1.788007	33	33	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2806	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2807	1.710618	32	32	24	5	0	0	0	true	true	free	dry	0	.....	4	....	true	0
+2808	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2809	2.181288	40	40	28	4	0	6	5	false	true	free	dry	0	....	1	.	true	0
+2810	2.054018	38	38	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2811	1.26819	23	23	19	3	0	0	0	true	true	free	dry	0	...	0		true	0
+2812	1.822912	34	34	19	0	0	0	0	true	true	bank	dry	1		0		true	0
+2813	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2814	6	111	111	26	0	0	0	0	true	true	bank	dry	0		0		true	0
+2815	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2816	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2817	1.498603	28	28	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2818	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2819	1.584008	29	29	16	0	0	0	0	true	true	free	wet	0		0		true	0
+2820	1.287225	24	24	20	3	0	4	1	false	true	free	dry	0	DG...	0		true	0
+2821	1.779482	33	33	21	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2822	1.659409	31	31	25	5	0	7	4	false	true	bank	dry	1	....D.	2	..	true	0
+2823	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2824	2.190088	40	40	24	3	0	3	1	false	true	free	dry	0	...	0		true	0
+2825	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+2826	1.644612	30	30	21	3	0	4	1	false	true	bank	dry	0	...	1	.	true	0
+2827	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2828	1.879109	35	35	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2829	6	111	111	22	0	0	0	0	true	true	bank	dry	0		0		true	0
+2830	1.305622	24	24	22	5	0	3	3	false	true	free	dry	0	.....	1	DG.	true	0
+2831	2.385895	44	44	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2832	1.875938	35	35	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2833	1.631903	30	30	20	2	0	2	0	true	true	bank	dry	0	..	0		true	0
+2834	1.548778	29	29	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2835	2.820083	52	52	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2836	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2837	1.76124	33	33	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2838	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2839	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2840	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+2841	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+2842	1.766477	33	33	25	2	0	0	0	true	true	free	dry	0	..	0		true	0
+2843	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2844	1.873232	35	35	24	2	0	0	0	true	true	free	wet	0	W.W.	0		true	0
+2845	2.886524	53	53	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2846	1.262938	23	25	25	8	0	8	6	false	true	free	dry	0	D..U......	3	D..U.	false	0
+2847	2.860554	53	53	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2848	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2849	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2850	1.285629	24	24	19	2	0	0	0	true	true	free	dry	0	..	0		true	0
+2851	1.454057	27	27	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2852	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2853	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2854	1.68055	31	31	24	3	0	0	0	true	true	free	dry	1	...	0		true	0
+2855	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2856	1.749901	32	32	27	6	0	4	5	false	true	free	dry	0	D......	0		true	0
+2857	1.32901	25	27	27	7	0	5	6	false	true	free	dry	0	...U....	4	.U.U..	true	0
+2858	1.921336	35	35	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2859	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2860	2.095595	39	39	22	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2861	1.554524	29	29	19	2	0	2	0	true	true	free	dry	0	..	0		true	0
+2862	2.543276	47	47	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2863	2.359013	44	44	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2864	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2865	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+2866	1.300562	24	24	21	5	0	3	0	true	true	free	dry	0	....U.	2	D.U.	true	0
+2867	1.392635	26	26	24	5	0	3	1	false	true	free	dry	1	U....D.	2	U.D.	true	0
+2868	1.414506	26	28	28	8	0	4	2	false	true	bank	dry	0	......D..	4	....	true	0
+2869	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2870	1.462927	27	27	20	3	0	2	0	true	true	free	dry	0	...	1	D.	true	0
+2871	2.668077	49	49	24	0	0	0	0	true	true	free	dry	1		0		true	0
+2872	1.617387	30	30	24	3	0	3	2	false	true	free	dry	0	...	1	D.	true	0
+2873	2.661573	49	49	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+2874	2.985092	55	55	29	0	0	0	0	true	true	bank	dry	0		0		true	0
+2875	2.214647	41	41	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2876	2.833577	52	52	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2877	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2878	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+2879	1.3365	25	28	28	8	0	4	2	false	true	free	dry	0	.....D.D..	4	.D.D.U.	true	0
+2880	1.663955	31	31	26	4	0	2	0	true	true	free	dry	0	....	0		true	0
+2881	1.216565	22	22	21	5	0	7	4	false	true	free	wet	1	D....W.	3	D.UW.D.	true	0
+2882	1.274387	24	25	25	6	0	1	1	false	true	free	dry	0	D..G.U...	1	U.	true	0
+2883	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2884	1.574473	29	29	25	5	0	5	4	false	true	free	dry	0	U.....	1	U.	true	0
+2885	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2886	1.308374	24	24	19	3	0	5	0	true	true	free	dry	0	...	0		true	0
+2887	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2888	2.156656	40	40	26	4	0	1	0	true	true	free	dry	1	....	0		true	0
+2889	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+2890	2.174122	40	40	24	1	0	2	0	false	true	bank	dry	0	.	0		true	0
+2891	2.165528	40	40	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2892	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+2893	1.871075	35	35	25	2	0	0	0	true	true	free	dry	0	..	0		true	0
+2894	2.305127	43	43	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2895	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+2896	2.824902	52	52	25	1	0	3	4	false	true	free	dry	0	.	0		true	0
+2897	1.341189	25	25	19	2	0	4	2	false	true	free	dry	0	..	0		true	0
+2898	1.386558	26	26	19	1	0	2	2	false	true	free	dry	0	.	0		true	0
+2899	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+2900	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+2901	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2902	1.437133	27	31	31	9	0	2	0	true	true	free	dry	0	.........	4	....	true	0
+2903	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2904	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2905	1.253839	23	23	19	1	0	1	0	true	true	free	dry	0	.	0		true	0
+2906	2.44597	45	45	25	1	0	0	0	true	true	bank	dry	0	G.	0		true	0
+2907	1.551335	29	29	23	3	0	2	1	false	true	free	dry	0	G...	3	.G.D.	true	0
+2908	2.953014	55	55	28	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2909	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+2910	1.530848	28	28	22	3	0	2	0	false	true	free	dry	0	...	3	..DG.	true	0
+2911	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2912	1.781074	33	33	21	3	0	7	9	false	true	free	wet	0	..W.	0		true	0
+2913	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2914	2.942061	54	54	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2915	1.282999	24	24	19	3	0	1	0	true	true	free	dry	0	...	0		true	0
+2916	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2917	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2918	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2919	2.245271	41	41	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2920	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2921	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2922	6	111	111	22	0	0	0	0	true	true	bank	dry	0		0		true	0
+2923	2.869843	53	53	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2924	1.894226	35	35	23	2	0	2	3	false	true	bank	dry	0	..	0		true	0
+2925	1.337257	25	25	25	7	0	4	3	false	true	free	dry	0	GW.W.W.W.W...	3	GW.W.Ww.	true	0
+2926	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2927	1.297029	24	25	25	5	0	5	9	false	true	free	dry	1	..U...	2	U.U.	true	0
+2928	1.410221	26	26	23	3	0	2	0	true	true	free	dry	0	D...	2	D.U.	true	0
+2929	1.265428	23	23	19	2	0	0	0	true	true	free	dry	1	..	0		true	0
+2930	2.115774	39	39	30	3	0	1	0	true	true	free	dry	1	...	0		true	0
+2931	6	111	111	17	0	0	0	0	true	true	free	wet	0		0		true	0
+2932	6	111	111	23	0	0	0	0	true	true	bank	dry	0		0		true	0
+2933	1.790241	33	33	19	1	0	2	1	false	true	free	dry	0	.	0		true	0
+2934	1.409477	26	26	21	2	0	0	0	true	true	free	dry	0	..	0		true	0
+2935	1.311289	24	24	24	6	0	7	7	false	true	free	dry	0	.....G.	4	D...G.	true	0
+2936	1.735253	32	32	18	0	0	0	0	true	true	free	dry	0		0		true	0
+2937	2.065101	38	38	21	0	0	0	0	true	true	free	wet	0		0		true	0
+2938	1.363168	25	25	19	2	0	1	0	true	true	bank	dry	0	..	0		true	0
+2939	2.920518	54	54	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2940	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2941	2.535187	47	47	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2942	2.912233	54	54	22	1	0	1	0	true	true	bank	dry	0	.	0		true	0
+2943	2.742178	51	51	26	3	0	3	0	true	true	bank	dry	0	...	0		true	0
+2944	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2945	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2946	2.810141	52	52	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2947	1.714282	32	32	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2948	1.366054	25	25	19	2	0	2	1	false	true	free	dry	0	..	0		true	0
+2949	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2950	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2951	1.96018	36	36	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2952	2.128876	39	39	29	2	0	1	0	true	true	free	dry	0	..	0		true	0
+2953	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2954	1.324213	24	24	20	3	0	1	1	false	true	bank	dry	0	...	1	D.	true	0
+2955	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+2956	1.465794	27	27	23	4	0	4	3	false	true	bank	dry	0	....	2	D.U.	true	0
+2957	1.861118	34	34	25	3	0	1	0	true	true	free	dry	0	...	0		true	0
+2958	1.72134	32	32	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2959	1.840787	34	34	20	0	0	0	0	true	true	free	dry	1		0		true	0
+2960	2.670409	49	49	24	1	0	0	0	true	true	free	dry	0	U.	0		true	0
+2961	1.31737	24	24	19	2	0	1	0	true	true	free	dry	0	..	0		true	0
+2962	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2963	1.504413	28	28	23	4	0	5	5	false	true	bank	dry	1	.U...	1	.	true	0
+2964	2.235761	41	41	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2965	2.70241	50	50	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2966	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2967	1.837087	34	34	19	1	0	0	0	true	true	bank	dry	0	.	0		true	0
+2968	2.172906	40	40	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2969	2.251257	42	42	23	1	0	1	0	true	true	free	dry	0	.	0		true	0
+2970	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+2971	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2972	6	111	111	29	0	0	0	0	true	true	free	dry	0		0		true	0
+2973	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2974	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2975	1.678841	31	31	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2976	1.840842	34	34	29	4	0	2	0	true	true	free	dry	0	....	1	U.	true	0
+2977	1.207107	22	27	27	7	0	3	0	false	true	bank	dry	0	D.......	6	D.U.....	true	0
+2978	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2979	2.210225	41	41	19	0	0	0	0	true	true	free	dry	0		0		true	0
+2980	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+2981	2.422795	45	45	29	4	0	4	1	false	true	bank	dry	0	....	0		true	0
+2982	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+2983	2.264502	42	42	21	1	0	0	0	true	true	free	dry	0	G.	0		true	0
+2984	1.283509	24	24	19	2	0	0	0	true	true	free	dry	0	..	0		true	0
+2985	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+2986	1.934002	36	36	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+2987	1.62125	30	30	23	2	0	2	1	false	true	free	dry	0	..	0		true	0
+2988	1.365012	25	25	25	4	0	4	1	false	true	free	dry	0	...D.	4	.D.Ww.Ww.	true	0
+2989	1.458113	27	27	20	2	0	4	5	false	true	free	dry	0	..	1	D.	true	0
+2990	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+2991	6	111	111	28	0	0	0	0	true	true	bank	dry	0		0		true	0
+2992	2.864557	53	53	25	1	0	0	0	true	true	free	dry	0	.	0		true	0
+2993	6	111	111	28	0	0	0	0	true	true	free	dry	0		0		true	0
+2994	1.636562	30	30	23	3	0	0	0	true	true	free	dry	1	..U.	2	.U.	true	0
+2995	1.28567	24	25	25	4	0	2	0	true	true	free	dry	0	..D..	3	.U.D.	true	0
+2996	2.031358	38	38	22	1	0	0	0	true	true	free	dry	0	U.	0		true	0
+2997	1.713223	32	32	23	3	0	1	0	true	true	free	dry	0	...	2	.U.	true	0
+2998	1.424288	26	27	27	6	0	3	2	false	true	free	dry	0	......	5	....U.	true	0
+2999	1.306708	24	29	29	9	0	8	3	false	true	free	dry	0	...U......	7	...U....	true	0
+3000	1.248516	23	25	25	8	0	4	3	false	true	free	dry	1	...UG....U.	4	..UG..	true	0
+3001	2.002638	37	37	21	1	0	0	0	true	true	free	dry	0	.	0		true	0
+3002	2.142961	40	40	22	2	0	5	6	false	true	free	dry	0	..	0		true	0
+3003	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3004	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+3005	1.374596	25	25	19	2	0	2	0	true	true	bank	dry	0	..	0		true	0
+3006	1.40574	26	26	21	2	0	0	0	true	true	bank	dry	1	..	2	..	true	0
+3007	1.5579	29	29	22	4	0	6	2	false	true	free	dry	0	....	1	D.	true	0
+3008	2.46008	45	45	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3009	6	111	111	18	0	0	0	0	true	true	free	wet	0		0		true	0
+3010	1.982303	37	37	26	2	0	0	0	true	true	free	dry	0	..	0		true	0
+3011	1.669909	31	31	18	2	0	1	0	true	true	free	wet	0	..	0		true	0
+3012	2.460684	45	45	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3013	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3014	1.32303	24	24	19	1	0	0	0	true	true	free	dry	0	W.	0		true	0
+3015	1.344966	25	25	19	1	0	2	1	false	true	free	dry	0	.	0		true	0
+3016	6	111	111	29	0	0	0	0	true	true	free	dry	0		0		true	0
+3017	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+3018	6	111	111	28	0	0	0	0	true	true	free	dry	0		0		true	0
+3019	1.731084	32	32	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3020	2.272091	42	42	18	0	0	0	0	true	true	free	dry	0		0		true	0
+3021	2.755976	51	51	21	0	0	0	0	true	true	bank	dry	0		0		true	0
+3022	2.34277	43	43	20	0	0	0	0	true	true	free	dry	0		0		true	0
+3023	1.251131	23	30	30	10	0	6	1	false	true	free	dry	0	.........U.	8	.......U.	false	0
+3024	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+3025	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3026	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3027	1.385732	26	26	19	1	0	2	0	true	true	free	dry	1	.	0		true	0
+3028	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+3029	1.390679	26	26	23	2	0	2	0	true	true	free	dry	0	..	1	G.	true	0
+3030	2.053411	38	38	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3031	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3032	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+3033	2.278321	42	42	27	4	0	0	0	true	true	free	dry	0	....	0		true	0
+3034	1.274842	24	24	24	5	0	5	8	false	true	bank	dry	0	....U.	4	D.U...	true	0
+3035	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3036	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+3037	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3038	1.325388	24	24	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+3039	1.737331	32	32	20	2	0	0	0	true	true	free	dry	1	.D.	1	D.	true	0
+3040	1.929732	36	36	22	1	0	0	0	true	true	free	dry	0	U.	0		true	0
+3041	1.340473	25	25	19	2	0	2	0	true	true	free	dry	0	..	0		true	0
+3042	2.383616	44	44	18	0	0	0	0	true	true	free	dry	0		0		true	0
+3043	1.316711	24	24	22	3	0	1	0	true	true	free	dry	0	D...	1	D.	true	0
+3044	1.391841	26	26	25	5	0	5	4	false	true	free	dry	0	..U...	1	U.	true	0
+3045	1.322509	24	24	20	4	0	7	2	false	true	bank	dry	0	...D.	1	D.	true	0
+3046	1.250353	23	23	22	5	0	7	6	false	true	bank	dry	0	.....	2	U.D.	true	0
+3047	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3048	6	111	111	26	0	0	0	0	true	true	bank	dry	0		0		true	0
+3049	2.245492	41	41	20	0	0	0	0	true	true	free	dry	0		0		true	0
+3050	1.959369	36	36	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+3051	2.507314	46	46	22	2	0	2	3	false	true	bank	dry	0	..	0		true	0
+3052	2.417534	45	45	22	2	0	2	0	true	true	free	dry	0	..	0		true	0
+3053	1.747676	32	32	24	3	0	5	7	false	true	free	dry	0	..D.	0		true	0
+3054	1.28571	24	24	24	5	0	8	6	false	true	free	dry	0	.....	3	D.U..	true	0
+3055	1.575707	29	29	27	6	0	2	4	false	true	bank	dry	0	......	3	.U..	true	0
+3056	2.50705	46	46	22	1	0	1	0	true	true	free	dry	1	.	0		true	0
+3057	2.055575	38	38	29	3	0	1	0	true	true	free	dry	0	...	1	.	true	0
+3058	1.609289	30	30	26	4	0	4	2	false	true	bank	dry	0	....	0		true	0
+3059	1.991165	37	37	27	3	0	4	3	false	true	free	dry	0	...	0		true	0
+3060	1.52104	28	28	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+3061	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+3062	1.673244	31	31	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3063	2.353825	43	43	29	3	0	2	2	false	true	free	dry	1	...	0		true	0
+3064	1.591488	29	29	18	0	0	0	0	true	true	free	wet	0		0		true	0
+3065	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+3066	6	111	111	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+3067	6	111	111	24	0	0	0	0	true	true	bank	dry	0		0		true	0
+3068	1.567538	29	29	16	0	0	0	0	true	true	free	wet	0		0		true	0
+3069	2.436707	45	45	28	5	0	5	4	false	true	free	dry	0	.....	1	.	true	0
+3070	1.393752	26	26	19	1	0	2	0	true	true	free	dry	0	.	0		true	0
+3071	1.952014	36	36	21	1	0	0	0	true	true	free	dry	0	.	0		true	0
+3072	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+3073	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+3074	2.108833	39	39	21	0	0	0	0	true	true	free	dry	0		0		true	0
+3075	1.632711	30	30	19	0	0	0	0	true	true	free	dry	1		0		true	0
+3076	2.986664	55	55	24	0	0	0	0	true	true	free	dry	0		0		true	0
+3077	6	111	111	29	0	0	0	0	true	true	free	dry	0		0		true	0
+3078	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3079	1.291491	24	27	27	6	0	3	0	true	true	free	dry	0	.....U.	4	U...U.	true	0
+3080	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3081	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3082	1.451426	27	27	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3083	6	111	111	20	0	0	0	0	true	true	bank	dry	0		0		true	0
+3084	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3085	1.518602	28	28	19	1	0	0	0	true	true	free	dry	1	.	0		true	0
+3086	1.50773	28	28	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+3087	1.541586	28	28	20	1	0	0	0	true	true	free	dry	1	.	0		true	0
+3088	1.770312	33	33	20	1	0	0	0	true	true	bank	dry	0	.	0		true	0
+3089	1.980946	37	37	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3090	1.592313	29	29	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3091	6	111	111	24	0	0	0	0	true	true	bank	dry	0		0		true	0
+3092	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+3093	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+3094	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+3095	1.959326	36	36	22	1	0	0	0	true	true	bank	dry	0	.	0		true	0
+3096	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3097	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+3098	1.387196	26	26	16	1	0	0	0	true	true	free	wet	0	W.	0		true	0
+3099	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3100	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+3101	1.912479	35	35	25	3	0	3	1	false	true	free	dry	1	...	1	D.	true	0
+3102	1.902147	35	35	22	1	0	3	4	false	true	free	dry	0	.	0		true	0
+3103	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+3104	1.566224	29	29	20	1	0	0	0	true	true	free	dry	1	.	0		true	0
+3105	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+3106	1.237138	23	28	28	10	0	7	7	false	true	free	dry	0	D......G..D..	6	..G.D.G..	true	0
+3107	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+3108	1.990764	37	37	21	0	0	0	0	true	true	free	dry	0		0		true	0
+3109	1.561189	29	29	19	0	0	0	0	true	true	free	wet	0		0		true	0
+3110	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3111	1.276775	24	28	28	7	0	5	3	false	true	free	dry	0	.......	7	w.......	true	0
+3112	1.492729	28	28	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+3113	1.617931	30	30	25	2	0	2	0	true	true	free	dry	0	.U.	2	D.U.	true	0
+3114	1.965365	36	36	26	2	0	0	0	true	true	free	dry	1	..	0		true	0
+3115	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+3116	1.471318	27	27	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+3117	2.541774	47	47	30	1	0	0	0	true	true	free	dry	0	.	0		true	0
+3118	1.976017	37	37	22	1	0	0	0	true	true	free	dry	0	.	0		true	0
+3119	1.843704	34	34	17	0	0	0	0	true	true	free	wet	0		0		true	0
+3120	1.30625	24	28	28	8	0	6	4	false	true	free	dry	0	........	6	......	true	0
+3121	1.496803	28	28	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+3122	6	111	111	26	0	0	0	0	true	true	free	dry	0		0		true	0
+3123	2.105082	39	39	24	1	0	2	0	true	true	free	dry	0	.	0		true	0
+3124	1.338595	25	25	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+3125	1.555918	29	29	19	1	0	0	0	true	true	free	dry	1	.	0		true	0
+3126	1.367712	25	25	22	4	0	2	2	false	true	free	dry	0	.U...	2	D.U.	true	0
+3127	1.250811	23	23	19	3	0	3	0	true	true	free	dry	0	...	0		true	0
+3128	1.443609	27	27	19	1	0	2	0	false	true	bank	dry	0	.	0		true	0
+3129	1.325295	24	24	20	3	0	0	0	true	true	free	dry	0	.U..	1	U.	true	0
+3130	6	111	111	21	0	0	0	0	true	true	bank	dry	0		0		true	0
+3131	1.931441	36	36	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3132	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3133	2.540891	47	47	26	0	0	0	0	true	true	bank	dry	1		0		true	0
+3134	6	111	111	27	0	0	0	0	true	true	free	dry	0		0		true	0
+3135	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3136	1.419365	26	26	23	6	0	3	3	false	true	free	dry	0	.....D.	1	D.	true	0
+3137	1.782661	33	33	26	3	0	4	4	false	true	free	dry	0	...	1	D.	true	0
+3138	1.239512	23	23	19	3	0	6	1	false	true	free	dry	0	...	0		true	0
+3139	1.269692	23	23	20	5	0	8	6	false	true	free	dry	0	...DG..	0		true	0
+3140	2.274088	42	42	21	0	0	0	0	true	true	free	dry	0		0		true	0
+3141	6	111	111	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+3142	1.913236	35	35	25	4	0	4	4	false	true	free	dry	0	....	0		true	0
+3143	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+3144	1.278302	24	24	18	2	0	2	0	true	true	free	dry	1	..	0		true	0
+3145	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+3146	2.635034	49	49	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+3147	2.294919	42	42	23	1	0	1	0	true	true	free	dry	0	.	0		true	0
+3148	2.372514	44	44	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3149	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+3150	1.889716	35	35	21	2	0	2	1	false	true	free	dry	0	.D.	0		true	0
+3151	1.679505	31	31	21	1	0	2	0	true	true	bank	dry	0	.	0		true	0
+3152	1.788859	33	33	21	0	0	0	0	true	true	free	dry	2		0		true	0
+3153	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+3154	1.53935	28	28	20	1	0	0	0	true	true	free	dry	0	UG.	1	UG.	true	0
+3155	2.923653	54	54	21	0	0	0	0	true	true	free	dry	0		0		true	0
+3156	6	111	111	22	0	0	0	0	true	true	free	dry	0		0		true	0
+3157	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+3158	2.302658	43	43	25	1	0	1	0	true	true	free	dry	0	.	0		true	0
+3159	2.577273	48	48	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+3160	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3161	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+3162	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3163	6	111	111	25	0	0	0	0	true	true	free	dry	0		0		true	0
+3164	2.624146	48	48	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+3165	1.261717	23	23	18	1	0	1	0	true	true	free	wet	0	W.	1	UW.	true	0
+3166	1.682605	31	31	19	1	0	1	0	true	true	free	dry	0	.	0		true	0
+3167	1.248886	23	23	19	3	0	5	0	true	true	bank	dry	0	...	0		true	0
+3168	6	111	111	31	0	0	0	0	true	true	free	dry	0		0		true	0
+3169	6	111	111	31	0	0	0	0	true	true	free	dry	0		0		true	0
+3170	2.319266	43	43	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+3171	6	111	111	21	0	0	0	0	true	true	free	dry	0		0		true	0
+3172	2.844414	53	53	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+3173	1.609451	30	30	20	0	0	0	0	true	true	free	dry	0		0		true	0
+3174	1.714237	32	32	20	0	0	0	0	true	true	free	dry	0		0		true	0
+3175	2.559806	47	47	20	0	0	0	0	true	true	free	dry	0		0		true	0
+3176	6	111	111	15	0	0	0	0	true	true	free	dry	0		0		true	0
+3177	2.829486	52	52	24	1	0	1	0	true	true	bank	dry	0	.	0		true	0
+3178	1.971137	36	36	27	3	0	2	0	true	true	free	dry	0	...	0		true	0
+3179	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3180	1.240939	23	23	21	4	0	7	3	false	true	free	dry	0	....	2	.G.	true	0
+3181	2.0181	37	37	27	4	0	1	0	true	true	free	dry	0	....	1	.	true	0
+3182	2.961626	55	55	19	0	0	0	0	true	true	bank	dry	0		0		true	0
+3183	1.968757	36	36	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3184	1.485818	27	29	29	7	0	6	2	false	true	free	dry	0	U.......	4	D.U...	true	0
+3185	1.796579	33	33	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3186	1.552411	29	29	19	1	0	2	1	false	true	free	dry	0	.	0		true	0
+3187	6	111	111	19	0	0	0	0	true	true	free	dry	0		0		true	0
+3188	1.588472	29	29	26	5	0	9	9	false	true	free	dry	0	.....	1	D.	true	0
+3189	1.261831	23	23	23	6	0	7	3	false	true	free	dry	0	...D...	2	D.U.	true	0
+3190	6	111	111	22	0	0	0	0	true	true	bank	dry	0		0		true	0
+3191	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+3192	1.872005	35	35	20	1	0	2	1	false	true	free	dry	0	.	0		true	0
+3193	1.547105	29	29	25	4	0	4	3	false	true	free	dry	1	....	1	.	true	0
+3194	1.350493	25	25	19	1	0	0	0	true	true	free	dry	0	.	0		true	0
+3195	6	111	111	23	0	0	0	0	true	true	free	dry	0		0		true	0
+3196	6	111	111	25	0	0	0	0	true	true	free	wet	0		0		true	0
+3197	1.241686	23	23	21	4	0	2	1	false	true	free	dry	0	....	3	...	true	0
+3198	6	111	111	24	0	0	0	0	true	true	free	dry	0		0		true	0
+3199	6	111	111	20	0	0	0	0	true	true	free	dry	0		0		true	0
+3200	1.643475	30	30	19	1	0	2	1	false	true	free	dry	0	.	0		true	0

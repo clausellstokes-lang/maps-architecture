@@ -1,0 +1,16 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/s5seeds.test.ts (26 tests | 22 skipped) 12032ms
+   ✓ F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) (26)
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 8: S1 – S5 commit, no bug 4440ms
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 12: S1 – S5 commit, no bug 4114ms
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 14: S1 – S5 commit, no bug 3020ms
+     ✓ the small river frame (testkit's SMALL_RIVER; S5 F-WALL, the core) — seed 6: S1 – S5 commit, no bug 452ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed | 22 skipped (26)
+   Start at  04:12:40
+   Duration  16.15s (tests 75%, transform 21%, import 3%)
+
+JSON report written to /home/user/maps-scratch/batch/near-check1-runs10/s5-commits.json

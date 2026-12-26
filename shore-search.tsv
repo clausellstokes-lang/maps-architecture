@@ -1,0 +1,187 @@
+1	14.433828	3	A	0	1	gate at {"x":-16108,"y":-14703}
+1	14.433828	3	A	0	-1	no lone point that way
+1	14.433828	3	A	1	1	the slice moved
+1	14.433828	3	A	1	-1	HOLDS
+1	14.433828	3	A	2	1	gate at {"x":-16292,"y":15655}
+1	14.433828	3	A	2	-1	the slice moved
+1	14.433828	3	C1	2	318	617	HOLDS
+1	14.433828	3	C2	2	318	-1	HOLDS
+2	30	4	A	0	1	gate at {"x":-18773,"y":-27625}
+2	30	4	A	0	-1	gate at {"x":-18773,"y":-27625}
+2	30	4	A	1	1	gate at {"x":-18746,"y":28343}
+2	30	4	A	1	-1	gate at {"x":-18746,"y":28343}
+2	30	4	A	2	1	no lone point that way
+2	30	4	A	2	-1	gate at {"x":-19142,"y":-28322}
+2	30	4	A	3	1	gate at {"x":-27869,"y":-18197}
+2	30	4	A	3	-1	no lone point that way
+3	7.435307	2	A	0	1	HOLDS
+3	7.435307	2	A	0	-1	HOLDS
+3	7.435307	2	A	1	1	the slice moved
+3	7.435307	2	A	1	-1	gate at {"x":12802,"y":8761}
+4	30	4	A	0	1	gate at {"x":32061,"y":6617}
+4	30	4	A	0	-1	gate at {"x":32036,"y":6614}
+4	30	4	A	1	1	gate at {"x":8359,"y":-31407}
+4	30	4	A	1	-1	gate at {"x":8359,"y":-31407}
+4	30	4	A	2	1	gate at {"x":-24905,"y":-21300}
+4	30	4	A	2	-1	gate at {"x":-24905,"y":-21300}
+4	30	4	A	3	1	gate at {"x":-15646,"y":-30935}
+4	30	4	A	3	-1	gate at {"x":-15646,"y":-30935}
+5	30	4	A	0	1	gate at {"x":-18349,"y":27164}
+5	30	4	A	0	-1	gate at {"x":-18349,"y":27164}
+5	30	4	A	1	1	gate at {"x":31733,"y":6857}
+5	30	4	A	1	-1	gate at {"x":31757,"y":6895}
+5	30	4	A	2	1	no lone point that way
+5	30	4	A	2	-1	gate at {"x":-18585,"y":27464}
+5	30	4	A	3	1	gate at {"x":-28367,"y":14390}
+5	30	4	A	3	-1	gate at {"x":-28367,"y":14390}
+6	7.172808	2	A	0	1	gate at {"x":-13920,"y":7034}
+6	7.172808	2	A	0	-1	trace E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify ru
+6	7.172808	2	A	1	1	the slice moved
+6	7.172808	2	A	1	-1	the slice moved
+7	7.415548	2	A	0	1	trace E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify ru
+7	7.415548	2	A	0	-1	HOLDS
+7	7.415548	2	A	1	1	the slice moved
+7	7.415548	2	A	1	-1	the slice moved
+8	14.043849	3	A	0	1	HOLDS
+8	14.043849	3	A	0	-1	HOLDS
+8	14.043849	3	A	1	1	HOLDS
+8	14.043849	3	A	1	-1	HOLDS
+8	14.043849	3	A	2	1	the slice moved
+8	14.043849	3	A	2	-1	the slice moved
+9	6.720979	2	A	0	1	the slice moved
+9	6.720979	2	A	0	-1	the slice moved
+9	6.720979	2	A	1	1	the slice moved
+9	6.720979	2	A	1	-1	the slice moved
+10	30	4	A	0	1	gate at {"x":-32342,"y":8659}
+10	30	4	A	0	-1	gate at {"x":-32342,"y":8659}
+10	30	4	A	1	1	gate at {"x":-10497,"y":-30931}
+10	30	4	A	1	-1	gate at {"x":-10497,"y":-30931}
+10	30	4	C1	1	318	619	gate at {"x":-10480,"y":-30894}
+10	30	4	C2	1	318	-1	HOLDS
+10	30	4	A	2	1	gate at {"x":-23055,"y":23716}
+10	30	4	A	2	-1	gate at {"x":-23055,"y":23716}
+10	30	4	C1	2	319	619	gate at {"x":-23055,"y":23716}
+10	30	4	C2	2	319	-1	HOLDS
+10	30	4	A	3	1	gate at {"x":-31561,"y":11189}
+10	30	4	A	3	-1	gate at {"x":-31561,"y":11189}
+11	30	4	A	0	1	gate at {"x":32950,"y":-6}
+11	30	4	A	0	-1	gate at {"x":32950,"y":-6}
+11	30	4	A	1	1	gate at {"x":30111,"y":13595}
+11	30	4	A	1	-1	gate at {"x":30111,"y":13595}
+11	30	4	A	2	1	gate at {"x":24495,"y":-20507}
+11	30	4	A	2	-1	gate at {"x":24495,"y":-20507}
+11	30	4	A	3	1	gate at {"x":31936,"y":-7649}
+11	30	4	A	3	-1	gate at {"x":31936,"y":-7649}
+12	10.046257	2	A	0	1	HOLDS
+12	10.046257	2	A	0	-1	HOLDS
+12	10.046257	2	A	1	1	HOLDS
+12	10.046257	2	A	1	-1	HOLDS
+13	7.89258	2	A	0	1	trace E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify ru
+13	7.89258	2	A	0	-1	the slice moved
+13	7.89258	2	A	1	1	HOLDS
+13	7.89258	2	A	1	-1	gate at {"x":-2706,"y":-16737}
+13	7.89258	2	C1	1	319	618	HOLDS
+13	7.89258	2	C2	1	319	-1	HOLDS
+14	30	4	A	0	1	gate at {"x":26150,"y":18846}
+14	30	4	A	0	-1	no lone point that way
+14	30	4	A	1	1	gate at {"x":10617,"y":-31162}
+14	30	4	A	1	-1	no lone point that way
+14	30	4	A	2	1	gate at {"x":-20418,"y":27354}
+14	30	4	A	2	-1	gate at {"x":-20418,"y":27354}
+14	30	4	A	3	1	gate at {"x":21015,"y":-25790}
+14	30	4	A	3	-1	gate at {"x":21015,"y":-25790}
+15	11.037525	3	A	0	1	HOLDS
+15	11.037525	3	A	0	-1	HOLDS
+15	11.037525	3	A	1	1	the slice moved
+15	11.037525	3	A	1	-1	no lone point that way
+15	11.037525	3	C2	1	2350	-1	HOLDS
+15	11.037525	3	A	2	1	the slice moved
+15	11.037525	3	A	2	-1	the slice moved
+16	12.349077	3	A	0	1	no lone point that way
+16	12.349077	3	A	0	-1	gate at {"x":19503,"y":-2001}
+16	12.349077	3	C1	0	319	-1	none holds
+16	12.349077	3	C2	0	319	-1	HOLDS
+16	12.349077	3	A	1	1	HOLDS
+16	12.349077	3	A	1	-1	gate at {"x":-21993,"y":293}
+16	12.349077	3	C1	1	318	618	HOLDS
+16	12.349077	3	C2	1	318	-1	HOLDS
+16	12.349077	3	A	2	1	trace E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify ru
+16	12.349077	3	A	2	-1	HOLDS
+17	6.191566	2	A	0	1	HOLDS
+17	6.191566	2	A	0	-1	HOLDS
+17	6.191566	2	A	1	1	the slice moved
+17	6.191566	2	A	1	-1	the slice moved
+18	30	4	A	0	1	gate at {"x":31395,"y":10482}
+18	30	4	A	0	-1	gate at {"x":31395,"y":10482}
+18	30	4	C1	0	318	618	gate at {"x":31395,"y":10482}
+18	30	4	C2	0	318	-1	HOLDS
+18	30	4	A	1	1	gate at {"x":-26053,"y":-19623}
+18	30	4	A	1	-1	no lone point that way
+18	30	4	A	2	1	gate at {"x":27168,"y":-16965}
+18	30	4	A	2	-1	gate at {"x":27168,"y":-16965}
+18	30	4	A	3	1	no lone point that way
+18	30	4	A	3	-1	gate at {"x":33312,"y":-4212}
+19	7.691816	2	A	0	1	no lone point that way
+19	7.691816	2	A	0	-1	the slice moved
+19	7.691816	2	A	1	1	no lone point that way
+19	7.691816	2	A	1	-1	the slice moved
+20	6.652732	2	A	0	1	HOLDS
+20	6.652732	2	A	0	-1	HOLDS
+20	6.652732	2	A	1	1	the slice moved
+20	6.652732	2	A	1	-1	gate at {"x":-11546,"y":-10687}
+20	6.652732	2	C1	1	318	618	the slice moved
+20	6.652732	2	C2	1	318	-1	HOLDS
+21	8.437435	2	A	0	1	the slice moved
+21	8.437435	2	A	0	-1	the slice moved
+21	8.437435	2	A	1	1	the slice moved
+21	8.437435	2	A	1	-1	HOLDS
+22	30	4	A	0	1	gate at {"x":5847,"y":31654}
+22	30	4	A	0	-1	no lone point that way
+22	30	4	A	1	1	gate at {"x":6420,"y":-32205}
+22	30	4	A	1	-1	gate at {"x":6420,"y":-32205}
+22	30	4	A	2	1	no lone point that way
+22	30	4	A	2	-1	gate at {"x":23421,"y":22846}
+22	30	4	A	3	1	gate at {"x":15015,"y":30618}
+22	30	4	A	3	-1	gate at {"x":15015,"y":30618}
+23	6.580694	2	A	0	1	no lone point that way
+23	6.580694	2	A	0	-1	the slice moved
+23	6.580694	2	A	1	1	no lone point that way
+23	6.580694	2	A	1	-1	the slice moved
+24	10.89538	3	A	0	1	the slice moved
+24	10.89538	3	A	0	-1	the slice moved
+24	10.89538	3	A	1	1	no lone point that way
+24	10.89538	3	A	1	-1	gate at {"x":11164,"y":14934}
+24	10.89538	3	A	2	1	the slice moved
+24	10.89538	3	A	2	-1	the slice moved
+25	8.72814	2	A	0	1	HOLDS
+25	8.72814	2	A	0	-1	trace E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify ru
+25	8.72814	2	A	1	1	HOLDS
+25	8.72814	2	A	1	-1	gate at {"x":16752,"y":2212}
+26	30	4	A	0	1	gate at {"x":25537,"y":18763}
+26	30	4	A	0	-1	gate at {"x":25537,"y":18763}
+26	30	4	A	1	1	gate at {"x":-27476,"y":-18109}
+26	30	4	A	1	-1	gate at {"x":-27476,"y":-18109}
+26	30	4	A	2	1	gate at {"x":-23586,"y":23818}
+26	30	4	A	2	-1	gate at {"x":-23586,"y":23818}
+26	30	4	A	3	1	gate at {"x":33452,"y":2053}
+26	30	4	A	3	-1	gate at {"x":33423,"y":2055}
+27	6.217368	2	A	0	1	no lone point that way
+27	6.217368	2	A	0	-1	the slice moved
+27	6.217368	2	A	1	1	HOLDS
+27	6.217368	2	A	1	-1	HOLDS
+28	9.965739	2	A	0	1	the slice moved
+28	9.965739	2	A	0	-1	the slice moved
+28	9.965739	2	A	1	1	the slice moved
+28	9.965739	2	A	1	-1	the slice moved
+29	9.296054	2	A	0	1	gate at {"x":-15782,"y":-8705}
+29	9.296054	2	A	0	-1	no lone point that way
+29	9.296054	2	A	1	1	the slice moved
+29	9.296054	2	A	1	-1	gate at {"x":15061,"y":8538}
+29	9.296054	2	C1	1	319	-1	none holds
+29	9.296054	2	C2	1	319	-1	HOLDS
+30	6.921144	2	A	0	1	gate at {"x":-9591,"y":-12287}
+30	6.921144	2	A	0	-1	no lone point that way
+30	6.921144	2	A	1	1	the slice moved
+30	6.921144	2	A	1	-1	gate at {"x":-11485,"y":11294}
+30	6.921144	2	C1	1	318	618	HOLDS
+30	6.921144	2	C2	1	318	-1	HOLDS

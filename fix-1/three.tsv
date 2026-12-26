@@ -1,0 +1,26 @@
+32	11.694932	3	A	0	1	no lone point that way
+32	11.694932	3	A	0	-1	gate at {"x":1522,"y":19406}, bounded by 0: [{"widthM":null,"role":"far"}]
+32	11.694932	3	A	1	1	the slice moved
+32	11.694932	3	A	1	-1	gate at {"x":-3847,"y":-19781}, bounded by 0: [{"widthM":null,"role":"far"}]
+32	11.694932	3	C1	1	318	-1	none holds
+32	11.694932	3	C2	1	318	-1	HOLDS
+32	11.694932	3	A	2	1	HOLDS
+32	11.694932	3	A	2	-1	gate at {"x":-19618,"y":2313}, bounded by 0: [{"widthM":null,"role":"far"}]
+45	13.578377	3	A	0	1	trace E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify ru
+45	13.578377	3	A	0	-1	HOLDS
+45	13.578377	3	A	1	1	the slice moved
+45	13.578377	3	A	1	-1	no lone point that way
+45	13.578377	3	A	2	1	HOLDS
+45	13.578377	3	A	2	-1	HOLDS
+108	12.645338	3	A	0	1	HOLDS
+108	12.645338	3	A	0	-1	HOLDS
+108	12.645338	3	A	1	1	HOLDS
+108	12.645338	3	A	1	-1	HOLDS
+108	12.645338	3	A	2	1	gate at {"x":18818,"y":-8312}, bounded by 0: [{"widthM":null,"role":"far"}]
+108	12.645338	3	A	2	-1	HOLDS
+136	12.279722	3	A	0	1	trace E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify ru
+136	12.279722	3	A	0	-1	HOLDS
+136	12.279722	3	A	1	1	HOLDS
+136	12.279722	3	A	1	-1	gate at {"x":-1196,"y":-20068}, bounded by 0: [{"widthM":null,"role":"far"}]
+136	12.279722	3	A	2	1	HOLDS
+136	12.279722	3	A	2	-1	HOLDS

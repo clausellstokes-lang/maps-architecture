@@ -1,0 +1,338 @@
+{
+ "edits": [
+  {
+   "n": 1,
+   "done": true,
+   "what": "shore: river site 21, deck at 0 | D | Q293 drawn walls (C-0770) and C-0800 (2), the river bounds the town (`piece`) | 641b4f0c009f5ccb -> e5588fcfa7e105da | two walls, the first 18.73 → 8.44 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls and no bounding river give the old digest back"
+  },
+  {
+   "n": 2,
+   "done": true,
+   "what": "shore: river site 21, deck at 200 m | D | Q293 drawn walls (C-0770) and C-0800 (2), the river bounds the town (`piece`) | 371b3d1b5b5a7202 -> 99b38e0303921d1e | two walls, the first 18.73 → 8.44 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls and no bounding river give the old digest back"
+  },
+  {
+   "n": 3,
+   "done": true,
+   "what": "shore: river site 25 | D | Q293 drawn walls (C-0770) and C-0800 (2), the river bounds the town (`piece`) | a6d4d03056e902d5 -> 7005a9494d6e779c | two walls, the first 18.73 → 8.71 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls and no bounding river give the old digest back"
+  },
+  {
+   "n": 4,
+   "done": true,
+   "what": "shore: river site 3 | D | Q293 drawn walls (C-0770) and C-0800 (2), the river bounds the town (`piece`) | a6eb73c62ed0a599 -> 4a1a59dc97cb42cd | two walls, the first 18.73 → 7.42 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls and no bounding river give the old digest back"
+  },
+  {
+   "n": 5,
+   "done": true,
+   "what": "shore: river site 4 | D | Q293 drawn walls (C-0770) and C-0800 (2), the river bounds the town (`piece`) | 5dc5b9edadfae135 -> 2164df52e9e67865 | one wall, the first 18.73 → 29.99 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls and no bounding river give the old digest back"
+  },
+  {
+   "n": 6,
+   "done": true,
+   "what": "shore: small flat frame 1229 | D | Q293 drawn walls (C-0770) | 5a349590a8550041 -> 0468c5ae8c09e852 | one wall, the first 3.73 → 6.01 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls give the old digest back"
+  },
+  {
+   "n": 7,
+   "done": true,
+   "what": "shore: small flat frame 136 | D | Q293 drawn walls (C-0770) | f0f7327047a72a89 -> c8f6343ad2cf9af7 | two walls, the first 3.73 → 2.44 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls give the old digest back"
+  },
+  {
+   "n": 8,
+   "done": true,
+   "what": "shore: small flat frame 1484 | D | Q293 drawn walls (C-0770) | 101c99c36e4dc1ec -> 8b132e6e44b96d53 | two walls, the first 3.73 → 1.24 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls give the old digest back"
+  },
+  {
+   "n": 9,
+   "done": true,
+   "what": "shore: small flat frame 1902 | D | Q293 drawn walls (C-0770) | e981a536badba6d8 -> 0d66b161019cb6fc | two walls, the first 3.73 → 1.41 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls give the old digest back"
+  },
+  {
+   "n": 10,
+   "done": true,
+   "what": "shore: small flat frame 19818 | D | Q293 drawn walls (C-0770) | f2aa4347ddf84dbc -> 6eadbfc4e16074d8 | two walls, the first 3.73 → 1.24 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls give the old digest back"
+  },
+  {
+   "n": 11,
+   "done": true,
+   "what": "shore: small flat frame 2402 | D | Q293 drawn walls (C-0770) | 9be2a93cc15f7f0a -> c1ee75d337891738 | two walls, the first 3.73 → 1.57 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls give the old digest back"
+  },
+  {
+   "n": 12,
+   "done": true,
+   "what": "shore: small flat frame 2466 | D | Q293 drawn walls (C-0770) | 7dc82fe27869d207 -> 79564311cac5f8b6 | one wall, the first 3.73 → 6.01 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls give the old digest back"
+  },
+  {
+   "n": 13,
+   "done": true,
+   "what": "shore: small flat frame 2643 | D | Q293 drawn walls (C-0770) | e3632e56582c3810 -> ded0284b92b07d4b | two walls, the first 3.73 → 1.62 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls give the old digest back"
+  },
+  {
+   "n": 14,
+   "done": true,
+   "what": "shore: small flat frame 3529 | D | Q293 drawn walls (C-0770) | 31a1a4ebde776efd -> 8f784cf9b6ade7c6 | one wall, the first 3.73 → 6.01 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls give the old digest back"
+  },
+  {
+   "n": 15,
+   "done": true,
+   "what": "shore: small flat frame 3716 | D | Q293 drawn walls (C-0770) | e029ace8ee9b5fd7 -> ef34b59882f126d7 | two walls, the first 3.73 → 2.06 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls give the old digest back"
+  },
+  {
+   "n": 16,
+   "done": true,
+   "what": "shore: small flat frame 81 | D | Q293 drawn walls (C-0770) | 60379ac109874ee3 -> f23eee288d3a6ac4 | two walls, the first 3.73 → 2.11 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls give the old digest back"
+  },
+  {
+   "n": 17,
+   "done": true,
+   "what": "shore: small site 1 | D | Q293 drawn walls (C-0770) | b2cd2ddc70d495bc -> 490fd8a8dcbf3d8e | two walls, the first 18.73 → 14.45 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls give the old digest back"
+  },
+  {
+   "n": 18,
+   "done": true,
+   "what": "shore: small site 11 | D | Q293 drawn walls (C-0770) | b631cdad7bd24b9a -> a54ba2be33a05a75 | one wall, the first 18.73 → 29.99 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls give the old digest back"
+  },
+  {
+   "n": 19,
+   "done": true,
+   "what": "shore: small site 13 | D | Q293 drawn walls (C-0770) | a651ffe8689fda76 -> 7a277b005fa570ba | two walls, the first 18.73 → 7.90 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls give the old digest back"
+  },
+  {
+   "n": 20,
+   "done": true,
+   "what": "shore: small site 2 | D | Q293 drawn walls (C-0770) | 78dfdef8920b9122 -> f2470784a7dfed6c | one wall, the first 18.73 → 29.99 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls give the old digest back"
+  },
+  {
+   "n": 21,
+   "done": true,
+   "what": "shore: small site 3 | D | Q293 drawn walls (C-0770) | 97686d730e85bdc0 -> f3f94e3a3b8c0c1c | two walls, the first 18.73 → 7.42 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls give the old digest back"
+  },
+  {
+   "n": 22,
+   "done": true,
+   "what": "shore: small site 7 | D | Q293 drawn walls (C-0770) | 6d6cd00cbdede741 -> 0fb485de2a4feb17 | two walls, the first 18.73 → 7.42 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls give the old digest back"
+  },
+  {
+   "n": 23,
+   "done": true,
+   "what": "shore: the capped site 4 | D | Q293 drawn walls (C-0770) | 0b28ded31dfdef20 -> 800b9395b22dddf7 | one wall, the first 91.04 → 91.04 ha | own seed",
+   "pin_and_mutant": "green; digest, no mutant; the old walls give the old digest back"
+  },
+  {
+   "n": 24,
+   "done": true,
+   "what": "shore: gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there | T and L | Q293 drawn walls (C-0770); C-0800 (2): a pond with no deck is wider than any limit and may bound the town; and C-0650 (2) the course slides the gates | small site 16, gate 0: beside the pond its road leaves the stage by another edge now: gate 0 stands at (195.03, -20.01) for (194.27, 2.78) -> small site 8, gate 0, outwards | seeds 8 (293 looked at in all: on none do such ponds hold at three gates)",
+   "pin_and_mutant": "green; NEAR0: red at shore.test.ts:102, expected 'E_SELF_INTERSECT F-WALL…' to be 'committed'; DIRIN: red at shore.test.ts:149, expected { x: 23023, y: 73 } to deeply equal { x: 23834, y: -110 }; OUT: red at shore.test.ts:101, Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): 23834,-110; HANDED: red at shore.test.ts:106, expected [ { ordinal: +0, …(4) }, …(2) ] to deeply equal [ { ordinal: +0, …(4) }, …(2) ]"
+  },
+  {
+   "n": 25,
+   "done": true,
+   "what": "shore: gate 1, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there | T and L | Q293 drawn walls (C-0770); C-0800 (2): a pond with no deck is wider than any limit and may bound the town; and C-0650 (2) the course slides the gates | small site 16, gate 1: only the committed place differs, (-186.16, 2.54) for (-219.93, 2.93) -> small site 8, gate 1, inwards | seeds 8 (293 looked at in all: on none do such ponds hold at three gates)",
+   "pin_and_mutant": "green; NEAR0: red at shore.test.ts:102, expected 'E_SELF_INTERSECT F-WALL…' to be 'committed'; DIROUT: red at shore.test.ts:149, expected { x: -21904, y: 291 } to deeply equal { x: -21074, y: 244 }; OUT: red at shore.test.ts:101, Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): -21074,244; HANDED: red at shore.test.ts:106, expected [ { ordinal: +0, …(4) }, …(2) ] to deeply equal [ { ordinal: +0, …(4) }, …(2) ]"
+  },
+  {
+   "n": 26,
+   "done": true,
+   "what": "shore: gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there | T and L | Q293 drawn walls (C-0770); C-0800 (2): a pond with no deck is wider than any limit and may bound the town; and C-0650 (2) the course slides the gates | small site 16, gate 1: only the committed place differs, (-186.86, 2.51) for (-217.90, 2.82) -> small site 8, gate 1, outwards | seeds 8 (293 looked at in all: on none do such ponds hold at three gates)",
+   "pin_and_mutant": "green; NEAR0: red at shore.test.ts:102, expected 'E_SELF_INTERSECT F-WALL…' to be 'committed'; DIRIN: red at shore.test.ts:149, expected { x: -20869, y: 233 } to deeply equal { x: -21699, y: 280 }; OUT: red at shore.test.ts:101, Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): -21699,280; HANDED: red at shore.test.ts:106, expected [ { ordinal: +0, …(4) }, …(2) ] to deeply equal [ { ordinal: +0, …(4) }, …(2) ]"
+  },
+  {
+   "n": 27,
+   "done": true,
+   "what": "shore: gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there | T and L | Q293 drawn walls (C-0770); C-0800 (2): a pond with no deck is wider than any limit and may bound the town; and C-0650 (2) the course slides the gates | small site 16, gate 2: the trace without the course touches itself there; with it the gate is committed at (-16.02, 183.67) for (-5.22, 209.29) -> small site 8, gate 0, inwards | seeds 8 (293 looked at in all: on none do such ponds hold at three gates)",
+   "pin_and_mutant": "green; NEAR0: red at shore.test.ts:102, expected 'E_SELF_INTERSECT F-WALL…' to be 'committed'; DIROUT: red at shore.test.ts:149, expected { x: 24034, y: -155 } to deeply equal { x: 23225, y: 27 }; OUT: red at shore.test.ts:101, Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): 23225,27; HANDED: red at shore.test.ts:106, expected [ { ordinal: +0, …(4) }, …(2) ] to deeply equal [ { ordinal: +0, …(4) }, …(2) ]"
+  },
+  {
+   "n": 28,
+   "done": true,
+   "what": "shore: every gate of the site beside a pond of its own: each moves, and the outline holds them all | L | C-0650 (2) the course slides the gates | small site 100, the vertices at the slice's points -> small site 100 still: gate 0 at (-198.40, -65.44) without the course, at (-167.38, -64.56) with it | seeds 1",
+   "pin_and_mutant": "green; NEAR0: red at shore.test.ts:161, expected [ { x: -19524, y: -6506 }, …(2) ] to deeply equal [ { x: -19840, y: -6544 }, …(2) ]; OUT: red at shore.test.ts:162, expected [ { x: -1680, y: -20041 }, …(28) ] to deeply equal [ { x: -1680, y: -20041 }, …(28) ]; HANDED: red at shore.test.ts:106, expected [ { ordinal: +0, …(4) }, …(2) ] to deeply equal [ { ordinal: +0, …(4) }, …(2) ]"
+  },
+  {
+   "n": 29,
+   "done": true,
+   "what": "shore: a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it | T | Q293 drawn walls (C-0770); C-0800 (2): the river bounds the town and the wall stays on its own bank | small site 4, x0 241.32 m, crossing (241.12, 44.45); gate 1 now at (-343.94, -76.41) -> small site 17, x0 39.04 m, crossing (38.84, -153.96), the gate at (38.76, -153.96), 28 cm from the bank | seeds 17 of 75 (banks at 30 to 60 m, decks at 80 to 200 m)",
+   "pin_and_mutant": "green; NEAR0: red at shore.test.ts:199, expected 3884 to be 3876; D25: red at shore.test.ts:199, expected 3878 to be 3876; DIROUT: red at shore.test.ts:196, expected { x: 3533, y: -15678 } to deeply equal { x: 3884, y: -15396 }"
+  },
+  {
+   "n": 30,
+   "done": true,
+   "what": "shore: small site 3, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds | T | Q293 drawn walls (C-0770); C-0800 (2) (on the old walls the pond bounds the town; without either cause the old site holds) | small site 3, gate 1 -> small site 1, gate 2 | seeds 1",
+   "pin_and_mutant": "green; KEEPS: red at shore.test.ts:269, expected [ { x: -17085, y: 16468 } ] to deep equally contain { x: -16432, y: 15798 }; GUARD: red at shore.test.ts:269, expected [ { x: -17085, y: 16468 } ] to deep equally contain { x: -16432, y: 15798 }"
+  },
+  {
+   "n": 31,
+   "done": true,
+   "what": "shore: small site 3, gate 1: with clear points on that side alone, none holds and the route leaves by another edge | T | Q293 drawn walls (C-0770) (on the old walls the old site holds) | small site 3, gate 1 -> small site 1, gate 2 | seeds 1",
+   "pin_and_mutant": "green; KEEPS: red at shore.test.ts:283, expected [ 4266, 4345 ] to not deeply equal [ 4266, 4345 ]; GUARD: red at shore.test.ts:283, expected [ 4266, 4345 ] to not deeply equal [ 4266, 4345 ]; FALL: red at shore.test.ts:283, expected [ 4266, 4345 ] to not deeply equal [ 4266, 4345 ]"
+  },
+  {
+   "n": 32,
+   "done": true,
+   "what": "clear: the bridge × frame family's index 39 (runBase(SMALL_RIVER, 1220771869)): T's selection at t₁ lacks exactly one node near the plaza, the slice's none | T | Q293 drawn walls (C-0770) | 1220771869: first wall 3.75 → 1.57 ha, T's set lacks 1 → 5, contour points in the plaza 0 → 8, outline points 0 → 7 -> small river 312 | seeds 312 of 5 000",
+   "pin_and_mutant": "green; K11: red at clear.test.ts:47, expected 1 to be +0; MK1: red at clear.test.ts:47, expected 1 to be +0"
+  },
+  {
+   "n": 33,
+   "done": true,
+   "what": "clear: the item's small flat frame (30 ha, 6 ha walled), seed 19818: T's selection at t₁ lacks exactly two nodes near the plaza, the slice's none (F2) | T | Q293 drawn walls (C-0770) | 19818: first wall 3.75 → 1.24 ha, T's set lacks 2 → 10, contour points in the plaza 3 → 11, outline points 2 → 4 -> small flat 94 | seeds 94 of 8 000",
+   "pin_and_mutant": "green; K12: red at clear.test.ts:47, expected 1 to be +0; MK1: red at clear.test.ts:47, expected 2 to be +0"
+  },
+  {
+   "n": 34,
+   "done": true,
+   "what": "clear: seed 1484: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear | T | Q293 drawn walls (C-0770) | 1484: first wall 3.75 → 1.23 ha, T's set lacks 1 → 5, contour points in the plaza 1 → 3, outline points 0 → 2 -> small flat 1097 | seeds 1097 of 3 000",
+   "pin_and_mutant": "green; MK1: red at clear.test.ts:47, expected 1 to be +0; CAP1: red at clear.test.ts:482, node 318: expected +0 to be 1"
+  },
+  {
+   "n": 35,
+   "done": true,
+   "what": "clear: seed 1603: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear | T | Q293 drawn walls (C-0770) | 1603: first wall 3.75 → 1.30 ha, T's set lacks 1 → 8, contour points in the plaza 2 → 6, outline points 2 → 5 -> small flat 573 | seeds 573 of 3 000",
+   "pin_and_mutant": "green; MK1: red at clear.test.ts:47, expected 1 to be +0; CAP1: red at clear.test.ts:47, expected 1 to be +0"
+  },
+  {
+   "n": 36,
+   "done": true,
+   "what": "clear: seed 1635: T's own contour and outline meet the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear | T | Q293 drawn walls (C-0770) | 1635: first wall 3.75 → 6.00 ha, T's set lacks 2 → 0, contour points in the plaza 2 → 0, outline points 1 → 0 -> small flat 98 | seeds 98 of 3 000",
+   "pin_and_mutant": "green; MK1: red at clear.test.ts:47, expected 1 to be +0; CAP1: red at clear.test.ts:47, expected 1 to be +0"
+  },
+  {
+   "n": 37,
+   "done": true,
+   "what": "clear: seed 1785: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear | T, the title goes (C-1022) | Q293 drawn walls (C-0770) | 1785: first wall 3.75 → 6.00 ha, T's set lacks 1 → 0, contour points in the plaza 1 → 0, outline points 0 → 0 -> none of its own: its form is small flat 1097's | seeds 1097 of 3 000",
+   "pin_and_mutant": "gone; its form: green; MK1: red at clear.test.ts:47, expected 1 to be +0"
+  },
+  {
+   "n": 38,
+   "done": true,
+   "what": "clear: seed 1902: T's own contour meets the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear | T | Q293 drawn walls (C-0770) | 1902: first wall 3.75 → 1.42 ha, T's set lacks 2 → 6, contour points in the plaza 1 → 1, outline points 0 → 0 -> small flat 66 | seeds 66 of 3 000",
+   "pin_and_mutant": "green; MK1: red at clear.test.ts:47, expected 1 to be +0; CAP1: red at clear.test.ts:47, expected 1 to be +0"
+  },
+  {
+   "n": 39,
+   "done": true,
+   "what": "clear: seed 2126: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear | T, the title goes (C-1022) | Q293 drawn walls (C-0770) | 2126: first wall 3.75 → 6.00 ha, T's set lacks 1 → 0, contour points in the plaza 2 → 0, outline points 2 → 0 -> none of its own: its form is small flat 573's | seeds 573 of 3 000",
+   "pin_and_mutant": "gone; its form: green; MK1: red at clear.test.ts:47, expected 1 to be +0"
+  },
+  {
+   "n": 40,
+   "done": true,
+   "what": "clear: seed 2402: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear | T, the title goes (C-1022) | Q293 drawn walls (C-0770) | 2402: first wall 3.75 → 1.55 ha, T's set lacks 1 → 7, contour points in the plaza 2 → 8, outline points 3 → 9 -> none of its own: its form is small flat 573's | seeds 573 of 3 000",
+   "pin_and_mutant": "gone; its form: green; MK1: red at clear.test.ts:47, expected 1 to be +0"
+  },
+  {
+   "n": 41,
+   "done": true,
+   "what": "clear: seed 2466: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear | T, the title goes (C-1022) | Q293 drawn walls (C-0770) | 2466: first wall 3.75 → 6.00 ha, T's set lacks 1 → 0, contour points in the plaza 1 → 0, outline points 0 → 0 -> none of its own: its form is small flat 1097's | seeds 1097 of 3 000",
+   "pin_and_mutant": "gone; its form: green; MK1: red at clear.test.ts:47, expected 1 to be +0"
+  },
+  {
+   "n": 42,
+   "done": true,
+   "what": "clear: seed 2689: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear | T, the title goes (C-1022) | Q293 drawn walls (C-0770) | 2689: first wall 3.75 → 1.48 ha, T's set lacks 1 → 5, contour points in the plaza 1 → 3, outline points 0 → 0 -> none of its own: its form is small flat 1097's | seeds 1097 of 3 000",
+   "pin_and_mutant": "gone; its form: green; MK1: red at clear.test.ts:47, expected 1 to be +0"
+  },
+  {
+   "n": 43,
+   "done": true,
+   "what": "clear: seed 2931: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear | T, the title goes (C-1022) | Q293 drawn walls (C-0770) | 2931: first wall 3.75 → 6.00 ha, T's set lacks 1 → 0, contour points in the plaza 1 → 0, outline points 0 → 0 -> none of its own: its form is small flat 1097's | seeds 1097 of 3 000",
+   "pin_and_mutant": "gone; its form: green; MK1: red at clear.test.ts:47, expected 1 to be +0"
+  },
+  {
+   "n": 44,
+   "done": true,
+   "what": "clear: seed 324: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear | T, the title goes (C-1022) | Q293 drawn walls (C-0770) | 324: first wall 3.75 → 6.00 ha, T's set lacks 1 → 0, contour points in the plaza 1 → 0, outline points 0 → 0 -> none of its own: its form is small flat 1097's | seeds 1097 of 3 000",
+   "pin_and_mutant": "gone; its form: green; MK1: red at clear.test.ts:47, expected 1 to be +0"
+  },
+  {
+   "n": 45,
+   "done": true,
+   "what": "clear: Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza | T | Q293 drawn walls (C-0770) | 1918289972: first wall 3.75 → 6.00 ha, T's set lacks 1 → 0, contour points in the plaza 2 → 0, outline points 3 → 0 -> two towns: small river 2170 (S3 refused without the clearing; T's set lacks three) and 145 (the river under the plaza; lacks two) | seeds 2170 and 145 of 5 000",
+   "pin_and_mutant": "2170 green; MK1: red at clear.test.ts:59, expected [ { cls: 'E_SELF_INTERSECT', …(3) } ] to deeply equal []; HOLD: red at clear.test.ts:59, expected [ { cls: 'E_SELF_INTERSECT', …(3) } ] to deeply equal [] (S3 refuses E_SELF_INTERSECT); 145 green; MK1: red at clear.test.ts:47, expected 1 to be +0; K13: red at clear.test.ts:47, expected 1 to be +0"
+  },
+  {
+   "n": 46,
+   "done": true,
+   "what": "clear: the item's small flat frame (30 ha, 6 ha walled), seeds 81 and 118: T's own contour cuts a plaza corner; the boundary keeps it clear | T | Q293 drawn walls (C-0770) | 81: first wall 3.75 → 2.11 ha, T's set lacks 1 → 4, contour points in the plaza 1 → 1, outline points 0 → 0; 118: first wall 3.75 → 6.00 ha, T's set lacks 1 → 0, contour points in the plaza 1 → 0, outline points 0 → 0 -> small flat 195 and 1183 | seeds 1 183 of 8 000",
+   "pin_and_mutant": "green; MK1: red at clear.test.ts:47, expected 1 to be +0; K12: red at clear.test.ts:47, expected 1 to be +0"
+  },
+  {
+   "n": 47,
+   "done": true,
+   "what": "clear: NOT ON THE LIST: every slice of the item's small sites keeps its plaza inside and clear, holds the triangles near it and has t₁'s land | L (C-1020) | Q293 drawn walls (C-0770), meeting C-0602 (1): the nodes near the plaza are held, whatever the land | land = t₁'s; red at full strength on the base (counterexample [1992177, 6]: 1.41 ha for 1.19) -> land = the greater of t₁'s and the held nodes' own, to the bit | seeds 12 999",
+   "pin_and_mutant": "green; MK1: red at clear.test.ts:101, Error: Property failed after 3 tests; HOLD: red at clear.test.ts:101, Error: Property failed after 3 tests"
+  },
+  {
+   "n": 48,
+   "done": true,
+   "what": "shore: NOT ON THE LIST (green on the base): the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge | T | Q293 drawn walls (C-0770); C-0800 (2) | small site 4, whose gate 1 no longer stood on a deck edge -> small site 17, the same gate as the title before it | seeds 17 of 75",
+   "pin_and_mutant": "green; WET: red at shore.test.ts:209, expected [ 3152, 3153 ] to not deeply equal [ 3152, 3153 ]; FALL: red at shore.test.ts:209, expected [ 3152, 3153 ] to not deeply equal [ 3152, 3153 ]"
+  },
+  {
+   "n": 49,
+   "done": true,
+   "what": "shore: NOT ON THE LIST (green on the base): small site 16, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it | no change of town | C-0650 (4): the course touches itself there and is not taken | the commit -> the commit, asked for twice; the report's reason is held | seeds 1",
+   "pin_and_mutant": "green; NEAR0: red at shore.test.ts:305, expected [ 3729, 3730 ] to not deeply equal [ 3729, 3730 ]; FALL: red at shore.test.ts:305, expected [ 3729, 3730 ] to not deeply equal [ 3729, 3730 ]; HANDED: red at shore.test.ts:106, expected [ { ordinal: +0, …(4) }, …(2) ] to deeply equal [ { ordinal: +0, …(4) }, …(2) ]"
+  },
+  {
+   "n": 50,
+   "done": true,
+   "what": "clear: NOT ON THE LIST (green on the base): the bridge × frame family's index 72 (runBase(SMALL_RIVER, 2973157694)): T's selection at t₁ lacks exactly one node near the plaza, the slice's none | premise added | none | 2973157694 -> 2973157694 | seeds 1",
+   "pin_and_mutant": "green"
+  }
+ ],
+ "tests": [
+  {
+   "command": "vitest run shore.test.ts clear.test.ts (full strength, 3 runs; and PLAT_FUZZ_RUNS=10 PLAT_FUZZ_SEED=779804154)",
+   "result": "57 of 57 green each time; about 20 s together (base: 47 red)"
+  },
+  {
+   "command": "corepack pnpm lint",
+   "result": "exit 0"
+  },
+  {
+   "command": "corepack pnpm build",
+   "result": "exit 0"
+  },
+  {
+   "command": "corepack pnpm scan",
+   "result": "exit 0; 121 hits, 121 allowed, 0 unreviewed"
+  },
+  {
+   "command": "near.sh plat near-build-1 3 test/siting test/enceinte (full strength, seed 952043932)",
+   "result": "exit 1 on known reds: 56 of 56 files, 761 passed, 57 failed, none in the two files. 54 stand on reds-j3d.txt; three do not (siting/bank.test.ts \"flat CITY 1, 3, 7 and river CITY 1 to 5 and 8 ...\", siting/selection.test.ts \"no write to a field's T ...\" and \"it finds each planted write ...\"): red on a copy of the base with the same words"
+  },
+  {
+   "command": "mutants.py in two mirrors: 11 faults on shore, 6 on clear",
+   "result": "17 of 17 red; mutants-shore.tsv, mutants-clear.tsv"
+  }
+ ],
+ "files_changed": [
+  "/home/user/maps-architecture/plat/packages/layout/test/siting/shore.test.ts",
+  "/home/user/maps-architecture/plat/packages/layout/test/siting/clear.test.ts",
+  "/home/user/maps-architecture/plat/docs/build/checks/M0-c-01-notes.md",
+  "/home/user/maps-architecture/plat/docs/build/choices.md",
+  "/home/user/maps-architecture/plat/CLEAN-ROOM.md"
+ ],
+ "deviations": "(1) A 47th title, not on the list, was red on the base at full strength (the property 'every slice of the item's small sites ... has t1's land', random seeds): on about 5 in 100 small-frame towns the nodes held near the plaza are more than t1's land, and the land is theirs (C-0602 (1), rounded.ts). Put right as kind L, exact: the greater of the two; C-1020. Entry 47. (2) No title is of kind F, but the seed search met a lawful town that S3 refuses: small river 4008 of seeds 1 to 5000, E_SELF_INTERSECT 'the trace crosses the core', first wall 1.26 ha. Written at once as /home/user/maps-scratch/batch/finding-F-1.md, marked as behind no title. (3) The first towns that had the old numbers (T lacks one or two nodes) stayed green with no ring kept clear at all, because the rounding holds most plaza nodes itself. So each town was taken as the first on which the rounding alone would leave a node out; the test asks for that first. (4) Cell 1918289972 became two titles (small river 2170 and 145): no town of 5000 shows both the S3 refusal and the river under the plaza. (5) Of the 11 fixed flat seeds 4 stay, 7 titles go (C-1022), as the brief asks. (6) The gate-2 pond title is now gate 0 inwards on small site 8: on none of 293 seeds do such ponds hold at three gates. (7) 'Committed there' is asked of both forms of the wall; shore.test.ts switches the course off by a module mock, as laid.test.ts does (C-1021). (8) Three titles green on the base were touched too (entries 48 to 50): the second deck-edge case spoke of 'the same gate', which no longer stood on a deck edge. (9) The brief names C-0601 to C-0604, C-0650, C-0800, C-0880 as the rounds; the main cause is the switch of the rings, Q293, whose switch has no choices row of its own that I found (nearest: C-0770 and ledger L-0994). Proved by giving the old walls by hand: the 18 dry digests come back, all 23 where also no river bounds the town. (10) reds-j3e.txt was not there at any look; the list held against is reds-j3d.txt. enceinte/bend.test.ts has another figure than on it (h 2598 for 2990), on the base too. (11) Index 72 (2973157694, green) is not red with the side gap at 0: the rounding holds its node; small flat 94 and two interface pins hold that rule. (12) The item's landed records were not touched; if they carry hashes of the two test files or the notes, they need the session's hand."
+}

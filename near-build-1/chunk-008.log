@@ -1,0 +1,334 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/siting/wide.test.ts (12 tests | 2 failed) 170568ms
+   ✓ the long steps of a lattice (C-0604) (3)
+     ✓ one between every two neighbouring directions whose four short edges are open and take no deck, at the cost of its own straight segment 743ms
+     ✓ of two middle nodes as cheap the one in the lower of its three upward directions is taken, both ways 16ms
+     ✓ a factor on the short steps holds for a long one: the mean of the two it is written as, closed when a node beside it is 79ms
+   ❯ a course at 30 degrees to an axis is straight (C-0604) (3)
+     ✓ without jitter: within 1 m of its line over 1 km, by the least-cost search and by the one with a price on its turns 95ms
+     ✓ on the fixture's lattice, whose nodes are moved by up to 5 m: within 10 m of its line over 1 km, by the least-cost search and by the one with a price on its turns 62ms
+     × the deck rule's re-solve keeps the six directions: no middle node in its course 262ms
+   ❯ the lattice the roads lie on (C-0604) (6)
+     × a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small 1610ms
+     ✓ a triangle that would fold or fall under 50 square metres keeps the node, one that would not lets it move 20ms
+     ✓ a middle node stays where an open edge would then meet water off a deck, or a reservation (Q349); a closed one does not hold it, nor a deck's own 18ms
+     ✓ no open edge of a slice's lattice meets water off a deck, or the plaza: river CITY 11, 18, 25 and 59, relief-60 CITY 9, 11, 15, 34, 64 and 88, small river towns 64351ms
+     ✓ flat CITY 1 to 20: the slice's lattice sound, no two roads across one another but at a node, the axes no longer seen 28423ms
+     ✓ river CITY 1 to 20: the same lattice and no road across another 74883ms
+ ✓ |layout| test/siting/shore.test.ts (38 tests) 16386ms
+   ✓ a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) (8)
+     ✓ gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1653ms
+     ✓ gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there 1302ms
+     ✓ gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1271ms
+     ✓ gate 1, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there 1254ms
+     ✓ every gate of the site beside a pond of its own: each moves, and the outline holds them all 1103ms
+   ✓ the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0601) (2)
+     ✓ small site 1, gate 2: the nearest clear point would carry a node across the outline, so the gate takes the next that holds 1192ms
+   ✓ an edge that hugs the shore from end to end is shut and the route solved again (C-0601) (2)
+     ✓ small site 16, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it 1222ms
+     ✓ every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved 417ms
+   ✓ every gate of a small site with a random pond beside a gate (C-0601) (1)
+     ✓ stands clear of the shore, strictly between the nodes of its own edge, at one point in every record 5075ms
+ ❯ |layout| test/siting/selection.test.ts (13 tests | 4 failed) 16160ms
+   ❯ levelSet answers as on a fresh field, whatever it was asked before (11)
+     ✓ with pins A, then B, then A 73ms
+     ✓ with another threshold between 61ms
+     ✓ with other rings kept clear between: none, one on the edge of the selection, another there, both; and a ring added to the list handed in 141ms
+     ✓ with a second field between, on the same lattice object, at the same threshold, with other costs 56ms
+     ✓ with a rounding at the same threshold between, and none between two roundings: neither hands out the other 207ms
+     ✓ with another reach, other nodes held (by the array handed in) and a later stage between 476ms
+     × with an unwalled stage's reach over water between, on a town with a river 402ms
+     × beside the rounding the reach over water changes nothing, on a town where the two rules differ 474ms
+     ✓ an empty selection, asked twice 37ms
+     ✓ two calls that differ in pins alone take the selection once 4ms
+     ✓ after S3 to S5 of the small fixture every stage holds the level set a fresh field gives 3874ms
+   ❯ no source of the package writes what a kept selection stands on (2)
+     × no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 5324ms
+     × it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value 4831ms
+ ❯ |layout| test/siting/span-water.test.ts (9 tests | 1 failed) 2789ms
+   ❯ an unwalled stage takes the water between its own banks and no other (C-0602) (9)
+     ✓ a river 60 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 454ms
+     ✓ a river 100 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 355ms
+     × a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 238ms
+     ✓ a town on one bank takes none of the river, however near its share comes to one 161ms
+     ✓ a lake 200 m wide inside the town leaves one ring, whether the reach spans it or not 222ms
+     ✓ a lake whose middle the town had not reached counts each filled node once, not a pocket of both fills 182ms
+     ✓ water at T = 0, the enclosure's, stays: a stage held on one bank keeps the water it held 165ms
+     ✓ the triangles near a ring kept clear stay, over water too 176ms
+     ✓ a dry field is the same, byte for byte, with the reach given 834ms
+ ❯ |layout| test/siting/stage-edge.test.ts (13 tests | 7 failed) 36422ms
+   ❯ a walled stage 1 stands on its rounded edge (C-0602) (13)
+     ✓ flat, seed 1: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 751ms
+     ✓ flat, seed 7: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 547ms
+     ✓ flat, seed 20251005: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 539ms
+     × a river, seed 1 at CITY: the same 3804ms
+     × a river, seed 9 at CITY: the same 4172ms
+     × a river, seed 23 at CITY: the same 4129ms
+     × rolling ground with a river, seed 1 at CITY: the same 12303ms
+     × rolling ground with a river, seed 2 at CITY: the same 2805ms
+     × rolling ground with a river, seed 12 at CITY: the same 6625ms
+     ✓ the reach is the table's: 150 m as shipped, and another where a view gives another 326ms
+     × the pockets it counts are the rounding's own, on a town where the set before it has another number of them 157ms
+     ✓ an unwalled stage 1 is not rounded: its edge is T's own, the crossings the edges' midpoints 89ms
+     ✓ the pick contour is not rounded: it is the terrain's own, with no road in it 172ms
+ ✓ |layout| test/siting/threshold.test.ts (5 tests) 1000ms
+   ✓ stageThreshold equals the reading by node numbers (5)
+     ✓ the flat fixture's own field, at its stages' lands and beyond them 793ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > with an unwalled stage's reach over water between, on a town with a river
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ test/siting/selection.test.ts:149:76
+    147|     const want = asked.map((o) => fresh(field, threshold.t, o));
+    148|     expect(asked.map((o) => record(levelSet(f, threshold.t, o)))).toEq…
+    149|     expect(new Set(want.slice(0, 3).map((w) => w.selected.join(''))).s…
+       |                                                                            ^
+    150|     // A rounded stage has its own rule for water: the reach is not re…
+    151|     expect(want[4]).toEqual(want[5]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > beside the rounding the reach over water changes nothing, on a town where the two rules differ
+AssertionError: expected 1 to be greater than 5
+ ❯ test/siting/selection.test.ts:165:24
+    163|     const [spanned, share] = [spannedWater(field, plain.selected, 15_0…
+    164|     const out = [...plain.selected.keys()].filter((i) => plain.selecte…
+    165|     expect(out.length).toBeGreaterThan(5);
+       |                        ^
+    166|   });
+    167|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "growth/mainRoads.ts: source.T[u] = 0",
++ ]
+
+ ❯ test/siting/selection.test.ts:218:22
+    216|   it('no write to a field\'s T, a lattice\'s points, adjacency, water …
+    217|     const r = readKeptArrays();
+    218|     expect(r.writes).toEqual([]);
+       |                      ^
+    219|     expect(r.moved).toEqual([]);
+    220|     // The reading reached the arrays under their other names too.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value
+AssertionError: expected [ …(13) ] to deeply equal [ …(12) ]
+
+- Expected
++ Received
+
+@@ -9,6 +9,7 @@
+    "siting/levelset.ts: f.T = new Float64Array(0)",
+    "siting/levelset.ts: f.lattice.adjacency.set([1], 0)",
+    "siting/levelset.ts: z8(s).reverse()",
+    "siting/levelset.ts: s.contour.length = 0",
+    "siting/levelset.ts: f.lattice.costs.reservations[0].ring.push(f.lattice.points[0])",
++   "growth/mainRoads.ts: source.T[u] = 0",
+  ]
+
+ ❯ test/siting/selection.test.ts:243:22
+    241|     const r = readKeptArrays({ 'siting/levelset.ts': plants.join('\n')…
+    242|     const at = (texts: string[]): string[] => texts.map((x) => `siting…
+    243|     expect(r.writes).toEqual(at([
+       |                      ^
+    244|       's.selected[0] = 1', 'sel[1] = 1', 'a[2] ^= 1', 'points.pop()', …
+    245|       'z8(s).reverse()', 's.contour.length = 0', 'f.lattice.costs.rese…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  |layout| test/siting/span-water.test.ts > an unwalled stage takes the water between its own banks and no other (C-0602) > a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside
+AssertionError: expected 230 to be greater than 230
+ ❯ test/siting/span-water.test.ts:74:49
+     72|       expect(wetNodes(L, set.selected)).toEqual(want);
+     73|       expect(wet.length).toBeGreaterThan(spanned.length);
+     74|       if (width > 6_000) expect(spanned.length).toBeGreaterThan(want.l…
+       |                                                 ^
+     75|       expect(wetIn(L, set.selected)).toBeGreaterThan(20);
+     76|       expect(wetIn(L, set.selected)).toBeLessThan(wetIn(L, plain.selec…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > a river, seed 1 at CITY: the same
+AssertionError: expected 27 to be 26 // Object.is equality
+
+- Expected
++ Received
+
+- 26
++ 27
+
+ ❯ expectLandAndGates test/siting/stage-edge.test.ts:30:62
+     28|   for (const g of s.gates) {
+     29|     const r = s.routes.find((q) => q.ordinal === g.ordinal);
+     30|     expect(r?.nodes.findIndex((v) => set.selected[v] === 0)).toBe(g.ro…
+       |                                                              ^
+     31|     expect(r?.nodes.slice(g.routeIndex, g.routeIndex + 2)).toEqual(g.e…
+     32|     expect(g.at).toEqual(crossingPoint(lattice.points, g.edge[0], g.ed…
+ ❯ test/siting/stage-edge.test.ts:61:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > a river, seed 9 at CITY: the same
+AssertionError: expected { x: 4886, y: -43271 } to deeply equal { x: 6065, y: -45284 }
+
+- Expected
++ Received
+
+  {
+-   "x": 6065,
+-   "y": -45284,
++   "x": 4886,
++   "y": -43271,
+  }
+
+ ❯ expectLandAndGates test/siting/stage-edge.test.ts:32:18
+     30|     expect(r?.nodes.findIndex((v) => set.selected[v] === 0)).toBe(g.ro…
+     31|     expect(r?.nodes.slice(g.routeIndex, g.routeIndex + 2)).toEqual(g.e…
+     32|     expect(g.at).toEqual(crossingPoint(lattice.points, g.edge[0], g.ed…
+       |                  ^
+     33|     expect(set.contourEdges[vertexIndex(set.contour, g.at)]).toEqual(g…
+     34|     expect(vertexIndex(set.outline, g.at)).toBeGreaterThanOrEqual(0);
+ ❯ test/siting/stage-edge.test.ts:61:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > a river, seed 23 at CITY: the same
+AssertionError: expected 71.25692413205297 to be less than or equal to 60
+ ❯ expectRound test/siting/stage-edge.test.ts:16:33
+     14|   expect(set.rings).toBe(1);
+     15|   expect(ringIsSimple(set.outline)).toBe(true);
+     16|   expect(sharpest(set.outline)).toBeLessThanOrEqual(60);
+       |                                 ^
+     17|   expect(keepsClear(set.outline, [s.plaza.ring])).toBe(true);
+     18|   for (const q of s.plaza.ring) expect(insideRing(set.outline, q)).toB…
+ ❯ test/siting/stage-edge.test.ts:60:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > rolling ground with a river, seed 1 at CITY: the same
+AssertionError: expected { x: 13405, y: -32855 } to deeply equal { x: 13931, y: -33633 }
+
+- Expected
++ Received
+
+  {
+-   "x": 13931,
+-   "y": -33633,
++   "x": 13405,
++   "y": -32855,
+  }
+
+ ❯ expectLandAndGates test/siting/stage-edge.test.ts:32:18
+     30|     expect(r?.nodes.findIndex((v) => set.selected[v] === 0)).toBe(g.ro…
+     31|     expect(r?.nodes.slice(g.routeIndex, g.routeIndex + 2)).toEqual(g.e…
+     32|     expect(g.at).toEqual(crossingPoint(lattice.points, g.edge[0], g.ed…
+       |                  ^
+     33|     expect(set.contourEdges[vertexIndex(set.contour, g.at)]).toEqual(g…
+     34|     expect(vertexIndex(set.outline, g.at)).toBeGreaterThanOrEqual(0);
+ ❯ test/siting/stage-edge.test.ts:61:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > rolling ground with a river, seed 2 at CITY: the same
+AssertionError: expected 38 to be 37 // Object.is equality
+
+- Expected
++ Received
+
+- 37
++ 38
+
+ ❯ expectLandAndGates test/siting/stage-edge.test.ts:30:62
+     28|   for (const g of s.gates) {
+     29|     const r = s.routes.find((q) => q.ordinal === g.ordinal);
+     30|     expect(r?.nodes.findIndex((v) => set.selected[v] === 0)).toBe(g.ro…
+       |                                                              ^
+     31|     expect(r?.nodes.slice(g.routeIndex, g.routeIndex + 2)).toEqual(g.e…
+     32|     expect(g.at).toEqual(crossingPoint(lattice.points, g.edge[0], g.ed…
+ ❯ test/siting/stage-edge.test.ts:61:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > rolling ground with a river, seed 12 at CITY: the same
+AssertionError: expected 93.88647249376254 to be less than or equal to 60
+ ❯ expectRound test/siting/stage-edge.test.ts:16:33
+     14|   expect(set.rings).toBe(1);
+     15|   expect(ringIsSimple(set.outline)).toBe(true);
+     16|   expect(sharpest(set.outline)).toBeLessThanOrEqual(60);
+       |                                 ^
+     17|   expect(keepsClear(set.outline, [s.plaza.ring])).toBe(true);
+     18|   for (const q of s.plaza.ring) expect(insideRing(set.outline, q)).toB…
+ ❯ test/siting/stage-edge.test.ts:60:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > the pockets it counts are the rounding's own, on a town where the set before it has another number of them
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/siting/stage-edge.test.ts:87:31
+     85|     const lake = [P(15_000, -10_000), P(35_000, -10_000), P(35_000, 10…
+     86|     const s = s3Slice(smallSite(5, { frameAreaHa: 900, walledHa: 100, …
+     87|     expect(s.levelSet.filled).toBe(1);
+       |                               ^
+     88|     expect(selectNodes(solvedField(s), s.threshold.t, [s.plaza.ring]).…
+     89|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > a course at 30 degrees to an axis is straight (C-0604) > the deck rule's re-solve keeps the six directions: no middle node in its course
+AssertionError: expected 5 to be greater than 5
+ ❯ test/siting/wide.test.ts:151:46
+    149|     const off = resolveOffDecks(L, pick, new Uint8Array(L.points.lengt…
+    150|     expect(off.routes[0].middles).toEqual([]);
+    151|     expect(s.solvedRoutes[0].middles.length).toBeGreaterThan(5);
+       |                                              ^
+    152|   });
+    153| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > the lattice the roads lie on (C-0604) > a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small
+AssertionError: expected 1 to be less than or equal to 0.69
+ ❯ test/siting/wide.test.ts:265:20
+    263|       });
+    264|       // Only a triangle keeps one that may move: a few in a hundred a…
+    265|       expect(stay).toBeLessThanOrEqual(0.03 * may.size);
+       |                    ^
+    266|       // The line was read before: the slice's own is the level set of…
+    267|       const set = levelSet(solvedField(s), s.threshold.t, { keepClear:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+
+ Test Files  4 failed | 2 passed (6)
+      Tests  14 failed | 76 passed (90)
+   Start at  04:01:34
+   Duration  250.57s (tests 97%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/batch/near-build-1/chunk-008.json

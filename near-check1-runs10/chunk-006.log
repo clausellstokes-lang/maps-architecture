@@ -1,0 +1,147 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/join.test.ts (17 tests) 30212ms
+   ✓ in the land: two roads that come together are one from there to the frame (5)
+     ✓ a pair with water between the two is not joined, a deck over it or not 530ms
+   ✓ the courses of whole towns (C-0604) (4)
+     ✓ flat CITY 1 to 10 and small sites: no two streets meet, part and meet again, inside or outside; the middle nodes go with the joined way 11143ms
+     ✓ relief-3000 at CITY, seed 1: no such pair inside 5594ms
+     ✓ relief-3000 at CITY, seed 2: no such pair inside 8050ms
+     ✓ relief-3000 at CITY, seed 3: no such pair inside 4755ms
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 31129ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 1123ms
+   ✓ the lattice's edges by rows equal the reading of every side: hand-laid shores (7)
+     ✓ a reservation inside the frame beside water, its attach nodes with it 852ms
+     ✓ rings drawn through nodes, edge midpoints and free points, crossing themselves or not 368ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: under a tenth of the vertex reads that every side takes 28533ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 5131ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ takes the lattice table's spacing (25 m) and jitter (5 m), and its draws from the route stream 323ms
+     ✓ covers the frame: every node inside it, about one per s² · √3 ÷ 2 of its area; the rim on its edge 338ms
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 1967ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 1151ms
+   ✓ the segment distance (geom.ts distToSegment, distToSegment2) (2)
+     ✓ equals √ of the squared form bit for bit on the folder's fixtures: every lattice point against the deck and the plaza's sides 796ms
+ ❯ |layout| test/siting/land.test.ts (12 tests | 1 failed) 22039ms
+   ✓ the land's factor (C-0604) (3)
+     ✓ every edge of the lattice costs `edgeCost` times it, and so does every long step, by a second reading of the rule 839ms
+     ✓ an edge along its furlong's direction costs its length times the ground, one across it twice that, one at 45 degrees half as much again 3ms
+     ✓ T, the pick contour and the threshold read the same weights as the routes 770ms
+   ❯ what the draw hangs on (C-0604) (5)
+     ✓ one stream, 'site.land', opened once: three uniforms a furlong, then one a corner of each noise, by the frame alone 808ms
+     ✓ one more town stage, one more pick or another walled area leaves the land as it is 424ms
+     ✓ the draw is the frame's: the same seed on a frame twice as wide is another land 7ms
+     ✓ one strength at 0 leaves the other's numbers as they are 2ms
+     × both strengths 0: no stream is opened, every edge costs `edgeCost` alone, and the slice is that of the sources without the land 264ms
+   ✓ the grain is no stronger than 1 (C-0604) (1)
+     ✓ on ground of one furlong direction a course straight across the grain stays straight, within 1 m over 1 km; at 1.5 it is a zigzag 106ms
+   ✓ what the land does to a town (C-0604) (3)
+     ✓ flat CITY 1 to 30, the rings drawn: at most 6 of the 170 outer roads end more than 20 degrees off their gate, no side of a first wall stands bare 17548ms
+     ✓ flat CITY 1 to 20: the median length over width of the edge of all the walled land is at least 1.2 927ms
+     ✓ the picks keep their own stream: their draws are those of a town without the land 337ms
+ ❯ |layout| test/siting/levelset.test.ts (36 tests | 1 failed) 3908ms
+   ❯ the level set (C-0017) (36)
+     ✓ seed 1, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 1022ms
+     ✓ seed 1, T's own set: its land equals stage 1's share within one cell, and the threshold's land exactly 13ms
+     ✓ seed 1, T's own set: every crossed lattice edge of the selection is on the contour exactly once, its inside node selected, its outside not 27ms
+     ✓ seed 1, T's own set: the outline is simplified and smoothed, simple, keeps every node on its side and pins the gates 72ms
+     ✓ seed 1, the slice's rounded set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 54ms
+     ✓ seed 1, the slice's rounded set: its land equals stage 1's share within one cell, and the threshold's land exactly 1ms
+     ✓ seed 1, the slice's rounded set: every crossed lattice edge of the selection is on the contour exactly once, its inside node selected, its outside not 5ms
+     ✓ seed 1, the slice's rounded set: the outline is simplified and smoothed, simple, keeps every node on its side and pins the gates 19ms
+     ✓ seed 1: T's own set is the interior nodes with T ≤ t₁, its crossings edge midpoints, its outline smoothed twice 192ms
+     ✓ seed 1: the slice's set holds other nodes than T's, and crosses each edge where the share passes the level 18ms
+     ✓ seed 7, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 682ms
+     ✓ seed 7, T's own set: its land equals stage 1's share within one cell, and the threshold's land exactly 5ms
+     ✓ seed 7, T's own set: every crossed lattice edge of the selection is on the contour exactly once, its inside node selected, its outside not 7ms
+     ✓ seed 7, T's own set: the outline is simplified and smoothed, simple, keeps every node on its side and pins the gates 52ms
+     ✓ seed 7, the slice's rounded set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 39ms
+     ✓ seed 7, the slice's rounded set: its land equals stage 1's share within one cell, and the threshold's land exactly 0ms
+     ✓ seed 7, the slice's rounded set: every crossed lattice edge of the selection is on the contour exactly once, its inside node selected, its outside not 2ms
+     ✓ seed 7, the slice's rounded set: the outline is simplified and smoothed, simple, keeps every node on its side and pins the gates 10ms
+     ✓ seed 7: T's own set is the interior nodes with T ≤ t₁, its crossings edge midpoints, its outline smoothed twice 194ms
+     ✓ seed 7: the slice's set holds other nodes than T's, and crosses each edge where the share passes the level 9ms
+     ✓ seed 20251005, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 643ms
+     ✓ seed 20251005, T's own set: its land equals stage 1's share within one cell, and the threshold's land exactly 5ms
+     ✓ seed 20251005, T's own set: every crossed lattice edge of the selection is on the contour exactly once, its inside node selected, its outside not 6ms
+     ✓ seed 20251005, T's own set: the outline is simplified and smoothed, simple, keeps every node on its side and pins the gates 55ms
+     ✓ seed 20251005, the slice's rounded set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 37ms
+     ✓ seed 20251005, the slice's rounded set: its land equals stage 1's share within one cell, and the threshold's land exactly 1ms
+     ✓ seed 20251005, the slice's rounded set: every crossed lattice edge of the selection is on the contour exactly once, its inside node selected, its outside not 1ms
+     ✓ seed 20251005, the slice's rounded set: the outline is simplified and smoothed, simple, keeps every node on its side and pins the gates 38ms
+     ✓ seed 20251005: T's own set is the interior nodes with T ≤ t₁, its crossings edge midpoints, its outline smoothed twice 178ms
+     ✓ seed 20251005: the slice's set holds other nodes than T's, and crosses each edge where the share passes the level 9ms
+     ✓ fills a pocket the selection encloses, so the boundary is one ring (C-0201 (5)) 19ms
+     ✓ caps t₁ at the reachable land and still closes inside the frame (§4.2 S3 (6) capped; EP-20) 89ms
+     × spans a river: the water the selection reaches from its banks is selected, never counted as land, and the boundary crosses the river (C-0201 (8)) 325ms
+     ✓ a larger t takes a superset of nodes (the stages nest) 50ms
+     ✓ the outline keeps every node on its side: a Chaikin pass that would cut a node off is not applied (C-0201 (5)) 1ms
+     ✓ an empty selection gives no contour 21ms
+ ❯ |layout| test/siting/moved-gates.test.ts (7 tests | 1 failed) 4717ms
+   ❯ withGatesAt: a slice takes its gates' new places (C-0602) (7)
+     ✓ each gate slid along its route: one point in the gate, the site and the destination, the edge it stands on, all else as it was 1020ms
+     ✓ the gates' own points give a slice equal to the one given 1249ms
+     ✓ gates that moved off a shore too: their own points give the same slice 300ms
+     ✓ on a node of the route the point stands on two edges: the lower index is taken 3ms
+     ✓ beside the route the nearest edge is taken within 60 cm; farther off it refuses, by type and with no throw 1ms
+     × a list of another length than the gates is refused 6ms
+     ✓ small sites, each gate slid by up to 40 m either way: as many gates, each on its route at the point given 2135ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/land.test.ts > what the draw hangs on (C-0604) > both strengths 0: no stream is opened, every edge costs `edgeCost` alone, and the slice is that of the sources without the land
+AssertionError: expected '8bb502c8035f66f6' to be '9e8233640c542191' // Object.is equality
+
+Expected: "9e8233640c542191"
+Received: "8bb502c8035f66f6"
+
+ ❯ test/siting/land.test.ts:191:25
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/siting/levelset.test.ts > the level set (C-0017) > spans a river: the water the selection reaches from its banks is selected, never counted as land, and the boundary crosses the river (C-0201 (8))
+AssertionError: expected 0 to be greater than 5
+ ❯ test/siting/levelset.test.ts:178:25
+    176|     }
+    177|     expect(wet).toBeGreaterThan(100);
+    178|     expect(wetSelected).toBeGreaterThan(5);
+       |                         ^
+    179|     expect(wetSelected).toBeLessThan(wet);
+    180|     // Land excludes the water: within one cell of stage 1's share.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/siting/moved-gates.test.ts > withGatesAt: a slice takes its gates' new places (C-0602) > a list of another length than the gates is refused
+AssertionError: expected { Object (ok, code, ...) } to deeply equal { Object (ok, code, ...) }
+
+- Expected
++ Received
+
+  {
+    "code": "E_INVARIANT",
+-   "detail": "withGatesAt: 5 points for 7 gates",
++   "detail": "withGatesAt: 5 points for 6 gates",
+    "ok": false,
+  }
+
+ ❯ test/siting/moved-gates.test.ts:111:36
+    109|     const points = s.gates.map((g) => g.at);
+    110|     for (const list of [points.slice(1), [...points, points[0]], []]) {
+    111|       expect(withGatesAt(s, list)).toEqual({ ok: false, code: 'E_INVAR…
+       |                                    ^
+    112|     }
+    113|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  3 failed | 97 passed (100)
+   Start at  04:16:39
+   Duration  105.06s (tests 93%, import 3%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/batch/near-check1-runs10/chunk-006.json

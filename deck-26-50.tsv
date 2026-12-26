@@ -1,0 +1,168 @@
+27	8000	5400	1	{"x":9427,"y":8974}	{"x":9428,"y":8974}	dry	free	[{"widthM":40,"role":"crossed"}]	6.217368	to 5407	wd
+27	14000	5400	1	{"x":4650,"y":14848}	{"x":4650,"y":14848}	dry	free	[{"widthM":40,"role":"crossed"}]	6.217368	to 4670	dw
+27	14000	4670	lost	free
+27	14000	6000	1	{"x":4863,"y":14886}	{"x":4863,"y":14886}	dry	free	[{"widthM":40,"role":"crossed"}]	6.217368	to 4883	dw
+27	14000	4883	lost	free
+27	17000	3600	1	{"x":2346,"y":17084}	{"x":2346,"y":17084}	dry	free	[{"widthM":40,"role":"crossed"}]	6.217368	to 2366	dw
+27	17000	2366	lost	free
+27	17000	4200	1	{"x":3016,"y":17113}	{"x":3016,"y":17113}	dry	free	[{"widthM":40,"role":"crossed"}]	6.217368	to 3036	dw
+27	17000	3036	lost	free
+27	-8000	3000	1	{"x":7113,"y":-8558}	{"x":7113,"y":-8558}	dry	free	[{"widthM":40,"role":"crossed"}]	6.217368	to 3093	wd
+27	-8000	5400	1	{"x":9976,"y":-6513}	{"x":9976,"y":-6513}	dry	free	[{"widthM":40,"role":"crossed"}]	6.217368	to 5956	wd
+28	11000	5400	1	{"x":10256,"y":10577}	{"x":10256,"y":10577}	dry	free	[{"widthM":40,"role":"crossed"}]	9.965739	to 6236	wd
+28	14000	4200	1	{"x":8886,"y":12941}	{"x":8886,"y":12941}	dry	free	[{"widthM":40,"role":"crossed"}]	9.965739	to 4866	wd
+28	14000	4800	1	{"x":8937,"y":12941}	{"x":8937,"y":12941}	dry	free	[{"widthM":40,"role":"crossed"}]	9.965739	to 4917	wd
+28	20000	3600	1	{"x":2780,"y":21561}	{"x":2780,"y":21561}	dry	free	[{"widthM":40,"role":"crossed"}]	9.965739	to 2800	dw
+28	20000	2800	lost	free
+28	-8000	6000	1	{"x":11022,"y":-6961}	{"x":11022,"y":-6961}	dry	free	[{"widthM":40,"role":"crossed"}]	9.965739	to 7002	wd
+28	-11000	5400	1	{"x":9818,"y":-11094}	{"x":9818,"y":-11094}	dry	free	[{"widthM":40,"role":"crossed"}]	9.965739	to 5798	wd
+28	-11000	6000	1	{"x":10372,"y":-11020}	{"x":10372,"y":-11020}	dry	free	[{"widthM":40,"role":"crossed"}]	9.965739	to 6352	wd
+28	-14000	4200	2	{"x":8795,"y":-14917}	{"x":8795,"y":-14917}	dry	free	[{"widthM":40,"role":"crossed"}]	9.965739	to 4775	wd
+28	-20000	5400	1	{"x":4202,"y":-19447}	{"x":4202,"y":-19447}	dry	free	[{"widthM":40,"role":"crossed"}]	9.965739	to 4222	dw
+28	-20000	4222	lost	free
+29	14000	4200	1	{"x":8823,"y":13143}	{"x":8823,"y":13143}	dry	free	[{"widthM":40,"role":"crossed"}]	9.296054	to 4803	wd
+29	14000	5400	1	{"x":9575,"y":13056}	{"x":9575,"y":13056}	dry	free	[{"widthM":40,"role":"crossed"}]	9.296054	to 5555	wd
+29	17000	6000	1	{"x":5828,"y":17619}	{"x":5828,"y":17619}	dry	free	[{"widthM":40,"role":"crossed"}]	9.296054	to 5848	dw
+29	17000	5848	lost	free
+29	-14000	4200	2	{"x":8843,"y":-12777}	{"x":8843,"y":-12777}	dry	free	[{"widthM":40,"role":"crossed"}]	9.296054	to 4823	wd
+29	-14000	6000	1	{"x":5194,"y":-15301}	{"x":5194,"y":-15301}	dry	free	[{"widthM":40,"role":"crossed"}]	9.296054	to 5214	dw
+29	-14000	5214	lost	free
+29	-17000	4800	1	{"x":4792,"y":-15329}	{"x":4772,"y":-15330}	dry	free	[{"widthM":40,"role":"crossed"}]	9.296054	to 4812	dw
+29	-17000	4812	1	{"x":4792,"y":-15329}	{"x":4784,"y":-15330}	dry	free	[{"widthM":40,"role":"crossed"}]	9.296054	FIXED	dw
+29	-17000	5400	1	{"x":5084,"y":-15308}	{"x":5084,"y":-15308}	dry	free	[{"widthM":40,"role":"crossed"}]	9.296054	to 5104	dw
+29	-17000	5104	1	{"x":4708,"y":-15334}	{"x":4708,"y":-15334}	dry	free	[{"widthM":40,"role":"crossed"}]	9.296054	to 4728	dw
+29	-17000	4728	lost	free
+29	-17000	6000	1	{"x":5189,"y":-16986}	{"x":5189,"y":-16986}	dry	free	[{"widthM":40,"role":"crossed"}]	9.296054	to 5209	dw
+29	-17000	5209	1	{"x":4800,"y":-15328}	{"x":4800,"y":-15328}	dry	free	[{"widthM":40,"role":"crossed"}]	9.296054	to 4820	dw
+29	-17000	4820	lost	free
+30	14000	4200	1	{"x":4066,"y":13210}	{"x":4066,"y":13210}	dry	free	[{"widthM":40,"role":"crossed"}]	6.921144	to 4086	dw
+30	14000	4086	1	{"x":4066,"y":13210}	{"x":4058,"y":13209}	dry	free	[{"widthM":40,"role":"crossed"}]	6.921144	FIXED	dw
+30	14000	4800	1	{"x":3746,"y":14907}	{"x":3746,"y":14907}	dry	free	[{"widthM":40,"role":"crossed"}]	6.921144	to 3766	dw
+30	14000	3766	lost	free
+30	14000	6000	1	{"x":5767,"y":13132}	{"x":5767,"y":13132}	dry	free	[{"widthM":40,"role":"crossed"}]	6.921144	to 5787	dw
+30	14000	5787	lost	free
+30	17000	4200	1	{"x":3851,"y":14906}	{"x":3851,"y":14906}	dry	free	[{"widthM":40,"role":"crossed"}]	6.921144	to 3871	dw
+30	17000	3871	lost	free
+30	-8000	3600	1	{"x":8983,"y":-8657}	{"x":8983,"y":-8657}	dry	free	[{"widthM":40,"role":"crossed"}]	6.921144	to 4963	wd
+30	-8000	4800	1	{"x":9449,"y":-8630}	{"x":9449,"y":-8630}	dry	free	[{"widthM":40,"role":"crossed"}]	6.921144	to 5429	wd
+30	-11000	4200	1	{"x":8216,"y":-11013}	{"x":8228,"y":-11016}	dry	free	[{"widthM":40,"role":"crossed"}]	6.921144	to 4196	wd
+30	-14000	4200	1	{"x":4141,"y":-15227}	{"x":4141,"y":-15227}	dry	free	[{"widthM":40,"role":"crossed"}]	6.921144	to 4161	dw
+30	-14000	4161	1	{"x":4141,"y":-15227}	{"x":4133,"y":-15228}	dry	free	[{"widthM":40,"role":"crossed"}]	6.921144	FIXED	dw
+30	-14000	4800	1	{"x":4030,"y":-15245}	{"x":4030,"y":-15245}	dry	free	[{"widthM":40,"role":"crossed"}]	6.921144	to 4050	dw
+30	-14000	4050	lost	free
+30	-14000	5400	1	{"x":4276,"y":-15206}	{"x":4276,"y":-15206}	dry	free	[{"widthM":40,"role":"crossed"}]	6.921144	to 4296	dw
+30	-14000	4296	1	{"x":4141,"y":-15227}	{"x":4141,"y":-15227}	dry	free	[{"widthM":40,"role":"crossed"}]	6.921144	to 4161	dw
+30	-14000	4161	1	{"x":4141,"y":-15227}	{"x":4133,"y":-15228}	dry	free	[{"widthM":40,"role":"crossed"}]	6.921144	FIXED	dw
+30	-17000	4200	1	{"x":4141,"y":-15227}	{"x":4141,"y":-15227}	dry	free	[{"widthM":40,"role":"crossed"}]	6.921144	to 4161	dw
+30	-17000	4161	1	{"x":4141,"y":-15227}	{"x":4133,"y":-15228}	dry	free	[{"widthM":40,"role":"crossed"}]	6.921144	FIXED	dw
+31	8000	5400	1	{"x":10451,"y":6264}	{"x":10451,"y":6264}	dry	free	[{"widthM":40,"role":"crossed"}]	6.425026	to 6431	wd
+31	11000	6000	1	{"x":5689,"y":12778}	{"x":5689,"y":12778}	dry	free	[{"widthM":40,"role":"crossed"}]	6.425026	to 5709	dw
+31	11000	5709	1	{"x":5406,"y":12782}	{"x":5406,"y":12782}	dry	free	[{"widthM":40,"role":"crossed"}]	6.425026	to 5426	dw
+31	11000	5426	1	{"x":5412,"y":12782}	{"x":5398,"y":12782}	dry	free	[{"widthM":40,"role":"crossed"}]	6.425026	to 5432	dw
+31	11000	5432	1	{"x":5412,"y":12782}	{"x":5404,"y":12782}	dry	free	[{"widthM":40,"role":"crossed"}]	6.425026	FIXED	dw
+31	14000	6000	1	{"x":5689,"y":12778}	{"x":5689,"y":12778}	dry	free	[{"widthM":40,"role":"crossed"}]	6.425026	to 5709	dw
+31	14000	5709	1	{"x":5406,"y":12782}	{"x":5406,"y":12782}	dry	free	[{"widthM":40,"role":"crossed"}]	6.425026	to 5426	dw
+31	14000	5426	1	{"x":5412,"y":12782}	{"x":5398,"y":12782}	dry	free	[{"widthM":40,"role":"crossed"}]	6.425026	to 5432	dw
+31	14000	5432	1	{"x":5412,"y":12782}	{"x":5404,"y":12782}	dry	free	[{"widthM":40,"role":"crossed"}]	6.425026	FIXED	dw
+31	17000	4800	1	{"x":4129,"y":14888}	{"x":4129,"y":14888}	dry	free	[{"widthM":40,"role":"crossed"}]	6.425026	to 4149	dw
+31	17000	4149	lost	free
+31	-8000	4800	1	{"x":9665,"y":-8701}	{"x":9665,"y":-8701}	dry	free	[{"widthM":40,"role":"crossed"}]	6.425026	to 5645	wd
+31	-8000	5400	1	{"x":10318,"y":-6397}	{"x":10318,"y":-6397}	dry	free	[{"widthM":40,"role":"crossed"}]	6.425026	to 6298	wd
+31	-11000	3600	1	{"x":7716,"y":-10895}	{"x":7716,"y":-10895}	dry	free	[{"widthM":40,"role":"crossed"}]	6.425026	to 3696	wd
+31	-14000	4800	1	{"x":4704,"y":-12610}	{"x":4704,"y":-12610}	dry	free	[{"widthM":40,"role":"crossed"}]	6.425026	to 4724	dw
+31	-14000	4724	1	{"x":4704,"y":-12610}	{"x":4696,"y":-12611}	dry	free	[{"widthM":40,"role":"crossed"}]	6.425026	FIXED	dw
+32	-17000	3600	1	{"x":7847,"y":-17271}	{"x":7847,"y":-17271}	dry	free	[{"widthM":40,"role":"crossed"}]	11.694932	to 3827	wd
+33	11000	5400	1	{"x":10717,"y":10498}	{"x":10717,"y":10498}	dry	free	[{"widthM":40,"role":"crossed"}]	10.047327	to 6697	wd
+33	11000	6000	1	{"x":10717,"y":10498}	{"x":10717,"y":10498}	dry	free	[{"widthM":40,"role":"crossed"}]	10.047327	to 6697	wd
+33	14000	3600	1	{"x":8223,"y":15028}	{"x":8223,"y":15028}	dry	free	[{"widthM":40,"role":"crossed"}]	10.047327	to 4203	wd
+33	14000	4200	1	{"x":8931,"y":12847}	{"x":8931,"y":12847}	dry	free	[{"widthM":40,"role":"crossed"}]	10.047327	to 4911	wd
+33	17000	3600	1	{"x":8223,"y":15028}	{"x":8223,"y":15028}	dry	free	[{"widthM":40,"role":"crossed"}]	10.047327	to 4203	wd
+33	-11000	4800	1	{"x":10826,"y":-11117}	{"x":10826,"y":-11117}	dry	free	[{"widthM":40,"role":"crossed"}]	10.047327	to 6806	wd
+33	-14000	3600	1	{"x":8315,"y":-12749}	{"x":8315,"y":-12749}	dry	free	[{"widthM":40,"role":"crossed"}]	10.047327	to 4295	wd
+33	-14000	4200	1	{"x":9088,"y":-12915}	{"x":9088,"y":-12915}	dry	free	[{"widthM":40,"role":"crossed"}]	10.047327	to 5068	wd
+33	-17000	6000	1	{"x":5222,"y":-17694}	{"x":5222,"y":-17694}	dry	free	[{"widthM":40,"role":"crossed"}]	10.047327	to 5242	dw
+33	-17000	5242	lost	free
+33	-20000	4800	1	{"x":3745,"y":-19646}	{"x":3745,"y":-19646}	dry	free	[{"widthM":40,"role":"crossed"}]	10.047327	to 3765	dw
+33	-20000	3765	lost	free
+33	-20000	5400	1	{"x":3799,"y":-19649}	{"x":3799,"y":-19649}	dry	free	[{"widthM":40,"role":"crossed"}]	10.047327	to 3819	dw
+33	-20000	3819	lost	free
+35	11000	6000	2	{"x":10020,"y":11020}	{"x":10028,"y":11019}	dry	free	[{"widthM":40,"role":"crossed"}]	7.524115	FIXED	wd
+35	17000	4200	1	{"x":2743,"y":17049}	{"x":2743,"y":17049}	dry	free	[{"widthM":40,"role":"crossed"}]	7.524115	to 2763	dw
+35	17000	2763	lost	free
+35	17000	4800	1	{"x":2875,"y":17091}	{"x":2875,"y":17091}	dry	free	[{"widthM":40,"role":"crossed"}]	7.524115	to 2895	dw
+35	17000	2895	lost	free
+35	-11000	5400	1	{"x":9560,"y":-8696}	{"x":9560,"y":-8696}	dry	free	[{"widthM":40,"role":"crossed"}]	7.524115	to 5540	wd
+37	14000	6000	1	{"x":10548,"y":13111}	{"x":10548,"y":13111}	dry	free	[{"widthM":40,"role":"crossed"}]	10.887991	to 6528	wd
+37	-20000	5400	1	{"x":4775,"y":-19233}	{"x":4775,"y":-19233}	dry	free	[{"widthM":40,"role":"crossed"}]	10.887991	to 4795	dw
+37	-20000	4795	lost	free
+39	8000	5400	1	{"x":10186,"y":6509}	{"x":10186,"y":6509}	dry	free	[{"widthM":40,"role":"crossed"}]	6.080448	to 6166	wd
+39	8000	6000	1	{"x":10320,"y":6519}	{"x":10320,"y":6519}	dry	free	[{"widthM":40,"role":"crossed"}]	6.080448	to 6300	wd
+39	11000	3600	1	{"x":7738,"y":10677}	{"x":7738,"y":10677}	dry	free	[{"widthM":40,"role":"crossed"}]	6.080448	to 3718	wd
+39	14000	4800	1	{"x":4251,"y":15002}	{"x":4251,"y":15002}	dry	free	[{"widthM":40,"role":"crossed"}]	6.080448	to 4271	dw
+39	14000	4271	1	{"x":4251,"y":15002}	{"x":4243,"y":15001}	dry	free	[{"widthM":40,"role":"crossed"}]	6.080448	FIXED	dw
+39	14000	6000	1	{"x":4331,"y":15008}	{"x":4331,"y":15008}	dry	free	[{"widthM":40,"role":"crossed"}]	6.080448	to 4351	dw
+39	14000	4351	1	{"x":4251,"y":15002}	{"x":4251,"y":15002}	dry	free	[{"widthM":40,"role":"crossed"}]	6.080448	to 4271	dw
+39	14000	4271	1	{"x":4251,"y":15002}	{"x":4243,"y":15001}	dry	free	[{"widthM":40,"role":"crossed"}]	6.080448	FIXED	dw
+39	17000	4800	1	{"x":4251,"y":15002}	{"x":4251,"y":15002}	dry	free	[{"widthM":40,"role":"crossed"}]	6.080448	to 4271	dw
+39	17000	4271	1	{"x":4251,"y":15002}	{"x":4243,"y":15001}	dry	free	[{"widthM":40,"role":"crossed"}]	6.080448	FIXED	dw
+39	-8000	3600	2	{"x":7807,"y":-9029}	{"x":7807,"y":-9029}	dry	free	[{"widthM":40,"role":"crossed"}]	6.080448	to 3787	wd
+39	-14000	4200	1	{"x":3735,"y":-12821}	{"x":3735,"y":-12821}	dry	free	[{"widthM":40,"role":"crossed"}]	6.080448	to 3755	dw
+39	-14000	3755	lost	free
+39	-14000	6000	1	{"x":5500,"y":-12931}	{"x":5500,"y":-12931}	dry	free	[{"widthM":40,"role":"crossed"}]	6.080448	to 5520	dw
+39	-14000	5520	lost	free
+40	11000	5400	1	{"x":10648,"y":10507}	{"x":10648,"y":10507}	dry	free	[{"widthM":40,"role":"crossed"}]	9.927179	to 6628	wd
+40	11000	6000	1	{"x":10648,"y":10507}	{"x":10648,"y":10507}	dry	free	[{"widthM":40,"role":"crossed"}]	9.927179	to 6628	wd
+40	20000	5400	1	{"x":4775,"y":19288}	{"x":4775,"y":19288}	dry	free	[{"widthM":40,"role":"crossed"}]	9.927179	to 4795	dw
+40	20000	4795	lost	free
+40	20000	6000	1	{"x":4244,"y":19291}	{"x":4244,"y":19291}	dry	free	[{"widthM":40,"role":"crossed"}]	9.927179	to 4264	dw
+40	20000	4264	lost	free
+40	-20000	4200	1	{"x":3976,"y":-19347}	{"x":3976,"y":-19347}	dry	free	[{"widthM":40,"role":"crossed"}]	9.927179	to 3996	dw
+40	-20000	3996	1	{"x":3976,"y":-19347}	{"x":3968,"y":-19347}	dry	free	[{"widthM":40,"role":"crossed"}]	9.927179	FIXED	dw
+40	-20000	4800	1	{"x":3976,"y":-19347}	{"x":3976,"y":-19347}	dry	free	[{"widthM":40,"role":"crossed"}]	9.927179	to 3996	dw
+40	-20000	3996	1	{"x":3976,"y":-19347}	{"x":3968,"y":-19347}	dry	free	[{"widthM":40,"role":"crossed"}]	9.927179	FIXED	dw
+40	-20000	6000	1	{"x":4798,"y":-19378}	{"x":4798,"y":-19378}	dry	free	[{"widthM":40,"role":"crossed"}]	9.927179	to 4818	dw
+40	-20000	4818	1	{"x":3976,"y":-19347}	{"x":3976,"y":-19347}	dry	free	[{"widthM":40,"role":"crossed"}]	9.927179	to 3996	dw
+40	-20000	3996	1	{"x":3976,"y":-19347}	{"x":3968,"y":-19347}	dry	free	[{"widthM":40,"role":"crossed"}]	9.927179	FIXED	dw
+43	8000	3000	1	{"x":7646,"y":8659}	{"x":7646,"y":8659}	dry	free	[{"widthM":40,"role":"crossed"}]	6.346343	to 3626	wd
+43	8000	4800	1	{"x":9456,"y":8865}	{"x":9456,"y":8865}	dry	free	[{"widthM":40,"role":"crossed"}]	6.346343	to 5436	wd
+43	8000	5400	1	{"x":9787,"y":6647}	{"x":9787,"y":6647}	dry	free	[{"widthM":40,"role":"crossed"}]	6.346343	to 5767	wd
+43	11000	6000	2	{"x":5972,"y":12750}	{"x":5972,"y":12750}	dry	free	[{"widthM":40,"role":"crossed"}]	6.346343	to 5992	dw
+43	11000	5992	lost	free
+43	14000	3600	1	{"x":2293,"y":14974}	{"x":2293,"y":14974}	dry	free	[{"widthM":40,"role":"crossed"}]	6.346343	to 2313	dw
+43	14000	2313	lost	free
+43	14000	6000	2	{"x":5972,"y":12750}	{"x":5972,"y":12750}	dry	free	[{"widthM":40,"role":"crossed"}]	6.346343	to 5992	dw
+43	14000	5992	lost	free
+43	-8000	5400	1	{"x":10074,"y":-6657}	{"x":10074,"y":-6657}	dry	free	[{"widthM":40,"role":"crossed"}]	6.346343	to 6054	wd
+43	-14000	3600	1	{"x":3430,"y":-13142}	{"x":3430,"y":-13142}	dry	free	[{"widthM":40,"role":"crossed"}]	6.346343	to 3450	dw
+43	-14000	3450	lost	free
+43	-14000	4200	1	{"x":3784,"y":-13105}	{"x":3784,"y":-13105}	dry	free	[{"widthM":40,"role":"crossed"}]	6.346343	to 3804	dw
+43	-14000	3804	lost	free
+43	-14000	5400	1	{"x":5022,"y":-13022}	{"x":5022,"y":-13022}	dry	free	[{"widthM":40,"role":"crossed"}]	6.346343	to 5042	dw
+43	-14000	5042	1	{"x":4972,"y":-13020}	{"x":4972,"y":-13020}	dry	free	[{"widthM":40,"role":"crossed"}]	6.346343	to 4992	dw
+43	-14000	4992	1	{"x":4972,"y":-13020}	{"x":4964,"y":-13020}	dry	free	[{"widthM":40,"role":"crossed"}]	6.346343	FIXED	dw
+45	17000	5400	0	{"x":9978,"y":17362}	{"x":9978,"y":17362}	dry	free	[{"widthM":40,"role":"crossed"}]	13.578377	to 5958	wd
+45	20000	4200	2	{"x":8202,"y":19776}	{"x":8228,"y":19784}	dry	free	[{"widthM":40,"role":"crossed"}]	13.578377	to 4182	wd
+45	20000	6000	1	{"x":5862,"y":21462}	{"x":5862,"y":21462}	dry	free	[{"widthM":40,"role":"crossed"}]	13.578377	to 5882	dw
+45	20000	5882	lost	free
+45	-20000	4200	1	{"x":8495,"y":-19204}	{"x":8495,"y":-19204}	dry	free	[{"widthM":40,"role":"crossed"}]	13.578377	to 4475	wd
+46	-8000	4800	0	{"x":9095,"y":-8831}	{"x":9095,"y":-8831}	dry	free	[{"widthM":40,"role":"crossed"}]	6.301843	to 5075	wd
+46	-8000	5400	0	{"x":9654,"y":-8800}	{"x":9654,"y":-8800}	dry	free	[{"widthM":40,"role":"crossed"}]	6.301843	to 5634	wd
+46	-11000	5400	0	{"x":9654,"y":-8800}	{"x":9654,"y":-8800}	dry	free	[{"widthM":40,"role":"crossed"}]	6.301843	to 5634	wd
+48	8000	4800	1	{"x":9842,"y":8688}	{"x":9842,"y":8688}	dry	free	[{"widthM":40,"role":"crossed"}]	7.957802	to 5822	wd
+48	8000	5400	1	{"x":9853,"y":8687}	{"x":9853,"y":8687}	dry	free	[{"widthM":40,"role":"crossed"}]	7.957802	to 5833	wd
+48	17000	4200	1	{"x":3537,"y":17118}	{"x":3537,"y":17118}	dry	free	[{"widthM":40,"role":"crossed"}]	7.957802	to 3557	dw
+48	17000	3557	lost	free
+48	17000	4800	1	{"x":3656,"y":17118}	{"x":3656,"y":17118}	dry	free	[{"widthM":40,"role":"crossed"}]	7.957802	to 3676	dw
+48	17000	3676	lost	free
+48	17000	6000	1	{"x":5363,"y":17156}	{"x":5363,"y":17156}	dry	free	[{"widthM":40,"role":"crossed"}]	7.957802	to 5383	dw
+48	17000	5383	lost	free
+48	-11000	3600	1	{"x":8187,"y":-10980}	{"x":8187,"y":-10980}	dry	free	[{"widthM":40,"role":"crossed"}]	7.957802	to 4167	wd
+49	11000	5400	1	{"x":10857,"y":10691}	{"x":10857,"y":10691}	dry	free	[{"widthM":40,"role":"crossed"}]	9.238285	to 6837	wd
+49	14000	4200	1	{"x":8387,"y":13228}	{"x":8387,"y":13228}	dry	free	[{"widthM":40,"role":"crossed"}]	9.238285	to 4367	wd
+49	14000	5400	1	{"x":9857,"y":13023}	{"x":9857,"y":13023}	dry	free	[{"widthM":40,"role":"crossed"}]	9.238285	to 5837	wd
+49	20000	5400	1	{"x":4054,"y":19390}	{"x":4054,"y":19390}	dry	free	[{"widthM":40,"role":"crossed"}]	9.238285	to 4074	dw
+49	20000	4074	lost	free
+49	-11000	5400	0	{"x":10956,"y":-10605}	{"x":10956,"y":-10605}	dry	free	[{"widthM":40,"role":"crossed"}]	9.238285	to 6936	wd
+49	-11000	6000	0	{"x":10413,"y":-10573}	{"x":10413,"y":-10573}	dry	free	[{"widthM":40,"role":"crossed"}]	9.238285	to 6393	wd
+49	-14000	3600	1	{"x":7829,"y":-12650}	{"x":7829,"y":-12650}	dry	free	[{"widthM":40,"role":"crossed"}]	9.238285	to 3809	wd
+49	-14000	4200	1	{"x":8837,"y":-12848}	{"x":8837,"y":-12848}	dry	free	[{"widthM":40,"role":"crossed"}]	9.238285	to 4817	wd

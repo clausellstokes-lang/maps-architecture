@@ -1,0 +1,65 @@
+CAP1	16 of 19 red
+CAP1		the small river frame's seed 2170, the river beside its plaza: the stage's own boundary would cross the plaza; S3 commits, its boundary clear of it	AssertionError: expected [ { cls: 'E_SELF_INTERSECT', …(3) } ] to deeply equal []	59
+CAP1		the small river frame's seed 145, the river under its plaza: T's own outline crosses the plaza, a node between the plaza's side and the river lies beyond t₁; the boundary is clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+CAP1		the item's small flat frame (30 ha, 6 ha walled), seeds 195 and 1183: T's own contour cuts a plaza corner; the boundary keeps it clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+CAP1		every slice of the item's small sites keeps its plaza inside and clear, holds the triangles near it and has t₁'s land, or theirs where that is more	Error: Property failed after 1 tests	101
+CAP1		a ring inside one upward lattice triangle selects exactly its three vertices (F1: the (i, e, ne) triangles visited)	AssertionError: expected [ 3712 ] to deeply equal [ 3712, 3713, 3793 ]	299
+CAP1		a ring inside one downward lattice triangle selects exactly its three vertices (F1: the (i, ne, nw) triangles visited)	AssertionError: expected [ 3712 ] to deeply equal [ 3712, 3792, 3793 ]	307
+CAP1		a ring just inside 27 cm (26 cm + the snap) of a triangle's side selects that triangle; just beyond it does not (F2: the side gap)	AssertionError: expected [ 3712 ] to deeply equal [ 3712, 3713, 3792, 3793 ]	352
+CAP1		a 2 cm sliver ring across four cells selects every triangle it crosses whole, those with no vertex of either inside the other included (F2)	AssertionError: expected [ 3712 ] to deeply equal [ 3712, 3713, 3714, 3715, 3716, …(6) ]	365
+CAP1		rings laid outside the rounded line, where the rounding alone takes the nodes away: held, the land asked still the threshold's	AssertionError: expected [ 2666, 2667, 2745, 2746, 2747, 2826 ] to deeply equal []	403
+CAP1		the small river frame's seed 312: T's selection at t₁ lacks exactly one node near the plaza, which only a downward triangle brings (F1), the slice's none	AssertionError: expected 1 to be +0 // Object.is equality	47
+CAP1		the small river frame's seed 103: T's own set holds every node near the plaza, and the rounding alone would drop one: the slice holds it	AssertionError: expected 1 to be +0 // Object.is equality	47
+CAP1		the item's small flat frame (30 ha, 6 ha walled), seed 94: T's selection at t₁ lacks exactly two nodes near the plaza, one of which only the side gap brings (F2), the slice's none	AssertionError: expected 2 to be +0 // Object.is equality	47
+CAP1		seed 1097: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear	AssertionError: node 318: expected +0 to be 1 // Object.is equality	483
+CAP1		seed 66: T's own contour meets the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+CAP1		seed 573: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+CAP1		seed 98: T's own contour and outline meet the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+MK1	11 of 19 red
+MK1		the small river frame's seed 2170, the river beside its plaza: the stage's own boundary would cross the plaza; S3 commits, its boundary clear of it	AssertionError: expected [ { cls: 'E_SELF_INTERSECT', …(3) } ] to deeply equal []	59
+MK1		the small river frame's seed 145, the river under its plaza: T's own outline crosses the plaza, a node between the plaza's side and the river lies beyond t₁; the boundary is clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+MK1		the item's small flat frame (30 ha, 6 ha walled), seeds 195 and 1183: T's own contour cuts a plaza corner; the boundary keeps it clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+MK1		every slice of the item's small sites keeps its plaza inside and clear, holds the triangles near it and has t₁'s land, or theirs where that is more	Error: Property failed after 1 tests	101
+MK1		the small river frame's seed 312: T's selection at t₁ lacks exactly one node near the plaza, which only a downward triangle brings (F1), the slice's none	AssertionError: expected 1 to be +0 // Object.is equality	47
+MK1		the small river frame's seed 103: T's own set holds every node near the plaza, and the rounding alone would drop one: the slice holds it	AssertionError: expected 1 to be +0 // Object.is equality	47
+MK1		the item's small flat frame (30 ha, 6 ha walled), seed 94: T's selection at t₁ lacks exactly two nodes near the plaza, one of which only the side gap brings (F2), the slice's none	AssertionError: expected 2 to be +0 // Object.is equality	47
+MK1		seed 1097: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+MK1		seed 66: T's own contour meets the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+MK1		seed 573: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+MK1		seed 98: T's own contour and outline meet the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+K11	8 of 19 red
+K11		the small river frame's seed 2170, the river beside its plaza: the stage's own boundary would cross the plaza; S3 commits, its boundary clear of it	AssertionError: expected 1 to be +0 // Object.is equality	47
+K11		the item's small flat frame (30 ha, 6 ha walled), seeds 195 and 1183: T's own contour cuts a plaza corner; the boundary keeps it clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+K11		every slice of the item's small sites keeps its plaza inside and clear, holds the triangles near it and has t₁'s land, or theirs where that is more	Error: Property failed after 1 tests	101
+K11		a ring inside one downward lattice triangle selects exactly its three vertices (F1: the (i, ne, nw) triangles visited)	AssertionError: expected [] to deeply equal [ 3712, 3792, 3793 ]	307
+K11		a ring just inside 27 cm (26 cm + the snap) of a triangle's side selects that triangle; just beyond it does not (F2: the side gap)	AssertionError: expected [ 3712, 3713, 3793 ] to deeply equal [ 3712, 3713, 3792, 3793 ]	352
+K11		the small river frame's seed 312: T's selection at t₁ lacks exactly one node near the plaza, which only a downward triangle brings (F1), the slice's none	AssertionError: expected 1 to be +0 // Object.is equality	47
+K11		the item's small flat frame (30 ha, 6 ha walled), seed 94: T's selection at t₁ lacks exactly two nodes near the plaza, one of which only the side gap brings (F2), the slice's none	AssertionError: expected 1 to be +0 // Object.is equality	47
+K11		seed 573: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+K12	5 of 19 red
+K12		the item's small flat frame (30 ha, 6 ha walled), seeds 195 and 1183: T's own contour cuts a plaza corner; the boundary keeps it clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+K12		a ring just inside 27 cm (26 cm + the snap) of a triangle's side selects that triangle; just beyond it does not (F2: the side gap)	AssertionError: expected [ 3712, 3713, 3793 ] to deeply equal [ 3712, 3713, 3792, 3793 ]	352
+K12		a 2 cm sliver ring across four cells selects every triangle it crosses whole, those with no vertex of either inside the other included (F2)	AssertionError: expected [ 3712, 3713, 3716, 3717, 3793, 3797 ] to deeply equal [ 3712, 3713, 3714, 3715, 3716, …(6) ]	365
+K12		the small river frame's seed 312: T's selection at t₁ lacks exactly one node near the plaza, which only a downward triangle brings (F1), the slice's none	AssertionError: expected 1 to be +0 // Object.is equality	47
+K12		the item's small flat frame (30 ha, 6 ha walled), seed 94: T's selection at t₁ lacks exactly two nodes near the plaza, one of which only the side gap brings (F2), the slice's none	AssertionError: expected 1 to be +0 // Object.is equality	47
+K13	9 of 19 red
+K13		the small river frame's seed 145, the river under its plaza: T's own outline crosses the plaza, a node between the plaza's side and the river lies beyond t₁; the boundary is clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+K13		the item's small flat frame (30 ha, 6 ha walled), seeds 195 and 1183: T's own contour cuts a plaza corner; the boundary keeps it clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+K13		every slice of the item's small sites keeps its plaza inside and clear, holds the triangles near it and has t₁'s land, or theirs where that is more	Error: Property failed after 1 tests	101
+K13		a ring inside one upward lattice triangle selects exactly its three vertices (F1: the (i, e, ne) triangles visited)	AssertionError: expected [] to deeply equal [ 3712, 3713, 3793 ]	299
+K13		a ring just inside 27 cm (26 cm + the snap) of a triangle's side selects that triangle; just beyond it does not (F2: the side gap)	AssertionError: expected [ 3712, 3792, 3793 ] to deeply equal [ 3712, 3713, 3792, 3793 ]	352
+K13		a 2 cm sliver ring across four cells selects every triangle it crosses whole, those with no vertex of either inside the other included (F2)	AssertionError: expected [ 3713, 3714, 3715, 3716, 3793, …(4) ] to deeply equal [ 3712, 3713, 3714, 3715, 3716, …(6) ]	365
+K13		the item's small flat frame (30 ha, 6 ha walled), seed 94: T's selection at t₁ lacks exactly two nodes near the plaza, one of which only the side gap brings (F2), the slice's none	AssertionError: expected 1 to be +0 // Object.is equality	47
+K13		seed 66: T's own contour meets the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+K13		seed 98: T's own contour and outline meet the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+HOLD	10 of 19 red
+HOLD		the small river frame's seed 2170, the river beside its plaza: the stage's own boundary would cross the plaza; S3 commits, its boundary clear of it	AssertionError: expected [ { cls: 'E_SELF_INTERSECT', …(3) } ] to deeply equal []	59
+HOLD		the small river frame's seed 145, the river under its plaza: T's own outline crosses the plaza, a node between the plaza's side and the river lies beyond t₁; the boundary is clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+HOLD		the item's small flat frame (30 ha, 6 ha walled), seeds 195 and 1183: T's own contour cuts a plaza corner; the boundary keeps it clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+HOLD		every slice of the item's small sites keeps its plaza inside and clear, holds the triangles near it and has t₁'s land, or theirs where that is more	Error: Property failed after 1 tests	101
+HOLD		rings laid outside the rounded line, where the rounding alone takes the nodes away: held, the land asked still the threshold's	AssertionError: expected [ 2666, 2667, 2745, 2746, 2747 ] to deeply equal []	403
+HOLD		the small river frame's seed 312: T's selection at t₁ lacks exactly one node near the plaza, which only a downward triangle brings (F1), the slice's none	AssertionError: expected 1 to be +0 // Object.is equality	47
+HOLD		the small river frame's seed 103: T's own set holds every node near the plaza, and the rounding alone would drop one: the slice holds it	AssertionError: expected 1 to be +0 // Object.is equality	47
+HOLD		the item's small flat frame (30 ha, 6 ha walled), seed 94: T's selection at t₁ lacks exactly two nodes near the plaza, one of which only the side gap brings (F2), the slice's none	AssertionError: expected 1 to be +0 // Object.is equality	47
+HOLD		seed 66: T's own contour meets the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear	AssertionError: expected 1 to be +0 // Object.is equality	47
+HOLD		seed 573: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear	AssertionError: expected 1 to be +0 // Object.is equality	47

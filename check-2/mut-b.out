@@ -1,0 +1,57 @@
+## nodown 12 of 57
+   the small river frame's seed 2170, the river beside its plaza: the stage's own b | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   the item's small flat frame (30 ha, 6 ha walled), seeds 195 and 1183: T's own co | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   every slice of the item's small sites keeps its plaza inside and clear, holds th | Error: Property failed after 1 tests | clear.test.ts:101
+   a ring inside one downward lattice triangle selects exactly its three vertices ( | AssertionError: expected [] to deeply equal [ 3712, 3792, 3793 ] | clear.test.ts:307
+   a ring just inside 27 cm (26 cm + the snap) of a triangle's side selects that tr | AssertionError: expected [ 3712, 3713, 3793 ] to deeply equal [ 3712, 3713, 3792, 3793 ] | clear.test.ts:352
+   the small river frame's seed 312: T's selection at t₁ lacks exactly one node nea | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   the item's small flat frame (30 ha, 6 ha walled), seed 94: T's selection at t₁ l | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   seed 573: T's own contour and outline meet the plaza and its set lacks one node  | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   small flat frame 81 | AssertionError: expected '3694445e78c4541d' to be 'f23eee288d3a6ac4' // Object.is equality | shore.test.ts:402
+   small flat frame 2402 | AssertionError: expected 'ebc0fbf82817415e' to be 'c1ee75d337891738' // Object.is equality | shore.test.ts:402
+   small flat frame 3716 | AssertionError: expected '53fec4b882069197' to be 'ef34b59882f126d7' // Object.is equality | shore.test.ts:402
+   small flat frame 19818 | AssertionError: expected 'bdc2fc4ca65cf53e' to be '6eadbfc4e16074d8' // Object.is equality | shore.test.ts:402
+## gap0 5 of 57
+   the item's small flat frame (30 ha, 6 ha walled), seeds 195 and 1183: T's own co | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   a ring just inside 27 cm (26 cm + the snap) of a triangle's side selects that tr | AssertionError: expected [ 3712, 3713, 3793 ] to deeply equal [ 3712, 3713, 3792, 3793 ] | clear.test.ts:352
+   the small river frame's seed 312: T's selection at t₁ lacks exactly one node nea | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   the item's small flat frame (30 ha, 6 ha walled), seed 94: T's selection at t₁ l | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   small flat frame 19818 | AssertionError: expected '290cdf4c1c6e6599' to be '6eadbfc4e16074d8' // Object.is equality | shore.test.ts:402
+## nocourse 6 of 57
+   gate 0, the pond's shore leaving the road outwards: the nearest clear point, one | AssertionError: gate 0 slid: expected false to be true // Object.is equality | shore.test.ts:108
+   gate 0, the pond's shore leaving the road inwards: the nearest clear point, one  | AssertionError: gate 0 slid: expected false to be true // Object.is equality | shore.test.ts:108
+   gate 1, the pond's shore leaving the road outwards: the nearest clear point, one | AssertionError: gate 0 slid: expected false to be true // Object.is equality | shore.test.ts:108
+   gate 1, the pond's shore leaving the road inwards: the nearest clear point, one  | AssertionError: gate 0 slid: expected false to be true // Object.is equality | shore.test.ts:108
+   every gate of the site beside a pond of its own: each moves, and the outline hol | AssertionError: gate 0 slid: expected false to be true // Object.is equality | shore.test.ts:108
+   small site 1, gate 2: the nearest clear point would carry a node across the outl | AssertionError: gate 0 slid: expected false to be true // Object.is equality | shore.test.ts:108
+## oldslice 6 of 57
+   gate 0, the pond's shore leaving the road outwards: the nearest clear point, one | AssertionError: expected { laid: false, …(3) } to match object { laid: true, why: null } | shore.test.ts:105
+   gate 0, the pond's shore leaving the road inwards: the nearest clear point, one  | AssertionError: expected { laid: false, …(3) } to match object { laid: true, why: null } | shore.test.ts:105
+   gate 1, the pond's shore leaving the road outwards: the nearest clear point, one | AssertionError: expected { laid: false, …(3) } to match object { laid: true, why: null } | shore.test.ts:105
+   gate 1, the pond's shore leaving the road inwards: the nearest clear point, one  | AssertionError: expected { laid: false, …(3) } to match object { laid: true, why: null } | shore.test.ts:105
+   every gate of the site beside a pond of its own: each moves, and the outline hol | AssertionError: expected { laid: false, …(3) } to match object { laid: true, why: null } | shore.test.ts:105
+   small site 1, gate 2: the nearest clear point would carry a node across the outl | AssertionError: expected { laid: false, …(3) } to match object { laid: true, why: null } | shore.test.ts:105
+## rolefar 9 of 57
+   gate 0, the pond's shore leaving the road outwards: the nearest clear point, one | AssertionError: expected { x: -12503, y: 17052 } to deeply equal { x: 23834, y: -110 } | shore.test.ts:153
+   gate 0, the pond's shore leaving the road inwards: the nearest clear point, one  | AssertionError: expected { x: -19664, y: 16317 } to deeply equal { x: 23225, y: 27 } | shore.test.ts:153
+   gate 1, the pond's shore leaving the road outwards: the nearest clear point, one | AssertionError: expected { x: -16225, y: -14922 } to deeply equal { x: -21699, y: 280 } | shore.test.ts:153
+   gate 1, the pond's shore leaving the road inwards: the nearest clear point, one  | AssertionError: expected { x: -16188, y: -14862 } to deeply equal { x: -21074, y: 244 } | shore.test.ts:153
+   every gate of the site beside a pond of its own: each moves, and the outline hol | AssertionError: expected [ { x: -9656, y: 17216 }, …(2) ] to deeply equal [ { x: -19840, y: -6544 }, …(2) ] | shore.test.ts:165
+   a gate 26.x cm from the shore moves; one a centimetre past 27 cm stands | AssertionError: expected [ { ordinal: +0, …(4) }, …(2) ] to deeply equal [ { ordinal: +0, …(4) }, …(2) ] | shore.test.ts:185
+   small site 1, gate 2: the nearest clear point would carry a node across the outl | AssertionError: expected [ { x: -17085, y: 16468 } ] to deep equally contain { x: 14841, y: -16656 } | shore.test.ts:273
+   small site 16, gate 0: the gate stands on another edge, no gate is lost, T and t | AssertionError: expected [ …(2) ] to deeply equal [ …(2) ] | shore.test.ts:312
+   every edge shut for a route stays shut: hugging ponds laid beside each edge it t | AssertionError: expected [] to deeply equal [ [ +0, 'unserved' ] ] | shore.test.ts:339
+## clear26 13 of 57
+   gate 0, the pond's shore leaving the road outwards: the nearest clear point, one | AssertionError: expected 'E_SELF_INTERSECT F-WALL: the trace to…' to be 'committed' // Object.is equality | shore.test.ts:103
+   gate 0, the pond's shore leaving the road inwards: the nearest clear point, one  | AssertionError: gate 0 as committed: expected false to be true // Object.is equality | shore.test.ts:113
+   gate 1, the pond's shore leaving the road outwards: the nearest clear point, one | AssertionError: gate 1 as committed: expected false to be true // Object.is equality | shore.test.ts:113
+   gate 1, the pond's shore leaving the road inwards: the nearest clear point, one  | AssertionError: gate 1 as committed: expected false to be true // Object.is equality | shore.test.ts:113
+   every gate of the site beside a pond of its own: each moves, and the outline hol | AssertionError: expected [ { x: -19838, y: -6544 }, …(2) ] to deeply equal [ { x: -19840, y: -6544 }, …(2) ] | shore.test.ts:165
+   a gate 26.x cm from the shore moves; one a centimetre past 27 cm stands | AssertionError: expected { x: -19524, y: -6506 } to not deeply equal { x: -19524, y: -6506 } | shore.test.ts:181
+   a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, n | AssertionError: expected 3877 to be 3876 // Object.is equality | shore.test.ts:203
+   a gate 10 cm short of either node, the nearest clear point of its line past that | AssertionError: expected { x: 2405, y: +0 } to deeply equal { x: 2404, y: +0 } | shore.test.ts:242
+   a pond whose corner stands abeam of the gate: of two clear points equally far th | AssertionError: expected { x: 1178, y: +0 } to deeply equal { x: 1177, y: +0 } | shore.test.ts:256
+   small site 1, gate 2: the nearest clear point would carry a node across the outl | AssertionError: expected [ { x: -17085, y: 16468 } ] to deep equally contain { x: -17084, y: 16467 } | shore.test.ts:273
+   small site 16, gate 0: the gate stands on another edge, no gate is lost, T and t | AssertionError: expected [ 3729, 3730 ] to not deeply equal [ 3729, 3730 ] | shore.test.ts:309
+   every edge shut for a route stays shut: hugging ponds laid beside each edge it t | AssertionError: expected true to be false // Object.is equality | shore.test.ts:335
+   stands clear of the shore, strictly between the nodes of its own edge, at one po | Error: Property failed after 5 tests | shore.test.ts:348

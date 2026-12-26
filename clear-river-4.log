@@ -1,0 +1,10 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-build-2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1396111704 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1396111704 draws the same cases (Q96, C-0057)
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  03:49:01
+   Duration  262.47s (tests 99%, transform 1%)
+

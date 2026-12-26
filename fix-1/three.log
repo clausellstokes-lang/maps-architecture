@@ -1,0 +1,52 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-fix1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -275344803 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-275344803 draws the same cases (Q96, C-0057)
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  04:43:49
+   Duration  4.60s (transform 47%, tests 43%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.12s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-fix1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1664075821 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1664075821 draws the same cases (Q96, C-0057)
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  04:43:54
+   Duration  6.58s (tests 61%, transform 33%, import 6%)
+
+  Transform  |layout| transforming modules took 2.10s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-fix1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -299683037 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-299683037 draws the same cases (Q96, C-0057)
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  04:44:01
+   Duration  8.97s (tests 72%, transform 23%, import 4%)
+
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-fix1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -215296592 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-215296592 draws the same cases (Q96, C-0057)
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  04:44:11
+   Duration  7.76s (tests 68%, transform 27%, import 5%)
+
+  Transform  |layout| transforming modules took 2.05s · 27% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

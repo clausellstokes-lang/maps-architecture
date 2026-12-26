@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/s3seeds.test.ts (127 tests | 126 skipped) 6282ms
+   ✓ Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) (127)
+     ✓ E_DEGENERATE — relief-3000 default (25 seeds) (25)
+       ✓ seed 6: S3 commits — no bug, the trace one simple closed run, both strips typed 6280ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 126 skipped (127)
+   Start at  05:10:46
+   Duration  9.41s (tests 68%, transform 26%, import 5%)
+
+  Transform  |layout| transforming modules took 2.44s · 26% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/batch/near-check2-full/s3-E-DEGENERATE-relief-3000-default-.json

@@ -1,0 +1,160 @@
+## site 8 of 57 []
+   gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every | Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stag | shore.test.ts:101
+   gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every  | Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stag | shore.test.ts:101
+   gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every | Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stag | shore.test.ts:101
+   gate 1, the pond's shore leaving the road inwards: the nearest clear point, one point in every  | Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stag | shore.test.ts:101
+   every gate of the site beside a pond of its own: each moves, and the outline holds them all | AssertionError: expected { ordinal: +0, …(4) } to match object { Object (ordinal, at) } | shore.test.ts:84
+   a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it | AssertionError: expected { ordinal: 1, …(4) } to match object { ordinal: 1, at: { x: 3876, …(1) } } | shore.test.ts:84
+   small site 1, gate 2: the nearest clear point would carry a node across the outline, so the gat | AssertionError: expected { ordinal: 2, …(4) } to match object { ordinal: 2, at: { x: -17085, …(1) } } | shore.test.ts:84
+   stands clear of the shore, strictly between the nodes of its own edge, at one point in every re | Error: Property failed after 3 tests | shore.test.ts:344
+## reopen 3 of 57 []
+   small site 1, gate 2: with clear points on that side alone, none holds and the route leaves by  | AssertionError: expected 2 to be 3 // Object.is equality | shore.test.ts:282
+   small site 16, gate 0: the gate stands on another edge, no gate is lost, T and the boundary kee | AssertionError: expected [ 1, 2 ] to deeply equal [ +0, 1, 2 ] | shore.test.ts:301
+   every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to  | AssertionError: expected 2 to be 3 // Object.is equality | shore.test.ts:330
+## oldback 6 of 57 []
+   gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every | AssertionError: expected [ { x: 20818, y: 295 } ] to deeply equal [ { x: 23834, y: -110 } ] | shore.test.ts:109
+   gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every  | AssertionError: expected [ { x: 20649, y: 311 } ] to deeply equal [ { x: 23225, y: 27 } ] | shore.test.ts:109
+   gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every | AssertionError: expected [ { x: 20619, y: 314 } ] to deeply equal [ { x: 23529, y: -41 } ] | shore.test.ts:109
+   gate 1, the pond's shore leaving the road inwards: the nearest clear point, one point in every  | AssertionError: expected [ { x: 20615, y: 315 } ] to deeply equal [ { x: 23529, y: -41 } ] | shore.test.ts:109
+   every gate of the site beside a pond of its own: each moves, and the outline holds them all | AssertionError: expected [ { x: -16738, y: -6456 } ] to deeply equal [ { x: -19840, y: -6544 } ] | shore.test.ts:109
+   small site 1, gate 2: the nearest clear point would carry a node across the outline, so the gat | AssertionError: expected [ { x: -15123, y: -12873 } ] to deeply equal [ { x: -16472, y: -14909 } ] | shore.test.ts:109
+## nocourse 0 of 57 []
+## noclear 19 of 57 []
+   the small river frame's seed 2170, the river beside its plaza: the stage's own boundary would c | AssertionError: expected [ { cls: 'E_SELF_INTERSECT', …(3) } ] to deeply equal [] | clear.test.ts:59
+   the small river frame's seed 145, the river under its plaza: T's own outline crosses the plaza, | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   the item's small flat frame (30 ha, 6 ha walled), seeds 195 and 1183: T's own contour cuts a pl | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   every slice of the item's small sites keeps its plaza inside and clear, holds the triangles nea | Error: Property failed after 3 tests | clear.test.ts:101
+   the small river frame's seed 312: T's selection at t₁ lacks exactly one node near the plaza, wh | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   the small river frame's seed 103: T's own set holds every node near the plaza, and the rounding | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   the item's small flat frame (30 ha, 6 ha walled), seed 94: T's selection at t₁ lacks exactly tw | AssertionError: expected 2 to be +0 // Object.is equality | clear.test.ts:47
+   seed 1097: T's own contour meets the plaza and its set lacks one node near it; the slice's boun | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   seed 66: T's own contour meets the plaza and its set lacks two nodes near it; the slice's bound | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   seed 573: T's own contour and outline meet the plaza and its set lacks one node near it; the sl | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   seed 98: T's own contour and outline meet the plaza and its set lacks two nodes near it; the sl | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   small flat frame 81 | AssertionError: expected '76de4c5e8b6f1cb0' to be 'f23eee288d3a6ac4' // Object.is equality | shore.test.ts:398
+   small flat frame 136 | AssertionError: expected '3e58cc12d4d6ef8e' to be 'c8f6343ad2cf9af7' // Object.is equality | shore.test.ts:398
+   small flat frame 1484 | AssertionError: expected '91820f33400ce75e' to be '8b132e6e44b96d53' // Object.is equality | shore.test.ts:398
+   small flat frame 1902 | AssertionError: expected 'bb82acbc4048e428' to be '0d66b161019cb6fc' // Object.is equality | shore.test.ts:398
+   small flat frame 2402 | AssertionError: expected '6c5a7603f88ffd42' to be 'c1ee75d337891738' // Object.is equality | shore.test.ts:398
+   small flat frame 2643 | AssertionError: expected 'f06f33664612dd21' to be 'ded0284b92b07d4b' // Object.is equality | shore.test.ts:398
+   small flat frame 3716 | AssertionError: expected '941367a7900524a0' to be 'ef34b59882f126d7' // Object.is equality | shore.test.ts:398
+   small flat frame 19818 | AssertionError: expected 'e5d95b2d6c57b80c' to be '6eadbfc4e16074d8' // Object.is equality | shore.test.ts:398
+## nodown 12 of 57 []
+   the small river frame's seed 2170, the river beside its plaza: the stage's own boundary would c | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   the item's small flat frame (30 ha, 6 ha walled), seeds 195 and 1183: T's own contour cuts a pl | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   every slice of the item's small sites keeps its plaza inside and clear, holds the triangles nea | Error: Property failed after 3 tests | clear.test.ts:101
+   a ring inside one downward lattice triangle selects exactly its three vertices (F1: the (i, ne, | AssertionError: expected [] to deeply equal [ 3712, 3792, 3793 ] | clear.test.ts:306
+   a ring just inside 27 cm (26 cm + the snap) of a triangle's side selects that triangle; just be | AssertionError: expected [ 3712, 3713, 3793 ] to deeply equal [ 3712, 3713, 3792, 3793 ] | clear.test.ts:351
+   the small river frame's seed 312: T's selection at t₁ lacks exactly one node near the plaza, wh | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   the item's small flat frame (30 ha, 6 ha walled), seed 94: T's selection at t₁ lacks exactly tw | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   seed 573: T's own contour and outline meet the plaza and its set lacks one node near it; the sl | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   small flat frame 81 | AssertionError: expected '3694445e78c4541d' to be 'f23eee288d3a6ac4' // Object.is equality | shore.test.ts:398
+   small flat frame 2402 | AssertionError: expected 'ebc0fbf82817415e' to be 'c1ee75d337891738' // Object.is equality | shore.test.ts:398
+   small flat frame 3716 | AssertionError: expected '53fec4b882069197' to be 'ef34b59882f126d7' // Object.is equality | shore.test.ts:398
+   small flat frame 19818 | AssertionError: expected 'bdc2fc4ca65cf53e' to be '6eadbfc4e16074d8' // Object.is equality | shore.test.ts:398
+## corners 6 of 57 []
+   the item's small flat frame (30 ha, 6 ha walled), seeds 195 and 1183: T's own contour cuts a pl | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   a ring just inside 27 cm (26 cm + the snap) of a triangle's side selects that triangle; just be | AssertionError: expected [ 3712, 3713, 3793 ] to deeply equal [ 3712, 3713, 3792, 3793 ] | clear.test.ts:351
+   a 2 cm sliver ring across four cells selects every triangle it crosses whole, those with no ver | AssertionError: expected [ 3712, 3713, 3716, 3717, 3793, 3797 ] to deeply equal [ 3712, 3713, 3714, 3715, 3716, …(6) ] | clear.test.ts:364
+   the small river frame's seed 312: T's selection at t₁ lacks exactly one node near the plaza, wh | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   the item's small flat frame (30 ha, 6 ha walled), seed 94: T's selection at t₁ lacks exactly tw | AssertionError: expected 1 to be +0 // Object.is equality | clear.test.ts:47
+   small flat frame 19818 | AssertionError: expected '290cdf4c1c6e6599' to be '6eadbfc4e16074d8' // Object.is equality | shore.test.ts:398
+## ontop 20 of 57 []
+   the small river frame's seed 2170, the river beside its plaza: the stage's own boundary would c | AssertionError: expected 617043100.1964126 to be 600805123.8754543 // Object.is equality | clear.test.ts:48
+   the small river frame's seed 145, the river under its plaza: T's own outline crosses the plaza, | AssertionError: expected 189443057.07784596 to be 178617739.53054047 // Object.is equality | clear.test.ts:48
+   the item's small flat frame (30 ha, 6 ha walled), seeds 195 and 1183: T's own contour cuts a pl | AssertionError: expected 151554445.66227677 to be 146141786.888624 // Object.is equality | clear.test.ts:48
+   every slice of the item's small sites keeps its plaza inside and clear, holds the triangles nea | Error: Property failed after 1 tests | clear.test.ts:101
+   rings laid outside the rounded line, where the rounding alone takes the nodes away: held, the l | AssertionError: expected 1472243186.4335458 to be 1445179892.565282 // Object.is equality | clear.test.ts:403
+   the small river frame's seed 312: T's selection at t₁ lacks exactly one node near the plaza, wh | AssertionError: expected 167792421.983235 to be 162379763.20958224 // Object.is equality | clear.test.ts:48
+   the bridge × frame family's index 72 (runBase(SMALL_RIVER, 2973157694)): T's selection at t₁ la | AssertionError: expected 297696232.5509008 to be 292283573.777248 // Object.is equality | clear.test.ts:48
+   the item's small flat frame (30 ha, 6 ha walled), seed 94: T's selection at t₁ lacks exactly tw | AssertionError: expected 173205080.75688773 to be 151554445.66227677 // Object.is equality | clear.test.ts:48
+   seed 1097: T's own contour meets the plaza and its set lacks one node near it; the slice's boun | AssertionError: expected 151554445.66227677 to be 146141786.888624 // Object.is equality | clear.test.ts:48
+   seed 66: T's own contour meets the plaza and its set lacks two nodes near it; the slice's bound | AssertionError: expected 146141786.888624 to be 135316469.34131855 // Object.is equality | clear.test.ts:48
+   seed 573: T's own contour and outline meet the plaza and its set lacks one node near it; the sl | AssertionError: expected 167792421.983235 to be 162379763.20958224 // Object.is equality | clear.test.ts:48
+   seed 98: T's own contour and outline meet the plaza and its set lacks two nodes near it; the sl | AssertionError: expected 173205080.75688773 to be 162379763.20958224 // Object.is equality | clear.test.ts:48
+   small flat frame 81 | AssertionError: expected '783aa8524ba5afca' to be 'f23eee288d3a6ac4' // Object.is equality | shore.test.ts:398
+   small flat frame 136 | AssertionError: expected 'd670b93aafc28035' to be 'c8f6343ad2cf9af7' // Object.is equality | shore.test.ts:398
+   small flat frame 1484 | AssertionError: expected '31db88be9108cc4f' to be '8b132e6e44b96d53' // Object.is equality | shore.test.ts:398
+   small flat frame 1902 | AssertionError: expected 'c8ba6372bae5c717' to be '0d66b161019cb6fc' // Object.is equality | shore.test.ts:398
+   small flat frame 2402 | AssertionError: expected '4ffe8af928165477' to be 'c1ee75d337891738' // Object.is equality | shore.test.ts:398
+   small flat frame 2643 | AssertionError: expected 'c9ce2fc7382ba6af' to be 'ded0284b92b07d4b' // Object.is equality | shore.test.ts:398
+   small flat frame 3716 | AssertionError: expected '9f0c27a192ff5a12' to be 'ef34b59882f126d7' // Object.is equality | shore.test.ts:398
+   small flat frame 19818 | AssertionError: expected '41b5a2d292af3f50' to be '6eadbfc4e16074d8' // Object.is equality | shore.test.ts:398
+## landless 36 of 57 []
+   the small river frame's seed 2170, the river beside its plaza: the stage's own boundary would c | AssertionError: expected 606217782.6491071 to be 600805123.8754543 // Object.is equality | clear.test.ts:48
+   the small river frame's seed 145, the river under its plaza: T's own outline crosses the plaza, | AssertionError: expected 184030398.30419323 to be 178617739.53054047 // Object.is equality | clear.test.ts:48
+   the item's small flat frame (30 ha, 6 ha walled), seeds 195 and 1183: T's own contour cuts a pl | AssertionError: expected 151554445.66227677 to be 146141786.888624 // Object.is equality | clear.test.ts:48
+   every slice of the item's small sites keeps its plaza inside and clear, holds the triangles nea | Error: Property failed after 1 tests | clear.test.ts:101
+   rings laid outside the rounded line, where the rounding alone takes the nodes away: held, the l | AssertionError: expected 1450592551.3389347 to be 1445179892.565282 // Object.is equality | clear.test.ts:403
+   the small river frame's seed 312: T's selection at t₁ lacks exactly one node near the plaza, wh | AssertionError: expected 167792421.983235 to be 162379763.20958224 // Object.is equality | clear.test.ts:48
+   the bridge × frame family's index 72 (runBase(SMALL_RIVER, 2973157694)): T's selection at t₁ la | AssertionError: expected 297696232.5509008 to be 292283573.777248 // Object.is equality | clear.test.ts:48
+   the small river frame's seed 103: T's own set holds every node near the plaza, and the rounding | AssertionError: expected +0 to be 1 // Object.is equality | clear.test.ts:441
+   the item's small flat frame (30 ha, 6 ha walled), seed 94: T's selection at t₁ lacks exactly tw | AssertionError: expected 156967104.4359295 to be 151554445.66227677 // Object.is equality | clear.test.ts:48
+   seed 1097: T's own contour meets the plaza and its set lacks one node near it; the slice's boun | AssertionError: expected 151554445.66227677 to be 146141786.888624 // Object.is equality | clear.test.ts:48
+   seed 66: T's own contour meets the plaza and its set lacks two nodes near it; the slice's bound | AssertionError: expected 140729128.11497128 to be 135316469.34131855 // Object.is equality | clear.test.ts:48
+   seed 573: T's own contour and outline meet the plaza and its set lacks one node near it; the sl | AssertionError: expected 167792421.983235 to be 162379763.20958224 // Object.is equality | clear.test.ts:48
+   seed 98: T's own contour and outline meet the plaza and its set lacks two nodes near it; the sl | AssertionError: expected 167792421.983235 to be 162379763.20958224 // Object.is equality | clear.test.ts:48
+   gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every  | AssertionError: expected { x: 24092, y: -168 } to deeply equal { x: 23283, y: 14 } | shore.test.ts:149
+   small site 1 | AssertionError: expected '3e7bd2cf5bb2a79f' to be '490fd8a8dcbf3d8e' // Object.is equality | shore.test.ts:398
+   small site 2 | AssertionError: expected 'fcbafb242fffd335' to be 'f2470784a7dfed6c' // Object.is equality | shore.test.ts:398
+   small site 3 | AssertionError: expected '7e946d4eb6f2026b' to be 'f3f94e3a3b8c0c1c' // Object.is equality | shore.test.ts:398
+   small site 7 | AssertionError: expected 'af3077432e0b3ae9' to be '0fb485de2a4feb17' // Object.is equality | shore.test.ts:398
+   small site 11 | AssertionError: expected 'e4e16ceab684177f' to be 'a54ba2be33a05a75' // Object.is equality | shore.test.ts:398
+   small site 13 | AssertionError: expected 'f11c8e1b9ee1b282' to be '7a277b005fa570ba' // Object.is equality | shore.test.ts:398
+   small flat frame 81 | AssertionError: expected '333eaabf3e75dfce' to be 'f23eee288d3a6ac4' // Object.is equality | shore.test.ts:398
+   small flat frame 136 | AssertionError: expected 'd670b93aafc28035' to be 'c8f6343ad2cf9af7' // Object.is equality | shore.test.ts:398
+   small flat frame 1229 | AssertionError: expected 'bbf457100031e148' to be '0468c5ae8c09e852' // Object.is equality | shore.test.ts:398
+   small flat frame 1484 | AssertionError: expected '36bf1f3e9be9d4ef' to be '8b132e6e44b96d53' // Object.is equality | shore.test.ts:398
+   small flat frame 1902 | AssertionError: expected '85492ae46d173532' to be '0d66b161019cb6fc' // Object.is equality | shore.test.ts:398
+   small flat frame 2402 | AssertionError: expected 'd125ab5407a07813' to be 'c1ee75d337891738' // Object.is equality | shore.test.ts:398
+   small flat frame 2466 | AssertionError: expected '449193787bd09570' to be '79564311cac5f8b6' // Object.is equality | shore.test.ts:398
+   small flat frame 2643 | AssertionError: expected '914821f975440e54' to be 'ded0284b92b07d4b' // Object.is equality | shore.test.ts:398
+   small flat frame 3529 | AssertionError: expected 'a5d237a723a348af' to be '8f784cf9b6ade7c6' // Object.is equality | shore.test.ts:398
+   small flat frame 3716 | AssertionError: expected '4b3e6396696266e0' to be 'ef34b59882f126d7' // Object.is equality | shore.test.ts:398
+   small flat frame 19818 | AssertionError: expected '9ba713a94d34e4af' to be '6eadbfc4e16074d8' // Object.is equality | shore.test.ts:398
+   river site 3 | AssertionError: expected '56963125e65e6512' to be '4a1a59dc97cb42cd' // Object.is equality | shore.test.ts:398
+   river site 4 | AssertionError: expected '73125b301dc45ff4' to be '2164df52e9e67865' // Object.is equality | shore.test.ts:398
+   river site 21, deck at 0 | AssertionError: expected '85e16624bbe59219' to be 'e5588fcfa7e105da' // Object.is equality | shore.test.ts:398
+   river site 21, deck at 200 m | AssertionError: expected '932dc8bd4f57b487' to be '99b38e0303921d1e' // Object.is equality | shore.test.ts:398
+   river site 25 | AssertionError: expected 'f0a9fa14d7ff4373' to be '7005a9494d6e779c' // Object.is equality | shore.test.ts:398
+## oldrings 40 of 57 []
+   the small river frame's seed 145, the river under its plaza: T's own outline crosses the plaza, | AssertionError: expected +0 to be 1 // Object.is equality | clear.test.ts:82
+   the item's small flat frame (30 ha, 6 ha walled), seeds 195 and 1183: T's own contour cuts a pl | AssertionError: seed 195: expected +0 to be 1 // Object.is equality | clear.test.ts:94
+   the small river frame's seed 312: T's selection at t₁ lacks exactly one node near the plaza, wh | AssertionError: expected +0 to be 1 // Object.is equality | clear.test.ts:429
+   the item's small flat frame (30 ha, 6 ha walled), seed 94: T's selection at t₁ lacks exactly tw | AssertionError: expected +0 to be 1 // Object.is equality | clear.test.ts:448
+   seed 1097: T's own contour meets the plaza and its set lacks one node near it; the slice's boun | AssertionError: expected 0 to be greater than 0 | clear.test.ts:469
+   seed 66: T's own contour meets the plaza and its set lacks two nodes near it; the slice's bound | AssertionError: expected 0 to be greater than 0 | clear.test.ts:469
+   seed 573: T's own contour and outline meet the plaza and its set lacks one node near it; the sl | AssertionError: expected 0 to be greater than 0 | clear.test.ts:469
+   seed 98: T's own contour and outline meet the plaza and its set lacks two nodes near it; the sl | AssertionError: expected 0 to be greater than 0 | clear.test.ts:469
+   gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every | AssertionError: expected [ { ordinal: +0, …(8) }, …(2) ] to deeply equal [ { ordinal: +0, …(8) }, …(2) ] | shore.test.ts:118
+   gate 1, the pond's shore leaving the road inwards: the nearest clear point, one point in every  | AssertionError: expected { x: 7253, y: -24974 } to deeply equal { x: 6841, y: -24253 } | shore.test.ts:149
+   a gate 26.x cm from the shore moves; one a centimetre past 27 cm stands | AssertionError: expected [ { ordinal: +0, …(4) }, …(2) ] to deeply equal [ { ordinal: +0, …(4) }, …(2) ] | shore.test.ts:181
+   a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it | AssertionError: expected { x: 15769, y: -23246 } to deeply equal { x: 3884, y: -15396 } | shore.test.ts:196
+   the same gate with a second shore along the dry part of its edge: never set in the water, its r | AssertionError: expected [ 2916, 2837 ] to not deeply equal [ 2916, 2837 ] | shore.test.ts:209
+   small site 1, gate 2: the nearest clear point would carry a node across the outline, so the gat | AssertionError: expected true to be false // Object.is equality | shore.test.ts:265
+   small site 1, gate 2: with clear points on that side alone, none holds and the route leaves by  | AssertionError: expected [ { x: 21040, y: 13195 } ] to deeply equal [] | shore.test.ts:280
+   small site 16, gate 0: the gate stands on another edge, no gate is lost, T and the boundary kee | AssertionError: expected [ …(2) ] to deeply equal [ …(2) ] | shore.test.ts:308
+   every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to  | AssertionError: expected [] to deeply equal [ [ +0, 'unserved' ] ] | shore.test.ts:335
+   small site 1 | AssertionError: expected 'b2cd2ddc70d495bc' to be '490fd8a8dcbf3d8e' // Object.is equality | shore.test.ts:398
+   small site 2 | AssertionError: expected '78dfdef8920b9122' to be 'f2470784a7dfed6c' // Object.is equality | shore.test.ts:398
+   small site 3 | AssertionError: expected '97686d730e85bdc0' to be 'f3f94e3a3b8c0c1c' // Object.is equality | shore.test.ts:398
+   small site 7 | AssertionError: expected '6d6cd00cbdede741' to be '0fb485de2a4feb17' // Object.is equality | shore.test.ts:398
+   small site 11 | AssertionError: expected 'b631cdad7bd24b9a' to be 'a54ba2be33a05a75' // Object.is equality | shore.test.ts:398
+   small site 13 | AssertionError: expected 'a651ffe8689fda76' to be '7a277b005fa570ba' // Object.is equality | shore.test.ts:398
+   the capped site 4 | AssertionError: expected '0b28ded31dfdef20' to be '800b9395b22dddf7' // Object.is equality | shore.test.ts:398
+   small flat frame 81 | AssertionError: expected '60379ac109874ee3' to be 'f23eee288d3a6ac4' // Object.is equality | shore.test.ts:398
+   small flat frame 136 | AssertionError: expected 'f0f7327047a72a89' to be 'c8f6343ad2cf9af7' // Object.is equality | shore.test.ts:398
+   small flat frame 1229 | AssertionError: expected '5a349590a8550041' to be '0468c5ae8c09e852' // Object.is equality | shore.test.ts:398
+   small flat frame 1484 | AssertionError: expected '101c99c36e4dc1ec' to be '8b132e6e44b96d53' // Object.is equality | shore.test.ts:398
+   small flat frame 1902 | AssertionError: expected 'e981a536badba6d8' to be '0d66b161019cb6fc' // Object.is equality | shore.test.ts:398
+   small flat frame 2402 | AssertionError: expected '9be2a93cc15f7f0a' to be 'c1ee75d337891738' // Object.is equality | shore.test.ts:398
+   small flat frame 2466 | AssertionError: expected '7dc82fe27869d207' to be '79564311cac5f8b6' // Object.is equality | shore.test.ts:398
+   small flat frame 2643 | AssertionError: expected 'e3632e56582c3810' to be 'ded0284b92b07d4b' // Object.is equality | shore.test.ts:398
+   small flat frame 3529 | AssertionError: expected '31a1a4ebde776efd' to be '8f784cf9b6ade7c6' // Object.is equality | shore.test.ts:398
+   small flat frame 3716 | AssertionError: expected 'e029ace8ee9b5fd7' to be 'ef34b59882f126d7' // Object.is equality | shore.test.ts:398
+   small flat frame 19818 | AssertionError: expected 'f2aa4347ddf84dbc' to be '6eadbfc4e16074d8' // Object.is equality | shore.test.ts:398
+   river site 3 | AssertionError: expected 'a4eee1e612453dab' to be '4a1a59dc97cb42cd' // Object.is equality | shore.test.ts:398
+   river site 4 | AssertionError: expected '0fb4a8375c2203ad' to be '2164df52e9e67865' // Object.is equality | shore.test.ts:398
+   river site 21, deck at 0 | AssertionError: expected '646cf9752c28c571' to be 'e5588fcfa7e105da' // Object.is equality | shore.test.ts:398
+   river site 21, deck at 200 m | AssertionError: expected '98c7eed6e567e4db' to be '99b38e0303921d1e' // Object.is equality | shore.test.ts:398
+   river site 25 | AssertionError: expected '1c7a418458dcb374' to be '7005a9494d6e779c' // Object.is equality | shore.test.ts:398

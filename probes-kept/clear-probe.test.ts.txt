@@ -1,0 +1,61 @@
+// The small flat frame (FAM=flat: 30 ha, 6 ha walled), the small site (FAM=site: 400 ha, 30 ha walled) or the small river
+// frame (FAM=river), a range of seeds: how T's own set, contour and outline stand to the plaza, which triangles bring the
+// nodes it lacks, and the slice's land against t1's and against the nodes held. Env: FAM FROM TO OUT.
+import { appendFileSync } from 'node:fs';
+import { it } from 'vitest';
+import { distToSegment2 } from '../../src/siting/geom.js';
+import { keepsClear } from '../../src/siting/levelset.js';
+import { insideRing, levelSet, RIVER_BLUEPRINT, s3Slice, selectNodes, type BaseBlueprint, type S3Slice } from '../../src/index.js';
+import { derived, smallSite, solvedField } from '../siting/support.js';
+void distToSegment2;
+const SMALL_RIVER: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 30 }, walledHa: 6 };
+const { FAM, FROM, TO, OUT } = process.env as Record<string, string>;
+type XY = { x: number; y: number };
+const d = (p: XY, a: XY, b: XY): number => {
+  const [dx, dy] = [b.x - a.x, b.y - a.y];
+  const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
+};
+const o = (a: XY, b: XY, c: XY): number => Math.sign((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
+const gap = (a: XY, b: XY, c: XY, e: XY): number => (o(a, b, c) !== o(a, b, e) && o(c, e, a) !== o(c, e, b) ? 0 : Math.min(d(a, c, e), d(b, c, e), d(c, a, b), d(e, a, b)));
+/** The rounded set with nothing kept clear: the nodes near the plaza it lacks, whether its outline is clear, its contour's points in the plaza. */
+const bare = (s: S3Slice, field: S3Slice['field'], all: number[], mark: (i: number) => string): unknown[] => {
+  const free = levelSet(field, s.threshold.t, { round: { reachCm: 15_000, first: true } });
+  const lack = all.filter((i) => free.selected[i] !== 1);
+  return [lack.length, lack.map(mark).join(''), keepsClear(free.outline, [s.plaza.ring]), free.contour.filter((p) => insideRing(s.plaza.ring, p, true)).length];
+};
+it('probe', { timeout: 7_200_000 }, () => {
+  for (let seed = Number(FROM); seed <= Number(TO); seed += 1) {
+    let s: S3Slice | undefined;
+    if (FAM === 'flat') s = s3Slice(smallSite(seed, { frameAreaHa: 30, walledHa: 6 }));
+    else if (FAM === 'site') s = s3Slice(smallSite(seed));
+    else s = derived(SMALL_RIVER, seed).slice;
+    if (s === undefined) { appendFileSync(OUT, `${String(seed)}\tREFUSED\n`); continue; }
+    const field = solvedField(s);
+    const own = levelSet(field, s.threshold.t);
+    const ring = s.plaza.ring;
+    const { points, adjacency, interior, water } = field.lattice;
+    // Per node: brought by an upward triangle, by a downward one, by one that holds a corner or lies in the ring.
+    const [up, down, held] = [new Set<number>(), new Set<number>(), new Set<number>()];
+    const tri = (t: number[], into: Set<number>): void => {
+      const q = t.map((v) => points[v]);
+      if (Math.min(...q.map((p) => Math.hypot(p.x - ring[0].x, p.y - ring[0].y))) > 30_000) return;
+      const holds = q.some((p) => insideRing(ring, p, true)) || ring.some((p) => insideRing(q, p, true));
+      const near = holds || q.some((a, i) => ring.some((c, j) => gap(a, q[(i + 1) % 3], c, ring[(j + 1) % ring.length]) < 27));
+      for (const v of t) if (interior[v] === 1) { if (near) into.add(v); if (holds) held.add(v); }
+    };
+    for (let i = 0; i < points.length; i += 1) {
+      const [e, ne, nw] = [adjacency[6 * i], adjacency[6 * i + 1], adjacency[6 * i + 2]];
+      if (e !== -1 && ne !== -1) tri([i, e, ne], up);
+      if (ne !== -1 && nw !== -1) tri([i, ne, nw], down);
+    }
+    const near = selectNodes(field, -1, [ring]).selected;
+    const all = [...near].flatMap((v, i) => (v === 1 ? [i] : []));
+    const lack = all.filter((i) => own.selected[i] !== 1);
+    const mark = (i: number): string => `${up.has(i) ? '' : 'D'}${down.has(i) ? '' : 'U'}${held.has(i) ? '' : 'G'}${[0, 1, 2, 3, 4, 5].some((k) => adjacency[6 * i + k] !== -1 && water[adjacency[6 * i + k]] === 1) ? 'W' : ''}${water[i] === 1 ? 'w' : ''}.`;
+    const inn = own.outline.filter((p) => insideRing(ring, p, true)).length;
+    const cin = own.contour.filter((p) => insideRing(ring, p, true)).length;
+    const cell = s.lattice.cellAreaCm2;
+    appendFileSync(OUT, [seed, s.site.land.stagesHa[0], Math.round(s.threshold.landCm2 / cell), Math.round(s.levelSet.landCm2 / cell), all.filter((i) => water[i] === 0).length, lack.length, all.filter((i) => s?.levelSet.selected[i] !== 1).length, cin, inn, keepsClear(own.outline, [ring]), keepsClear(s.levelSet.outline, [ring]), s.bank === null ? 'free' : 'bank', s.lattice.reservedNodes.some((i) => water[i] === 1) ? 'wet' : 'dry', own.filled, lack.map(mark).join(''), ...bare(s, field, all, mark)].join('\t') + '\n');
+  }
+});

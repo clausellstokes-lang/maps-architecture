@@ -1,0 +1,16 @@
+import { it, vi } from 'vitest';
+import { writeFileSync } from 'node:fs';
+import { s3Slice } from '../../src/index.js';
+import { crossingPoint } from '../../src/siting/levelset.js';
+import { EVEN, P, smallSite } from '../siting/support.js';
+const on = { bank: true };
+vi.mock('../../src/siting/bank.js', async (o) => { const real = await o<typeof import('../../src/siting/bank.js')>(); return { ...real, bankOf: (...a: Parameters<typeof real.bankOf>) => (on.bank ? real.bankOf(...a) : { bank: null, later: null }) }; });
+it('deck', () => {
+  const x0 = 24_132; const o: unknown[] = [];
+  for (const old of [true, false]) for (const bank of [true, false]) {
+    on.bank = bank;
+    const s = s3Slice(smallSite(4, { tables: EVEN, ...(old ? { rings: { walls: 2, growth: 1.6 } } : {}), water: { faces: [[P(x0, -100_000), P(x0 + 4_000, -100_000), P(x0 + 4_000, 100_000), P(x0, 100_000)]], decks: [{ id: 'bridge:0', a: P(x0, 5_000), b: P(x0 + 4_000, 5_000) }] } }), { requestedN: 3 });
+    o.push({ old, bank, walls: s.site.land.stagesHa, river: s.report.river, gates: s.gates.map((g) => [g.ordinal, g.at, crossingPoint(s.lattice.points, g.edge[0], g.edge[1], s.levelSet.rounded)]) });
+  }
+  writeFileSync('/home/user/maps-scratch/batch/deck-old.json', o.map((x) => JSON.stringify(x)).join('\n') + '\n');
+});

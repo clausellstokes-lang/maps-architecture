@@ -1,0 +1,16 @@
+code	23	[]	2
+code	145	[]	2
+code	559	[]	2
+code	1619	[]	2
+code	2103	[]	2
+code	2170	[]	1
+code	2190	[]	2
+code	2708	[]	2
+MK1	23	[]	2
+MK1	145	[]	2
+MK1	559	[]	1
+MK1	1619	["S3 E_SELF_INTERSECT"]	undefined
+MK1	2103	["S3 E_SELF_INTERSECT"]	undefined
+MK1	2170	["S3 E_SELF_INTERSECT"]	undefined
+MK1	2190	[]	2
+MK1	2708	[]	2

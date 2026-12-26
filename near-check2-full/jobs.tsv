@@ -1,0 +1,17 @@
+s3-F-WALL-relief-3000-default-	packages/layout/test/enceinte/s3seeds.test.ts	F-WALL — relief-3000 default
+s3-F-WALL-relief-3000-coarse-	packages/layout/test/enceinte/s3seeds.test.ts	F-WALL — relief-3000 coarse
+s3-F-WALL-relief-60-default-	packages/layout/test/enceinte/s3seeds.test.ts	F-WALL — relief-60 default
+s3-F-WALL-relief-60-coarse-	packages/layout/test/enceinte/s3seeds.test.ts	F-WALL — relief-60 coarse
+s3-E-DEGENERATE-relief-3000-default-	packages/layout/test/enceinte/s3seeds.test.ts	E_DEGENERATE — relief-3000 default
+s3-E-DEGENERATE-relief-3000-coarse-	packages/layout/test/enceinte/s3seeds.test.ts	E_DEGENERATE — relief-3000 coarse
+s5-commits	packages/layout/test/enceinte/s5seeds.test.ts	the S5 sources that commit
+s5-later-rungs	packages/layout/test/enceinte/s5seeds.test.ts	later rungs
+chunk-000	packages/layout/test/enceinte/bandslack.test.ts packages/layout/test/enceinte/banks.test.ts packages/layout/test/enceinte/bend.test.ts packages/layout/test/enceinte/chord.test.ts packages/layout/test/enceinte/commit.test.ts packages/layout/test/enceinte/corridor.test.ts	
+chunk-001	packages/layout/test/enceinte/course.test.ts packages/layout/test/enceinte/crossing.test.ts packages/layout/test/enceinte/exact-lines.test.ts packages/layout/test/enceinte/frame.test.ts packages/layout/test/enceinte/fwall.test.ts packages/layout/test/enceinte/gatefloor.test.ts	
+chunk-002	packages/layout/test/enceinte/joined.test.ts packages/layout/test/enceinte/laid.test.ts packages/layout/test/enceinte/oneroad.test.ts packages/layout/test/enceinte/pull.test.ts packages/layout/test/enceinte/q173sites.test.ts packages/layout/test/enceinte/repair.test.ts	
+chunk-003	packages/layout/test/enceinte/sides.test.ts packages/layout/test/enceinte/simplify.test.ts packages/layout/test/enceinte/siteseeds.test.ts packages/layout/test/enceinte/strips.test.ts packages/layout/test/enceinte/trace.test.ts packages/layout/test/enceinte/water.test.ts	
+chunk-004	packages/layout/test/enceinte/ways.test.ts packages/layout/test/enceinte/words.test.ts packages/layout/test/siting/apart.test.ts packages/layout/test/siting/bank.test.ts packages/layout/test/siting/clear.test.ts packages/layout/test/siting/course.test.ts	
+chunk-005	packages/layout/test/siting/decks.test.ts packages/layout/test/siting/field.test.ts packages/layout/test/siting/fixture.test.ts packages/layout/test/siting/fwall.test.ts packages/layout/test/siting/gates.test.ts packages/layout/test/siting/geom.test.ts	
+chunk-006	packages/layout/test/siting/join.test.ts packages/layout/test/siting/land.test.ts packages/layout/test/siting/lattice-rows.test.ts packages/layout/test/siting/lattice.test.ts packages/layout/test/siting/levelset.test.ts packages/layout/test/siting/moved-gates.test.ts	
+chunk-007	packages/layout/test/siting/one-selection.test.ts packages/layout/test/siting/picks.test.ts packages/layout/test/siting/plaza.test.ts packages/layout/test/siting/radius.test.ts packages/layout/test/siting/rings.test.ts packages/layout/test/siting/rounded.test.ts	
+chunk-008	packages/layout/test/siting/selection.test.ts packages/layout/test/siting/shore.test.ts packages/layout/test/siting/span-water.test.ts packages/layout/test/siting/stage-edge.test.ts packages/layout/test/siting/threshold.test.ts packages/layout/test/siting/wide.test.ts	
