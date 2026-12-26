@@ -1,12 +1,13 @@
 // The stage-1 boundary keeps the main plaza inside and clear (Q122's siting share, M0-c-02 S6's N-61; hardening round S4,
 // C-0496): the lattice triangles within the attraction distance of the plaza's reservation are selected whole
 // (`levelSet`'s `keepClear`), so the boundary the trace pins never crosses the core it must enclose (§4.2 S3 (9),
-// F-WALL). The cell M0-x-06's Q52 E 1918289972 (bridge × frame, the small river frame) refused S3 with F-WALL "crosses
-// the core" because the slice's own boundary — OUR OWN INTERMEDIATE — crossed the plaza: a node just outside the plaza,
-// between its side and the river, lay beyond t₁ (the plaza's ring and the river block T there).
+// F-WALL). Without it a town of the small river frame refused S3 with F-WALL "crosses the core" (Q52 E, M0-x-06's bridge ×
+// frame cell 1918289972), because the slice's own boundary — OUR OWN INTERMEDIATE — crossed the plaza: a node just outside the
+// plaza, between its side and the river, lay beyond t₁ (the plaza's ring and the river block T there).
 // The slice's selection is rounded (C-0602): it holds every node of the triangles near the plaza whatever its share, and
-// its land is the threshold's own, the nodes so held no longer coming on top of it. The premise, that T's own selection
-// lacks one or two of those nodes, is read on T's own set.
+// its land is the threshold's own, the nodes so held no longer coming on top of it — but where they alone are more than the
+// threshold's land: then the land is theirs. A town draws its walls by its key (Q293), and a first wall of 1.2 to 3 ha about the
+// plaza is common on the small frames. The premise, that T's own selection lacks one or two of those nodes, is read on T's own set.
 import { LATTICE } from '@plat/kernel';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
@@ -35,6 +36,11 @@ function lacks(s: S3Slice, selected: Uint8Array): number {
   return judged(s, s.plaza.ring).filter((i) => selected[i] !== 1).length;
 }
 
+/** T's own set rounded as stage 1's is, with no ring kept clear. */
+function roundedAlone(s: S3Slice): S3Slice['levelSet'] {
+  return levelSet(solvedField(s), s.threshold.t, { round: { reachCm: 15_000, first: true } });
+}
+
 /** The clearing's promise on a slice: T's own set lacks `own` nodes of the triangles near the plaza, the slice's none, its land t₁'s. */
 function expectHeld(s: S3Slice, own: number): void {
   expect(lacks(s, levelSet(solvedField(s), s.threshold.t).selected)).toBe(own);
@@ -47,39 +53,63 @@ function expectHeld(s: S3Slice, own: number): void {
 const CLEAR = { inside: 0, clear: true, contourIn: 0, gatesIn: 0 };
 
 describe("the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496)", () => {
-  it("Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza", { timeout: 300_000 }, () => {
-    const { model, report } = runBase(SMALL_RIVER, 1918289972, { kind: 'all' });
-    // before the round: S3 refused E_SELF_INTERSECT "F-WALL: the trace crosses the core …" (checks/M0-c-02-notes.md N-61)
+  /** The town of the small river frame through every stage, its S3 without a bug and committed: its slice, T's own level set, and which nodes near the plaza that lacks. */
+  function riverTown(seed: number): { s: S3Slice; own: S3Slice['levelSet']; without: number[] } {
+    const { model, report } = runBase(SMALL_RIVER, seed, { kind: 'all' });
     expect(report.bugs.filter((b) => b.stage === 'S3')).toEqual([]);
     expect(model.data.get('s3.commit') as S3Commit | undefined).toBeDefined();
     const s = model.data.get('s3.slice') as S3Slice;
-    // the river runs under the plaza on this seed
     expect(s.site.water.faces.length).toBeGreaterThan(0);
-    expect(s.lattice.reservedNodes.some((i) => s.lattice.water[i] === 1)).toBe(true);
-    // T's own set lacks one of the nodes: the one between the plaza's side and the river
-    expect(againstPlaza({ ...s, levelSet: levelSet(s.field, s.threshold.t) })).toMatchObject({ clear: false });
-    expectHeld(s, 1);
+    const own = levelSet(solvedField(s), s.threshold.t);
+    return { s, own, without: judged(s, s.plaza.ring).filter((i) => own.selected[i] !== 1) };
+  }
+  const besideWater = (s: S3Slice, i: number): boolean => [0, 1, 2, 3, 4, 5].some((d) => s.lattice.water[s.lattice.adjacency[6 * i + d]] === 1);
+
+  it("the small river frame's seed 2170, the river beside its plaza: the stage's own boundary would cross the plaza; S3 commits, its boundary clear of it", { timeout: 300_000 }, () => {
+    // Of seeds 1 to 2 170 the first on which the rounding alone lays its outline across the plaza and the land is t₁'s. Without the
+    // clearing S3 refuses it: E_SELF_INTERSECT "F-WALL: the trace crosses the core …" (checks/M0-c-02-notes.md N-61).
+    const { s, own, without } = riverTown(2170);
+    expect(without.filter((i) => besideWater(s, i)).length).toBe(2);
+    expect(againstPlaza({ ...s, levelSet: own }).contourIn).toBe(2);
+    expect(againstPlaza({ ...s, levelSet: roundedAlone(s) })).toMatchObject({ clear: false });
+    expectHeld(s, 3);
   });
 
-  it("the item's small flat frame (30 ha, 6 ha walled), seeds 81 and 118: T's own contour cuts a plaza corner; the boundary keeps it clear", () => {
-    for (const seed of [81, 118]) {
+  it("the small river frame's seed 145, the river under its plaza: T's own outline crosses the plaza, a node between the plaza's side and the river lies beyond t₁; the boundary is clear", { timeout: 300_000 }, () => {
+    // Of seeds 1 to 145 the first with all this that the rounding alone would leave a node out on.
+    const { s, own, without } = riverTown(145);
+    expect(s.lattice.reservedNodes.some((i) => s.lattice.water[i] === 1)).toBe(true);
+    expect(without.filter((i) => besideWater(s, i)).length).toBe(1);
+    expect(againstPlaza({ ...s, levelSet: own })).toMatchObject({ clear: false });
+    expect(lacks(s, roundedAlone(s).selected)).toBe(1);
+    expectHeld(s, 2);
+  });
+
+  it("the item's small flat frame (30 ha, 6 ha walled), seeds 195 and 1183: T's own contour cuts a plaza corner; the boundary keeps it clear", () => {
+    // Of seeds 1 to 1 183 the first two on which T's set lacks one node, its contour has one vertex inside the plaza and the rounding
+    // alone (nothing kept clear) would leave a node near the plaza out.
+    for (const seed of [195, 1183]) {
       const s = s3Slice(smallSite(seed, { frameAreaHa: 30, walledHa: 6 }));
       // T's selection alone: one contour vertex inside the plaza
       expect(againstPlaza({ ...s, levelSet: levelSet(solvedField(s), s.threshold.t) }).contourIn, `seed ${String(seed)}`).toBe(1);
+      expect(lacks(s, roundedAlone(s).selected)).toBeGreaterThan(0);
       expectHeld(s, 1);
     }
   });
 
-  it("every slice of the item's small sites keeps its plaza inside and clear, holds the triangles near it and has t₁'s land", { timeout: 120_000 }, () => {
+  it("every slice of the item's small sites keeps its plaza inside and clear, holds the triangles near it and has t₁'s land, or theirs where that is more", { timeout: 120_000 }, () => {
     fc.assert(
       fc.property(fc.integer({ min: 1, max: 2_000_000 }), fc.constantFrom(6, 30), (seed, walledHa) => {
         const s = s3Slice(smallSite(seed, { frameAreaHa: walledHa === 6 ? 30 : 400, walledHa }));
         expect(againstPlaza(s)).toEqual(CLEAR);
         expect(lacks(s, s.levelSet.selected)).toBe(0);
-        expect(s.levelSet.landCm2).toBe(s.threshold.landCm2);
+        // The land t₁ gives, to the node; the nodes held come whole, and are the land where they alone are more (C-0602 (1), C-1020).
+        const held = judged(s, s.plaza.ring).length * s.lattice.cellAreaCm2;
+        expect(s.levelSet.landCm2).toBe(Math.max(s.threshold.landCm2, held));
         expect(s.levelSet.rings).toBe(1);
       }),
-      { numRuns: 40 },
+      // The example is a town whose held nodes are more than t₁'s land (1.41 ha for 1.19): few of the seeds drawn are.
+      { numRuns: 40, examples: [[1_992_177, 6]] },
     );
   });
 
@@ -200,12 +230,12 @@ function trianglesOf(s: S3Slice): [number, number, number][] {
   return out;
 }
 
-/** C-0496 (2) read independently: the interior vertices of every triangle within REACH of `ring`, sorted. */
-function judged(s: S3Slice, ring: readonly Pt[]): number[] {
+/** C-0496 (2) read independently: the interior vertices of every triangle within REACH of `ring` (of those `counts` takes), sorted. */
+function judged(s: S3Slice, ring: readonly Pt[], counts: (t: readonly number[]) => boolean = () => true): number[] {
   const { points, interior } = s.lattice;
   const out = new Set<number>();
   for (const t of trianglesOf(s)) {
-    if (gapOf(t.map((v) => points[v]), ring) < REACH) for (const v of t) if (interior[v] === 1) out.add(v);
+    if (counts(t) && gapOf(t.map((v) => points[v]), ring) < REACH) for (const v of t) if (interior[v] === 1) out.add(v);
   }
   return [...out].sort((a, b) => a - b);
 }
@@ -380,18 +410,32 @@ describe('a rounded selection holds the triangles near a ring kept clear (C-0602
 });
 
 describe("the clearing on the registered family's slices (C-0496; round S5's pins of the s4 check's F1 / F2)", () => {
-  // M0-x-06's cell/bridge × frame family on the small river frame (C-0496's declared shift): index 39, whose added node
-  // only a downward triangle near the plaza brings (F1), and index 72, whose added node only the side-gap reach brings (F2)
-  for (const [index, seed] of [
-    [39, 1220771869],
-    [72, 2973157694],
-  ] as const) {
-    it(`the bridge × frame family's index ${String(index)} (runBase(SMALL_RIVER, ${String(seed)})): T's selection at t₁ lacks exactly one node near the plaza, the slice's none`, { timeout: 300_000 }, () => {
-      const { model } = runBase(SMALL_RIVER, seed, { kind: 'all' });
-      const s = model.data.get('s3.slice') as S3Slice;
-      expectHeld(s, 1);
-    });
-  }
+  /** Is the triangle an upward one: a node with its east and its north-east neighbour? */
+  const upward = (s: S3Slice) => (t: readonly number[]): boolean => t.some((v) => t.includes(s.lattice.adjacency[6 * v]) && t.includes(s.lattice.adjacency[6 * v + 1]));
+  /** Does the triangle hold a corner of the plaza, or the plaza one of the triangle's? */
+  const holds = (s: S3Slice) => (t: readonly number[]): boolean => {
+    const tri = t.map((v) => s.lattice.points[v]);
+    return tri.some((p) => inClosed(s.plaza.ring, p)) || s.plaza.ring.some((p) => inClosed(tri, p));
+  };
+  /** How many of the nodes T's own set lacks the triangles that `counts` takes would bring. */
+  const brought = (s: S3Slice, counts: (t: readonly number[]) => boolean): number => {
+    const own = levelSet(solvedField(s), s.threshold.t).selected;
+    return judged(s, s.plaza.ring, counts).filter((i) => own[i] !== 1).length;
+  };
+
+  it("the small river frame's seed 312: T's selection at t₁ lacks exactly one node near the plaza, which only a downward triangle brings (F1), the slice's none", { timeout: 300_000 }, () => {
+    // Of seeds 1 to 312 the first with one such node, which the rounding alone would leave out too.
+    const s = runBase(SMALL_RIVER, 312, { kind: 'all' }).model.data.get('s3.slice') as S3Slice;
+    expect(brought(s, upward(s))).toBe(0);
+    expect(lacks(s, roundedAlone(s).selected)).toBe(1);
+    expectHeld(s, 1);
+  });
+
+  it("the bridge × frame family's index 72 (runBase(SMALL_RIVER, 2973157694)): T's selection at t₁ lacks exactly one node near the plaza, which only the side gap brings (F2), the slice's none", { timeout: 300_000 }, () => {
+    const s = runBase(SMALL_RIVER, 2973157694, { kind: 'all' }).model.data.get('s3.slice') as S3Slice;
+    expect(brought(s, holds(s))).toBe(0);
+    expectHeld(s, 1);
+  });
 
   it("the small river frame's seed 103: T's own set holds every node near the plaza, and the rounding alone would drop one: the slice holds it", { timeout: 300_000 }, () => {
     const s = runBase(SMALL_RIVER, 103, { kind: 'all' }).model.data.get('s3.slice') as S3Slice;
@@ -399,29 +443,24 @@ describe("the clearing on the registered family's slices (C-0496; round S5's pin
     expectHeld(s, 0);
   });
 
-  it("the item's small flat frame (30 ha, 6 ha walled), seed 19818: T's selection at t₁ lacks exactly two nodes near the plaza, the slice's none (F2)", () => {
-    const s = s3Slice(smallSite(19818, { frameAreaHa: 30, walledHa: 6 }));
+  it("the item's small flat frame (30 ha, 6 ha walled), seed 94: T's selection at t₁ lacks exactly two nodes near the plaza, one of which only the side gap brings (F2), the slice's none", () => {
+    // Of seeds 1 to 94 the first with two nodes, one of them so, that the rounding alone would leave out.
+    const s = s3Slice(smallSite(94, { frameAreaHa: 30, walledHa: 6 }));
+    expect(brought(s, holds(s))).toBe(1);
+    expect(lacks(s, roundedAlone(s).selected)).toBe(2);
     expectHeld(s, 2);
   });
 });
 
-// Round S6 (N-s4c-3; the s4 closing check's notes): seeds of the 30 ha / 6 ha flat frame on which T's own contour meets the
-// plaza, beyond 81 and 118 (above) — each a fixed case, since the property's 40 random seeds rarely meet one (23 of the seeds
-// 1 – 3 000 do; read again with the land's grain and quality on, C-0604). On 1603, 1635, 2126 and 2402 T's own outline meets it
-// too; on 1635 and 1902 T's set lacks TWO nodes.
-describe("the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled)", () => {
+// Seeds of the 30 ha / 6 ha flat frame on which T's own contour meets the plaza, beyond 195 and 1183 (above): the first of each of
+// the four forms the property tells apart (T's outline meets the plaza too, or not; T's set lacks one node, or two), of seeds 1 to
+// 1 097. On each the rounding alone would leave a node near the plaza out, T's own set encloses no pocket and the slice's land is t₁'s.
+describe("the clearing on the small flat frame's fixed seeds (30 ha, 6 ha walled)", () => {
   const CASES: readonly (readonly [seed: number, own: number, outlineToo: boolean])[] = [
-    [324, 1, false],
-    [1484, 1, false],
-    [1603, 1, true],
-    [1635, 2, true],
-    [1785, 1, false],
-    [1902, 2, false],
-    [2126, 1, true],
-    [2402, 1, true],
-    [2466, 1, false],
-    [2689, 1, false],
-    [2931, 1, false],
+    [1097, 1, false],
+    [66, 2, false],
+    [573, 1, true],
+    [98, 2, true],
   ];
   for (const [seed, own, outlineToo] of CASES) {
     it(`seed ${String(seed)}: T's own ${outlineToo ? 'contour and outline meet' : 'contour meets'} the plaza and its set lacks ${own === 1 ? 'one node' : 'two nodes'} near it; the slice's boundary keeps it clear`, () => {
@@ -429,8 +468,9 @@ describe("the clearing on the small flat frame's fixed seeds (round S6's pins of
       const field = solvedField(s);
       const before = againstPlaza({ ...s, levelSet: levelSet(field, s.threshold.t) });
       expect(before.contourIn).toBeGreaterThan(0);
-      if (outlineToo) expect(before).toMatchObject({ clear: false });
-      if (outlineToo) expect(before.inside).toBeGreaterThan(0);
+      expect(before.clear).toBe(!outlineToo);
+      expect(before.inside > 0).toBe(outlineToo);
+      expect(lacks(s, roundedAlone(s).selected)).toBeGreaterThan(0);
       expectHeld(s, own);
       // Unrounded with the plaza kept clear, the set is T's and exactly those nodes, none of them the pocket fill's.
       const plain = levelSet(field, s.threshold.t);

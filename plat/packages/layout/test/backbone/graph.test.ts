@@ -306,6 +306,15 @@ describe('where a course crosses itself, and the cut there (c-03 S5)', () => {
     expect(at([[0, 0], [1000, 0], [1020, 0], [1020, 1000]])).toBeNull();
     expect(at([[0, 0], [0, 20], [1000, 20], [1000, -500], [200, -20], [200, -500]])).toEqual([1, 3]);
     expect(at([[0, 20], [1000, 20], [1000, -500], [200, -20], [200, -500]])).toBeNull();
+    // §3.6 step 1 drops a point nearer than 25 cm to the last one kept, step 2 lands one on the nearest point laid within 26 cm:
+    // (1010, 15), 25 cm on, is (1000, 0) again; (1011, 15), 24.2 cm on, is gone.
+    expect(at([[0, 0], [1000, 0], [1030, 0], [1010, 15], [1010, 1000]])).toEqual([1, 2]);
+    expect(at([[0, 0], [1000, 0], [1030, 0], [1011, 15], [1011, 1000]])).toBeNull();
+    // So two points 26 cm apart are one, and the segments beside them neighbours. Only the last point stays: another street may
+    // have laid it before, here 26 cm off the first segment.
+    expect(at([[0, 0], [1000, 0], [1026, 0], [2000, 500]])).toBeNull();
+    expect(at([[0, 0], [1000, 0], [1026, 0]])).toBeNull();
+    expect(at([[0, 0], [1000, 0], [1000, 500], [500, 51], [500, 26]])).toEqual([0, 3]);
     // The loop ends at the last point of a short stretch.
     expect(at([[0, 0], [1000, 0], [1000, 500], [500, 500], [500, 480], [500, -500]])).toEqual([0, 4]);
     // The insertion keeps a pinned point and drops the one before it: the course's end, and a held point.
@@ -348,11 +357,28 @@ describe('where a course crosses itself, and the cut there (c-03 S5)', () => {
     const line: XY[] = [[-1000, 0], [0, 0], [1000, 0]];
     expect(meet(line, [[0, -1000], [0, 0], [0, 1000]])).toEqual([true]);
     expect(meet(line, [[0, 0], [0, 1000]])).toEqual([true]);
-    // Two chains of one street: a point of the one within √2 · 26 cm of a point of the other, but not one laid into the end they share.
+    // Two chains of one street: the later is laid on the points of the earlier, from √2 · 26 cm.
     expect(meet(line, [[0, 36], [0, 1000]])).toEqual([false]);
     expect(meet(line, [[0, 36], [0, 1000]], true)).toEqual([true]);
     expect(meet(line, [[0, 37], [0, 1000]], true)).toEqual([false]);
+    // Near the end they share a point is laid into it, the other end too: 30 cm off it, and 37.
     expect(meet(p, [[1000, 0], [1000, 30], [1000, 1000]], true)).toEqual([false]);
+    expect(meet(p, [[1000, 0], [2000, 0], [2000, 1000], [1000, 30]], true)).toEqual([true]);
+    expect(meet(p, [[1000, 0], [2000, 0], [2000, 1000], [1000, 37]], true)).toEqual([false]);
+    // But (31, 19) is laid on (0, 36), which is nearer; (31, 17) into the end. And from the end, where (36, 0) is laid, the
+    // next segment runs past (0, 36): at 20.6 cm, and at 29.3.
+    const up: XY[] = [[-1000, 1000], [0, 36], [0, 0]];
+    expect(meet(up, [[0, 0], [31, 19], [1000, 19]])).toEqual([false]);
+    expect(meet(up, [[0, 0], [31, 19], [1000, 19]], true)).toEqual([true]);
+    expect(meet(up, [[0, 0], [31, 17], [1000, 17]], true)).toEqual([false]);
+    expect(meet(up, [[0, 0], [36, 0], [700, 1000]])).toEqual([false]);
+    expect(meet(up, [[0, 0], [36, 0], [700, 1000]], true)).toEqual([true]);
+    expect(meet(up, [[0, 0], [36, 0], [1400, 1000]], true)).toEqual([false]);
+    // As near to both: the lower takes it, then the leftmost.
+    expect(meet([[-1000, 1000], [0, 34], [0, 0]], [[0, 0], [32, 17], [1000, 17]], true)).toEqual([false]);
+    expect(meet([[-1000, -1000], [0, -34], [0, 0]], [[0, 0], [32, -17], [1000, -17]], true)).toEqual([true]);
+    expect(meet([[1000, -1000], [34, 0], [0, 0]], [[0, 0], [17, 32], [17, 1000]], true)).toEqual([false]);
+    expect(meet([[-1000, -1000], [-34, 0], [0, 0]], [[0, 0], [-17, 32], [-17, 1000]], true)).toEqual([true]);
   });
 
   it('cuts the loop between them, keeps the points given, and returns a course with no crossing as it is', () => {

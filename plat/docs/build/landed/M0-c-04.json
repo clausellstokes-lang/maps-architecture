@@ -1,14 +1,14 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-c-04",
-  "lane": "session/wall-group-21",
-  "lanes": ["build/M0-c-04", "build/M0-c-04-fix1", "build/M0-c-04-fix-s1", "build/M0-c-04-fix-s2", "build/M0-c-04-fix-s3", "build/M0-c-04-consolidate-1", "build/M0-c-04-fix-s4", "build/M0-c-04-fix-s5", "build/M0-c-04-fix-s6", "session/c04s6-seams-1", "session/e02s2-seams-1", "build/M0-c-04-fix-s7", "session/wall-seams-1", "session/wall-group-3", "session/wall-group-5", "session/wall-group-6", "build/M0-c-04-fix-s9", "session/wall-group-7", "session/wall-group-11", "build/M0-c-04-fix-s10", "build/M0-c-01-fix-s18", "session/wall-group-13", "build/M0-c-04-fix-s14", "session/wall-group-16", "build/M0-c-04-fix-s15", "build/M0-c-04-fix-s16", "session/wall-group-18", "session/wall-group-20", "session/wall-group-21"],
+  "lane": "session/wall-group-22",
+  "lanes": ["build/M0-c-04", "build/M0-c-04-fix1", "build/M0-c-04-fix-s1", "build/M0-c-04-fix-s2", "build/M0-c-04-fix-s3", "build/M0-c-04-consolidate-1", "build/M0-c-04-fix-s4", "build/M0-c-04-fix-s5", "build/M0-c-04-fix-s6", "session/c04s6-seams-1", "session/e02s2-seams-1", "build/M0-c-04-fix-s7", "session/wall-seams-1", "session/wall-group-3", "session/wall-group-5", "session/wall-group-6", "build/M0-c-04-fix-s9", "session/wall-group-7", "session/wall-group-11", "build/M0-c-04-fix-s10", "build/M0-c-01-fix-s18", "session/wall-group-13", "build/M0-c-04-fix-s14", "session/wall-group-16", "build/M0-c-04-fix-s15", "build/M0-c-04-fix-s16", "session/wall-group-18", "session/wall-group-20", "session/wall-group-21", "session/wall-group-22"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-26T05:07:05.594Z",
+  "date": "2026-12-26T06:01:23.553Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/growth/boundary.ts", "plat/packages/layout/src/growth/mainRoads.ts", "plat/packages/layout/src/growth/clusters.ts", "plat/packages/layout/src/growth/shared.ts", "plat/packages/layout/src/growth/wallside.ts", "plat/packages/layout/test/growth/s5ab/"],
-  "counts": { "created": 62, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "counts": { "created": 63, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
     { "path": "plat/packages/layout/src/growth/boundary.ts", "status": "created", "sha256": "598aa7b06b3931ce8ca8ef9a299a074dcfec3fab39ac849610953cd4568af773", "size": 74506 },
     { "path": "plat/packages/layout/src/growth/clusters.ts", "status": "created", "sha256": "1b8b0af14654063eee5cf18e6e66da94272e2c62e4b415d40b623bfee5f003e7", "size": 35499 },
@@ -51,6 +51,7 @@
     { "path": "plat/packages/layout/test/growth/s5ab/resettle.test.ts", "status": "created", "sha256": "6c0590b66fb0c2fdb10713f4310435860449e6a120c3f08b2f33f9730406fe7f", "size": 7458 },
     { "path": "plat/packages/layout/test/growth/s5ab/ribbon.test.ts", "status": "created", "sha256": "0dbec3b06af8354f357b5f981859af48d000ef43bf19ec23d2d09b5e6604f6cd", "size": 17064 },
     { "path": "plat/packages/layout/test/growth/s5ab/rivertown.ts", "status": "created", "sha256": "539a16d46fef50f25135732adc18664eaa25afd10e4b3807c74adf5f62899986", "size": 2603 },
+    { "path": "plat/packages/layout/test/growth/s5ab/road-reach.test.ts", "status": "created", "sha256": "869c4510a16fee67c191081147fc545b9cfb92bfa672f7657009253c36d66c77", "size": 1254 },
     { "path": "plat/packages/layout/test/growth/s5ab/second-try.test.ts", "status": "created", "sha256": "c8f7fe131a91299981eb80e27a12f6d8046b6b0d167ad276f307cb6d85778405", "size": 8497 },
     { "path": "plat/packages/layout/test/growth/s5ab/shared-line.test.ts", "status": "created", "sha256": "6e94d26fd5598f11c17c57a258e69fc859c25001c94e410a93dbbce7545ce82d", "size": 17169 },
     { "path": "plat/packages/layout/test/growth/s5ab/shared-towns.test.ts", "status": "created", "sha256": "2dd5c64a6d1acf8c7658f705fbd22f82cf506124767b1d57b10397b0b424c152", "size": 21440 },
@@ -76,14 +77,14 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0268", "L-0279", "L-0360", "L-0372", "L-0393", "L-0511", "L-0708", "L-0765", "L-0825", "L-0828", "L-0830", "L-0991", "L-0993", "L-1171", "L-1172", "L-1202", "L-1206", "L-1208", "L-1212", "L-1214", "L-1216", "L-1217", "L-1280", "L-1281", "L-1330", "L-1350", "L-1351", "L-1352", "L-1430"],
-      "lines": ["2ac99534690301d5", "0a0c8a897091427f", "b3d57b9ee1d2bd5e", "772b76bacce237e7", "0fc55083b62c9560", "e524726d2c84398c", "88ed84958201406d", "ac4acf44f1c43bb5", "d0f30881d850b9e5", "d6e5a37cc0ae0da9", "69d817c18ef83a77", "13fe1eb11485db26", "1671f93e79e3ec08", "0c5b900be91692f9", "52040bfbcb7a4eb9", "c671fca9c4fe86c0", "6095789e7095aca5", "cb3a8a64d772afe0", "396a4ec7b47a1587", "7cee6753fc06457e", "507f84cc606f0bd0", "f2d25dd499e6f175", "7241f5ee3e21c9fd", "971ee3cd211e17dc", "9065379fa03cac87", "8cd2ea36444846b9", "9de340c11c6b522c", "e1cc08aabc303693", "aeff160570d4de85"],
+      "ids": ["L-0268", "L-0279", "L-0360", "L-0372", "L-0393", "L-0511", "L-0708", "L-0765", "L-0825", "L-0828", "L-0830", "L-0991", "L-0993", "L-1171", "L-1172", "L-1202", "L-1206", "L-1208", "L-1212", "L-1214", "L-1216", "L-1217", "L-1218", "L-1280", "L-1281", "L-1330", "L-1350", "L-1351", "L-1352", "L-1430"],
+      "lines": ["2ac99534690301d5", "0a0c8a897091427f", "b3d57b9ee1d2bd5e", "772b76bacce237e7", "0fc55083b62c9560", "e524726d2c84398c", "88ed84958201406d", "ac4acf44f1c43bb5", "d0f30881d850b9e5", "d6e5a37cc0ae0da9", "69d817c18ef83a77", "13fe1eb11485db26", "1671f93e79e3ec08", "0c5b900be91692f9", "52040bfbcb7a4eb9", "c671fca9c4fe86c0", "6095789e7095aca5", "cb3a8a64d772afe0", "396a4ec7b47a1587", "7cee6753fc06457e", "507f84cc606f0bd0", "f2d25dd499e6f175", "f2ae47bfe9e606b7", "7241f5ee3e21c9fd", "971ee3cd211e17dc", "9065379fa03cac87", "8cd2ea36444846b9", "9de340c11c6b522c", "e1cc08aabc303693", "aeff160570d4de85"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0244", "C-0248", "C-0285", "C-0292", "C-0303", "C-0354", "C-0452", "C-0475", "C-0501", "C-0575", "C-0750", "C-0770", "C-0790", "C-0800", "C-0801", "C-0802", "C-0860"],
-      "lines": ["a2b20aab4f07de05", "f158608849e882fa", "b51faa50a3b6ab09", "e9eb5616446dacf1", "abb886e6d6c62690", "b83fd873a9fc5128", "296e69a6000fa43e", "8bfd7c191d9c0aeb", "b0d0e944b85db7a6", "07ddcd26249597f0", "a12ad73bf961e1aa", "4edf42504925c10f", "482702ab02d00aa0", "36a3b9641d525fb4", "7056cdbfb559c96c", "762c347b063f5023", "65184a8bbda8cfad"],
+      "ids": ["C-0244", "C-0248", "C-0285", "C-0292", "C-0303", "C-0354", "C-0452", "C-0475", "C-0501", "C-0575", "C-0750", "C-0770", "C-0790", "C-0800", "C-0801", "C-0802", "C-0860", "C-1320"],
+      "lines": ["a2b20aab4f07de05", "f158608849e882fa", "b51faa50a3b6ab09", "e9eb5616446dacf1", "abb886e6d6c62690", "b83fd873a9fc5128", "296e69a6000fa43e", "8bfd7c191d9c0aeb", "b0d0e944b85db7a6", "07ddcd26249597f0", "a12ad73bf961e1aa", "4edf42504925c10f", "482702ab02d00aa0", "36a3b9641d525fb4", "7056cdbfb559c96c", "762c347b063f5023", "65184a8bbda8cfad", "67f542f983556c40"],
       "removed": []
     }
   ]

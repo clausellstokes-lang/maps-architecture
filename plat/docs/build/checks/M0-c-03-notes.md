@@ -999,3 +999,104 @@ The mutants are the check's own, word for word, each alone in the lane's mirror,
 the 42 of the closing check's run by name. RELATED@1000 is not run (the round's entry). No test of the folder reads sources from disk (J812).
 
 **Gates** (after the last edit): `install --frozen-lockfile` 0; `lint` 0 (probe-red ok); `build` 0; `corepack pnpm scan` 0 unreviewed.
+
+## Hardening round S8 (lane `build/M0-c-03-fix-s8`, 2026-12-26): the builder's line-by-line outcome
+
+The session's round on five rare faults of the first main streets (queue rows Q301, Q308, Q324, Q347, Q362). Choices row C-1000, ledger row L-1680. One container, linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib, Node 24.12.0.
+Read outside plat/, both named by the brief: `docs/validation/first-streets-2026-12-26/` (`trial/`, whose `prototype.patch` is the starting form) and the names in `docs/validation/spec-c03-s6-2026-12-23/`. Base: the integration tree before this round, a copy of it in
+`/home/user/maps-scratch/waves/build-M0-c-03-s8/base/`; probes, counts and logs in that folder; mutants only in the lane's mirror.
+
+| line | outcome | where |
+|---|---|---|
+| 1, Q301: two streets that meet off the lattice have no junction | **FIXED** (declared shift), PINNED | `graph.ts` `joinMeetings`, `meetingOf`, `withPoint`; `commit.ts`, before each of the two graphs |
+| 2, Q308: two streets that share an end, read as the kernel lays them | **FIXED** (no town moves), PINNED | `graph.ts` `laidCourse` for `laidPoints`, `crossingOf`, `coursesMeet` |
+| 3, Q324: a loop that holds a held point | **FIXED** (no town moves), PINNED | `graph.ts` `withoutCrossings`' `free`, `turnedOver`; `commit.ts` `withoutSpurs` |
+| 4, Q347: a road that goes round the town | **FIXED** (declared shift), PINNED | `stage.ts` `rimByGround`, `ROUND_WAY` |
+| 5, Q362: a road cut at a wet node of the map's edge | **FIXED** (declared shift), PINNED | `stage.ts` `toEdge` |
+
+LINES 2, 4 and 5 are the prototype's code; LINE 3 is too, its call written anew. No export of an index is added, `joinMeetings` is reached by path only.
+
+### LINE 1: where the build differs from the prototype
+
+* **A crossing whose rounded place stands within 26 cm of an end takes that end's place**, as (3) of the line says. The prototype laid nothing there, and the two streets kept a crossing without a junction: an end 26.0 to 26.7 cm off the other street is no point of (2), but the rounding may bring the
+  crossing to within 26 cm of it. Found on made pairs: (-5067, -1320) (4203, 1001) and (-22, -30) (1036, -3875). No town of the count has one.
+* **A place that gave way laid again:** the line asks what breaks without that rule. I found nothing that breaks: 450 000 made sets of two to seven streets through one small spot all ended without it, and one of them came out differently. Cut down, it is the pin: five streets, where the place (3, 0) gives way to (2, -30), and
+  the crossing of the second and the last street rounds to (3, 0) again. With the rule that crossing stays without a point; without the rule it gets one. The rule stays because the proof that the reading ends rests on it: each point laid is one more place on a street or takes a place away for good, and both are finite. See N-s8-1.
+* The boxes of two segments are read by one function now (`boxesApart`), for `passNear` and for `meetingOf`.
+
+### LINE 3: the property, and what stays
+
+* `made.mts` of the trial, seeds 1 to 6 000, on the base and on the tree: refused 463 -> 153, of which one (seed 85) the base commits, with a crossing of the road and the street that has no junction. The property in `meet.test.ts` runs the first 1 200: 90 refused on the base, 32 on the tree, named there one by one; each of them has a road that ends on the
+  point that would have to go, or turns back over its own pinned end.
+* **The line's sentence on the held point holds but for a spur's tip.** Of those 1 200 towns 46 lose their held point to the spur cut, which is older (c-03 S3) and drops a held point as it drops any that is not pinned; they are the same 46 on the base, named in the test. Not changed: the line leaves the spur cut alone. See N-s8-2.
+
+### The count (S1 to S4 of the 1 280 towns, `trial/count.mts`, base and tree)
+
+| | base | tree |
+|---|---|---|
+| towns refused / parts `unserved` / bug entries | 0 / 21 / 0 | 0 / 21 / 0 |
+| crossings of two streets without a junction | 1 | 0 |
+| ends of a chain within 26 cm of a chain that does not hold them (towns) | 6 (3) | 0 |
+| way vertices of two ways without a junction row | 0 | 0 |
+| roads led to a point of their own: how many, the longest against the straight line | 77, 6.29 times | 77, 1.67 times (relief-3000 CITY 52) |
+| roads that end more than 1 m short of the map's edge | 7 | 5: small river 2, 8, 13, 170, 227, as S3 gave them |
+| chains laid unsmoothed | 51 of 12 875 | 41 of 12 868 |
+
+**Moved: 8, every other town the same to the byte by S4.** Digest base -> tree (first 8 hex):
+
+| town | line | what moves | digest |
+|---|---|---|---|
+| relief-3000 at the test size 61 | 1 | `gate:0/in` runs through gate 2; unsmoothed 3 -> 1 | 94389752 -> ac99f927 |
+| relief-3000 at the test size 64 | 1 | a street of gate 2 runs through gate 0; 3 -> 1 | d1718582 -> 49ba4bf7 |
+| relief-3000 at the test size 81 | 1 | `gate:0/in` runs through gate 2; 3 -> 1 | fcc4057e -> cda9a324 |
+| relief-3000 at the test size 89 | 1 | `gate:1/in` runs through gate 2, no crossing beside it; 3 -> 0 | d9ced655 -> 3368b5ea |
+| relief-3000 at the test size 19 | 1 | no fault by the counter: `gate:2/in` came in with a node 20 cm beside another gate and, smoothed, passed it 11.4 m off; it runs through that gate now | 0b2b9855 -> e59153ff |
+| small river 58 | 4 | `gate:0/out` ends on the west side; 1 161 m -> under twice the straight line; chains 6 -> 4, unsmoothed 1 -> 0 | 970b9a06 -> 874cd9a6 |
+| river CITY 21 | 5 | `gate:4/out` 29.3 m short -> on the edge | 864db58b -> a4760700 |
+| river at the test size 30 | 5 | `gate:2/out` 29.3 m short -> on the edge | 8ac63438 -> b5614ee9 |
+
+The base was counted by the round itself; it equals the trial's count of the base in every digest, and the tree equals the trial's mended prototype in the 258 towns that has.
+
+**The later main roads (M0-c-04).** S1 to S5 on both sides over 216 towns (at the test size relief-60 1-60, river 1-60, relief-3000 1-20; small river 1-60; river CITY 1-10 and 21; flat 1-5), 307 later roads, none refused on either side.
+S5 moves in the four of these towns whose S4 moves (relief-3000 19 and river 30 at the test size, small river 58, river CITY 21). One later road is another: river CITY 21 `way:67` ends 29.3 m short of the map's edge, 0 on the base. S4's road of gate 4 stands now on the dry node it ended at, and S5b's search takes the wet rim node beside it.
+Relief-60 at the test size 11 `way:6` stays 9 m short: its course ends at the wet node. No test of `growth/` is edited.
+
+### Pins and mutants
+
+`meet.test.ts` is new (25 cases). In `graph.test.ts` the pins of LINE 2. Rewritten, as the lines say: in `commit.test.ts` the positive control of `W_STRETCH_SHARED` (the points of both held), 'a shortcut that crosses the part's own course …' and 'of another street, though the boxes of the two stand apart'; in `outward.test.ts` the made lattices (their water) and the cut on a bridge.
+The case of the boxes keeps its old pin by a new pair: two streets 27 cm apart as they come, nearer than 26 once the one is smoothed.
+
+Mutants, 61, all red (`mut.py`; at 10 runs, seed 1, on `meet`, `commit` and `graph`, which are green without a mutant):
+
+| ids | the faults |
+|---|---|
+| A1, A18, A19 | the routes not joined; joined before the second graph alone; before the first alone (the made town whose shared street is promoted) |
+| A2, A3, A4, A21, A22, A25 | crossings alone; the reach at 25, at 27 (the three places together); the farther of two ends first; the next end not tried; of two as near the upper |
+| A5, A6, A7, A24 | a held point never gives way; a pin does; the pin not copied; the hold copied |
+| A8, A9, A10, A11, A12 | a deck's span read; the places of the spans not moved; a shared end passed over; one meeting a pair; the pairs read once |
+| A13, A14, A15, A16, A20 | gives way in one route alone; a place that gave way laid again; the first end and not the nearer; a place laid twice; one route alone asked whether the point may go |
+| A17, A23, A26 | the crossing rounded down; a crossing near an end not laid (the prototype), for either street |
+| B1 to B9 | LINE 2: step 1 at 26 cm; no point on its own vertex; the last point like any other; the first vertex within reach; the upper of two; 26 cm between two chains of one way; one order alone; the vertices it lies on not counted; the reach asked of every two chains |
+| C1 to C12 | LINE 3: the loop whole or not at all; `free` not asked, always yes, always no; only the point before, only the one after; an end may go; the readings with `free` first; the joins round a held point, and past a neighbour, not asked for `clear`; a held neighbour goes; `free` not asked of a neighbour |
+| D1 to D6 | LINE 4: the way round not asked; dry before it; counted in edges; decks open; the factor at 8, at 1.2 (the made case at 1.82 times) |
+| E1 to E7 | LINE 5: the cut does not move; one node at most; no bound; the whole course; nodes far from the frame; the foot alone; the first nodes cut |
+| X1 | the boxes of two chains compared without reach (`commit.ts`) |
+
+### NEAR and the neighbour folders
+
+**NEAR** (`packages/layout/test/backbone`, full strength, `near.sh`, seed 326566654, on the final bytes but for two comments of `meet.test.ts`, which was run again: 25 of 25): 16 files, 203 green and 26 red. The same run on the base has the same 26 with the same words: the 24 of the folder on `base-reds-j3d.txt`, and the two of `simple.test.ts` on relief-3000 109, which run at full strength only.
+No test of the folder reads sources from disk (J812).
+
+**The five neighbour folders** (`packages/layout/test/{siting,enceinte,growth,pipeline,districts}`, once at 10 runs, seed 779804154): 140 files, 1 602 green and 163 red (siting 94, enceinte 8, growth 54, pipeline 6, districts 1). All the reds of these folders on `base-reds-j3d.txt` are among them, 148.
+The 15 that are not on it and 19 with other words were run on the base, same strength and seed: every one is red there too, with the same words. They are the join of M0-c-04 S15, one before this base: `growth/s5ab` `later-bank` (12), `towns-relief-60` (3), `later-towns` (1), `growth/s5cd` `capacity` (4), `edge` (2), `prune` (2), `rim` (2), `seeds` (3), `trim` (3), and `siting/selection` (2: a write to `source.T` in `growth/mainRoads.ts`).
+No red is the round's: no named town moved here, and no rule of the design broke.
+
+**Gates** (after the last edit): `install --frozen-lockfile` 0; `lint` 0 (probe-red ok); `build` 0; `corepack pnpm scan` 121 hits, 121 allowed, 0 unreviewed. RELATED@1000 is not run (the round's entry).
+
+### Notes for the session
+
+* **N-s8-1 (rare, fails safely).** Two streets can keep a crossing without a common point where three streets or more each bring a point of their own to one spot of some 35 cm: 34 of 40 000 made triples (the trial had 28 of 20 000), and the five streets above. No town has it. The kernel lays the crossing, and both streets fall back to their lattice courses.
+* **N-s8-2 (older than the round).** The spur cut takes a held point that is the tip of a spur, though the comment on `isKept` says no cut may take one from a course. Made streets alone; no town of the count was looked at for it.
+* **N-s8-3 (M0-c-04's).** A search in S5b that prefers a dry rim node, as `rimByGround` does in S4, would mend river CITY 21 `way:67` and relief-60 11 `way:6` (above).
+* **N-s8-4.** `joinMeetings` moves a street by at most 26 cm and does not ask whether the moved piece meets the water, the plaza or the wall, as `arterialGraph`'s merge, which moves by up to 8 m, does not. A street moved over a shore would fall to the refusal of C-0250. None of the 1 280 towns is refused.
+* The four things the round's text leaves alone stand as it says: the gates left `unserved` in eleven towns (S3's plaza in the river), N-s11-7, the five roads of small river that S3 ends on a wet bank, the long roads down the 3 000 m hill.
