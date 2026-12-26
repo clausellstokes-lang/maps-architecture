@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { fieldSources } from '../../src/siting/field.js';
 import type { XY } from '../../src/siting/geom.js';
 import { crossingAt, landShare, roundSelection, spannedWater, type Rounded, type RoundOptions } from '../../src/siting/rounded.js';
-import { buildLattice, levelSet, marchingRings, selectNodes, siteCosts, type Field, type Lattice } from '../../src/index.js';
+import { buildLattice, levelSet, marchingRings, selectNodes, siteCosts, type Field, type Lattice, type LevelSet } from '../../src/index.js';
 import { derived, P, RELIEF_60, SEEDS, sharpest, sliceOf, smallSite, solvedField } from './support.js';
 
 const M = 100;
@@ -599,23 +599,25 @@ describe('a bank the rounding takes itself: the water between two banks of the r
     }
   });
 
-  // Two CITY towns where the rounding takes a bank itself: of 188 looked at four do. At seed 188 the bar holds for every length of way; at
-  // the other three (23, 38, 169) two far sides of the town's own shape stand 480 to 1 390 m apart with a little over twice as much way
-  // between them, which is no fold. At seed 23 the edge comes back to within 16 m of itself after 50 m of way without the rule, and there
-  // the same bar is read for ways of up to 400 m.
+  // Two CITY towns where the rounding takes a bank itself: of 188 looked at six do. At seed 188 the bar holds for every length of way; at
+  // the other five (23, 38, 64, 127, 169) two far sides of the town's own shape stand 480 to 1 390 m apart with a little over twice as much
+  // way between them, which is no fold. At seed 23 the edge comes back to within 16 m of itself after 50 m of way without the rule, and
+  // there the same bar is read for ways of up to 400 m.
   for (const [seed, upTo] of [[188, Infinity], [23, 40_000]] as const) {
     it(`relief-60 at CITY, seed ${String(seed)}: S3 commits, and no two sides of the edge fold onto one another`, { timeout: 300_000 }, () => {
       const { bugs, slice } = derived(RELIEF_60, seed);
       expect(bugs).toEqual([]);
       if (slice === undefined) throw new Error('no slice');
       const { levelSet: set, plaza: square, threshold } = slice;
-      // The premise: the wall crosses the river, and a value there is not the one the banks of the threshold's land give.
+      // The premise: the wall crosses the river, and by the banks of the threshold's land alone water between two banks stays out.
       expect(slice.bank).toBeNull();
       const field = solvedField(slice);
       const L = field.lattice;
       const first = firstValues(L, levelSet(field, threshold.t, { keepClear: [square.ring] }).selected);
-      const share = set.rounded?.share ?? new Float64Array(0);
-      expect([...share.keys()].filter((i) => L.interior[i] === 1 && L.water[i] === 1 && share[i] !== 1 && share[i] !== first[i]).length).toBeGreaterThan(0);
+      const { share, level } = set.rounded as NonNullable<LevelSet['rounded']>;
+      // The nodes held about the plaza have the value 1.
+      const once = atLevel(L, first.map((v, i) => (share[i] === 1 ? 1 : v)), level, fieldSources(L));
+      expect(leftOut(L, { selected: once.sel }).length).toBeGreaterThan(0);
       expect(leftOut(L, set)).toEqual([]);
       const ring = set.outline;
       const s = [0];
