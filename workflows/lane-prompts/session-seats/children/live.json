@@ -1098,13 +1098,13 @@
    "session": "session_01FE9mExBccsxDawDT1x1Xvw",
    "branch": "wip/child-e03s6",
    "created": "2026-12-26T03:26Z",
-   "round": "M0-e-03 S6 (rivers), trial first, on bd8386643",
+   "round": "M0-e-03 S6 landed 06:22Z (07338001c), closing check runs; behind it S9, two lines on side rivers (Q408)",
    "lanes": [
     "build/M0-e-03-fix-s6",
     "check/M0-e-03-close-s6"
    ],
    "base": "bd8386643 (wip/wall-joined-3)",
-   "ids": "NEXT 8; L-1800, C-1060 on",
+   "ids": "NEXT 8 for S6, 10 for S9; L-1800, C-1060 on",
    "again": "M0-e-03 S6, six lines, bound and building since 05:31Z (901c1e2d6 on its branch): a body cut into parts is kept only where its last own water ends at another water or at the map's edge (41 of 47); NEXT 8",
    "class": 2,
    "plain": "what is left of the rivers",
