@@ -1,4 +1,4 @@
-// The districts of a town planned side by side (§4.6; M0-b-03, hardening rounds S11 and S12). A plan reads what a neighbour's lanes
+// The districts of a town planned side by side (§4.6; M0-b-03, hardening rounds S11 to S13). A plan reads what a neighbour's lanes
 // left on a street the two share: a portal within the gap, a vertex. So districts that share a vertex of their outlines
 // are never planned from the same state:
 //   * districts in lineage order, each into the first group that holds no district it shares an outline vertex with;
@@ -6,7 +6,7 @@
 //     the plans are written in lineage order;
 //   * L_ref and the three work limits are read of every district as the stage begins;
 //   * at the end, land recorded at whose corner a later group's lane has ended is read once more on the finished map
-//     (`PlanHow.settled`).
+//     (`PlanHow.settled`); a piece the finished map no longer shows is told to the stage (`PlanStage.lost`).
 // All of it hangs on the town alone: not on the order the districts are handed over in, a worker, a clock or a slot.
 //
 // THE COMMIT RUNG (§5.2 F-CUT). A plan is proved before it is written (prove.ts), on the one record made of it, and that
@@ -16,7 +16,7 @@
 //     read of it as the stage began, and without every lane barred so far; `Planned.commit` counts the plans made again,
 //     `MOST_COMMITS` at most;
 //   * where no lane can be named, or the last of those plans is refused too, today's form cuts the district whole
-//     (`PlanStage.today`), and `Planned.today` says after what refusal.
+//     (`PlanStage.today`), and `Planned.today` says after what refusal. `Planned.refusals` holds them all, in order.
 // This comes after the other plans of the group are written, district by district in lineage order.
 import { compareKeys, outgoing, pointLocate, type KernelResult, type LatticePoint, type LineageHash, type Plat, type PlatKey } from '@plat/kernel';
 import { compareLineage, type Id } from '@plat/model';
@@ -44,6 +44,8 @@ export interface PlanStage<J extends PlanJob> {
   write(items: readonly Proved<J>[]): KernelResult<unknown>;
   /** Cuts the district by today's form whole: its own batch, its widths and its live list entered by itself. */
   today(job: J): KernelResult<unknown>;
+  /** The stage's end: so many pieces of the district's recorded land, read again on the finished map, were not found there. */
+  lost(job: J, pieces: number): void;
 }
 
 /** A plan that holds its proof, with the record that was proved: null for a plan without a lane. */
@@ -61,6 +63,10 @@ export interface Planned<J extends PlanJob> {
   readonly plan: DistrictPlan | null;
   /** The commit rung: how many plans were made again after a refusal. */
   readonly commit: number;
+  /** Every refusal of a plan of the district, in order: the first `commit` were each followed by a new plan; one more is `today`. */
+  readonly refusals: readonly PlanRefusal[];
+  /** The pieces of its land the stage's end read again and did not find (ladder.ts `record`); the plan's own count is in its `counts`. */
+  readonly lost: number;
   /** The refusal after which today's form cut the district; null where a plan was written. */
   readonly today: PlanRefusal | null;
   /** Today's form refused it too: the district stays uncut. */
@@ -110,11 +116,16 @@ export function planInGroups<J extends PlanJob>(jobs: readonly J[], stage: PlanS
     const refused = writeGroup(items, stage);
     items.forEach((item, k) => {
       const why = refused.get(item);
-      planned[group[k]] = { group: g, ...(why === undefined ? { job: item.job, plan: item.plan, commit: 0, today: null, refused: null } : again(item, why, entries[group[k]], stage, parts, how)) };
+      planned[group[k]] = { group: g, ...(why === undefined ? { job: item.job, plan: item.plan, commit: 0, refusals: [], lost: 0, today: null, refused: null } : again(item, why, entries[group[k]], stage, parts, how)) };
     });
   });
-  if (how.settled) for (const { job, plan } of planned) if (plan !== null) settleOnMap(plan, stage.plat(), stage.key, () => stage.read(job), parts, how);
-  return planned;
+  if (!how.settled) return planned;
+  return planned.map((x) => {
+    if (x.plan === null) return x;
+    const { lost } = settleOnMap(x.plan, stage.plat(), stage.key, () => stage.read(x.job), parts, how);
+    if (lost > 0) stage.lost(x.job, lost);
+    return { ...x, lost };
+  });
 }
 
 /** A plan with the one record made of it, and what its proof says. */
@@ -152,16 +163,18 @@ function again<J extends PlanJob>(first: Prepared<J>, why: PlanRefusal, entry: P
   const barred: (readonly LatticePoint[])[] = [];
   let { plan } = first;
   let refusal = why;
+  const refusals = [why];
   while (refusal.lane >= 0 && barred.length < MOST_COMMITS) {
     barred.push(plan.lanes[refusal.lane].chain);
     const item = prepare(job, planDistrict(stage.read(job), stage.input(job), parts, how, entry, barred), parts);
     const next = writeOne(item, stage);
-    if (next === null) return { job, plan: item.plan, commit: barred.length, today: null, refused: null };
+    if (next === null) return { job, plan: item.plan, commit: barred.length, refusals, lost: 0, today: null, refused: null };
     plan = item.plan;
     refusal = next;
+    refusals.push(next);
   }
   const r = stage.today(job);
-  return { job, plan: null, commit: barred.length, today: refusal, refused: r.ok ? null : { code: r.code, detail: r.detail } };
+  return { job, plan: null, commit: barred.length, refusals, lost: 0, today: refusal, refused: r.ok ? null : { code: r.code, detail: r.detail } };
 }
 
 /** The recorded land of a plan at one of whose corners the map has another number of streets than the plan left there. */
@@ -181,19 +194,19 @@ export function reachedLater(plan: DistrictPlan, plat: Plat, key: PlatKey): Stop
   return plan.stopped.filter((s) => s.corners.some((c) => isReached(c.vertex, net.out[c.vertex].filter((h) => net.pairLevel[h >> 1] <= 1).length)));
 }
 
-/** Reads the land a later lane reached again, on a fresh copy of the district; how many pieces were read and how many had changed. */
-export function settleOnMap(plan: DistrictPlan, plat: Plat, key: PlatKey, read: () => Town, parts: PlanParts, how: PlanHow): { read: number; moved: number } {
-  const done = { read: 0, moved: 0 };
+/** Reads the land a later lane reached again, on a fresh copy of the district; how many pieces were read, had changed, were not found. */
+export function settleOnMap(plan: DistrictPlan, plat: Plat, key: PlatKey, read: () => Town, parts: PlanParts, how: PlanHow): { read: number; moved: number; lost: number } {
+  const done = { read: 0, moved: 0, lost: 0 };
   const late = reachedLater(plan, plat, key);
   if (late.length === 0) return done;
   const town = read();
   const edgeOf = edgeReader(parts, how.necks);
   for (const s of late) {
     const face = faceWith(town, parts, s.seed, -1);
-    if (face < 0) continue;
     done.read += 1;
-    const now = edgeOf(town, face);
-    if (now.ok && record(plan.blockFaces, s, now.value)) done.moved += 1;
+    const now = face < 0 ? null : edgeOf(town, face);
+    const was = now?.ok === true ? record(plan.blockFaces, s, now.value) : 'lost';
+    if (was !== 'same') done[was] += 1;
   }
   return done;
 }

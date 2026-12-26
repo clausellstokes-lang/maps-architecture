@@ -152,7 +152,8 @@
       "bands",
       "middle",
       "source",
-      "epoch"
+      "epoch",
+      "order"
     ],
     "enceinte": [
       "trace",

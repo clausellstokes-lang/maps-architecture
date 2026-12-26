@@ -21,6 +21,7 @@ import {
   type FcutRecord,
   type FullRecord,
 } from '../../src/bentcut/index.js';
+import { ARENA } from './support.js';
 
 const NO_REPORT = { report: undefined } as never;
 
@@ -45,7 +46,7 @@ describe('the F-CUT counters', () => {
   it('the bounded run’s depth-0 ladder is the whole run’s: the same rungs, kernel calls, outcome and faces left', { timeout: 600_000 }, () => {
     let compared = 0;
     for (const kind of ['concave', 'holed'] as const) {
-      for (let i = 0; i < 4; i += 1) {
+      for (let i = 0; i < 12; i += 1) {
         const face = faceAt(kind, i, 3);
         const seed = districtSeed(kind, 3, i);
         const bounded = faceDistrict(face.polygon, seed, { workLimits: depthOneLimits(), deepFactor: NO_DEEP });
@@ -61,14 +62,15 @@ describe('the F-CUT counters', () => {
         expect(dw.faces.find((f) => f.depth === 0)).toEqual(top);
         expect(db.stops[0]).toEqual(dw.stops[0]);
         const addr = top?.face;
-        expect(db.rungs.filter((r) => r.face === addr)).toEqual(dw.rungs.filter((r) => r.face === addr));
+        // A face that stops draws its interior in the whole run alone (the bounded one's deep factor): a spine is no rung of the ladder.
+        expect(db.rungs.filter((r) => r.face === addr)).toEqual(dw.rungs.filter((r) => r.face === addr && r.rung !== 'deep'));
         // The bound took: nothing below depth 1 was cut in the bounded run.
         expect(db.faces.every((f) => f.depth <= 1)).toBe(true);
         expect(db.faces.filter((f) => f.depth === 1).every((f) => f.outcome === 'work_cut' && f.kernelCalls === 0)).toBe(true);
         if (top?.outcome === 'cut' || top?.outcome === 'slit') compared += 1;
       }
     }
-    expect(compared).toBeGreaterThan(2);
+    expect(compared).toBeGreaterThan(6);
   });
 });
 
@@ -196,19 +198,23 @@ describe('the substitution residue per district (soft ≤ 5 %, reported)', () =>
     }
     // The record's ladders are every depth of S8's own report (F-CUT judges them all): read against a direct runS8.
     let deeper = 0;
-    // holed #28 of seed 5: a ladder below depth 0 costs more kernel calls (2) than the face's own (1).
-    for (const t of [...residueTasks(2, 5), { phase: 'full' as const, kind: 'holed' as const, i: 28, seed: 5 }]) {
-      const r = runFull(t);
-      const fd = faceDistrict(faceAt(t.kind, t.i, t.seed).polygon, districtSeed(t.kind, t.seed, t.i));
-      const own = runS8(fd.input, NO_REPORT);
-      expect(own.ok).toBe(true);
-      if (!own.ok) continue;
-      const faces = own.value.infill.report.districts[0].faces;
-      expect(r.ladders.n).toBe(faces.length);
-      expect(r.ladders.maxCalls).toBe(Math.max(...faces.map((f) => f.kernelCalls)));
-      expect(r.work).toEqual(own.value.infill.report.districts[0].work);
-      const top = faces.find((f) => f.depth === 0)?.kernelCalls ?? 0;
-      if (faces.some((f) => f.depth > 0 && f.kernelCalls > top)) deeper += 1;
+    // The arena's ladder, whose count of a face is above one: holed #1 of seed 5 has a ladder below depth 0 that costs more
+    // kernel calls than the face's own. The registered fabric counts the one lane it writes.
+    for (const t of [...residueTasks(2, 5), { phase: 'full' as const, kind: 'holed' as const, i: 1, seed: 5 }]) {
+      for (const form of [{}, ARENA]) {
+        const r = runFull(t, { s8: (input, ctx) => runS8({ ...input, ...form }, ctx) });
+        const fd = faceDistrict(faceAt(t.kind, t.i, t.seed).polygon, districtSeed(t.kind, t.seed, t.i));
+        const own = runS8({ ...fd.input, ...form }, NO_REPORT);
+        expect(own.ok).toBe(true);
+        if (!own.ok) continue;
+        const faces = own.value.infill.report.districts[0].faces;
+        expect(r.ladders.n).toBe(faces.length);
+        expect(r.ladders.maxCalls).toBe(Math.max(...faces.map((f) => f.kernelCalls)));
+        expect(r.work).toEqual(own.value.infill.report.districts[0].work);
+        const top = faces.find((f) => f.depth === 0)?.kernelCalls ?? 0;
+        if (faces.some((f) => f.depth > 0 && f.kernelCalls > top)) deeper += 1;
+        if (form !== ARENA) expect(r.ladders.maxCalls).toBeLessThanOrEqual(1);
+      }
     }
     expect(deeper).toBeGreaterThan(0);
   });

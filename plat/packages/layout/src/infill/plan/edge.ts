@@ -1,7 +1,7 @@
 // What the streets' bands leave of a face, read on the copy (§3.7; §4.6 step 8; M0-b-03, hardening round S11): the record the kernel's exact
 // region is read from, made of the copy (`regionRecord`), and the parts of an edge as S8 names them. bentCutFabric.ts
 // has the same small readings of a kerb (`outerRings`, `withHoles`, `insidePart`, `partSeeds`) for the arena; they are
-// written again here over the plan's own pole, for that file stays as it is until the switch.
+// written again here over the plan's own pole, for the arena's ladder stays whole beside the plan (fabric.ts).
 import { area2, compareKeys, LATTICE, ok, type KernelResult, type LatticePoint } from '@plat/kernel';
 import { insideFace, type XY } from '../sides.js';
 import { poleOf } from './judge.js';

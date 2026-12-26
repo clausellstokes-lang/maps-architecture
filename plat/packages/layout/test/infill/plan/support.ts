@@ -1,22 +1,15 @@
-// The plan-first tests' support (M0-b-03, hardening round S11): the kernel's functions by path, a district of a fixture as S8
-// hands it to its fabric, and the arena's ladder on the exact edge beside the plan.
+// The plan-first tests' support (M0-b-03, hardening rounds S11 to S13): a district of a fixture as S8 hands it to its fabric, and S8
+// with the arena's ladder on the exact edge beside the plan.
 import { err, ok } from '@plat/kernel';
 import { loadTable, type Table } from '@plat/tables';
-import { exactRegionOfRecord } from '../../../../kernel/src/arr/exactPlain.js';
 import { exactRegionOfFace } from '../../../../kernel/src/arr/kerb.js';
-import { closeNecks } from '../../../../kernel/src/arr/necks.js';
-import { loadSubdivision, proveSubdivision } from '../../../../kernel/src/faces/loadSubdivision.js';
-import * as net from '../../../../kernel/src/faces/net.js';
-import { judge } from '../../../../kernel/src/faces/netLand.js';
 import type { GranularityBands } from '../../../src/index.js';
 import type { KerbRead } from '../../../src/infill/bentCutFabric.js';
 import type { Planned, PlanJob, WrittenPlan } from '../../../src/infill/plan/groups.js';
 import { AS_THE_ARENA, planDistrict, type DistrictPlan, type PlanHow, type PlanInput } from '../../../src/infill/plan/ladder.js';
-import type { PlanParts } from '../../../src/infill/plan/parts.js';
+import { PARTS, type PlanParts } from '../../../src/infill/plan/parts.js';
 import { readDistrict, type Town } from '../../../src/infill/plan/town.js';
 import { GROUND, type Fixture } from '../fabric/support.js';
-
-export const PARTS: PlanParts = { ...net, judge, proveSubdivision, loadSubdivision, exactRegionOfRecord, closeNecks };
 
 /** The kerb's reader of the arena's ladder in every comparison: the exact region, a refusal handed on. */
 export const exactEdge: KerbRead = (o, face, widths) => {
@@ -69,7 +62,6 @@ export function firstPlans<J extends PlanJob>(planned: readonly Planned<J>[]): W
 export function lanePoints(plan: DistrictPlan): string[] {
   return plan.lanes.map((l) => l.on.cut.vertices.map((v) => `${String(plan.town.net.x[v])},${String(plan.town.net.y[v])}`).join(' '));
 }
-
 
 /** A ring as a text, from its first point. */
 export const ringText = (ring: readonly { readonly x: number; readonly y: number }[]): string => ring.map((q) => `${String(q.x)},${String(q.y)}`).join(' ');

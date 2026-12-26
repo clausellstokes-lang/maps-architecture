@@ -10,13 +10,14 @@
 // 2 394 m² west part from a 1 554 m² east part. The ladder reads the larger; where the face stops and the deep-interior
 // rule splits it, one child FACE holds a part of the block and the whole other component: before this round its seed
 // was that larger component's pole (`kerbSeed` without the parent — shown here on each run), outside the block.
-// Fixture seeds 4 and 2 split it (a through alley and a back lane; found by a sweep of seeds 1–12, where 4, 9, 10, 12
-// and 2 split the face); every split block of both runs is read the same way.
+// Fixture seed 4 splits it by an alley (of seeds 1–150, 63 split the face, none by a back lane: it is too wide for the 45 m of the
+// face at the depths of M0-s-02 S2); made 55 m deep, seed 24 splits it by a back lane. Every split block of both runs is read the
+// same way.
 import { readFileSync } from 'node:fs';
 import { pointLocate, STAGES, type KernelTx, type LatticePoint } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
 import { kerbSeed, wayWidthCm, type BlockFaces, type S8Output } from '../../../src/index.js';
-import { fixture, GROUND, kerbNow, P, runFixture, waySegments, type Fixture } from './support.js';
+import { ARENA, fixture, GROUND, kerbNow, P, runFixture, waySegments, type Fixture } from './support.js';
 
 type XY = { readonly x: number; readonly y: number };
 
@@ -128,14 +129,14 @@ function partAreas(stop: readonly XY[], s: Spine): Map<number, number> {
 /** A batch that writes nothing, for a read of the open overlay. */
 const READ: KernelTx = { key: GROUND, level: 1, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: STAGES.S8 }, stage: STAGES.S8, rederivesFrom: STAGES.S8, workLimit: 100_000_000 };
 
-/** The face: 100 m × 45 m at (40 m, 100 m), a dead-end lane from its north side at x = 100 m to 1.5 m off its south side. */
+/** The face: 100 m × 45 m (or `depth`) at (40 m, 100 m), a dead-end lane from its north side at x = 100 m to 1.5 m off its south side. */
 const OX = 4_000;
 const OY = 10_000;
 const FACE_A = P(OX + 3_000, OY + 2_250);
 const FACE_B = P(OX + 8_000, OY + 2_250);
 
 /** The two-district fixture with the face inside its west district (both of the face's components the district's). */
-function twoDistrictsWithDeadEnd(seed: number): Fixture {
+function twoDistrictsWithDeadEnd(seed: number, depth = 4_500): Fixture {
   const W = 40_000;
   const H = 30_000;
   return fixture(
@@ -143,8 +144,8 @@ function twoDistrictsWithDeadEnd(seed: number): Fixture {
     [
       { id: 'way:ring', cls: 'secondary', widthCm: 600, points: [P(0, 0), P(W, 0), P(W, H), P(0, H)], closed: true },
       { id: 'way:art', cls: 'primary', widthCm: 1000, points: [P(W / 2, 0), P(W / 2, H)] },
-      { id: 'way:db', cls: 'lane', widthCm: 300, points: [P(OX, OY), P(OX + 10_000, OY), P(OX + 10_000, OY + 4_500), P(OX, OY + 4_500)], closed: true },
-      { id: 'way:dead', cls: 'lane', widthCm: 300, points: [P(OX + 6_000, OY + 4_500), P(OX + 6_000, OY + 150)] },
+      { id: 'way:db', cls: 'lane', widthCm: 300, points: [P(OX, OY), P(OX + 10_000, OY), P(OX + 10_000, OY + depth), P(OX, OY + depth)], closed: true },
+      { id: 'way:dead', cls: 'lane', widthCm: 300, points: [P(OX + 6_000, OY + depth), P(OX + 6_000, OY + 150)] },
     ],
     [
       { seeds: [P(2_000, 2_000), FACE_A], prosperity: 0.3, density: 0.5 },
@@ -196,15 +197,16 @@ describe('a split child’s seed lies inside the parent’s kerb at the cut, on 
     expect(strictlyIn(outer.find((r) => area2(r) === 2_394 * 2e4) ?? [], FACE_A)).toBe(true);
   });
 
-  for (const seed of [4, 2]) {
-    it(`fixture seed ${String(seed)}: the face splits; each child's seed lies in the block's part on its side, never in the other component`, { timeout: 300_000 }, () => {
-      const f = twoDistrictsWithDeadEnd(seed);
+  for (const [seed, depth, interior] of [[4, 4_500, 'through_alley'], [24, 5_500, 'back_lane']] as const) {
+    it(`fixture seed ${String(seed)}: the face splits (${interior}); each child's seed lies in the block's part on its side, never in the other component`, { timeout: 300_000 }, () => {
+      const f = twoDistrictsWithDeadEnd(seed, depth);
       const out = runFixture(f);
       const rows = readSplits(f, out);
       // The target: the split block whose kerb at the cut is one of the face's two components.
       const target = rows.filter((r) => strictlyIn(r.block.kerb, FACE_A) || strictlyIn(r.block.kerb, FACE_B));
       expect(target).toHaveLength(1);
       const t = target[0];
+      expect(out.blocks.find((b) => b.id === t.block.block)?.interior).toBe(interior);
       // Both parts have area, and neither is seedless (two seeds, one a side — read above).
       for (const side of [-1, 1]) expect(t.areas.get(side) ?? 0).toBeGreaterThan(100);
       // Before this round (`kerbSeed` without the parent, the largest component of kerb(child)): the child holding the
@@ -409,11 +411,11 @@ describe('the CITY reproductions: integrated 4 and 7, fusion 3 (J318) — red be
 describe('a split child whose kerb holds no part of the parent’s records no seed — fewer seeds than L1 faces, never a wrong one (notes N-26 C11; queue row L25)', () => {
   // The test-side fault `noParentPart` reads every split child against a parent part far from the district, so no
   // component of kerb(child) lies inside it: the case C-0338 (2) refuses (a point of another component would be a wrong
-  // seed), on the fixture's honest splits.
+  // seed), on the fixture's honest splits. The fault is the arena's ladder's, and so is the run.
   for (const seed of [4, 2]) {
     it(`fixture seed ${String(seed)}: every back-lane / through-alley block records no seed, every other block its one; S8 commits`, { timeout: 300_000 }, () => {
       const f = twoDistrictsWithDeadEnd(seed);
-      const out = runFixture(f, { faults: { noParentPart: true } });
+      const out = runFixture(f, { ...ARENA, faults: { noParentPart: true } });
       expect(out.infill.report.refused).toEqual([]);
       const split = out.blocks.filter((b) => b.interior === 'back_lane' || b.interior === 'through_alley');
       expect(split.length).toBeGreaterThan(0);

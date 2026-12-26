@@ -2,7 +2,8 @@
 // product cut after a stage (the later stages registered, run as no-ops, so S3's trace keeps S5's rank), and each
 // replaced adapter composing its stage's own Stage object from base.ts's exported pieces. With no option the
 // replacements reproduce the registered adapters exactly: the same model digest at every stage end, the same report.
-import type { S8Output } from '@plat/layout';
+import { BASE_FABRICS, BENT_CUT, granularityBands, PlannedFabric, type FabricStrategy, type FieldsPass1, type S8Output } from '@plat/layout';
+import { rungProfile } from '@plat/tables';
 import { describe, expect, it } from 'vitest';
 import { ladderChain, ladderSmallFlat, ladderSmallRiver, type ChainSpec } from '@plat/testkit';
 import { BUGS_LEAF, readRun } from '../../src/ladders/readers.js';
@@ -65,5 +66,39 @@ describe('a chain run’s bugs (hardening round S1, notes row 2)', () => {
     expect(readRun({ model, report: { bugs: [] } as never })).toEqual({});
     expect(readRun({ model, report: { bugs: [{}, {}] } as never })).toEqual({ [BUGS_LEAF]: 2 });
     expect(BUGS_LEAF).toBe('bugs');
+  });
+});
+
+describe('the quarters of a chain through S8 (M0-b-03, hardening round S13, line 5; J866)', () => {
+  it('the chain’s own S6 step records the order of the town’s quarters, and S8 is handed each at its place in it, with the bands of that place and not of its mean', { timeout: 300_000 }, () => {
+    const seen: { id: string; prosperity: number; bands: unknown }[] = [];
+    const map = BASE_FABRICS as Map<string, FabricStrategy>;
+    map.set(BENT_CUT, {
+      ...PlannedFabric,
+      partitionAll: (all, ...rest) => {
+        seen.push(...all.map((x) => ({ id: x.district, prosperity: x.ctx.prosperity, bands: x.ctx.bands })));
+        return (PlannedFabric.partitionAll as NonNullable<FabricStrategy['partitionAll']>)(all, ...rest);
+      },
+    });
+    let run: ReturnType<typeof ladderChain>;
+    try {
+      run = ladderChain({ blueprint: ladderSmallFlat('flat', 60), seed: 1, until: 'S8', replaceAll: true });
+    } finally {
+      map.set(BENT_CUT, PlannedFabric);
+    }
+    expect(run.report.bugs).toEqual([]);
+    const { order = [], hysteresis: h } = (run.model.data.get('fields') as FieldsPass1).prosperity.bands;
+    expect(seen).toHaveLength(order.length);
+    expect(order.length).toBeGreaterThan(1);
+    const land = order.reduce((n, q) => n + q.land, 0);
+    const profile = rungProfile('CITY');
+    for (const x of seen) {
+      const own = order.find((q) => q.district === x.id);
+      if (own === undefined) throw new Error(`${x.id} is in no order`);
+      const p = order.reduce((n, q) => n + (q === own ? q.land / 2 : (q.land * Math.min(2 * h, Math.max(0, own.mean - q.mean + h))) / (2 * h)), 0) / land;
+      expect(x.prosperity).toBeCloseTo(p, 12);
+      expect(x.bands).toEqual(granularityBands(x.prosperity, profile));
+    }
+    expect(seen.some((x) => JSON.stringify(x.bands) !== JSON.stringify(granularityBands(order.find((q) => q.district === x.id)?.mean ?? 0, profile)))).toBe(true);
   });
 });

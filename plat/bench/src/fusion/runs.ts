@@ -433,7 +433,7 @@ export function derive(kind: RunKind, seed: number, opts: DeriveOptions = {}): D
   );
   const { model, report } = run(registry, blueprint, { kind: 'all' }, { arenas: () => [baseArena(blueprint)] });
   if (kind === 'integrated') {
-    // The integrated run's districts are grouped by the town's recorded prosperity bands (FieldBands, §4.5; C-0270 (4)).
+    // The integrated run's districts are grouped by the band S8 reads each in (§4.5; C-0270 (4)).
     const fields = model.data.get('fields') as FieldsPass1 | undefined;
     const districts = (model.data.get('districts') as readonly District[] | undefined) ?? [];
     if (fields !== undefined) for (const d of districts) ins.bandOf.set(d.id, bandOfDistrict(fields, d.id));
@@ -441,9 +441,25 @@ export function derive(kind: RunKind, seed: number, opts: DeriveOptions = {}): D
   return { kind, seed, model, report, ins, registered };
 }
 
-/** The integrated run's band of a district: its pass-1 prosperity (M0-x-04's `districtValue`) cut by the town's FieldBands. */
+/**
+ * The integrated run's band of a district: that of its rank among the quarters of its town, read between the default cuts, as
+ * S8 reads it. The rank is worked out here again from the recorded order: the share of the quarters' land that is poorer, a
+ * mean within the hysteresis of its own in part, its own land by half.
+ */
 function bandOfDistrict(fields: FieldsPass1, id: Id): string {
-  return bandOf(districtValue(fields.prosperity, id), fields.prosperity.bands);
+  const { order, hysteresis } = fields.prosperity.bands;
+  if (order === undefined) throw new RangeError('fusion: the prosperity bands hold no order of the quarters');
+  const mean = districtValue(fields.prosperity, id);
+  let [poorer, land] = [0, 0];
+  for (const q of order) {
+    const gap = mean - q.mean;
+    let share = 0.5;
+    if (q.district !== id && Math.abs(gap) >= hysteresis) share = gap > 0 ? 1 : gap < 0 ? 0 : 0.5;
+    else if (q.district !== id) share = 0.5 + gap / (2 * hysteresis);
+    poorer += share * q.land;
+    land += q.land;
+  }
+  return bandOf(land > 0 ? poorer / land : 0.5, defaultBandCuts());
 }
 
 /** Polygon rings for the skeleton corpus (the kernel's Polygon is a ring of lattice points). */

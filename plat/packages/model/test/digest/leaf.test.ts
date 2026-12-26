@@ -94,6 +94,16 @@ describe('schema-order coverage', () => {
     expect(now).toEqual(snap);
   });
 
+  it('FieldBands with the order of the quarters: the leaf reads it, each of its fields, and is the same after JSON; without one the record still has a leaf (M0-b-03 S13)', () => {
+    const bands = { field: 'prosperity', cuts: [0.2, 0.7], hysteresis: 0.02, bands: ['a', 'b', 'c'], middle: 'b', source: 'roster-shares', epoch: 0 };
+    const order = [{ district: 'district:1', mean: 0.31, land: 40 }, { district: 'district:2', mean: 0.32, land: 7 }];
+    const leaf = (record: object): string => hex(digestLeaf({ kind: 'fieldBands', id: 'fieldBands:prosperity', identity: { lineage: lineage('fieldBands:prosperity'), key: GROUND }, record: { ...record, lifecycle: LIFE } as never }, NO_GEOMETRY));
+    const whole = { ...bands, order };
+    expect(leaf(JSON.parse(JSON.stringify(whole)) as object)).toBe(leaf(whole));
+    const others = [bands, { ...bands, order: [] }, { ...bands, order: order.slice().reverse() }, { ...bands, order: [order[0], { ...order[1], mean: 0.33 }] }, { ...bands, order: [order[0], { ...order[1], land: 8 }] }, { ...bands, order: [order[0], { ...order[1], district: 'district:3' }] }];
+    expect(new Set([leaf(whole), ...others.map(leaf)]).size).toBe(1 + others.length);
+  });
+
   it('the header: kind, id, lineage, parent, existence and every flag move the leaf; `since` does not', () => {
     const base = plotEntry('plot:1', 'block:1', 'district:1');
     const leaf = hex(digestLeaf(base, NO_GEOMETRY));

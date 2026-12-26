@@ -2,6 +2,9 @@
 // `FabricStrategy`; §3.3 the callback form, `expect`, `onFail`; §5.1 (5), (6); §5.2 F-CUT and F-WORK; §6.3 the derivation
 // unit; C-0036, C-0046, C-0085; M0-b-03). Readings: C-0237.
 //
+// THE LADDER ON THE ARENA. S8's registered `bent-cut` is plan/fabric.ts, which plans on a copy; this one is its last resort, for a
+// district whose plans are refused, and the tests' oracle of the plan. The records both write are declared here.
+//
 // `partition(district, seam, ctx, sc, k)` runs one callback-form L1 transaction per district (`districtBatch` builds
 // it, so the determinism harness can run the same batch on any arena). Inside it, for each of the district's coarse L1
 // faces (its cells, in canonical face order) a depth-first recursion:
@@ -76,6 +79,7 @@ import {
   type Rng,
   type SpineWidths,
   type Stream,
+  type SubdivisionRecord,
   type VertexId,
 } from '@plat/kernel';
 import { addressOf, generatedLifecycle, lineageHash, mint, type Block, type District, type Id, type Junction, type LineageKey, type LiveEntry, type Portal, type Seam, type Way } from '@plat/model';
@@ -101,7 +105,7 @@ import {
   type BlockFloor,
   type Candidate,
 } from './ladder.js';
-import { cornerScale, cutCells, M_TO_CM, planCut, RAD_PER_CDEG, type CutCells, type CutPlan, type KerbFace, type KerbSpine, type PlanContext, type StartPlan, type FarPlan, type XY } from './planner.js';
+import { cornerScale, cutCells, M_TO_CM, planCut, RAD_PER_CDEG, type CutCells, type CutGeometry, type CutPlan, type CutPlanned, type KerbFace, type KerbSpine, type PlanContext, type StartPlan, type FarPlan, type XY } from './planner.js';
 import { bearingCdeg } from '../siting/geom.js';
 import { boundsDistrictAt, chainRuns, portalGap, portalGapBreach, portalWaysAt, seamOfSpine, seamsOfSpine, spinePortals } from './portals.js';
 import { canonicalRings, faceSides, insideFace, lineLength, rayHit, type FaceSides } from './sides.js';
@@ -187,14 +191,43 @@ export interface FabricFaults {
    * form (plan/ladder.ts) is held against this ladder on the exact edge, which is the reader a test hands in here.
    */
   readonly kerbRead?: KerbRead;
+  /**
+   * Not a fault but a harness's ear on the plan-first form (plan/fabric.ts): told of each lane its planner laid (rung (a)), with
+   * the face as it was planned on, the plan and the cut of it that stands. A plan refused later has told of its lanes too.
+   */
+  readonly laid?: (lane: Id, face: KerbFace, plan: CutPlanned, cut: CutGeometry) => void;
+  /** Asked by the plan-first form in the place of the kernel's proof of a plan (`proveSubdivision`), which it is handed as `real`. */
+  readonly prove?: (record: SubdivisionRecord, real: (record: SubdivisionRecord) => KernelResult<null>) => KernelResult<null>;
 }
 
 /** A reader of a face's kerb, as the kernel's `kerb` is one. */
 export type KerbRead = typeof kerb;
 
+/** A district as S8 asks its fabric for it, with the others of the fabric (`FabricStrategy.partitionAll`). */
+export interface AskedDistrict {
+  readonly district: Id;
+  readonly lineage: Readonly<LineageHash>;
+  readonly record: District;
+  readonly ctx: DistrictContext;
+}
+
+/** What the districts of a run share: S8's maps and lists, changed as districts are written. */
+export interface SharedRecords {
+  readonly ways: Map<Id, Way>;
+  readonly widths: Map<Id, number>;
+  readonly live: LiveEntry[];
+  /** Replaced by each district's own (`partition`'s form). */
+  seams: Seam[];
+}
+
 /** §14's FabricStrategy (C-0237 (1): `seam` is C-0046's minimal Seam records, `sc` a StageContext's report sink). */
 export interface FabricStrategy {
   partition(district: District, seam: readonly Seam[], ctx: DistrictContext, sc: FabricStageContext, k: Kernel): KernelResult<PartitionResult>;
+  /**
+   * All of a run's districts of this fabric at once, over S8's shared records, which it changes: each one's result by its id. S8
+   * asks a fabric that has it once; one without it is asked for each district at its turn (`partition`).
+   */
+  readonly partitionAll?: (districts: readonly AskedDistrict[], shared: SharedRecords, sc: FabricStageContext, k: Kernel) => ReadonlyMap<Id, KernelResult<PartitionResult>>;
   levelledUnits(district: District, plots: readonly unknown[], buildings: readonly unknown[]): LevelledUnit[];
   readonly terracedEdges: boolean;
 }
@@ -243,7 +276,12 @@ export interface StopUse {
 /** One rung the ladder took on a face (§5.1 (3): every rung writes a line). */
 export interface RungUse {
   readonly face: string;
-  readonly rung: 'pre' | 'antenna' | 'a' | 'b' | 'c' | 'd' | 'deep' | 'work' | 'unresolved';
+  /**
+   * 'commit' is the commit rung's (plan/groups.ts): a line of the district, its `face` empty, for each plan of it refused by the
+   * proof or at the write, counted from 1 by `attempt`; 'cut' where a new plan followed, 'none' where the arena's ladder did. It
+   * is no lane: a count of lanes by the rungs that cut leaves it out.
+   */
+  readonly rung: 'pre' | 'antenna' | 'a' | 'b' | 'c' | 'd' | 'deep' | 'work' | 'unresolved' | 'commit';
   /** Rung (a)'s attempt (frame k), 0 elsewhere. */
   readonly attempt: number;
   /** Rung (a): the turn of the frame the plan was made in (cdeg; k × cut.ladder.turnCdeg). */
@@ -297,8 +335,15 @@ export interface DistrictReport {
   readonly stops: readonly StopUse[];
   readonly rungs: readonly RungUse[];
   readonly faces: readonly FaceLadder[];
-  /** The stage's own warning codes (W_CUT_SLID) and counts. */
+  /** The stage's own warning codes (W_CUT_SLID, W_DEEP_SPINE_REFUSED, W_BLOCK_EDGE_UNREAD, W_BLOCK_SEED_LOST …) and counts. */
   readonly warnings: Readonly<Record<string, number>>;
+}
+
+/** Land of a block beside its one edge (plan/ladder.ts): a further part of its face, or one part of a half its own spine left. */
+export interface BlockLand {
+  readonly kind: 'further' | 'half';
+  readonly seed: LatticePoint;
+  readonly kerb: readonly LatticePoint[];
 }
 
 /** A block with the L1 faces S8 left it and the points that find them again (its L2 face is S9's, C-0237 (3)). */
@@ -316,6 +361,8 @@ export interface BlockFaces {
   readonly how: 'stop' | 'court' | 'work' | 'empty' | 'unresolved';
   /** The cut.stop record of its face (stop blocks), for T34-1's replay. */
   readonly stop: StopUse | null;
+  /** The block's land beside `kerb`, empty for most; absent where the arena's ladder cut the district. */
+  readonly land?: readonly BlockLand[];
 }
 
 /** What partition returns. */

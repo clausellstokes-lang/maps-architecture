@@ -1,5 +1,5 @@
-// S8's fabric in three forms, for the comparisons of the plan-first ladder (M0-b-03, hardening rounds S11 and S12), each a
-// `FabricStrategy` a test puts in the place of `BentCutFabric`:
+// S8's fabric in three forms, for the comparisons of the plan-first ladder (M0-b-03, hardening rounds S11 to S13), each a
+// `FabricStrategy` without `partitionAll` that a test puts in the place of `PlannedFabric`, so that S8 asks it district by district:
 //   `arenaFabric`    today's ladder on the arena, its kerb read by the exact edge (`FabricFaults.kerbRead`): the oracle;
 //   `planFabric`     a district read once, planned on the copy, proved and written at its turn in lineage order;
 //   `groupedFabric`  every district of the town planned in groups (plan/groups.ts) at the first call, and handed out.
@@ -8,18 +8,18 @@
 // `watched` keeps what each call returned. `derived` runs a town with a fabric, through the exported map `BASE_FABRICS`: the
 // derivation composes S8's input itself.
 import { err, insertChain, ok, outgoing, splitThrough, STAGES, type KernelResult, type LatticePoint, type Overlay, type StageId } from '@plat/kernel';
-import { BASE_FABRICS, BENT_CUT, BentCutFabric, type DistrictContext, type FabricStrategy, type PartitionResult, type S8Output } from '@plat/layout';
+import { BASE_FABRICS, BENT_CUT, BentCutFabric, PlannedFabric, type DistrictContext, type FabricStrategy, type PartitionResult, type S8Output } from '@plat/layout';
 import type { Id, LiveEntry, Seam } from '@plat/model';
 import { exactRegionOfFace } from '../../../packages/kernel/src/arr/kerb.js';
 import type { KerbRead } from '../../../packages/layout/src/infill/bentCutFabric.js';
 import { planInGroups, type Planned, type WrittenPlan } from '../../../packages/layout/src/infill/plan/groups.js';
 import { AS_THE_ARENA, planDistrict, type DistrictPlan, type PlanHow, type PlanInput } from '../../../packages/layout/src/infill/plan/ladder.js';
+import { PARTS } from '../../../packages/layout/src/infill/plan/parts.js';
 import { provePlan, recordOfPlan } from '../../../packages/layout/src/infill/plan/prove.js';
 import { readDistrict } from '../../../packages/layout/src/infill/plan/town.js';
 import { handOn, loaderOf, resultOf, townStage, type AskedDistrict, type Writer } from '../../../packages/layout/src/infill/plan/write.js';
 import { vertexAt } from '../../../packages/layout/src/infill/portals.js';
 import { derive, type Derivation, type DeriveOptions, type RunKind } from '../../src/fusion/runs.js';
-import { PARTS } from './support.js';
 
 type Partition = FabricStrategy['partition'];
 
@@ -124,8 +124,9 @@ export function firstPlans(planned: readonly Planned<Asked>[]): WrittenPlan<Aske
   });
 }
 
-/** What S8 handed a grouped run at its first call, as it stood then. */
+/** What S8 handed a grouped run at its first call, as it stood then; and what the run told the report's sink, added up by code. */
 export interface Handed {
+  readonly told: Readonly<Record<string, number>>;
   readonly live: readonly LiveEntry[];
   readonly seams: readonly Seam[];
 }
@@ -135,9 +136,16 @@ export function groupedFabric(asked: readonly Asked[], how: PlanHow, seen: (plan
   const results = new Map<Id, KernelResult<PartitionResult>>();
   return withPartition((d, seam, ctx, sc, k) => {
     if (results.size === 0) {
-      const handed: Handed = { live: [...ctx.live], seams: seam.map((s) => ({ ...s, portals: [...s.portals] })) };
+      const told: Record<string, number> = {};
+      const report = {
+        warning: (code: string, n = 1): void => {
+          told[code] = (told[code] ?? 0) + n;
+          (sc.report as { warning?: (code: string, n: number) => void } | undefined)?.warning?.(code, n);
+        },
+      };
+      const handed: Handed = { told, live: [...ctx.live], seams: seam.map((s) => ({ ...s, portals: [...s.portals] })) };
       const shared = { ways: new Map(ctx.ways), widths: ctx.widths, live: ctx.live, seams: [...seam] };
-      const stage = townStage({ k, key: ctx.key, sc }, shared, PARTS, extra, write);
+      const stage = townStage({ k, key: ctx.key, sc: { ...sc, report } as unknown as typeof sc }, shared, PARTS, extra, write);
       const planned = planInGroups(asked, stage, PARTS, how);
       for (const x of planned) results.set(x.job.district, stage.result(x));
       seen(planned, handed);
@@ -164,7 +172,7 @@ export function withFabric<T>(fabric: FabricStrategy, run: () => T): T {
   try {
     return run();
   } finally {
-    map.set(BENT_CUT, BentCutFabric);
+    map.set(BENT_CUT, PlannedFabric);
   }
 }
 

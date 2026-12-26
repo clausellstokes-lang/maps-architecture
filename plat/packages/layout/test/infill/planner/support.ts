@@ -50,7 +50,7 @@ export function checkGeometry(plan: CutPlanned, g: CutGeometry, ctx: PlanContext
     if (fl !== null && fl.filleted) {
       // Fillets on lane and street cuts only (T38-1).
       expect(ctx.cutKind ?? 'way').toBe('way');
-      checkArc(A, K, F, fl.arc, ctx.minFrontageM * 100);
+      checkArc(A, K, F, fl.arc, cutCells(ctx.table, ctx.preset).frontageFactor * ctx.minFrontageM * 100);
     }
   } else {
     expect(g.fillet).toBeNull();

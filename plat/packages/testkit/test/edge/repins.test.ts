@@ -206,7 +206,7 @@ describe("J264's census on the named lawful-input refusals (C-0342 (2), (3))", (
   it("EP-01/S8/zero-length at 2521534151 ladders: S8's seam-portals refusal of the lawful arterial is gone (Q41 fixed by M0-b-03 s4, C-0329)", { timeout: 300_000 }, () => {
     const o = replay('EP-01/S8/zero-length', 2521534151);
     expect(o.handling).toBe('laddered');
-    expect(o.rung).toBe('S8: a:none:nextRung, a:refused:width, deep:refused:portal-gap, deep:refused:width');
+    expect(o.rung).toBe('S8: deep:refused:width');
     expect(o.problems).toEqual([]);
     expect(o.lawful ?? []).toEqual([]);
     // the finding is retired, not loosened: no seed of the cell may refuse lawful input now

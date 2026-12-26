@@ -1,16 +1,13 @@
 // The bent-cut signature measured on our cuts (M0-b-04; §13.5's bent-cut signature row, §4.6 steps 2–6, §16 M0 (b);
 // C-0073, C-0081; the measures are M0-k-05's `cut.*` metrics over `MetricCut` records, one metricVersion, C-0180 (7)).
 //
-// What a cut is measured on. A committed S8 cut leaves no record of the face it was planned on — S8 recurses inside one
-// transaction, and its report carries each face's stop draw, ladder and rungs but no geometry. So the harness REPLAYS
-// each district (C-0242 (4)): it runs the district's own batch (BentCutFabric's `districtBatch`, the very callback S8's
-// `partition` hands the façade) in a transaction it rejects at the end, and once the batch has returned, it takes the
-// district's lanes out again in the reverse of their insertion order (`removeEdges`, the writer S8's own undo uses).
-// Taking lane i out after every later lane restores the face lane i split, so the kerb (§3.7) S8 planned that cut on
-// is read again, the face's plan is made again by the planner (`planCut`, M0-b-02) on the face's own streams (its
-// lineage from the report's cut.stop record, the attempt the report's rung names — "the rotated retries included"),
-// and the replayed plan is accepted only when its chain lands on the committed lane: every vertex of either within
-// attractCm + 1 cm of the other polyline. A replay that does not land is counted a miss and measured nothing.
+// What a cut is measured on. A committed S8 cut leaves no record of the face it was planned on: the report carries each face's
+// stop draw, ladder and rungs but no geometry. So the harness runs S8 itself on the one-face district and LISTENS (C-0242 (4);
+// `FabricFaults.laid`): the stage tells of each lane its planner laid, with the face as it was planned on, the plan and the cut
+// of it that was taken. Which of the lanes that stand in the output are the planner's is read off the report, rung (a)'s, whose
+// cut rungs stand in the lanes' order. Each of them is measured from the plan it was told of, if that plan's chain lands on the
+// committed lane: every vertex of either within attractCm + 1 cm of the other polyline. One that does not land, and one the
+// stage did not tell of, is counted a miss and measured nothing; so a stage that runs another ladder never passes in silence.
 //
 // Which cuts. The signature is §4.6's restated law, so it is measured on the cuts the planner made — rung (a), every
 // frame (attempt 0, 1, 2); the ladder's own straight cuts (the reflex pre-cut, the antenna split, rungs (b) and (c))
@@ -33,57 +30,16 @@
 //   faceKind     `ring` when the face was planned by the holed law (it had a hole), else `plain`.
 //
 // Beside the judged arrival, the arrival READ FROM THE COMMITTED GEOMETRY (hardening round S3, N-2; C-0433 (2)): when the
-// batch has returned, with every lane in place, each end of every lane — the planner's and the ladder's own alike — is
+// stage has returned, with every lane in place, each end of every lane — the planner's and the ladder's own alike — is
 // measured where it lies: the lane's own first chord from that end against the chord of the crossed chain's two raw
 // edges at the end vertex (the face's ring, a hole's ring or a lane inserted before it; its one edge where the end is a
 // chain's end), folded into 0 – 90°. It reads no plan, so it is not square by construction as `arrivalCdeg` nearly is
 // (step 5 builds the second leg square to the very run it is measured against); an end whose vertex no single earlier
 // chain crosses is counted unmeasured. Reported (planner cuts and all lanes), never judged (C-0073's clause stays the
 // planner's own reading).
-import {
-  addressOf,
-  type Id,
-} from '@plat/model';
-import {
-  area2,
-  createRng,
-  entityKey,
-  err,
-  faceWalk,
-  kerb,
-  LATTICE,
-  pointLocate,
-  ratio,
-  removeEdges,
-  rowKey,
-  rowsOn,
-  type FaceId,
-  outgoing,
-  type LatticePoint,
-  type Overlay,
-  type Plat,
-} from '@plat/kernel';
-import {
-  blockDepthRange,
-  chainRuns,
-  cutCells,
-  districtBatch,
-  minFrontage,
-  planCut,
-  snapChain,
-  spineWidthsOf,
-  workingFrame,
-  type CutGeometry,
-  type CutPlanned,
-  type DistrictContext,
-  type DistrictReport,
-  type KerbFace,
-  type KerbSpine,
-  type PartitionResult,
-  type PlanContext,
-  type PlanStreams,
-  type StopUse,
-} from '@plat/layout';
+import type { Id } from '@plat/model';
+import { LATTICE, outgoing, pointLocate, rowKey, rowsOn, type LatticePoint, type Plat } from '@plat/kernel';
+import { chainRuns, cutCells, minFrontage, runS8, snapChain, workingFrame, type CutGeometry, type CutPlanned, type DistrictReport, type KerbFace, type PartitionResult } from '@plat/layout';
 import { loadTable } from '@plat/tables';
 import type { MetricCut } from '@plat/testkit';
 import { districtFaces, GROUND, type FaceDistrict } from './district.js';
@@ -246,7 +202,7 @@ export interface ReplayCounts {
   readonly planner: number;
   readonly fallback: number;
   readonly deep: number;
-  /** Planner cuts whose replayed plan landed on the committed lane, and those that did not. */
+  /** Planner cuts whose plan, as the stage told of it, landed on the committed lane; and those that did not or were not told of. */
   readonly matched: number;
   readonly missed: number;
   /** The first few misses' reasons. */
@@ -347,67 +303,18 @@ function committedArrivals(p: Plat, laneIds: readonly Id[], planner: readonly bo
   return { planner: pl, all };
 }
 
-/** A district's replay: its report, its measured cuts and the counts; `overLimit` when the batch passed S8's own limit. */
+/** A district's run as the harness measured it: its report, its measured cuts and the counts. */
 export interface ReplayResult {
   readonly report: DistrictReport;
-  readonly partition: PartitionResult;
+  readonly partition: Pick<PartitionResult, 'blocks' | 'blockFaces'>;
   readonly cuts: SignatureCut[];
   readonly counts: ReplayCounts;
-  /** The arrivals read from the committed geometry before the replay took any lane out (N-2). */
+  /** The arrivals read from the committed geometry (N-2). */
   readonly arrivals: CommittedArrivals;
-  /** The batch's own work passed the transaction limit S8 gives it (the run is then not S8's: the harness re-runs it). */
+  /** Is the run not S8's own? Never, now that S8 runs itself; a caller that is told so runs S8 beside it and measures nothing. */
   readonly overLimit: boolean;
-  /** The district's L1 faces when the batch returned (before the replay took its lanes out). */
+  /** The district's L1 faces as S8 left them. */
   readonly facesAfter: number;
-}
-
-/** Is p inside the ring (even–odd), with S8's arithmetic (BentCutFabric's kerb-face reading). */
-function insideRing(ring: readonly LatticePoint[], p: XY): boolean {
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
-    const a = ring[i];
-    const b = ring[j];
-    if (a.y > p.y !== b.y > p.y) {
-      const k = ratio(p.y - a.y, b.y - a.y, 'length');
-      if (p.x < a.x + (b.x - a.x) * (k.ok ? k.value : 0)) inside = !inside;
-    }
-  }
-  return inside;
-}
-
-/** The ways on a face's L1 boundary, sorted by id. */
-function boundaryWays(p: Plat, face: FaceId): Id[] {
-  const ids = new Set<Id>();
-  for (const ring of faceWalk(p, 1, face)) {
-    for (const h of ring) {
-      for (const r of rowsOn(p, 'edge', h)) {
-        const k = rowKey(p, r);
-        if (k.role === 'way') ids.add(k.entity);
-      }
-    }
-  }
-  return [...ids].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
-}
-
-/**
- * A face as S8's planner reads it, for a district with no seams (BentCutFabric's kerb-face reading: the kerb's largest
- * component with the holes inside it, and the face's bounding spines with their half-widths); null for an empty kerb.
- */
-export function kerbFaceOf(o: Overlay, face: FaceId, widths: ReadonlyMap<Id, number>): KerbFace | null {
-  const kr = kerb(o, face, spineWidthsOf(widths));
-  if (!kr.ok) return null;
-  const outer = kr.value.filter((r) => area2(r) > 0);
-  if (outer.length === 0) return null;
-  let pick = outer[0];
-  for (const r of outer) if (area2(r) > area2(pick)) pick = r;
-  const holes = kr.value.filter((r) => area2(r) < 0 && insideRing(pick, r[0]));
-  const spines: KerbSpine[] = [];
-  for (const wayId of boundaryWays(o.plat, face)) {
-    const w = widths.get(wayId);
-    if (w === undefined) continue;
-    for (const run of chainRuns(o.plat, GROUND, { role: 'way', entity: wayId })) spines.push({ points: run, halfWidthCm: w / 2, bounding: false });
-  }
-  return { rings: [pick, ...holes], spines };
 }
 
 /** The largest distance from a vertex of `a` to the polyline `b` (cm). */
@@ -431,7 +338,7 @@ function reach(a: readonly XY[], b: readonly XY[]): number {
   return worst;
 }
 
-/** The replay's landing tolerance (cm): the insertion's attraction radius and a centimetre (C-0242 (4)). */
+/** The landing tolerance (cm): the insertion's attraction radius and a centimetre (C-0242 (4)). */
 export const LAND_TOL_CM = LATTICE.attractCm + 1;
 
 /** Does a planned chain land on a committed polyline (both ways within the tolerance)? */
@@ -439,152 +346,65 @@ export function lands(planned: readonly XY[], committed: readonly XY[]): boolean
   return planned.length >= 2 && committed.length >= 2 && reach(planned, committed) <= LAND_TOL_CM && reach(committed, planned) <= LAND_TOL_CM;
 }
 
-/** The district's context exactly as `runS8` builds it for a one-face district (stage.ts). */
-export function contextOf(fd: FaceDistrict): DistrictContext {
-  const d = fd.input.districts[0];
-  return {
-    key: GROUND,
-    lineage: d.lineage,
-    reroll: 0,
-    seedKey: fd.input.seedKey,
-    epoch: 0,
-    prosperity: d.prosperity,
-    density: d.density,
-    rung: fd.input.rung,
-    bands: fd.bands,
-    walled: false,
-    ways: new Map(),
-    widths: fd.widths,
-    live: (fd.input.live ?? []).slice(),
-    ...(fd.input.tables === undefined ? {} : { tables: fd.input.tables }),
-    ...(fd.input.deepFactor === undefined ? {} : { deepFactor: fd.input.deepFactor }),
-  };
+/** What the stage tells of a lane its planner laid. */
+interface Told {
+  readonly face: KerbFace;
+  readonly plan: CutPlanned;
+  readonly cut: CutGeometry;
 }
 
 /**
- * Runs a one-face district's S8 batch and replays its cuts (see the module comment). The batch runs in a transaction
- * that is rejected at the end, so the arena is left as it was; `overLimit` says the batch passed S8's own transaction
- * limit (the run would have been refused), in which case the caller takes S8's own run instead.
+ * Runs S8 on a one-face district and measures the lanes its planner laid (see the module comment). The district keeps S8's
+ * lanes. A lane of a plan that was refused is told of as well, and the lane in its place can have its id: the last told
+ * under an id is the lane that stands, and it counts only where the report has a cut of rung (a) for it.
  */
 export function replayDistrict(fd: FaceDistrict, kind: BentCutFaceKind): ReplayResult | { readonly error: string } {
-  const d = fd.input.districts[0];
-  const ctx = contextOf(fd);
-  const batch = districtBatch(fd.plat, d.district, [], ctx);
-  const limit = batch.spec.workLimit;
-  const cutT = ctx.tables?.cut ?? loadTable('cut');
-  const [eLoM, eHiM] = blockDepthRange(fd.bands, undefined);
-  const planBase: PlanContext = { depthRangeM: [eLoM, eHiM], minFrontageM: minFrontage(fd.bands), cutKind: 'way', table: cutT };
-  const cells = cutCells(cutT);
+  const told = new Map<Id, Told>();
+  const faults = { ...fd.input.faults, laid: (lane: Id, face: KerbFace, plan: CutPlanned, cut: CutGeometry) => void told.set(lane, { face, plan, cut }) };
+  const run = runS8({ ...fd.input, faults }, { report: undefined } as never);
+  if (!run.ok) return { error: `${run.code} ${run.detail}` };
+  const { lanes, blocks, infill } = run.value;
+  const [refused] = infill.report.refused;
+  if (refused !== undefined) return { error: `${refused.code} ${refused.detail}` };
+  const [report] = infill.report.districts;
+  // The rungs that cut, in the lanes' order; the commit rung's lines are no lanes.
+  const made = report.rungs.filter((x) => x.rung !== 'commit' && (x.outcome === 'cut' || x.outcome === 'slit'));
+  if (made.length !== lanes.length) return { error: `${String(made.length)} cut rungs for ${String(lanes.length)} lanes` };
+  const planned = made.map((x) => x.rung === 'a');
+
+  const cells = cutCells(fd.input.tables?.cut ?? loadTable('cut'));
   const wMinCm = minFrontage(fd.bands) * 100;
-  let result: ReplayResult | { error: string } = { error: 'the batch did not run' };
-  fd.k.tx({ ...batch.spec, workLimit: Number.MAX_SAFE_INTEGER }, (o) => {
-    const r = batch.fn(o);
-    if (!r.ok) {
-      result = { error: `${r.code} ${r.detail}` };
-      return err('E_INVARIANT', 'replay: the batch failed');
-    }
-    const overLimit = o.work.total > limit;
-    const facesAfter = districtFaces(o.plat, d.district.id);
-    const part = r.value;
-    const report = part.report;
-    const lanes = part.ways;
-    const made = report.rungs.filter((x) => x.outcome === 'cut' || x.outcome === 'slit');
-    const cuts: SignatureCut[] = [];
-    const misses: string[] = [];
-    let planner = 0;
-    let fallback = 0;
-    let deep = 0;
-    let matched = 0;
-    let missed = 0;
-    const miss = (why: string): void => {
-      missed += 1;
-      if (misses.length < 4) misses.push(why);
-    };
-    if (made.length !== lanes.length) {
-      const none = { ends: 0, at85: 0, unmeasured: 2 * lanes.length };
-      result = { report, partition: part, cuts, counts: { cuts: lanes.length, planner: 0, fallback: 0, deep: 0, matched: 0, missed: lanes.length, misses: [`${String(made.length)} cut rungs for ${String(lanes.length)} lanes`] }, arrivals: { planner: { ends: 0, at85: 0, unmeasured: 0 }, all: none }, overLimit, facesAfter };
-      return err('E_INVARIANT', 'replay: rejected');
-    }
-    const arrivals = committedArrivals(o.plat, lanes.map((l) => l.id), made.map((x) => x.rung === 'a'));
-    const stops = new Map<string, StopUse>(report.stops.map((s) => [s.face, s]));
-    // The junction rows each lane's insertion wrote (a fresh `end` junction carries [lane], a fresh `T` [spine, lane]).
-    const rowsOf = new Map<Id, Id[]>();
-    for (const j of part.junctions) {
-      const by = j.arms.length === 1 ? j.arms[0] : j.arms[1];
-      const list = rowsOf.get(by);
-      if (list === undefined) rowsOf.set(by, [j.id]);
-      else list.push(j.id);
-    }
-    const rng = createRng();
-    for (let i = lanes.length - 1; i >= 0; i -= 1) {
-      const lane = lanes[i];
-      const rung = made[i];
-      const runs = chainRuns(o.plat, GROUND, { role: 'way', entity: lane.id });
-      const committed: XY[] = runs.length === 1 ? runs[0] : [];
-      for (const jid of rowsOf.get(lane.id) ?? []) removeEdges(o, { role: 'junction', entity: jid });
-      const out = removeEdges(o, { role: 'way', entity: lane.id });
-      if (rung.rung === 'deep') {
-        deep += 1;
-        continue;
-      }
-      if (rung.rung !== 'a') {
-        fallback += 1;
-        continue;
-      }
-      planner += 1;
-      if (!out.ok) {
-        miss(`lane ${String(i)}: removeEdges ${out.code}`);
-        continue;
-      }
-      if (committed.length < 2) {
-        miss(`lane ${String(i)}: ${String(runs.length)} runs`);
-        continue;
-      }
-      const m = Math.floor((committed.length - 1) / 2);
-      const q = { x: Math.round((committed[m].x + committed[m + 1].x) / 2), y: Math.round((committed[m].y + committed[m + 1].y) / 2) } as LatticePoint;
-      const at = pointLocate(o.plat, GROUND, 1, q);
-      if (at.on !== 'face' || at.level !== 1) {
-        miss(`lane ${String(i)}: its point lies on a ${at.on}`);
-        continue;
-      }
-      const kf = kerbFaceOf(o, at.face, fd.widths);
-      const stop = stops.get(rung.face);
-      if (kf === null || stop === undefined) {
-        miss(`lane ${String(i)}: ${kf === null ? 'no kerb' : 'no stop record'}`);
-        continue;
-      }
-      const streams: PlanStreams = { rng, faceKey: entityKey(fd.input.seedKey, stop.lineage, GROUND), entity: addressOf('face', stop.lineage, GROUND), reroll: 0, epoch: 0 };
-      const p0 = planCut(kf, planBase, streams);
-      const plan0 = p0.ok ? p0.value : p0.partial;
-      if (plan0 === undefined || plan0.stop.uniforms.some((u, ix) => u !== stop.uniforms[ix])) {
-        miss(`lane ${String(i)}: the stop draw differs`);
-        continue;
-      }
-      const pk = rung.attempt === 0 ? p0 : planCut(kf, { ...planBase, attempt: rung.attempt, stop: plan0.stop }, streams);
-      if (!pk.ok || pk.value.kind !== 'cut') {
-        miss(`lane ${String(i)}: the replayed plan is ${pk.ok ? pk.value.kind : pk.code}`);
-        continue;
-      }
-      const plan = pk.value;
-      const g = [plan.cut, plan.alternate].find((x): x is CutGeometry => x !== null && (() => {
-        const c = snapChain(x.chain);
-        return c !== null && lands(c, committed);
-      })());
-      if (g === undefined) {
-        miss(`lane ${String(i)}: the replayed chain does not land on the lane`);
-        continue;
-      }
-      const f0 = workingFrame(kf, 0, { cells });
-      if (!f0.ok) {
-        miss(`lane ${String(i)}: no first frame`);
-        continue;
-      }
-      matched += 1;
-      cuts.push(measureCut(kind, sampleOf(plan, g, lineOf(f0.value), wMinCm)));
-    }
-    cuts.reverse();
-    result = { report, partition: part, cuts, counts: { cuts: lanes.length, planner, fallback, deep, matched, missed, misses }, arrivals, overLimit, facesAfter };
-    return err('E_INVARIANT', 'replay: rejected on purpose (nothing commits)');
+  const cuts: SignatureCut[] = [];
+  const misses: string[] = [];
+  let missed = 0;
+  /** Measures lane i, or says why it cannot be. */
+  const measure = (i: number): string | null => {
+    const x = told.get(lanes[i].id);
+    if (x === undefined) return 'the stage did not tell of it';
+    const runs = chainRuns(fd.plat, GROUND, { role: 'way', entity: lanes[i].id });
+    const chain = snapChain(x.cut.chain);
+    if (runs.length !== 1) return `${String(runs.length)} runs`;
+    if (chain === null || !lands(chain, runs[0])) return 'the planned chain does not land on the lane';
+    const f0 = workingFrame(x.face, 0, { cells });
+    if (!f0.ok) return 'no first frame';
+    cuts.push(measureCut(kind, sampleOf(x.plan, x.cut, lineOf(f0.value), wMinCm)));
+    return null;
+  };
+  planned.forEach((is, i) => {
+    const why = is ? measure(i) : null;
+    if (why === null) return;
+    missed += 1;
+    if (misses.length < 4) misses.push(`lane ${String(i)}: ${why}`);
   });
-  return result;
+  const planner = planned.filter((is) => is).length;
+  const deep = made.filter((x) => x.rung === 'deep').length;
+  return {
+    report,
+    partition: { blocks, blockFaces: infill.blockFaces },
+    cuts,
+    counts: { cuts: lanes.length, planner, fallback: lanes.length - planner - deep, deep, matched: cuts.length, missed, misses },
+    arrivals: committedArrivals(fd.plat, lanes.map((l) => l.id), planned),
+    overLimit: false,
+    facesAfter: districtFaces(fd.plat, fd.input.districts[0].district.id),
+  };
 }

@@ -9,7 +9,12 @@
 import { faceRings, pointLocate, STAGES, type KernelTx, type LatticePoint } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
 import { kerbSeed, localThickness } from '../../../src/index.js';
-import { fixture, GROUND, kerbNow, P, runFixture, twoDistricts, type Fixture } from './support.js';
+import { edgeReader, insidePart, partsOf } from '../../../src/infill/plan/edge.js';
+import { faceWith } from '../../../src/infill/plan/ladder.js';
+import { poleOf } from '../../../src/infill/plan/judge.js';
+import { PARTS } from '../../../src/infill/plan/parts.js';
+import { readDistrict } from '../../../src/infill/plan/town.js';
+import { ARENA, fixture, GROUND, kerbNow, P, runFixture, twoDistricts, type Fixture } from './support.js';
 
 /** Twice a ring's signed area. */
 function area2(r: readonly LatticePoint[]): number {
@@ -126,15 +131,48 @@ describe('a block’s seed is the pole of its L1 face’s kerb, split or not (N-
     expect(seed).toBeNull();
   });
 
+  /** The pole of the part of a district's exact road edge, read from the finished map, that holds a point. */
+  function finishedPole(f: Fixture, district: string): (q: LatticePoint) => LatticePoint | null {
+    const town = readDistrict(f.plat, GROUND, district, f.widths, [], PARTS);
+    const read = edgeReader(PARTS, true);
+    return (q) => {
+      const face = faceWith(town, PARTS, q, -1);
+      const edge = face < 0 ? null : read(town, face);
+      const part = edge?.ok === true ? partsOf(edge.value).find((x) => insidePart(x.rings, q)) : undefined;
+      return part === undefined ? null : poleOf(part.rings);
+    };
+  }
+
   for (const seed of [7, 11]) {
-    it(`property (two districts, seed ${String(seed)}): every recorded seed lies strictly inside one ring of kerb(its L1 face), the split blocks’ two among them`, { timeout: 300_000 }, () => {
+    it(`two districts, seed ${String(seed)}: every seed S8 records is the pole of its part of the exact road edge on the finished map, the split blocks’ among them`, { timeout: 300_000 }, () => {
+      // Exact: a long block has two largest circles of one size many metres apart, and another reading of its edge can take the other.
       const f = twoDistricts({ seed });
       const out = runFixture(f);
+      let seeds = 0;
+      let split = 0;
+      for (const { district } of f.districts) {
+        const pole = finishedPole(f, district.id);
+        for (const b of out.infill.blockFaces.filter((x) => out.blocks.find((y) => y.id === x.block)?.district === district.id)) {
+          if (b.seeds.length > 1) split += 1;
+          for (const s of b.seeds) {
+            seeds += 1;
+            expect(pole(s), b.block).toEqual(s);
+          }
+        }
+      }
+      expect(split).toBeGreaterThan(0);
+      expect(seeds).toBeGreaterThan(out.blocks.length);
+    });
+
+    it.each([['the registered fabric', {}], ['the ladder on the arena', ARENA]] as const)(`property (two districts, seed ${String(seed)}): every recorded seed lies strictly inside one ring of kerb(its L1 face), the split blocks’ two among them: %s`, { timeout: 300_000 }, (_, form) => {
+      const f = twoDistricts({ seed });
+      const out = runFixture(f, form);
       let split = 0;
       let seeds = 0;
       // Each split child's seed against the pole of its kerb read now (kerbSeed after the stage, with the parent's kerb
       // at the cut, J318, C-0338): the same definition, within the drift of a kerb read at the split against the stage's
       // end (N-57 (4): ≤ 2 · attractCm on an edge; measured ≤ 8 cm here, where the child FACE's pole lies 13–389 cm off).
+      // That is the arena's ladder's definition; the plan's is the exact edge's pole, held above.
       const poles = new Map<string, LatticePoint | null>();
       const r = f.k.tx(READ, (o) => {
         for (const b of out.infill.blockFaces) {
@@ -158,7 +196,7 @@ describe('a block’s seed is the pole of its L1 face’s kerb, split or not (N-
           if (b.seeds.length < 2) continue;
           const pole = poles.get(`${String(s.x)},${String(s.y)}`) ?? null;
           expect(pole).not.toBeNull();
-          if (pole !== null) expect(Math.hypot(pole.x - s.x, pole.y - s.y)).toBeLessThanOrEqual(100);
+          if (pole !== null && form === ARENA) expect(Math.hypot(pole.x - s.x, pole.y - s.y)).toBeLessThanOrEqual(100);
         }
         // A split block's two seeds lie in two different L1 faces.
         if (b.seeds.length === 2) {

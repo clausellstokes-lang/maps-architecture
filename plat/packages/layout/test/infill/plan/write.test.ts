@@ -6,12 +6,12 @@ import { describe, expect, it } from 'vitest';
 import { BentCutFabric, runS8, type FabricStrategy, type S8Output } from '../../../src/index.js';
 import { districtBatch, type FabricStageContext } from '../../../src/infill/bentCutFabric.js';
 import { AS_THE_ARENA, planDistrict, type DistrictPlan } from '../../../src/infill/plan/ladder.js';
-import type { SubdivisionRecord } from '../../../src/infill/plan/parts.js';
+import { PARTS, type SubdivisionRecord } from '../../../src/infill/plan/parts.js';
 import { faceUnanswered, laneOf, provePlan, recordOfPlan } from '../../../src/infill/plan/prove.js';
 import { readDistrict } from '../../../src/infill/plan/town.js';
 import { handOn, loaderOf, resultOf } from '../../../src/infill/plan/write.js';
-import { fixture, GROUND, needleWedge, P, twoDistricts, type Fixture, type FixtureWay } from '../fabric/support.js';
-import { BANDS, drawing, exactEdge, inputOf, PARTS, planOf, townOf } from './support.js';
+import { ARENA, fixture, GROUND, needleWedge, P, twoDistricts, type Fixture, type FixtureWay } from '../fabric/support.js';
+import { BANDS, drawing, exactEdge, inputOf, planOf, townOf } from './support.js';
 
 const LOAD = loaderOf(PARTS);
 
@@ -36,12 +36,12 @@ interface Side {
   readonly told: Record<string, number>;
   readonly root: string;
 }
-/** S8 on a fixture under the test's bands with its fabric or the plan's, and all it leaves. */
+/** S8 on a fixture under the test's bands with the arena's ladder or the plan, and all it leaves. */
 function s8(f: Fixture, plan: boolean, tables: { interior: ReturnType<typeof drawing> }): Side {
   const told: Record<string, number> = {};
   const report = { warning: (code: string, n = 1) => void (told[code] = (told[code] ?? 0) + n), invariant: () => undefined };
   const districts = f.input.districts.map((d) => ({ ...d, bands: BANDS }));
-  const r = runS8({ ...f.input, districts, tables, ...(plan ? { fabrics: new Map([['bent-cut', planned]]) } : { faults: { kerbRead: exactEdge } }) }, { report } as never);
+  const r = runS8({ ...f.input, districts, tables, ...(plan ? { fabrics: new Map([['bent-cut', planned]]) } : { ...ARENA, faults: { kerbRead: exactEdge } }) }, { report } as never);
   if (!r.ok) throw new Error(r.detail);
   return { out: r.value, widths: [...f.widths], told, root: String(recomputeLevelDigest(f.plat, 1)) };
 }

@@ -8,12 +8,12 @@ import { vertexAt, type PartitionResult } from '../../../src/index.js';
 import { groupsOf, outlineOf, planInGroups, type Planned, type PlanJob, type WrittenPlan } from '../../../src/infill/plan/groups.js';
 import { AS_THE_ARENA, planDistrict, readEntry, type DistrictPlan, type PlanHow, type PlanInput } from '../../../src/infill/plan/ladder.js';
 import { edgeReader, insidePart, partsOf } from '../../../src/infill/plan/edge.js';
-import type { PlanParts } from '../../../src/infill/plan/parts.js';
+import { PARTS, type PlanParts } from '../../../src/infill/plan/parts.js';
 import { readDistrict, type Town } from '../../../src/infill/plan/town.js';
 import { todaysSpines, type SpineRule } from '../../../src/infill/plan/refused.js';
 import { townStage, type AskedDistrict } from '../../../src/infill/plan/write.js';
-import { fixture, GROUND, P, runFixture, type Fixture, type FixtureWay } from '../fabric/support.js';
-import { BANDS, drawing, exactEdge, firstPlans, inputOf, lanePoints, PARTS, ringText } from './support.js';
+import { ARENA, fixture, GROUND, P, runFixture, type Fixture, type FixtureWay } from '../fabric/support.js';
+import { BANDS, drawing, exactEdge, firstPlans, inputOf, lanePoints, ringText } from './support.js';
 
 /** Writes a plan's lanes with their rows and hands the widths, the seams' portals and the names on. */
 function write(f: Fixture, plan: DistrictPlan, state: { seams: Seam[]; live: PlanInput['live'] }): KernelResult<unknown> {
@@ -71,6 +71,7 @@ function grouped(f: Fixture, how: Partial<PlanHow>, patch: Partial<PlanInput>, o
       return ok(null);
     },
     today: () => err('E_INVARIANT', 'not asked for here'),
+    lost: () => undefined,
   }, parts, { ...AS_THE_ARENA, ...how });
 }
 
@@ -217,7 +218,7 @@ describe('districts in groups (line 2)', () => {
     for (let seed = 1; seed <= 6; seed += 1) {
       const [a, b] = [pair(seed), pair(seed)];
       const districts = a.input.districts.map((d) => ({ ...d, bands: BANDS }));
-      const arena = runFixture(a, { faults: { kerbRead: exactEdge }, districts, ...REAR });
+      const arena = runFixture(a, { ...ARENA, faults: { kerbRead: exactEdge }, districts, ...REAR });
       const state = { seams: b.seams.map((s) => ({ ...s, portals: [...s.portals] })), live: [...(b.input.live ?? [])] };
       const read = (i: number): Town => readDistrict(b.plat, GROUND, b.districts[i].district.id, b.widths, state.seams, PARTS);
       const atEntry = b.districts.map((_, i) => readEntry(read(i), PARTS, inputOf(b, i)).lRefCm);
@@ -273,7 +274,7 @@ describe('the edge a block records is the finished net\'s (line 3)', () => {
     expect(westOf(off)?.kerb.length, 'a plain corner before').toBe(4);
     const written = write(f, on, { seams: [], live: [] });
     expect(written.ok).toBe(true);
-    expect(heldToMap(f, [{ job: { district: f.districts[0].district.id, lineage: f.districts[0].lineage, i: 0 }, group: 0, plan: on, commit: 0, today: null, refused: null }])).toBe(3);
+    expect(heldToMap(f, [{ job: { district: f.districts[0].district.id, lineage: f.districts[0].lineage, i: 0 }, group: 0, plan: on, commit: 0, refusals: [], lost: 0, today: null, refused: null }])).toBe(3);
   });
 
   it('the same from a later group\'s lane: read again on the finished map at the stage\'s end', () => {
@@ -288,7 +289,7 @@ describe('the edge a block records is the finished net\'s (line 3)', () => {
     expect(on[at].group, 'the case: the west field is planned first').toBe(0);
     expect(on.map((x) => x.plan.lanes.length)).toEqual(on.map((x) => (x.job.i === 0 ? 0 : 1)));
     expect(westOf(on[at].plan)?.kerb).not.toEqual(westOf(off[at].plan)?.kerb);
-    expect(on[at].plan.counts.settled, 'not in its own district').toEqual({ read: 0, moved: 0 });
+    expect(on[at].plan.counts.settled, 'not in its own district').toEqual({ read: 0, moved: 0, lost: 0 });
     expect(heldToMap(f, on)).toBe(3);
   });
 
@@ -315,7 +316,7 @@ describe('the edge a block records is the finished net\'s (line 3)', () => {
     const jobs = f.districts.map((d, i): Job => ({ district: d.district.id, lineage: d.lineage, i }));
     planInGroups(jobs, {
       key: GROUND, plat: () => f.plat, read: (j) => readDistrict(f.plat, GROUND, j.district, f.widths, [], counted),
-      input: (j) => inputOf(f, j.i, { ...patch, tables: { interior: drawing('rearPlots') } }), write: () => ok(null), today: () => err('E_INVARIANT', 'not asked for here'),
+      input: (j) => inputOf(f, j.i, { ...patch, tables: { interior: drawing('rearPlots') } }), write: () => ok(null), today: () => err('E_INVARIANT', 'not asked for here'), lost: () => undefined,
     }, PARTS, { ...AS_THE_ARENA, settled: true, spines: todaysSpines });
     expect(reads, 'each once at the start, the second group again').toBe(3);
   });
