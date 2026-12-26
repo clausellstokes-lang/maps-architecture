@@ -1,0 +1,10 @@
+// The thin bar's face without a cause: main 20261112 7793 face 1: X, the lay, the committed block.
+import fc from 'fast-check'; const W = process.argv[2]; const K = `${W}/packages/kernel`;
+const S: any = await import(`${K}/test/arr/bands/support.ts`); const kerbm: any = await import(`${K}/src/arr/kerb.ts`); const cu: any = await import(`${K}/src/arr/corridorUnion.ts`); const bu: any = await import(`${K}/src/arr/bandUnion.ts`); const txm: any = await import(`${K}/src/tx/index.ts`);
+const c = [{ a: 11068, b: 47, hw: 461, knots: [401, 205], ends: 'square' }, { a: 13668, b: 31, hw: 16, knots: null, ends: 'round' }, { a: 12118, b: 8011, hw: 429, knots: null, ends: 'round' }];
+const n = S.network(c); const ws = S.widthsOf(n.table); const T = (r: any) => r.map((x: any) => x.map((q: any) => `${q.x},${q.y}`).join(' '));
+console.log('F', T(S.ringsOf(n.p, 1, 1)));
+S.readIn(n.p, 1, (o: any) => { const x = kerbm.exactRead(o, 1, ws); console.log('X', T(x.value.region)); console.log('kerb', T(x.value.kerb), 'splits', T(x.value.splits)); console.log('spines', [...x.value.spines.keys()]); console.log('lay', T(bu.layOne(o, 1, x.value, ws).value)); const k = kerbm.readKerb(o, 1, ws); console.log('construction', k.ok ? T(k.value.kerb) : k.detail); return null; });
+kerbm.setServedMode(n.p, 'ladder'); (globalThis as any).__TIP = (...a: any[]) => console.log(...a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)));
+const r = txm.tx(n.p, S.spec(2, S.AT_S9), (o: any) => cu.corridorUnion(o, n.faces, ws)); const v = r.value.value; console.log('committed', v.blocks.filter((b: number) => n.p.faces[2].parent[b] === 1).map((b: number) => T(S.ringsOf(n.p, 2, b))), JSON.stringify(bu.bandClosings(n.p))); console.log('warnings', JSON.stringify(r.warnings));
+for (const f of n.faces) console.log('face', f, T(S.ringsOf(n.p, 1, f)));

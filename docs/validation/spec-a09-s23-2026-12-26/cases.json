@@ -1,0 +1,868 @@
+[
+ {
+  "name": "widened 20261112 no 362 corridorUnion",
+  "why": "E_INVARIANT outline: piece 0 of the face 3 ends on a dangling tip at (1149, 2640), off the face's boundary (N-57 (2))",
+  "input": [
+   {
+    "kind": "dead",
+    "a": 4198,
+    "b": 3263,
+    "x": 1149,
+    "y": 2640,
+    "w": 1274,
+    "h": 649,
+    "hw": 1,
+    "knots": null,
+    "ends": "square"
+   },
+   {
+    "kind": "bent",
+    "a": 1192,
+    "b": 15606,
+    "x": 2755,
+    "y": 1725,
+    "w": 1363,
+    "h": 780,
+    "hw": 25,
+    "knots": [
+     96,
+     176
+    ],
+    "ends": "round"
+   }
+  ]
+ },
+ {
+  "name": "widened 3 no 636 corridorUnion",
+  "why": "E_INVARIANT outline: piece 0 of the face 2 ends on a dangling tip at (1483, 3114), off the face's boundary (N-57 (2))",
+  "input": [
+   {
+    "kind": "dead",
+    "a": 3513,
+    "b": 1324,
+    "x": 1125,
+    "y": 2326,
+    "w": 815,
+    "h": 947,
+    "hw": 280,
+    "knots": [
+     141,
+     281
+    ],
+    "ends": "square"
+   },
+   {
+    "kind": "dead",
+    "a": 955,
+    "b": 973,
+    "x": 1483,
+    "y": 3114,
+    "w": 524,
+    "h": 1313,
+    "hw": 1,
+    "knots": null,
+    "ends": "round"
+   },
+   {
+    "kind": "bent",
+    "a": 509,
+    "b": 8497,
+    "x": 2302,
+    "y": 2036,
+    "w": 570,
+    "h": 1055,
+    "hw": 284,
+    "knots": [
+     291,
+     102
+    ],
+    "ends": "round"
+   }
+  ]
+ },
+ {
+  "name": "main 3 no 379 bandUnion",
+  "why": "E_INVARIANT outline: piece 0 of the face 3 ends on a dangling tip at (459, 401), off the face's boundary (N-57 (2))",
+  "input": [
+   {
+    "a": 7283,
+    "b": 47,
+    "hw": 462,
+    "knots": [
+     126,
+     6
+    ],
+    "ends": "square"
+   },
+   {
+    "a": 13038,
+    "b": 7970,
+    "hw": 351,
+    "knots": [
+     6,
+     369
+    ],
+    "ends": "square"
+   },
+   {
+    "a": 7520,
+    "b": 33,
+    "hw": 3,
+    "knots": null,
+    "ends": "round"
+   }
+  ]
+ },
+ {
+  "name": "main 3 no 931 bandUnion",
+  "why": "E_INVARIANT insert: no route from (46, 0) to (0, 2640) keeps clearance (\u00a73.10) within the fidelity bound (N-43); class V (notBuilt #2, M4): the design route's farthest vertex (46, 0), 2.0 cm off",
+  "input": [
+   {
+    "a": 13109,
+    "b": 46,
+    "hw": 4,
+    "knots": null,
+    "ends": "round"
+   },
+   {
+    "a": 11492,
+    "b": 50,
+    "hw": 132,
+    "knots": [
+     95,
+     40
+    ],
+    "ends": "round"
+   }
+  ]
+ },
+ {
+  "name": "main 3 no 2377 bandUnion",
+  "why": "E_INVARIANT insert: no route from (803, 4000) to (3966, 3970) keeps clearance (\u00a73.10) within the fidelity bound (N-43); class E (notBuilt #2, M4): the design route's farthest vertex (803, 4000), 76.0 cm off",
+  "input": [
+   {
+    "a": 11229,
+    "b": 7970,
+    "hw": 3,
+    "knots": null,
+    "ends": "square"
+   },
+   {
+    "a": 11197,
+    "b": 14022,
+    "hw": 244,
+    "knots": [
+     467,
+     477
+    ],
+    "ends": "round"
+   },
+   {
+    "a": 6289,
+    "b": 8035,
+    "hw": 17,
+    "knots": [
+     55,
+     93
+    ],
+    "ends": "square"
+   }
+  ]
+ },
+ {
+  "name": "main 3 no 4319 corridorUnion",
+  "why": "E_INVARIANT outline: piece 0 of the face 0 ends on a dangling tip at (129, 36), off the face's boundary (N-57 (2))",
+  "input": [
+   {
+    "a": 15213,
+    "b": 5,
+    "hw": 39,
+    "knots": [
+     298,
+     223
+    ],
+    "ends": "square"
+   },
+   {
+    "a": 12867,
+    "b": 6,
+    "hw": 65,
+    "knots": null,
+    "ends": "square"
+   },
+   {
+    "a": 4479,
+    "b": 47,
+    "hw": 19,
+    "knots": [
+     146,
+     7
+    ],
+    "ends": "round"
+   }
+  ]
+ },
+ {
+  "name": "main 7 no 9995 bandUnion",
+  "why": "E_INVARIANT insert: no route from (50, 0) to (0, 2457) keeps clearance (\u00a73.10) within the fidelity bound (N-43); class V (notBuilt #2, M4): the design route's farthest vertex (50, 0), 3.0 cm off",
+  "input": [
+   {
+    "a": 13208,
+    "b": 50,
+    "hw": 6,
+    "knots": null,
+    "ends": "square"
+   },
+   {
+    "a": 5589,
+    "b": 262,
+    "hw": 109,
+    "knots": [
+     345,
+     478
+    ],
+    "ends": "square"
+   }
+  ]
+ },
+ {
+  "name": "widened 7 no 2049 corridorUnion",
+  "why": "E_INVARIANT outline: piece 1 of the face 1 ends on a dangling tip at (400, 2554), off the face's boundary (N-57 (2))",
+  "input": [
+   {
+    "kind": "ring",
+    "a": 67,
+    "b": 2074,
+    "x": 2359,
+    "y": 2107,
+    "w": 1341,
+    "h": 1593,
+    "hw": 139,
+    "knots": [
+     212,
+     76
+    ],
+    "ends": "round"
+   },
+   {
+    "kind": "dead",
+    "a": 4603,
+    "b": 13240,
+    "x": 400,
+    "y": 2554,
+    "w": 749,
+    "h": 1246,
+    "hw": 1,
+    "knots": null,
+    "ends": "round"
+   },
+   {
+    "kind": "dead",
+    "a": 9236,
+    "b": 8,
+    "x": 1748,
+    "y": 1923,
+    "w": 307,
+    "h": 309,
+    "hw": 104,
+    "knots": [
+     271,
+     246
+    ],
+    "ends": "round"
+   }
+  ]
+ },
+ {
+  "name": "widened 7 no 8011 corridorUnion",
+  "why": "E_INVARIANT outline: piece 0 of the face 1 ends on a dangling tip at (2544, 746), off the face's boundary (N-57 (2))",
+  "input": [
+   {
+    "kind": "bent",
+    "a": 2559,
+    "b": 7440,
+    "x": 518,
+    "y": 621,
+    "w": 1106,
+    "h": 349,
+    "hw": 30,
+    "knots": null,
+    "ends": "square"
+   },
+   {
+    "kind": "dead",
+    "a": 1881,
+    "b": 1659,
+    "x": 2544,
+    "y": 746,
+    "w": 908,
+    "h": 1495,
+    "hw": 1,
+    "knots": null,
+    "ends": "square"
+   },
+   {
+    "kind": "ring",
+    "a": 12686,
+    "b": 4452,
+    "x": 1223,
+    "y": 667,
+    "w": 648,
+    "h": 1584,
+    "hw": 18,
+    "knots": null,
+    "ends": "square"
+   }
+  ]
+ },
+ {
+  "name": "widened 7 no 8325 corridorUnion",
+  "why": "E_INVARIANT outline: piece 0 of the face 0 ends on a dangling tip at (541, 2664), off the face's boundary (N-57 (2))",
+  "input": [
+   {
+    "kind": "bent",
+    "a": 6237,
+    "b": 6349,
+    "x": 1617,
+    "y": 440,
+    "w": 1434,
+    "h": 934,
+    "hw": 177,
+    "knots": [
+     165,
+     166
+    ],
+    "ends": "round"
+   },
+   {
+    "kind": "dead",
+    "a": 4599,
+    "b": 5761,
+    "x": 541,
+    "y": 2664,
+    "w": 327,
+    "h": 625,
+    "hw": 1,
+    "knots": null,
+    "ends": "square"
+   }
+  ]
+ },
+ {
+  "name": "widened 7 no 9469 corridorUnion",
+  "why": "E_INVARIANT outline: piece 1 of the face 1 ends on a dangling tip at (1942, 1472), off the face's boundary (N-57 (2))",
+  "input": [
+   {
+    "kind": "ring",
+    "a": 7733,
+    "b": 7225,
+    "x": 2739,
+    "y": 788,
+    "w": 961,
+    "h": 1453,
+    "hw": 185,
+    "knots": [
+     99,
+     42
+    ],
+    "ends": "square"
+   },
+   {
+    "kind": "dead",
+    "a": 4504,
+    "b": 4556,
+    "x": 1942,
+    "y": 1472,
+    "w": 324,
+    "h": 1243,
+    "hw": 1,
+    "knots": null,
+    "ends": "square"
+   },
+   {
+    "kind": "ring",
+    "a": 4124,
+    "b": 249,
+    "x": 2051,
+    "y": 1355,
+    "w": 1494,
+    "h": 315,
+    "hw": 4,
+    "knots": [
+     46,
+     95
+    ],
+    "ends": "round"
+   }
+  ]
+ },
+ {
+  "name": "main 12 no 952 bandUnion",
+  "why": "E_INVARIANT insert: no route from (400, 4000) to (4000, 3962) keeps clearance (\u00a73.10) within the fidelity bound (N-43); class E (notBuilt #2, M4): the design route's farthest vertex (400, 4000), 95.0 cm off",
+  "input": [
+   {
+    "a": 11600,
+    "b": 7962,
+    "hw": 1,
+    "knots": null,
+    "ends": "square"
+   },
+   {
+    "a": 11664,
+    "b": 57,
+    "hw": 577,
+    "knots": null,
+    "ends": "round"
+   },
+   {
+    "a": 5046,
+    "b": 2642,
+    "hw": 22,
+    "knots": null,
+    "ends": "square"
+   }
+  ]
+ },
+ {
+  "name": "main 13 no 8297 corridorUnion",
+  "why": "E_INVARIANT insert: no route from (0, 1557) to (0, 3903) keeps clearance (\u00a73.10) within the fidelity bound (N-43); class E (notBuilt #2, M4): the design route's farthest vertex (0, 3903), 574.0 cm off",
+  "input": [
+   {
+    "a": 12097,
+    "b": 34,
+    "hw": 5,
+    "knots": null,
+    "ends": "square"
+   },
+   {
+    "a": 14751,
+    "b": 35,
+    "hw": 308,
+    "knots": null,
+    "ends": "square"
+   },
+   {
+    "a": 8733,
+    "b": 45,
+    "hw": 16,
+    "knots": [
+     112,
+     461
+    ],
+    "ends": "square"
+   }
+  ]
+ },
+ {
+  "name": "main 13 no 9735 bandUnion",
+  "why": "E_INVARIANT insert: no route from (49, 41) to (0, 3717) keeps clearance (\u00a73.10) within the fidelity bound (N-43); class E (notBuilt #2, M4): the design route's farthest vertex (0, 3717), 297.0 cm off",
+  "input": [
+   {
+    "a": 12283,
+    "b": 50,
+    "hw": 8,
+    "knots": null,
+    "ends": "square"
+   },
+   {
+    "a": 7290,
+    "b": 22,
+    "hw": 20,
+    "knots": null,
+    "ends": "round"
+   }
+  ]
+ },
+ {
+  "name": "main seed 20261112 1940",
+  "why": "refused today",
+  "input": [
+   {
+    "a": 15055,
+    "b": 7973,
+    "hw": 15,
+    "knots": [
+     552,
+     276
+    ],
+    "ends": "square"
+   },
+   {
+    "a": 10993,
+    "b": 7973,
+    "hw": 11,
+    "knots": null,
+    "ends": "round"
+   },
+   {
+    "a": 10558,
+    "b": 54,
+    "hw": 349,
+    "knots": [
+     439,
+     477
+    ],
+    "ends": "round"
+   }
+  ]
+ },
+ {
+  "name": "main seed 20261112 7793",
+  "why": "the thin bar",
+  "input": [
+   {
+    "a": 11068,
+    "b": 47,
+    "hw": 461,
+    "knots": [
+     401,
+     205
+    ],
+    "ends": "square"
+   },
+   {
+    "a": 13668,
+    "b": 31,
+    "hw": 16,
+    "knots": null,
+    "ends": "round"
+   },
+   {
+    "a": 12118,
+    "b": 8011,
+    "hw": 429,
+    "knots": null,
+    "ends": "round"
+   }
+  ]
+ },
+ {
+  "name": "main seed 1012 3340",
+  "why": "refused today",
+  "input": [
+   {
+    "a": 5331,
+    "b": 9367,
+    "hw": 98,
+    "knots": [
+     57,
+     550
+    ],
+    "ends": "square"
+   },
+   {
+    "a": 3699,
+    "b": 7994,
+    "hw": 5,
+    "knots": null,
+    "ends": "square"
+   },
+   {
+    "a": 9182,
+    "b": 7960,
+    "hw": 14,
+    "knots": [
+     430,
+     138
+    ],
+    "ends": "round"
+   }
+  ]
+ },
+ {
+  "name": "main seed 1012 6166",
+  "why": "refused today",
+  "input": [
+   {
+    "a": 12134,
+    "b": 7995,
+    "hw": 10,
+    "knots": null,
+    "ends": "square"
+   },
+   {
+    "a": 2302,
+    "b": 7969,
+    "hw": 1,
+    "knots": [
+     401,
+     499
+    ],
+    "ends": "square"
+   },
+   {
+    "a": 12765,
+    "b": 23,
+    "hw": 1,
+    "knots": null,
+    "ends": "square"
+   }
+  ]
+ },
+ {
+  "name": "Q282 1 (seed 20261223)",
+  "why": "refused today, UNLAID_DEEP",
+  "input": {
+   "ring": [
+    {
+     "x": 217978,
+     "y": -119915
+    },
+    {
+     "x": 233486,
+     "y": -108893
+    },
+    {
+     "x": 230676,
+     "y": -110541
+    },
+    {
+     "x": 227908,
+     "y": -112224
+    },
+    {
+     "x": 225222,
+     "y": -113975
+    },
+    {
+     "x": 220231,
+     "y": -117799
+    },
+    {
+     "x": 222653,
+     "y": -115825
+    },
+    {
+     "x": 228374,
+     "y": -107825
+    },
+    {
+     "x": 223262,
+     "y": -106970
+    },
+    {
+     "x": 218150,
+     "y": -106497
+    },
+    {
+     "x": 213039,
+     "y": -106500
+    },
+    {
+     "x": 207928,
+     "y": -106981
+    },
+    {
+     "x": 202817,
+     "y": -107843
+    },
+    {
+     "x": 197706,
+     "y": -108918
+    },
+    {
+     "x": 199137,
+     "y": -112924
+    },
+    {
+     "x": 200504,
+     "y": -116945
+    },
+    {
+     "x": 201754,
+     "y": -120995
+    },
+    {
+     "x": 202853,
+     "y": -125082
+    },
+    {
+     "x": 203785,
+     "y": -129211
+    },
+    {
+     "x": 204566,
+     "y": -133377
+    },
+    {
+     "x": 205230,
+     "y": -137572
+    },
+    {
+     "x": 212329,
+     "y": -127196
+    },
+    {
+     "x": 210800,
+     "y": -129921
+    },
+    {
+     "x": 209419,
+     "y": -132769
+    },
+    {
+     "x": 208154,
+     "y": -135716
+    },
+    {
+     "x": 214027,
+     "y": -124614
+    },
+    {
+     "x": 206971,
+     "y": -138732
+    },
+    {
+     "x": 205830,
+     "y": -141783
+    },
+    {
+     "x": 215909,
+     "y": -122185
+    }
+   ],
+   "chord": [
+    {
+     "x": 240647,
+     "y": -119239
+    },
+    {
+     "x": 190545,
+     "y": -129041
+    }
+   ],
+   "hw": 600,
+   "role": "way",
+   "key": {
+    "layer": "ground",
+    "part": 0
+   },
+   "source": "faceSet-curved+chord"
+  }
+ },
+ {
+  "name": "Q282 2 (seed 20261223)",
+  "why": "refused today, UNLAID_DEEP",
+  "input": {
+   "ring": [
+    {
+     "x": -229299,
+     "y": 238884
+    },
+    {
+     "x": -229443,
+     "y": 239014
+    },
+    {
+     "x": -229567,
+     "y": 239096
+    },
+    {
+     "x": -229671,
+     "y": 239132
+    },
+    {
+     "x": -229756,
+     "y": 239121
+    },
+    {
+     "x": -229820,
+     "y": 239063
+    },
+    {
+     "x": -229864,
+     "y": 238958
+    },
+    {
+     "x": -229889,
+     "y": 238805
+    },
+    {
+     "x": -229893,
+     "y": 238606
+    },
+    {
+     "x": -229510,
+     "y": 223077
+    },
+    {
+     "x": -229489,
+     "y": 222806
+    },
+    {
+     "x": -229440,
+     "y": 222590
+    },
+    {
+     "x": -229364,
+     "y": 222431
+    },
+    {
+     "x": -229261,
+     "y": 222328
+    },
+    {
+     "x": -229130,
+     "y": 222281
+    },
+    {
+     "x": -228971,
+     "y": 222290
+    },
+    {
+     "x": -228786,
+     "y": 222356
+    },
+    {
+     "x": -219455,
+     "y": 226718
+    },
+    {
+     "x": -219062,
+     "y": 226952
+    },
+    {
+     "x": -218802,
+     "y": 227223
+    },
+    {
+     "x": -218677,
+     "y": 227532
+    },
+    {
+     "x": -218685,
+     "y": 227877
+    },
+    {
+     "x": -218828,
+     "y": 228260
+    },
+    {
+     "x": -219104,
+     "y": 228680
+    },
+    {
+     "x": -219515,
+     "y": 229137
+    }
+   ],
+   "chord": [
+    {
+     "x": -226002,
+     "y": 220326
+    },
+    {
+     "x": -222568,
+     "y": 241087
+    }
+   ],
+   "hw": 543,
+   "role": "way",
+   "key": {
+    "layer": "ground",
+    "part": 0
+   },
+   "source": "faceSet-round-joined+chord"
+  }
+ }
+]

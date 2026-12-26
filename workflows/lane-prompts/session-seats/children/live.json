@@ -965,9 +965,9 @@
   {
    "letter": "HE",
    "session": "session_01FE9mEwpXMNsvKC6xBwG2ff",
-   "branch": "wip/child-c04s20",
+   "branch": "wip/child-c04s18",
    "created": "2026-12-26T01:04Z",
-   "round": "M0-c-04 S20 PASS (06:25Z, pinned wip/child-c04s20-done); now M0-c-04 S18: lanes of loose groups (Q399), the rows reach (Q394 (a)), thin suburbs (Q403 (a)), trial first, on 7e56dc1b9",
+   "round": "M0-c-04 S20 PASS (pinned wip/child-c04s20-done); now M0-c-04 S18: LINE 1 (lanes of loose groups, Q399) in trial on 7e56dc1b9; LINES 2 and 3 (Q394 (a), Q403 (a)) are the second leg on the tree with S17 and S23; one check over both",
    "lanes": [
     "build/M0-c-04-fix-s18",
     "check/M0-c-04-close-s18"
@@ -1133,14 +1133,14 @@
    "session": "session_01FE9mEvBQQnZRbAqve43KPn",
    "branch": "wip/child-c01s21",
    "created": "2026-12-26T03:26Z",
-   "round": "M0-c-01 S21, five lines, bound 1cd2dba73 (06:10Z), builds on eb6b5101b; beside it a count: every deck made reachable (Q406)",
+   "round": "M0-c-01 S21 builds on eb6b5101b (its count byte-equal to the trial, tests being written), then its check; beside it the trial and text of M0-c-01 S25: steep ground (Q401), streets side by side (Q382), every deck usable (Q406)",
    "lanes": [
     "build/M0-c-01-fix-s21",
     "check/M0-c-01-close-s21"
    ],
    "base": "eb6b5101b (wip/wall-joined-3)",
-   "ids": "NEXT 22; L-1880, C-1100 on",
-   "again": "launches/ho.md; the bound text is entry M0-c-01 S21 in specs.json on wip/child-c01s21 @ 1cd2dba73",
+   "ids": "NEXT 22 for S21, 26 for S25; L-1880, C-1100 on; S25 L-1890, C-1108 on",
+   "again": "launches/ho.md; the bound text is entry M0-c-01 S21 in specs.json on wip/child-c01s21 @ 1cd2dba73 | S25: the order of 06:32Z in launches/rulings-2026-12-26.md",
    "class": 1,
    "plain": "the market square on dry ground, a road over every bounding river, gates",
    "launch": "workflows/lane-prompts/session-seats/children/launches/ho.md"
@@ -1208,7 +1208,7 @@
    ],
    "base": "ec282daf6 (wip/child-b03s13, S13 as built)",
    "ids": "NEXT 18; L-2120, C-1220 on",
-   "again": "launches/ht.md; trial first on wip/whole-ahead @ 5c2905ac4, docs/validation/s8-switch-2026-12-25/s14/; the build stands on S13 when its check has passed",
+   "again": "launches/ht.md; trial first on wip/whole-ahead @ 5c2905ac4, docs/validation/s8-switch-2026-12-25/s14/; the build stands on S13 when its check has passed | LINE D (parts S8 does not record) and the sentences of doubt 28: orders of 06:32Z and 06:35Z",
    "class": 1,
    "plain": "the block cutter: no block longer than 160 m, no large piece left whole",
    "launch": "workflows/lane-prompts/session-seats/children/launches/ht.md"
@@ -1235,13 +1235,13 @@
    "session": "session_01FE9mEtRFJJBnJwNrxD4MdJ",
    "branch": "wip/child-a09s23",
    "created": "2026-12-26T05:23Z",
-   "round": "M0-a-09 S23 with M0-a-08 S9 (the kernel's joining of shapes, its last round): draft, second reader, then built when the seat sends BOUND",
+   "round": "M0-a-09 S23 bound 06:36Z (seven lines, no map moves), builds on a97cd8a53; M0-a-09 S28 and M0-a-08 S9 have their text accepted and wait for the tree with S22, S23 and the cutter switch",
    "lanes": [
     "build/M0-a-09-fix-s23",
     "check/M0-a-09-close-s23"
    ],
-   "base": "the working line for packages/kernel, wip/whole-ahead for what the block step uses",
-   "ids": "NEXT 26; L-2160, C-1240 on",
+   "base": "a97cd8a53 (the working line)",
+   "ids": "NEXT 26 for S23, 29 for S28; L-2160, C-1240 on",
    "again": "launches/hu.md (launch-spec.md); folder docs/validation/spec-a09-s23-2026-12-26/ on its branch",
    "class": 2,
    "plain": "the last repairs of how the core joins shapes, written first and read by a second reader",

@@ -1,0 +1,8 @@
+import fc from 'fast-check'; import {writeFileSync} from 'node:fs'; import {createHash} from 'node:crypto';
+const [W, family, seedT, nT, out, onlyT]=process.argv.slice(2); const K=`/home/user/maps-scratch/${W}/plat/packages/kernel`;
+const S:any=await import(`${K}/test/arr/bands/support.ts`),C:any=await import(`${K}/test/arr/bands/corpus.ts`),cu:any=await import(`${K}/src/arr/corridorUnion.ts`),bu:any=await import(`${K}/src/arr/bandUnion.ts`),txm:any=await import(`${K}/src/tx/index.ts`);
+const H=(s:string)=>createHash('sha256').update(s).digest('hex').slice(0,16); const rows:any[]=[]; let i=0; const t=Date.now();
+fc.assert(fc.property(fc.array(family==='main'?C.chordArb:C.wayArb,{minLength:1,maxLength:3}) as any,(c:any)=>{const at=i++; const n=family==='main'?S.network(c):S.wideNetwork(c); const p=n.p; const a=txm.tx(p,S.spec(2,S.AT_S9),(o:any)=>cu.corridorUnion(o,n.faces,S.widthsOf(n.table)));
+ const r:any={at,c1:JSON.stringify(bu.bandClosings(p))}; r.r1=a.ok?H(JSON.stringify([a.value.value,a.warnings])):`REF ${a.code} ${a.detail}`; r.s1=H(S.state(p)); r.r2='-'; r.s2='-'; r.c2='-'; const ch=S.firstBand(n.table);
+ if(a.ok&&ch.length){const b=txm.tx(p,S.spec(3,S.AT_S9),(o:any)=>bu.bandUnion(o,ch,n.faces,'band','band:1')); r.r2=b.ok?H(JSON.stringify([b.value.value,b.warnings])):`REF ${b.code} ${b.detail}`; r.s2=H(S.state(p)); r.c2=JSON.stringify(bu.bandClosings(p));} if(r.r1.startsWith('REF')||r.r2.startsWith('REF')||r.c1!=='[]'||(r.c2!=='-'&&r.c2!=='[]'))r.c=c; rows.push(r);
+}),{seed:+seedT,numRuns:+nT}); writeFileSync(out,JSON.stringify(rows)); console.log(W,family,seedT,nT,process.env.EXACT??'',(Date.now()-t)/1000);

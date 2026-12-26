@@ -1,0 +1,13 @@
+// The two dangling tips: every insertChain of the engine and its result. tip.mts <plat> <q329|w362>
+const [W, which] = process.argv.slice(2); const K = `${W}/packages/kernel`;
+const S: any = await import(`${K}/test/arr/bands/support.ts`); const kerbm: any = await import(`${K}/src/arr/kerb.ts`); const cu: any = await import(`${K}/src/arr/corridorUnion.ts`); const bu: any = await import(`${K}/src/arr/bandUnion.ts`); const txm: any = await import(`${K}/src/tx/index.ts`);
+import { readFileSync } from 'node:fs';
+const Q = [{ a: 15213, b: 5, hw: 39, knots: [298, 223], ends: 'square' }, { a: 12867, b: 6, hw: 65, knots: null, ends: 'square' }, { a: 4479, b: 47, hw: 19, knots: [146, 7], ends: 'round' }];
+const rows = which === 'q329' ? null : readFileSync('/home/user/maps-scratch/waves/rung1-head.jsonl', 'utf8').trim().split('\n').map((l) => JSON.parse(l)).find((r) => r.at === 362 && r.family === 'widened');
+const n = which === 'q329' ? S.network(Q) : S.wideNetwork(rows.c); if (rows) console.log(JSON.stringify(rows.c));
+const ws = S.widthsOf(n.table); const f0 = which === 'q329' ? 0 : 3;
+(globalThis as any).__TIP = (...a: any[]) => console.log(...a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)));
+S.readIn(n.p, 1, (o: any) => { const x = kerbm.exactRead(o, f0, ws); if (x.ok) { console.log('F', S.ringsOf(n.p, 1, f0).map((r: any) => r.map((q: any) => `${q.x},${q.y}`).join(' '))); console.log('X', x.value.region.map((r: any) => r.map((q: any) => `${q.x},${q.y}`).join(' '))); console.log('pieces', bu.outlinePieces(x.value).map((q: any) => `${q.closed} ${q.points.map((z: any) => `${z.x},${z.y}`).join(' ')}`)); } return null; });
+kerbm.setServedMode(n.p, 'ladder');
+const r = txm.tx(n.p, S.spec(2, S.AT_S9), (o: any) => cu.corridorUnion(o, n.faces, ws));
+console.log(r.ok ? 'ok' : r.detail, JSON.stringify(kerbm.ladderLog(n.p).lastOp));

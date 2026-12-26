@@ -1,0 +1,32 @@
+// S9 on a finished town (its arena written by towns.mts): replay.mts <plat dir> <town.json> <served|exact>. One corridorUnion a district.
+import { readFileSync } from 'node:fs';
+const [W, file, mode] = process.argv.slice(2);
+const K = `${W}/packages/kernel/src`; const B = `${W}/bench/src/fusion`;
+const io: any = await import(`${K}/io/index.ts`); const kn: any = await import(`${K}/index.ts`); const kerbm: any = await import(`${K}/arr/kerb.ts`); const cu: any = await import(`${K}/arr/corridorUnion.ts`); const bu: any = await import(`${K}/arr/bandUnion.ts`); const txm: any = await import(`${K}/tx/index.ts`);
+const H: any = await import(`${B}/hausdorff.ts`); const D: any = await import(`${B}/drift.ts`); const L: any = await import(`${W}/packages/layout/src/index.ts`);
+const T = JSON.parse(readFileSync(file, 'utf8')); const G = { layer: 'ground', part: 0 };
+const dec = io.decodeArena(T.chunks.map((c: any) => ({ ...c, bytes: new Uint8Array(Buffer.from(c.bytes, 'base64')) })), G, { index: { gridCellCm: T.cell } });
+if (!dec.ok) throw new Error(`${dec.code} ${dec.detail}`);
+const p = dec.value; const widths = L.spineWidthsOf(new Map(T.widths));
+if (mode === 'exact') kerbm.setServedMode?.(p, 'ladder');
+const log = kerbm.openLadderLog?.(p) ?? null;
+const spec = (level: number): any => ({ key: G, level, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: kn.STAGES.S8 }, stage: kn.STAGES.S8, rederivesFrom: kn.STAGES.S8, workLimit: 1_000_000_000 });
+const pieces: any[] = [];
+for (const b of T.blocks) { const land = b.land; if (land === undefined) { b.seeds.forEach((s: any) => pieces.push({ block: b.block, seed: s, stop: null })); continue; } const halves = land.filter((x: any) => x.kind === 'half'); b.seeds.forEach((s: any, i: number) => pieces.push({ block: b.block, seed: s, stop: halves.length > 0 ? halves[i]?.kerb : b.kerb })); for (const x of land.filter((y: any) => y.kind === 'further')) pieces.push({ block: b.block, seed: x.seed, stop: x.kerb }); }
+let t0 = performance.now(); let readMs = 0;
+const reader = mode === 'exact' ? kerbm.exactRead : kerbm.readKerb;
+const rr = txm.tx(p, spec(1), (o: any) => { for (const q of pieces) { const at = kn.pointLocate(p, G, 1, q.seed); if (at.on !== 'face') { q.why = `seed on ${at.on}`; continue; } const r = reader(o, at.face, widths); if (!r.ok) { q.why = `read ${r.code} ${r.detail}`; continue; } const rings = r.value.kerb; q.read = rings.find((x: any) => H.area2(x) > 0 && D.inRing(q.seed, x)) ?? null; q.holes = q.read ? rings.filter((x: any) => H.area2(x) < 0 && x.some((z: any) => D.inRing(z, q.read))) : []; } return { ok: true, value: null, warnings: [] }; });
+if (!rr.ok) throw new Error(rr.detail);
+readMs = performance.now() - t0; t0 = performance.now();
+const refused: string[] = []; const band1 = new Set<number>(), band2 = new Set<number>(); let along = 0; const kinds: Record<string, number> = {};
+for (const id of T.districts) { const r = txm.tx(p, spec(2), (o: any) => cu.corridorUnion(o, { owner: id, level: 1 }, widths)); if (!r.ok) refused.push(`${id} ${r.code} ${r.detail}`); else { for (const f of r.value.value.band) band2.add(f); for (const f of r.value.value.wholeBand) band1.add(f); } if (r.ok) for (const c of bu.bandClosings(p)) kinds[c.kind] = (kinds[c.kind] ?? 0) + 1; }
+const commitMs = performance.now() - t0; along;
+const BOUND = 2 * Math.SQRT2 * 26; const out = { town: `${T.kind} ${T.seed}`, mode, districts: T.districts.length, refused, pieces: pieces.length, noRead: 0, noS9: 0, exact: 0, w1: 0, beyond: 0, sliverBeyond: 0, readVsStopMax: 0, ops: log?.ops, closings: kinds, readMs: Math.round(readMs), commitMs: Math.round(commitMs) } as any; const far: string[] = [];
+for (const q of pieces) { if (!q.read) { out.noRead += 1; far.push(`${q.block} no read ${q.why ?? ''}`); continue; }
+  if (q.stop) { const c = H.compareBoundaries([q.stop], [q.read]); if (c.cm > out.readVsStopMax) out.readVsStopMax = +c.cm.toFixed(2); }
+  const at = kn.pointLocate(p, G, 2, q.seed); if (at.on !== 'face') { out.noS9 += 1; continue; } const s9 = kn.faceRings(p, at.level, at.face); if (at.level !== 2) q.l1 = true; if ((at.level === 2 ? band2 : band1).has(at.face)) { out.calledRoad = (out.calledRoad ?? 0) + 1; far.unshift(`ROAD ${q.block} seed ${q.seed.x},${q.seed.y} area ${q.stop ? (Math.abs(H.area2(q.stop)) / 2e4).toFixed(1) : ''}`); }
+  if (q.stop && q.stop.length >= 3) { const o = H.boundaryLoops(s9).find((r: any) => H.area2(r) > 0 && D.inRing(q.seed, r)) ?? s9[0]; const A = D.ringRegion(q.stop), Z = D.ringRegion(o); const a = D.sliver(A, Z, BOUND), z = D.sliver(Z, A, BOUND); const w = Math.max(a.cm, z.cm); const h = H.compareBoundaries([q.stop], [o]).cm; out.stopJudged = (out.stopJudged ?? 0) + 1; const bk = !(a.within && z.within) ? 'BEYOND' : w > 26 ? 'to73' : w > 5 ? 'to26' : 'to5'; (out.stopSliver ??= {})[bk] = (out.stopSliver[bk] ?? 0) + 1; if (h > BOUND) out.stopHausBeyond = (out.stopHausBeyond ?? 0) + 1; if (bk === 'BEYOND') far.unshift(`STOP ${q.block} sliver ${a.cm.toFixed(0)} / ${z.cm.toFixed(0)} hausdorff ${h.toFixed(0)} areas ${(Math.abs(H.area2(q.stop)) / 2e4).toFixed(0)} ${(Math.abs(H.area2(o)) / 2e4).toFixed(0)} seed ${q.seed.x},${q.seed.y}`); }
+  const c = H.compareBoundaries([q.read, ...q.holes], s9); if (c.cm === 0) out.exact += 1; if (c.cm <= 1) out.w1 += 1; if (c.cm <= BOUND) continue; out.beyond += 1;
+  const outer = H.boundaryLoops(s9).filter((r: any) => D.inRing(q.seed, r))[0] ?? s9[0]; const A = D.ringRegion(q.read), Z = D.ringRegion(outer); const s1 = D.sliver(A, Z, BOUND), s2 = D.sliver(Z, A, BOUND); if (!(s1.within && s2.within)) out.sliverBeyond += 1;
+  (s1.within && s2.within ? far.push.bind(far) : far.unshift.bind(far))(`${s1.within && s2.within ? '' : 'WIDE '}${q.block} ${c.cm.toFixed(0)} cm; sliver ${s1.cm.toFixed(1)} / ${s2.cm.toFixed(1)}; seed ${q.seed.x},${q.seed.y}${q.l1 ? ' L1 face' : ''}`); }
+console.log(JSON.stringify(out)); for (const x of far.slice(0, 12)) console.log('  ', x);
