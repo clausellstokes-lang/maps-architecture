@@ -187,7 +187,8 @@ export function s6Takes(f: CoarseFace, side: 'inside' | 'outside'): boolean {
   return f.side === side && !f.water && (f.owner === null || isS1LandOwner(f.owner));
 }
 
-function edgeLength(p: Plat, h: HalfEdgeId): number {
+/** An edge's length (cm), from its half-edge. */
+export function edgeLength(p: Plat, h: HalfEdgeId): number {
   const O = p.halfEdges.origin;
   const a = O[h];
   const b = O[h ^ 1];

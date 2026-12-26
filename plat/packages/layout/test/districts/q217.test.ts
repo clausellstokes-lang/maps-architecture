@@ -353,13 +353,16 @@ describe('LINE 4: beyond N_d + 1 districts one pair merges at a time', () => {
 
 describe('the bars on real towns (M0-c-04’s three stages, two enceintes; §16 M0 (e))', () => {
   for (const s of [1, 2, 3]) {
-    it(`growthRun seed ${String(s)}: |L − N_d| ≤ 1, the wards’ median below the town’s, no face unowned`, { timeout: 300_000 }, () => {
+    it(`growthRun seed ${String(s)}: |L − N_d| ≤ 1 inside the last wall, the wards’ median below the town’s, no face unowned`, { timeout: 300_000 }, () => {
       const o = s6Run(growthRun(s).input);
-      expect(Math.abs(o.districts.length - o.report.nd), `${String(o.districts.length)} against ${String(o.report.nd)}`).toBeLessThanOrEqual(1);
+      const apart = new Set(o.report.apart);
+      const inside = o.districts.length - apart.size;
+      expect(apart.size).toBeGreaterThan(0);
+      expect(Math.abs(inside - o.report.nd), `${String(inside)} against ${String(o.report.nd)}`).toBeLessThanOrEqual(1);
       const alive = o.grow.grown.filter((d) => d.mergedInto < 0);
       const wards = alive.filter((d) => d.seed.kind === 'gate').map((d) => d.areaCm2);
       expect(wards.length).toBe(wardLimit(o.report.nd));
-      expect(median(wards)).toBeLessThan(median(alive.map((d) => d.areaCm2)));
+      expect(median(wards)).toBeLessThan(median(alive.filter((d) => !apart.has(d.seed.order)).map((d) => d.areaCm2)));
       expect(o.report.unowned).toBe(0);
     });
   }

@@ -1,5 +1,6 @@
 // The settlement perimeter (M0-e-04; §4.5 *Perimeter and margin band*; §4.1's S6 row): the last stage's boundary
-// offset outward by the ribbon regime's block-depth band top (50 m, `district.perimeter.offsetM`) and rounded — the
+// offset outward by the ribbon regime's block-depth band top (50 m, `district.perimeter.offsetM`; nothing where that stage is
+// itself a ribbon outside a wall, which holds that depth: `offsetCm` 0, the boundary itself) and rounded — the
 // boundary's Minkowski sum with a disc of the offset, so every convex corner becomes an arc of the offset's radius
 // (C-0245 (1)) — clipped to the frame where it would leave it (the map border closes it there). The sum is built as the
 // boundary's convolution curve with the disc (each edge offset outward; at a convex vertex the arc from one offset
@@ -79,7 +80,8 @@ export type PerimeterRung = 'none' | 'fast' | 'onSegments' | 'overlay' | 'buffer
  * checks. It costs about five overlays, so it is a rung, never the first construction (Q133: the overlay refuses an
  * interior swallowtail fold of the full convolution at a concave bay narrower than the offset, or leaves a sliver past
  * its tolerance; the buffer's arcs never fold there). A ring no rung stands is refused with the overlay's code and
- * text, the buffer rung's refusal appended.
+ * text, the buffer rung's refusal appended. With an offset of 0 no rung is asked: the ring is the boundary itself, and of
+ * one that is no simple ring the outline its region has (`regionRing`), else a refusal.
  */
 export function settlementPerimeterRung(boundary: readonly LatticePoint[], k: Kernel, opts: PerimeterOptions = {}): KernelResult<{ ring: LatticePoint[]; rung: PerimeterRung }> {
   if (boundary.length < 3 || area2(boundary as LatticePoint[]) <= 0) return err('E_DEGENERATE', 'settlementPerimeter: the boundary is no counter-clockwise ring of area above zero');
@@ -89,6 +91,12 @@ export function settlementPerimeterRung(boundary: readonly LatticePoint[], k: Ke
   const b = mergeCollinear(boundary);
   let ring: LatticePoint[] = b;
   let rung: PerimeterRung = 'none';
+  if (offsetCm === 0 && !simpleCcw(b)) {
+    // no lawful boundary: its region's own ring, where it has one, and no ring that is none is returned
+    const own = regionRing(b);
+    if (own === null) return err('E_INVARIANT', 'settlementPerimeter: the boundary is no simple counter-clockwise ring, and with no offset it has no outline to stand for it');
+    ring = own;
+  }
   if (offsetCm > 0) {
     const raw = convolution(b, offsetCm, 'miter');
     if (raw === null) return err('E_DEGENERATE', 'settlementPerimeter: the boundary has fewer than three distinct points');
@@ -159,6 +167,27 @@ function regionLoops(ring: readonly LatticePoint[]): LatticePoint[][] | null {
   }
   lobes.push(stack);
   return lobes.every((l) => simpleCcw(l)) ? lobes : null;
+}
+
+/**
+ * The outline a boundary that is no simple ring stands for with no offset (M0-e-04 S8), or null: its lobes (`regionLoops`),
+ * less those another one holds — a ring given twice round is itself once, a loop turned inward nothing. One that is left is
+ * the outline; lobes that lie side by side and meet at points alone are the boundary as it stands, its repeats dropped, for
+ * it walks round each of them once. Any other (an antenna, a clockwise lobe, lobes that cross) has none.
+ */
+function regionRing(ring: readonly LatticePoint[]): LatticePoint[] | null {
+  const lobes = regionLoops(ring);
+  if (lobes === null) return null;
+  const sides = (r: readonly LatticePoint[]): [LatticePoint, LatticePoint][] => r.map((p, i) => [p, r[i + 1 === r.length ? 0 : i + 1]]);
+  const on = (r: readonly LatticePoint[], q: LatticePoint): boolean => sides(r).some(([a, c]) => distToSegment2(q, a, c) === 0);
+  const turn = (a: LatticePoint, c: LatticePoint, q: LatticePoint): number => Math.sign(orient2d(a.x, a.y, c.x, c.y, q.x, q.y));
+  const cross = (l: readonly LatticePoint[], m: readonly LatticePoint[]): boolean =>
+    sides(l).some(([a, c]) => sides(m).some(([p, q]) => turn(a, c, p) * turn(a, c, q) < 0 && turn(p, q, a) * turn(p, q, c) < 0));
+  const holds = (m: readonly LatticePoint[], l: readonly LatticePoint[]): boolean => l.every((q) => on(m, q) || insideRing(m, q)) && !cross(l, m);
+  const own = lobes.filter((l, i) => !lobes.some((m, j) => j !== i && holds(m, l) && (j < i || !holds(l, m))));
+  if (own.length === 1) return own[0];
+  const beside = own.every((l, i) => own.every((m, j) => j === i || (!cross(l, m) && l.every((q) => on(m, q) || !insideRing(m, q)))));
+  return own.length === lobes.length && beside ? withoutRepeats(ring) : null;
 }
 
 /** The ring with its consecutive repeated vertices dropped (cyclically): the same point set, every edge of length > 0. */

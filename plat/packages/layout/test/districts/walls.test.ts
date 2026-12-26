@@ -100,7 +100,11 @@ describe('gate wards on two enceintes (C-0257; the g13 integration check’s B-1
         expect(ownerOfL1(t.plat, seat)).toBe(ward.id);
         // behind its own wall and outside every inner enceinte: every edge it holds (off the lines) lies in its region
         expect([...regionsOfOwner(t, ward.id)]).toEqual([own]);
-        expect(ward.growthStage).toBe(t.growth.stages.filter((st) => st.wall !== null)[own].k);
+        // its stage: the first whose edge holds its seat's centroid (the wall runs up to 38 m beside that edge, so a seat just
+        // outside the inner wall may still be the inner stage's)
+        const c = g.faces.find((f) => f.face === seat)?.centroid as { x: number; y: number };
+        expect(ward.growthStage).toBe(t.growth.stages.findIndex((st) => st.boundary !== null && insidePoly(st.boundary.set.outline, c)) + 1);
+        expect(ward.growthStage).toBeLessThanOrEqual(t.growth.stages.filter((st) => st.wall !== null)[own].k);
         wardsOf[own] += 1;
       }
       // the limit is reached

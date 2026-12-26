@@ -91,6 +91,14 @@ describe('roadFault: each rule a road keeps, one fixture per fault (C-0244 (6))'
     expect(roadFault([J, P(2_000, 12_000), P(6_000, 0), P(6_000, -12_000)], J, null, [], [], OUTLINE)).toBe('outline');
     expect(roadFault([P(12_000, -5_000), P(8_000, 0), P(20_000, 5_000)], P(12_000, -5_000), null, [], [], OUTLINE)).toBe('outline');
   });
+
+  it("'outline', a forked road's (`nowhere`): not once", () => {
+    const outside = [P(12_000, -5_000), P(13_000, 0), P(20_000, 5_000)];
+    expect(roadFault(outside, outside[0], 'nowhere', [], [], OUTLINE)).toBeNull();
+    expect(roadFault(ROAD, J, 'nowhere', [], WAY, OUTLINE)).toBe('outline');
+    expect(roadFault([P(12_000, -5_000), P(8_000, 0), P(20_000, 5_000)], P(12_000, -5_000), 'nowhere', [], [], OUTLINE)).toBe('outline');
+    expect(smoothestLawful([[outside[0], P(8_000, 0), outside[2]], outside], outside[0], 'nowhere', [], [], OUTLINE)).toEqual({ points: outside, level: 1, faults: ['outline'] });
+  });
 });
 
 describe("smoothestLawful: a course's smoothest level that keeps the rules, else invalid (C-0244)", () => {

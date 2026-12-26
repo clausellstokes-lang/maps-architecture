@@ -1,13 +1,14 @@
 // S5a for k = 1 (§4.4: "Stage 1's boundary is S3's contour, and S5a commits S3's trace for it unchanged"; §4.1's S5
 // row, k = 1): S3's L1 batch then S5a's `traceStage1` give the arena `commitS3Slice` gives, level digest for level
 // digest (the checker's digest comparison), the same trace, gates and strips; and S5's growth state starts from S3's
-// boundary, trace and field, S4's network.
+// boundary and trace, S4's network and a field T made of the roads as S4 laid them (M0-c-04 S10).
 import { describe, expect, it } from 'vitest';
 import { err, recomputeLevelDigest, STAGES, type Kernel, type KernelTx, type LatticePoint, type StageId } from '@plat/kernel';
 import type { Lifecycle, WaterBody, WaterSet } from '@plat/model';
-import { commitOuterRing, commitS3Slice, flatFixture, runS4, s3Slice } from '../../../src/index.js';
+import { commitOuterRing, commitS3Slice, fieldT, flatFixture, runS4, s3Slice } from '../../../src/index.js';
 import { commitS3ThenStage1 } from '../../../src/growth/boundary.js';
 import { growthStart } from '../../../src/growth/mainRoads.js';
+import { coursesOf } from './checks.js';
 import { GROUND, kernelFor, P } from './support.js';
 
 const GENERATED: Lifecycle = { existence: 'generated', flags: { locked: false, pinned: false, edited: false, assigned: false }, since: { epoch: 0, seq: 0 } };
@@ -76,7 +77,7 @@ describe('S5a, k = 1', () => {
     }
   });
 
-  it('S5 starts from stage 1 as S3 and S4 left it: S3\'s boundary, field and trace, S4\'s network, no S5b', { timeout: 120_000 }, () => {
+  it('S5 starts from stage 1 as S3 and S4 left it: S3\'s boundary over S3\'s field, its trace, S4\'s network, T of the roads that stand, no S5b', { timeout: 120_000 }, () => {
     const site = flatFixture(4, { frameAreaHa: 400, walledHa: 30 });
     const slice = s3Slice(site);
     const { k } = kernelFor(site);
@@ -85,12 +86,16 @@ describe('S5a, k = 1', () => {
     const s4 = runS4({ slice: c.value.slice, commit: c.value, kernel: k });
     if (!s4.ok) throw new Error(s4.detail);
     const g = growthStart({ slice: c.value.slice, commit: c.value, s4: s4.value, kernel: k });
-    expect(g.field).toBe(slice.field);
+    expect(g.outward).toBe(s4.value.outward);
+    expect([...g.field.T]).toEqual([...fieldT(slice.lattice, coursesOf({ slice: c.value.slice, s4: s4.value }), slice.field.a).T]);
+    expect([g.field.a, g.field.lattice === slice.lattice]).toEqual([slice.field.a, true]);
     expect(g.enclosure).toBe(slice.levelSet.selected);
     expect(g.lastWithLand).toBe(1);
     expect(g.stages.length).toBe(1);
     const st = g.stages[0];
     expect(st.k).toBe(1);
+    expect(st.boundary?.source).toBe(slice.field);
+    expect(st.boundary?.field).toBe(slice.field);
     expect(st.boundary?.set).toBe(slice.levelSet);
     expect(st.boundary?.threshold).toBe(slice.threshold);
     expect(st.wall).toBe(c.value.traced.line);

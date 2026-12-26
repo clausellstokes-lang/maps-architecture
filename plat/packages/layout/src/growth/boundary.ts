@@ -10,11 +10,15 @@
 //   it holds is the threshold's but for rounded.ts's named cases and the case where the held nodes alone are more. An
 //   unwalled stage k ≥ 2 takes water only between two of its own banks (`spanReachCm`), so it does not run up a river.
 //   Both reaches are asked by the caller and carried by the boundary, so that `withPins` lays the same set again; asked
-//   for neither, the set is T's own — which is what S5d's top-up (./capacity.ts) gets until it hands on `spanReachCm`;
+//   for neither, the set is T's own;
+// * an unwalled stage outside a wall is a RIBBON: its land lies along the gate roads, not round the wall. The caller hands
+//   `stageBoundary` a field of the stage's own in T's place (`ribbonField`): least cost outside the enclosure from the points where
+//   the standing main roads leave it, those roads at 1 ÷ the regime's own `a`. T is not touched by it. The boundary says so
+//   (`StageBoundary.ribbon`), and `source` is that field: S5d's top-up grows the stage over it;
 // * stage 1's boundary is S3's contour and S5a commits S3's trace for it unchanged: `traceStage1` lays the registered
 //   strategy's trace and the strip stand-in by the enceinte's `traceWithStrips`, the calls `commitS3Slice` makes;
-// * T is one field, re-settled incrementally after each S5b at the nodes the new roads lower (`resettleT`): never a
-//   new field per stage (SCL-3);
+// * T is one field: S3's, made once anew from the roads as S4 laid them when S5 begins (./mainRoads.ts `growthStart`), then
+//   re-settled incrementally after each S5b at the nodes the new roads lower (`resettleT`): never a new T per stage (SCL-3);
 // * for k ≥ 2 the trace is the strategy's, right after S5b, every arterial crossing of the stage's boundary on ground
 //   part 0 pinned as a gate: each crossing's vertex is split onto its way, so the wall chain meets the way exactly at
 //   its gate vertex, then the trace (with the previous enceinte as its core) and the strip stand-in (C-0033), its stops
@@ -38,6 +42,7 @@ import {
   BinaryHeap,
   CONCERNS,
   dest,
+  dijkstraTree,
   err,
   ok,
   outgoing,
@@ -63,8 +68,9 @@ import { layStrips, stripWidths, traceLine, wayThrough } from '../enceinte/strip
 import { BAND_SLACK_CM, bandMoved, baseEnceinte, l1Spec } from '../enceinte/trace.js';
 import type { LaidLine, StripsLaid, StripStop, Traced, WaterGate, XY } from '../enceinte/types.js';
 import { GROUND, waterRings, type WaterRing } from '../enceinte/water.js';
-import { stageThreshold, type WaterPull } from '../siting/field.js';
+import { roadSet, stageThreshold, type WaterPull } from '../siting/field.js';
 import { area2Of, bearingCdeg, distToSegment2, HA_CM2, insideRing, perimeterOf, quot, ringIsSimple } from '../siting/geom.js';
+import { meetsWater } from '../siting/lattice.js';
 import { levelSet, type LevelSetOptions } from '../siting/levelset.js';
 import type { Field, LevelSet, S3Slice, Threshold } from '../siting/types.js';
 
@@ -97,6 +103,42 @@ export function unionField(T: Field, enclosure: Uint8Array | null): Field {
   return { lattice: T.lattice, T: t, road: T.road, a: T.a };
 }
 
+/**
+ * The field an unwalled stage outside a wall takes its land by (§4.4 S5a; a ribbon): the least cost over the lattice's edges
+ * from the points where the standing main roads leave `enclosure`, the last stage's selected nodes. The weights are the
+ * lattice's own; an edge along one of `roads` costs 1/`a` of its weight, `a` the stage's own regime's. The sources, at 0, are
+ * the nodes of a road outside the enclosure whose neighbour on that road lies inside it; the enclosure stands at 0 too, and no
+ * edge leads into it or out of it, so the land starts at the gates and not at the wall. An edge that meets water is open only
+ * where one of the roads takes it: the far bank is reached along the road. +∞ where no road leads out.
+ */
+export function ribbonField(T: Field, enclosure: Uint8Array, roads: readonly { readonly nodes: readonly number[] }[], a: number): Field {
+  if (!(a >= 1 && a < Infinity)) throw new RangeError(`ribbonField: the anisotropy ratio a is ≥ 1 and finite, got ${String(a)}`);
+  const { lattice } = T;
+  const g = lattice.graph;
+  const road = roadSet(lattice, roads.map((r) => ({ nodes: [...r.nodes] })));
+  const sources = new Set<number>();
+  for (const { nodes } of roads) {
+    for (let i = 1; i < nodes.length; i += 1) {
+      const [u, v] = [nodes[i - 1], nodes[i]];
+      if (enclosure[u] !== enclosure[v]) sources.add(enclosure[u] === 1 ? v : u);
+    }
+  }
+  const alongRoad = quot(1, a, 'count', 'road multiplier');
+  const weights = new Float64Array(g.weights.length).fill(Infinity);
+  for (let u = 0; u < g.n; u += 1) {
+    if (enclosure[u] === 1) continue;
+    for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) {
+      const v = g.targets[e];
+      if (enclosure[v] === 1 || !(g.weights[e] < Infinity)) continue;
+      if (road[e] === 1) weights[e] = g.weights[e] * alongRoad;
+      else if (!meetsWater(lattice, lattice.points[u], lattice.points[v])) weights[e] = g.weights[e];
+    }
+  }
+  const dist = sources.size === 0 ? new Float64Array(g.n).fill(Infinity) : dijkstraTree({ n: g.n, offsets: g.offsets, targets: g.targets, weights }, [...sources].sort((p, q) => p - q)).dist;
+  for (let u = 0; u < g.n; u += 1) if (enclosure[u] === 1) dist[u] = 0;
+  return { lattice, T: dist, road, a };
+}
+
 /** The stage boundary's options: the previous stage's enclosure (k ≥ 2), the points the outline keeps as vertices. */
 export interface StageBoundaryOptions {
   /** The enclosure of stage k − 1 (its selected nodes, `StageBoundary.set.selected`); required for k ≥ 2. */
@@ -112,7 +154,7 @@ export interface StageBoundaryOptions {
 /** A stage's boundary (§4.4 S5a *Boundary*). */
 export interface StageBoundary {
   readonly k: number;
-  /** T as it stood when the stage began. */
+  /** The field the stage's land was taken by: T as it stood when the stage began, a ribbon's own (`ribbonField`). */
   readonly source: Field;
   /** The union field the threshold and the level set read (T held at 0 on the enclosure). */
   readonly field: Field;
@@ -137,6 +179,8 @@ export interface StageBoundary {
   readonly held?: Uint8Array | null;
   /** The reach over water the set was taken with (absent: none). */
   readonly spanReachCm?: number;
+  /** The last, unwalled stage of a town with a wall: its land lies along the gate roads (absent: any other stage). */
+  readonly ribbon?: true;
 }
 
 /** What `levelSet` is asked for a boundary beside its field, its threshold and its pins. */
@@ -146,7 +190,7 @@ export function setAsked(b: Pick<StageBoundary, 'k' | 'roundReachCm' | 'held' | 
 }
 
 /**
- * The boundary of stage k (§4.4 S5a; see the header): `T` the field as it stands, `quotas` the stage lands, the
+ * The boundary of stage k (§4.4 S5a; see the header): `T` the field as it stands (a ribbon's own), `quotas` the stage lands, the
  * previous stage's enclosure in `opts` for k ≥ 2.
  */
 export function stageBoundary(T: Field, k: number, quotas: StageQuotas, opts: StageBoundaryOptions = {}): StageBoundary {

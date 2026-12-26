@@ -5,21 +5,20 @@
 import { describe, expect, it } from 'vitest';
 import { STAGES, type ConcernId, type Kernel, type KernelTx, type LatticePoint, type StageId, type Stream } from '@plat/kernel';
 import { lineageHash, TOWN_ROOT, type StageContext } from '@plat/model';
-import { flatFixture, type EnceinteEnv } from '../../../src/index.js';
-import { stageBoundary, withPins } from '../../../src/growth/boundary.js';
+import { fieldT, flatFixture, type EnceinteEnv } from '../../../src/index.js';
+import { resettleT, stageBoundary, withPins } from '../../../src/growth/boundary.js';
+import { leastCourse } from '../../../src/siting/wide.js';
 import { growthStart, mainRoadsStep, mainRoadStream, runS5ab, s5aStage, s5bStage, traceStep, type GrowthState } from '../../../src/growth/mainRoads.js';
-import { gapOf, recountC, s5bStatistics, violations } from './checks.js';
-import { baseRun, cityGrown, grow, GROUND, insideRing, P, roleEdges, verticesWith } from './support.js';
+import { coursesOf, gapOf, recountC, s5bStatistics, violations } from './checks.js';
+import { baseRun, cityGrown, grow, GROUND, insideRing, P, regimesWith, roleEdges, verticesWith } from './support.js';
 
-/** Seed 2's S5b roads: each way, the way it leaves and its junction there (N-20; read on the tree of round S9). */
+/** Seed 2's S5b roads: each way, the way it leaves and its junction there (N-20; read on the tree of round S10). */
 const FROM_SEED_2: readonly string[] = [
-  'way:14 way:7 -54733,-47690',
-  'way:15 way:1 -62529,78528',
-  'way:16 way:14 -10182,-77901',
-  'way:17 way:11 103296,-4382',
-  'way:18 way:5 75140,68647',
-  'way:19 way:9 11603,98713',
-  'way:20 way:1 -62529,78528',
+  'way:14 way:7 -53423,-50782',
+  'way:15 way:11 -3498,196769',
+  'way:16 way:1 -160658,132466',
+  'way:17 way:3 139547,-148215',
+  'way:18 way:7 -167040,-199438',
 ];
 
 /** Two walls, whatever the seed draws (Q293): for the tests that read a second one. */
@@ -108,20 +107,22 @@ describe('S5a / S5b on the CITY fixture', () => {
     expect(new Set(jids).size).toBe(jids.length);
   });
 
-  it('T is one field: stage 2 reads S3\'s field itself, stage 3 the field S5b re-settled, never a new one', { timeout: 300_000 }, () => {
-    const g = cityGrown(3);
-    const [, s2, s3] = g.growth.stages;
-    expect(s2.boundary?.source).toBe(g.slice.field);
+  it('T is one field: stage 1 stands on S3\'s, stage 2 reads it as made anew of S4\'s roads, S5b re-settles that one, never a new one; the ribbon\'s own is another', { timeout: 300_000 }, () => {
+    const g = cityGrown(3, TWO);
+    const [s1, s2, s3] = g.growth.stages;
+    expect(s1.boundary?.source).toBe(g.slice.field);
+    expect([...(s2.boundary?.source.T ?? [])]).toEqual([...fieldT(g.slice.lattice, coursesOf(g), g.slice.field.a).T]);
     expect(s3.boundary?.source).not.toBe(g.slice.field);
     expect(s3.boundary?.source.lattice).toBe(g.slice.lattice);
-    expect(s3.boundary?.source.a).toBe(g.slice.field.a);
+    expect(s3.boundary?.source).not.toBe(g.growth.field);
+    expect([g.slice.field.a, g.growth.field.a, s2.boundary?.source.a, s3.boundary?.source.a]).toEqual([1.3, 1.3, 1.3, 4]);
     expect(s2.lowered).toBeGreaterThan(0);
     expect(g.growth.field.lattice).toBe(g.slice.lattice);
     // Re-settled, never recomputed (N-6; C-0452 (6)): the nodes stage 2's roads lowered are exactly those whose T fell
-    // between the field stage 2 read and the one stage 3 read — a strict part of the lattice, every other node's T kept
-    // bit for bit.
+    // between the field stage 2 read and that field re-settled by its roads — a strict part of the lattice, every other node's
+    // T kept bit for bit.
     const before = s2.boundary?.source.T ?? new Float64Array(0);
-    const after = s3.boundary?.source.T ?? new Float64Array(0);
+    const after = s2.boundary === null ? new Float64Array(0) : resettleT(s2.boundary.source, s2.roads).field.T;
     let fell = 0;
     let kept = 0;
     for (let i = 0; i < before.length; i += 1) {
@@ -299,8 +300,8 @@ describe('S5a / S5b on the frames whose stages take the other branches', () => {
     expect(s2.gates.filter((x) => x.kind === 'main').length).toBe(s2.crossings.length);
   });
 
-  it('a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, seed 3)', { timeout: 300_000 }, () => {
-    const g = grow(flatFixture(3, { frameAreaHa: 240, ...TWO }));
+  it('a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2)', { timeout: 300_000 }, () => {
+    const g = grow(flatFixture(2, { frameAreaHa: 240, walledHa: 200, ...TWO }));
     expect(violations(g)).toEqual([]);
     const s3 = g.growth.stages[2];
     expect(s3.boundary?.capped).toBe(true);
@@ -314,17 +315,18 @@ describe('S5a / S5b on the frames whose stages take the other branches', () => {
   it('a destination whose every course meets a standing way is unserved `invalid`, each level\'s fault named, no road (a made case)', { timeout: 300_000 }, () => {
     // Stage 3 on the 400 ha site, its standing roads replaced by two laid by hand where the ring is widest: a
     // straight road out through the edge, and a loop 5 m to either side of it whose corners are junctions. Every road must
-    // leave a vertex of the first, for a junction starts none, and no course from there gets out of the loop.
-    const b = baseRun(flatFixture(3, { frameAreaHa: 400, walledHa: 30, ...TWO }));
-    const state = growthStart({ slice: b.slice, commit: b.commit, s4: b.s4, kernel: b.k });
+    // leave a vertex of the first, for a junction starts none, and no course from there gets out of the loop. The ribbon lies along
+    // the first alone, so the edge is read on the collar T would give, which is narrower there.
+    const b = baseRun(flatFixture(3, { frameAreaHa: 400, walledHa: 30, ...TWO, tables: regimesWith('ribbon', 'mainRoadSpacingM.CITY', 600) }));
+    const begun = growthStart({ slice: b.slice, commit: b.commit, s4: b.s4, kernel: b.k });
     const stream = mainRoadStream(b.slice);
-    expect(mainRoadsStep(state, 2, stream).ok).toBe(true);
-    expect(traceStep(state, 2).ok).toBe(true);
+    expect(mainRoadsStep(begun, 2, stream).ok).toBe(true);
+    expect(traceStep(begun, 2).ok).toBe(true);
     const c = b.slice.site.centre;
     // The bearing where the ring outside the wall is widest, at least 8 degrees from every road through that wall.
-    const edge = stageBoundary(state.field, 3, b.slice.site.land, { enclosure: state.enclosure, spanReachCm: 15_000 }).set.outline;
-    const wall = state.stages[1].wall ?? [];
-    const taken = [...state.stages[1].crossings, ...state.stages[1].picks].map((x) => x.bearingCdeg);
+    const edge = stageBoundary(begun.field, 3, b.slice.site.land, { enclosure: begun.enclosure, spanReachCm: 15_000 }).set.outline;
+    const wall = begun.stages[1].wall ?? [];
+    const taken = [...begun.stages[1].crossings, ...begun.stages[1].picks].map((x) => x.bearingCdeg);
     const on = (bearing: number, along: number, across: number): LatticePoint => {
       const th = ((9_000 - bearing) * Math.PI) / 18_000;
       return P(Math.round(c.x + Math.cos(th) * along - Math.sin(th) * across), Math.round(c.y + Math.sin(th) * along + Math.cos(th) * across));
@@ -347,13 +349,19 @@ describe('S5a / S5b on the frames whose stages take the other branches', () => {
       return r.ok ? b.k.geom.insertChain(o, loop, [{ role: 'way', entity: 'way:loop' }], 'mandatory', { closed: true, knots: loop.map((_p, i) => ({ index: i, role: 'junction', ordinal: 0, entity: `junction:hand${String(i)}` })) }) : r;
     });
     expect(laid.ok ? 'ok' : `${laid.code} ${laid.detail}`).toBe('ok');
-    state.ways = ['way:hand', 'way:loop'].map((id) => ({ ...state.ways[0], id }));
-    state.junctions = loop.map((_p, i) => ({ ...state.junctions[0], id: `junction:hand${String(i)}`, vertex: { role: 'junction', entity: `junction:hand${String(i)}`, ordinal: 0 } }));
+    // The hand's road is the one main road there is: the ribbon grows along its lattice course, from the wall's gate it would have.
+    const { lattice } = b.slice;
+    const nodeAt = (p: LatticePoint): number => lattice.points.reduce((m, q, i) => (Math.hypot(q.x - p.x, q.y - p.y) < Math.hypot(lattice.points[m].x - p.x, lattice.points[m].y - p.y) ? i : m), 0);
+    const course = leastCourse(lattice, [nodeAt(at(near - 5_000, 0))], [nodeAt(road[road.length - 1])], () => 0)?.nodes ?? [];
+    const state: GrowthState = { ...begun, outward: [{ ordinal: 0, nodes: course }], stages: begun.stages.map((s) => ({ ...s, roads: [] })) };
+    state.ways = ['way:hand', 'way:loop'].map((id) => ({ ...begun.ways[0], id }));
+    state.junctions = loop.map((_p, i) => ({ ...begun.junctions[0], id: `junction:hand${String(i)}`, vertex: { role: 'junction', entity: `junction:hand${String(i)}`, ordinal: 0 } }));
     const version = b.plat.version;
     const r3 = mainRoadsStep(state, 3, stream);
     if (!r3.ok) throw new Error(r3.detail);
-    expect(r3.value.crossings.map((x) => x.way)).toEqual(['way:hand', 'way:loop', 'way:loop']);
-    expect(r3.value.picks.length).toBe(r3.value.count.n - 3);
+    // Neither crosses the edge the count is read on: they begin outside the wall.
+    expect(r3.value.crossings).toEqual([]);
+    expect(r3.value.picks.length + r3.value.short).toBe(r3.value.count.n);
     expect(r3.value.picks.length).toBeGreaterThan(0);
     expect(r3.value.unserved).toEqual(r3.value.picks.map((p) => ({ stage: 3, pick: p.ordinal, why: 'invalid', faults: ['way', 'way', 'way', 'way'] })));
     expect(r3.value.roads).toEqual([]);
