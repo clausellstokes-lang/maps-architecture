@@ -1246,7 +1246,7 @@ the base at the same seed with the same words**: pins of towns that the base's o
 
 | id | observation | suggested handling |
 |---|---|---|
-| S9-1 | **A street can hook back over a way it has just crossed.** A step crosses a way and then takes the near miss of another way whose foot lies BEFORE that crossing: `attempt` keeps the crossing (`crossings`) though the path to the foot does not reach it, and `tryInsert` lays the street over the crossing and back, at more than 90 degrees. 11 streets of some 50 000 in the 322 runs, base and tree alike: flat 3 `way:202`, 21 `way:244`, 65 `way:96`, 83 `way:219`, 116 `way:46`, 144 `way:118`, 149 `way:65`, plain 8 `way:149`, 10 `way:265`, 11 `way:78`, river 2 `way:177` (flat 144: … (-74653, 24899), (-72440, 26886), (-72522, 24815)). Where the crossing and the foot lie within a metre the insertion turns the two round, and the street's `to` stands inside its line (2 of 14 922 hand areas). | A line of the item's next round: the near miss is asked only of a foot beyond the last crossing, or the crossings that the path to it does not make are dropped. It moves streets, so it needs a declared shift of its own. |
+| S9-1 | **A street can hook back over a way it has just crossed.** A step crosses a way and then takes the near miss of another way whose foot lies BEFORE that crossing: `attempt` keeps the crossing (`crossings`) though the path to the foot does not reach it, and `tryInsert` lays the street over the crossing and back, at more than 90 degrees. 11 streets of some 50 000 in the 322 runs, base and tree alike: flat 3 `way:202`, 21 `way:244`, 65 `way:96`, 83 `way:219`, 116 `way:46`, 144 `way:118`, 149 `way:65`, plain 8 `way:149`, 10 `way:265`, 11 `way:78`, river 2 `way:177` (flat 144: … (-74653, 24899), (-72440, 26886), (-72522, 24815)). Where the crossing and the foot lie within a metre the insertion turns the two round, and the street's `to` stands inside its line (2 of 14 922 hand areas). | A line of the item's next round: the near miss is asked only of a foot beyond the last crossing, or the crossings that the path to it does not make are dropped. It moves streets, so it needs a declared shift of its own. (Round S10: done, C-0821.) |
 | S9-2 | LEFT, as the round's order names it: two ways that share a piece of 37 cm (flat CITY 5 `way:41` and `way:71`) or 47 cm (107 `way:31` and `way:46`, both on the older base) pass both its ends and their X stands on one alone; and a crossing or a T laid on a vertex that the way it names passes 25 to 35 cm off (§3.6), on a setback line beside it or on the crossing before it, where the two are asked for less than 25 cm apart, or, as in this seat's sweep, where the insertion of a street laid before moved the way. None in the 322 runs; `junction-arms` (M0-x-04 S5) would be red there. | The managing seat's queue. |
 | S9-3 | `refusal-census.md:117` and `:194` still count the unmarked ends. | The managing seat's file. |
 | S9-4 | Whether a lane of 2 m, or of 32 cm (rim 31 `way:55`), beyond a rim should stand is §4.4's question. | As ruled: the item's round after this one, with Q310. |
@@ -1274,3 +1274,151 @@ with the same words (the managing seat's list, and the seat's own base mirror); 
 | N-s9c-3 | **F-NUM's `reject` (`E_BELOW_MIN_EDGE`) rises by number where a town is drawn anew: 15 to 17 on the 44 registered runs, 54 to 57 on the 128.** Plain 21 (two more; its stage 3 is drawn anew, 274 ways to 268) and flat CITY 31 (one more; 274 to 271), and no other run: in every run whose lines are equal the F-NUM lines are equal one by one. The class is the one R10-1 routes (a knot some centimetres before a line the next step must stop on; OUR OWN INTERMEDIATE, MAKE-IT-SUCCEED); the round adds no way into it: where the knot stands less than a centimetre before the line, the tree refuses the step as `short` before the kernel is asked; from a centimetre on, the base asked the kernel as the tree does. `refused` and the unmarked ends fall (0 to 0 and 11 to 0 registered; 9 to 0 and 39 to 0 over all), so the reported intermediates of the registered runs fall from 26 to 17. | For the session with R10-1: end the street on its knot, without the kernel's refusal, where the step to the line would be shorter than `minEdge`. | the item's next round, or M4 |
 | N-s9c-4 | **The loan leaves M0-c-06's landed record behind the tree.** `corepack pnpm landed:verify -- flow-7 --item M0-c-06` prints FAIL for `bench/src/fusion/measure.ts` and `bench/test/fusion/derive.test.ts` ('the tree no longer matches M0-c-06's record'); `--item M0-c-05` and `--item build-M0-c-05-notes` print ok. | The session re-lands M0-c-06's record when the round lands (the two files, by the order's addendum (iii)). | at the landing |
 | N-s9c-5 | **A question on ledger row L-1370 (J825 (3), J871).** The row discloses two listings of names, no file opened: the top level of `docs/`, by a slip of the working directory, and `docs/validation/ribbon-switch-2026-12-25/` before its one allowed file was there. No research, capture or reference data was read; the verdict on every line of code is given in full in `checks/M0-c-05-s9.md`. | The managing seat's ruling on the row; no failing line of the round. | now |
+
+## Hardening round S10 (lane `build/M0-c-05-fix-s10`, 2026-12-25): S9-1 — a street does not hook back over a way it has crossed
+
+| line | outcome | what changed | pins | mutants |
+|---|---|---|---|---|
+| 1, S9-1 | **FIXED** | `growth/legality.ts` alone (`attempt`, `squareFoot`): behind a crossing, the near miss, its square foot and the square foot of a meeting are read from the last crossing on, as if the step began there (C-0821) | `test/growth/s5cd/crossed.test.ts` (new, 22 tests; 18 red on the base) | 25 of 25 red; 3 equivalent, named below |
+
+**What the rule reads on the leg from the last crossing** (its lattice point): the length, which is what is left of the step; the reach,
+0.35 of it; the side; the greatest turn; the legal angle; `blocked`; the ways ignored; the heading. The clearance asks each leg of the
+path as it is laid. A step that crosses nothing is judged as before to the last bit.
+
+**Where the tree goes beyond the managing side's trial (`line.patch`).**
+- *The legal angle at the crossing.* The trial asks the angle of the leg at the way it joins, not at the way it has crossed. Four
+  streets of the 99 towns (flat 1 `way:54`, 31 `way:75`, 53 `way:312`, 58 `way:121`) would then leave the crossed way at less than 30
+  degrees. The rule's own words are 'as if the step began there', and a step that begins on a way is refused under that angle, so such a
+  foot is not taken: `leavesFlat`, the step's start check made a function. It is why eight of the trial's ten towns move here and not
+  flat 31 and 58.
+- *The line that the turn is read off.* A step that runs to a junction (a snap) and meets a way before it arrives at the crossing on
+  that line, up to 6 degrees off its heading. The turn is read off the line.
+- *The clearance's two excuses* (C-0260 (1), C-0263 (1)) are read for each leg, not on the straight line from start to foot.
+
+**The three points to settle.**
+1. *A crossing and a foot within a metre.* It still comes about. Two ways nearly parallel, some 27 to 43 cm apart at the street, are laid the
+   other way round by the insertion, and the T asked for behind the crossing stands before it: 12 of 60 000 areas crowded on purpose
+   under the rule alone, 11 of them with a foot behind a crossing. Closed for these without a new number: `armsSquare` already reads 52
+   cm, twice the attraction distance, and a foot nearer than that to its crossing is none; the step ends in a T on the way that it would
+   have crossed there. After it 1 of 90 000 areas is left (state 49191 of the sweep `tight2`), a T on the step's own line 36 cm behind its
+   crossing, where nothing moved the end; the base has the same state. See S10-1.
+2. *Flat 31 `way:75`.* The turn was the near miss's square foot on `way:68`: a first step of 33.1 m, crossed at 10.3 m, so 22.8 m are
+   left and a secondary may turn by 22.8 / 25 = 0.91, 52 degrees; it turned by 46. That is within what a step of 22.8 m without a
+   crossing can make. But the leg left `way:73`, which it had just crossed, at 13 degrees. With the angle asked there the foot is not
+   taken, the street goes on over `way:73`, and flat 31 is the base's town again, root for root.
+3. *A crossing at the step's very end.* `left` is held at nothing (the lattice can put the crossing up to 0.7 cm beyond the end). The
+   reach and the greatest turn are then 0, no foot is found, and the walk goes on from the crossing. Pinned.
+
+**Pin 2 of the order ('as before').** The code reading of the order holds, not 'as before': the base refuses every foot ahead of a
+crossing, since the straight path to it meets the crossed way. The rule joins it.
+
+**THE COUNTS**, S1 to S5, the trial's 99 towns, counted again (`c-base` is the trial's; its other rows were run again or read again):
+
+| | base | smaller form | `line.patch` | **the tree** |
+|---|---|---|---|---|
+| 99 towns: turns at an X of its own over 90 / 60 / 45 degrees | 4 / 4 / 6 | | 0 / 0 / 2 | **0 / 0 / 1** |
+| ends beside another way with no junction, within 5 m | 934 | | 937 (+0.32 %) | **935 (+0.11 %)** |
+| within 10 m | 1283 | | 1290 (+0.55 %) | **1282 (-0.08 %)** |
+| dead ends | 21 974 | | 21 953 (-0.10 %) | **21 957 (-0.08 %)** |
+| streets; km | 24 290; 2804.3 | | 24 279; 2804.3 | **24 288; 2804.1** |
+| T's | 27 359 | | 27 358 | **27 372** |
+| X's with an arm under 29 degrees | 5 | | 5 | **4** |
+| refusals; F-NUM `reject` | 0; 24 | | 0 | **0; 24** |
+| towns that move | | 4 | 10 | **8** |
+| the trial's ten: over 90 / over 45 | 4 / 5 | 0 / 1 | 0 / 1 | **0 / 0** |
+| within 5 m; within 10 m | 93; 132 | 92; 125 | 96; 139 | **94; 131** |
+| dead ends; streets | 2323; 2577 | 2318; 2584 | 2302; 2566 | **2306; 2575** |
+
+The one turn over 45 that stays is the base's: flat 51 `way:34`, a piece of 0.3 m that the attraction makes. The four X's with a flat arm
+are the base's too (S9-2's kind).
+
+**Ends beside a way of the line's own making: two.** Flat 149 `way:65` now stops 2.9 m beyond `way:18`, which it crossed, and flat 53
+`way:312` 3.2 m from `way:209`; on the base each hooked back to a T there or at `way:0`. (At flat 1 `way:19` another street has since
+joined the tip.) The others stand in streets drawn anew after the first moved one.
+
+**THE SHIFT, base against tree.** The 99 towns, and the item's 44 registered runs with ten rims (plain 1 to 20 are in both). Each run's
+steps were written down on both sides in order; the first that differs has the same start, heading and length on both. S1 to S4 are equal
+everywhere. Every run without such a step has the same record of S5 and the same roots. **No run moves without one.** S5's root before and after, first
+eight digits (the fixtures have none):
+
+| run | street, step from | base | tree | S5 |
+|---|---|---|---|---|
+| flat 1 | `way:19`, (-27499, 31469) | near miss before the crossing of `way:31`, then refused as parallel | hook refused; goes on over `way:31` | 0cac5979, e5247b2f |
+| flat 45 | `way:178`, (7715, 94325) | the foot ahead refused, the step refused as parallel | a foot ahead of `way:119` joined: T on `way:118`, turn and reach those of what is left | 6e51b532, bce0d184 |
+| flat 53 | `way:312`, (95343, -48185) | T on `way:209` behind `way:328`, a turn of 56 degrees | not taken: the leg would leave `way:328` flat; goes on | 4730105f, 98731d65 |
+| flat 59 | `way:22`, (27683, -22276) | as flat 1, at `way:56` | hook refused; goes on | 9a0046ab, 1d48b493 |
+| flat 65 | `way:96`, (20263, 7244) | hook over `way:49` to `way:94`, 97 degrees | hook refused; goes on | e93b8538, 6d9be426 |
+| flat 149 | `way:65`, (-40464, 8590) | hook over `way:18` to `way:0`, 108 degrees | hook refused; goes on | 9ebebac0, 9852d279 |
+| river 8 | `way:263`, (69114, -95771), a first step | hook over `way:261` to `way:207`, 121 degrees | hook refused; the straight step is parallel to a way and refused, no street | e315a519, 830b0eff |
+| plain 11 | `way:78`, (-26952, -45619) | hook over `way:26` to `way:96`, 111 degrees | hook refused; goes on | |
+| 900 ha 4 | `way:56`, (24729, 18566) | hook over `way:83` to `way:18` | hook refused; the straight step is parallel to a way and refused | |
+
+No named town or golden of the item's tests moves. The seven integrated towns commit S6 with an empty `bugs` list, no refusal and no
+loose arm; flat 45, flat 149 and river 8 run to the end of S8 as well.
+
+**Verdicts on areas drawn at random**, the base's `legal` against the tree's: 400 000 areas, 38 093 with a crossing; every one of
+the 11 339 that differ has a foot that the base or the tree takes behind a crossing. None differs without.
+
+**REFUSALS (J264, N-58)**, before and after: 0 to 0 runs refused; on the 44 registered runs `refused` 0 to 0, `W_END_UNMARKED` 0 to 0,
+F-NUM's `reject` 8 to 8; over the 99 towns 0, 0 and 24 to 24.
+
+**Mutants.** The lane's mirror (a copy, no link into the tree, each file copied back), `crossed`, `legality`, `ends`, `edge` and `ribbon`.
+Control 0.
+
+| mutant | reds | mutant | reds |
+|---|---|---|---|
+| length: the whole step | 6 | the first crossing for the last | 4 |
+| reach: of the whole step | 6 | clearance: on the straight line | 5 |
+| side: the meeting's square foot is the start's | 7 | clearance: the second leg alone | 4 |
+| side: the near miss's square foot is the start's | 5 | clearance: the first leg alone | 5 |
+| turn: the whole step's | 6 | clearance: the crossing not in the box | 1 |
+| turn: off the heading, not the line | 1 | clearance: the side left read at the end for both legs | 1 |
+| angle at the way joined: from the start | 2 | clearance: the way between read on the straight line | 1 |
+| angle at the crossing not asked | 4 | too near: joined all the same | 2 |
+| angle at the crossing: from the start | 4 | too near: asked of every foot | 15 |
+| blocked: from the start | 15 | too near: the crossing kept | 2 |
+| blocked: not asked behind a crossing | 4 | too near: said a near miss | 1 |
+| heading: from the start | 13 | no foot behind a crossing at all | 15 |
+| heading: the step's | 13 |  |  |
+
+Three more change nothing that can be reached. *The side of the near miss read from the start*: a foot within 0.35 of what is left lies at
+least 0.65 of it beyond the crossing. *`left` not held at nothing*: a length of -0.7 cm finds no foot either. *`nearSide` asked from the
+crossing* (the trial's): the start and the crossing lie on one side of the way joined, for the leg meets it at 30 degrees or more; the
+code keeps the start.
+
+**Gates.** install 0; lint 0 (`probe-red ok`); build 0; content scan 0 (0 unreviewed). NEAR at full strength (26 files, seed 284413344): 275
+green, 23 red, **each red on the base at the same seed with the same words** (`capacity` 1, `city` 3, `draws` 3, `prune` 1, `rim` 5,
+`seeds` 3, `trim` 3, `intermediates` 4: pins of single towns that the base's walls and roads have moved). The scan test of the folder (`locator`) at
+1 000 runs: exit 0. The neighbours (`packages/layout/test/{districts,infill,pipeline}` at 10 runs, 71 files, seed 230361616): 757 green, 10
+red (`districts/` `integration` 1, `q217` 1, `walls` 1; `infill/plan/judge` 1; `pipeline/base/run` 6), **each red on the base at the same
+seed with the same words**. RELATED@1000 is the managing seat's (the round's addendum (ii)). No timing taken.
+
+**Found beside the line, reported and not built.**
+
+| id | observation | suggested handling |
+|---|---|---|
+| S10-1 | **A T that a step makes on its own line less than half a metre behind its crossing can be laid before the crossing**, so the street's `to` stands inside its line. Base and tree alike; 1 of 90 000 crowded areas, none of the 2 331 T ends of the 99 towns. The arena holds the two ways the other way round than the features S5c keeps of its own streets (the points asked for, not those laid), so no order of the points asked for is right. The order's pin 7 keeps such a step as it is. | The managing seat's queue, with S9-2: the `to` read in the arena when a T ends a street, as `deadEnd` reads it (`proposals.ts`). |
+| S10-2 | A street's line can turn by more than 90 degrees over 25 to 35 cm where the crossed way has a vertex that near to the crossing: the insertion leads the line through it (§3.6). 266 of 90 000 crowded areas on the tree; the base has them beside its hooks (about 110 of 30 000 at other knots). Flat 51 `way:34` is a small one. | With S9-2 and N-s9c-2. |
+
+## Closing check S10 (lane `check/M0-c-05-close-s10`, 2026-12-25 to 26): hardening round S10
+
+Verdict PASS (`checks/M0-c-05-s10.md`). LINE 1 (S9-1) is confirmed with the seat's own evidence. With the base's
+`legality.ts` 18 of the 22 tests of `crossed.test.ts` are red and its three digests green. 32 mutants of the seat's own
+text: 27 red, 4 equivalent, 1 survivor (N-s10c-1). 400 000 random areas judged by both codes in one process: 12 348
+verdicts differ, none without an end moved behind a crossing in one code or the other; on the tree's 7 119 moved ends
+the end lies ahead of the last crossing, the turn is within the leg's bound, the leg is legal at both ends and open.
+147 town runs through both codes (the trial's 99; plain 21 to 45, 900 ha 1 to 10, small 1 to 10, rim 1 to 3): 137 equal
+in every field, 10 move, each from a first differing verdict with a foot behind a crossing: the builder's nine and
+plain 42. Refusals 0 to 0; F-NUM `reject` 24 to 24 and 9 to 9. The counts of the trial, counted again, are the
+builder's: over the 99 towns turns over 90 / 60 / 45 degrees 4 / 4 / 6 to 0 / 0 / 1, ends beside a way within 5 m 934
+to 935, within 10 m 1283 to 1282, dead ends 21 974 to 21 957. The seven moved integrated towns commit S6 with `bugs []`.
+NEAR (seed 887775022): 275 green, 23 red, the same 23 with the same words on the base. No blocker.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s10c-1 | **A pin is missing: the reach of a meeting's square foot behind a crossing.** With `squareFoot(f, g, g.L, …)` in the meeting's branch read as `squareFoot(f, g, L, …)` (the whole step's length) every test stays green. The mutant is not equivalent: step of 30 m east from (0, 0), secondary; `way:3` (lane) from (2000, 9000) to (2000, -9000); `way:9` (primary) through (3124, 440), (2500, -84), (3224, -69), (3055, -697). The tree ends in a T on its own line at (2600, 0) with the crossing at (2000, 0) kept; the mutant joins (3158, -312), a square foot 12 m from the crossing where 10 m are left. The length is pinned elsewhere (the near miss's reach and its square foot's). | One `expect` in `crossed.test.ts`, 'the square foot of a meeting behind a crossing', with this area. | M4 |
+| N-s10c-2 | **A leg may come back on the side of the crossed way that the step came from.** Where the turn at the crossing is larger than the angle at which the way was crossed, by 30 degrees or more, the foot lies on the near side: the street touches the way, an X is written there, and both of its arms stand on one side. 9 of the 7 119 moved ends in 400 000 random areas (turns over 60 degrees, by a square foot on a bent way or a near miss's square foot; `secondary` 6, `lane` 3). None in the 147 town runs: no turn over 45 degrees at a street's own X but flat 51's, the base's. The rule as ordered holds: the turn is what a step of the length left can make. | A ruling with S9-2: the foot of a leg lies across the way crossed, or the junction is written as what it is. | M4, or the session's queue |
+| N-s10c-3 | **S10-1 is far more frequent where ways are crowded, and the rule can lead to it.** 60 000 made areas through `growStreets` (a way crossed, one or two ways 3 to 160 cm beside the crossing, near-parallel pairs): the street's `to` stands inside its line in 814 areas on the base and 122 on the tree. None of the tree's 15 698 ends moved behind a crossing has it. All 122 are a T on the step's own line less than 52 cm behind a crossing: 114 with the base's own verdict; 7 where the base hooked back and the tree now stands on its line; 1 where the rule's own T on the way crossed (a foot within 52 cm) stands 40 cm behind an EARLIER crossing (seed 11, area 3530: `way:8` crossed at 1470, T on `way:5` at 1510). None of the 3 221 T ends of the 147 runs. | With S10-1 and S9-2: the `to` read in the arena when a T ends a street. Until then the T that the rule makes on a way crossed could ask the crossing before it as well. | the session's queue, with S10-1 |
+| N-s10c-4 | **Two things C-0821 does not say, both of the rule's kind.** (a) Plain 42 moves too (street 1's step 4 from (-43388, -6458): the base's T on `way:69` behind `way:72` at 80 degrees is not taken); it lies outside the 99 towns and the 44 registered runs, so the row's list is whole for the sets it names. (b) A step whose moved end the clearance refuses is rejected whole and does not fall back to its own line: 506 of the 400 000 areas where the base accepts and the tree rejects. A step without a crossing behaves so on the base too. River 8 and 900 ha 4 lose a street by a neighbouring path: the hook is refused and the straight step is parallel to a way. | (a) none; a word in the row if it is touched again. (b) a look in the hardening pass at whether a refused foot should leave the step on its own line. | M4 |
+| N-s10c-5 | **The round's base carries 21 NEAR reds that the head's declared list does not name** (it names Q296's two trims): `capacity.test.ts` 1 (Q293's ramp), `city.test.ts` 3 (flat fixture seeds 1, 2), `draws.test.ts` 3 (Q150, seeds 1, 4, 9), `prune.test.ts` 1 (CITY seed 2), `rim.test.ts` 5, `seeds.test.ts` 3 (Q149, seeds 2, 3, 6), `trim.test.ts` 1 (Q247, integrated seed 2), testkit `intermediates.test.ts` 4. Each is red on the base mirror at seed 887775022 with the same words, so none is the round's; they are pins of single towns that the integration tree's walls and roads have moved. | The session: re-record or route them before the chain's last tree is gated. | the session, now |
+| N-s10c-6 | **`nearSide` is asked from the step's start, also for a bent leg.** The builder's reason that this changes nothing holds for the segment joined (start and crossing lie on one side of its line). One of 400 000 random areas showed an end across the joined way's line seen from the crossing, by at most 1.5 cm; the seat did not run it down (a corner of the joined way beside the foot is the likely reading). | A look with N-s10c-1's pin. | M4 |

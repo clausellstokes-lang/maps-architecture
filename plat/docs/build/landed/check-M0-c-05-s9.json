@@ -5,7 +5,7 @@
   "lanes": ["check/M0-c-05-close-s9"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T21:58:49.116Z",
+  "date": "2026-12-26T00:40:25.721Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-c-05-s9.md"],
   "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
@@ -16,7 +16,7 @@
     {
       "file": "plat/CLEAN-ROOM.md",
       "ids": ["L-1371"],
-      "lines": ["9b0f99a15cbaac45"],
+      "lines": ["c548c2d8ae69d9a9"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     }
   ]
