@@ -158,7 +158,7 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
           }
           const { points: pts, halfEdges, vertices } = line;
           const p = kernel.plat(key);
-          const first = exitOf(pts, st.points, [boundary.set.outline]);
+          const first = exitOf(pts, st.points, [boundary.set.outline, ...(boundary.loose ?? [])]);
           // Nothing of it is to go: the insertion laid its last point back inside, onto what stood there.
           if (first === null) {
             settle(st);

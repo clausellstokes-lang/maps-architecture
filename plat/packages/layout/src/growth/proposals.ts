@@ -22,6 +22,8 @@
 //   * F-WORK (C-0085): `growth.proposals` (each pop) and `growth.candidates` (each step judged) are charged against their
 //     laws over the stage's land; reaching either closes the queue and the stage ends with the steps it accepted,
 //     reported `work_cut` with the count.
+// Before the queue starts the lanes the stage's boundary gives (`StageBoundary.lanes`, M0-c-04 S15) are laid as they are, each a street
+// of class `lane` from a T on the way it leaves to an `end`; they stand in the queue's features like any way, and no street starts on one.
 // Ways are `way:<n>` after every standing way (no mint, as S4's and S5b's, C-0244 (7)), each keyed by the growth stage in
 // acceptance order (its lineage: the stage's unit, S5, the acceptance index); junctions `junction:<n>` likewise: a `T`
 // where a street leaves its arterial or parent and where it ends on a way, an `X` where it crosses one, an `end` at a
@@ -56,12 +58,12 @@ import {
 import { lineageHash, TOWN_ROOT, type Cdeg, type Cm, type Id, type Junction, type Rung, type Scope, type Stage, type StageContext, type Way, type WayClass, type WorkLimitLaw } from '@plat/model';
 import { TOWN_ROOT as TOWN_HANDLE } from '@plat/site';
 import { loadWorkLimits, workLimitOf, type TableView, type WorkLimitsTable } from '@plat/tables';
-import { footOn, lat } from '../enceinte/plane.js';
+import { crossParams, footOn, lat } from '../enceinte/plane.js';
 import type { EnceinteEnv } from '../enceinte/types.js';
 import { generated } from '../enceinte/water.js';
 import { bearingCdeg, insideRing, PI, quot } from '../siting/geom.js';
 import type { S3Slice } from '../siting/types.js';
-import { HA_CM2, wayLines, type StageBoundary } from './boundary.js';
+import { HA_CM2, wayLines, type GivenLane, type StageBoundary } from './boundary.js';
 import { headingModel, headingStep, initialCurvature, RAD_PER_CDEG, wrapAngle, type HeadingModel } from './heading.js';
 import { crossingMatrix, FeatureIndex, legal, streetOrigin, type Accepted, type EndKind, type Feature, type LegalityContext, type LegalityRules, type StreetOrigin, type XY } from './legality.js';
 import { s5bWorkLimit, type GrowthStage, type GrowthState, type S5Input } from './mainRoads.js';
@@ -98,6 +100,7 @@ export interface GrownStreet {
   readonly lineage: LineageHash;
   /** The acceptance index (its way's creation index in the growth stage). */
   readonly index: number;
+  /** The proposal that laid it; −1 − n: the n-th lane given (no proposal's). */
   readonly proposal: number;
   /** The way it leaves (an arterial, or its parent street). */
   readonly parent: Id;
@@ -148,6 +151,8 @@ export interface S5cRecord {
    * a bearing. F-NUM's re-proposals and rejects are §5.2's report lines, in `rungs`.
    */
   readonly intermediates: Record<string, number>;
+  /** The lanes given, in their order: the way each was laid as, or the code it was refused with (absent: none was given). */
+  readonly given?: { readonly kind: GivenLane['kind']; readonly parent: Id; readonly way: Id | null; readonly code: string | null }[];
   workCut: { readonly counter: string; readonly count: number; readonly limit: number } | null;
   /** The batch refused as a whole at its commit (nothing of it written; the stage stands ungrown, reported). */
   batchRefused?: { readonly code: string; readonly detail: string };
@@ -262,6 +267,8 @@ export interface GrowthArea {
   /** The junction vertices a step may snap to. */
   readonly junctions: readonly { readonly id: Id; readonly at: XY }[];
   readonly seeds: readonly GrowthSeed[];
+  /** The lanes laid before the queue starts (absent: none). */
+  readonly lanes?: readonly GivenLane[];
   /** The stage's land (ha): the work laws' unit. */
   readonly landHa: number;
   /** The segments a proposal may lay (the region's diagonal over the shortest step, C-0254 (4)). */
@@ -425,8 +432,9 @@ function wallLines(state: GrowthState): (readonly LatticePoint[] | null)[] {
 }
 
 /**
- * Stage k's growth area (C-0254 (3)): its land — inside its own wall (walled) or its boundary (unwalled), outside the
- * previous stage's wall or boundary — the features standing, the snap junctions and the seeds.
+ * Stage k's growth area (C-0254 (3)): its land — inside its own wall (walled) or its boundary (unwalled), the rings of a
+ * ribbon's loose clusters with it, outside the previous stage's wall or boundary — the features standing, the snap junctions, the
+ * seeds and the lanes given. A rim (`inner`) is the wider outline less the old one: no lanes, and no ring, for the stage grew those.
  */
 export function growthArea(state: GrowthState, k: number, opts: GrowthAreaOptions = {}): GrowthArea {
   const rec = state.stages[k - 1];
@@ -449,7 +457,10 @@ export function growthArea(state: GrowthState, k: number, opts: GrowthAreaOption
       else if (s.boundary !== null) inner = s.boundary.set.outline;
     }
   }
-  const inRegion = (p: XY): boolean => insideRing(outer, p) && (inner === null || !insideRing(inner, p, true));
+  const loose = boundary.loose ?? [];
+  const grownRings = opts.inner === undefined ? [] : (rec.boundary?.loose ?? []);
+  const land = opts.inner === undefined ? [outer, ...loose] : [outer];
+  const inRegion = (p: XY): boolean => land.some((ring) => insideRing(ring, p)) && (inner === null || !insideRing(inner, p, true)) && !grownRings.some((ring) => insideRing(ring, p, true));
 
   const features: Feature[] = [];
   // Every enceinte's wall and setback lines: a band never crossed.
@@ -466,7 +477,7 @@ export function growthArea(state: GrowthState, k: number, opts: GrowthAreaOption
   for (const ring of state.slice.lattice.costs.water.faces) for (const [a, b] of segments(ring, true)) features.push({ a, b, kind: 'shore' });
   for (const [a, b] of segments(state.slice.plaza.ring, true)) features.push({ a, b, kind: 'reservation' });
   // An unwalled stage's boundary: crossed only provisionally.
-  if (ownWall === null) for (const [a, b] of segments(boundary.set.outline, true)) features.push({ a, b, kind: 'boundary' });
+  if (ownWall === null) for (const ring of [boundary.set.outline, ...loose]) for (const [a, b] of segments(ring, true)) features.push({ a, b, kind: 'boundary' });
 
   // The junction vertices standing (T, X and Y: a gate, a square or an end is no place to join).
   const p = kernel.plat(key);
@@ -510,7 +521,7 @@ export function growthArea(state: GrowthState, k: number, opts: GrowthAreaOption
   let y0 = Infinity;
   let x1 = -Infinity;
   let y1 = -Infinity;
-  for (const q of outer) {
+  for (const q of land.flat()) {
     x0 = Math.min(x0, q.x);
     y0 = Math.min(y0, q.y);
     x1 = Math.max(x1, q.x);
@@ -530,6 +541,7 @@ export function growthArea(state: GrowthState, k: number, opts: GrowthAreaOption
     features,
     junctions,
     seeds,
+    ...(opts.inner !== undefined || boundary.lanes === undefined ? {} : { lanes: boundary.lanes }),
     landHa: quot(Math.max(0, boundary.addedCm2), HA_CM2, 'count', 'land in ha'),
     maxSegments: Math.max(1, Math.ceil(quot(diag, lo, 'length', 'segments'))),
     firstWay: wayN,
@@ -616,7 +628,7 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
     batch: { kind: 'stage', stage: STAGES.S5 as StageId },
     stage: STAGES.S5 as StageId,
     rederivesFrom: STAGES.S5 as StageId,
-    workLimit: s5bWorkLimit(Math.ceil(4 * limits['growth.candidates']) + 64, Math.ceil(2 * limits['growth.proposals']) + 64),
+    workLimit: s5bWorkLimit(Math.ceil(4 * limits['growth.candidates']) + 64 + (area.lanes ?? []).reduce((n, l) => n + l.line.length, 0), Math.ceil(2 * limits['growth.proposals']) + 64),
   };
   const fn = (o: Overlay): KernelResult<S5cRecord> => {
     const rec: S5cRecord = {
@@ -634,6 +646,7 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
       rungs: [],
       refused: {},
       intermediates: {},
+      ...(area.lanes === undefined ? {} : { given: [] }),
       workCut: null,
     };
     const index = new FeatureIndex();
@@ -751,6 +764,44 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
       const res = opts.insert === undefined ? insertDefault(points, wayId, knots) : opts.insert(o, points, wayId, knots, { proposal: P.id, attempt });
       return { res, wayId, points, knotOf };
     };
+    /**
+     * A given lane laid: its first point a T on the way it leaves (the T of the lane before it where both leave one point), its last
+     * an `end`, an X where it runs across another way. One that the arrangement refuses is reported by its code and stops nothing.
+     */
+    const layGiven = (lane: GivenLane, n: number): void => {
+      const { crossed, points } = acrossWays(index, lane);
+      const wayId = `way:${String(nextWay)}`;
+      const shared = junctionPts.find((j) => same(j.at, points[0]) && rec.junctions.some((x) => x.id === j.id && x.arms.includes(lane.way)));
+      const knotOf = new Map<number, { kind: Junction['kind']; arms: Id[] }>();
+      if (shared === undefined) knotOf.set(0, { kind: 'T', arms: [lane.way, wayId] });
+      for (const [i, met] of crossed) knotOf.set(i, { kind: 'X', arms: [met, wayId] });
+      knotOf.set(points.length - 1, { kind: 'end', arms: [wayId] });
+      const knots = [...knotOf.keys()].map((index, i): Knot => ({ index, role: 'junction', ordinal: 0, entity: `junction:${String(nextJunction + i)}` }));
+      const res = insertDefault(points, wayId, knots);
+      rec.given?.push({ kind: lane.kind, parent: lane.way, way: res.ok ? wayId : null, code: res.ok ? null : res.code });
+      if (!res.ok) return;
+      nextWay += 1;
+      const side = streetOrigin(index, lane.way, points[0], points[1]);
+      const ids = [...knotOf].map(([i, kn]) => newJunction(points[i], kn.arms, kn.kind).id);
+      if (shared !== undefined) snapArm(rec, shared.id, wayId);
+      const way: Way = {
+        id: wayId,
+        class: 'lane',
+        spine: { role: 'way', entity: wayId },
+        width: widthOf('lane') as Cm,
+        from: { kind: 'junction', id: shared?.id ?? ids[0] },
+        to: { kind: 'junction', id: ids[ids.length - 1] },
+        growthStage: area.k,
+        epoch: 0,
+        provisional: false,
+        lifecycle: generated(0),
+      };
+      const at = (area.firstIndex ?? 0) + rec.streets.length;
+      rec.streets.push({ way, lineage: lineageHash({ arena: key, unit: area.unit, stage: STAGES.S5 as StageId, epoch: 0, index: at, reroll: area.reroll }), index: at, proposal: -1 - n, parent: lane.way, ...(side === null ? {} : { side: side.side }), points, ends: 'dead', meets: null, provisional: false });
+      for (const [a, b] of segments(points, false)) index.add({ a, b, kind: 'way', way: wayId, cls: 'lane', street: -1 - n, step: 0, ...(side === null ? {} : { origin: side }) });
+    };
+    (area.lanes ?? []).forEach(layGiven);
+
     const charge = (counter: 'growth.proposals' | 'growth.candidates'): boolean => {
       if (rec.work[counter] >= limits[counter]) {
         rec.workCut = { counter, count: rec.work[counter], limit: limits[counter] };
@@ -964,6 +1015,26 @@ function snapArm(rec: S5cRecord, jId: Id, wayId: Id): void {
 
 function same(a: XY, b: XY): boolean {
   return a.x === b.x && a.y === b.y;
+}
+
+/** A given lane's line with a vertex where it runs across a standing way other than the one it leaves, and the way each such vertex lies on. */
+function acrossWays(index: FeatureIndex, lane: GivenLane): { readonly points: LatticePoint[]; readonly crossed: ReadonlyMap<number, Id> } {
+  const points: LatticePoint[] = [lane.line[0]];
+  const crossed = new Map<number, Id>();
+  for (const [a, b] of segments(lane.line, false)) {
+    const met: { t: number; at: LatticePoint; way: Id }[] = [];
+    for (const i of index.near(Math.min(a.x, b.x), Math.min(a.y, b.y), Math.max(a.x, b.x), Math.max(a.y, b.y))) {
+      const f = index.features[i];
+      const x = f.kind !== 'way' || f.way === undefined || f.way === lane.way ? null : crossParams(a, b, f.a, f.b);
+      if (x !== null) met.push({ t: x.t, at: lat({ x: a.x + x.t * (b.x - a.x), y: a.y + x.t * (b.y - a.y) }), way: f.way as Id });
+    }
+    for (const m of met.sort((p, q) => p.t - q.t)) {
+      if (points.some((p) => same(p, m.at)) || same(m.at, b)) continue;
+      crossed.set(points.push(m.at) - 1, m.way);
+    }
+    points.push(b as LatticePoint);
+  }
+  return { points, crossed };
 }
 
 // ---- the stage step -------------------------------------------------------------------------------------------------------

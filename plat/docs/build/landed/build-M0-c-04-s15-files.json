@@ -1,0 +1,30 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "build-M0-c-04-s15-files",
+  "lane": "build/M0-c-04-fix-s15",
+  "lanes": ["build/M0-c-04-fix-s15"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-26T01:38:33.735Z",
+  "ownsSource": "declared",
+  "owns": ["plat/packages/layout/src/growth/wallside.ts", "plat/packages/layout/src/growth/clusters.ts"],
+  "counts": { "created": 2, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "files": [
+    { "path": "plat/packages/layout/src/growth/clusters.ts", "status": "created", "sha256": "7ebdbde59be7f9d5b4a6d59ff0dc991be329bb06d378a60cfac3c11516b76e79", "size": 35494 },
+    { "path": "plat/packages/layout/src/growth/wallside.ts", "status": "created", "sha256": "a163061ae7f60511166592dbe981334f887981950d2a1d0bdd828bcae1427341", "size": 16963 }
+  ],
+  "appends": [
+    {
+      "file": "plat/CLEAN-ROOM.md",
+      "ids": ["L-1430"],
+      "lines": ["94cf527dcc4e3f69"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
+    },
+    {
+      "file": "plat/docs/build/choices.md",
+      "ids": ["C-0860"],
+      "lines": ["19fe7d830258e640"],
+      "removed": []
+    }
+  ]
+}

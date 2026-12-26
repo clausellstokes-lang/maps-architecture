@@ -73,7 +73,10 @@ describe('flat CITY with the rings a seed draws, S1 to S6', () => {
     // the ring's own land outside the wall: the boundary's less the wall's (their few points across each other cancel), less
     // the strips' faces under it; this fixture has no water and no reservation out there
     const strips = [...a].filter(([id]) => id.startsWith('wall_strip:')).reduce((s, [, x]) => s + x[1], 0);
-    const land = (area2Of(lastBoundary(t).set.outline) - area2Of(lastWall(t))) / 2;
+    // Its loose clusters stand beside that ring, each in one of its own (M0-c-04 S15).
+    const loose = (lastBoundary(t).loose ?? []).reduce((s, r) => s + area2Of(r) / 2, 0);
+    expect(loose / HA).toBeGreaterThan(2);
+    const land = (area2Of(lastBoundary(t).set.outline) - area2Of(lastWall(t))) / 2 + loose;
     const held = outside.reduce((s, x) => s + x, 0);
     expect(land / HA).toBeGreaterThan(50);
     expect(held).toBeLessThan(1.05 * land);
@@ -98,9 +101,11 @@ describe('flat CITY with the rings a seed draws, S1 to S6', () => {
       const len = Math.hypot(e.b.x - e.a.x, e.b.y - e.a.y);
       all += len;
       if (!ids.has(own[1 - k] ?? '')) open += len;
-      // what a district touches of it is the ribbon's own
+      // what a district touches of it is the ribbon's own: a suburb's at its gate, or a row of plots before the wall
       else expect(insidePoly(ring, mid) || ringDist(ring, mid) <= 100).toBe(true);
     }
+    // seed 1 has one such row
+    expect((lastBoundary(t).lanes ?? []).filter((l) => l.kind === 'row').length).toBe(1);
     expect(all / 100).toBeGreaterThan(3000);
     expect(open / all).toBeGreaterThan(0.25);
   });
