@@ -32,6 +32,10 @@
 //   S5a's trace (walled stages): the wall is the line M0-c-02's `layCourse` lays about the boundary, its gates where that
 //        line crosses the standing roads; where that is not taken, the trace on the boundary, every crossing a gate
 //        (`traceStep`, ./boundary.ts `traceStage`).
+// Two walls stand a neighbourhood apart or are one (J897; ./shared.ts): where a walled stage's edge comes nearer to the wall before it
+// than `gateLaw.wallsApartM` the later wall takes that wall's own line. This is read before the stage's roads: no destination there and
+// no road of the stage in the land between, which is asked for once more elsewhere (`readShared`); the older wall's gates there serve
+// both and are among c. A road is searched off the foot of a wall first, 45 m from its line but near its own gate (`footOf`).
 // Where a river stops the town's walls (`S3Slice.bankLater`, siting/bank.ts; Q339, J896) a later walled stage grows on the plaza's
 // bank alone, on a field of its own (`walledField`), and no gate but the bridge's opens on the river; the last stage takes no ground
 // between that wall and the river, but takes land at the bridge's far end (`unwalledLattice`). T itself stays over every deck.
@@ -71,6 +75,7 @@ import { stripWidths, traceLine } from '../enceinte/strips.js';
 import { BAND_SLACK_CM, bandMoved, courseCells, l1Spec } from '../enceinte/trace.js';
 import type { CourseReport, EnceinteEnv, XY } from '../enceinte/types.js';
 import { arenaVertices, generated, GROUND, waterRings } from '../enceinte/water.js';
+import { wetSides } from '../enceinte/wet.js';
 import { frontShare, gatesByWater, quayCm, walledView, type Bank } from '../siting/bank.js';
 import { calmCourse, type CourseWeight } from '../siting/course.js';
 import { fieldSources, fieldT, type WaterPull } from '../siting/field.js';
@@ -107,6 +112,7 @@ import {
 } from './boundary.js';
 import { CLUSTER_DRAWS, crossedClusters, looseClusters, withClusters, type ClustersReport } from './clusters.js';
 import { idNumber } from './proposals.js';
+import { readNear, shareLine, type NearReading, type SharedStretch, type Waist } from './shared.js';
 import { even, ROW_DRAWS, wallRows, type RowsReport } from './wallside.js';
 
 // ---- N_k ------------------------------------------------------------------------------------------------------------------
@@ -190,6 +196,8 @@ export interface SpawnOptions {
    * candidate whose inside node or edge is barred is then taken there (`MainRoadPick.outside`). Absent: none is.
    */
   readonly outsideReach?: Uint8Array;
+  /** Is a place of the contour one where no destination is offered (a walled stage's: on or near a stretch where the wall will be the older one's)? */
+  readonly barred?: (p: XY) => boolean;
   /**
    * Half the even spacing of n roads, kept from every crossing and earlier pick: `binding` — nothing nearer is picked;
    * `preferred` — what is nearer ranks after everything else. Absent: not read.
@@ -216,7 +224,7 @@ export const RADIAL_COS = 0.8191520442889918;
  * from `stream`. Candidates: the contour's crossed edges whose inside node is interior dry land (and in `mask`), running
  * within 35° of the outward radial direction, the destination the edge's contour vertex — or, with `outsideReach`, the
  * edge's outside node where the inside is barred. An edge that ends on closed ground, the quay of a river that bounds the
- * stage, is none: along the quay every such road would reach the frame. Pick i scores every candidate by its angular gap (from the nucleus) to the
+ * stage, is none: along the quay every such road would reach the frame; nor is one at a place `barred`. Pick i scores every candidate by its angular gap (from the nucleus) to the
  * crossings and the earlier picks (largest gaps first), the terrain (steep ground down) and a jitter, the number of its
  * whole degree of bearing in pick i's own 360 (`bearingDraws`, as S3's gate picks): a candidate more or less moves no other
  * candidate's number. The numbers of the first `DRAW_BLOCK_PICKS` picks are drawn before anything is asked, also where no
@@ -234,7 +242,7 @@ export function spawnPrimaries(boundary: StageBoundary, n: number, crossings: re
   const seen = new Set<number>();
   const cands: MainRoadCandidate[] = [];
   set.contourEdges.forEach(([u, v], i) => {
-    if (lattice.interior[u] !== 1 || lattice.water[u] !== 0 || isClosed(lattice, v)) return;
+    if (lattice.interior[u] !== 1 || lattice.water[u] !== 0 || isClosed(lattice, v) || opts.barred?.(set.contour[i]) === true) return;
     if (opts.outerMask !== undefined && opts.outerMask[v] !== 1) return;
     const inner = (opts.mask === undefined || opts.mask[u] === 1) && (opts.edgeOpen === undefined || opts.edgeOpen(u, v));
     if (!inner && opts.outsideReach?.[v] !== 1) return;
@@ -345,6 +353,18 @@ export interface OutsideReport {
   readonly clusters: ClustersReport;
 }
 
+/** What a walled stage's wall shares with the wall before it, where the stage's edge or its wall comes nearer to that wall than `gateLaw.wallsApartM` (J897). */
+export interface SharedWall {
+  /** The stretches where the two are one line, as laid; none where two lines stand. */
+  readonly stretches: readonly SharedStretch[];
+  /** Why none is shared where the edge comes near the older wall over a length worth sharing, or all along it; else null. */
+  readonly why: string | null;
+  /** The near places too short to share: two lines there, a waist of the land between them. */
+  readonly waists: readonly Waist[];
+  /** The land of stages 1 … k asked (cm²), what was asked beside it for the land between the shared stretches and the older wall, and what the stage's wall holds. */
+  readonly land: { readonly askedCm2: number; readonly addedCm2: number; readonly heldCm2: number };
+}
+
 /** One growth stage's S5a / S5b record. */
 export interface GrowthStage {
   readonly k: number;
@@ -373,6 +393,8 @@ export interface GrowthStage {
   lowered: number;
   /** An unwalled stage's: the standing roads that lead over a bounding river on a bridge too long for town beyond it. Absent: none. */
   longBridges?: readonly LongBridge[];
+  /** A walled stage's: what its wall shares with the one before it (its stretches and `heldCm2` once the wall stands). Absent: nowhere near it. */
+  shared?: SharedWall;
   /** The trace (walled stages; stage 1: S3's). */
   trace: StageTraceResult | null;
   /** The stage's gates (walled): one per crossing of the final boundary, the spawned roads' among them. */
@@ -510,6 +532,34 @@ function lastWall(state: GrowthState): readonly LatticePoint[] | null {
     if (w !== null) return w;
   }
   return null;
+}
+
+/** The wall before stage k as the arena holds it, for a later wall to be read against and to run along. */
+interface OlderWall {
+  readonly line: readonly LatticePoint[];
+  /** Its main gates' vertices; and these with its water gates' two ends each. */
+  readonly mains: readonly LatticePoint[];
+  readonly gates: readonly LatticePoint[];
+}
+
+/** The latest wall standing, from the arena (the insertion may have moved the line it was given by a hand's breadth); null when none stands. */
+function olderWall(state: GrowthState): OlderWall | null {
+  const at = state.stages.filter((s) => s.wall !== null).pop();
+  if (at === undefined) return null;
+  const { kernel, key } = state;
+  const p = kernel.plat(key);
+  const pointsOf = (ref: { role: string; entity: Id; ordinal?: number }): LatticePoint[] => {
+    const r = kernel.resolve(ref, key);
+    return r.view === 'vertices' ? r.vertices.map((v) => ({ x: p.vertices.x[v], y: p.vertices.y[v] }) as LatticePoint) : [];
+  };
+  const mains = at.gates.filter((g) => g.kind === 'main').flatMap((g) => pointsOf({ role: 'gate', entity: g.id }));
+  const banks = at.gates.filter((g) => g.kind !== 'main').flatMap((g) => [0, 1].flatMap((ordinal) => pointsOf({ role: 'gate_end', entity: g.id, ordinal })));
+  return { line: traceLine({ trace: { role: 'wall', entity: `enceinte:${String(at.k)}` } }, kernel, key), mains, gates: [...mains, ...banks] };
+}
+
+/** Two walls nearer than this share one line (cm). */
+function wallsApartCm(site: S3Slice['site']): number {
+  return site.tables.table('walls').num('gateLaw', 'wallsApartM') * 100;
 }
 
 /** Every wall line standing. */
@@ -826,11 +876,14 @@ function reach(lattice: Lattice, weights: Float64Array, mask: Uint8Array, from: 
  * the ring that is no junction or gate vertex, each by its nearest ring node), the router's graph with every lattice
  * edge across a standing way impassable, and what reaches what without crossing a way or taking a deck (S5b's roads take
  * none) — a destination is approachable when its outside node reaches the frame and its inside node is reached from a
- * junction, or, in an unwalled stage, its outside node from a junction outside the boundary, over outside nodes alone.
+ * junction, or, in an unwalled stage, its outside node from a junction outside the boundary, over outside nodes alone. The
+ * land between a stretch where the stage's wall will be the older one's (`near`) and that wall is no part of the ring: a road
+ * there would close the places where the two walls part.
  */
-function routing(state: GrowthState, boundary: StageBoundary, lines: readonly WayLine[]): Routing {
+function routing(state: GrowthState, boundary: StageBoundary, lines: readonly WayLine[], near: NearReading | null): Routing {
   const lattice = state.slice.lattice;
   const mask = ringMask(state, boundary);
+  if (near !== null && near.stretches.length > 0) for (let i = 0; i < mask.length; i += 1) if (mask[i] === 1 && near.between(lattice.points[i])) mask[i] = 0;
   const outside = new Uint8Array(mask.length);
   for (let i = 0; i < outside.length; i += 1) outside[i] = boundary.set.selected[i] === 1 || lattice.water[i] === 1 ? 0 : 1;
   const taken = junctionPoints(state);
@@ -1057,7 +1110,9 @@ function markBeside(lattice: Lattice, beside: Uint8Array, nodes: readonly number
  * same reason. The floor (`n` the stage's N_k) is measured when the re-draw is taken: against every crossing, every road
  * laid here and every pick still to be laid. An unwalled stage takes nothing nearer; a walled one draws up to as many times
  * again among the nearer, for it owes its gates. In a walled stage no candidate, the pick itself included, is taken at most
- * `gateLaw.apartM` from a crossing or from a gate laid here. A candidate that is passed over — for that, or because an
+ * `gateLaw.apartM` from a crossing or from a gate laid here. Each search by the candidate itself runs first off the foot of the wall
+ * (`footOf`), its neighbourhood of the pick excepted, and over all the stage's nodes where that finds nothing; a course laid so that
+ * keeps no level lawful is asked for once more over all of them. A candidate that is passed over — for that, or because an
  * earlier road shut its edge and no forked course was tried — is no re-draw. The pins: a walled stage's outline keeps every
  * destination from the start, an unwalled one's those alone its roads leave by.
  */
@@ -1152,20 +1207,43 @@ function courses(
     const r = lined(pick, from, nodes, middles, null, outline);
     return 'why' in r ? null : r;
   };
-  /** The course that leaves by the candidate itself, or why it has none. */
+  // THE FOOT of a wall: the nodes nearer than `FOOT_CM` to the line a walled stage's wall will stand on, or, in an unwalled stage, to
+  // the last wall. No road of the stage runs there but near its gate, where another way is left (J897).
+  const foot = walled ? footOf(lattice, grid, boundary.set.outline) : footOf(lattice, grid, lastWall(state));
+  /** The course that leaves by the candidate itself, or why it has none: off the foot where that is a road, and where it is none that can be laid, or shuts its own way in, as if no wall stood. */
   const attempt = (pick: MainRoadPick, outline: readonly XY[]): Course | Miss => {
+    const r = attemptBy(pick, outline, foot);
+    return foot !== null && 'why' in r && (r.why === 'invalid' || (pick.outside && r.why === 'inner')) ? attemptBy(pick, outline, null) : r;
+  };
+  const attemptBy = (pick: MainRoadPick, outline: readonly XY[], foot: Uint8Array | null): Course | Miss => {
+    /** The nodes of `within` off the foot, but for those near the pick; null where there is no wall. */
+    const offFoot = (within: Uint8Array): Uint8Array | null => foot === null ? null : within.map((v, i) => (v === 1 && (foot[i] === 0 || d2(pts[i], pick.at) < GATE_ROOM_CM * GATE_ROOM_CM) ? 1 : 0));
     const leaves = pick.outside ? outsideSourceOf : sourceOf;
     const sources = [...leaves].filter(([, i]) => !left.has(placeOf(cand[i].at))).map(([node]) => node).sort((a, b) => a - b);
     if (sources.length === 0) return { why: 'no_source' };
     const [u, v] = pick.edge;
-    const search = (from: readonly number[], to: readonly number[], within: Uint8Array, tag: string): number[] | null => {
-      const r = routeLadder(rg, from, to, { class: 'primary', radiusCm: radius, searchBandCm: band, route: `s5b:${String(k)}/${String(pick.ordinal)}/${tag}`, mask: within, nodeLimit: limit, excludedDecks }, state.report.rungs, work);
+    const search = (from: readonly number[], to: readonly number[], within: Uint8Array, tag: string, rungs = state.report.rungs): number[] | null => {
+      const r = routeLadder(rg, from, to, { class: 'primary', radiusCm: radius, searchBandCm: band, route: `s5b:${String(k)}/${String(pick.ordinal)}/${tag}`, mask: within, nodeLimit: limit, excludedDecks }, rungs, work);
       return r.ok && r.value !== null ? [...r.value.nodes] : null;
     };
-    // Outward at the radial bearing, else to the nearest frame (S3 (5)'s least-cost outward direction).
+    /** A search off the foot of the wall: null where it finds nothing, and then nothing of it is told, for the search over all of `within` follows. */
+    const clear = (from: readonly number[], to: readonly number[], within: Uint8Array | null, tag: string): number[] | null => {
+      if (within === null || from.length === 0) return null;
+      const rungs: RouteRung[] = [];
+      const r = search(from, to, within, tag, rungs);
+      if (r !== null) state.report.rungs.push(...rungs);
+      return r;
+    };
+    /** Those of a road's sources that do not lie in the foot. */
+    const offSources = (from: readonly number[]): number[] => (foot === null ? [] : from.filter((w) => foot[w] === 0));
+    // Outward at the radial bearing, else to the nearest frame (S3 (5)'s least-cost outward direction): off the foot first, and what
+    // is laid again of such a course keeps off it too.
     const outward = (before: number): Part | null => {
-      const r = search([v], [rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg)], outside, 'out') ?? search([v], rims, outside, 'out-frame');
-      return r === null ? null : atEdge(calmed(atEdge({ nodes: r, middles: [] }, WAY_SPAN_NODES), outside, before, -1), WAY_SPAN_NODES);
+      const radial = [rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg)];
+      const off = offFoot(outside);
+      const free = clear([v], radial, off, 'out') ?? clear([v], rims, off, 'out-frame');
+      const r = free ?? search([v], radial, outside, 'out') ?? search([v], rims, outside, 'out-frame');
+      return r === null ? null : atEdge(calmed(atEdge({ nodes: r, middles: [] }, WAY_SPAN_NODES), free === null || off === null ? outside : off, before, -1), WAY_SPAN_NODES);
     };
     let inner: Part;
     let outer: Part | null;
@@ -1176,9 +1254,12 @@ function courses(
       const off = Uint8Array.from(outside);
       for (const w of outer.nodes) off[w] = 0;
       off[v] = 1;
-      const found = search(sources.filter((w) => off[w] === 1), [v], off, 'in');
+      const from = sources.filter((w) => off[w] === 1);
+      const free = offFoot(off);
+      const clearIn = clear(offSources(from), [v], free, 'in');
+      const found = clearIn ?? search(from, [v], off, 'in');
       if (found === null) return { why: 'inner' };
-      inner = calmed({ nodes: found, middles: [] }, off, -1, outer.nodes[1] ?? -1);
+      inner = calmed({ nodes: found, middles: [] }, clearIn === null || free === null ? off : free, -1, outer.nodes[1] ?? -1);
       outer = { ...outer, nodes: outer.nodes.slice(1) };
     } else {
       // A walled stage's road reaches its gate square to the boundary: its last `APPROACH_NODES` steps run straight in
@@ -1187,11 +1268,14 @@ function courses(
       const approach = walled ? approachOf(u, pick.at) : [u];
       const innerMask = approach.length > 1 ? Uint8Array.from(mask) : mask;
       for (let i = 0; i + 1 < approach.length; i += 1) innerMask[approach[i]] = 0;
-      const found = search(sources, [approach[approach.length - 1]], innerMask, 'in');
+      const end = [approach[approach.length - 1]];
+      const free = walled ? offFoot(innerMask) : null;
+      const clearIn = clear(offSources(sources), end, free, 'in');
+      const found = clearIn ?? search(sources, end, innerMask, 'in');
       if (found === null) return { why: 'inner' };
       // The straight steps stay: only the way up to them is laid again.
       const straight = approach.slice(0, -1).reverse();
-      const way = calmed({ nodes: found, middles: [] }, innerMask, -1, straight[0] ?? v);
+      const way = calmed({ nodes: found, middles: [] }, clearIn === null || free === null ? innerMask : free, -1, straight[0] ?? v);
       inner = { ...way, nodes: [...way.nodes, ...straight] };
       outer = outward(u);
       if (outer === null) return { why: 'outer' };
@@ -1328,6 +1412,24 @@ function courses(
 /** How a road of a stage may meet the stage's outline. */
 function meets(walled: boolean, forked: boolean, pick: MainRoadPick): RoadDest {
   return forked ? 'nowhere' : walled ? pick.at : null;
+}
+
+/** A road keeps this far off the line of a wall: the wall's band of 40 m and a snap (cm); but within so much of its gate. */
+const FOOT_CM = 4_500;
+const GATE_ROOM_CM = 8_000;
+
+/** 1 on the nodes nearer than `FOOT_CM` to the closed line; null for none. */
+function footOf(lattice: Lattice, grid: NodeGrid, line: readonly XY[] | null): Uint8Array | null {
+  if (line === null) return null;
+  const out = new Uint8Array(lattice.points.length);
+  line.forEach((a, i) => {
+    const b = line[i + 1 === line.length ? 0 : i + 1];
+    const [x0, y0] = grid.cellOf(Math.min(a.x, b.x) - FOOT_CM, Math.min(a.y, b.y) - FOOT_CM);
+    const [x1, y1] = grid.cellOf(Math.max(a.x, b.x) + FOOT_CM, Math.max(a.y, b.y) + FOOT_CM);
+    // Over the grid's side borders a key names a cell of the next row: the distance decides.
+    for (let y = y0; y <= y1; y += 1) for (let x = x0; x <= x1; x += 1) for (const n of grid.buckets.get(y * grid.cols + x) ?? []) if (out[n] === 0 && distToSegment2(lattice.points[n], a, b) < FOOT_CM * FOOT_CM) out[n] = 1;
+  });
+  return out;
 }
 
 /** A re-draw stands at least so many lattice steps from every candidate of its pick that was routed and failed. */
@@ -1561,9 +1663,10 @@ function unwalledLattice(state: GrowthState, bank: Bank): { lattice: Lattice; lo
  * (`walledField`) and an unwalled one over its own lattice (`unwalledLattice`), a ribbon's field too; where none does, both on T's
  * as it stands. With the held nodes at T = 0, `t_k` and `landCm2` are exact to one cell as before unless the held nodes alone
  * hold more than stages 1 … k ask (then `t_k` is 0 and the land the held set's, over `askedCm2`); the enclosure's land, the
- * land the stage adds and the fold read the previous selection, the held nodes being land the stage adds.
+ * land the stage adds and the fold read the previous selection, the held nodes being land the stage adds. `moreCm2`: land
+ * asked of a walled stage beside its own.
  */
-function heldBoundary(state: GrowthState, k: number, walled: boolean, weight: Stream): { readonly boundary: StageBoundary; readonly longBridges: LongBridge[]; readonly outside?: OutsideReport } {
+function heldBoundary(state: GrowthState, k: number, walled: boolean, weight: Stream, moreCm2 = 0): { readonly boundary: StageBoundary; readonly longBridges: LongBridge[]; readonly outside?: OutsideReport } {
   const { bankLater: bank, site } = state.slice;
   const reachCm = edgeReachCm(site);
   if (!walled) {
@@ -1574,7 +1677,8 @@ function heldBoundary(state: GrowthState, k: number, walled: boolean, weight: St
     return { ...outsideWall(state, ground, k, wall, weight), longBridges };
   }
   const held = heldEnclosure(state);
-  const b = stageBoundary(bank === null ? state.field : walledField(state, k, bank, held), k, site.land, { enclosure: held, roundReachCm: reachCm });
+  const land = moreCm2 === 0 ? site.land : { stagesHa: site.land.stagesHa.map((ha, i) => (i === k - 1 ? ha + quot(moreCm2, HA_CM2, 'count', 'land in ha') : ha)) };
+  const b = stageBoundary(bank === null ? state.field : walledField(state, k, bank, held), k, land, { enclosure: held, roundReachCm: reachCm });
   const enclosureCm2 = landOf(state.field, state.enclosure);
   const addedCm2 = b.landCm2 - enclosureCm2;
   return { boundary: { ...b, enclosureCm2, addedCm2, folded: b.capped && addedCm2 <= 0 }, longBridges: [] };
@@ -1668,6 +1772,36 @@ function outsideWall(state: GrowthState, ground: Field, k: number, wall: readonl
   return { boundary, outside: { fall, roads, rows, clusters } };
 }
 
+/** The second edge stands where what it holds inside the wall lies within this share of what was asked (J897 (1)). */
+const ASKED_AGAIN_OFF = 0.03;
+
+/** No destination is offered so near the ends of a stretch where the two walls will be one (cm). */
+const SHARED_ENDS_CM = 6_000;
+
+/**
+ * Where walled stage k's edge will be the older wall's own line (`readNear`), before any road of the stage is laid, and the edge itself.
+ * The land between such a stretch and the older wall lies outside the stage's enceinte, so it is asked for once more elsewhere: the
+ * edge is solved once again for that much more land (`addedCm2`, counted as the threshold counts it: the interior, dry, selected nodes
+ * outside the enclosure) and read again; `outsideCm2` is that land on the edge given back. There is no third pass; and where the second
+ * edge misses the stage's own land by more than `ASKED_AGAIN_OFF` the first stands, that land outside its wall (`addedCm2` 0).
+ */
+function readShared(state: GrowthState, k: number, first: StageBoundary, weight: Stream): { boundary: StageBoundary; near: NearReading | null; addedCm2: number; outsideCm2: number } {
+  const older = first.folded ? null : olderWall(state);
+  if (older === null) return { boundary: first, near: null, addedCm2: 0, outsideCm2: 0 };
+  const read = (b: StageBoundary): { near: NearReading; cm2: number } => {
+    const near = readNear(b.set.outline, older.line, wallsApartCm(state.slice.site), older.mains);
+    const { points } = state.slice.lattice;
+    return { near, cm2: near.stretches.length === 0 ? 0 : landOf(b.field, b.set.selected.map((v, i) => (v === 1 && state.enclosure[i] === 0 && near.between(points[i]) ? 1 : 0))) };
+  };
+  const one = read(first);
+  if (one.cm2 === 0) return { boundary: first, near: one.near, addedCm2: 0, outsideCm2: 0 };
+  const { boundary } = heldBoundary(state, k, true, weight, one.cm2);
+  const two = read(boundary);
+  // In a town of some tens of hectares the larger edge may stand clear of the older wall, and holds then what was added too.
+  if (Math.abs(boundary.landCm2 - two.cm2 - first.askedCm2) > first.askedCm2 * ASKED_AGAIN_OFF) return { boundary: first, near: one.near, addedCm2: 0, outsideCm2: one.cm2 };
+  return { boundary, near: two.near, addedCm2: one.cm2, outsideCm2: two.cm2 };
+}
+
 /**
  * S5a's boundary and S5b for stage k ≥ 2 (see the header): the stage's record appended to `state` (its boundary with the
  * destinations kept, its crossings, picks, roads and the unserved), T re-settled by the new roads. A folded stage is
@@ -1681,7 +1815,8 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream, wei
   if (!(Number.isInteger(k) && k >= 2 && k <= K)) throw new RangeError(`mainRoadsStep: k is a stage 2 … ${String(K)}, got ${String(k)}`);
   if (state.stages.length !== k - 1) throw new RangeError(`mainRoadsStep: stage ${String(k)} follows stage ${String(state.stages.length)}`);
   const walled = stageWalled(site, k);
-  const { boundary: b0, longBridges, outside } = heldBoundary(state, k, walled, weight);
+  const { boundary: first, longBridges, outside } = heldBoundary(state, k, walled, weight);
+  const { boundary: b0, near, addedCm2, outsideCm2 } = walled ? readShared(state, k, first, weight) : { boundary: first, near: null, addedCm2: 0, outsideCm2: 0 };
   const rec: GrowthStage = {
     k,
     regime: site.land.regimes[k - 1],
@@ -1697,6 +1832,7 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream, wei
     unserved: [],
     lowered: 0,
     ...(longBridges.length === 0 ? {} : { longBridges }),
+    ...(near === null || (near.stretches.length === 0 && near.waists.length === 0 && !near.all && addedCm2 === 0) ? {} : { shared: { stretches: [], why: null, waists: near.waists, land: { askedCm2: first.askedCm2, addedCm2, heldCm2: 0 } } }),
     trace: null,
     gates: [],
     wall: null,
@@ -1721,14 +1857,15 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream, wei
       ? crossingsThrough(before.set.outline, lines.filter((l) => main.has(l.way)), centre).filter((x, i, all) => all.slice(0, i).every((y) => d2(x.at, y.at) >= 1))
       : crossingsThrough(b0.set.outline, lines, centre);
   rec.crossings = c0;
-  rec.count = mainRoadCount(site, k, b0, before);
-  const ctx = routing(state, b0, lines);
+  // The land inside the stage's enceinte: less what lies between a shared stretch and the older wall.
+  rec.count = mainRoadCount(site, k, outsideCm2 === 0 ? b0 : { ...b0, landCm2: b0.landCm2 - outsideCm2 }, before);
+  const ctx = routing(state, b0, lines, near);
   const lat = state.slice.lattice;
   const edgeOpen = (u: number, v: number): boolean => {
     for (let d = 0; d < 6; d += 1) if (lat.adjacency[6 * u + d] === v) return lat.slot[6 * u + d] !== -1 && ctx.weights[lat.slot[6 * u + d]] < Infinity;
     return false;
   };
-  const picks = spawnPrimaries(b0, rec.count.n, c0, stream, { centre, mask: ctx.innerReach, outerMask: ctx.outerReach, edgeOpen, ...(walled ? { floor: 'preferred' } : { floor: 'binding', outsideReach: ctx.outsideReach }) });
+  const picks = spawnPrimaries(b0, rec.count.n, c0, stream, { centre, mask: ctx.innerReach, outerMask: ctx.outerReach, edgeOpen, ...(near === null || near.stretches.length === 0 ? {} : { barred: (p: XY) => near.on(p, SHARED_ENDS_CM) }), ...(walled ? { floor: 'preferred' } : { floor: 'binding', outsideReach: ctx.outsideReach }) });
   rec.picks = picks;
   rec.short = Math.max(0, rec.count.n - c0.length) - picks.length;
   // The boundary with the destinations kept as outline vertices (the selection unchanged): an unwalled stage's, once a road leaves there.
@@ -1761,6 +1898,19 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream, wei
 interface StageCourse {
   readonly laid: { readonly line: readonly LatticePoint[]; readonly crossings: readonly BoundaryCrossing[]; readonly extra: Required<Pick<StageTraceOptions, 'plan' | 'course'>> } | null;
   readonly report: CourseReport;
+  /** What the line shares with the wall before it, where it was asked to. */
+  readonly shared?: Pick<SharedWall, 'stretches' | 'waists'>;
+  /** The way that crossed the edge on a shared stretch and meets the joined line's own part: it is owed a gate of the later wall's own. */
+  readonly owed?: Id;
+}
+
+/** What a later wall that shares the line of the one before it is laid with. */
+interface Sharing {
+  readonly older: OlderWall;
+  /** Where the stage's edge will be that wall. */
+  readonly near: NearReading;
+  /** The standing ways' crossings of the edge there: they pass both walls at the older one's gates. */
+  readonly through: readonly BoundaryCrossing[];
 }
 
 /**
@@ -1812,30 +1962,57 @@ function crossingsOffGates(lines: readonly WayLine[], wall: readonly XY[], gates
  * course is not taken, with a reason, where `layCourse` gives none, where a road does not cross the line at its own gate,
  * where two gates find one crossing (one road crosses the edge twice and its two places slid together: a gate would be
  * lost), or where the plan is refused or a vertex lies farther.
+ *
+ * With `sharing` the line is the older wall's own along the near stretches (`shareLine`; J897), and `xs` are the crossings off
+ * them alone. The core is then the plaza; the older wall and the bounding rivers are kept off by `apart`, for a shared stretch
+ * replaces what lies along them; and a water crossing whose ends are not both on the joined line falls out with the stretch it
+ * stood on. Not taken, beside the reasons above: where `shareLine` gives no line, where a side of it lies over a bounding river, or
+ * where a road that crossed the edge on such a stretch meets the later wall's own part off every gate.
  */
-function stageCourse(state: GrowthState, edge: readonly LatticePoint[], lines: readonly WayLine[], xs: readonly BoundaryCrossing[], prev: readonly LatticePoint[]): StageCourse {
+function stageCourse(state: GrowthState, edge: readonly LatticePoint[], lines: readonly WayLine[], xs: readonly BoundaryCrossing[], prev: readonly LatticePoint[], sharing: Sharing | null = null): StageCourse {
   const { slice, kernel, key, water } = state;
   const { site, bankLater: bank } = slice;
   const walls = site.tables.table('walls');
   const strips = stripWidths(walls.row('era.default'));
-  const c = layCourse({
+  const wet = waterRings(water, kernel, key);
+  const rivers = bank?.rivers.map((r) => r.ring) ?? [];
+  const apart = rivers.map((ring) => ({ ring, cm: strips.outer }));
+  if (sharing !== null) apart.push({ ring: sharing.older.line, cm: wallsApartCm(site) + SHARED_CLEAR_CM });
+  else if (bank !== null) apart.push({ ring: prev, cm: bank.between ? wallsApartCm(site) : strips.inner + strips.outer });
+  const asked = layCourse({
     edge,
     streets: xs.map((x) => {
       const run = lines.find((l) => l.way === x.way)?.runs.find((r) => r.halfEdges.includes(x.halfEdge));
       return { at: x.at, line: run === undefined ? [x.at] : streetAbout(run.points, run.halfEdges.indexOf(x.halfEdge), x.at) };
     }),
     ways: lines.flatMap((l) => l.runs.map((r) => r.points)),
-    waters: waterRings(water, kernel, key),
-    core: [slice.plaza.ring, prev],
+    waters: sharing === null ? wet : wet.filter((w) => !rivers.some((r) => sameWater(r, w.ring))),
+    core: sharing === null ? [slice.plaza.ring, prev] : [slice.plaza.ring],
     height: heightAt(site.terrain),
     near: arenaVertices(kernel, key),
     frame: { ring: site.frameRing, clearanceCm: strips.outer },
-    ...(bank === null ? {} : { apart: [...bank.rivers.map((r) => ({ ring: r.ring, cm: strips.outer })), { ring: prev, cm: bank.between ? walls.num('gateLaw', 'wallsApartM') * 100 : strips.inner + strips.outer }] }),
+    ...(apart.length === 0 ? {} : { apart }),
     ...courseCells(site),
   });
-  if ('why' in c) return { laid: null, report: { laid: false, why: c.why, held: [], furtherCrossings: 0 } };
+  if ('why' in asked) return { laid: null, report: { laid: false, why: asked.why, held: [], furtherCrossings: 0 } };
+  let c = asked;
+  let shared: StageCourse['shared'];
+  if (sharing !== null) {
+    const { older, near, through } = sharing;
+    const none = (why: string): StageCourse => ({ laid: null, report: { laid: false, why, held: asked.held, furtherCrossings: 0 } });
+    const s = shareLine(asked.line, older.line, near, { nearCm: wallsApartCm(site), ways: lines.flatMap((l) => l.runs.map((r) => r.points)), waters: wet.map((w) => w.ring), olderGates: older.gates, gates: asked.gates });
+    if ('why' in s) return none(s.why);
+    if (wetSides(rivers, rivers.length).firstOver(s.line) >= 0) return none('a side of the joined line lies over a river that bounds the town');
+    const [on, old] = [new Set(s.line.map(pointKey)), new Set(older.line.map(pointKey))];
+    const ownSide = (i: number): boolean => ![i, i + 1 === s.line.length ? 0 : i + 1].every((j) => old.has(pointKey(s.line[j])));
+    const gates = [...older.gates, ...asked.gates];
+    const off = boundaryCrossings(s.line, lines.filter((l) => through.some((x) => x.way === l.way)), site.centre).find((x) => ownSide(x.side) && gates.every((g) => d2(g, x.at) > OWN_CROSSING_CM * OWN_CROSSING_CM));
+    if (off !== undefined) return { ...none(`${off.way}, which crosses the edge where the walls are one, meets the later wall's own part`), owed: off.way };
+    c = { ...asked, line: [...s.line], crossings: asked.crossings.filter((w) => on.has(pointKey(w.entry)) && on.has(pointKey(w.exit))), shores: [] };
+    shared = { stretches: s.stretches, waists: s.waists };
+  }
   const near2 = OWN_CROSSING_CM * OWN_CROSSING_CM;
-  const report: CourseReport = { laid: true, why: null, held: c.held, furtherCrossings: crossingsOffGates(lines, c.line, c.gates, OWN_CROSSING_CM) };
+  const report: CourseReport = { laid: true, why: null, held: c.held, furtherCrossings: crossingsOffGates(lines, c.line, [...c.gates, ...(sharing?.older.gates ?? [])], OWN_CROSSING_CM) };
   const not = (why: string): StageCourse => ({ laid: null, report: { ...report, laid: false, why } });
   const met = boundaryCrossings(c.line, lines, site.centre);
   const own = c.gates.map((g, i): BoundaryCrossing | undefined => met.filter((x) => x.way === xs[i].way && d2(x.at, g) <= near2).sort((a, b) => d2(a.at, g) - d2(b.at, g))[0]);
@@ -1850,19 +2027,39 @@ function stageCourse(state: GrowthState, edge: readonly LatticePoint[], lines: r
   if (far >= 0) return not(`the vertex of gate ${String(state.nextGateOrdinal + far)} lies more than ${String(OWN_CROSSING_CM)} cm from its point on the course`);
   const line = c.line.map((q) => placed[c.gates.findIndex((g) => same(g, q))] ?? q);
   // What the trace takes of the course beside its line stands here alone.
-  return { laid: { line, crossings, extra: { plan: plan.value, course: { edge, crossings: c.crossings, shores: c.shores } } }, report };
+  // A shared stretch lies up to `wallsApartM` off the edge, by `shareLine`'s own rules: the band is held against the joined line.
+  const course = sharing === null ? { edge, crossings: c.crossings, shores: c.shores } : { edge: line, crossings: c.crossings, shores: c.shores, joined: sharing.older.line };
+  return { laid: { line, crossings, extra: { plan: plan.value, course } }, report, ...(shared === undefined ? {} : { shared }) };
+}
+
+/** So much more than the least distance between two walls the later wall's course keeps off the older one where the two share a line elsewhere (cm). */
+const SHARED_CLEAR_CM = 100;
+
+const pointKey = (q: XY): string => `${String(q.x)},${String(q.y)}`;
+
+/** Is the river of the plan the water ring the arena holds? That one has the bridges' ends among its points too, so most of the river's own are asked for. */
+function sameWater(river: readonly XY[], ring: readonly XY[]): boolean {
+  const on = new Set(ring.map(pointKey));
+  return river.filter((q) => on.has(pointKey(q))).length * 2 > river.length;
+}
+
+/** A later wall as laid, and what it shares with the one before it: `why` not, where it was asked to and does not. */
+interface LaidStage {
+  readonly laid: StageTraceResult;
+  readonly shared: Partial<Pick<SharedWall, 'stretches' | 'waists'>> & Pick<SharedWall, 'why'>;
 }
 
 /**
  * A later wall and its strips, in the first form that holds (as commit.ts `traceWithStrips` lays stage 1's; §4.4 S5a
- * *Trace*): (1) the course (`stageCourse`); (2) the trace on the stage's edge, a gate at every crossing `xs`; (3) that trace
+ * *Trace*): (0) where the edge comes near the wall before it (`sharing`), the course joined to that wall's line;
+ * (1) the course (`stageCourse`); (2) the trace on the stage's edge, a gate at every crossing `xs`; (3) that trace
  * once more with a slack, where the insertion alone moved it past its band (C-0567), and where that is refused too the
  * second form's refusal is the answer. Each form is ONE batch, gates' vertices, trace and strips together, so a refusal of
  * any of them leaves nothing of it behind; its gate plan is made before the batch, on the kernel itself (`planGates`). The
  * report says whether the course stands, and why not; on a wall that stands on its course it counts the places where a road,
  * one with no gate on this wall too, crosses it off every gate, read from the arena: no gates, and `N_k` does not count them.
  */
-function laidOrTraced(state: GrowthState, k: number, edge: readonly LatticePoint[], lines: readonly WayLine[], xs: readonly BoundaryCrossing[], prev: readonly LatticePoint[]): KernelResult<StageTraceResult> {
+function laidOrTraced(state: GrowthState, k: number, edge: readonly LatticePoint[], lines: readonly WayLine[], xs: readonly BoundaryCrossing[], prev: readonly LatticePoint[], sharing: Omit<Sharing, 'through'> | null): KernelResult<LaidStage> {
   const { kernel, key, water, slice } = state;
   // The stage's water gates take the lowest gate:w<i> no earlier enceinte holds (C-0324 (3)): no count is handed on.
   // The strips read every arena way they meet at its own local width from its Way record (Q132; C-0474).
@@ -1872,22 +2069,40 @@ function laidOrTraced(state: GrowthState, k: number, edge: readonly LatticePoint
   };
   const told = (r: KernelResult<StageTraceResult>, course: CourseReport): KernelResult<StageTraceResult> =>
     r.ok ? ok({ ...r.value, traced: { ...r.value.traced, report: { ...r.value.traced.report, course } } }, r.warnings) : r;
-  const { laid, report } = stageCourse(state, edge, lines, xs, prev);
-  let course = report;
-  if (laid !== null) {
-    const r = form(laid.line, laid.crossings, laid.extra);
-    if (r.ok) {
-      // Read again from the arena, where the insertion may have moved the wall or a road by a hand's breadth.
-      const roads = wayLines(kernel, state.ways.map((w) => w.id), key);
-      return told(r, { ...report, furtherCrossings: crossingsOffGates(roads, traceLine(r.value.enceinte, kernel, key), laid.extra.plan.placed, 1) });
+  /** One asking of the course, and its line's batch where it gave one. */
+  const onCourse = (c: StageCourse, older: readonly LatticePoint[]): { r: KernelResult<StageTraceResult> | null; course: CourseReport } => {
+    if (c.laid === null) return { r: null, course: c.report };
+    const r = form(c.laid.line, c.laid.crossings, c.laid.extra);
+    if (!r.ok) return { r: null, course: { ...c.report, laid: false, why: `${r.code} ${r.detail}` } };
+    // Read again from the arena, where the insertion may have moved the wall or a road by a hand's breadth.
+    const roads = wayLines(kernel, state.ways.map((w) => w.id), key);
+    const course = { ...c.report, furtherCrossings: crossingsOffGates(roads, traceLine(r.value.enceinte, kernel, key), [...c.laid.extra.plan.placed, ...older], 1) };
+    return { r: told(r, course), course };
+  };
+  const given = (r: KernelResult<StageTraceResult>, shared: LaidStage['shared']): KernelResult<LaidStage> => (r.ok ? ok({ laid: r.value, shared }, r.warnings) : err(r.code, r.detail));
+  let why: string | null = null;
+  if (sharing !== null) {
+    const { older, near } = sharing;
+    // The crossings on a stretch pass at the older wall's gates. The line may leave that wall a little before the edge does: a road that
+    // passes there has a gate of this wall's own, and the course is asked again with it.
+    const own = new Set(xs.filter((x) => !near.on(x.at)));
+    const ask = (): StageCourse => stageCourse(state, edge, lines, xs.filter((x) => own.has(x)), prev, { ...sharing, through: xs.filter((x) => !own.has(x)) });
+    let c = ask();
+    for (let had = -1; c.owed !== undefined && had < own.size; c = ask()) {
+      had = own.size;
+      for (const x of xs) if (x.way === c.owed) own.add(x);
     }
-    course = { ...report, laid: false, why: `${r.code} ${r.detail}` };
+    const { r, course } = onCourse(c, older.gates);
+    if (r !== null && c.shared !== undefined) return given(r, { ...c.shared, why: null });
+    why = course.why;
   }
+  const { r, course } = onCourse(stageCourse(state, edge, lines, xs, prev), []);
+  if (r !== null) return given(r, { why });
   const plan = planGates(kernel, key, water, xs, edge);
   if (!plan.ok) return err(plan.code, plan.detail);
   const first = form(edge, xs, { plan: plan.value });
   const second = bandMoved(first) ? form(edge, xs, { plan: plan.value, bandSlackCm: BAND_SLACK_CM }) : first;
-  return told(second.ok ? second : first, course);
+  return given(told(second.ok ? second : first, course), { why });
 }
 
 /**
@@ -1907,12 +2122,20 @@ export function traceStep(state: GrowthState, k: number): KernelResult<GrowthSta
     const xs = boundaryCrossings(b.set.outline, lines, site.centre);
     const prev = lastWall(state);
     if (prev === null) return err('E_INVARIANT', `S5a: stage ${String(k)} is walled with no earlier enceinte standing`);
-    const t = laidOrTraced(state, k, b.set.outline, lines, xs, prev);
+    const older = rec.shared === undefined ? null : olderWall(state);
+    const near = older === null ? null : readNear(b.set.outline, older.line, wallsApartCm(site), older.mains);
+    const t = laidOrTraced(state, k, b.set.outline, lines, xs, prev, older === null || near === null || near.stretches.length === 0 ? null : { older, near });
     if (!t.ok) return err(t.code, t.detail);
-    rec.trace = t.value;
-    rec.gates = t.value.gates.slice();
-    rec.wall = t.value.traced.line;
-    state.nextGateOrdinal += xs.length;
+    const { laid, shared } = t.value;
+    const wall = laid.traced.line;
+    rec.trace = laid;
+    rec.gates = laid.gates.slice();
+    rec.wall = wall;
+    state.nextGateOrdinal += laid.gateWays.length;
+    if (rec.shared !== undefined) {
+      const heldCm2 = landOf(state.field, Uint8Array.from(state.slice.lattice.points, (q) => (insideRing(wall, q) ? 1 : 0)));
+      rec.shared = { ...rec.shared, ...shared, why: shared.why ?? (near?.all === true ? 'all of the edge is near the older wall' : null), land: { ...rec.shared.land, heldCm2 } };
+    }
   }
   state.enclosure = b.set.selected;
   state.lastWithLand = k;

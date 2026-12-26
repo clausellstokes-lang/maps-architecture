@@ -178,13 +178,12 @@ describe('a later walled stage grows on the same bank (LINE 1)', { timeout: 120_
     expect(g.stages[0].boundary?.field).not.toBe(g.slice.field);
   });
 
-  it("the later wall's course keeps 15 m off the river and off the wall before it 150 m, or 23 m where no town is to stand between; by no river nothing is asked", () => {
-    for (const [between, cm] of [[true, 15_000], [false, 2_300]] as const) {
-      const g = town({ between });
-      stage(g, 2);
-      expect(asked.map((c) => c.apart)).toEqual([[{ ring: bankOfTown(g).rivers[0].ring, cm: 1_500 }, { ring: g.stages[0].wall, cm }]]);
-      asked.splice(0);
-    }
+  it("the later wall's course keeps 15 m off the river and off the wall before it 150 m where town is to stand between; by no river nothing is asked", () => {
+    // Where none is, the two share one line since S16; what the course is asked then, and where they cannot, stands in shared-towns.test.ts.
+    const g = town();
+    stage(g, 2);
+    expect(asked.map((c) => c.apart)).toEqual([[{ ring: bankOfTown(g).rivers[0].ring, cm: 1_500 }, { ring: g.stages[0].wall, cm: 15_000 }]]);
+    asked.splice(0);
     const dry = town({ limit: 100 });
     expect(dry.slice.bankLater).toBeNull();
     stage(dry, 2);
@@ -366,15 +365,16 @@ function digestOfStage(s: GrowthStage): string {
   return createHash('sha256').update(JSON.stringify([s.k, s.count, s.crossings, s.picks.map((p) => [p.at, p.edge]), s.roads.map((r) => [r.way.id, r.points]), s.unserved, s.gates, s.wall, b === null ? null : [b.threshold, b.set.outline, [...b.set.selected].join('')]])).digest('hex').slice(0, 16);
 }
 
-describe('no river bounds the later walls: every stage as recorded on the tree before the round', { timeout: 300_000 }, () => {
+describe('no river bounds the later walls: every stage as recorded', { timeout: 300_000 }, () => {
+  // Recorded before S14, which left them as they were. The four towns with two walls anew by S16: a later road keeps off the foot of a wall.
   /** A digest a later stage, in their order: the last is the unwalled one's. */
   const RECORDED: readonly [string, BaseBlueprint, number, string[]][] = [
-    ['flat', FLAT_BLUEPRINT, 1, ['f6c707af89d54fef', 'e673fe915e52bec1']],
+    ['flat', FLAT_BLUEPRINT, 1, ['626138cf016affdb', '704eccbb16ee1865']],
     ['flat', FLAT_BLUEPRINT, 2, ['1ec289efaecae2e5']],
-    ['flat', FLAT_BLUEPRINT, 3, ['1972a9c6282ef2cf', 'a50192d323968d8a']],
-    ['river', RIVER_BLUEPRINT, 1, ['c7eb3a913950815b', '75cdea0fae274a15']],
+    ['flat', FLAT_BLUEPRINT, 3, ['4fe53bb74a26a26a', '17631b482853aa23']],
+    ['river', RIVER_BLUEPRINT, 1, ['ba25db8135f7fe73', '08fbc34845b37d64']],
     ['river', RIVER_BLUEPRINT, 2, ['879b9eee0134232c']],
-    ['river', RIVER_BLUEPRINT, 3, ['d0b5ec5f53c30af1', 'e224f6fe049887d7']],
+    ['river', RIVER_BLUEPRINT, 3, ['dd22f26d8bfc81f9', 'f21bc145d3b723fc']],
     ['river', RIVER_BLUEPRINT, 4, ['01b528f0823b21d3']],
     ['river', RIVER_BLUEPRINT, 5, ['d3ec4989513768f2']],
   ];
