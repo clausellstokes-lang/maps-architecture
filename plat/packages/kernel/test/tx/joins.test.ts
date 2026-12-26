@@ -112,8 +112,8 @@ describe('S11 line 10: a rekey onto an entity that shares edges with the chain m
       put(p, 1, 'way', 'way:1', line(500, 3000));
       put(p, 1, 'way', 'way:2', line(1500, 3500));
       rekey(p, 1, { role: 'way', entity: from }, to);
-      // On this head the second rekey leaves way:1 without its own vertex at 1500; once M0-a-06 S13 is in, both give it.
-      const xs = to === 'way:2' ? [500, 1500, 3000, 3500] : [500, 3000, 3500];
+      // way:2's end at 1500 splits way:1 and is no point of the joined chain: it goes both ways (round S13).
+      const xs = [500, 3000, 3500];
       expect(route(p, 'way', to)).toEqual([line(...xs)]);
       expect(route(p, 'way', from)).toEqual([]);
       for (let i = 1; i < xs.length; i++) expect(edgeRows(p, [xs[i - 1], 2000], [xs[i], 2000])).toEqual([`way/${to}`]);
