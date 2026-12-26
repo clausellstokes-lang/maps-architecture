@@ -19,7 +19,7 @@ V = docs/validation/walls-and-gates-2026-12-26 ; T = V/m0-c-02 ; R = /home/user/
 
 ## Rulings (all are in the text; here for the notes)
 (a) no laying cures a gate fault: the course stays, told, never a town without a map. (b) LINE 4 refuses nothing laid today. (c) a tenth of the wall's land is our own number for small frames: in the choices row beside the 7 ha. (d) LINE 6's 25 cm: in the row too.
-S21 (M0-c-01) is joined only with an S20 that holds LINE 7. The new digests of growth/s5ab/far-bank-towns.test.ts are the managing seat's at the join. The closing check covers S20 and S22 together: S20 is run with buildOnly.
+S21 (M0-c-01) is joined only with an S20 that holds LINE 7. The new digests of growth/s5ab/far-bank-towns.test.ts are the managing seat's at the join. (Until the pause: one closing check over S20 and S22. Since J922 S20 has its own closing check, no buildOnly, and S22 is not built.)
 
 ## THE NEXT STEP, S20
 1. `git -C $R fetch origin wip/child-c02s20 wip/child-c02s20-runs claude/youthful-rubin-nvkvm0; git -C $R checkout -q -B main eb6b5101b8344358af6841219415a3b21c9278ca; git -C $R checkout origin/wip/child-c02s20 -- . ; git -C $R reset -q` (plat/ then shows 7 changed files and the new tests, uncommitted: right).

@@ -30,7 +30,7 @@ Paths: R = /home/user/maps-architecture, T = docs/validation/s8-switch-2026-12-2
 - A TIMING CAUTION: T/timing.tsv was taken with three processes at once: 33 of 40 towns above 8 s of CPU already on the base, 35 with the form (worst relief-3000 1, 13.6 to 14.8 s). Told to the parent, no answer yet.
 
 ## THE NEXT STEP
-    git -C $R fetch origin wip/child-b03s14 wip/child-b03s13 wip/whole-ahead claude/youthful-rubin-nvkvm0
+    git -C $R fetch origin wip/child-b03s14 wip/child-b03s13 wip/child-b03s13-runs wip/whole-ahead claude/youthful-rubin-nvkvm0
     git -C $R checkout -q -B main ec282daf6b7fb3b042a51cb602062e4981f9ab55 && git -C $R checkout origin/wip/child-b03s14 -- . && git -C $R reset -q
     bash $R/tools/session/push_runs.sh restore child-b03s14      # near10's ten finished chunks, and the folder the scripts write to
 Node 24.12.0, install and build as tools/session/child-recipe.md steps 2 and 3. FIRST put S13's two missing tests into S14's entry of specs.json as one more line of tests alone: `git show origin/wip/child-b03s13-runs:check-M0-b-03/s13/notes-draft.md`, rows S13-c1 (C13) and S13-c2 (E10). Render the brief on the new machine (recipe step 4; the entry is in specs.json), `fromDisk` NOT set: the build has not landed and the seat goes on from its CHECKPOINT lines. Lane keys: build/M0-b-03-fix-s14, check/M0-b-03-close-s14. Then the two loops (wip_snapshot to your own new branch, push_runs.sh), and:

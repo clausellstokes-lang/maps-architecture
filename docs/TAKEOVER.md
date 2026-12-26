@@ -1,9 +1,9 @@
 # TAKE-OVER: start here if you go on with the Maps programme in a new session
 
-**SEAT IN CHARGE:** nobody. The seat that had pushed to `claude/youthful-rubin-nvkvm0` since 2026-12-22 stopped on 2026-12-26 at 08:41Z at the owner's word, after all its children had saved their work and stopped.
+**SEAT IN CHARGE:** nobody. The seat that had pushed to `claude/youthful-rubin-nvkvm0` since 2026-12-22 stopped on 2026-12-26 at 08:47Z at the owner's word, after all its children had saved their work and stopped.
 *(The seat that takes over writes its own line here, with the time, and pushes it before anything else. A session that wakes up later and finds another seat named here lands nothing, pushes nothing, tells its children to stop, and ends.)*
 
-**State of this file: 2026-12-26 08:41Z, the pause.** Where it and another document differ, this file rules; where it and newer commits differ, the commits do.
+**State of this file: 2026-12-26 08:47Z, the pause.** Where it and another document differ, this file rules; where it and newer commits differ, the commits do.
 
 ## 1. What you take over
 

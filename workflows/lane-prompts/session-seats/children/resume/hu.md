@@ -39,7 +39,7 @@ With the six applied in a mirror lint was 0.
 ## THE NEXT STEP, S23
 Node 24.12.0 first (recipe step 2). R=/home/user/maps-architecture on this branch's tree (`git -C $R fetch origin wip/child-a09s23 && git -C $R checkout -q -B main FETCH_HEAD`); the plat/ changes are COMMITTED in the last commit, so for the seats nothing is to be restored.
 1. `mkdir -p /home/user/maps-scratch/waves && tar -xJf $R/docs/validation/spec-a09-s23-2026-12-26/paused/scratch-s23.tar.xz -C /home/user/maps-scratch/waves`
-   (scratch-draft.tar.xz, the draft's probes and raw rows, the same way when S28 is built). Then `cd /home/user/maps-scratch/waves/s23/gates && rm install.rc build.rc lint.rc near-bfuzz*.log chain.pid`.
+   (scratch-draft.tar.xz, the draft's probes and raw rows, the same way when S28 is built). Then `cd /home/user/maps-scratch/waves/s23/gates && rm install.rc build.rc lint.rc near-bfuzz.log near-bfuzz-3.log near-bfuzz-20261112.log chain.pid`.
 2. The base copy, for judging a red: `mkdir -p /home/user/maps-scratch/waves/s23/base && git -C $R archive a97cd8a534986fd7911019a7ebda0d60693e5923 plat | tar -x -C /home/user/maps-scratch/waves/s23/base`; install and build
    there; the seat's probes are s23/base-probes/zz-*.test.ts (into packages/kernel/test/arr/bands/ of that copy, never of the tree).
 3. Install, build: recipe step 3. `landed:verify` prints FAIL on the files S23 changed until its record is made: expected.
