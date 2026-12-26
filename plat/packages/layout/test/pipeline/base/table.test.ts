@@ -17,13 +17,13 @@ import {
   BASE_OP_FORMS,
   BASE_ORDER,
   baseTable,
-  BentCutFabric,
   checkBaseBlueprint,
   createRegistry,
   districtValue,
   flatTerrainStrategy,
   hydroCellsLimit,
   FLAT_BLUEPRINT,
+  PlannedFabric,
   register,
   registerBase,
   RegistrationError,
@@ -191,7 +191,7 @@ describe('the strategies the base registers by name (§4.12, §14)', () => {
     expect(reg.river.get('base')).not.toBe(baseRivers);
     expect(reg.enceinte.get('base')).toBe(baseEnceinte);
     expect(reg.network.get('base')).toBe(baseNetwork);
-    expect(reg.fabric.get('bent-cut')).toBe(BentCutFabric);
+    expect(reg.fabric.get('bent-cut')).toBe(PlannedFabric);
     expect([...reg.terrain.keys()].sort()).toEqual(['base', 'flat']);
     expect(reg.hooks.size).toBe(0);
   });
@@ -352,12 +352,13 @@ describe("S8's input from S5's and S6's records and the fields (C-0264 (6))", ()
       seams: [{ id: 'seam:x', sides: ['district:1', 'district:2'], edges: [], portals: [] }],
     },
     fields: {
-      prosperity: field([
+      // the quarters as they were recorded: district:1's faces have been brushed since, from 0.95 to the values below
+      prosperity: Object.assign(field([
         ['district:1', 2, 0.2],
         ['district:1', 2, 0.4],
         ['district:2', 1, 0.9],
         ['district:3', 0, 0.5],
-      ]),
+      ]), { bands: { hysteresis: 0.02, order: [{ district: 'district:1', mean: 0.95, land: 4 }, { district: 'district:2', mean: 0.9, land: 1 }, { district: 'district:3', mean: 0.5, land: 0 }] } }),
       density: field([
         ['district:1', 1, 0.7],
         ['district:2', 3, 0.1],
@@ -367,7 +368,7 @@ describe("S8's input from S5's and S6's records and the fields (C-0264 (6))", ()
   };
   const ctx = { seedKey: seedKey(5), streamOpts: (_c: unknown, _e: unknown, attempt = 0) => ({ reroll: 2, attempt, epoch: 0, salt: 0 }) };
 
-  it("each district: S6's lineage, the town root's S8 reroll, its pass-1 values, its growth stage's regime row and walled flag", () => {
+  it("each district: S6's lineage, the town root's S8 reroll, its place among the town's quarters and its pass-1 density, its growth stage's regime row and walled flag", () => {
     const kernel = {} as never;
     const s8 = baseS8Input(input as never, kernel, ctx as never);
     expect(s8.kernel).toBe(kernel);
@@ -383,9 +384,12 @@ describe("S8's input from S5's and S6's records and the fields (C-0264 (6))", ()
       [5, 6],
     ]);
     expect(s8.districts.map((d) => d.reroll)).toEqual([2, 2, 2]);
-    expect(s8.districts[0].prosperity).toBeCloseTo(0.3, 12);
-    expect(s8.districts[1].prosperity).toBeCloseTo(0.9, 12);
-    expect(s8.districts[2].prosperity).toBeCloseTo(0.5, 12);
+    // its mean as it reads now (0.3, 0.9, 0.5) against the recorded others, its own land by half (M0-b-03 S13; J866)
+    expect(s8.districts[0].prosperity).toBeCloseTo((4 * 0.5) / 5, 12);
+    expect(s8.districts[1].prosperity).toBeCloseTo((1 * 0.5) / 5, 12);
+    expect(s8.districts[2].prosperity).toBeCloseTo(0, 12);
+    // read between the default cuts: no band set, no bands of the town's own handed on
+    expect(s8.districts.map((d) => d.bands)).toEqual([undefined, undefined, undefined]);
     expect(s8.districts[0].density).toBeCloseTo(0.7, 12);
     expect(s8.districts[1].density).toBeCloseTo(0.1, 12);
     expect(s8.districts[2].density).toBeCloseTo(0.3, 12);
@@ -400,7 +404,8 @@ describe("S8's input from S5's and S6's records and the fields (C-0264 (6))", ()
   it("the base's S8 refuses E_INVARIANT, before it reads a value, a district that owns no face of pass 1's prosperity or density field (C-0443 (3))", () => {
     const s8 = byName('S8');
     const named = (name: string, pairs: [string, number, number][]): ScalarField => ({ ...field(pairs), field: name }) as unknown as ScalarField;
-    const fields = { prosperity: named('prosperity', [['district:1', 2, 0.2], ['district:2', 1, 0.9], ['district:3', 0, 0.5]]), density: named('density', [['district:1', 1, 0.7], ['district:2', 3, 0.1], ['district:3', 1, 0.3]]) };
+    const { bands } = input.fields.prosperity;
+    const fields = { prosperity: { ...named('prosperity', [['district:1', 2, 0.2], ['district:2', 1, 0.9], ['district:3', 0, 0.5]]), bands }, density: named('density', [['district:1', 1, 0.7], ['district:2', 3, 0.1], ['district:3', 1, 0.3]]) };
     // density without district:2
     const noDensity = { ...input, fields: { ...fields, density: named('density', [['district:1', 1, 0.7], ['district:3', 1, 0.3]]) } };
     expect(s8.run(noDensity as never, ctx as never)).toEqual({ ok: false, code: 'E_INVARIANT', detail: "S8: the district district:2 owns no face of pass 1's density field — no value to cut it by (C-0264 (6), C-0443 (3))" });
@@ -416,6 +421,11 @@ describe("S8's input from S5's and S6's records and the fields (C-0264 (6))", ()
   it('a district S6 gave no lineage is a programming error', () => {
     const bad = { ...input, s6: { ...input.s6, lineages: new Map([['district:1', [1, 2]]]) } };
     expect(() => baseS8Input(bad as never, {} as never, ctx as never)).toThrow(/district:2 no lineage/);
+  });
+
+  it('prosperity bands without an order of the quarters are a programming error', () => {
+    const bad = { ...input, fields: { ...input.fields, prosperity: { ...input.fields.prosperity, bands: { hysteresis: 0.02 } } } };
+    expect(() => baseS8Input(bad as never, {} as never, ctx as never)).toThrow(/no order of the quarters/);
   });
 });
 

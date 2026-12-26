@@ -143,7 +143,7 @@ export const SCHEMA_ORDER = Object.freeze({
   ],
   reservation: ['kind', 'rank', 'face', 'areaBandM2', 'compactnessMin', 'owner', 'handedFrom', 'attach', 'stage'],
   allocation: ['level', 'target', 'rows'],
-  fieldBands: ['field', 'cuts', 'hysteresis', 'bands', 'middle', 'source', 'epoch'],
+  fieldBands: ['field', 'cuts', 'hysteresis', 'bands', 'middle', 'source', 'epoch', 'order'],
   enceinte: ['trace', 'strips', 'thicknessCm', 'setbackCm', 'gates', 'stage'],
   gate: ['enceinte', 'junction', 'way', 'kind', 'plaza', 'banks', 'mouth'],
   bridge: ['state', 'way', 'deck', 'over', 'spanCm', 'deckCm', 'kind', 'piers'],

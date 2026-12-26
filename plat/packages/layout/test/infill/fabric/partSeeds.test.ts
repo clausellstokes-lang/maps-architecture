@@ -43,13 +43,22 @@ const pole = (r: readonly LatticePoint[]): XY => localThickness([r]).centre;
 const outers = (rings: readonly (readonly LatticePoint[])[]): (readonly LatticePoint[])[] => rings.filter((r) => area2(r) > 0);
 
 describe('S8 on a face whose back lane cuts one child’s kerb in two (Q102)', () => {
-  // A 99 × 41 m face with a notch 4 m wide and 14 m deep in its north side, walled by a lane: its back lane runs just
+  // A 99 × 55 m face with a notch 4 m wide and 20 m deep in its north side, walled by a lane: its back lane runs just
   // under the notch, whose lane's band and the spine's then meet and part the north child's kerb.
-  const RING = [P(0, 0), P(9_933, 0), P(9_933, 3_493), P(6_680, 3_691), P(6_680, 2_318), P(6_280, 2_318), P(6_280, 3_715), P(0, 4_098)];
+  const RING = [P(0, 0), P(9_933, 0), P(9_933, 4_716), P(6_680, 4_983), P(6_680, 2_979), P(6_280, 2_979), P(6_280, 5_015), P(0, 5_532)];
+  const run = (points: readonly LatticePoint[], seed: number) => {
+    const f = fixture(60_000, [{ id: 'way:db', cls: 'lane', widthCm: 300, points, closed: true }], [{ seeds: [P(3_000, 2_000)], prosperity: 0.3, density: 0.5 }], { seed });
+    return { f, out: runFixture(f) };
+  };
+
+  it('the face the case was first met on, 41 m deep, is too shallow for a back lane at the depths of today: an alley across it, a seed in each half', { timeout: 300_000 }, () => {
+    const { out } = run([P(0, 0), P(9_933, 0), P(9_933, 3_493), P(6_680, 3_691), P(6_680, 2_318), P(6_280, 2_318), P(6_280, 3_715), P(0, 4_098)], 263);
+    expect(out.infill.report.refused).toEqual([]);
+    expect([out.blocks.map((b) => b.interior), out.lanes.map((l) => l.class), out.infill.blockFaces[0].seeds.length]).toEqual([['through_alley'], ['alley'], 2]);
+  });
 
   it('three seeds: one in each of the two parts, one in the other child; each strictly inside its own part and the block, outside the spine’s band, and every part of a child’s kerb inside the block holds exactly one', { timeout: 300_000 }, () => {
-    const f = fixture(60_000, [{ id: 'way:db', cls: 'lane', widthCm: 300, points: RING, closed: true }], [{ seeds: [P(3_000, 2_000)], prosperity: 0.3, density: 0.5 }], { seed: 263 });
-    const out = runFixture(f);
+    const { f, out } = run(RING, 12);
     expect(out.infill.report.refused).toEqual([]);
     expect(out.blocks.map((b) => b.interior)).toEqual(['back_lane']);
     expect(out.lanes).toHaveLength(1);

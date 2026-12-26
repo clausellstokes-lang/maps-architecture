@@ -112,6 +112,7 @@ export function readS8(t: Tally, out: Pick<S8Output, 'infill'> | null | undefine
       else if (r.rung === 'a' && r.attempt >= 1 && took) bump(t, 'S8 F-CUT a@attempt>=1');
       else if (r.rung === 'b' && took) bump(t, 'S8 F-CUT b');
       else if (r.rung === 'd' && r.outcome === 'block') bump(t, 'S8 F-CUT d');
+      else if (r.rung === 'commit' && took) bump(t, 'S8 F-CUT commit');
     }
     bump(t, 'S8 F-CUT W_CUT_SLID', d.warnings['W_CUT_SLID'] ?? 0);
     bump(t, 'S8 F-WORK work_cut', d.workCut.length);
