@@ -1,0 +1,10 @@
+// thick faces, X (exactRead) against the commit's blocks, first rung (EXACT=1): thick.mts <family> <seed> <n> <from> <to>
+import fc from 'fast-check'; const [family,seedT,nT,f0,f1]=process.argv.slice(2); const K='/home/user/maps-scratch/ref-wt/plat/packages/kernel';
+const S:any=await import(`${K}/test/arr/bands/support.ts`),C:any=await import(`${K}/test/arr/bands/corpus.ts`),T:any=await import(`${K}/test/arr/bands/thin.ts`),k:any=await import(`${K}/src/arr/kerb.ts`),bu:any=await import(`${K}/src/arr/bandUnion.ts`),cu:any=await import(`${K}/src/arr/corridorUnion.ts`),txm:any=await import(`${K}/src/tx/index.ts`);
+let i=0; const thick:any[]=[],thickLay:any[]=[]; let faces=0,eq=0;
+fc.assert(fc.property(fc.array(family==='main'?C.chordArb:C.wayArb,{minLength:1,maxLength:3}) as any,(c:any)=>{const at=i++; if(at<+f0||at>=+f1)return; const n=family==='main'?S.network(c):S.wideNetwork(c); const p=n.p,ws=S.widthsOf(n.table);
+ const X=new Map(),L=new Map(); S.readIn(p,1,(o:any)=>{for(const f of n.faces){const x=k.exactRead(o,f,ws); if(!x.ok)continue; X.set(f,x.value.kerb); const l=bu.layOne(o,f,x.value,ws); if(l.ok)L.set(f,l.value);} return null;});
+ const r=txm.tx(p,S.spec(2,S.AT_S9),(o:any)=>cu.corridorUnion(o,n.faces,ws)); if(!r.ok)return; const v=r.value.value;
+ for(const f of n.faces){if(!X.has(f))continue; faces++; const com=v.whole.includes(f)?S.ringsOf(p,1,f):v.blocks.filter((q:any)=>p.faces[2].parent[q]===f).flatMap((q:any)=>S.ringsOf(p,2,q)); const x=X.get(f); if(JSON.stringify(S.normals(x).sort())===JSON.stringify(S.normals(com).sort())){eq++;continue;}
+  if(T.thinDifference(x,com).thick.length)thick.push([at,f]); if(L.has(f)&&T.thinDifference(L.get(f),com).thick.length)thickLay.push([at,f]);}
+}),{seed:+seedT,numRuns:+nT}); console.log(JSON.stringify({family,seed:seedT,f0,f1,faces,eq,thickX:thick.length,thickLay:thickLay.length,X:thick,L:thickLay}));

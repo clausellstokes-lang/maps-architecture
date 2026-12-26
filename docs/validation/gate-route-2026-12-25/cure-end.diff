@@ -1,0 +1,16 @@
+--- a/plat/packages/kernel/src/insert/snapRound.ts
++++ b/plat/packages/kernel/src/insert/snapRound.ts
+@@ -1283,8 +1283,12 @@
+     for (let i = 0; i < N; i++) if (ports[i] === g || (host && g.on >= 0 && ports[i].on === g.on)) lost[i] = 1;
+   };
+   const d2 = (g: Port, q: LatticePoint): number => (g.x - q.x) * (g.x - q.x) + (g.y - q.y) * (g.y - q.y);
++  // An end whose input point is a standing vertex's own point lands on that vertex and nowhere else (§3.6 step 2: the
++  // nearest existing vertex, at distance 0): what was laid to that vertex before, or is laid from it next, meets the chain
++  // there and only there (the overlay's bridge, arr/winding.ts `bridgeGaps`; a street's junction).
++  const ringsOf = (q: LatticePoint): readonly number[] => (ports.some((g) => g.vertex >= 0 && g.x === q.x && g.y === q.y) ? [0] : PORT_RINGS);
+   const next = (): readonly Port[] | null => {
+-    const pairs = (ends.a >= 0 ? [-1] : PORT_RINGS).flatMap((ra) => (ends.b >= 0 ? [-1] : PORT_RINGS).map((rb) => [ra, rb] as const));
++    const pairs = (ends.a >= 0 ? [-1] : ringsOf(pa)).flatMap((ra) => (ends.b >= 0 ? [-1] : ringsOf(pb)).map((rb) => [ra, rb] as const));
+     rings = pairs.length;
+     ring = 0;
+     for (const [ra, rb] of pairs) {

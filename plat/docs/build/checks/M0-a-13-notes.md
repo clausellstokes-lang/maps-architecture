@@ -321,3 +321,107 @@ and on the base's `fixtures.test.ts` (the before-image), so the new case is the 
 |---|---|---|---|
 | N-s3c-1 | **The steep branch's SELECTION is pinned on a horizontal route only; on a vertical route nothing holds it.** The two branches of `shallow` in `hotPixelCandidates` describe ONE strip (perpendicular distance ≤ `HOT_PIXEL_CM`), so on every sloped route they return the same list: the checker's differential probe (a copy of lines 96 – 122 with the test made a parameter, proved equal to the real function first) over 185 015 random sloped routes — any slope, near-diagonal, 1 : 4 000, short — found 0 differences for the test inverted, forced true and forced false. So no sloped case can tell which branch ran; the new case pins the steep branch's AXES (the five swaps die on it only), not the need for the branch. The need shows on an axis-aligned route, where the other branch divides by `along` = 0 and returns null (no band; the step halves — it fails safely). Horizontal: round S2's cases kill the test inverted and forced false. Vertical: the mutant `const shallow = true` (the steep branch never taken) **survives the item's whole NEAR folder at full strength** — 5 files, 82/82, B-FUZZ at 10⁴, seed −807604782. It is not an equivalent: the checker's probe case (round S2's N-s1c-2 fixture turned a quarter — shore (2 000, 0)–(2 000, 4 000), way:1's junction (2 000, 2 000) dragged (0, −1 990) over `clampRegion`, an unlocked foot at (2 000, 27)) gives on the code `W_PLACED 2000,52`, 53 candidates, no halving, `slide 2000,52`, and is red under that mutant (`expected [] to deeply equal [ 'W_PLACED 2000,52' ]`) and under the test inverted. The row N-s2c-2 asked a SLOPED route and its telling mutant "inverted OR the other branch's axis swapped": delivered (the swaps). This is the remainder, outside what that row stated. | One pin, tests only: the probe case above as a case of `fixtures.test.ts` (the values are measured on the code), red under `shallow = true`. Small enough to ride as a leg of the next merged kernel round. | M4, or M0-a-13's next touch |
 | N-s3c-2 | **The neighbour "just beyond" is held by the case's direct band asserts only.** With the band keeping d ≤ 725 (`d > ATTRACT_SQ + 49`: (1 020, 1 149) and (1 000, 1 099) kept) the case is red on `band.length` (78 for 76) and on the `q.y === 1149` line; with the six direct helper lines deleted the same mutant is green through `warp`, because the kept boundary point (1 020, 1 148) sorts before its neighbour and qualifies first. That is inherent to a fixture whose boundary point qualifies (round S2's N-s1c-2 case reads its band's tail the same way); nothing is wrong. | None; a record for whoever reads the mutant table. | — |
+
+## Hardening round S4 (build/M0-a-13-fix-s4, 2026-12-25) — the builder's outcomes, mutants and census
+
+Opened by the session (J237 (2), J238, J567) on queue rows Q196, Q213 (a) and Q263. The second leg of a merged round: M0-a-06 S13
+(C-0730, §2.2 rule 3 (b) read as a row in common) is the first, and the two land together. The choices row is C-0731. Write scope:
+the owns; no loan. One source file changed, `src/warp/warp.ts`, in two places; no export, no message text. The base is the tree
+with M0-a-05 S21 and M0-a-06 S13, S14; there `warp.ts` is as S3 left it.
+
+| line | outcome | where | pins (`test/warp/`) |
+|---|---|---|---|
+| LINE 1, Q196: which edges are one run | **FIXED** | `sameRun`: two edges of one level with a row (role, entity, ordinal) of that level in common | `fixtures.test.ts`, describe '§3.6 (b′) beside a chain that rides along the spine …': the two orders of the review's probe S2 at 1 cm and at 30 cm; a rider on each side; three cases of two edges with no row of their level in common |
+| LINE 2, Q213 (a), N-s3c-1: the steep branch on a vertical route | **PINNED**, a test alone | — | `fixtures.test.ts`, describe 'the band on a vertical route …': the row's own case; `W_PLACED 2000,52`, 53 candidates, no halving |
+| LINE 3, Q263: a finer vertex off its route | **FIXED** | `attempt`: the placement bound asks for every sliding or re-seated vertex that moves or an end of whose route moves | `bfuzz.test.ts`, 'a found case: a finer vertex that stands still …' (the row's case by its arguments: two halvings, one before); `fixtures.test.ts`, describe '… a finer vertex an end of whose route is placed after it (Q263)', three cases made by hand |
+
+### What was found
+
+**S4-1 — the row's case comes about otherwise than the row says, and the fix covers both ways (CONFIRMED by a trace on the base).** Q263 says
+that the re-seat of vertex 18 came out at its own place and `view.unset` made it no mover. In fact the vertex is never re-seated: at
+strength ½ the end (3515, 0) has the target (3514.8, −0.5), clamped to the shore, whose rounded point is its own place, so no end of the run moves
+when the step picks its active vertices, and the vertex has no field of its own. When the end's turn comes, its own place no longer
+qualifies, and the placement rule seats it at (3503, 0). The way the row describes exists too. Each has a case made by hand: the upper end (`route.b`) with a re-seat that comes out at its own place, the
+lower end (`route.a`) with a vertex that is not re-seated at all.
+
+**S4-2 — the miss is not bounded by a few millimetres.** An end can step aside by up to `attractCm`, 26 cm, so a vertex near it could be left
+almost as far off. The two cases made by hand commit it 1.4 cm off on the base; the arena passes every
+oracle of `test/tx/support.ts` there, since none reads a standing distance (J-K32), so only the step's own check can see it.
+
+**S4-3 — the first arm is needed still.** With the filter asking for the two ends alone, the folder was green. It is no equivalent: a vertex can follow an end to its
+rounded target and the end then step back to where it stood; the vertex is then the only mover, 2 cm off a way that has not moved. A third case by hand holds it.
+
+### Mutants
+
+Each ran alone in the lane's mirror `/home/user/maps-scratch/waves/selfcheck-build-M0-a-13-fix-s4/plat` (`cp -a`; no link out of it): `fixtures.test.ts` whole, `bfuzz.test.ts`'s found
+cases, and the folder with `--bail=1` at full strength (seed 20261225); the file restored and compared after each. 12 mutants, 12 red; the tree 104 of 104.
+
+| mutant | red on |
+|---|---|
+| L1-identical: identical rows again (the base) | the four cases of S2, the rider on each side |
+| L1-anylevel-pair: any two edges of one level | the three cases with no row in common |
+| L1-entity: an entity in common, whatever the role | 'the same entity under another role' alone |
+| L1-rows-any-level: a row of any level in common | 'another way, a finer chain riding along both' alone |
+| L1-subset: every row of the one edge on the other | the rider on each side alone |
+| L2-true: `shallow` always true | the vertical case alone |
+| L2-inverted: the test inverted | the vertical case and nine others |
+| L2-false: `shallow` always false (S2's) | nine cases on horizontal routes; the vertical one is green, as it must be |
+| L3-mover-only: the filter back to `view.moving(v)` (the base) | the found case, the upper end, the lower end |
+| L3-no-a: `route.a` left out | the found case, the lower end |
+| L3-no-b: `route.b` left out | the upper end alone |
+| L3-no-v: the vertex itself left out | 'neither end moves in the end …' alone |
+
+### The shift, measured
+
+B-FUZZ's own 10 000 cases a seed, the same cases on the base and on the tree (the census file wrote for each case the halvings, the moves,
+the listed flags and a digest of the arena):
+
+| seed | refused, base / tree | halvings, base / tree | cases that take one more | committed with a finer vertex off its route, base / tree | cases that list a flag more |
+|---|---|---|---|---|---|
+| 1 | 0 / 0 | 414 / 414 | 0 | 0 / 0 | 19 |
+| 2 | 0 / 0 | 462 / 462 | 0 | 0 / 0 | 24 |
+| 20261225 | 0 / 0 | 413 / 413 | 0 | 0 / 0 | 23 |
+| 1797976715 | 0 / 0 | 491 / 493 | 2 | 2 / 0 | 22 |
+
+(Seed 2's 462 counts the eight of its one no-op, which the entry's 454 leaves out.) So 2 of 40 000 cases halve once more, both the row's fault, both at its own seed. In every other case the moves are equal, and the
+arena differs only where a flag more is cleared and listed (88 cases of 40 000). No case lists a flag fewer.
+
+**No generated town moves:** `warp` has no caller in `packages/layout/src`, `packages/site/src`, `packages/model/src` or `bench/src` (searched for `warpBatch`,
+`warp(`, `heldSet` and `smoothCommitted`: the one hit of the word is a comment of `bench/src/worklimits/fit.ts`); testkit's invariants and its cases of moves call it.
+
+**Refusals (J264, J290), the item's families before → after:** B-FUZZ 0 of 40 000 → 0 of 40 000; the fixtures as S3 lists them (two E_WORK_LIMIT under a limit the
+caller set: LAWFUL with a budget, REFUSE typed and visible, the caller's budget the alternative; the fromLevel misuse, a programming error). The new cases all commit.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s4-1 | **A step halves where a second look would do.** In LINE 3's cases the finer vertex could be seated again once the end of its route stands; §3.6's order places each vertex once, by its position before the step, so the step fails and halves. It fails safely (2 of 40 000 cases). | None needed. A second pass would change §3.6's order, a contract. | hardening, if a tool shows it |
+| N-s4-2 | **`sameRun` does not ask whether the vertex split that run; M0-a-06 S13's step (b) does.** way:2 runs north and south through V, way:1 ends on it from the west, way:3 rides along way:1 to V and turns north along way:2. V split way:2 alone. Moving way:1's vertex beside V clears V's flag, for way:3's row is common to the west and north edges; once way:1 and way:3 are gone, V stays on way:2 although way:2 never moved. The base (identical rows) keeps the flag there and V dissolves. The arena is valid, a vertex more than the fresh form (N-13's class). Of the 19 flags seed 1 gains, all stand on a run that goes through them within 1.42 cm of straight. Built as LINE 1 orders it ('nothing else of the step changes'), and it errs on the safe side: a corner that a move makes straight is not straightened later. §3.6 says 'the same level as a run it split'. | The session's word: leave it, or let `sameRun` ask S13's question (`onRun`, `splitByRows`, both private to `relevel.ts`), which needs a loan and an answer for the corner that a move straightens. | M4 |
+
+**Gates (three workers).** `install --frozen-lockfile` 0; `lint` 0 (1 435 files, `lint: probe-red ok`, 9 whole-tree checks); `build` 0;
+`scan` 0 unreviewed. NEAR, `packages/kernel/test/warp/` at full strength, seed 20261225: 6 files, 104 of 104. The tests that read sources from
+disk (J812), at `PLAT_FUZZ_RUNS=1000`: 39 files named, 49 file runs, 1 054 passed, 7 failed. The seven stand in `packages/kernel/test/arr/bands`
+(`derived` 1, `ladder` 3, `ladderfuzz` 2, `vertexcontact` 1), equal in name and text to the seven M0-a-06 S13 ran on its own base, before either leg;
+no file of that folder is in RELATED's list, so none of them reaches `warp.ts`. RELATED at 1 000 over
+`packages/kernel/src/warp/warp.ts`, seed 20261225: 441 files (451 file runs), 6 145 passed, 14 skipped, 3 failed, every file reported. The three fail on
+this round's base with the same text, and all three are declared: `bench/test/site/summary.test.ts`'s canary (J772 (7)) and the two trims of
+`packages/layout/test/growth/s5cd/trim.test.ts` (Q296). The hashes of the owns' files were the same before and after the runs. Logs:
+`/home/user/maps-scratch/waves/build-M0-a-13-fix-s4/chain/` (`related.sum`, `related.cmp`, `near.log`, `scans/`, `gates/`).
+
+## Closing check of S4 (check/M0-a-13-close-s4, 2026-12-25) — new minor notes (none fails the item)
+
+The three lines are confirmed with the checker's own evidence (`checks/M0-a-13-s4.md`): the base's `warp.ts`, read from the
+committed blobs by file, is red on the eight cases the round added for LINES 1 and 3 and green on LINE 2's (a tests-only pin);
+the seven mutants the lines name die on the pins the lines name; the checker's rebuild of the review's probe S2, its
+brute-force band on the vertical shore and its two hand cases for the bound are green on the tree and red where they must be.
+21 own mutants, 17 red; four survive the item's folder at full strength (6 files, 104 of 104, seed 20261225): two are
+equivalents (L2d: `>=` → `>` on a diagonal, where both branches describe one strip; L3f: no filter at all — a still vertex
+on a still route stands where the arena had it), two are not and are the rows N-s4c-1 and N-s4c-2. Refusals re-measured
+0 of 40 000 → 0 of 40 000 (seeds 1, 2, 20261110, 77001; halvings 414, 454, 449, 487 on the base and on the tree; no case
+halves once more).
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s4c-1 | **Nothing holds `sameRun`'s one-level test.** The mutant that drops `if (level[h] !== m) return false` survives the item's whole folder at full strength (104 of 104) and the warp-using tests outside it (kernel `invariants`, `tx/{savepoint,shape,oracle,runs}`, `facade`; testkit `runner`, `fuzz/shapes`, `constructive`; layout `growth/s5ab/held`: 1 337 tests at 1 000 cases, seed 20261225). It is no equivalent. The checker's case: way:2 runs north and south through V = (2 000, 2 000); way:1 comes from the west, (0, 2 000), (1 000, 2 000), V, and ends there; an L2 kerb lane:5 runs (1 000, 2 000), V, (3 000, 2 000) — it rides way:1's last edge and goes on ALONE east of V. An L1 drag of (0, 30) over `box(990, 1990, 1010, 2010)` moves (1 000, 2 000). The code lists nothing and leaves V's flag (V split way:2's run, which did not move; the west edge is L1, the east edge L2: two levels, no run). Under the mutant the kerb's L2 row, common to both edges, makes them a run and V is cleared and listed. The third of the round's no-common-row cases has the finer chain under an L1 row on BOTH sides, where the two edges are of one level, so it cannot tell. The test and the gap are the base's: the round changed the comparison after it, not the test (the base's identical-rows form has the same survivor). | One pin, tests only, in the describe '§3.6 (b′) beside a chain that rides along the spine …': the case above (measured on the code: one move, `unflagged` [], the flag kept; edge rows west `kerb/lane:5`, `way/way:1`, east `kerb/lane:5`), red under the mutant. Small enough to ride with the item's next touch. | M4, or M0-a-13's next touch |
+| N-s4c-2 | **Nothing holds the ordinal in the row key.** The mutant whose key is `kind/entity` survives the same runs. It is an equivalent for every edge role but one: by §2.2 rule 7 a role that is not indexed has the ordinal 0 (`rows.ts` checks it), and `roles.json` has ONE indexed edge role, `gate_opening`. There it is no equivalent: way:2 through V, `gate_opening`/wall:1 with ordinal 0 from the west ending at V and with ordinal 1 going on east — the code finds no row in common and leaves the flag; the mutant clears and lists it. Two openings of one wall that meet end to end with no wall row under them: a contrived arena, no stage writes it. `relevel.ts`'s row text carries the ordinal too, so the two legs agree. | None needed. If a pin is wanted, the case above (measured on the code: `unflagged` [], the flag kept). | M4 |
+| N-s4c-3 | **N-s4-2 confirmed by the checker's own case — and it needs no third chain.** way:2 runs north and south through V; way:1 is ONE chain (0, 2 000), (1 000, 2 000), V, (2 000, 3 000): it turns at V and rides way:2 north. The same drag of (1 000, 2 000): V is flagged before the step, the step lists it in `unflagged` (way:1's row is common to the west and the north edge), and after way:1's removal V STAYS on way:2 — a valid arena (`healthy`), one vertex more than way:2 alone; way:2 never moved. On the base's `warp.ts` (identical rows) the same case lists nothing and V dissolves with way:1's removal; the builder's three-chain form of N-s4-2 gives the same two outcomes (base: nothing listed, V dissolved; tree: V listed, V stays). The reading never errs the other way: an edge's level is the lowest level of its rows, so two edges with identical rows of their level have one in common, and every flag the base cleared the tree clears. §3.6 says 'a run it split', and V did not split way:1's run: it is way:1's own bend. The round built LINE 1 as the session ordered it and C-0731 declares it ('Left as ordered'); it errs on the safe side (a vertex kept, never a warped line straightened), so it is no wrong result by N-45's rule. | The session's ruling, as N-s4-2 says. One tell that needs no loan of `relevel.ts`'s private functions: V carries way:1's `(shape, entity)` row at its own bend (M0-a-05 S21's write), which `rowsOn(p, 'vertex', u)` reads — an entity with its shape row at the vertex was not split there. Whether a move that straightens the bend should then give the flag back is the same open question N-s4-2 names. | M4 |
+| N-s4c-4 | **A record for the session: the scan tests (J812) have seven reds at 1 000 cases that are the tree's, not this round's, and that the head's declared list does not name.** `PLAT_FUZZ_RUNS=1000 PLAT_FUZZ_SEED=762572439` over the 39 files of `packages/kernel/test` that read sources from disk: 49 file runs, 1 054 passed, 7 failed, all in `packages/kernel/test/arr/bands/` — `derived.test.ts` 1 ('line 9 … the key Q191': `[100, 79, 343, 1394, 194, 195]` for `[100, 79, 342, 1389, 192, 193]`), `ladder.test.ts` 3 (LINE 4 (i), (iii), (iv)/(v)), `ladderfuzz.test.ts` 2 (LINE 6 (A)), `vertexcontact.test.ts` 1 (C-0380 (2)). No file of that folder is in RELATED's list of `warp.ts` (0 of 441), so no import path reaches the round's one changed source. Run again ALONE at one worker with the same seed and strength, on a copy of the tree and on the round's base (the base's `warp.ts` and tests): the same seven, name for name and message for message, three times. The builder met the same seven and M0-a-06 S13 before it. The declared list names other tests of the folder (Q152: `closing`, `dryrun`, `hardening-s15`, `restage`; Q191 and Q295: other tests of `derived` at full strength). | The session's: add them to the declared list with their owner (M0-a-09's rounds, by the folder), or say that these files are read at full strength only. Not this item's. | — |

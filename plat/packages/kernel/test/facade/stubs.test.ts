@@ -311,7 +311,8 @@ describe('the stub table equals M0.md §4b\'s kernel entries (the exit bar)', ()
     ]);
   });
 
-  it('every notBuilt(\'…\') the kernel\'s sources throw is a refused row\'s site with its milestone, and every site throws it', () => {
+  // Its limit is about ten times the slowest run measured (7 s, a slow container), so a busy machine turns nothing red.
+  it('every notBuilt(\'…\') the kernel\'s sources throw is a refused row\'s site with its milestone, and every site throws it', { timeout: 60_000 }, () => {
     const thrown = new Set<string>();
     const files = sources(SRC)
       .map((file) => ({ rel: file.slice(SRC.length), text: readFileSync(file, 'utf8') }))

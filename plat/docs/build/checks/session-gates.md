@@ -112,6 +112,19 @@ tests (J176: calibrate 3, host 2); (g) Q202. **Read: no red is the landings'.**
 
 **Read: declared reds, the two trims of Q296, and one false alarm.** The two selection tests (layout/test/siting/selection.test.ts) read the package's sources for writes to a kept selection and took a field the 127th landing fills in its own new object for one; session/scan-own-fields-1 (a373bd0e) taught them the difference, and they are green since.
 
+## main8 @ 2f250207: landings 130 to 133 (M0-a-07 S4, M0-a-06 S14, M0-c-03 S6, M0-a-05 S18) with session/wall-cells-1, session/gate-weights-1, session/a05s18-seam-1 and -2, on top of main7 (2026-12-25, three parts)
+
+| step | part 1 (near -1969586716, related 1798223865) | part 2 (seed 1798215468) | part 3 (seed 1798215476) |
+|---|---|---|---|
+| install, build | 0, 0 | 0, 0 | 0, 0 |
+| lint, scan, verify | 0; 120 hits, 120 allowed; 556 records, 2 378 paths | in part 1 | in part 1 |
+| NEAR | 215 files, 4 061 of 4 069 passed, 7 red: Q152 (closing twice, dryrun, hardening-s15, restage twice), Q332 (the ladder's main run at seed 20261112) | in part 1 | in part 1 |
+| RELATED | 193 files, 3 169 of 3 170 passed, 1 red: Q211's old case, a refusal that M0-a-05 S18 cured | 193 files, 2 466 of 2 482 passed, 8 red: the canary, Q152 (dryrun, hardening-s15, restage twice), the two trims of Q296, Q346 | 192 files, 3 600 of 3 609 passed, 2 red: Q152 (closing twice) |
+| SCANS | 7 files, 69 of 72 passed, 3 red: J176 (calibrate) | 7 files, 65 passed | 6 files, 34 of 36 passed, 2 red: J176 (host) |
+| FULL-ONLY | s3-fwall-60-default 32/32, s3-fwall-3000-coarse 4/4, s5-commits 15/15 | s3-fwall-60-coarse 32/32, s3-degenerate-3000-default 25/25, s5-later-rungs 8/8 | s3-fwall-3000-default 4/4, s3-degenerate-3000-coarse 25/25, representation 2/2 |
+
+**Read: declared reds, and two that came with M0-a-05 S18.** Q332: a chain that is taken back leaves its writes in the batch's index log (a false alarm of one drawn network). Q346: the gate route may end a chain beside the vertex it was asked on, and an area comes out wrong in one drawn case of 1 000. Both go to M0-a-05 S22. The tree is not taken into the main line before that repair has landed; the next gate runs over both.
+
 ## Small gates run beside the managing session (lint, build, the whole `landed:verify`, then the named tests at full strength, one worker a part)
 
 | commit | what | tests | outcome |

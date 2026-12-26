@@ -1,0 +1,534 @@
+[
+ {
+  "id": "D-27",
+  "file": "plat/docs/build/M0.md",
+  "old": "(unattracted: equal face counts and symmetric difference\n  ≤ perimeter × 1 cm; attracted: valid and ≤ perimeter × √2 · `attractCm`; ≥ 10⁵ unattracted cases per operation);",
+  "new": "(every region operation on its\n  strict rules of area, faces and face count, the necks capped; `corridorUnion` split — unattracted: equal face counts\n  and symmetric difference ≤ perimeter × 1 cm; attracted: valid and ≤ perimeter × √2 · `attractCm`; ≥ 10⁵ strictly\n  compared cases per operation);",
+  "why": "M0-a-08 S7, S8 (C-0660, C-0661): testkit/src/invariants/regionJudge.ts, testkit/test/kernel/arr-bands/support.ts"
+ },
+ {
+  "id": "D-28",
+  "file": "plat/docs/build/M0.md",
+  "old": "The planner (steps 1–7), the transaction with its ladder (step 8),",
+  "new": "The planner (steps 1–7), the ladder (step 8) on a copy of each district, its plan proved and written once, the ladder on\nthe arena behind it,",
+  "why": "M0-b-03 S13 (C-0781 (1), (2)): layout/src/infill/plan/{fabric,groups,write}.ts"
+ },
+ {
+  "id": "C-60",
+  "file": "plat/docs/build/M0.md",
+  "old": "judges σ ± 0.02 on our faces in the recorded frame and applies the depth rows (",
+  "new": "judges σ ± 0.02 on our faces in the recorded frame and records the fit beside the depth rows shipped (C-0780) (",
+  "why": "C-0780 (2)"
+ },
+ {
+  "id": "C-61",
+  "file": "plat/docs/build/M0.md",
+  "old": "judges the fillet share (± 0.05 on identical\n  shapes)",
+  "new": "judges the fillet share (± 0.05 of 0.464, NG's on the recorded\n  faces, §13.5)",
+  "why": "J857; bench/src/bentcut-ng/verdicts.ts recordedFillet"
+ },
+ {
+  "id": "C-88",
+  "file": "plat/docs/build/M0.md",
+  "old": "and calibrates `cut.flattenM` (J-A37.01).",
+  "new": "and confirms `cut.flattenM` (J-A37.01; it writes no cell, C-0780).",
+  "why": "C-0780 (2), (7)"
+ },
+ {
+  "id": "C-62",
+  "file": "plat/docs/build/M0.md",
+  "old": "**T / Y share, intramural dead ends, blocks per ha** — judged by the band rule (an ⟨M-1⟩ row missing → fail, a descriptive row → reported, C-0116);",
+  "new": "**blocks per ha** — judged by the band rule (an ⟨M-1⟩ row missing → fail, a descriptive row → reported, C-0116); T / Y share and intramural dead ends reported, gating from M1 (§13.5);",
+  "why": "J895 (Q272); bench/src/fusion-ng/stats.ts M1_MEASURES"
+ },
+ {
+  "id": "C-63",
+  "file": "plat/docs/build/M0.md",
+  "old": "the count law within ± 1; gate / bridgehead wards' median area below the town's on\n  ≥ 90 % of seeds;",
+  "new": "the count law within ± 1; gate / bridgehead wards' median area below the town's on\n  ≥ 90 % of seeds (both read inside the last wall where the last stage is a ribbon outside it, C-0791);",
+  "why": "C-0791 (4), (5); bench/src/site/report.ts countLaw, gateWards"
+ },
+ {
+  "id": "D-29",
+  "file": "plat/docs/build/M0.md",
+  "old": "M0-a-09's four appended at wave 9;",
+  "new": "M0-a-09's appended at wave 9;",
+  "why": "M0-a-09 S24: kernel/src/arr/index.ts (its lines are six with exactPlain.js and necks.js)"
+ },
+ {
+  "id": "D-30",
+  "file": "plat/docs/build/M0.md",
+  "old": "`radialSplit`, `ringBand`, `claimSubFace` (ring form), `pinVertices` (§3.4, §3.6).",
+  "new": "`radialSplit`, `ringBand`, `claimSubFace` (ring form), `pinVertices` (§3.4, §3.6); the copy of faces a planner cuts,\n  its record, the proof and the one write (`readNet`, `cutNet`, `undoCut`, `recordOf`, `proveSubdivision`,\n  `loadSubdivision`; C-0557, C-0558).",
+  "why": "C-0557, C-0558: kernel/src/faces/{net,netLand,loadSubdivision}.ts"
+ },
+ {
+  "id": "D-31",
+  "file": "plat/docs/build/M0.md",
+  "old": "`booleans`, `buffer` (joins and ends), `offsetFace`, `insetRing` (§3.7), against M0-k-03's\n  oracles ",
+  "new": "`booleans`, `buffer` (joins and ends), `offsetFace`, `insetRing` (§3.7), all by one exact\n  pass (C-0660), against M0-k-03's oracles\n  ",
+  "why": "M0-a-08 S7 (C-0660): kernel/src/arr/onePass.ts"
+ },
+ {
+  "id": "D-32",
+  "file": "plat/docs/build/M0.md",
+  "old": "`tileRings` (§3.7, §3.4) — their oracle agreement in\n  `testkit/test/kernel/arr-bands/` (C-0122); `arr/index.ts` handed over from M0-a-08, its four lines appended.",
+  "new": "`tileRings` (§3.7, §3.4) — their oracle agreement in\n  `testkit/test/kernel/arr-bands/` (C-0122) —, the exact road edge of a plain record and the closing of its necks\n  (`exactRegionOfRecord`, `closeNecks`; C-0560, C-0561); `arr/index.ts` handed over from M0-a-08, its lines appended.",
+  "why": "C-0560, C-0561: kernel/src/arr/{exactPlain,necks,index}.ts"
+ },
+ {
+  "id": "D-33",
+  "file": "plat/docs/build/M0.md",
+  "old": "* **M0-b-03** `BentCutFabric` and the S8 stage: the transaction, ladder, width,",
+  "new": "* **M0-b-03** `PlannedFabric`, which S8 runs, `BentCutFabric` behind it, and the S8 stage: the plan on a copy, its proof\n  and one write, the commit rung, the ladder on the arena, width,",
+  "why": "M0-b-03 S13 (C-0781): layout/src/infill/plan/fabric.ts `PlannedFabric`, infill/stage.ts `BASE_FABRICS`"
+ },
+ {
+  "id": "C-89",
+  "file": "plat/docs/build/M0.md",
+  "old": "the depth rows and regime floors applied (C-0117)",
+  "new": "the fit of the depth rows and regime floors recorded beside the rows shipped (C-0117, C-0780)",
+  "why": "C-0780 (2), (4)"
+ },
+ {
+  "id": "E-11",
+  "file": "plat/docs/build/M0.md",
+  "old": "clauses re-run on them (C-0081), the `cut.flattenM` calibration (C-0117).",
+  "new": "clauses re-run on them (C-0081), `cut.flattenM` confirmed, no cell written (C-0117, C-0780).",
+  "why": "Joined, beside C-88: C-0780 (7), M0-b-05b confirms flattenM and writes none."
+ },
+ {
+  "id": "C-90",
+  "file": "plat/docs/build/M0.md",
+  "old": "the deep-interior shares applied (C-0072, C-0117)",
+  "new": "the deep-interior shares recorded beside those shipped (C-0072, C-0117, C-0780)",
+  "why": "C-0780 (2), (6)"
+ },
+ {
+  "id": "C-64",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "T / Y share, intramural dead ends, blocks per ha (these three gate at M0),",
+  "new": "T / Y share, intramural dead ends (reported at M0, gating from M1), blocks per ha (gates at M0),",
+  "why": "J895 (Q272); bench/src/fusion-ng/stats.ts M1_MEASURES"
+ },
+ {
+  "id": "D-34",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "— the doors — and each charges its count.\"",
+  "new": "— the doors — and each charges its count. Beside them the planned sub-division (C-0557, C-0558): readNet reads faces of one level into plain arrays by position and canonical key; cutNet cuts a face or joins a hole there by §3.6's rules, never more generous than the insertion; undoCut takes the last cut back exactly; recordOf gives the record; proveSubdivision proves it on integers; loadSubdivision proves it, reads the arena and writes it once, leaving what the doors leave for the same lines, every refusal before the first write.\"",
+  "why": "C-0557, C-0558: kernel/src/faces/{net,netLand,loadSubdivision}.ts"
+ },
+ {
+  "id": "D-35",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "    \"pinVertices\"\n",
+  "new": "    \"pinVertices\",\n    \"readNet, cutNet, undoCut, recordOf\",\n    \"proveSubdivision(record), loadSubdivision(tx, record)\"\n",
+  "why": "C-0557, C-0558: kernel/src/faces/index.ts"
+ },
+ {
+  "id": "D-36",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "\"property: splitFace never bends a cut into a pinch — every child simple\"",
+  "new": "\"property: splitFace never bends a cut into a pinch — every child simple\",\n    \"a planned sub-division: a record loaded leaves the arena the doors leave for the same lines; one planted fault of each tag refused, the arena untouched; a cut on the net lands as the insertion lands it or is refused; every cut undone gives the net a fresh reading gives\"",
+  "why": "C-0557, C-0558: kernel/test/faces/{loadSubdivision,proveSubdivision,net,netLand,netRecord}.test.ts"
+ },
+ {
+  "id": "D-37",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "handed over to M0-a-09, which appends its four lines —",
+  "new": "handed over to M0-a-09, which appends its own lines —",
+  "why": "M0-a-09 S24: kernel/src/arr/index.ts"
+ },
+ {
+  "id": "D-38",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "A scratch overlay built from the insertion machinery (M0-a-05) for the operands' rings; the winding-number labelling by a breadth-first walk from the unbounded face; booleans union / intersection / difference / xor under nonzero or evenodd, removing edges between two kept faces;",
+  "new": "One region engine (onePass.ts, C-0660): one exact pass over the operands' segments without an arena — each proper crossing rounded once to its nearest lattice point, every segment led through the cells of the vertices and crossings it meets, equal pieces one with their windings summed, every side labelled with its winding number, the kept boundary traced; booleans union / intersection / difference / xor under nonzero or evenodd;",
+  "why": "M0-a-08 S7 (C-0660): kernel/src/arr/onePass.ts `cutRegion`"
+ },
+ {
+  "id": "D-39",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "Integer in, integer out; every output chain re-enters through insertChain.",
+  "new": "Integer in, integer out: lattice rings exact within the hot pixel, nothing attracted, no warning, an edge under minEdge lawful; what enters an arena goes through insertChain. The pass checks itself in every build: E_INVARIANT is a defect of the engine.",
+  "why": "M0-a-08 S7 (C-0660 (2)): kernel/src/arr/onePass.ts `ENGINE_REFUSALS`"
+ },
+ {
+  "id": "D-40",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "    \"insetRing(face, dCm)\",\n    \"windingLabels(overlay)\"",
+  "new": "    \"insetRing(face, dCm)\"",
+  "why": "M0-a-08 S7 (C-0660): the name left kernel/src/arr/index.ts"
+ },
+ {
+  "id": "D-41",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "differential agreement with both oracles (M0-k-03) split by attraction — unattracted cases: equal face counts after snapping and symmetric difference ≤ perimeter × 1 cm; attracted cases: every hard invariant and symmetric difference ≤ perimeter × √2 · attractCm; ≥ 10⁵ unattracted cases per operation drawn",
+  "new": "differential agreement with both oracles (M0-k-03), every case strict by the region judge (testkit/src/invariants/regionJudge.ts): symmetric difference ≤ perimeter × 1 cm; of every face larger than a shard the part outside the other region ≤ its own perimeter × √2 cm; equal face counts by the first of §3.7's readings, a count still apart a neck, at most max(1, ⌈0.001 × runs⌉) a run per operation and oracle; ≥ 10⁵ cases per operation drawn",
+  "why": "M0-a-08 S7, S8 (C-0660 (7), C-0661): testkit/src/invariants/regionJudge.ts"
+ },
+ {
+  "id": "D-42",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "0 crashes, 0 invalid outputs, the split oracle agreement;",
+  "new": "0 crashes, 0 invalid outputs, the oracle agreement by the region judge;",
+  "why": "M0-a-08 S7 (C-0660 (7)): testkit/src/invariants/regionJudge.ts"
+ },
+ {
+  "id": "D-43",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "confirms the harness reports both shares per operation and the unattracted draw count ≥ 10⁵ (the vacuity guard of §13.1);",
+  "new": "confirms the harness reports per operation the draw count ≥ 10⁵ (the vacuity guard of §13.1) and the necks within their cap;",
+  "why": "M0-a-08 S7, S8 (C-0660 (7), C-0661): testkit/test/kernel/arr-booleans-buffers/support.ts"
+ },
+ {
+  "id": "D-44",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "this item appends its four re-export lines — kerb, corridorUnion, bandUnion, tileRings — C-0122",
+  "new": "this item appends its re-export lines — kerb, corridorUnion, bandUnion, tileRings, exactPlain, necks — C-0122",
+  "why": "M0-a-09 S24: kernel/src/arr/index.ts"
+ },
+ {
+  "id": "D-45",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "a piece with a hole refused E_DEGENERATE overlap). On any arena by key (J-A12.31).",
+  "new": "a piece with a hole refused E_DEGENERATE overlap), cut in one pass by M0-a-08's region engine. exactRegionOfRecord: kerb(F)'s exact region from a plain record of a face's rings and spines, with no arena (C-0560); closeNecks: the passages of it the insertion would close, closed (C-0561). On any arena by key (J-A12.31).",
+  "why": "M0-a-08 S7 (C-0660); C-0560, C-0561: kernel/src/arr/{tileRings,exactPlain,necks}.ts"
+ },
+ {
+  "id": "D-46",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "    \"BandResult\"\n",
+  "new": "    \"BandResult\",\n    \"exactRegionOfRecord(record)\",\n    \"closeNecks(rings)\"\n",
+  "why": "C-0560, C-0561: kernel/src/arr/index.ts"
+ },
+ {
+  "id": "D-47",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "and their union of the bands) and for tileRings, split by attraction as M0-k-03's compareSplit judges, drawn",
+  "new": "and their union of the bands), split by attraction as M0-k-03's compareSplit judges, and for tileRings by M0-a-08's region judge, drawn",
+  "why": "M0-a-08 S7 (C-0660 (7)): testkit/test/kernel/arr-bands/support.ts `judge`, `judgePieces`"
+ },
+ {
+  "id": "D-48",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "confirms kerb is one function called by both S8's planner read path and corridorUnion (no second kerb)",
+  "new": "confirms the road edge S8 plans on (exactRegionOfRecord) equals point for point the exact region kerb and corridorUnion cut from the arena, on recorded and made faces (one definition of the kerb)",
+  "why": "C-0560, C-0781: kernel/test/arr/bands/exactPlain.test.ts; layout/src/infill/plan/edge.ts"
+ },
+ {
+  "id": "D-49",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "step 6 the fillet draw on cut.arc with s = (1 − cos δ) / 2, w_min, the arc tangent to the shorter leg's end, chords ≥ w_min or minEdge,",
+  "new": "step 6 the fillet draw on cut.arc with s = (1 − cos δ) / 2 and w_c = cut.arc.frontageFactor × w_min, the arc tangent to the shorter leg's end, chords ≥ w_c or minEdge,",
+  "why": "M0-b-03 S13 (C-0781 (3)): layout/src/infill/planner.ts `filletOf`, `CutCells.frontageFactor`; tables/data/cut.json `arc.frontageFactor`"
+ },
+ {
+  "id": "C-65",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "chords ≥ w_min / minEdge",
+  "new": "chords ≥ cut.arc.frontageFactor × w_min / minEdge",
+  "why": "C-0781 (3); packages/layout/src/infill/planner.ts filletOf"
+ },
+ {
+  "id": "D-50",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "BentCutFabric: the transaction, the ladder, width, continuation, recursion, the deep-interior rule, seam portals",
+  "new": "The bent cut's fabrics: the plan on a copy and its one write, the ladder, width, continuation, recursion, the deep-interior rule, seam portals",
+  "why": "M0-b-03 S13 (C-0781 (1)): layout/src/infill/plan/fabric.ts `PlannedFabric`"
+ },
+ {
+  "id": "C-87",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "the cell for S8 blocks and lanes; the S8 run for baseLane portals",
+  "new": "the face of S8's cutting tree for its blocks, lanes, junctions and portals",
+  "why": "C-0580 (7); packages/layout/src/infill/plan/ladder.ts PLACE"
+ },
+ {
+  "id": "D-51",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "\"BentCutFabric registered for `bent-cut` (FabricStrategy.partition over",
+  "new": "\"PlannedFabric registered for `bent-cut`: S8 hands it all of its districts at once (partitionAll); in lineage order they fall into groups in which no two share a corner; each district is planned on a copy of its faces by the ladder below, on the exact road edge with its necks closed; each plan is proved, and a group's plans are written in one batch or, where the arena refuses it, each in its own; a plan the proof or the arena refuses bars the lane the refusal names and the district is planned anew, at most eight times (F-CUT's rung `commit`); where no lane can be named, or the last plan is refused too, it is cut by BentCutFabric. BentCutFabric, the ladder on the arena, is that last resort and the tests' oracle (FabricStrategy.partition over",
+  "why": "M0-b-03 S13 (C-0781 (1), (2)): layout/src/infill/plan/{fabric,groups,write,edge}.ts, `MOST_COMMITS`; infill/stage.ts `BASE_FABRICS`; groups.ts, module comment *THE COMMIT RUNG*"
+ },
+ {
+  "id": "D-52",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "the per-district loop that calls the registered FabricStrategy's partition is this item's",
+  "new": "the call of the registered FabricStrategy, once for all its districts where it has partitionAll and district by district where not, is this item's",
+  "why": "M0-b-03 S13 (C-0781 (1)): layout/src/infill/stage.ts `runS8`"
+ },
+ {
+  "id": "D-53",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "    \"BentCutFabric\",\n    \"FabricStrategy\",\n    \"partition(district, seam, ctx, sc, k)\",\n    \"Ladder rungs a–d\",",
+  "new": "    \"PlannedFabric\",\n    \"BentCutFabric\",\n    \"FabricStrategy\",\n    \"partition(district, seam, ctx, sc, k)\",\n    \"partitionAll(districts, shared, sc, k)\",\n    \"Ladder rungs a–d, commit\",",
+  "why": "M0-b-03 S13 (C-0781): layout/src/infill/index.ts, infill/bentCutFabric.ts `RungUse.rung`"
+ },
+ {
+  "id": "D-54",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "its band from the synthetic prosperity ramp (C-0034)",
+  "new": "its band from the synthetic prosperity ramp over the land inside the last wall (C-0034)",
+  "why": "bench/src/fusion/runs.ts (`syntheticBandRamp` read with `stageReach` of the last walled stage)"
+ },
+ {
+  "id": "D-55",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "the S8 ≡ S9 Hausdorff check through corridorUnion over the committed L1 faces,",
+  "new": "the S8 ≡ S9 Hausdorff check through corridorUnion over the committed L1 faces and, beside it, each piece of a block's land against the road edge S8 stopped on,",
+  "why": "M0-b-03 S13 (C-0781 (8)): bench/src/fusion/measure.ts `landPieces`, `blockDrift`; `s8s9`: the drift clause stands beside the comparison with S9's block"
+ },
+ {
+  "id": "C-66",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "T / Y share, intramural dead ends and blocks per ha by the band rule, R4",
+  "new": "blocks per ha by the band rule, T / Y share and intramural dead ends reported until M1 (§13.5), R4",
+  "why": "J895 (Q272); bench/src/fusion-ng/stats.ts M1_MEASURES"
+ },
+ {
+  "id": "C-67",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "the MFCG rows that gate at M0 (T / Y share, intramural dead ends, blocks per ha; C-0072),",
+  "new": "the MFCG row that gates at M0 (blocks per ha; C-0072), T / Y share and intramural dead ends reported until M1,",
+  "why": "J895 (Q272); bench/src/fusion-ng/stats.ts M1_MEASURES"
+ },
+ {
+  "id": "C-68",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "(Perimeter and margin band: the last stage's boundary offset outward by 50 m, rounded, a district_bound chain",
+  "new": "(Perimeter and margin band: the last stage's boundary offset outward by 50 m, rounded, or a ribbon town's outline with no offset, a district_bound chain",
+  "why": "C-0791 (1), C-0920 (2); packages/layout/src/districts/perimeter.ts"
+ },
+ {
+  "id": "D-56",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "(containment 100 % by construction; gate wards' median area below the town's)",
+  "new": "(containment 100 % by construction; gate wards' median area below the town's, in a ribbon town below that of the districts inside the last wall)",
+  "why": "M0-e-04 S8: bench/src/site/receipts.ts `wardsBelow` against `insideMedianHa`"
+ },
+ {
+  "id": "C-69",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "the settlement perimeter (the last stage's boundary offset 50 m outward through buffer, rounded, inserted",
+  "new": "the settlement perimeter (the last stage's boundary offset 50 m outward through buffer, rounded, or where the last stage is a ribbon outside a wall the union of its edge and the last wall's land, inserted",
+  "why": "C-0791 (1), C-0920 (2); packages/layout/src/growth/boundary.ts townOutline"
+ },
+ {
+  "id": "D-58",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "the count law within ± 1 of N_d on 100 seeds;",
+  "new": "the count law within ± 1 of N_d on 100 seeds, a ribbon town's districts outside its last wall beside the count;",
+  "why": "M0-e-04 S8: layout/src/districts/types.ts `S6Report.apart`, `landHa`; bench/src/site/receipts.ts `countLaw`"
+ },
+ {
+  "id": "D-57",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "gate wards' median area below the town's median on ≥ 90 % of seeds (the small",
+  "new": "gate wards' median area below the town's median — in a ribbon town the median inside the last wall — on ≥ 90 % of seeds (the small",
+  "why": "M0-e-04 S8: bench/src/site/receipts.ts `wardsBelow` against `insideMedianHa`"
+ },
+ {
+  "id": "C-70",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "containment 100 %; the count law within ± 1; gate wards' median area below the town's on ≥ 90 % of seeds (§16 M0 (e); §4.5)",
+  "new": "containment 100 %; the count law within ± 1; gate wards' median area below the town's on ≥ 90 % of seeds, both read inside the last wall where the last stage is a ribbon outside it (§16 M0 (e); §4.5)",
+  "why": "C-0791 (4), (5); bench/src/site/report.ts"
+ },
+ {
+  "id": "D-59",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "gate wards' median below the town's on ≥ 90 %;",
+  "new": "gate wards' median below the town's — in a ribbon town that inside the last wall — on ≥ 90 %;",
+  "why": "M0-e-04 S8: bench/src/site/receipts.ts `wardsBelow`, report.ts `WARD_SHARE_MIN`"
+ },
+ {
+  "id": "D-60",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "(Oracles, not fallbacks: unattracted cases — equal",
+  "new": "(Oracles, not fallbacks: every region strict; of the bands, unattracted cases — equal",
+  "why": "M0-a-08 S7 (C-0660 (7)): testkit/src/invariants/regionJudge.ts; testkit/src/oracles/compare.ts `compareSplit`"
+ },
+ {
+  "id": "E-12",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "on ours in the recorded frame, the re-fitted depth rows applied\"",
+  "new": "on ours in the recorded frame, the fit of the depth rows recorded\"",
+  "why": "Joined, beside C-91: C-0780 (1), (2), the run writes no cell."
+ },
+ {
+  "id": "C-91",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "applies the re-fitted plot-depth rows and regime block-depth minimums as cells of granularity.json and regimes.json with provenance 'M-1 ⟨date⟩' (a table-version bump and a choices row); re-runs T34-1's 10 000-face mean with the new rows",
+  "new": "records the fit of the plot-depth rows and regime block-depth minimums beside the cells shipped and writes none (C-0780); re-runs T34-1's 10 000-face mean with the rows shipped",
+  "why": "C-0780 (1), (2)"
+ },
+ {
+  "id": "E-13",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "the checker verifies the run's inputs and the applied cells\"",
+  "new": "the checker verifies the run's inputs and that no table moved (C-0780)\"",
+  "why": "As E-12."
+ },
+ {
+  "id": "C-92",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "the depth rows and regime floors applied with provenance (item 34, J-A34.01)",
+  "new": "the fit of the depth rows and regime floors recorded beside the rows shipped (item 34, J-A34.01; C-0780)",
+  "why": "C-0780 (2), (4)"
+ },
+ {
+  "id": "E-14",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "confirms the applied cells carry provenance M-1 ⟨date⟩ with a version bump and a choices row; confirms the item wrote no code (the landed record holds the two tables and the summary only)",
+  "new": "confirms the summary records the fit beside the rows shipped and no table moved (C-0780); confirms the item wrote no code (the landed record holds the summary only)",
+  "why": "As E-12."
+ },
+ {
+  "id": "E-15",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "the NG comparison on NG's recorded shapes and the cut.flattenM calibration\"",
+  "new": "the NG comparison on NG's recorded shapes, cut.flattenM confirmed\"",
+  "why": "Joined, beside C-95: C-0780 (7)."
+ },
+ {
+  "id": "C-95",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "and the cut.flattenM calibration (the result a table-version bump of cut.json with provenance 'M-1 ⟨date⟩' and a choices row)",
+  "new": "and cut.flattenM confirmed, no cell written (C-0780)",
+  "why": "C-0780 (7)"
+ },
+ {
+  "id": "E-16",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "the verdicts' kinds and the flattenM change\"",
+  "new": "the verdicts' kinds and that no table moved (C-0780)\"",
+  "why": "As E-15."
+ },
+ {
+  "id": "C-96",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "cut.flattenM calibrated and recorded (J-A37.01)",
+  "new": "cut.flattenM confirmed and recorded (J-A37.01; C-0780)",
+  "why": "C-0780 (7)"
+ },
+ {
+  "id": "E-17",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "confirms the flattenM change is a table-version bump with a choices row;",
+  "new": "confirms the search's flattenM is recorded beside the cell shipped and no table moved (C-0780);",
+  "why": "As E-15."
+ },
+ {
+  "id": "E-18",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "rows on the flat fixture's districts; the deep-interior shares applied\"",
+  "new": "rows on the flat fixture's districts; the deep-interior shares recorded\"",
+  "why": "Joined, beside C-93: C-0780 (1), (2)."
+ },
+ {
+  "id": "C-71",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "the gating MFCG rows (T / Y share, intramural dead ends, blocks per ha) by the band rule — an",
+  "new": "the gating MFCG row (blocks per ha) by the band rule, T / Y share and intramural dead ends reported — an",
+  "why": "J895 (Q272); bench/src/fusion-ng/stats.ts M1_MEASURES"
+ },
+ {
+  "id": "C-93",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "the deep block interiors row judged and the fitted default shares applied as cells of interior.json (provenance 'M-1 ⟨date⟩', a choices row);",
+  "new": "the deep block interiors row judged and the fitted default shares recorded beside the cells of interior.json, none written (C-0780);",
+  "why": "C-0780 (1), (2), (6)"
+ },
+ {
+  "id": "E-19",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "the verdicts' kinds and the applied cells\"",
+  "new": "the verdicts' kinds and that no table moved (C-0780)\"",
+  "why": "As E-18."
+ },
+ {
+  "id": "C-72",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "the gating MFCG rows (T / Y share, intramural dead ends, blocks per ha) inside their bands on the flat fixture's districts;",
+  "new": "the gating MFCG row (blocks per ha) inside its band on the flat fixture's districts, T / Y share and intramural dead ends reported (they gate from M1, §13.5);",
+  "why": "J895 (Q272); bench/src/fusion-ng/stats.ts M1_MEASURES"
+ },
+ {
+  "id": "C-94",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "the deep-interior row judged and its shares applied",
+  "new": "the deep-interior row judged and its shares recorded beside those shipped (C-0780)",
+  "why": "C-0780 (2), (6)"
+ },
+ {
+  "id": "E-20",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "(the landed record holds interior.json and the summary only)",
+  "new": "(the landed record holds the summary only; no table moved, C-0780)",
+  "why": "As E-18."
+ },
+ {
+  "id": "D-84",
+  "file": "plat/docs/build/M0-work.json",
+  "old": "S8's Stage and BentCutFabric (M0-b-03)",
+  "new": "S8's Stage and PlannedFabric (M0-b-03)",
+  "why": "M0-b-03 S13 (C-0781 (1)): layout/src/pipeline/base.ts `registry.fabric.set(BENT_CUT, PlannedFabric)`"
+ },
+ {
+  "id": "D-61",
+  "file": "plat/packages/kernel/API.md",
+  "old": "names it. No other line changed; the line references\nare those of 2026-10-07.",
+  "new": "names it. No other line changed; the line references\nare those of 2026-10-07.\n\nRevised 2026-12-26 (`docs/build/choices.md` C-0557, C-0558, C-0560, C-0561, C-0781): Appendix B holds 24 names more, the\nnet of an owner's faces with the proof and the write of its record (`faces`) and the exact road edge with the closing of\nits necks (`arr`); Appendix A's two entries name them, §7.3 names the second door for new edges, and §1's row of role\nnames the file that writes `invisible`. No other line changed.",
+  "why": "kernel/src/faces/index.ts, kernel/src/arr/index.ts"
+ },
+ {
+  "id": "D-83",
+  "file": "plat/packages/kernel/API.md",
+  "old": "`arr/winding.ts:54` (`invisible`, scratch arenas only)",
+  "new": "`arr/kerb.ts:806` (`invisible`, the dry run's scratch arena only)",
+  "why": "M0-a-08 S7 (C-0660): kernel/src/arr/winding.ts writes no row any more; kernel/src/arr/kerb.ts `DRY_ROLE`"
+ },
+ {
+  "id": "D-62",
+  "file": "plat/packages/kernel/API.md",
+  "old": "**insertChain** — the one door for new edges.",
+  "new": "**insertChain** — the door for any new edge. The one other is `loadSubdivision(tx, record)` (`faces/loadSubdivision.ts`),\nfor a planned sub-division of whole faces: it proves the record, writes it once and leaves what the calls below leave for\nthe same lines. It is no member of the façade.",
+  "why": "C-0557, C-0781: kernel/src/faces/loadSubdivision.ts `loadSubdivision`; kernel/src/facade/types.ts has no such member"
+ },
+ {
+  "id": "D-63",
+  "file": "plat/packages/kernel/API.md",
+  "old": "*SubFaceClaim*, the `op…`\n  constructors.\n- **arr**",
+  "new": "*SubFaceClaim*, the `op…`\n  constructors; the plan of many cuts on a copy of an owner's faces, written once: `readNet`, `cutNet`, `undoCut`, `recordOf`,\n  `ringFrom`, `ringsOfNet`, `insideNetRing`, `pointAt`, `judgeNetCut`, `OFF_RINGS`, `ACROSS_TIP`, `proveSubdivision`,\n  `loadSubdivision`, *FaceNet*, *NetCut*, *NetRow*, *SubdivisionRecord*, *SubdivisionLoaded*.\n- **arr**",
+  "why": "C-0557, C-0558: kernel/src/faces/index.ts (the text is the tree's own API.md)"
+ },
+ {
+  "id": "D-64",
+  "file": "plat/packages/kernel/API.md",
+  "old": "`bandUnion`, `opBandUnion`, `tileRings`, and their types.",
+  "new": "`bandUnion`, `opBandUnion`, `tileRings`, `exactRegionOfRecord`, `closeNecks`,\n  and their types.",
+  "why": "C-0560, C-0561: kernel/src/arr/index.ts"
+ },
+ {
+  "id": "D-65",
+  "file": "plat/packages/kernel/API.md",
+  "old": "the stage image in `tx`, and on 2026-12-25 without the scratch overlay's five in `arr` (668 names: 419 values, which the\ncompiled `dist/index.js` exports exactly, and 249 types).",
+  "new": "the stage image in `tx` and on 2026-12-25 with the plan of many cuts in `faces`, the exact road edge in `arr`\nand without the scratch overlay's five there\n(692 names: 434 values, which the compiled `dist/index.js` exports exactly, and 258 types).",
+  "why": "counted from kernel/src/index.ts: 434 values; the types with the module `types`, which the list gives by name"
+ },
+ {
+  "id": "D-66",
+  "file": "plat/packages/kernel/API.md",
+  "old": "- **faces** (18 values, 3 types): `FACE_KIND_RESIDUE`, `absorbSliver`, `claimSubFace`, `connectHole`, `isPinned`, `mergeFaces`, `opAbsorbSliver`, `opClaimSubFace`, `opConnectHole`, `opMergeFaces`, `opPinVertices`, `opRadialSplit`, `opRingBand`, `opSplitFace`, `pinVertices`, `radialSplit`, `ringBand`, `splitFace`, *CutOpts*, *ScoreRaster*, *SubFaceClaim*.",
+  "new": "- **faces** (31 values, 8 types): `ACROSS_TIP`, `FACE_KIND_RESIDUE`, `OFF_RINGS`, `absorbSliver`, `claimSubFace`, `connectHole`, `cutNet`, `insideNetRing`, `isPinned`, `judgeNetCut`, `loadSubdivision`, `mergeFaces`, `opAbsorbSliver`, `opClaimSubFace`, `opConnectHole`, `opMergeFaces`, `opPinVertices`, `opRadialSplit`, `opRingBand`, `opSplitFace`, `pinVertices`, `pointAt`, `proveSubdivision`, `radialSplit`, `readNet`, `recordOf`, `ringBand`, `ringFrom`, `ringsOfNet`, `splitFace`, `undoCut`, *CutOpts*, *FaceNet*, *NetCut*, *NetRow*, *ScoreRaster*, *SubFaceClaim*, *SubdivisionLoaded*, *SubdivisionRecord*.",
+  "why": "held name by name against kernel/src/index.ts"
+ },
+ {
+  "id": "D-67",
+  "file": "plat/packages/kernel/API.md",
+  "old": "- **arr** (17 values, 14 types): `SAGITTA_CM`, `arcSteps`, `bandUnion`, `booleans`, `buffer`, `bufferParts`, `canonicalFaceRings`, `corridorUnion`, `faceEdges`, `insetRing`, `kerb`, `maxArcStep`, `offsetFace`, `opBandUnion`, `opCorridorUnion`, `ringEdgeParts`, `tileRings`, *BandChain*, *BandResult*, *BooleanOp*, *EmptyResult*, *EndKind*, *FaceEdge*, *FillRule*, *InsetCollapsed*, *JoinKind*, *Ring*, *SpineEnd*, *SpineWidth*, *SpineWidths*, *TileOverlap*.",
+  "new": "- **arr** (19 values, 18 types): `SAGITTA_CM`, `arcSteps`, `bandUnion`, `booleans`, `buffer`, `bufferParts`, `canonicalFaceRings`, `closeNecks`, `corridorUnion`, `exactRegionOfRecord`, `faceEdges`, `insetRing`, `kerb`, `maxArcStep`, `offsetFace`, `opBandUnion`, `opCorridorUnion`, `ringEdgeParts`, `tileRings`, *BandChain*, *BandResult*, *BooleanOp*, *EmptyResult*, *EndKind*, *FaceEdge*, *FillRule*, *InsetCollapsed*, *JoinKind*, *NecksClosed*, *RegionRecord*, *RegionRun*, *RegionSpine*, *Ring*, *SpineEnd*, *SpineWidth*, *SpineWidths*, *TileOverlap*.",
+  "why": "held name by name against kernel/src/index.ts"
+ }
+]

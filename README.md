@@ -7,7 +7,7 @@ scripts that produced them, and the code under `plat/`, being built milestone by
 milestone, is in its hardening phase). The engine was first framed as "the settlement map layer"; the owner's word of
 2026-10-25 (`docs/AMENDMENTS-2026-10-25y.md`, item 983) widens the framing to every level.
 
-**Start here:** `docs/HANDOFF.md` — its first block (RUNNING NOW) says exactly where the program stands and how to continue.
+**Start here:** a session that is to go on with the programme reads `docs/TAKEOVER.md`; the longer record is `docs/HANDOFF.md`.
 
 | what | where |
 |---|---|

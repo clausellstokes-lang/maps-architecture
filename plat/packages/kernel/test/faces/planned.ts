@@ -82,16 +82,20 @@ export function readBefore(p: Plat, level: Level, sources: readonly FaceId[]): B
 export interface Trace {
   readonly splitFrom: ReadonlyMap<number, number>;
   readonly shared: readonly number[];
+  /** The pairs the lines drew, in the order they were drawn; the half a later line split off one stands under it in `splitFrom`. */
+  readonly drawn: readonly number[];
 }
 
 export function traceOf(o: Overlay): Trace {
   const t = openTx(o);
-  return { splitFrom: new Map(t.journal.pairs.map((e, i) => [e, t.journal.split[i] >> 1])), shared: [...chainJournal(t).sharedPairs] };
+  return { splitFrom: new Map(t.journal.pairs.map((e, i) => [e, t.journal.split[i] >> 1])), shared: [...chainJournal(t).sharedPairs], drawn: [...chainJournal(t).newPairs] };
 }
 
 /**
  * What the doors left inside `before.sources` as a record, or null where the batch wrote something no record holds: an edge
- * outside the sources, or a row on an edge that stood (a line that shares one).
+ * outside the sources, a line that shares a stretch of another edge, a line that meets an earlier edge between its ends. The
+ * lines are told by their rows, so no two of a batch may have the same; their sets stand in the order the lines were drawn.
+ * A `shape` row is the insertion's own: the record leaves it out, the comparison does not.
  */
 export function recordOf(p: Plat, before: Before, trace: Trace): SubdivisionRecord | null {
   const n = before.level;
@@ -101,7 +105,7 @@ export function recordOf(p: Plat, before: Before, trace: Trace): SubdivisionReco
     while (!before.pairs.has(x) && trace.splitFrom.has(x)) x = trace.splitFrom.get(x) as number;
     return x;
   };
-  if (trace.shared.some((e) => before.pairs.has(rootOf(e)))) return null;
+  if (trace.shared.length > 0) return null;
   const made = new Map<number, number[]>(); // a pair that stood → the new pairs cut from it
   const added: number[] = [];
   for (let e = 0; e < p.slots.pair.top; e++) {
@@ -162,13 +166,29 @@ export function recordOf(p: Plat, before: Before, trace: Trace): SubdivisionReco
     outline.push({ edge: h, pieces, sides, far: sides[0] >= 0 && sides[1] >= 0 ? -1 : before.left.get(beyond) ?? -1 });
   }
   if (made.size > 0) return null; // an edge off the outline was split
-  const rowSets: RoleRow[][] = [];
-  const setAt = new Map<string, number>();
-  for (const e of added) {
+  // The new edges sorted into lines, which their rows tell apart; a line stands where its earliest pair was drawn.
+  const place = new Map(trace.drawn.map((e, i) => [e, i]));
+  const nth = (e: number): number => {
+    let x: number | undefined = e;
+    while (x !== undefined && !place.has(x)) x = trace.splitFrom.get(x);
+    if (x === undefined) throw new Error(`no line drew the pair ${e}`);
+    return place.get(x) as number;
+  };
+  const lines = new Map<string, { readonly set: RoleRow[]; readonly edges: number[] }>();
+  for (const e of added.slice().sort((x, y) => nth(x) - nth(y) || x - y)) {
     const set = rowsOn(p, 'edge', 2 * e).map((r) => rowKey(p, r));
     const text = set.map(rowText).join(';');
-    if (!setAt.has(text)) setAt.set(text, rowSets.push(set) - 1);
-    if (put(2 * e, setAt.get(text) as number) < 0) return null;
+    if (!lines.has(text)) lines.set(text, { set, edges: [] });
+    lines.get(text)?.edges.push(e);
+  }
+  const met = new Set<VertexId>([...standing, ...arena.map((h) => O[h])]);
+  const rowSets: RoleRow[][] = [];
+  for (const { set, edges } of lines.values()) {
+    const touched = edges.flatMap((e) => [O[2 * e], O[2 * e + 1]]);
+    if (touched.some((v) => met.has(v) && touched.indexOf(v) !== touched.lastIndexOf(v))) return null;
+    for (const v of touched) met.add(v);
+    const k = rowSets.push(set) - 1;
+    for (const e of edges) if (put(2 * e, k) < 0) return null;
   }
   const inside = (h: number): boolean => {
     const q = outline.find((x) => x.pieces.includes(h >> 1));
@@ -210,7 +230,7 @@ export function recordOf(p: Plat, before: Before, trace: Trace): SubdivisionReco
   const vertexRows: { vertex: number; row: RoleRow }[] = [];
   V.forEach((v, i) => {
     const had = i < standing.length ? before.rowsAt.get(v) ?? [] : [];
-    for (const r of rowsOn(p, 'vertex', v)) if (!had.includes(rowText(rowKey(p, r)))) vertexRows.push({ vertex: i, row: rowKey(p, r) });
+    for (const r of rowsOn(p, 'vertex', v)) if (rowKey(p, r).role !== 'shape' && !had.includes(rowText(rowKey(p, r)))) vertexRows.push({ vertex: i, row: rowKey(p, r) });
   });
   return {
     sources: before.sources,
@@ -459,6 +479,13 @@ export function sameAsOracle(p: Plat, level: Level, sources: readonly FaceId[], 
   const packed = LV.flatMap((l) => levelItems(p, l)).filter((x) => homeOf(p, x) !== -1).map((x) => boxText(x.level, x.kind, itemBox(p, x)));
   expect(beyond(beyond(want.index, have.index), packed), `${why}: the grid items of the doors that the load has neither there nor in the static index`).toEqual([]);
   return { record, loaded: l.value.value as SubdivisionLoaded };
+}
+
+/** The insertion's own marks in the arena (§2.2 rule 3's `shape` rows): how many. */
+export function marksIn(p: Plat): number {
+  let n = 0;
+  for (let v = 0; v < p.slots.vertex.top; v++) if (isVertexLive(p, v)) n += rowsOn(p, 'vertex', v).filter((r) => rowKey(p, r).role === 'shape').length;
+  return n;
 }
 
 /** The record of what the doors draw in one batch, the batch rejected (the arena as before); null where they drew nothing a record holds. */

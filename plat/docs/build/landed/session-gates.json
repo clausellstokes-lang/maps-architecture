@@ -5,12 +5,12 @@
   "lanes": ["session/gates-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T09:12:39.954Z",
+  "date": "2026-12-25T19:44:11.876Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/session-gates.md"],
   "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/session-gates.md", "status": "created", "sha256": "e68e2b8ad6a63d9a3ff7683f0bd5570525c22bd7e8812c78e5ac25c0bdb73780", "size": 11127 }
+    { "path": "plat/docs/build/checks/session-gates.md", "status": "created", "sha256": "9f397c81fe05284816324d74d5b439304ecc7a82d93c94be0bd1cba5ecaaa0e1", "size": 12900 }
   ],
   "appends": []
 }

@@ -12,8 +12,8 @@
 //   * file: the file's bytes as stored (an empty file holds nothing to copy and is never a file hit, Q218);
 //   * list (N-35): a line, or a column of a table, holding five or more distinct candidate words of one list's set; a
 //     column whose every word a line hit of the same list at the same line already holds is not reported again (K6-3).
-// A hit is silenced only by a reviewed allow entry (allow.ts). The report names the file and line of each hit and its
-// check, never the matched content.
+// A hit is silenced only by a reviewed allow entry, in the file and for the lists it was read for (allow.ts). The report
+// names the file and line of each hit and its check, never the matched content.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Allow } from './allow.js';
@@ -218,8 +218,8 @@ export function checkTexts(rel: string, t: FileTexts, list: DenyList): Found[] {
 /** Does an allow entry silence this hit? */
 export function allows(a: Allow, f: Found): boolean {
   if (a.check !== f.hit.check) return false;
-  if (a.file !== undefined && a.file !== f.hit.file) return false;
-  if (a.check === 'list') return (f.words ?? []).every((w) => a.words.has(w));
+  if (a.file !== f.hit.file) return false;
+  if (a.check === 'list') return f.hit.list !== undefined && a.lists.has(f.hit.list) && (f.words ?? []).every((w) => a.words.has(w));
   return a.key === f.key;
 }
 

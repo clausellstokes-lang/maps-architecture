@@ -9,7 +9,7 @@
     "check": "trigram",
     "file": "bench/src/fusion/ramp.ts",
     "text": "the face centroid's distance to the plaza",
-    "reason": "The doc comment of the fusion ramp's variable d, the distance from a face's centroid to the plaza that §4.6's ramp grows with."
+    "reason": "The doc comment of the fusion ramp's variable d, the distance from a face's centroid to the plaza, by which C-0034's synthetic prosperity ramp falls."
   },
   {
     "check": "trigram",
@@ -111,7 +111,7 @@
     "check": "token",
     "file": "packages/kernel/test/arena/frozen.test.ts",
     "text": "postMessage",
-    "reason": "The web and Node API `Worker.postMessage`, named in the header to say that the frozen arena is copied by the same structured serialisation (§3.9, §6.5)."
+    "reason": "The web and Node API `Worker.postMessage`, named in the header to say that the frozen arena is copied by the same structured serialisation (§3.3 pool step 1, §6.5)."
   },
   {
     "check": "trigram",
@@ -273,7 +273,7 @@
     "check": "trigram",
     "file": "packages/testkit/src/fuzz/field.ts",
     "text": "field is a pure function of the point",
-    "reason": "States the contract of the warp fields the fuzzer draws: their value depends on the point alone (§7.1's pointwise kernels)."
+    "reason": "States the contract of the warp fields the fuzzer draws: their value depends on the point alone, as the kernels of §7.1's brush table that read no ring of cells do; the short name for them is our source's own."
   },
   {
     "check": "trigram",
@@ -320,144 +320,168 @@
   {
     "check": "list",
     "file": "packages/kernel/src/arena/roles.json",
+    "lists": [66],
     "text": "edge kerb corridor split band wall gate shore bank border margin field bound district plot line party frontage access yard part claim reserved setback deck green treatment opening tunnel gallery chamber invisible junction vertex tower entrance portal attach anchor weld composition point link raised foot width knot base invert class retaining state material epoch order",
     "reason": "List 66: the column holds the names of the kernel's role registry in the order of §2.2 rule 7's table, the edge roles and then the vertex roles."
   },
   {
     "check": "list",
     "file": "packages/kernel/src/invariants/rows.ts",
+    "lists": [8],
     "text": "lattice range batch hard snap construction read vertices every coordinate point inside invariant edge local shorter than minedge whichever writer made moved clearance vertex least from outside ring share simple faces except declared antennae edges cross nesting face level exactly parent boundary placement bound places seats slides onto coarser lies within that route consistency birth lowest among rows everything finer between with identical each theirs held warp smoothing step prepared contacts clear region geometry only promoted those stripped their anchor names kept content stage before rederivesfrom cleared crossed split owned role linear forms chains rings structural lost absorption merge references resolve save stored reference resolves indexed finds ordinal profiles knots order carries dead entity frozen base freeze pool size dynamic grid partition tombstone empty after rebuild index freshness written promotions demotions changed static item tombstoned successor scope overlay wrote overlays concurrent eager write touched record arena isolation debug build assertion slot another case across parts seed tiling open readback plan carry transient tile fixed survives corners soft minfaceangle mandatory acute corner optional euler fuzz edit components",
     "reason": "List 8: the column holds the names, scopes, moments and statements of §3.10's invariant table, row by row."
   },
   {
     "check": "list",
     "file": "packages/kernel/src/registry/concerns.json",
+    "lists": [8, 10, 32, 43, 66, 102, 108, 154],
     "text": "terrain noise default town root controls water coast river islands delta site centre siting blueprint features rung feature draws then appended after them this order geology flag uniform item relief toggle auto pick reads class each drawn whether ignores draw setting either moves other sewer layer existence intent surprise fresh seed gate picks trade partner bearing where gives none host input binding hashed derivation unit never when unrelated facts change reserve plaza reservations castle precinct roster with ordinal keyed route router growth heading branch mainroad curvature district seeds grower turn skips absorbed neighbour lineage remainder first face number creation index operator grows scoped regroup exactly type typing alloc allocation including edge green orchard choice dispersal controlled random share block relaxation pass field chance prosperity bent items twice attempt step position bell corner three uniforms turned frames component side retired start deterministic rule reserved reader reused keeps lane street fillet predictor test stage ring courses shared phase vertex jitter spacing factor width exponent through dmath farsidealt plot plots fusion splitting from members buildings keeping their streams because continues vacancy bounds join joins cluster wholeblock fractional bonus concealed institution mode cover residential building request post build placement assign dossier event positive relocation causing collective record status reaches assignment siteplan front recession packing template heights material greenery fields crop forest hinterland outside listed deposit which staged decor decoration centrepiece pins stall neighbourhood tier weight decay people deriveperson content relations naming rerollable epoch rename case renaming quarter names emblem generator warp kernel transform strike pool entity dwell spans conversions reclamation silting course shift body land churn extra more carried scaled years kind island place count slot reason outline underside access kinds indices network routing connection basement lottery every systems system part arena element source undercity size settlement links underground closure generators edited lifeline target concerns they call same fixed above neighbourhoods ordinary pseudo style paint programs compass furniture crowns render instances instance function setstyle stamptiles stamp tile library constant four finalisers over words domain reference tiles border band view reroll salt read plat poisson builder tools builds shipped asset worker only fallback rebuild whose hash differs mutate geometry designation mutator added main relocate stream entrance rear yard door decision deriving entrances mutation disturbs plan program buildinggenerator counters roles derives what hangs window demand furnish layout wings stair core market convergence term interior deep treatment reach pair stop threshold retried frame plans steps works starts week offset within span duration inside workstable range second dated scheduled edit given alone light sources flicker pure time raised raisedreasonkey aqueduct viaduct elevated generation pier pitch spanspacingcm support open vault stations gates here fabric select drawing nothing before hood dispatch primitives redraw massing that compose dormers porch rooms village product stages track density palisade walls condition enceinte stretch along trace dismantlestretchm choosing shares patched among patchmaterials rows admitted culture while atgeneration false under history replay damage free thresholds carry counter entering life state exports panel lines exterior cellars crypts weather timeline below session spell marks effects positions lengths sways further keys concern folded mixer world aligned cell structured components mark stays lasts effect places digest export lattice and costs the grain quality ground cost multiplied key once one set both strengths ways json graph row are city two always says wall stagerows onewallshare how much walled grew between wallgrowth neither fixture last enclosure boundary strongly leaves reading cross rest",
     "reason": "Lists 8, 10, 32, 43, 66, 102, 108 and 154: the column holds the string values of our concern registry, whose 96 names stand in the order of §6.1's table with that table's key texts."
   },
   {
     "check": "list",
     "file": "packages/kernel/src/registry/ids.ts",
+    "lists": [154],
     "text": "terrain noise controls water coast river islands delta site centre blueprint features intent surprise gate pick reserve plaza castle precinct roster route growth heading branch mainroad curvature district seed type alloc block field chance side width farsidealt plot vacancy bounds join siting siteplan template heights material greenery fields crop forest hinterland outside decor centrepiece stall people content relations naming quarter emblem warp jitter epoch transform island place sewer style crowns compass render instances random stamptiles mutate relocate entrance plan program roles furnish layout market interior stop works light raised reason fabric select hood dispatch massing compose dormers porch rooms village density palisade track open slot walls condition damage view weather",
     "reason": "List 154: the column holds the concern names of §6.1's table in registry order, the source of the `ConcernName` type."
   },
   {
     "check": "list",
     "file": "packages/kernel/test/facade/stubs.test.ts",
+    "lists": [102, 154],
     "text": "wall strips band towers gatehouses gate plazas roster need propagation market score typed destinations beyond plaza gates polycentric forms site nuclei rungs coast islands harbour bank classes oasis geology flag terrain mining deck strip geometry span extra bridge rung rest route plat calibrate register check over calibratable cells preamble chrome measure model budgets town city mfcg street signature rows that lots alignment block tradeflow presets ringed american suburb regime neighbour steps seamcontract waterfront policy quay access water open chains anchored barrier outer moats fixed place later river centre crossing arterial diversion posterns setback raised every ladder stage does build rule sign indefinite metrics metric floors checks full crossingrecord nightly timing phase contents cost sweeps with work flatness first runs flagged rendering labels exports edits milestonerecord tooling shift cascade records goldens hosted configuration product repository host webassembly accelerator clipper wasm engine fuzz whose mechanisms land content scanner deny list tier scan parity report record entry edge ring spacing part combination cell outside frame column island fjord narrow valley fixtures sweep metropolis preset each layer runner long batch units partitioned finer core tiers gating verdicts frontage intersection lite baselines headless cliff drawn clause nothing known defects json descriptive budget inside when still pending opens crossed reviewed timed",
     "reason": "Lists 102 and 154: the column holds the deferral rows of our own build spec, M0.md §4b, which the test holds against the stub table."
   },
   {
     "check": "list",
     "file": "packages/kernel/test/rng/registry.snapshot.json",
+    "lists": [154],
     "text": "terrain noise controls water coast river islands delta site centre blueprint features intent surprise gate pick reserve plaza castle precinct roster route growth heading branch mainroad curvature district seed type alloc block field chance side width farsidealt plot vacancy bounds join siting siteplan template heights material greenery fields crop forest hinterland outside decor centrepiece stall people content relations naming quarter emblem warp jitter epoch transform island place sewer style crowns compass render instances random stamptiles mutate relocate entrance plan program roles furnish layout market interior stop works light raised reason fabric select hood dispatch massing compose dormers porch rooms village density palisade track open slot walls condition damage view weather",
     "reason": "List 154: the column holds the snapshot of our own registries: §6.1's concern names and then the pipeline's stage ids of §4.1."
   },
   {
     "check": "list",
     "file": "packages/kernel/test/rng/registry.test.ts",
+    "lists": [154],
     "text": "terrain noise controls water coast river islands delta site centre blueprint features intent surprise gate pick reserve plaza castle precinct roster route growth heading branch mainroad curvature district seed type alloc block field chance side width farsidealt plot vacancy bounds join siting siteplan template heights material greenery fields crop forest hinterland outside decor centrepiece stall people content relations naming quarter emblem warp jitter epoch transform island place sewer style crowns compass render instances random stamptiles mutate relocate entrance plan program roles furnish layout market interior stop works light raised reason fabric select hood dispatch massing compose dormers porch rooms village density palisade track open slot walls condition damage view weather",
     "reason": "List 154: the column holds the test's own list of §6.1's concern names in the table's order, held against the registry."
   },
   {
     "check": "list",
     "file": "packages/layout/src/districts/s6.json",
+    "lists": [154],
     "text": "primary none architecture edge test arterial class remainder leftover district below band floor with area perimeter under this scrap long ribbon measure width square half side city towns scraps next compartment refines seat gate bridgehead ward lies within vertex deck synthetic kinds feature named roster replace them share mixed outside kind weight core water craft sprawl count mfcg counts size building sweep anchor rung",
     "reason": "List 154: the column holds the values, units and notes of S6's own table, row by row: §4.5's edge test, the scrap and the ward of Q217, the synthetic kinds and their shares."
   },
   {
     "check": "list",
     "file": "packages/layout/test/enceinte/ways.test.ts",
+    "lists": [10],
     "text": "A way 9 m outside the west side, 300 m long, its south half a lane 6 m wide and its north half a street 14 m wide: two",
     "reason": "List 10: this line holds one comment sentence that places the case's way beside the wall, with ordinary compass and size words and §2.5's way classes `lane` and `street`."
   },
   {
     "check": "list",
     "file": "packages/model/src/types/vocabulary.ts",
+    "lists": [42],
     "text": "TOWN CITY METROPOLIS THORP HAMLET VILLAGE",
     "reason": "List 42: this line holds the six rungs of our own size ladder, in the order in which §1.1 writes the type `Rung`."
   },
   {
     "check": "list",
     "file": "packages/model/test/stage/stage.test.ts",
+    "lists": [42],
     "text": "TOWN CITY METROPOLIS THORP HAMLET VILLAGE",
     "reason": "List 42: this line holds the six rungs of §1.1's type `Rung` in its order, which the type test states again."
   },
   {
     "check": "list",
     "file": "packages/tables/src/workLimits/report.ts",
+    "lists": [42],
     "text": "THORP HAMLET VILLAGE TOWN CITY METROPOLIS",
     "reason": "List 42: this line holds the six rungs of §1.1 from the smallest settlement to the largest, the row order of our work-limit report."
   },
   {
     "check": "list",
     "file": "packages/tables/test/data/string-values.json",
+    "lists": [25],
     "text": "city town metropolis always base budgets comfortable dense core district countlaw flatten modest never none offshoots poor possible prosperous ribbon rich squalid straightfirst walled rings walls gatelaw",
     "reason": "List 25: the column holds every string value our version-1 tables may hold, sorted by code unit: §1.1's sizes and law keys, and the lifestyle bands and regimes of §4.4 and §4.5."
   },
   {
     "check": "list",
     "file": "packages/testkit/baselines/baselines.json",
+    "lists": [2, 10, 66, 73, 102, 108, 147, 154],
     "text": "mfcg itch town street turn research captures baselines measure slots target type metric organic presets only declared exception stands band printed beside stephist weakness cliff clause reads bins above over plus overflow entropy bits junction angles median free ringed american section share among nodes after merge runs arterial medians class extramural ribbon suburb regimes draws alley edge noise lane track bldg area every footprint ordinary house quadside worstcorner partyshare descriptive perimeter within another seed attached wall towerspacing minmax walled payloads ungated count ways crossing curtain gate payload carries object water step outline vertex spacing drop coasts come steps fixed bound tree nnmedian ratio pair correlation function stoyan estimator perbuilding nominal population buildings holds resident time model server sent layout host applies client side contended roadratio wealth tier ringblock faces planarized arrangement inside each ring crossings without node made least half left histogram underflow city metropolis plain exports sweep longest axis sampled centroids wallalign bands from tshare derived graph raster twin metre with spurs deadends perkm blockc perha cluster blocks close lotsper footprints block courtshare deep holding unbuilt interior part inner plot removal recoverability render default view labels metres pixel sizes streetwall intramural frontage about under quarter coverwalled single seeds near size district plaza castle compact nodespacing land gates outermost sets main exactly market secondary reference value square export adjacent building prisms lots drawn never anchor coded exported dropped sided river coast stress family polygon vertices turning centreline proper barriershare shore closure length enclosure waterfront setting medium pairing neighbourhood programme reading neighbour sharing mutual template detour unit merged degree cyclesperkm independent cycles convex hull roads streetwallgap rays short gaps bounded counttemplate built hood face party moran shared adjacency cvdistrict spreadks pairs cannot fail thin arearel areas companion minwidth minimum width rectangle sigma pooled simple parent cuts recorded frame quotes rebuilt parents cornermid bend arrival ends fillet course holed bent needs known defects entry estimate cshaped contamination triangular curved roundjoined plan draw hatchperwing census gable wing ridge tapers included means shadowquadsperwing prism shadow values capsquare capped strokes open filled adds three round rooflumaratio shaded roof luma tone machine build seats idle window timing approved firstmap first worst generation attempts retries recordings configuration scene capture profile exists variety dispersion mean pairwise distance components vectors rung densities lanes none channelwidth rule casinglaw twelve style invariant cased ribbons casing core hairlines failed uncased roundjoins joins roundcaps caps wallsafterbuildings stroke last fill truncated widthpx outer scale tower roadcore pier plank place check dceec",
     "reason": "Lists 2, 10, 66, 73, 102, 108, 147 and 154: the column holds the strings of the `Baseline` rows of §13.5: the metric ids of our own registry (attachment A of M0-handoff-M1.md), grouped by reference and size, with units, estimators and notes on the measures of §13.5's table; the entry covers the id list from line 24058 (list 102) as well."
   },
   {
     "check": "list",
     "file": "packages/testkit/src/constructive/cases/deferred.ts",
+    "lists": [66],
     "text": "kept lane into content face holding earlier stage canal across district city that cuts whose remainder pruned routes primary every outside footprint byte identical except seam exception channel attracting onto exactly prepared vertices each deck carrying beside course knot river move street grid with same contact assertions wall crossing walled between towers level less water gate banks outer moat carved attraction indexed role unique ordinal carve touches finer edge chain away from inside clear region glacis town open enceinte line moved through resolving anchor name left quay lined bank edges back view land only over after rederive width vertex also carries removed ends unpinned frame corner border stretch points included unchanged closed preparation permuted declared batch placing names entity ordinals allocation rule retaining writes random chains already carry profile stretchref existing more knots ending whole retainingwall state undo restores three profiles parallel condition conditionmaterial conditionepoch written rows order held twice dissolving negative control dropped stripped last fails",
     "reason": "List 66: the column holds the names and texts of §13.1's constructive cases that later work of ours still has to build, in that section's order."
   },
   {
     "check": "list",
     "file": "packages/testkit/src/constructive/cases/limits.ts",
+    "lists": [8, 66],
     "text": "query whose meets nothing returns empty value hexlattice region tilerings rings delaunay fewer than three distinct collinear sites triangle transaction with commits keeps arena version sampleprofile chain that resolves edge list zero length ring profile knot everywhere rule face bounding spine kerb built block skeleton event limit work events then reader downgrade snap rounding passes unconverged result committing planar halvings move step reported held closure within four rounds placement search attractcm rebuild threshold partition rebuilt when grid overflow exceeds static size largest metropolis coincident points vertex attraction self touching crossing split into simple runs typed optional folding back along itself refused code never throw kernel side point minedge predecessor decimated area pinched batch would break invariant crossings ends land boundary leave there contact input hole outer another takes corner sharper bound roof regions item assertion spacing below jitter above half reads dossier field finds geometry stored fails references rederive after edit stale foreign slot debug build silent read snapshot chunk decode lattice reference corrupt cache loaded replay failure rung specific number constants fixed range frame bands booleans same every toggle preset style each host only arenas persist save load byte identical regeneration from inputs yields canonical order",
     "reason": "Lists 8 and 66: the column holds the edge-case statements of §3.11 and the F-NUM classes with the outcome our kernel owes for each."
   },
   {
     "check": "list",
     "file": "packages/testkit/src/constructive/coverage.ts",
+    "lists": [8, 10, 38, 66, 102, 108, 147, 148, 154],
     "text": "lattice points exactly segment placed stepping geom split collinear triples triple overlapping edges shared runs from whole edge same direction overlap opposite cuts through vertex ends grazing reflex offset graze unit plus minus antennae chains dangling into face antenna touching boundary point touch coincident typed wall bank quay shore street district track field rectangles rotated random angles snapped rectangle squares square regular gons ngon holes outer ring hole along each other simultaneous skeleton events polygons equal sided symmetric notches star rings radius area exact half centimetre ties before snapping quant range values snap must refuse finite against moves onto leaving minedge move near endpoint chain crossing next standing stretch whose join lies within attractcm pinch that would shorten below halves step vertices coincide warp with fromlevel over ending junction slides commits moving kerb beside past placement rule seating steiner gives identical output after slot renumbering pair locked plot pinned building holds every corner neighbour footprint line held corners finished fabric kept generated edited water gate neither gates spine carrying level around unmoved then lane removed tjunction seats clearfiner dissolves coarser restored reseat holding content earlier stage canal across city prunes remainder routes primary course knot river grid walled between towers moat carved carve touches finer away prepared inside outside open enceinte glacis moved town lined deck also carries width rederive frame declared preparation batch placing contact names entity permuted ordinals ended shape untouched remove profile sampled unchanged profiled knots joined rejoin junctions anchors removal leaves parts without rekey refused role consistency part plots foot promoted farther again undo reroll steps first promotion another route index query meeting returns writes closed already carry retainingwall state retaining three parallel profiles written negative control dropped stripped last fails pool overlay writing scope logged movevertex replayed upgrade puts unrelated position replay freed reused item reuse second partition rebuilt districts rebuild queries those drawboundary block partitions regroup derives there results order pooled settlement perimeter sizes freeze finds tombstone empty backland frozen copy sent worker arrays only centidegree skel cdeg strips strip shapes notch long side roof notched holed lite irregular footprints faces bcity input meets nothing value limit hexlattice region tilerings poisson sampler domain delaunay fewer than distinct sites triangle booleans result return degenerate buffer offsetface insetring transientarena seed transient arena transaction keeps version sampleprofile resolves list optional mandatory hull regularfit crossings everywhere bounding built caps invariant worklimit work event rounding passes unconverged committing planar halvings reported closure four rounds search flush threshold largest metropolis grows further growth geometry degen merged roles self simple predecessor decimated decimate zero never pinched land takes reader downgrade sharper bound regions sharp spacing jitter above assertion assert missing data kernel reads dossier stored references stretchref stale foreign debug build clear contacts snapshot chunk decode reference corrupt cache rung thorp specific number toggle preset style save load arenas persist round trip redo transactions regenerate regeneration inputs yields code change shift migrate document opens states reject angle returned expect repair sliver floor absorbed absorbsliver checked committed still rejected ladder simpler failed entry class miter joins flat inset outward collapsing convex saved loaded larger none most decline village fold reverse handed down product under raised feet ways sharing topology underground corridorunion fixture tunnel corridor tiling identity rect curved quad seeds accepted wings stem twice clipped tile clip cover piece covered they pieces wholly later share becoming pixel fixed slit mergefaces structural merge readback recut cross implementation test rotation reversal targets thin thinner falls compactness many short centre vanishing component annulus systems plan commit link record asserts gallery widthcm wallcm chamber outline separates rock length",
     "reason": "Lists 8, 10, 38, 66, 102, 108, 147, 148 and 154: the column holds the clauses of §13.1's constructive families in that section's order, each beside the id we gave its case."
   },
   {
     "check": "list",
     "file": "packages/testkit/src/constructive/properties.ts",
+    "lists": [8, 38, 66, 147],
     "text": "snap rounds each coordinate nearest centimetre half away from zero never result points expected returns integer range unchanged refuses with detail refused first orient every collinear triple draw exactly argument order sign equals bigint reference adversarial triples area shoelace double exact where hard holds euler characteristic after insertion edge shorter than minedge writer clearance batch leaves arena version nothing committed rule planar step coincident vertex degenerate geometry overlap shared stretch whose edges carry both chains roles input chain survive keep self touching crossing simple runs point within predecessor decimated incoming lands lattice target adds face antenna dangles splitface children tile parent child level equality call empty value list triangle piece operation charged work stays limit typed reader downgrade that cause hang caps move halved most times then commits reported held unmoved named slides along route seated placed placement renumbering slots gives identical output kept content junction shape warped spine lane removed clearfiner refinement restores coarser restored vertices untouched split flag sampled width remaining profile sample before joined original other role knot reads index query meets slot item removal frees takes them again pair tops equal those free lists answer rebuild partitions over block once results same canonical keys partition rebuilt when grid overflow exceeds static size moment skeleton path passes validator roof line lies outside footprint save load byte loaded invariant inputs twice give corrupt cache failure replay resolves stored fails references agrees oracles attraction insetring ring insets below grows outward collapses kerb built tilerings pieces counter clockwise their less earlier rings joint params names refusal hole corridor external wall yields wedges like street ending compactness rotation reversal return targets falls square splitting side into many short centre service doubles under cross implementation test inside code latticespec extent thorp metropolis reading constants rung true construction fail rungs paths judged case plat kernel imports dossier table toggle preset style module depends workspace package sliver floor absorbed absorbsliver checked repair",
     "reason": "Lists 8, 38, 66 and 147: the column holds the statements of our constructive properties, each citing the clause of §3 or §13.1 it checks, in the order of our own property list."
   },
   {
     "check": "list",
     "file": "packages/testkit/src/edge/coverage.ts",
+    "lists": [154],
     "text": "every stage zero length area self touching collinear coincident geometry band floor single building thorp metropolis sewer feature town below city missing primary owed seed inside boundary face whose reserves cover coarse degenerate district capacity claim holds empty allocation block rung with class request item village rungs furniture hinterland land refused layout green save undo regenerate nameable kind epoch target equal population residual spring flow history first generation peak founding after present replay years back stop test ring spacing folded bell template pseudo districts undercity underground neighbourhoods unit runs contradictory table pack names migrate each edge sections state less reachable than asks island fjord site narrow valley fixtures coast islands leave report requestedvsbuilt list under budget writer derivation fixture reads shortfall from record barrier closing arcs gate falls outer moats moat water within reach sloping ground steepest part relief grade limit ways crossing rampmaxgrade cliff levelling harbour river dossier seat current element crisis looks look only",
     "reason": "List 154: the column holds the rows EP-01 to EP-27 of §4.13's edge table in their order, with the milestones that build them."
   },
   {
     "check": "list",
     "file": "packages/testkit/src/ladders/fixtures.ts",
+    "lists": [10, 66, 108, 147, 154],
     "text": "reflex shaped face district arms wide vertex deep antenna small flat town seed through whose ring carries dead turned frame curved attempt plan refused cuts mean normal round joined three frames rung court within area bound slide foot slides steps work districts under test side recursiondepth floor route another site river from west gate nearest crossing cannot meet class radius slope same with grade limit solve after given relaxes unserved every reaches destination nodes walled slice wall redraw picks node later ranking candidate next drop only that reoffset square notch walls ridge pulls together trace self touches union simplify notched second offset would close over growth propose insertion proposal below edge planted reject intersect proposals budget demand unwalled stage raised built land band accept then shortfall left accepted grower turns fields pass field cells sink north down valley axis crossed carve fails past knot eastward ground falling east course leaves before core hydro kernel closed inserted batch slot foot smoothing carries wall corner other",
     "reason": "Lists 10, 66, 108, 147 and 154: the column holds the ids and descriptions of our own ladder fixtures, one for each rung of §5.2 that M0 reaches."
   },
   {
     "check": "list",
     "file": "packages/testkit/src/ladders/table.ts",
+    "lists": [8, 10, 66, 108, 147, 148, 154],
     "text": "reflex face with vertex deeper than band plot depth split there first antenna root plan turned working frames stream attempt component frame straight mean normal perpendicular through longest midpoint foot sliding until contact rule passes slid slide substitution within step area bound becomes court block green landmark joined substitutions allocation largest unplaced class only cuts bent ladder route another crossing site reach search bridge extra cost deck rung listed held false notbuilt relax slope limit nearest reachable junction destination unserved propose from next growth reject chain report line river carve sink carvemaxcm trace last good knot retrace ridge move inlet along edge eastward centre bank siting core arterials routed road requested island whose branch separation fails built islands wall gates gate routes cross stage boundary point draw later pick redraw drop offset larger radius reoffset topology preserving union simplify anchor open ends barrier enceinte stretch adding water where waterfront policy requires chains divert excess lanes arterial roster posterns when cannot postern gatehouses reaching setback prune outer stub strips raised meeting pulled once then left unwalled ways laws budget bounded before accept shortfall exact check after feeds work hydro cells hydrology coarsens flood runs coarser grid fields field nodes router they share proposals candidates proposal queue closes what accepted grower turns leftover assigns every still unowned recursiondepth kernelcalls recursion stops stands kernel counter insert faceswalked reached typed caller applies declared rungs stages does build each milestone corridor absorbsliver downgrade lane alley width retype invisible residue corridorunion timed outline clamp displacement repair zero type loop islet pond absorbed coasts lakes contour clip land faces clipped coast contours threshold centroid nuclei reported castle thinness bloat equalise keep without bailey frontage regions merge passage reconcile soft rows reduce manifest siteplan stepped wings lower coverage arrangement vacant yard massing compose under underground minimum network outfalls local gutters void systems smaller extent omitted undercity label counted view zoom light fallback pass item time plat worker host postpone resume lazy tier over edit edits outcome table rederive operators demolish rules fate terrain template seeds dispatch unit fill place access clear clearance crypt shade landfall fallisland handover",
     "reason": "Lists 8, 10, 66, 108, 147, 148 and 154: the column holds the failure classes of §5.2's table with each ladder's stage, rungs, outcome and milestone: the classes M0 builds first, then the deferred ones in that table's order."
   },
   {
     "check": "list",
     "file": "packages/testkit/src/parity/baselines.ts",
+    "lists": [42],
     "text": "TOWN CITY METROPOLIS THORP HAMLET VILLAGE",
     "reason": "List 42: this line holds the six rungs of §1.1's type `Rung` in its order, the values a baseline row's rung may take."
   },
   {
     "check": "list",
     "file": "packages/testkit/src/parity/ours.ts",
+    "lists": [42],
     "text": "TOWN CITY METROPOLIS THORP HAMLET VILLAGE",
     "reason": "List 42: this line holds the six rungs of §1.1's type `Rung` in its order, the values a row of our own side may take."
   },
   {
     "check": "list",
     "file": "tools/lint/kernel-boundary.allow.json",
+    "lists": [154],
     "text": "arena roles json data band debt rule role registry kernel wall gate plot line district bound with only geometric kerb corridor split anchor claim knots plus append extension table registered plat model start field bandunion ident geometry name writers ringband corridorunion edge buffer union operations arrangement defined geometrically block bandresult blocks return built faces left between bands residue cleaner would cores string index tile tilerings seed clip rings tiling plane verb kerbexact exact region pure function beside construction amendment item reuses kerbparts import call buffers subtracts byte same rows added session seam round choices carries boundary clause module specifier readface reaches ownrings unspiked coveredby rather than restating them digest leveldigest lane homonym hash lanes lanewriter lanekey town facade partition overlay parameter named rebuildatstageend overlayscope rename scope behaviour free notbuilt stub human readable deferral prose names pipeline steps waits like comment water types common samewaynear direction manner street cutrows defaults require caller default geom lattice numeric tolerance interval murmur murmurhash spatial insert snapround splitthrough enceinte firstanchorordinal special cases address kind open trace ends anchorbase declares entity column never reads stretch invariants whole bytes chunk format fields serialisation vocabulary decode noise displacementfield scalar vector mathematical sense concerns places concern stage registries inside their streams stages keeps mechanism concernid stageid brands streamfromkey moves package passed building market quarter river settlement terrain road mixer text linear parts hard codes chamber consistency supplied read code kinds writer list batchscope generic partitions warp held holds deck raised foot vertices bridge takes heldroles from flag smooth",
     "reason": "List 154: the column holds our own lint's list of town words the kernel may use, with the kernel files that hold them and the reason written for each."
   }

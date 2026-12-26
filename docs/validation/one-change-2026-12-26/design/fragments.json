@@ -1,0 +1,1192 @@
+[
+ {
+  "id": "C-01",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "`cut.flattenM` 0.7 m (an inference Fable released);",
+  "new": "`cut.flattenM` 1.6 m (calibrated on NG's recorded faces);",
+  "why": "C-0780 (7); packages/tables/data/cut.json settings.flattenM"
+ },
+ {
+  "id": "A-01",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "3 stages; 0.55 / 0.33 walled, ribbon 0.12",
+  "new": "2 or 3 stages, drawn a town: one wall or two, 0.25 to 0.45 of the land in a ribbon outside the last (§4.2 S2)",
+  "why": "J881, J897: ladder.json CITY stageRows.oneWallShare, wallGrowth, outsideShare; packages/layout/src/fixtures/flat.ts drawRings, ringStages"
+ },
+ {
+  "id": "D-01",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "4. **Edges enter only through `insertChain`** — one door for generated chains, user strokes, boolean and buffer\n   outputs, offsets and smoothing results (§3.4; its snapping, attraction, shared stretches, placement, crossings and\n   local re-walk are §3.6's). Faces are never re-walked globally;",
+  "new": "4. **Edges enter only through the kernel's two doors** — `insertChain` for generated chains, user strokes, boolean and\n   buffer outputs, offsets and smoothing results, and `loadSubdivision` for a planned sub-division of whole faces, proved\n   before it is written (§3.4; the insertion's snapping, attraction, shared stretches, placement, crossings and local\n   re-walk are §3.6's). Faces are never re-walked globally;",
+  "why": "C-0557: kernel/src/faces/loadSubdivision.ts `loadSubdivision` (module comment: the second door for new edges)"
+ },
+ {
+  "id": "C-02",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "source: 'roster-shares'|'table'|'edit'; epoch: number }   // computed once per town at S6",
+  "new": "source: 'roster-shares'|'table'|'edit'; epoch: number;\n  order?: { district: Id; mean: number; land: number }[] /* on the prosperity record alone: the town's districts in lineage order as the cuts were taken, the land in field cells; a district's place is read from it (§4.5) */ }   // computed once per town at S6",
+  "why": "C-0781 (7); packages/model/src/records/districts.ts FieldBands.order"
+ },
+ {
+  "id": "C-03",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "count = the slide's steps (J-Fredteam-1). Every code is\ncounted",
+  "new": "count = the slide's steps (J-Fredteam-1). S8 adds three\nof its own, `W_BLOCK_SEED_LOST`, `W_BLOCK_EDGE_UNREAD` (§4.6 step 11) and `W_DEEP_SPINE_REFUSED` (§4.6). Every code is\ncounted",
+  "why": "packages/layout/src/infill/bentCutFabric.ts (the stage's own warning codes); C-0781 (6)"
+ },
+ {
+  "id": "D-02",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "B-FUZZ (§3.7) splits its cases by `W_ATTRACTED`, `W_STRETCH_SHARED`,\n`W_WEDGE_ROUTED` and `W_PLACED`.",
+  "new": "§3.7's comparison of `corridorUnion` splits its cases by `W_ATTRACTED`,\n`W_STRETCH_SHARED`, `W_WEDGE_ROUTED` and `W_PLACED`; a region operation (§3.7) attracts nothing and carries no warning.",
+  "why": "M0-a-08 S7 (C-0660): kernel/src/arr/onePass.ts `cutRegion`; testkit/src/invariants/regionJudge.ts `judgeRegion` reads no warning, testkit/src/oracles/compare.ts `compareSplit` still does for the bands"
+ },
+ {
+  "id": "D-03",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "**One minimum-edge rule for every writer (GEO-35):** `insertChain`, booleans, buffers,\n   offsets, smoothing and `warp` create or move edges only through §3.6's insertion semantics or move validation, and\n   §3.10 checks the same `minEdge` on new *and moved* edges. ",
+  "new": "**One minimum-edge rule for every writer (GEO-35):** `insertChain`, `loadSubdivision`,\n   smoothing and `warp` create or move edges only through §3.6's insertion semantics, the proof of a planned sub-division\n   (§3.4) or move validation, and §3.10 checks the same `minEdge` on new *and moved* edges. The ring a boolean, a buffer,\n   an offset or an inset returns is a value, not a writer's edge: it may be shorter until a door lays it (§3.7).\n   ",
+  "why": "M0-a-08 S7 (C-0660): kernel/src/arr/onePass.ts (module comment: an edge under `minEdge` is lawful in a region), booleans.ts, buffer.ts, offsetFace.ts, insetRing.ts write no arena; C-0557 for `loadSubdivision`"
+ },
+ {
+  "id": "D-04",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "only a boolean operand before its overlay can be one ",
+  "new": "only an operand of a region operation before its cut can be one\n   ",
+  "why": "M0-a-08 S7 (C-0660): kernel/src/arr/onePass.ts `cutRegion` takes the rings as they come; there is no overlay"
+ },
+ {
+  "id": "C-04",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "S8's\n    bent-cut recursion (each cut planned on the kerbs of the faces the previous cut made) and S10's",
+  "new": "S8's\n    groups (each planned on copies of the state the group before it left, then loaded; §4.6 step 8) and S10's",
+  "why": "C-0639, C-0781 (1); packages/layout/src/infill/plan/groups.ts, plan/write.ts"
+ },
+ {
+  "id": "D-05",
+  "file": "docs/ARCHITECTURE.md",
+  "old": ", opts?: { by?: 'overlay'|'repair'|'exact' /* the engine, §3.7; absent = 'repair' */ }",
+  "new": "",
+  "why": "M0-a-08 S7 (C-0660 (1)): kernel/src/arr/booleans.ts `booleans(op, a, b, fill)`"
+ },
+ {
+  "id": "D-06",
+  "file": "docs/ARCHITECTURE.md",
+  "old": ", opts?: { by?: 'overlay'|'repair'|'exact' })",
+  "new": ")",
+  "why": "M0-a-08 S7 (C-0660 (1)): kernel/src/arr/buffer.ts `buffer(chains, halfWidthCm, joins, ends)`"
+ },
+ {
+  "id": "D-07",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "**The doors.** `insertChain` is the only door for new edges in a plat (a transient arena's opening builds its input rings\nas exact topology, below); `removeEdges` and `clearFiner` the only doors for removing them; `insertChain`'s vertex rows\n(`opts.knots`) and `splitThrough`'s `row` the only doors for adding a vertex role row — a knot ",
+  "new": "**The doors.** New edges enter a plat by two doors: `insertChain`, for any line, and `loadSubdivision`, for a planned\nsub-division of whole faces (a transient arena's opening builds its input rings as exact topology; both below);\n`removeEdges` and `clearFiner` are the only doors for removing them; `insertChain`'s vertex rows (`opts.knots`),\n`splitThrough`'s `row` and a planned sub-division's vertex rows the only doors for adding a vertex role row — a knot\n",
+  "why": "C-0557: kernel/src/faces/loadSubdivision.ts `loadSubdivision`, `SubdivisionRecord.vertexRows`"
+ },
+ {
+  "id": "D-08",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "has no caller's door — `insertChain` writes it at a chain's commit,\nand it is stripped ",
+  "new": "has no caller's door — `insertChain` writes it at a chain's commit\nand `loadSubdivision` with the lines it loads, and it is stripped\n",
+  "why": "C-0557: kernel/src/faces/loadSubdivision.ts leaves what `insertChain` leaves for the same lines; its `shape` rows (`writeShapeRows`) stand on the working line, whose kernel this text lands with"
+ },
+ {
+  "id": "D-09",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "a typed result, a declared operation count and fuzz tests with\nconstructive degeneracies (§13.1).\n",
+  "new": "a typed result, a declared operation count and fuzz tests with\nconstructive degeneracies (§13.1).\n\n**A planned sub-division (C-0557, C-0558).** A planner that tries many cuts makes them on a copy and writes the result\nonce. `readNet` reads faces of one level into plain arrays, numbered by lattice position and canonical key and never by\nslot, with what stands beside them as far as attraction can reach; `cutNet` cuts a face or joins a hole there by §3.6's\nattraction, placement and contact rules, and refuses by name the few cuts whose landing only the insertion itself could\nsettle, so it is never more generous than the arena; `undoCut` takes the last cut back exactly; `recordOf` gives the\nstanding cuts as one record. `proveSubdivision` proves that record alone, on integers: its faces fill their sources, no\ntwo edges meet but at a shared vertex, whatever does not meet stands `minEdge` apart, the edges turn round each vertex\nin order and each hole lies in its own face. What stands outside the sources the record does not hold: beside a split\noutline edge the commit's clearance row judges it (§3.10). `loadSubdivision` proves the record, reads that the arena\nstill stands as it was read and that no finer face lies in a source (`E_KEPT`), and leaves exactly what `insertChain`,\n`splitFace`, `connectHole` and `splitThrough` leave for the same lines. It charges its new vertices and the rings it\nwalks (`E_WORK_LIMIT` before the first write); a record that fails the proof is `E_INVARIANT` (detail `subdivision`, the\nfault and the edge), the arena untouched. These functions, with `exactRegionOfRecord` and `closeNecks` (§3.7), are\nexports of the package and not of the façade (§14): their one reader is the fabric that plans a district's lanes on a\ncopy (§4.6).\n",
+  "why": "C-0557, C-0558, C-0781: kernel/src/faces/{net,netLand,loadSubdivision}.ts `readNet`, `cutNet`, `undoCut`, `recordOf`, `proveSubdivision`, `loadSubdivision`; layout/src/infill/plan/parts.ts `PARTS`; the façade (kernel/src/facade/types.ts) has none of them; the module comment of loadSubdivision.ts on what the proof does not see"
+ },
+ {
+  "id": "D-10",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "by the booleans' winding walk (§3.7)",
+  "new": "by winding numbers, as §3.7 counts them",
+  "why": "M0-a-08 S7 (C-0660): kernel/src/arr/onePass.ts; the walk over an overlay's faces (`windingLabels`) is gone"
+ },
+ {
+  "id": "D-11",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "the **seed clip**: the faces\nof one overlay of the storey's rings on the arrangement (§3.7's boolean machinery), each face going to the first ring in\nthe order passed (§2.6's clip order) that contains it and each ring's faces united. Each ring is thereby minus every\nring before it — a ring the earlier ones cover has no piece, one they cut in two has two — and every ring, an earlier\none included, carries each crossing vertex the overlay placed on its sides, so the joints are shared sides vertex for\nvertex, and the overlay moves no vertex where the rings keep §2.6's composition contract (at least `attractCm` apart\nexcept at their joints). A piece left with a hole ",
+  "new": "the **seed clip**: one\ncut of the storey's rings by the region engine (§3.7), the ground going to the first ring in the order passed (§2.6's\nclip order) that contains it and each ring's pieces traced from that one cut. Each ring is thereby minus every\nring before it — a ring the earlier ones cover has no piece, one they cut in two has two — and every ring, an earlier\none included, carries each vertex at which a third edge of the cut meets its sides, so the joints are shared sides vertex\nfor vertex. The cut attracts nothing: it moves no vertex, and a side only within the hot pixel; a piece may hold an\nedge shorter than `minEdge`, which the arena's opening refuses (`seed`, below). A piece left with a hole\n",
+  "why": "M0-a-08 S7 (C-0660): kernel/src/arr/tileRings.ts `tileRings` (one `cutRegion`, one reader a ring, `StraightRule` 'thirdEdge'); onePass.ts (module comment: an edge under `minEdge` is lawful)"
+ },
+ {
+  "id": "D-81",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "does not replace §3.7's area bound on a boolean or buffer\n(perimeter × √2 · `attractCm`)",
+  "new": "does not replace §3.7's area bound on an attracted band\n(perimeter × √2 · `attractCm`)",
+  "why": "M0-a-08 S7 (C-0660): kernel/src/arr/onePass.ts attracts nothing, so a boolean or buffer is held to perimeter × 1 cm (testkit/src/invariants/regionJudge.ts); the attracted bound is left to `corridorUnion` (testkit/src/oracles/compare.ts `compareSplit`)"
+ },
+ {
+  "id": "D-12",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "or one whose\n   two endpoints land on one vertex. `splitFace` never ",
+  "new": "or one whose\n   two endpoints land on one vertex, or one an end of which finds no clear place on its edge and falls back along the\n   boundary: a cut is made by its own edges alone (C-0576). `splitFace` never\n   ",
+  "why": "C-0576 (1): kernel/src/faces/split.ts `insertCut`"
+ },
+ {
+  "id": "D-13",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "**Decision (GEO-9, DEF-2; J-K4).** Booleans, buffers, per-edge insets and bands are built on the kernel's own\narrangement — the machinery of `insertChain` on a scratch overlay — and no second geometry engine ships (the one\nexception is the pre-decided fallback below). A boolean overlays both operands' rings, labels every face with its\nwinding numbers (a breadth-first walk from the unbounded face that adds each crossed edge's ring orientation; an edge\none ring traverses out and back adds 0, so such a spur is never boundary), keeps the faces the operation and fill rule\nselect (non-zero or even-odd, declared per call), and removes the edges that separate two kept faces; an empty result is\n`E_DEGENERATE` (detail `empty`). A buffer is",
+  "new": "**Decision (GEO-9, DEF-2; J-K4).** Booleans, buffers, per-edge insets, the seed clip and the region of a band are cut by\none region engine of the kernel's own, in one exact pass over the operands' segments and without an arena (C-0660), and\nno second geometry engine ships (the one exception is the pre-decided fallback below). The pass rounds each proper\ncrossing once, to its nearest lattice point, and leads every segment through the centre of each lattice cell it meets\nthat holds an input vertex or a rounded crossing. Equal pieces become one, their windings summed (an edge one ring\ntraverses out and back adds 0, so such a spur is never boundary); each side of each piece has its winding number about\neach operand; and the boundary of the sides the operation and fill rule select (non-zero or even-odd, declared per call)\nis traced, so no edge separates two kept sides. The cut reads neither the order of an operand's rings nor where a ring\nstarts. An empty result is `E_DEGENERATE` (detail `empty`).\nA buffer is",
+  "why": "M0-a-08 S7 (C-0660): kernel/src/arr/onePass.ts `cutRegion`, `regionOf`; kerb.ts `exactRegion` and tileRings.ts read the same cut"
+ },
+ {
+  "id": "D-14",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "no host can compute a different town. Where the scratch overlay commits, an output is made\nby the same insertion rules as every other chain and obeys the same attraction, placement, `minEdge` and clearance\n(GEO-35) with no re-snap round trip; where the overlay refuses a lawful input (`E_INVARIANT`), the operation is made once\nmore in one exact pass over the segments, without an arena (C-0568). A result is a set of lattice rings, exact within the\nhot pixel, and may hold an edge shorter than `minEdge`: what enters an arena goes through `insertChain`, which alone holds\nattraction, placement, `minEdge` and clearance.\n\n**The kerb, defined once",
+  "new": "no host can compute a different town. A result is a set of lattice\nrings — outer rings counter-clockwise, holes clockwise, each simple, none crossing or sharing an edge with another —,\nexact within the hot pixel. Nothing in it is attracted, so it carries no warning, may hold an edge shorter than\n`minEdge` and keeps every strip the rounding leaves open, however thin: what enters an arena goes through `insertChain`,\nwhich alone holds attraction, placement, `minEdge` and clearance (GEO-35). The pass checks itself in every build — each\ncycle and each kept boundary closes, no two pieces cross but at a vertex —, and a failed check is `E_INVARIANT`: a\ndefect of the engine, never of the input.\n\n**The kerb, defined once",
+  "why": "M0-a-08 S7 (C-0660 (2)): kernel/src/arr/onePass.ts `cutRegion`, `ENGINE_REFUSALS`"
+ },
+ {
+  "id": "D-15",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "`kerb` is also a read-only service on the faces\nof an open transaction's overlay: S8 plans every cut on `kerb(F)` of the current L1 faces, inserts each accepted lane at\nL1 in its own district transaction and recurses on the children's kerbs; S9 then commits `corridorUnion` for those L1\nfaces — the same function on the same inputs — so the block S8 cut and the block S9 keeps are one face (tested, §13.2).",
+  "new": "`kerb` is also a read-only service on the faces\nof an open transaction's overlay, and `exactRegionOfRecord` gives the region of the same definition from a plain record\nof a face's rings and spines, with no arena (C-0560); `closeNecks` then closes its necks as the insertion would — in an\nouter ring of six corners or more a vertex within `attractCm` of a stretch of the same ring, with wide land on either\nside; a passage beside a hole stays open and is counted — and drops the crumbs (C-0561). S8 plans every cut on that road\nedge of a copy of the L1 faces, recurses on the children's, and writes the accepted lanes at L1 once (§3.4, §4.6); S9\nthen commits `corridorUnion` for those L1 faces, so the block S8 cut and the block S9 keeps are one face (tested,\n§13.2).",
+  "why": "C-0560, C-0561, C-0781: kernel/src/arr/exactPlain.ts `exactRegionOfRecord`, necks.ts `closeNecks`; layout/src/infill/plan/{edge,write}.ts; necks.ts rules (1), (2), (4), (7) and `towardsHole`"
+ },
+ {
+  "id": "D-16",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "offsets outward on the same path and never collapses; ",
+  "new": "offsets outward on the same path and never collapses (`E_OUT_OF_RANGE` where it would leave the lattice);\n",
+  "why": "M0-a-08 S7 (C-0660): kernel/src/arr/insetRing.ts `insetRing`"
+ },
+ {
+  "id": "D-17",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "Our engine attracts features closer than `attractCm` onto each other and the oracles\ndo not, so B-FUZZ splits every boolean and buffer case by what our engine reports for it:",
+  "new": "The region engine attracts nothing, so every boolean, buffer, offset, inset\nand `tileRings` case is held to each oracle strictly:\n* **area** — the symmetric difference is at most the perimeter × 1 cm, the perimeter being the summed boundary length of\n  the operands;\n* **faces** — of every face larger than a shard, on either side, the part outside the other side's region is at most that\n  face's own perimeter × √2 cm, what the rounding of both sides can move; a **shard** is a face whose area is at most its\n  perimeter × √2 cm;\n* **face count** — equal by the first of these readings that finds it so: the regions as they stand; the oracle's rings\n  snap-rounded; faces that touch at a point counted as one; the shards left out on both sides; the shards left out\n  against the snap-rounded rings. A count still apart is a **neck**, a strip under a centimetre that one side closes and\n  the other keeps: counted, printed with its input, at most max(1, ⌈0.001 × runs⌉) in a run for each operation and\n  oracle, and none in a drawn constructive case.\n\nAn edge under `minEdge` is lawful there; an `E_INVARIANT` fails the run and is no counted refusal. `corridorUnion` is\nlaid by the insertion, which attracts features closer than `attractCm` onto each other as the oracles do not, so its\ncases are split by what it reports:",
+  "why": "M0-a-08 S7, S8 (C-0660 (7), C-0661): testkit/src/invariants/regionJudge.ts `judgeRegion`, `SHARD_CM`, `neckCap`; testkit/src/invariants/constructive.ts (a neck is none a drawn case may); the bands' split: testkit/src/oracles/compare.ts `compareSplit`, testkit/test/kernel/arr-bands/support.ts `judge`; testkit/src/invariants/primitives.ts, the refusal of a region operation"
+ },
+ {
+  "id": "D-18",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "0 crashes, 0 invalid outputs, and the split oracle agreement above —",
+  "new": "0 crashes, 0 invalid outputs, and the oracle agreement above —",
+  "why": "M0-a-08 S7 (C-0660 (7)): testkit/src/invariants/regionJudge.ts"
+ },
+ {
+  "id": "D-19",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "and with the split comparison it tests only what the design promises",
+  "new": "and the comparison above tests only what the design promises",
+  "why": "M0-a-08 S7 (C-0660 (7)): testkit/src/invariants/regionJudge.ts"
+ },
+ {
+  "id": "D-20",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "whichever writer made or moved it (insertion, boolean, buffer, offset, smoothing, warp)",
+  "new": "whichever writer made or moved it (insertion, the load of a planned sub-division, smoothing, warp); a region's ring (§3.7) is a value and meets the rule when it is laid",
+  "why": "M0-a-08 S7 (C-0660) and C-0557: kernel/src/arr/onePass.ts, kernel/src/faces/loadSubdivision.ts (the proof's `clearance` and `attract`)"
+ },
+ {
+  "id": "C-05",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "S8 is eager: it runs in the generation\n  worker, district by district in lineage order, and its only",
+  "new": "S8 is eager: it runs in the generation\n  worker, group by group of districts that share no corner (§4.6 step 8), and its only",
+  "why": "C-0781 (1); packages/layout/src/infill/plan/groups.ts"
+ },
+ {
+  "id": "C-06",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "| L1: the settlement perimeter chain, then district owners",
+  "new": "| L1: the settlement perimeter chain and a ribbon town's loose rings (§4.5), then district owners",
+  "why": "C-0791 (2), C-0860; packages/layout/src/districts/stage.ts S6Input.loose"
+ },
+ {
+  "id": "C-07",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "| S8, per district | L1: lanes,",
+  "new": "| S8, per group of districts that share no corner (§4.6 step 8) | L1: lanes,",
+  "why": "C-0781 (1); packages/layout/src/infill/plan/groups.ts"
+ },
+ {
+  "id": "A-02",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "at CITY is one calibration point); tributaries by the same rule from secondary inlets.",
+  "new": "at CITY is one calibration point); tributaries by the same rule from secondary inlets. A river never narrows downstream,\nand it does not widen at a step: where the law steps up, at a confluence, the course above it widens towards the new\nwidth, each bank by at most an eighth of the course gone (our own value).",
+  "why": "M0-e-03 S7: packages/site/src/hydro/strategy.ts easeWidths, params.ts BANK_EASE_SHARE = 0.125"
+ },
+ {
+  "id": "A-03",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "(8) Water faces enter L0 with `shore` / `bank`\nedges;",
+  "new": "(8) Water faces enter L0 with `shore` / `bank`\nedges; where a shore meets the arena's edge at under 1° the water's tip is cut off square and the land takes it,\nas §3.8's least corner asks — a tip whose shore runs too short beside the edge stays;",
+  "why": "M0-e-02 S6: packages/site/src/water/polygons.ts squareTips; tipsCut (a cut stands only where the ring still passes)"
+ },
+ {
+  "id": "A-04",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "**CITY** 3 — inner walled 0.55, outer walled 0.33, ribbon 0.12;",
+  "new": "**CITY** 2 or 3, drawn (below) — the walled land inside one wall or two, and a\nribbon outside the last;",
+  "why": "J881: ladder.json CITY row; flat.ts ringStages"
+ },
+ {
+  "id": "A-05",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "inner 0.30, middle 0.30, outer 0.28 (all walled), ribbon 0.12. FTG",
+  "new": "inner 0.30, middle 0.30, outer 0.28 (all walled), ribbon 0.12.\n*A city's walls are drawn* once a town, from `stages.rings` (§6.1), by three cells of CITY's row, all our own.\n`oneWallShare` of the cities (a third; nobody has counted it for large towns) have one wall, which holds all the walled\nland. In the others that land grew by a factor `g` between the first wall and the second, `g` uniform in `wallGrowth`\n([2, 5]): the inner stage holds the walled land ÷ `g`, the outer the rest. The share `s` of the town's land that lies\noutside its last wall is uniform in `outsideShare` ([0.25, 0.45]): the ribbon is the walled land × `s` ÷ (1 − `s`), and the\nwalled land stays as it is. Every number is drawn whether it is read or not and none reads the size, so a town keeps its\nwalls when it is asked for larger, and its `g` and `s` when `oneWallShare` changes. A request for *wall rings* (§7.7) sets\nthe number of walls by hand; a preset that holds a reference's split names CITY's fixed shares instead (`walledShares`\n0.55 and 0.33, `ribbonShare` 0.12). FTG",
+  "why": "J881, J897: flat.ts drawRings (five uniforms, key alone), ringStages; ladder.json; tables/src/loader/ladder.ts"
+ },
+ {
+  "id": "A-06",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "The share inside the\noutermost wall is thus ≈ 0.9 at TOWN and ≈ 0.88 at CITY and METROPOLIS, anchored on MFCG's measured 0.87–0.92 inside the\nwall",
+  "new": "The share inside the\noutermost wall is thus 0.55 to 0.75 at CITY, our own range (`docs/validation/outside-the-walls-2026-12-23/README.md`), and\n≈ 0.9 at TOWN and ≈ 0.88 at METROPOLIS, anchored on MFCG's measured 0.87–0.92 inside the\nwall",
+  "why": "J881: ladder.json CITY outsideShare [0.25, 0.45]; TOWN and METROPOLIS rows unchanged"
+ },
+ {
+  "id": "A-07",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "Empty, K is the rung row's. With the evolution engine",
+  "new": "Empty, K is the rung row's, at CITY as drawn. With the evolution engine",
+  "why": "flat.ts ringStages: two stages with one wall, three with two"
+ },
+ {
+  "id": "A-82",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "the stage-1 boundary is the travel-cost level set over them,",
+  "new": "the stage-1 boundary is the travel-cost level set over them,\nrounded where it carries a wall,",
+  "why": "C-0602: packages/layout/src/siting/slice.ts stageOneRound, rounded.ts"
+ },
+ {
+  "id": "A-08",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "3. **Lattice and costs.** S4's candidate lattice and its edge costs (§4.3) are built here, once, over the planned water\n   and reservations of (2).",
+  "new": "3. **Lattice and costs.** S4's candidate lattice and its edge costs (§4.3) are built here, once, over the planned water\n   and reservations of (2). Every edge's cost carries **the land's factor** at its midpoint, `(1 + grainAcross · sin² φ) ·\n   exp(2 · groundVary · n)`, the cause that bends roads and lengthens towns where the ground is level: φ is the edge's\n   angle to the furlong it lies in (furlongs of `grainFurlongM`, 250 m, whose direction turns over `grainTurnM`, 3 600 m)\n   and `n` ∈ [−1, 1] a smooth noise of good and poor building ground (`groundVaryM`, 1 500 m). The strengths are the `ways`\n   table's `graph` cells `grainAcross` (1) and `groundVary` (0.3), our own; both 0 leave the costs as they were.\n   `grainAcross` is at most 1: above it a road straight across the furlongs is cheaper as a zigzag. The numbers come from\n   `site.land` (§6.1), before the first edge is priced.",
+  "why": "J879, C-0604: packages/layout/src/siting/land.ts landOf; ways.json graph"
+ },
+ {
+  "id": "E-03",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "at least `gate.waterfrontShare` of its length\n   (0.1; our own, calibratable)",
+  "new": "at least `gateLaw.waterfrontShare` of its length\n   (0.1; our own, calibratable)",
+  "why": "Joined: one name for the cell in one paragraph with gateLaw.riverLimitM and gateLaw.apartM. packages/tables/data/walls.json gateLaw.waterfrontShare."
+ },
+ {
+  "id": "A-09",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "and a river takes water gates, not this reduction. **Closed arcs",
+  "new": "and a river takes this reduction only where it bounds the town (*The river*, below), else water gates. **Closed arcs",
+  "why": "J896, C-0800: packages/layout/src/siting/bank.ts frontShare and the reduced count"
+ },
+ {
+  "id": "E-04",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "take at least `gate.waterfrontShare` of the contour",
+  "new": "take at least `gateLaw.waterfrontShare` of the contour",
+  "why": "As E-03."
+ },
+ {
+  "id": "A-10",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "terrain (saddles and valley exits up, steep ground down) and a jitter",
+  "new": "terrain (saddles and valley exits up, steep ground down) and a jitter (one number per whole degree of bearing from the\n   nucleus, 360 a pick, so that a candidate's number hangs on where it stands and not on how many others there are)",
+  "why": "C-0602: packages/layout/src/siting/gates.ts bearingDraws, DEGREES"
+ },
+ {
+  "id": "A-11",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "the requested bearing it serves or, when none was requested, the\n   least-cost outward direction from the pick to the frame;",
+  "new": "the requested bearing it serves or, when none was requested, the\n   direction from the nucleus through the pick, along which its route then goes on to the frame — taken where the cheapest\n   way out of the pick ends 500 m or more from it and a metre of straight distance along that direction costs at most 2.5\n   times the cheapest way's; else the cheapest way's own direction;",
+  "why": "C-0603: packages/layout/src/siting/routes.ts alongRadius, RADIUS_ROOM_CM, RADIUS_DEARER"
+ },
+ {
+  "id": "E-01",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "(the tree (5) routes the gates with,\n   computed here once)",
+  "new": "(computed here once; S4 reuses it,\n   §4.3)",
+  "why": "Joined, beside A-13 and B-82: the gate routes are searched over twelve directions and not taken from the tree. C-0603: packages/layout/src/siting/routes.ts wayIn, plazaTree."
+ },
+ {
+  "id": "A-12",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "Where the river crosses the boundary, **water gates** are added (not counted in N).",
+  "new": "**The river that stops a wall** (`docs/validation/walls-at-rivers-2026-12-25/README.md`). A town has one limit,\n   `15 + 25 · u²` m, `u` the fourth number of `stages.rings` (the ends are the cell `gateLaw.riverLimitM`; our own). A river,\n   one water face, has one width here: the length of the crossing site's deck the plaza tree reaches first; one that no\n   deck leads over counts as wider than any limit. A river at least as wide as the limit **bounds** every walled stage of\n   the town, which then lies on the plaza's bank alone, its hectares unchanged — unless the last wall does not come to\n   it, or the plaza stands nearer to it than a wall and its quay need (38 m): it is then crossed as a narrower one is. A\n   narrower river, with the same 38 m before the plaza, bounds a stage too where the stage would hold under 7 ha beyond\n   it, or nothing there 100 m from the bank: it then runs before the wall as its ditch; where that holds for the first\n   stage alone, the later wall crosses it.\n   Where the pick contour runs along bounding rivers for at least `gateLaw.waterfrontShare` of its length, `N_land` takes the\n   waterfront reduction. No land gate is picked on that front, nor, while another place is left, within 100 m\n   (`gateLaw.apartM`) of it. One main gate opens on it, the **bridge's**, ordinal 0 and counted in N: of the crossing sites\n   beginning by the front it takes the nearest by way from the plaza whose two approaches S4 can lay, and its route runs\n   whole over the deck to the frame on the far bank; the other routes keep to the plaza's bank and off the quay ((6)).\n   Where the first wall gives no such gate, one is sought at the last wall's front, and the first wall's stands where that\n   road leaves it; with none at either, N stays the same count. A town whose first stage is unwalled is\n   bounded by no river.\n   Where a river that does not bound the town crosses the boundary, **water gates** are added (not counted in N).",
+  "why": "J896, J898, C-0800, C-0880: packages/layout/src/siting/bank.ts bankOf, frontShare, bridgeOf, PIECE_HA, PIECE_DEEP_CM; walls.json gateLaw.riverLimitM; flat.ts drawRings; slice.ts bridgeGate; gates.ts pickCandidates"
+ },
+ {
+  "id": "E-02",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "the plaza-rooted Dijkstra tree to the pick, heap A\\* beyond it",
+  "new": "heap A\\* from the plaza to the pick, and again from there on",
+  "why": "Joined, beside A-13 and B-82. C-0603: packages/layout/src/siting/routes.ts gateRoutes, wayIn (the least-cost course over all steps; the tree only where the lattice has no long steps or the search is cut)."
+ },
+ {
+  "id": "A-13",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "S4 commits exactly\n   these routes and reuses",
+  "new": "The searches run over\n   twelve directions, the six neighbours and the six second neighbours; a long step is open only where the four short\n   edges about it are open and dry, and the course is kept as short steps, each long step's middle node laid onto its line.\n   `T`, the pick contour and the re-solve of a route whose gate stood at water ((7)) keep the six. S4\n   commits these routes, in the courses (7) gives them, and reuses",
+  "why": "C-0603, C-0604: packages/layout/src/siting/wide.ts leastCourse, longSteps, straighten; slice.ts routes and solvedRoutes"
+ },
+ {
+  "id": "A-14",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "and the **stage-1 boundary** is that contour, Chaikin-smoothed and\n   resampled.",
+  "new": "and the **stage-1 boundary** is that region's contour, for a walled\n   stage 1 **rounded** first, Chaikin-smoothed and resampled, with the main plaza kept inside it and clear of it.\n   *Rounded:* each land node takes its share of the region's land among all the land within `trace.edgeReachM` of the walls\n   table (150 m), a node at distance d weighing r² − d²; the region becomes the nodes whose share passes one level, chosen\n   so that the part joined to the plaza holds the same land (to one cell, but for ties, for land that is not there and for\n   a part the rounding cuts off, which rejoins whole or not at all). So whatever is narrower than about 93 m goes, on either\n   side of the line, while broad inward curves stay: the line is never made convex. Water is taken only between two banks\n   of the region at most two reaches apart, so the line crosses a river once and else keeps to its shore. `t_1`, its land\n   and `T` are read before the rounding, and `T`'s road set stays (5)'s routes as solved where (7) lays a course again.\n   *At a river that bounds the town ((4))* the walled stages read `T`, `t` and the rounding with that river's edges closed\n   and with the far bank and a strip of **quay** counted as no land: the boundary runs along the bank at twice the outer wall\n   strip (30 m). In a third of the towns with two walls (our own choice; the fifth number of `stages.rings`) the first wall\n   stands back by `gateLaw.wallsApartM` (150 m) and 5 m more, so that a quarter lies between the two walls there; in the\n   others, and where the plaza is under 195 m from the river, both walls stand on one line at the river (§4.4 S5a). Ground\n   within 30 m of the plaza is never quay. `T` itself keeps every deck; what a stage\n   outside the walls takes by such a river is §4.4 S5a's.",
+  "why": "C-0602, C-0566, C-0800, J896, J897: packages/layout/src/siting/rounded.ts roundSelection, levelset.ts, bank.ts walledView, quayCm, BETWEEN_ROOM_CM; walls.json trace.edgeReachM, gateLaw.wallsApartM; flat.ts BETWEEN_SHARE Joined: a ribbon reads a field of its own (growth/mainRoads.ts, ribbonField), not T, so the last sentence points to §4.4 S5a (B-11, B-14)."
+ },
+ {
+  "id": "A-15",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "reaches `T = t_1`** — on the boundary by construction; the gate keeps the pick's identity, ordinal, bearing and route. A route",
+  "new": "leaves the stage-1 region of (6)** — on the boundary by construction; wherever a step below says that a route\n   reaches `T = t_1` it means that point. The gate keeps the pick's identity, ordinal, bearing and route, and the wall's\n   course (9) may slide it along that route. A gate nearer a shore than the attraction distance (§3.6) moves along its own\n   lattice edge to the nearest point clear of it; where there is none, or the gate stands over water, its route is solved\n   again with every deck across the boundary closed, and that edge too where the shore is the cause (≤ 3 times, then\n   `unserved`). A route that comes back into the region beyond its gate is solved again outside it (≤ 3 times), to the same\n   end where a way leads there; where none does it stays. After a re-draw, a drop or a route solved again outside, `T` and\n   the region are read anew; a route solved again off the water changes neither. A route",
+  "why": "C-0601, C-0602, C-0603, C-0397: packages/layout/src/siting/gates.ts, slice.ts withGatesAt, routes.ts rerouteOutside, resolveOffDecks; slice.ts s3Slice (solvedAs)"
+ },
+ {
+  "id": "A-16",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "Two routes that cross the boundary at one point cannot both be gates,",
+  "new": "Two routes that cross the boundary within `gateLaw.apartM` (100 m) of one another cannot both be gates,",
+  "why": "C-0603: walls.json gateLaw.apartM; packages/layout/src/siting/slice.ts coincidence"
+ },
+ {
+  "id": "A-17",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "then\n   dropped and reported (F-WALL). In a walled stage",
+  "new": "then\n   dropped and reported (F-WALL). The re-draw takes the first place of the pick's own ranked list, not offered before,\n   that stands at least 180° ÷ N from every other gate, else the next one not offered. **The courses.** Once the gates\n   stand, the courses S4 commits are laid in the gates' order; the gates' edges, `T` and the boundary stay, and so does the\n   bridge's road ((4)), as it was found. *Laid again:* a\n   course two of whose legs, over 100 m apart along it, stand nearer than `primary`'s separation (40 m), or that turns back\n   on itself, or that runs beside the boundary away from its gate, is searched once more on its own two sides of the\n   boundary, with a price on turns (up to 60° free, 120° as dear as 150 m of that course, 90° half as dear, a sharper turn never\n   taken; the price doubled at most twice while legs stay near). *Joined:* a later course that meets an earlier one inside the boundary, or runs on\n   neighbouring nodes, goes on along it to the plaza; outside, what two courses share is one road, and two that come within\n   `gateLaw.joinM` (60 m) in the land are one from there to the frame, but none joins the bridge's road. What still\n   stands near is reported by gate. In a walled stage",
+  "why": "C-0603, C-0604: packages/layout/src/siting/slice.ts GATE_REDRAWS, course.ts layCourses, TURN_PRICE_CM, PRICES, join.ts; ways.json primary.separationM; walls.json gateLaw.joinM; layCourses, stands Joined: the turns said in full, from the head of siting/course.ts."
+ },
+ {
+  "id": "A-18",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "with the gates and the weld vertices pinned, then pinned-vertex smoothing\n   and topology-preserving simplification.",
+  "new": "with the weld vertices pinned and each gate on its street, laid as one\n   **course**, below. The trace and its two strips (§4.8) are one batch.",
+  "why": "C-0645, C-0650: packages/layout/src/enceinte/course.ts layCourse, commit.ts traceWithStrips"
+ },
+ {
+  "id": "A-19",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "so no channel (10) carves can cut the trace. S5a commits",
+  "new": "so no channel (10) carves can cut the trace. **The wall's course** is\n   the pull of every walled stage. Its points stand at most `trace.pointSpacingM` (70 m) apart along the rounded boundary\n   with straight sides between them, none but a water crossing longer than 1.1 spacings. A point moves off the boundary\n   along its normal, within the band, where the gain in height outweighs the turn it causes and the distance\n   (`trace.turnWeight`, `trace.departureWeight`; a gain's worth tends to `trace.heightCapM`, 1 m, however high the ground).\n   *A gate is no corner:* it has no part\n   in the shape and stands where its street cuts the straight side between its neighbours, at most three bands (120 m)\n   from its place of (7); its site and destination follow, its bearing does not change; where the street does not cut the\n   side the gate keeps its place and the wall bends there, reported. *Water* is crossed by one straight chord, each end slid\n   at most `trace.crossingSlideM` (40 m) along its bank to the shortest. A crossing longer than 1.5 times the river's width\n   there (our own number) is turned until it is not, and the wall walks the bank to it on dry ground, the outer strip's\n   width off where the water lies outside it and the inner's where inside; where no such chord holds it stays, reported.\n   Where the boundary runs in a water and comes back to the bank it left, the wall follows that bank. *Stretches of bank*\n   the wall so follows stand for the boundary in the 40 m. From a river that bounds the town a side keeps the outer strip,\n   or where a quarter lies between two walls there the later wall's quay and `gateLaw.wallsApartM`, as far as the boundary\n   itself does; a side that cannot is no ground to refuse the course. Over arms\n   of 70 m neither a gate nor a crossing turns outward by more than 10°, else reported. *Where no course holds*, or its\n   batch is refused, the stage takes the plain trace on its boundary with the gates where (7) put them: §4.4 S5a *Trace*\n   (3)'s smoothing and simplify; the report says which form stands. S5a commits",
+  "why": "C-0645, C-0650, C-0700, C-0900: packages/layout/src/enceinte/course.ts (GATE_SPACING, GATE_REACH_BANDS, OUTWARD_DEG), water.ts SLANT_RATIO, squareCrossing, commit.ts; walls.json trace; course.ts nearnessOf"
+ },
+ {
+  "id": "A-20",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "the trace departs from the boundary by ≤ 40 m everywhere except along an",
+  "new": "the trace departs from the boundary, or from a stretch of bank that stands for it, by ≤ 40 m everywhere except along an",
+  "why": "C-0700: packages/layout/src/enceinte/trace.ts, plane.ts sideDeparture; LaidLine.shores"
+ },
+ {
+  "id": "A-25",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "When\n   a moat was carved, `T` is recomputed once over the new water (≈ 4 ms at CITY) for the stages k ≥ 2; stage 1's boundary\n   is never re-derived from it.",
+  "new": "The\n   stages k ≥ 2 read a `T` made anew when S5 begins (§4.4 S5a), a carved moat among the water it reads; stage 1's boundary\n   is never re-derived from it.",
+  "why": "M0-c-04: packages/layout/src/growth/mainRoads.ts, fieldT over the roads as laid (the list for §4.4 S5a *Boundary* says the same)"
+ },
+ {
+  "id": "B-01",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "class, so growth reuses streets) × landValue (×",
+  "new": "class, so growth reuses streets) × landValue × the land's factor (§4.2 S3 (3)) (×",
+  "why": "C-0604 and M0-c-01 S11; siting/land.ts. The factor itself is written once, in §4.2 S3 (3) (A-08)."
+ },
+ {
+  "id": "B-82",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "epoch 0 S3's plaza-rooted Dijkstra tree gives every plaza-anchored route;",
+  "new": "epoch 0 S3's plaza-rooted Dijkstra tree gives every plaza-anchored route but the gate routes (*Routes* below);",
+  "why": "C-0604; siting/routes.ts `wayIn`: the way in is a search over twelve directions; the tree says which picks the plaza reaches and is the fallback"
+ },
+ {
+  "id": "B-02",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "**Routes.** S4 commits the gate routes solved at S3 (§4.2 S3 (5)) without re-solving: each is split",
+  "new": "**Routes.** Gate routes, and S5b's roads that part in the open (§4.4), are searched over the twelve directions of\n§4.2 S3 (5); every other route, and F-ROUTE's re-solves, read the lattice's six.\nS4 commits the gate routes S3 solved (§4.2 S3 (5), (7)), in the courses (7) gave them, without re-solving: each is split",
+  "why": "C-0604; siting/wide.ts (twelve steps, `straighten`), siting/routes.ts, growth/mainRoads.ts `forkCourse`; backbone route.ts `routeLadder` keeps the lattice's six."
+ },
+ {
+  "id": "B-03",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "carries one road out and one street in (MFCG's gate identity; MFP-4).",
+  "new": "carries one road out and one street in (MFCG's gate identity; MFP-4) — but a fork less than 1 m from a gate is the gate,\nwhich then carries more ways than two, and a way may run through it to the next gate.",
+  "why": "C-0605; backbone graph.ts `GATE_FORK_CM` 100."
+ },
+ {
+  "id": "B-04",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "S4 then solves the remaining routes: the town bridge",
+  "new": "An outward arterial F-ROUTE solves again keeps its own end at the frame. Where no rung serves that end, it goes over the ground alone, by no\nbridge, to the frame node nearest to that end — first one whose way there is at most twice the straight line —, else to any\nframe node, else it is `unserved`. S4 then solves the remaining routes: the town bridge",
+  "why": "C-0605, C-0606; backbone stage.ts `outwardCourse`, `rimByGround`. Joined: the sentence taken apart, read again in rimByGround (ROUND_WAY 2, no edge along a deck)."
+ },
+ {
+  "id": "B-05",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "junctions closer than 8 m\nare merged *on the graph*;",
+  "new": "two routes that meet, or pass\nwithin `attractCm` of each other, without a common point are given one first; junctions closer than 8 m\nare merged *on the graph*, none into a gate (but a fork at the gate, *Routes*): a junction that near a gate is kept apart from it and\nreported;",
+  "why": "C-0607, C-0605; backbone graph.ts `joinMeetings`, `mergePlan` (a gate and any junction are kept apart)."
+ },
+ {
+  "id": "B-06",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "each approach curve stays within\nthe class radius;",
+  "new": "each approach curve stays within\nthe class radius, read back over the whole road and through a gate that stands near the bridge;",
+  "why": "M0-c-01 S18 with M0-c-03 S8 (C-0606); backbone stage.ts header (the approach read back through the gate)."
+ },
+ {
+  "id": "B-07",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "**Result.** Through-roads continue to the context margin with their bearings (O14); MFCG's radial gate",
+  "new": "**Result.** Through-roads continue to the context margin with their bearings (O14). A road that has come to the frame leaves\nthe map there and does not run on beside it: straight on where the edge is at most two lattice steps away along its last\nstep, else square to the nearest side; where water lies before the edge there, at the first of its next few places with a\ndry way. MFCG's radial gate",
+  "why": "C-0605, C-0606; backbone stage.ts `toEdge`, `frameEnds`."
+ },
+ {
+  "id": "B-81",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "both times the slope term and S3 (6)'s\nwater pull;",
+  "new": "both times the slope term, the land's\nfactor (§4.2 S3 (3)) and S3 (6)'s water pull;",
+  "why": "C-0604, M0-c-01 S11; siting/field.ts `fieldT` runs on the lattice's edge weights, which carry the land's factor"
+ },
+ {
+  "id": "E-06",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "walled rings 1.8, ribbon 4",
+  "new": "walled rings 1.8 (no stage reads it while `T` is one field with stage 1's `a`, below), ribbon 4",
+  "why": "Joined, beside B-08: T is made with stage 1's a for every walled stage. packages/layout/src/growth/mainRoads.ts fieldT(…, slice.field.a), stageA read for a ribbon alone; the cell stands in regimes.json."
+ },
+ {
+  "id": "B-08",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "recomputed once after S3's L0 batch only when a moat was carved; S4's remaining routes",
+  "new": "made once anew when S5 begins, from the gate routes as S3 laid them up to their gates and the outward arterials as\nS4 laid them (a carved moat among what it reads; stage 1's boundary\nstays the contour of S3's field), both times with stage 1's `a`; S4's remaining routes",
+  "why": "C-0790; growth/mainRoads.ts `growthStart` (`fieldT(view, roads, T.a)`)."
+ },
+ {
+  "id": "B-09",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "so no\nstage computes a new field (SCL-3).",
+  "new": "so no\nstage computes a new `T` (SCL-3).",
+  "why": "C-0790, C-0801: a ribbon has a field of its own (boundary.ts `ribbonField`), a walled stage at a bounding river a twin (mainRoads.ts `walledField`); `T` itself is one."
+ },
+ {
+  "id": "B-10",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "**as it stands when stage k begins**, before its own S5b:",
+  "new": "**as it stands when stage k begins** (a ribbon's from a field of its\nown, *The ribbon* below), before its own S5b:",
+  "why": "C-0790; boundary.ts `ribbonField`."
+ },
+ {
+  "id": "B-11",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "and the boundary is that region's outer contour, Chaikin-smoothed and resampled.",
+  "new": "and the boundary is that region's outer contour, Chaikin-smoothed and resampled.\nA walled stage's is rounded first as §4.2 S3 (6) rounds stage 1's (`trace.edgeReachM`); an unwalled stage's is not, for\nit grows along its roads, and it takes water only between two of its own banks, so that it does not run up a river. **At\na river that bounds the town** (§4.2 S3 (4)) a walled stage reads a twin of `T` as §4.2 S3 (6) has it, that river's\nedges shut and its quay and far bank closed, while `T` keeps its decks; an unwalled stage after a wall takes no land\nbetween that wall and the river (nearer to both than the quay and two outer strips) but the bridge road's own, and\nbeyond the river none that only bridges longer than 300 m reach (our own bound).",
+  "why": "C-0750 (rounding, `spanReachCm`), C-0801 (twin, quay strip, long bridges); siting/rounded.ts, mainRoads.ts `walledField`, `unwalledLattice`, `TOWN_BEYOND_CM` 30 000 cm; walls.json trace.edgeReachM 150. One replacement for design-sentences.json's contour draft and GY-6."
+ },
+ {
+  "id": "B-12",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "only where the stage is walled: where a walled stage's boundary so taken\nwould cross that wall, it is taken again over the enclosure of stage k − 1 with every reachable dry node added that lies\ninside the wall, or nearer it than",
+  "new": "only where the stage is walled: a walled stage's boundary is always\ntaken over the enclosure of stage k − 1 with every node added, reachable dry ground or water, that lies\ninside the wall, or nearer it than",
+  "why": "C-0750; mainRoads.ts `heldEnclosure` (held on every walled stage, water nodes among them)."
+ },
+ {
+  "id": "B-13",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "An unwalled stage's boundary may leave points of that\nwall outside at M0: it has no trace to carry across the wall, and its streets grow only outside it, so no land is left\nwithout a stage (the session's ruling of 2026-11-12, vetoable).",
+  "new": "An unwalled stage's boundary may leave points of that\nwall outside, for its streets grow only beyond it; S6 reads the town's outline (§4.5), which holds all the land inside the\nlast wall, so none of it is without a stage.",
+  "why": "C-0790, C-0801, C-0860; boundary.ts `townOutline`. The old sentence also carried a date."
+ },
+ {
+  "id": "B-14",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "so the\nboundary a gate was picked on is the boundary the trace passes through.",
+  "new": "so the\nboundary a gate was picked on is the boundary the trace passes through.\n\n*The ribbon: an unwalled stage outside a wall (C-0790, C-0860).* Its land is a level set of a field of its own, not of\n`T`: the least cost outside the enclosure from the points where the standing main roads leave it, an edge along such a\nroad at 1/`a` of open ground (`a` the `ribbon` row's), no edge leading into or out of the enclosure, water crossed along\na road only. S5d's top-up grows it over the same field. With no main road out the stage folds. The roads share the land\nunevenly (cells of `gateLaw`): ranked, S4's before S5b's and by a drawn number within each (`growth.weight`, §6.1), but\nthe first that leads over a bounding river second at the latest; the first weighs 1, each next `outsideFall` ([0.40,\n0.75], one number a town) of the one before; one whose part would be under `outsideLeastHa` (3 ha) has none and leaves\nits part to the others. A road's costs are taken × √(1 ÷ weight), and its suburb ends at a straight distance from its\ngate, `suburbReachM` ([600, 1 200] m) read at √weight. So one gate has the great suburb, another a smaller one, and some\nstand bare.\n*Rows along the wall.* Each stretch of the last wall between two neighbouring gates has a row of plots with the town's\none chance `lotsChance` ([0.1, 0.6]): one plot deep (`lotsDepthM`), `lotsLengthM` long, on a `lane` that leaves a gate's\nroad at the outer edge of the clear ground and follows the wall. It begins beside one of the two gates at the first\nground the suburb leaves, and ends 30 m before the other or at taken, wet or steep ground. All rows hold at most\n`lotsShare` (0.08) of the land asked for the stage, the last stretch's row left out first; they never close a ring.\n*Loose clusters.* Beyond them stand small groups of plots with open land about them, one per `looseEveryHa` (13.5 ha)\nwithin `looseCount` ([2, 8]), on a main road, `looseGapM` ([60, 250] m) beyond its suburb, or on a `lane` of\ntheir own, `looseSizeHa` each, one in ten (`looseLargeShare`) `looseLargeHa`, together at most `looseShare` (0.15) of the\nland asked for the stage and taken off the suburbs' part. Each of six sides of the town draws its own share of them, none\nwith a chance of one in three. Each is a closed ring of its own beside the stage's boundary, at least 60 m from the wall and the boundary, 80 m from\nthe next and 30 m from any other road. A main road laid later that passes\nwithin 15 m of it or meets its lane takes it away, and nothing is taken for it again. The distances without a cell are our own.",
+  "why": "C-0790, C-0860; boundary.ts `ribbonField`, `roadOrder`, `roadWeights`, `suburbReaches`; wallside.ts `wallRows`; clusters.ts (FROM_TOWN_CM, FROM_CLUSTER_CM, FROM_ROAD_CM, PASSED_CM, BARE_SIDES 1/3 of SIDES 6); walls.json gateLaw. Joined: which row goes, from the head of growth/wallside.ts."
+ },
+ {
+  "id": "B-15",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "*Trace (GEO-18, FTG-8).* For a walled stage the trace is fixed",
+  "new": "*Two walls (C-0802).* Between two walls lies a neighbourhood, or nothing. Where a walled stage's boundary comes nearer\nto the wall before it than `gateLaw.wallsApartM` (150 m, middle to middle: four rows of houses, two streets and both\nwalls' strips) over at least 200 m of the older wall, the later wall takes the older one's own line and points there:\none wall carrying both enceintes' `wall` roles, as `Castle.cityWeld` has it. Two such stretches are one where less than\n150 m of line parts them, or land under 7 ha, or land no gate of the older wall opens on; a shorter nearing stays two\nlines, and a boundary near all round shares nothing. The later wall leaves the shared line by a straight side at 45° or\nmore, clear of water, roads and gates, and its strips end on the older wall's. A gate of the older wall on the stretch\nserves both walls and counts for both. S5b picks no destination on it or within 60 m of its ends, and lays no road in\nthe land between. The stretch is read before S5b; the land the stage loses there is asked for once more elsewhere, and\nthat second boundary stands only where the wall holds within 3 % of the land asked. A later wall whose joined line does\nnot hold is laid by itself, clear of the older one. The lengths and angles beside the cell are our own.\n\n*Trace (GEO-18, FTG-8).* For a walled stage the trace is fixed",
+  "why": "C-0802 (J897); growth/shared.ts `readNear`, `shareLine`, `gatesOf` (LEAST_OLDER_CM, EYE_CM, LEAST_LAND_CM2, WEDGE_LEAST); mainRoads.ts `readShared`, ASKED_AGAIN_OFF 0.03, SHARED_ENDS_CM 6 000; walls.json gateLaw.wallsApartM. GY-9 rewritten."
+ },
+ {
+  "id": "B-16",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "a sheer cliff, deep water or a\n   gorge closes with no wall;",
+  "new": "a sheer cliff, deep water or a\n   gorge closes with no wall (a river that bounds the town does not: *Water and the waterfront*);",
+  "why": "C-0801 and the first walls' rule; bank.ts, mainRoads.ts `traceStep`: the wall is a closed ring behind the quay."
+ },
+ {
+  "id": "B-17",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "2. **Pull and pin.** The boundary is pulled",
+  "new": "2. **Pull and pin.** The pull is **the wall's course** of §4.2 S3 (9), laid about the stage's own boundary: a gate is no\n   corner, and the place it takes on its street is its pin in what follows. For a stage k ≥ 2 the wall before it is the core\n   the course keeps outside of, and a river that bounds the town and, near it, that older wall are lines it stands off from.\n   So the boundary is pulled",
+  "why": "C-0645, C-0650, C-0700, C-0701, C-0900; enceinte/course.ts `layCourse`, mainRoads.ts `stageCourse` (core, `apart`). The course itself is written once, in §4.2 S3 (9) (A-19)."
+ },
+ {
+  "id": "B-18",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "3. **Smooth and simplify.** Pinned-vertex",
+  "new": "3. **Smooth and simplify.** Only where no course of (2) holds (§4.2 S3 (9)): that stage is traced on its boundary by this\n   step, reported; a course that holds is inserted as it is, short sides beside gates and banks among them. Pinned-vertex",
+  "why": "C-0650, C-0750; enceinte/commit.ts `courseOf`, mainRoads.ts `traceStep` (the course, then the trace on the edge)."
+ },
+ {
+  "id": "B-19",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "The trace never crosses water except at a **water gate** where a river passes —",
+  "new": "The trace never crosses water except at a **water gate** where a river that\ndoes not bound the stage passes —",
+  "why": "C-0801; mainRoads.ts `traceStep` (`apart` the bounding river, the outer strip), siting/bank.ts."
+ },
+ {
+  "id": "B-20",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "On a coast or a river bank the trace may be an **open chain**",
+  "new": "A river that bounds the stage (§4.2 S3 (4)) the trace does not\ncross: the wall is one closed ring on the town's bank, its river side walled behind the quay, off the water by the outer\nstrip where the boundary leaves it that much, with no gate there but the bridge's. On a coast, or on the bank of a river\nthat does not bound the stage, the trace may be an **open chain**",
+  "why": "C-0801; the wall at a bounding river is a closed ring."
+ },
+ {
+  "id": "B-21",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "and a river through the town keeps its water gates.",
+  "new": "and a river the walls cross keeps its water gates.",
+  "why": "C-0801; bank.ts roles (`crossed`): a bounding river runs through no wall and has none."
+ },
+ {
+  "id": "B-22",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "runs along a sea or lake shore for at least `gate.waterfrontShare` of its length (walled; J-A46.42)",
+  "new": "runs along a sea or lake shore, or along a river that bounds the town, for at least `gateLaw.waterfrontShare` of its length (walled; J-A46.42)",
+  "why": "C-0801; siting/bank.ts `frontShare`, `gatesByWater`; walls.json gateLaw waterfrontShare 0.1. At M0 the bounding river's front alone is read."
+ },
+ {
+  "id": "B-23",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "(unwalled; 450 m at CITY). The existing",
+  "new": "(unwalled; 450 m at CITY), counted for a ribbon, as `c` is, on the boundary of the stage before it, for its own runs\nout and back along every road. The existing",
+  "why": "C-0790 (5); mainRoads.ts header S5b."
+ },
+ {
+  "id": "B-84",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "nearest junction on an existing primary *outside*",
+  "new": "nearest junction on a standing main road (`primary` or `through`) *outside*",
+  "why": "C-0750, C-0790; growth/mainRoads.ts, head, S5b (the nearest junction on an existing main road outside the previous enceinte); beyond a gate the road is `through`"
+ },
+ {
+  "id": "B-24",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "when `N_k ≤ c` it spawns none and the crossings are the stage's gates.",
+  "new": "when `N_k ≤ c` it spawns none and the crossings are the stage's gates.\nA destination keeps half the even spacing, 0.5 · 360° ÷ `N_k`, from every crossing and every other destination: always in an\nunwalled stage, where one that finds no such place is not laid and is reported (`short`); by preference in a walled one,\nwhere only `gateLaw.apartM` (100 m) from the next gate never yields. None stands on the quay of a river that bounds the\ntown. A pick whose course fails is drawn again at most three times, each at least four lattice steps from every place\ntried — in a walled stage, which owes its gates, three times more among the places nearer than that spacing. An unwalled\nstage's road is first laid **forked**: it parts from a standing main road (`through` or `primary`) outside the boundary, at\nleast 60 m beyond it along the roads and, where there is any such place, 500 m from the frame, on the least-cost course to\nthe frame at its pick's bearing, or where that place is shut off to the nearest one it reaches that lies beside no road; the\nway along the standing road counts 0.87 of open ground, the ground within three lattice steps of a road three times. It\nmeets the boundary nowhere, and no two roads of the stage leave one vertex. Only with no such course does it leave by its\npick, as a walled stage's does. No spawned road crosses its stage's boundary twice; each keeps 45 m off the line of a wall\n— the stage's own, or in an unwalled stage the last one — but within 80 m of its gate, wherever such a course exists; and it\nleaves the map as S4's do (§4.3 *Result*). These distances and factors are our own.",
+  "why": "C-0750, C-0790, C-0802; mainRoads.ts FORK_OUT_CM, FORK_OFF_FRAME_CM, FORK_ALONG, FORK_BESIDE(_STEPS), FOOT_CM, GATE_ROOM_CM; slice.ts GATE_REDRAWS 3; walls.json gateLaw.apartM 100. Design-sentences.json's draft with the ground beside a road, the wall's foot and the gates' distance added."
+ },
+ {
+  "id": "B-85",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "so each spawned primary crosses the boundary on ground part 0 and is a main gate",
+  "new": "so each spawned primary of a walled stage crosses the boundary on ground part 0 and is a main gate",
+  "why": "C-0790; growth/mainRoads.ts, head, S5b: an unwalled stage's forked road meets the boundary nowhere, and that stage has no gate"
+ },
+ {
+  "id": "B-25",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "each epoch stage whose `N_k` exceeds its crossings adds ≥ 1 primary;",
+  "new": "each epoch stage whose `N_k` exceeds its crossings adds ≥ 1 primary or, unwalled, reports every one it owes short or unserved;",
+  "why": "C-0750; mainRoads.ts `short`, `Unserved`."
+ },
+ {
+  "id": "B-26",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "A stage with no seed inside its boundary (no\narterial junction or gate plaza) grows nothing,",
+  "new": "The lanes of a ribbon's rows and clusters\n(S5a) are laid before the queue, each a `lane` from a T on its road to a dead end,\na crossroads where it runs over a way; no street starts on one, and one the\nkernel refuses is reported and stops nothing. A stage with no seed inside its boundary (no\narterial junction or gate plaza) grows nothing,",
+  "why": "C-0860; growth/proposals.ts (the boundary's `lanes`), boundary.ts `GivenLane`."
+ },
+ {
+  "id": "B-27",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "a street that left the same way on its other side is no such neighbour while that way lies between the two;",
+  "new": "a street that left the same way on its other side is no such neighbour while that way lies between the two;\n  a street never hooks back over a way it has just crossed: whatever moves a step's end off its line is read from the last\n  crossing on; a street that stops where another way stands ends in a T;",
+  "why": "C-0821, C-0820; growth/legality.ts header, prune.ts / proposals.ts `joinEnds`."
+ },
+ {
+  "id": "B-28",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "proposal reaching the setback band stops there.",
+  "new": "proposal reaching the setback band stops there; no street goes on from a point on\n  or past such a line, a shore, a reservation or the stage's boundary, however near.",
+  "why": "C-0820; growth/legality.ts (no street goes on from a point on or past a line that is no way)."
+ },
+ {
+  "id": "B-29",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "spines that run beyond the boundary (FTG-18) —",
+  "new": "spines that run beyond the boundary (FTG-18), each cut to a dead end where its last step leaves the stage's land, its\n  outline and its clusters' rings —",
+  "why": "C-0820, C-0860; growth/prune.ts `exitOf`."
+ },
+ {
+  "id": "B-30",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "the level set grows\nto cover the shortfall,",
+  "new": "the level set grows\nto cover the shortfall (a ribbon's over its own field, its lanes and clusters kept\nand the clusters' land off its quota, that of a cluster the wider edge takes in too),",
+  "why": "C-0790 (6), C-0860; capacity.ts with clusters.ts `widerRibbon`."
+ },
+ {
+  "id": "C-08",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "| 37–45 m (applied by S8; the lo re-fitted at M-1 on MFCG's intramural blocks, E12) |",
+  "new": "| 30–45 m (applied by S8; M-1's fit on MFCG's intramural blocks gives 37 for the lo, E12, not taken: C-0780) |",
+  "why": "C-0780 (2), (4); packages/tables/data/regimes.json dense_core.blockDepthFloorM [30, 45]"
+ },
+ {
+  "id": "B-31",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "| outside the last enceinte along arterials |",
+  "new": "| outside the last enceinte along arterials, with rows along the wall and loose clusters (S5a *The ribbon*) |",
+  "why": "C-0790, C-0860."
+ },
+ {
+  "id": "C-09",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "(FTG C17) — as one closed ring carrying\n`district_bound`, clipped to the frame;",
+  "new": "(FTG C17), or a ribbon town's outline (below) — as one closed ring carrying\n`district_bound`, clipped to the frame;",
+  "why": "C-0791, C-0920; packages/layout/src/districts/perimeter.ts settlementPerimeterRung, pipeline/base.ts (S6Input.ribbon)"
+ },
+ {
+  "id": "C-10",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "hinterland pseudo-district and every face inside to a grown district, so the",
+  "new": "hinterland pseudo-district and every face inside to a grown district, but for a scrap a wall strip takes (*Merges and\nscraps*) and the small open parts of a ribbon town (both below), so the",
+  "why": "C-0565 (2), C-0791 (3); packages/layout/src/districts/stage.ts (leftOpen, scraps.toStrips), s6.json open.leastM2"
+ },
+ {
+  "id": "C-11",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "**Grower (CONFIDENCE B9).** Seeds",
+  "new": "**A ribbon town's outline (C-0791, C-0860, C-0920; ours).** A **ribbon town** is one whose last stage with land is\nunwalled and lies outside a wall. It takes no offset, because its ribbons already hold the depth of their plots: its\nperimeter is the **town's outline**, the outer ring of the last stage's edge and all the land inside the last wall taken\ntogether, so no land inside the wall falls to the hinterland. Of several rings the largest is taken, and an outline\npinched at a vertex gives its largest lobe. Where the edge crosses a water gate's chord, the water it holds beyond the\nwall there is the river's, unless ground of the stage hangs on the town by that water alone; the outline runs over the\nwhole chord with no vertex on it, so the wall over the water stays one edge. S5's records keep the edge itself. Each\nloose cluster of plots the stage laid apart from its edge (§4.4) is one more closed `district_bound` ring beside the\nperimeter: the land inside it is the town's, the land between the hinterland's. A connected part of the land outside the\nlast wall smaller than `s6.open.leastM2` (1 000 m²) is no district: the hinterland owns it, reported.\n\n**Grower (CONFIDENCE B9).** Seeds",
+  "why": "C-0791 (1)–(3), C-0860 (4), C-0920 (2), (3); packages/layout/src/growth/boundary.ts townOutline, packages/layout/src/districts/perimeter.ts regionRing, stage.ts S6Input.ribbon / loose, s6.json open.leastM2"
+ },
+ {
+  "id": "C-12",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "`N_d` seeds in all (below). A grower",
+  "new": "`N_d` seeds in all, seated as *Where the seeds stand* (below) says. A grower",
+  "why": "C-0565 (3); packages/layout/src/districts/seeds.ts placeSeeds, wardSeat"
+ },
+ {
+  "id": "C-13",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "merges into the neighbour with the longest shared edge, except one grown",
+  "new": "merges into the neighbour with the longest shared edge (*Merges and scraps*, below), except one grown",
+  "why": "C-0565 (1), (2); packages/layout/src/districts/grow.ts"
+ },
+ {
+  "id": "C-14",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "seeds over the settlement's\nland A (FTG's 10 ha anchor",
+  "new": "seeds over the settlement's\nland A, in a ribbon town the land inside the last wall alone (FTG's 10 ha anchor",
+  "why": "C-0791 (4); packages/layout/src/districts/stage.ts (landHa, nd, bandHa), law.ts countLaw"
+ },
+ {
+  "id": "C-15",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "**Quarters (MFP-10, VIS-4; J-P2, J-P28, J-I1).** After typing",
+  "new": "**Where the seeds stand (C-0565; ours).** A **compartment** is a run of claimable faces joined across edges that pass the\nedge test; no grower leaves it. The other features take their faces first. The ward of a gate or a bridgehead then sits\non the smallest free face within `s6.ward.reachM` (100 m) of its point, on the point's own side of the wall and never\nacross water or the wall line, in a compartment that reaches the band's floor. At most `max(1, ⌊N_d · (t − 1) / t⌋)` such\nwards stand, `t` = 1.5 the band's top, so a third of `N_d`: with more of them, holding next to nothing, the other districts\ncould not hold A below the band's top. The smallest seats stand first, the rest are dropped and reported. The remainder\ngoes compartment by compartment, at M0 by land alone (C-0245): one seed to each that reaches the floor and has none, the\nlargest first, then each next one to the compartment whose share of the land most exceeds what its seeds will grow to.\nInside a compartment a seed takes the face farthest from the seeds of full rate already there, the first one the face\nnearest the centroid; four rounds of Lloyd's relaxation then even out the remainder, the features fixed.\n\n**Merges and scraps (C-0565; ours).** Growth never crosses a street; a merge may. A small district merges across the\nlongest shared edge that passes the edge test and makes no hole; a remainder or leftover district with none merges\nacross the longest one that only a street bars. No district joins another across a wall line or water. A small district\nthat is no scrap merges only while more than `N_d − 1` districts that are no scraps stand. A **scrap** — a remainder or\nleftover district below the floor whose 2 · area ÷ perimeter is under `s6.scrap.widthM` (20 m) — goes whatever the\ncount: as above, else its faces to the wall strip of its own side, else to a district across a setback line or a street,\nelse to a strip across the wall line; one that none of these takes stays, reported. **The count step:** while more than\n`N_d + 1` districts stand, a remainder or leftover district and a neighbour across a passing edge or a street merge, the\nsmallest union below the band's top first, one with a district of rate below 1 after those, one past the top last; the\nsmaller goes into the larger, and a feature's district survives. So the count comes to `N_d ± 1` wherever the faces and\nthe barriers allow it.\n\n**Outside the last wall (C-0791, C-0860; ours).** In a ribbon town all `N_d` seeds stand inside the last wall, and a point\nfeature outside it, such as a far bridgehead, is not seeded, reported. The land outside goes to the leftover rule, its\ndistricts **beside** the count: neither the merge's stop nor the count step reads them, and the count step moves none. A\nsmall one merges with its neighbours out there, a ribbon's two sides across its gate road among them; a district in a loose\nring merges across no street, so a main road through the ring leaves one on each hand, however small. A scrap there is\nthinner than `s6.scrap.apartWidthM` (10 m), or than 20 m where a face of it meets the wall's line, so a row of plots one\nplot deep is none; a way that ends inside a face is no edge of its outline.\n\n**Quarters (MFP-10, VIS-4; J-P2, J-P28, J-I1).** After typing",
+  "why": "C-0565 (1)–(4), C-0791 (4)–(6), C-0860; packages/layout/src/districts/law.ts wardLimit, seeds.ts wardSeat, grow.ts, s6.json ward.reachM, scrap.widthM, scrap.apartWidthM"
+ },
+ {
+  "id": "C-16",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "recorded as the town's `FieldBands` (§2.5), with the band set's ids\n  in order and its middle designation.",
+  "new": "recorded as the town's `FieldBands` (§2.5), with the band set's ids\n  in order, its middle designation and, for prosperity, the order of the town's districts (below).",
+  "why": "C-0781 (7); packages/layout/src/fields/cuts.ts quarterOrder, pass1.ts"
+ },
+ {
+  "id": "C-17",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "**interpolate linearly between band rows along the value**, so quarters blend at their edges.",
+  "new": "**interpolate linearly between band rows along the value**, so quarters blend at their edges.\n* **S8 reads a district's place in the town (C-0781; ours).** The mean over a district lies further in than the values\n  it is made of, so by its mean hardly a district would ever be rich. S8, which needs one prosperity value for a whole\n  district (§4.6), therefore reads its **place**: the share of the districts' land that is poorer. Another district's\n  land counts by a linear ramp over the difference of the two means, from minus to plus the hysteresis; its own counts\n  by half; the place is ½ where there is no land. The order it reads — each district's mean and land, in lineage order —\n  is recorded with the cuts (`FieldBands.order`, §2.5), and band rows are read at the place between the **default**\n  shares' cuts (0.011, 0.022, 0.239, 0.674, 0.891). A district's density, and its prosperity wherever another rule reads\n  it whole, stays the area-weighted mean.",
+  "why": "C-0781 (7); fields/cuts.ts placeInOrder, quarterOrder, pipeline/base.ts (prosperity: placeInOrder(…), density: districtValue(…))"
+ },
+ {
+  "id": "C-81",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "the measured bent cut as a kernel transaction, per district, with",
+  "new": "the measured bent cut, planned on a copy and written once, with",
+  "why": "C-0781 (1); packages/layout/src/infill/plan/fabric.ts, plan/write.ts"
+ },
+ {
+  "id": "C-18",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "S8 runs per district (one batch each, districts in lineage order in the generation worker) on every coarse face of the\n",
+  "new": "S8 runs in the generation worker, each district planned on a copy and the plans written one batch for each group of\ndistricts that share no corner (step 8), on every coarse face of the\n",
+  "why": "C-0781 (1); packages/layout/src/infill/plan/groups.ts, plan/fabric.ts"
+ },
+ {
+  "id": "C-19",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "from the granularity law's plot depths at the district's pass-1 band, §4.7,",
+  "new": "from the granularity law's plot depths at the district's place in the town's prosperity (§4.5), §4.7,",
+  "why": "C-0781 (7); pipeline/base.ts placeInOrder"
+ },
+ {
+  "id": "C-20",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "on `kerb(F)` of the current L1 faces, inserts each accepted lane at L1 in the district's transaction, extended to\nthe crossed spine as a T-junction (step 7), and recurses on the children's kerbs; S9's",
+  "new": "on `kerb(F)` of the faces of the district's copy, lays each accepted lane there, extended to\nthe crossed spine as a T-junction (step 7), and recurses on the children's kerbs; the proved plan is written at L1 once\n(step 8), and S9's",
+  "why": "C-0580, C-0639, C-0781; packages/layout/src/infill/plan/ladder.ts planDistrict, plan/town.ts, plan/write.ts"
+ },
+ {
+  "id": "C-21",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "S8 calls `FabricStrategy.partition(district, seam, ctx)` for the district's `fabric` row; the base\nregisters `BentCutFabric` for `bent-cut`;",
+  "new": "S8 asks the strategy of the district's `fabric` row: `FabricStrategy.partitionAll` once, with all of\nits districts of that row, where the strategy has that member, else `partition(district, seam, ctx)` district by district.\nThe base registers `PlannedFabric` for `bent-cut`, which plans on copies and writes once (step 8); `BentCutFabric`, the\nsame recipe cutting on the arena itself, stands behind it as the last resort;",
+  "why": "C-0781 (1); packages/layout/src/infill/plan/fabric.ts PlannedFabric, bentCutFabric.ts FabricStrategy.partitionAll, stage.ts"
+ },
+ {
+  "id": "C-22",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "run in S8's district batch whatever the fabric",
+  "new": "run in the batch that writes the district, whatever the fabric",
+  "why": "C-0781 (1); packages/layout/src/infill/plan/write.ts loaderOf"
+ },
+ {
+  "id": "C-23",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "plot-depth band the granularity law gives the district at its pass-1 band (",
+  "new": "plot-depth band the granularity law gives the district at its prosperity place (§4.5) (",
+  "why": "C-0781 (7); pipeline/base.ts, packages/layout/src/infill/granularityBands.ts blockDepthRange"
+ },
+ {
+  "id": "C-24",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "the depth rows and the\n   regime floors are re-fitted at M-1 under this reading (E12, 2026-10-04; §13.5's blocks row).",
+  "new": "M-1 fitted the depth\n   rows and the regime floors under this reading (E12, 2026-10-04; §13.5's blocks row), and the rows shipped are our own step\n   towards that fit, the regime floors unmoved (§4.7, §4.4; C-0780).",
+  "why": "C-0780 (2), (4), (5); packages/tables/data/granularity.json depthM (version 2), regimes.json blockDepthFloorM (version 1)"
+ },
+ {
+  "id": "C-82",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "Two bends never (3 / 519 in NG's measurement).",
+  "new": "Two bends never (3 / 519 in NG's\n   measurement), but for the short last legs of step 8's last cuts.",
+  "why": "packages/layout/src/infill/ladder.ts squaredFarEnd (a leg at either end)"
+ },
+ {
+  "id": "C-25",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "`cut.flattenM` = 0.7 m (provenance `own` — NG 1.2.2's two model units at a declared 0.35 m each, NG exporting no\n     metric (at that scale its median footprint short side reads 7.1–7.3 m; M-1, E11) — an inference; M-1 (E12) bounds it\n     from above — NG's lowest kept one-bend height is 0.59 m declared (1.68 model units), 3 of 731 kept bends lie below\n     0.7 m; with the rule applied, one-bend streets make up 0.658 against the recorded 0.660 — and §16 M0 (b)\n     calibrates it on NG's recorded faces (J-A37.01));",
+  "new": "`cut.flattenM` = 1.6 m, the value at which our cuts of NG's recorded faces bend as often as NG's own (provenance\n     \"M-1\", calibrated by §16 M0 (b); J-A37.01, C-0780). NG 1.2.2's own height is two model units, 0.7 m at a declared\n     0.35 m each — an inference, NG exporting no metric (at that scale its median footprint short side reads 7.1–7.3 m;\n     M-1, E11);",
+  "why": "C-0780 (7) (J873); packages/tables/data/cut.json settings.flattenM 1.6"
+ },
+ {
+  "id": "C-26",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "keeps the corner sharp with probability `s + (1 − s) · min(1, w_min / ℓ)`, where",
+  "new": "keeps the corner sharp with probability `s + (1 − s) · min(1, w_c / ℓ)`, where",
+  "why": "C-0780 (7), C-0781 (3); packages/layout/src/infill/planner.ts filletOf, sharpChance"
+ },
+ {
+  "id": "C-27",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "the legs' unit directions (no trigonometric call), and `w_min`\n   is the district's minimum plot frontage (the low end of `GranularityLaw.bands(…).frontageM` at its pass-1 band, §4.7) —",
+  "new": "the legs' unit directions (no trigonometric call), and\n   `w_c` is `cut.arc.frontageFactor` (1.75; provenance \"M-1\", C-0780) times `w_min`, the district's minimum plot frontage\n   (the low end of `GranularityLaw.bands(…).frontageM` at its prosperity place, §4.5, §4.7) —",
+  "why": "C-0780 (7), C-0781 (3), (7); packages/layout/src/infill/planner.ts filletOf, packages/tables/data/cut.json arc.frontageFactor 1.75"
+ },
+ {
+  "id": "C-28",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "sampled in equal chords no shorter\n   than `w_min` or the lattice minimum edge; an arc",
+  "new": "sampled in equal chords no shorter\n   than `w_c` or the lattice minimum edge; an arc",
+  "why": "C-0781 (3); packages/layout/src/infill/planner.ts filletOf (floor)"
+ },
+ {
+  "id": "C-29",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "NG's measured filleted share — 0.538 of its one-bend cuts on its formula seeds\n   (M-1, E15; 53 % on the two fixture maps) — is this rule's output on NG's faces (the fillet bar of §13.5).",
+  "new": "NG's filleted share is 0.464 on the cuts inside its recorded faces, the set our cuts\n   are made on, and 0.538 over every one-bend street of its formula seeds (M-1, E15): the first is the fillet bar's (§13.5).",
+  "why": "J857; bench/src/bentcut-ng/verdicts.ts recordedFillet (111 of 239)"
+ },
+ {
+  "id": "C-30",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "(an antenna end becomes a T-junction; a hole is joined by\n   `connectHole`, §3.4).",
+  "new": "(an antenna end becomes a T-junction; a hole is joined by\n   `connectHole`, §3.4); on a lane the face walks along both sides, the walk read is the one with the cut on its left.",
+  "why": "Q290, C-0580; packages/layout/src/infill/plan/judge.ts, plan/ladder.ts cutOnLeft"
+ },
+ {
+  "id": "C-31",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "Then\n   `splitFace(F, cut)` as a transaction; reject if either child violates `minEdge`, min angle or the class's minimum block\n   width. The **ladder**,",
+  "new": "Then\n   the cut is tried **on the copy**, a plain net of the district's L1 faces (§3.4): laid there, and taken\n   out again if a child fails the block's class floor, an end falls in the portal gap, or a child's kerb would taper to a\n   needle beside it. **The floor of a child:** `minEdge`; the plot's min angle (§4.7); the short side of its smallest box at\n   least the band's shallowest plot depth `d_lo`; and its largest inscribed circle at least 0.58 · `d_lo` across, because\n   the box of a bent sliver is as wide as its bend and only the circle as wide as the sliver (0.58 lies below 2 − √2, the\n   least a triangle's circle has of its box's short side). The **ladder**,",
+  "why": "C-0580, C-0781 (1), (5); packages/layout/src/infill/plan/judge.ts underFloor, LEAST_CIRCLE, plan/ladder.ts tryOn"
+ },
+ {
+  "id": "C-84",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "   block; the slide draws nothing and is reported as",
+  "new": "   block (what always succeeds is the contact rule: a child under its floor still refuses a candidate); the slide draws\n   nothing and is reported as",
+  "why": "packages/layout/src/infill/plan/ladder.ts (rung c: tryOn may refuse every foot, then unresolved)"
+ },
+ {
+  "id": "C-32",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "a larger face reaching (d) is cut by (c) again — that\n   slide, never a repeat of a refused cut. No rung restarts anything above F. Every district",
+  "new": "such a face tries\n   only the first of (c)'s candidates the contact rule passes before it. A larger face takes the whole slide, then once\n   more the cuts (c), (b) and (a) lost only because an end came out of square at a line without a spine (step 7), now\n   laid straight with each such end turned square over a short last leg; if none stands, F stays whole as a block,\n   reported `unresolved`. None of these rungs restarts anything above F.\n   **The write and its rung (`commit`; C-0639, C-0781).** Districts in lineage order go each into the first group that\n   holds none it shares an outline corner with. A group's districts are planned from the state the group begins in, so\n   no plan depends on the order of planning; each finished plan is proved whole, and the proved plans are written in one\n   batch, by the kernel's loader of a proved subdivision. A refused batch is written district by district. A plan the\n   proof or the write refuses bars the lane the refusal names, and its district is planned again without it, at most 8\n   times; after that, or where no lane can be named, `BentCutFabric` cuts the district whole on the arena. This rung\n   alone restarts above F, and never outside its district; a district refused there too stays uncut, reported. Every\n   district",
+  "why": "C-0580, C-0639, C-0640, C-0781 (1), (2); packages/layout/src/infill/plan/ladder.ts (rungs c, d, unresolved), ladder.ts squaredFarEnd, plan/groups.ts MOST_COMMITS, plan/write.ts"
+ },
+ {
+  "id": "C-33",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "on 10⁵ random concave and holed faces the ladder ends in ≤ 6 kernel\n   calls and the face count never decreases;",
+  "new": "on 10⁵ random concave and holed faces the ladder ends in ≤ 6 kernel\n   calls (a try on the copy is counted as work and is no kernel call, a lane written is one) and the face count never\n   decreases;",
+  "why": "C-0580, C-0781; packages/layout/src/infill/plan/ladder.ts ownCount"
+ },
+ {
+  "id": "C-34",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "`L_ref` the district OBB's major extent (its working major-axis length), and `p`",
+  "new": "`L_ref` the district OBB's major extent (its working major-axis length) as the stage begins, and `p`",
+  "why": "C-0580; packages/layout/src/infill/plan/groups.ts readEntry"
+ },
+ {
+  "id": "C-35",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "11. **Recurse** on both children with their own sub-streams.",
+  "new": "11. **Recurse** on both children with their own sub-streams. A face's key is the lineage hash of its parent face's key and\n   its place there, 1 or 2 (at the root the coarse face's own); its draws, its lane with the lane's junctions and portals,\n   and its block hang on that key, so a change of one cut changes no key but of what lies under it (C-0580).\n   **A kerb in several parts.** Where the corridors close a neck of F, `kerb(F)` stands in parts. The ladder plans on the\n   largest; a further part goes with the child that holds it. When F stops, the largest part is the block, and each further\n   part of at least `e_lo²` takes its turn, the larger first: it stops as further land of the same block, or is cut. A\n   smaller part is counted, not recorded; no cut crosses land already recorded.\n   **The kerb a block records** is the finished net's: it is read again where a street has since ended at a corner of it or\n   its face was cut again, at the end of the district and of the stage. Land no longer found keeps its record\n   (`W_BLOCK_SEED_LOST`); a block whose kerb cannot be read counts its face's ground as built and as substitution residue\n   (`W_BLOCK_EDGE_UNREAD`).",
+  "why": "C-0580 (Q241, Q220, Q286), C-0781 (6); packages/layout/src/infill/plan/ladder.ts byTree / PLACE, allLand, settled, ground"
+ },
+ {
+  "id": "C-36",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "of thickness on NG), which 0.6 × the re-fitted `modest` plot depth of 36 m reproduces, where",
+  "new": "of thickness on NG), which 0.6 × the 36 m of M-1's fit for `modest` reproduces (19.2 m at the row shipped, 32 m, §4.7), where",
+  "why": "C-0780 (5); packages/tables/data/granularity.json modest.depthM [22, 42], packages/layout/src/infill/granularityBands.ts bandPlotDepth, DEEP_FACTOR"
+ },
+ {
+  "id": "C-37",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "inserted as L1 spines in S8's own district batch (S10 never writes L1, §4.1)",
+  "new": "laid as L1 spines in the district's own plan (S10 never writes L1, §4.1)",
+  "why": "C-0580, C-0781; packages/layout/src/infill/plan/ladder.ts makeBlock, plan/write.ts"
+ },
+ {
+  "id": "C-38",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "Its keep-test is\n§13.5's court share per class.",
+  "new": "Its keep-test is\n§13.5's court share per class.\n\n**A spine's line, and a spine refused (C-0580, C-0781; ours).** A back lane's line passes the centre of the block's\nlargest inscribed circle; a through-alley is tried first across the centre of its smallest box, where that lies inside the\nkerb, and then across the circle's. Where the line at the circle's centre meets a hole, the two parallels beside the hole\nare tried. No spine ends beside the end of a street wider than the one it lands on, nearer to it than the two half-widths\ntogether. A back lane refused because a half would be too narrow is tried once as an alley where the\n`interior.laneFallsToAlley` cell of the district's band says so — `squalid` to `comfortable` yes, `prosperous` and `rich`\nno; a discrete cell, never interpolated — and the block then records `through_alley`. Where no spine stands the block keeps\n`rear_plots`, never a court, so refusals do not raise the court share (`W_DEEP_SPINE_REFUSED`).",
+  "why": "C-0580 (Q119, Q270), C-0780 (6), C-0781 (4); packages/layout/src/infill/plan/refused.ts fallingSpines, besideWiderEnd, packages/tables/data/interior.json laneFallsToAlley"
+ },
+ {
+  "id": "C-39",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "| depth (m; M-1 2026-10-04, E12) |",
+  "new": "| depth (m; our step to M-1's fit, below) |",
+  "why": "C-0780 (5); packages/tables/data/granularity.json depthM"
+ },
+ {
+  "id": "C-40",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "| 16–32 |",
+  "new": "| 14.5–28 |",
+  "why": "C-0780 (5); packages/tables/data/granularity.json poor.depthM"
+ },
+ {
+  "id": "C-41",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "| 24–48 |",
+  "new": "| 22–42 |",
+  "why": "C-0780 (5); packages/tables/data/granularity.json modest.depthM"
+ },
+ {
+  "id": "C-42",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "| 33–64 |",
+  "new": "| 30.5–48.5 |",
+  "why": "C-0780 (5); packages/tables/data/granularity.json prosperous.depthM"
+ },
+ {
+  "id": "C-43",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "| 40–96 |",
+  "new": "| 36.5–66.5 |",
+  "why": "C-0780 (5); packages/tables/data/granularity.json rich.depthM"
+ },
+ {
+  "id": "C-44",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "(The depth rows are M-1's re-fit, E12: `modest` fitted on NG's `area`-template blocks at `medium` under §4.6 step 1's\nper-face stop threshold, the other rows moved by its lo and hi ratios, 1.32 and 1.61; the rung depth factors stand.",
+  "new": "(M-1 fitted the depth rows, E12: `modest` 24–48 m on NG's `area`-template blocks at `medium` under §4.6 step 1's per-face\nstop threshold, the other rows moved by its lo and hi ratios, 1.32 and 1.61, to 16–32, 33–64 and 40–96 m. The rows shipped\ngo two thirds of the way there, our own choice (C-0780); the upper ends of `prosperous` and `rich` are the largest pair\ntried at which blocks over 7 000 m² hold at most 5 % of the block land. The rung depth factors stand.",
+  "why": "C-0780 (2), (5); packages/tables/data/granularity.json depthM"
+ },
+ {
+  "id": "B-32",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "crossings on ground part 0 (§4.4 S5b), a carried way standing before a stage",
+  "new": "crossings on ground part 0 (§4.4 S5b) with the older wall's gates on a stretch two walls share (§4.4 S5a *Two walls*), a carried way standing before a stage",
+  "why": "C-0802; shared.ts `gatesOf`."
+ },
+ {
+  "id": "C-45",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "the hinterland on both banks (0 district faces outside the\n   perimeter; fixture §13.2)",
+  "new": "the hinterland on both banks (0 district faces outside the\n   perimeter and its loose rings, §4.5; fixture §13.2)",
+  "why": "C-0791 (2), C-0860; packages/layout/src/districts/stage.ts S6Input.loose"
+ },
+ {
+  "id": "C-46",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "(`BentCutFabric` now;",
+  "new": "(`PlannedFabric` now, §4.6;",
+  "why": "C-0781 (1); packages/layout/src/infill/plan/fabric.ts"
+ },
+ {
+  "id": "C-47",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "never live roster state, §4.7), only for faces within §4.6 step 8 (d)'s area bound |",
+  "new": "never live roster state, §4.7), only for faces within §4.6 step 8 (d)'s area bound, a larger one left whole and reported → in S8, for a finished plan the proof or the write refuses, the rung `commit`: the lane named barred and the district planned again, at most 8 times, then cut by the ladder on the arena |",
+  "why": "C-0639, C-0781 (2); packages/layout/src/infill/plan/groups.ts MOST_COMMITS"
+ },
+ {
+  "id": "B-33",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "→ route to the nearest reachable junction, the destination `unserved`",
+  "new": "→ for a road out, another place at the frame (§4.3 *Routes*) → route to the nearest reachable junction, the destination `unserved`",
+  "why": "C-0605; backbone stage.ts `outwardCourse` (rungs with target `bank`, `rim`)."
+ },
+ {
+  "id": "A-21",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "two gate routes cross the stage-1 boundary at one point → re-draw the later gate pick (≤ 3)",
+  "new": "two gates of stage 1 stand within `gateLaw.apartM` of one another → re-draw the later gate pick (≤ 3)",
+  "why": "C-0603: walls.json gateLaw.apartM"
+ },
+ {
+  "id": "A-22",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "re-offset with a larger radius → topology-preserving union-simplify (`booleans`, §3.7)",
+  "new": "the wall's course (§4.2 S3 (9)) → where none holds, or its batch is refused, the plain trace on the boundary, its gates where they were → topology-preserving union-simplify (`booleans`, exact, §3.7)",
+  "why": "C-0650: packages/layout/src/enceinte/commit.ts traceWithStrips, rungs.ts (no re-offset)"
+ },
+ {
+  "id": "B-34",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "| S5's growth (§4.4) |",
+  "new": "| S5's growth (§4.4); `growth.mainroad` gives every stage k ≥ 2 that holds land one block of 32 picks, one uniform per whole degree of bearing, whatever the stage needs, so a count of up to 32 moves no later stage's numbers |",
+  "why": "C-0750; mainRoads.ts (32 × 360 a stage), siting/gates.ts `bearingDraws`."
+ },
+ {
+  "id": "E-08",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "S3's land (§4.3 *Lattice and costs*)",
+  "new": "S3's land (§4.2 S3 (3))",
+  "why": "Joined: the land's factor is defined in A-08's text; §4.3 points there (B-01)."
+ },
+ {
+  "id": "E-07",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "S5's last stage outside the enclosure (§4.4 S5a *Boundary*)",
+  "new": "S5's last stage outside the enclosure (§4.4 S5a *The ribbon*)",
+  "why": "Joined: the rule the row points to stands in B-14's paragraph."
+ },
+ {
+  "id": "C-85",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "the cell for S8 blocks and lanes;",
+  "new": "the face of S8's cutting tree for\n  its blocks, lanes, junctions and portals (its fixed place there the creation index, §4.6 step 11);",
+  "why": "C-0580 (7); packages/layout/src/infill/plan/ladder.ts PLACE, next, mint"
+ },
+ {
+  "id": "C-86",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "S5c growth run, the district's S8 run (for `baseLane` portals) or the creating edit for portals;",
+  "new": "S5c growth run or the creating edit for every other portal;",
+  "why": "C-0580 (7); packages/layout/src/infill/plan/ladder.ts (PLACE.portals on the face's key)"
+ },
+ {
+  "id": "B-35",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "(+ ≈ 4 ms only when a moat is carved and `T` is recomputed after S3's L0 batch)",
+  "new": "(made once more when S5 begins, §4.4 S5a, in S5's row)",
+  "why": "C-0790; mainRoads.ts `growthStart`."
+ },
+ {
+  "id": "B-83",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "S3's shortest-path tree reused for every plaza-anchored route at epoch 0)",
+  "new": "S3's gate routes taken as solved, its shortest-path tree reused for every other plaza-anchored route at epoch 0)",
+  "why": "C-0604; siting/routes.ts `wayIn`; the same fact as B-82 in the time budget"
+ },
+ {
+  "id": "B-36",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "(later boundaries are level sets of S3's one travel-cost field, re-settled incrementally — no per-stage field)",
+  "new": "(later boundaries are level sets of one travel-cost field, made anew once when S5 begins and re-settled incrementally; a ribbon's, and a walled stage's at a river that bounds the town, of a field of its own)",
+  "why": "C-0790, C-0801; boundary.ts `ribbonField`, mainRoads.ts `walledField`."
+ },
+ {
+  "id": "D-82",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "(one `tileRings` overlay)",
+  "new": "(one `tileRings` cut)",
+  "why": "M0-a-08 S7 (C-0660): kernel/src/arr/tileRings.ts `tileRings` makes one `cutRegion`, no overlay"
+ },
+ {
+  "id": "D-21",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "by input family — random,\nconstructive, mandatory-only, and the arrangement's buffer and `offsetFace` families, none split —",
+  "new": "by input family — random,\nconstructive and mandatory-only, none split —",
+  "why": "M0-a-08 S7 (C-0660, which supersedes C-0231's classes of refusals): testkit/test/kernel/arr-booleans-buffers/register.test.ts (`refused`: none, and none may be)"
+ },
+ {
+  "id": "D-22",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "against `insertChain`'s cap and holds its own to 1 per 10⁴. (4) ",
+  "new": "against `insertChain`'s cap and holds its own to 1 per 10⁴; a region\noperation (§3.7) has no cap, for it refuses only what it says of its input — an empty or collapsed result, a face not\nconvex, a piece with a hole, a coordinate off the range — and any other refusal of it fails the run. (4)\n",
+  "why": "M0-a-08 S7 (C-0660): testkit/src/invariants/primitives.ts (a region operation's `E_INVARIANT` is a problem of the run), testkit/test/kernel/arr-booleans-buffers/support.ts *OUR ENGINE'S REFUSALS*"
+ },
+ {
+  "id": "D-23",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "no edge\nshorter than `minEdge` from any writer, after every insertion and every warp step, ",
+  "new": "no edge\nshorter than `minEdge` in an arena, after every insertion, every load of a planned sub-division and every warp step,\n",
+  "why": "M0-a-08 S7 (C-0660), C-0557: kernel/src/arr/onePass.ts; kernel/test/faces/loadSubdivision.fuzz.test.ts"
+ },
+ {
+  "id": "D-24",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "on booleans, `tileRings` (each ring's pieces against the oracle's\nresult for that ring less every earlier ring, and a refusal — detail `overlap` — exactly where that result has a hole on\na case whose rings keep §2.6's composition contract, at least `attractCm` apart except at their joints, so the overlay\nmoves no vertex (§3.4); on any other case a refusal only where that result has a hole or two of its boundary parts lie\nwithin `attractCm` of each other, which attraction may join (§3.7)) and buffers, split by attraction (§3.7) —\nunattracted cases with equal face counts and symmetric difference ≤ perimeter × 1 cm, attracted cases valid and within\nperimeter × √2 · `attractCm`, the harness reporting both shares per operation and drawing ≥ 10⁵ unattracted cases per\noperation; ",
+  "new": "on booleans, buffers, offsets, insets and `tileRings`\n(each ring's pieces against the oracle's result for that ring less every earlier ring; a refusal — detail `overlap` —\nonly where an oracle's result has a hole, on the rings as drawn or rounded together, and pieces laid never where every\noracle that answers finds one on the rings rounded together), each case by §3.7's three rules for a region, and on\n`corridorUnion` split by attraction (§3.7) — unattracted cases with equal face counts and symmetric difference ≤\nperimeter × 1 cm, attracted cases valid and within perimeter × √2 · `attractCm` —, the harness reporting per operation\nand drawing ≥ 10⁵ strictly compared cases of each; a planned sub-division (§3.4) loaded leaves the arena the doors\nleave for the same lines, a record with a fault planted is refused and the arena untouched, a cut on the copy lands as\nthe insertion lands it or is refused, and every cut undone gives the copy a fresh reading gives; `exactRegionOfRecord`\nequal point for point to the region the kerb cuts from the arena;\n",
+  "why": "M0-a-08 S7 (C-0660 (7)): testkit/src/invariants/regionJudge.ts, testkit/test/kernel/arr-bands/support.ts `judgeTileResult`, `judge`; C-0557, C-0558, C-0560: kernel/test/faces/{loadSubdivision,loadSubdivision.fuzz,proveSubdivision,net,netLand,netRecord}.test.ts, kernel/test/arr/bands/exactPlain.test.ts"
+ },
+ {
+  "id": "D-25",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "clipped to tile as the faces of one overlay\n(§3.4's seed clip)",
+  "new": "clipped to tile by one cut\n(§3.4's seed clip)",
+  "why": "M0-a-08 S7 (C-0660): kernel/src/arr/tileRings.ts `tileRings`"
+ },
+ {
+  "id": "A-81",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "trace within 40 m of its boundary except along an",
+  "new": "trace within 40 m of its boundary,\n  or of a stretch of bank that stands for it (§4.2 S3 (9)), except along an",
+  "why": "C-0700: packages/layout/src/enceinte/course.ts (shores, inBand); the same exception as A-20"
+ },
+ {
+  "id": "C-48",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "a canal across the settlement perimeter — 0 district faces outside the perimeter,",
+  "new": "a canal across the settlement perimeter — 0 district faces outside the perimeter and its loose rings (§4.5),",
+  "why": "C-0791 (2), C-0860; packages/layout/src/districts/stage.ts S6Input.loose"
+ },
+ {
+  "id": "C-83",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "no cut bends twice; (T38-1)",
+  "new": "no cut of §4.6 steps 2–7 bends twice; (T38-1)",
+  "why": "packages/layout/src/infill/ladder.ts squaredFarEnd; packages/layout/src/infill/planner.ts planCut"
+ },
+ {
+  "id": "C-49",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "its chords no shorter\n    than `w_min` or the lattice minimum edge;",
+  "new": "its chords no shorter\n    than `w_c` (§4.6 step 6) or the lattice minimum edge;",
+  "why": "C-0781 (3); packages/layout/src/infill/planner.ts filletOf"
+ },
+ {
+  "id": "A-83",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "follows a sea or lake shore over at least a `gate.waterfrontShare` share",
+  "new": "follows a sea or lake shore, or a river that bounds the town, over at least a `gateLaw.waterfrontShare` share",
+  "why": "C-0800: packages/layout/src/siting/bank.ts frontShare, gatesByWater; the same rule as A-09 and A-12 Joined: the cell by its name in walls.json."
+ },
+ {
+  "id": "A-23",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "and every trace is smoothed by\n    exactly `wall.smoothPasses` passes with its gates,",
+  "new": "and every trace that is not its stage's\n    course (§4.2 S3 (9)) is smoothed by exactly `wall.smoothPasses` passes with its gates,",
+  "why": "C-0650: packages/layout/src/enceinte/commit.ts; a laid course is committed point for point"
+ },
+ {
+  "id": "C-50",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "have a median area below the town's median district area on ≥ 90 % of B-CITY seeds,",
+  "new": "have a median area below the town's median district area — in a ribbon town that of the districts inside the last\n    wall (§4.5) — on ≥ 90 % of B-CITY seeds,",
+  "why": "C-0791 (4), (5); bench/src/site/receipts.ts wardsBelow (wm < insideMedianHa)"
+ },
+ {
+  "id": "C-51",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "| the band rule, walled districts | P |",
+  "new": "| the band rule, walled districts; T / Y share and intramural dead ends are reported at M0 and gate from M1, because MFCG's are read on the streets between building outlines and ours, until footprints exist, on the true ways | P |",
+  "why": "J895 (Q272); bench/src/fusion-ng/stats.ts M1_MEASURES, NOTE_M1_MEASURE"
+ },
+ {
+  "id": "C-52",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "§4.6 step 1's plot-depth rows and regime floors were re-fitted at M-1 under its per-face stop threshold (E12, 2026-10-04), which meets this band's condition (item 34; J-A34.01);",
+  "new": "§4.6 step 1's plot-depth rows and regime floors were re-fitted at M-1 under its per-face stop threshold (E12, 2026-10-04), which meets this band's condition (item 34; J-A34.01), and the rows shipped are our own step towards that fit, the floors unmoved (§4.7, §4.4; C-0780);",
+  "why": "C-0780 (2)–(5); packages/tables/data/granularity.json, regimes.json"
+ },
+ {
+  "id": "C-53",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "fillet share within ± 0.05 of the share NG shows on identical face shapes (§4.6 step 6's rule predicts 209.9 of NG's 378 recorded corners where 200 were filleted; J-A41.01);",
+  "new": "fillet share within ± 0.05 of 0.464, the share NG shows on the recorded faces our cuts are made on (111 of its 239 cuts there; the 0.538 beside counts every street of its maps; J-A41.01);",
+  "why": "J857; bench/src/bentcut-ng/verdicts.ts recordedFillet, FILLET_TOL"
+ },
+ {
+  "id": "C-54",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "| buildings inside the outermost wall; extramural buildings within 100 m of an arterial |",
+  "new": "| buildings inside the outermost wall; extramural buildings within 100 m of an arterial; how much of a base CITY's land lies outside its last wall is drawn from our own range (§4.2 S2), not fitted to this row |",
+  "why": "packages/tables/data/ladder.json CITY stageRows.outsideShare [0.25, 0.45], ribbonShare 0.12; packages/layout/src/fixtures/flat.ts drawRings"
+ },
+ {
+  "id": "C-55",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "S8 infill (BentCutFabric),",
+  "new": "S8 infill (PlannedFabric),",
+  "why": "C-0781 (1); packages/layout/src/infill/plan/fabric.ts"
+ },
+ {
+  "id": "C-56",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "KernelResult<{ blocks: Block[]; ways: Way[] }>;\n  levelledUnits(",
+  "new": "KernelResult<{ blocks: Block[]; ways: Way[] }>;\n  partitionAll?(districts: AskedDistrict[] /* { district, lineage, record, ctx } */, shared: SharedRecords /* the stage's ways, widths, live list and seams, changed as districts are written */, sc: StageContext, k: Kernel): ReadonlyMap<Id, KernelResult<{ blocks: Block[]; ways: Way[] }>>;   // asked once for all districts of this fabric; absent, S8 asks `partition` district by district (§4.6)\n  levelledUnits(",
+  "why": "C-0781 (1); packages/layout/src/infill/bentCutFabric.ts FabricStrategy.partitionAll, AskedDistrict, SharedRecords"
+ },
+ {
+  "id": "C-57",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "§4.5 S6's settlement perimeter, offset and rounded;",
+  "new": "§4.5 S6's settlement perimeter, offset and rounded (a ribbon town's is its outline);",
+  "why": "C-0791 (1); packages/layout/src/districts/perimeter.ts"
+ },
+ {
+  "id": "C-58",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "with `BentCutFabric` registered from M1",
+  "new": "with `PlannedFabric` registered from M1",
+  "why": "C-0781 (1); packages/layout/src/infill/plan/fabric.ts"
+ },
+ {
+  "id": "A-24",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "walled shares and stage rows per rung are MFCG-calibrated (§1.1, §4.2 S2), and FTG's",
+  "new": "walled shares and stage rows are MFCG-calibrated at TOWN and METROPOLIS and drawn from our own ranges at CITY (§1.1,\n§4.2 S2), and FTG's",
+  "why": "J881: ladder.json CITY row"
+ },
+ {
+  "id": "D-26",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "| J-K19 | strict oracle comparison on unattracted cases, an attraction bound on attracted ones |",
+  "new": "| J-K19 | strict oracle comparison of every region; for the bands the insertion lays, strict on unattracted cases and an attraction bound on attracted ones |",
+  "why": "M0-a-08 S7 (C-0660 (7)): testkit/src/invariants/regionJudge.ts, testkit/src/oracles/compare.ts `compareSplit`"
+ },
+ {
+  "id": "C-59",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "in the base, with `cut.flattenM` 0.7 m |",
+  "new": "in the base, with `cut.flattenM` 1.6 m (C-0780) |",
+  "why": "C-0780 (7); packages/tables/data/cut.json settings.flattenM"
+ },
+ {
+  "id": "E-05",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "runs along a shore for at least `gate.waterfrontShare` of its length",
+  "new": "runs along a shore for at least `gateLaw.waterfrontShare` of its length",
+  "why": "As E-03."
+ }
+]

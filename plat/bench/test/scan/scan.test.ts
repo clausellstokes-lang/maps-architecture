@@ -95,7 +95,7 @@ describe('corepack pnpm scan (M0-k-06, C-0113): the exit codes on a synthetic de
     expect(printed).toContain('scan: unreviewed token hit at packages/kernel/src/a.ts:2');
     const report = readFileSync(join(out, SCAN_REPORT_FILE), 'utf8');
     expect(`${printed}${report}`.toLowerCase()).not.toContain(LISTED);
-    const allowed = runCaptured([], tree({ ...files, [ALLOW]: JSON.stringify([{ check: 'token', text: LISTED, reason: 'an invented word of our own' }]) }));
+    const allowed = runCaptured([], tree({ ...files, [ALLOW]: JSON.stringify([{ check: 'token', file: 'packages/kernel/src/a.ts', text: LISTED, reason: 'an invented word of our own' }]) }));
     expect(allowed.code).toBe(0);
   });
 

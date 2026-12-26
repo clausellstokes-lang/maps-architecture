@@ -1,0 +1,158 @@
+diff --git a/plat/packages/layout/test/pipeline/base/view.test.ts b/plat/packages/layout/test/pipeline/base/view.test.ts
+index 977b8036..7be0caa9 100644
+--- a/plat/packages/layout/test/pipeline/base/view.test.ts
++++ b/plat/packages/layout/test/pipeline/base/view.test.ts
+@@ -1,14 +1,15 @@
+ // M0-x-04 S2: the base reads one tables view (docs/M0-FIX-QUEUE.md Q99, RL8's x-04 line; J480; x-02 note 24; C-0464).
+ // The runner gives every stage its registered view, `tableView(TABLE_IDS, [s6Table()])` by default or the view the run
+ // is handed (runner.ts, M0-x-02 S3). The base's own readers take that view too: the ground arena's frame (`baseArena`'s
+-// default is the registered view, and `runBase` hands it the run's), and S6 with its sited features (`baseS6Input` passes
+-// `ctx.tables` to S6's input and to `siteFeatures`). The cells are the same in the bare and the registered view, so no
+-// output moves (the census, C-0464); the readers are observed here by wrapping `siteFrame` (the frame's one reader of
+-// the view) and M0-e-04's `s6Stage` / `siteFeatures`, each recording the view it was handed.
++// default is the registered view, and `runBase` hands it the run's), S6 with its sited features (`baseS6Input` passes
++// `ctx.tables` to S6's input and to `siteFeatures`), and the fields' first pass. The cells are the same in the bare and
++// the registered view, so no output moves (the census, C-0464); the readers are observed here by wrapping `siteFrame`
++// (the frame's one reader of the view), M0-e-04's `s6Stage` / `siteFeatures` and M0-e-05's `fieldsPass1`, each recording
++// the view it was handed.
+ import { describe, expect, it, vi } from 'vitest';
+ import type { TableView } from '@plat/tables';
+ 
+-const seen = vi.hoisted(() => ({ frame: [] as unknown[], s6: [] as unknown[], features: [] as unknown[] }));
++const seen = vi.hoisted(() => ({ frame: [] as unknown[], s6: [] as unknown[], features: [] as unknown[], fields: [] as unknown[] }));
+ 
+ vi.mock('@plat/site', async (importOriginal) => {
+   const orig = await importOriginal<typeof import('@plat/site')>();
+@@ -42,6 +43,17 @@ vi.mock('../../../src/districts/stage.js', async (importOriginal) => {
+   };
+ });
+ 
++vi.mock('../../../src/fields/pass1.js', async (importOriginal) => {
++  const orig = await importOriginal<typeof import('../../../src/fields/pass1.js')>();
++  return {
++    ...orig,
++    fieldsPass1: (...args: Parameters<typeof orig.fieldsPass1>) => {
++      seen.fields.push(args[2]);
++      return orig.fieldsPass1(...args);
++    },
++  };
++});
++
+ const { TABLE_IDS, tableView } = await import('@plat/tables');
+ const { baseArena, FLAT_BLUEPRINT, runBase, s6Table } = await import('../../../src/index.js');
+ 
+@@ -53,6 +65,7 @@ const reset = (): void => {
+   seen.frame.length = 0;
+   seen.s6.length = 0;
+   seen.features.length = 0;
++  seen.fields.length = 0;
+ };
+ 
+ describe('the base reads the run\'s one tables view (Q99, J480; x-04 S2, C-0464)', () => {
+@@ -69,24 +82,26 @@ describe('the base reads the run\'s one tables view (Q99, J480; x-04 S2, C-0464)
+     expect(seen.frame[0]).toBe(BARE);
+   });
+ 
+-  it("runBase with no view: the arena, S6 and its sited features read the registered view the runner gives the stages", { timeout: 900_000 }, () => {
++  it("runBase with no view: the arena, S6, its sited features and the fields' first pass read the registered view the runner gives the stages", { timeout: 900_000 }, () => {
+     reset();
+     const { report } = runBase(BP, 1, { kind: 'all' });
+     expect(report.bugs).toEqual([]);
+     expect(seen.s6).toHaveLength(1);
+     expect(seen.features).toHaveLength(1);
++    expect(seen.fields).toHaveLength(1);
+     expect(seen.frame.length).toBeGreaterThan(0);
+-    for (const v of [...seen.frame, ...seen.s6, ...seen.features]) expect(hashOf(v)).toBe(hashOf(REGISTERED));
++    for (const v of [...seen.frame, ...seen.s6, ...seen.features, ...seen.fields]) expect(hashOf(v)).toBe(hashOf(REGISTERED));
+   });
+ 
+-  it('runBase handed a view: the arena, S6 and its sited features read that very view', { timeout: 900_000 }, () => {
++  it("runBase handed a view: the arena, S6, its sited features and the fields' first pass read that very view", { timeout: 900_000 }, () => {
+     const given = tableView(TABLE_IDS, [s6Table()]);
+     reset();
+     const { report } = runBase(BP, 1, { kind: 'all' }, { tables: given });
+     expect(report.bugs).toEqual([]);
+     expect(seen.s6).toHaveLength(1);
+     expect(seen.features).toHaveLength(1);
++    expect(seen.fields).toHaveLength(1);
+     expect(seen.frame.length).toBeGreaterThan(0);
+-    for (const v of [...seen.frame, ...seen.s6, ...seen.features]) expect(v).toBe(given);
++    for (const v of [...seen.frame, ...seen.s6, ...seen.features, ...seen.fields]) expect(v).toBe(given);
+   });
+ });
+diff --git a/plat/packages/layout/test/pipeline/base/watermask.test.ts b/plat/packages/layout/test/pipeline/base/watermask.test.ts
+index a00151f1..d17e42de 100644
+--- a/plat/packages/layout/test/pipeline/base/watermask.test.ts
++++ b/plat/packages/layout/test/pipeline/base/watermask.test.ts
+@@ -2,7 +2,7 @@
+ // lists its edges by the rows of cells they span and decides a centre from its own row's edges. Its oracle is the
+ // definition, a `pointLocate` per centre (`maskByLocate`): equal arrays over the registered S1 on the base's reliefs,
+ // over hand-built water whose every vertex and most of whose sides pass through cell centres, and over star-shaped lakes
+-// drawn on the half-cell lattice. The kernel's `pointLocate` and `faceWalk` are counted through the module the layout
++// drawn on the half-cell lattice, and over a hand state whose shore bends at a finer vertex. The kernel's `pointLocate` and `faceWalk` are counted through the module the layout
+ // reads them from: no centre is located, and a face is walked once for the whole grid.
+ import type { Kernel, LatticePoint, Plat } from '@plat/kernel';
+ import type { Terrain, WaterBody, WaterSet } from '@plat/model';
+@@ -27,7 +27,7 @@ vi.mock('@plat/kernel', async (importOriginal) => {
+   };
+ });
+ 
+-const { attachIndex, createKernel, createPlat, handleOf, isFaceLive, STAGES, stageText } = await import('@plat/kernel');
++const { attachIndex, createKernel, createPlat, faceWalk, handleOf, isFaceLive, STAGES, stageText } = await import('@plat/kernel');
+ const { GROUND_KEY, LAND_CELL, outerRingBatch, reachOf, resourceGrid, terrainParams, WATER_CELL, waterFaces } = await import('@plat/site');
+ const { tableView } = await import('@plat/tables');
+ const { baseArena, createRegistry, registerBase, RIVER_BLUEPRINT, run, waterMask } = await import('../../../src/index.js');
+@@ -154,6 +154,29 @@ describe('the water mask by rows, on hand-built water', () => {
+     expect(waterMask(k, TERRAIN, PARAMS, { bodies: [], bridges: [] })).toBeUndefined();
+   });
+ 
++  it('a side of a water face runs straight between its level-0 vertices: a finer vertex on it, off that line, moves no cell', () => {
++    // a square lake; a level-1 way ends on its lower side, and that end is moved by hand 30 m out of the side's line
++    const at = laid([lake('water:lake:0', [[[-10_500, -5500], [10_500, -5500], [10_500, 9500], [-10_500, 9500]]], [0, 0])]);
++    if (at === null) throw new Error('refused');
++    const p = at.k.plat(GROUND_KEY);
++    const before = waterMask(at.k, TERRAIN, PARAMS, at.water);
++    const end = { x: 0, y: -5500 };
++    const r = at.k.tx({ key: GROUND_KEY, level: 1, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: STAGES.S4 }, stage: STAGES.S4, rederivesFrom: STAGES.S4, workLimit: 1e9 }, (o) => at.k.geom.insertChain(o, pts([[0, -14_500], [end.x, end.y]]), [{ role: 'way', entity: 'way:0' }], 'mandatory'));
++    expect(r.ok).toBe(true);
++    const owner = handleOf(p, 'water:lake:0');
++    const face = Array.from({ length: p.slots.face[0].top }, (_, f) => f).find((f) => isFaceLive(p, 0, f) && p.faces[0].owner[f] === owner);
++    if (face === undefined) throw new Error('no lake face');
++    const v = faceWalk(p, 0, face as never).flat().map((h) => p.halfEdges.origin[h]).find((u) => p.vertices.x[u] === end.x && p.vertices.y[u] === end.y);
++    if (v === undefined) throw new Error('the way does not end on the side');
++    expect(p.vertices.level[v]).toBe(1);
++    p.vertices.y[v] = -8500;
++    const mask = waterMask(at.k, TERRAIN, PARAMS, at.water);
++    expect(mask).toEqual(maskByLocate(at.k, TERRAIN, PARAMS, at.water));
++    expect(mask).toEqual(before);
++    // the centre between the side and the moved vertex, which a ring through that vertex would hold
++    expect(mask?.[cellAt(-500, -6500)]).toBe(LAND_CELL);
++  });
++
+   it('equals it on star-shaped lakes with an island, every vertex on the half-cell lattice', { timeout: 300_000 }, () => {
+     const DIRS: Pt[] = [[2, 0], [2, 1], [1, 1], [1, 2], [0, 2], [-1, 2], [-1, 1], [-2, 1], [-2, 0], [-2, -1], [-1, -1], [-1, -2], [0, -2], [1, -2], [1, -1], [2, -1]];
+     let laidOut = 0;
+diff --git a/plat/packages/layout/test/siting/lattice.test.ts b/plat/packages/layout/test/siting/lattice.test.ts
+index 5288bd9d..983f1817 100644
+--- a/plat/packages/layout/test/siting/lattice.test.ts
++++ b/plat/packages/layout/test/siting/lattice.test.ts
+@@ -53,7 +53,8 @@ describe('the lattice (§4.3, §3.4 hexLattice)', () => {
+     expect(L.cellAreaCm2).toBeCloseTo(2500 * 2500 * Math.sqrt(3) / 2, 6);
+   });
+ 
+-  it('on flat ground away from the plaza each edge costs its length; the graph is symmetric', () => {
++  // Its limit is about ten times the slowest run measured (7 s, a slow container), so a busy machine turns nothing red.
++  it('on flat ground away from the plaza each edge costs its length; the graph is symmetric', { timeout: 60_000 }, () => {
+     for (const [u, v, w, len] of edges(L)) {
+       if (w === Infinity) continue;
+       expect(w).toBe(len);
+@@ -64,7 +65,8 @@ describe('the lattice (§4.3, §3.4 hexLattice)', () => {
+     expect(L.minCostPerCm).toBe(1);
+   });
+ 
+-  it('the plaza is impassable inside and reached only at its attach nodes', () => {
++  // The same limit for the same reason: it runs four fifths as long as the case above.
++  it('the plaza is impassable inside and reached only at its attach nodes', { timeout: 60_000 }, () => {
+     const ring = L.costs.reservations[0].ring;
+     expect(L.reservedNodes.length).toBeGreaterThan(0);
+     for (const i of L.reservedNodes) {

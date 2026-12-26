@@ -17,7 +17,7 @@ export const GATE_ROW: RegisterRow = Object.freeze({
   unit: 'ms',
   measuredAt: 'M0-t-01, timing phase: Node 24 and Chromium\'s worker on the same seeds (C-0082)',
   pass: 'the median S4 + S5 + S8 over the seeds ≤ 100 ms at CITY, normalised by the calibrate score',
-  changeOnMiss: 'extramural growth stops at secondary (lanesInfillOnly, regimes.json settings) in a T-fix round and the gate re-runs in T2 (§4.4; C-0080)',
+  changeOnMiss: 'the budget is re-declared at the measured p95 (J618 (d)); lanesInfillOnly is measured on three towns and applied only on a new yes of the owner (J848; C-0747)',
 });
 
 /** R12-4's rows this harness's stamps give (§12.4; C-0084): the stage and its §12.4 p50. */

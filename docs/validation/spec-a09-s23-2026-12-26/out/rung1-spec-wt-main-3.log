@@ -1,0 +1,5 @@
+{"family":"main","seed":3,"nets":10000,"reads":22884,"readRefused":0,"corr":[1,9999,0],"band":[0,8722,3],"s":83}
+   379 bandUnion 2 E_INVARIANT outline: piece 0 of the face 3 ends on a dangling tip at (459, 401), off the face's boundary (N-57 (2))
+   931 bandUnion 2 E_INVARIANT insert: no route from (46, 0) to (0, 2640) keeps clearance (§3.10) within the fidelity bound (N-43); class V (notBuilt #2, M4): the design route's farthest vertex (46, 0), 2.0 cm off
+   2377 bandUnion 2 E_INVARIANT insert: no route from (803, 4000) to (3966, 3970) keeps clearance (§3.10) within the fidelity bound (N-43); class E (notBuilt #2, M4): the design route's farthest vertex (803, 4000), 76.0 cm off
+   4319 corridorUnion 0 E_INVARIANT outline: piece 0 of the face 0 ends on a dangling tip at (129, 36), off the face's boundary (N-57 (2))

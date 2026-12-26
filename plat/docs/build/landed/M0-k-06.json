@@ -1,42 +1,42 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-k-06",
-  "lane": "build/M0-k-07",
-  "lanes": ["build/M0-k-06", "build/M0-k-06-fix1", "build/M0-k-06-fix-s1", "session/n24-givers-1", "session/k06-scan-timeout-seam-1", "session/crossing-tests-1", "build/M0-k-06-fix-s2", "build/M0-k-07"],
+  "lane": "session/notes-rows-2",
+  "lanes": ["build/M0-k-06", "build/M0-k-06-fix1", "build/M0-k-06-fix-s1", "session/n24-givers-1", "session/k06-scan-timeout-seam-1", "session/crossing-tests-1", "build/M0-k-06-fix-s2", "build/M0-k-07", "session/notes-rows-2"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-22T20:43:01.031Z",
+  "date": "2026-12-26T05:04:01.609Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/testkit/src/scanner/ (created empty by the scaffold fix round, C-0064)", "plat/packages/testkit/test/scanner/", "plat/packages/testkit/baselines/denylist-allow.json (created empty here; handed over to M0-k-07, which fills the reviewed entries)", "plat/bench/src/scan/ (the thin entry; index.ts created empty by the scaffold's fourth fix round, C-0113)", "plat/bench/test/scan/"],
   "counts": { "created": 13, "changed": 2, "unchanged": 0, "deleted": 0 },
   "files": [
     { "path": "plat/bench/src/scan/index.ts", "status": "changed", "sha256": "0d61699f9c25856c37c03e79d445ec8677f87706effdff8649138bb6c4d25a79", "size": 2730 },
-    { "path": "plat/bench/test/scan/scan.test.ts", "status": "created", "sha256": "629c7060e5fba2502197b69e6470bd0f3377b95857f6292dc147287591d4a781", "size": 9252 },
-    { "path": "plat/packages/testkit/src/scanner/allow.ts", "status": "created", "sha256": "86be5e587971f35e1d1af45f08821fa404019e98c2e5b9ab6dc8411256ea2983", "size": 4463 },
+    { "path": "plat/bench/test/scan/scan.test.ts", "status": "created", "sha256": "1b2e4dbfff3ce7ca92881b376608c414e1d347d715491df8cb2297e848c9fab0", "size": 9286 },
+    { "path": "plat/packages/testkit/src/scanner/allow.ts", "status": "created", "sha256": "37887ef4889ef39b690d94da9839fae8491db04fdd0f76821c29af50428eaccc", "size": 5450 },
     { "path": "plat/packages/testkit/src/scanner/cli.ts", "status": "created", "sha256": "692d334353ec0485b845ddce1aafd29297a4d8adee30031741497ef49fd18ab9", "size": 4124 },
     { "path": "plat/packages/testkit/src/scanner/denylist.ts", "status": "created", "sha256": "01f41838635f05b4ba2c2168822b24d864ca172a5288f1a8ddcc3e7d8cc56e5d", "size": 3830 },
     { "path": "plat/packages/testkit/src/scanner/digest.ts", "status": "created", "sha256": "eb856948f38922b591963a22c92a454fc1548bf9e7b204db716556eeb6ff7d28", "size": 1928 },
     { "path": "plat/packages/testkit/src/scanner/index.ts", "status": "changed", "sha256": "1a6ae4fc904e2d173b1725a40d8cf92712f07e7a68e113d71da6c2756c51f5b8", "size": 1534 },
     { "path": "plat/packages/testkit/src/scanner/json.ts", "status": "created", "sha256": "c9077bad61d37f400fdf339d71a03799aae0073d27461c1a3f32892f86e8de8b", "size": 5148 },
-    { "path": "plat/packages/testkit/src/scanner/lexer.ts", "status": "created", "sha256": "73c2da4091a9045f0a44b0a159e2acdebf5dd009b1edb812e02212596b2837d9", "size": 17094 },
+    { "path": "plat/packages/testkit/src/scanner/lexer.ts", "status": "created", "sha256": "9565ed9a63e2d10ae9e3af8973adc732ba8924eeb77a6e8d3c1464631e97956b", "size": 18180 },
     { "path": "plat/packages/testkit/src/scanner/normalise.ts", "status": "created", "sha256": "9e728dda383aeea2d039800aafb0a643276f8f64ad479def08c115a7e1295696", "size": 2745 },
-    { "path": "plat/packages/testkit/src/scanner/scan.ts", "status": "created", "sha256": "b3bd3bc619215330528ef229b34e4ee242e0c2ecc40e9b8ab406e986d2dd7065", "size": 12202 },
+    { "path": "plat/packages/testkit/src/scanner/scan.ts", "status": "created", "sha256": "e11b8f5b9be9b705d9e9cc6be2234285c38952846f53e27b9e5221066c80d81e", "size": 12280 },
     { "path": "plat/packages/testkit/src/scanner/scope.ts", "status": "created", "sha256": "42919f0648a3de05c0ada0587bc3f3697e15cf83df4eebf0deac774a45cda0ec", "size": 4050 },
-    { "path": "plat/packages/testkit/src/scanner/types.ts", "status": "created", "sha256": "9e748f4a15d7c3258aadc82a369a83f7348f2a3d305d0b7acd09053431103498", "size": 2302 },
-    { "path": "plat/packages/testkit/test/scanner/scanner.test.ts", "status": "created", "sha256": "686c12ce18cec8acd02097e190c4313ef1e85369d1335a6cad9270ff68b57f42", "size": 63769 },
+    { "path": "plat/packages/testkit/src/scanner/types.ts", "status": "created", "sha256": "e7da108c493833ceb1ff54c861ae9291c08c0ba061d720ef87d927699db06914", "size": 2338 },
+    { "path": "plat/packages/testkit/test/scanner/scanner.test.ts", "status": "created", "sha256": "d33adc86b25d65cd1cb78a581b20e63101b2e01579024c5d2ef5280341f229bb", "size": 72290 },
     { "path": "plat/packages/testkit/test/scanner/support.ts", "status": "created", "sha256": "f8ae6227ed53c3654bf1a083a671a764dca12a351b01c7d6ce0e39105c409866", "size": 3655 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0277", "L-0283", "L-0607", "L-0739", "L-0869", "L-0893", "L-0904"],
-      "lines": ["ac5dc18a381ac173", "1e633254e81e2072", "6a75ac479977455e", "291b98d053976f95", "a87e592038c10701", "0a858a909fa04bb0", "5b483ca593f20126"],
+      "ids": ["L-0277", "L-0283", "L-0607", "L-0739", "L-0869", "L-0893", "L-0904", "L-1272"],
+      "lines": ["ac5dc18a381ac173", "1e633254e81e2072", "6a75ac479977455e", "291b98d053976f95", "a87e592038c10701", "0a858a909fa04bb0", "5b483ca593f20126", "1e125670d2bb0582"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0247", "C-0400", "C-0526", "C-0532"],
-      "lines": ["ea16ee072ef468a0", "acf5227cc080b27c", "a4e74b68190ab19d", "b72e47568d1d947f"],
+      "ids": ["C-0247", "C-0400", "C-0526", "C-0532", "C-0741", "C-0742", "C-0743", "C-0744", "C-0745", "C-0746", "C-0747"],
+      "lines": ["ea16ee072ef468a0", "acf5227cc080b27c", "a4e74b68190ab19d", "b72e47568d1d947f", "8fa32548410efdae", "941dd2377fa7cde6", "8a7da9da5c72bb3e", "156b3424a92e3a0b", "10b03bf7581b6fb7", "6f422342ac18c0f2", "defc06691c295f06"],
       "removed": []
     }
   ]

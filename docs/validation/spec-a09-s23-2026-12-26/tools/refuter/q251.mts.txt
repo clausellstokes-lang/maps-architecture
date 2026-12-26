@@ -1,0 +1,7 @@
+import fc from 'fast-check';
+const W = process.argv[2]; const pr: any = await import(`${W}/packages/testkit/src/invariants/primitives.ts`); const fz: any = await import(`${W}/packages/testkit/src/fuzz/index.ts`); const rf: any = await import(`${W}/packages/testkit/src/invariants/runFuzz.ts`);
+const t: any[] = []; for (const [f, n] of [[273, 1], [274, 1], [275, 1], [276, 1]]) { const a = performance.now(); const r = rf.runFuzz('kerb', n, { first: f, timeoutMs: 60000 }); t.push([f, Math.round(performance.now() - a), r.crashes, r.hangs, r.invalid, JSON.stringify(r.refused)]); }
+console.log(process.env.EXACT ?? 'served', JSON.stringify(t));
+const prim = pr.primitiveNamed('kerb'); const v: any[] = fc.sample(prim.arbitrary(), { seed: fz.seedFamily(prim.family, 0) | 0, numRuns: 277 }); if (process.env.EXACT) console.log(JSON.stringify(v[275]).slice(0, 900));
+{ const r = rf.runFuzz('kerb', 1, { first: 275, timeoutMs: 60000 }); console.log('WHY', JSON.stringify(r.failures).slice(0, 700)); }
+{ const r = rf.runFuzz('kerb', 1000, { first: 0, timeoutMs: 20000 }); console.log('KERB 1000', r.crashes, r.hangs, r.invalid, JSON.stringify(r.refused), r.failures.slice(0, 8).map((f: any) => `${f.index}: ${f.reason.slice(0, 200)}`).join('\n')); }

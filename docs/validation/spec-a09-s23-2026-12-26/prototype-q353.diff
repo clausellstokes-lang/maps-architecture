@@ -1,0 +1,63 @@
+diff --git a/plat/packages/kernel/src/arr/tileRings.ts b/plat/packages/kernel/src/arr/tileRings.ts
+index 6d4f9faf4..c421edaae 100644
+--- a/plat/packages/kernel/src/arr/tileRings.ts
++++ b/plat/packages/kernel/src/arr/tileRings.ts
+@@ -15,6 +15,8 @@
+ // rounding left with no area has none. A piece is exact within the hot pixel and may hold an edge shorter than `minEdge`;
+ // nothing is attracted, so no result carries a warning. Readings: C-0212.
+ import { area2, err, ok, type KernelResult, type Warning } from '../num/index.js';
++import { HOT_PIXEL_CM } from '../index/index.js';
++import { windingNumber } from '../num/exact.js';
+ import type { LatticePoint } from '../types/index.js';
+ import { cutRegion, type WindingReader } from './onePass.js';
+ import { type Ring } from './winding.js';
+@@ -47,13 +49,42 @@ export function tileRings(rings: readonly (readonly LatticePoint[])[]): KernelRe
+   if (rings.length === 0) return ok([]);
+   const r = cutRegion(rings.map((ring) => [ring]), rings.map((_, i) => firstIs(i)), 'thirdEdge');
+   if (!r.ok) return err(r.code, r.detail);
+-  for (let i = 0; i < rings.length; i += 1) {
+-    const hole = r.value[i].find((piece) => area2(piece) < 0);
+-    if (hole !== undefined) {
+-      // a ring of a region starts at its lowest-leftmost vertex
+-      const refusal: TileOverlap = { ok: false, code: 'E_DEGENERATE', detail: 'overlap', ring: i, at: { x: hole[0].x, y: hole[0].y }, warnings: [] };
+-      return refusal;
++  const out = r.value.map((ps) => ps.slice());
++  for (let i = 0; i < out.length; i += 1) {
++    for (const hole of r.value[i].filter((piece) => area2(piece) < 0)) {
++      const fill = sliverOf(out, i, hole);
++      if (fill === null) {
++        // a ring of a region starts at its lowest-leftmost vertex
++        const refusal: TileOverlap = { ok: false, code: 'E_DEGENERATE', detail: 'overlap', ring: i, at: { x: hole[0].x, y: hole[0].y }, warnings: [] };
++        return refusal;
++      }
++      out[i] = out[i].filter((q) => q !== hole);
++      for (const [j, q] of fill) out[j] = out[j].filter((z) => z !== q);
+     }
+   }
+-  return r;
++  return ok(out, r.warnings);
++}
++
++/** A hole no wider than this (cm: twice its area over its length) is the rounding's own: a hot pixel either way. */
++const REACH_CM = 2 * HOT_PIXEL_CM;
++
++/**
++ * What the rounding of a joint cut off inside a hole of ring i (Q353): the pieces of other rings that lie in it, each of a ring that
++ * keeps another piece; the hole is then filled and those slivers go to ring i. Null where the hole is wider than the
++ * rounding reaches, or is all that is left of a ring: that ring lies inside ring i as drawn, and the piece is refused.
++ */
++function sliverOf(pieces: readonly (readonly Ring[])[], i: number, hole: Ring): [number, Ring][] | null {
++  let len = 0;
++  for (let k = 0; k < hole.length; k += 1) {
++    const b = hole[(k + 1) % hole.length];
++    len += Math.sqrt((b.x - hole[k].x) * (b.x - hole[k].x) + (b.y - hole[k].y) * (b.y - hole[k].y));
++  }
++  if (-area2(hole) > REACH_CM * len) return null;
++  const back = hole.slice().reverse();
++  const inside: [number, Ring][] = [];
++  for (let j = 0; j < pieces.length; j += 1) {
++    if (j === i) continue;
++    for (const q of pieces[j]) if (q.every((z) => back.some((h) => h.x === z.x && h.y === z.y) || windingNumber(back, z.x, z.y) !== 0)) inside.push([j, q]);
++  }
++  return inside.every(([j]) => pieces[j].length > inside.filter(([k]) => k === j).length) ? inside : null;
+ }

@@ -1,0 +1,78 @@
+diff --git a/plat/packages/layout/src/enceinte/plane.ts b/plat/packages/layout/src/enceinte/plane.ts
+index 37b89d567..af9ac9d62 100644
+--- a/plat/packages/layout/src/enceinte/plane.ts
++++ b/plat/packages/layout/src/enceinte/plane.ts
+@@ -313,6 +313,41 @@ export interface Piece {
+   readonly endOn: number;
+ }
+ 
++/** Sides of a ring read as one run by `runBoxes`. */
++const BOX_RUN = 16;
++
++/**
++ * A segment and a run of sides whose boxes stand farther apart than this (cm) are not tried by `clipOutside`: a pair that
++ * `crossParams` takes stands nearer. The place it computes lies within both segments and is off by its rounding alone, at
++ * most 8 · 2^-53 · |q| · |r| · |s| over a determinant of at least 1 cm²: under 10 cm for sides up to 1 km on a map 10 km
++ * wide.
++ */
++const CLEAR_PAIR_CM = 100;
++
++/** The boxes of a closed ring's sides, BOX_RUN sides a box: least x, largest x, least y, largest y. */
++function runBoxes(ring: readonly XY[]): Float64Array {
++  const n = ring.length;
++  const out = new Float64Array(4 * Math.ceil(n / BOX_RUN));
++  for (let k = 0, from = 0; from < n; k += 4, from += BOX_RUN) {
++    let x0 = Infinity;
++    let x1 = -Infinity;
++    let y0 = Infinity;
++    let y1 = -Infinity;
++    for (let j = from; j <= Math.min(n, from + BOX_RUN); j += 1) {
++      const p = ring[j === n ? 0 : j];
++      x0 = Math.min(x0, p.x);
++      x1 = Math.max(x1, p.x);
++      y0 = Math.min(y0, p.y);
++      y1 = Math.max(y1, p.y);
++    }
++    out[k] = x0;
++    out[k + 1] = x1;
++    out[k + 2] = y0;
++    out[k + 3] = y1;
++  }
++  return out;
++}
++
+ /**
+  * The parts of a line lying outside every region — a region one ring, or several read even–odd (a ring with holes) —
+  * split where the line crosses a region's boundary: the crossing points exact in doubles, the pieces in line order,
+@@ -324,16 +359,26 @@ export function clipOutside(line: readonly XY[], closed: boolean, regions: reado
+   const segs = closed ? n : n - 1;
+   // Every crossing: (segment, t, region).
+   const cuts: { s: number; t: number; r: number }[] = [];
++  const boxes = regions.map((rings) => rings.map(runBoxes));
+   for (let s = 0; s < segs; s += 1) {
+     const a = line[s];
+     const b = line[s + 1 === n ? 0 : s + 1];
++    const x0 = Math.min(a.x, b.x) - CLEAR_PAIR_CM;
++    const x1 = Math.max(a.x, b.x) + CLEAR_PAIR_CM;
++    const y0 = Math.min(a.y, b.y) - CLEAR_PAIR_CM;
++    const y1 = Math.max(a.y, b.y) + CLEAR_PAIR_CM;
+     regions.forEach((rings, r) => {
+-      for (const ring of rings) {
+-        for (let j = 0; j < ring.length; j += 1) {
+-          const x = crossParams(a, b, ring[j], ring[j + 1 === ring.length ? 0 : j + 1]);
+-          if (x !== null) cuts.push({ s, t: x.t, r });
++      rings.forEach((ring, i) => {
++        const box = boxes[r][i];
++        for (let k = 0, from = 0; from < ring.length; k += 4, from += BOX_RUN) {
++          if (box[k] > x1 || box[k + 1] < x0 || box[k + 2] > y1 || box[k + 3] < y0) continue;
++          const to = Math.min(ring.length, from + BOX_RUN);
++          for (let j = from; j < to; j += 1) {
++            const x = crossParams(a, b, ring[j], ring[j + 1 === ring.length ? 0 : j + 1]);
++            if (x !== null) cuts.push({ s, t: x.t, r });
++          }
+         }
+-      }
++      });
+     });
+   }
+   cuts.sort((p, q) => p.s - q.s || p.t - q.t || p.r - q.r);
