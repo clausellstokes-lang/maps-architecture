@@ -6,6 +6,6 @@
 - LEFT OUT, other sessions hold the folders: row 2 (row-2-left-out.diff), rows 1 and 13 and the lattice half of row 6 (rows-1-6-13-layout-left-out.diff). Both patches apply on the base.
 - To do in the build: `lists` of the allow file's new entry packages/layout/src/districts/s6.json; row 11's owns line as plat/bench/test/record/ and its texts; the texts of the provenance rows brought in step with the new base and with the rows left out.
 - Row 9: three reasons of four; the fourth correction would be untrue.
-- Seed 40507 of derived.test.ts, red once in the stopped check 2: being run on the untouched old and new base.
+- Seed 40507 of derived.test.ts, red once in the stopped check 2: the head's declared red Q295 (M0-a-09 S23 is its fix), not this batch's.
 - reports.json, option-a.diff, hist-1000003.txt, yprobe.txt, check-2-seed40507.log.gz: the first round (2026-12-23). progress/: copies of this round's reports and logs.
 - To go on: workflows/lane-prompts/session-seats/children/launch-batch.md; build seat, then ONE check (opus), then the hand-back.
