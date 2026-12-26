@@ -341,6 +341,37 @@ describe('the quay is no land of the last stage (LINE 3)', { timeout: 120_000 },
     expect(open.longBridges).toBeUndefined();
   });
 
+  it('a river of 25 m: the far bank across from the wall is no quay, it stays open ground and the stage stands on it', () => {
+    const g = town({ w: 2_500 });
+    stage(g, 2);
+    const s3 = stage(g, 3);
+    const bank = bankOfTown(g);
+    const { points, water } = g.slice.lattice;
+    const { lattice } = s3.boundary.set.field;
+    const wall = g.stages[1].wall ?? [];
+    // The dry nodes beyond the river that stand nearer both the river and the last wall than 60 m: by a river so narrow there are some (21).
+    const across = points.flatMap((p, i) => (water[i] === 0 && bank.own[i] === 0 && bank.off[i] < 6_000 && ringDist(p, wall) < 6_000 ? [i] : []));
+    expect(across.length).toBeGreaterThanOrEqual(8);
+    for (const i of across) expect([lattice.water[i], lattice.room?.[i]]).toEqual([0, Infinity]);
+    expect(across.some((i) => s3.boundary.set.selected[i] === 1)).toBe(true);
+    // The quay is the plaza's bank alone, and closed as by the river of 60 m.
+    const quay = strip(g);
+    expect(quay.size).toBeGreaterThan(40);
+    for (const i of quay) expect([bank.own[i], lattice.water[i], lattice.room?.[i]]).toEqual([1, 1, 0]);
+    expect([...quay].filter((i) => s3.boundary.set.selected[i] === 1)).toEqual([]);
+    expect(haOf(g, s3.boundary.set.selected, (i) => bank.own[i] === 0)).toBeGreaterThanOrEqual(0.5);
+    exactLand(g, s3.boundary);
+  });
+
+  it("the quay's nodes and the bounding river's are rim of the stage's lattice, each kind for itself, and no other node is more", () => {
+    const g = wholeTown();
+    const { lattice } = (g.stages[2].boundary as StageBoundary).set.field;
+    const [quay, bank, frame] = [strip(g), bankOfTown(g), g.slice.lattice.rim];
+    expect([...quay].every((i) => bank.wet[i] === 0 && frame[i] === 0)).toBe(true);
+    expect(bank.wet.some((v, i) => v === 1 && frame[i] === 0)).toBe(true);
+    lattice.points.forEach((_, i) => expect(lattice.rim[i]).toBe(quay.has(i) || bank.wet[i] === 1 ? 1 : frame[i]));
+  });
+
   it("S5d's top-up grows on the stage's own lattice: no quay by it either", () => {
     const g = town();
     stage(g, 2);

@@ -396,7 +396,7 @@ describe('a walled stage grows on its own bank behind a strip of quay (LINE 3)',
       [RIVER_BLUEPRINT, 4, 'e5c5e9f8f5ce4a28', ['far']],
       [RIVER_BLUEPRINT, 5, 'ad5c1157bb869d6b', ['far']],
       [RIVER_BLUEPRINT, 8, '567442bd4d096b79', ['far']],
-      [RELIEF_60, 38, '7bb5146cb9e804b1', ['near']],
+      [RELIEF_60, 38, '2c98b9c41187fb2a', ['near']],
     ];
     for (const [bp, seed, digest, role] of recorded) {
       const { slice } = derived(bp, seed, seed === 38 ? { site: (site) => ({ ...site, land: { ...site.land, riverLimitM: 15 } }) } : {});

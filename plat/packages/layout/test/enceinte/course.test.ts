@@ -5,7 +5,7 @@
 // and its arena's vertices near the edge.
 //
 // The steadiness bar: every point of the edge moved by −1, 0 or 1 cm in x and in y, eight draws, and no place of the wall
-// moves by more than 30 cm (60 on relief-60 `coarse` 242). A solver stopped early, or one whose whole cost counts a term
+// moves by more than 30 cm (31 on relief-60 1, 35 on relief-60 156, 100 on relief-60 `coarse` 242, whose long crossings are squared). A solver stopped early, or one whose whole cost counts a term
 // twice, moves it by half a metre to many metres. Every figure a hand case is held to was measured on the prototype the
 // round names.
 import { createHash } from 'node:crypto';
@@ -13,7 +13,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { LatticePoint } from '@plat/kernel';
 import { heightAt, layCourse, type Course, type CourseInput, type HeightGrid } from '../../src/enceinte/course.js';
 import { distToRing, segD2, sideDeparture } from '../../src/enceinte/plane.js';
-import { along, apart, DEG, FOUR, gap, indexOf, input, isCrossing, laid, longestSide, nudged, onRay, outwardTurn, point, RING, ringOf, river, same, shapeOf, sidesOf, stored, STORED, street, TAU, type Pt, type Stored } from './courses.js';
+import { along, apart, DEG, FOUR, gap, indexOf, input, isCrossing, laid, longestSide, nudged, onRay, outwardTurn, point, RING, ringOf, river, same, shapeOf, sidesOf, squaredAsTold, stored, STORED, street, TAU, type Pt, type Stored } from './courses.js';
 import { depthOf, P, segDist } from './support.js';
 
 // A laying is half a second of work and several times that on a loaded machine: no case stands at the default limit.
@@ -259,37 +259,42 @@ describe('the stored CITY edges', () => {
   /** The crossings each laying left unslid, both passes. */
   const ONCE = [[0, []], [1, []]];
   const UNSLID: Partial<Record<Stored, unknown[]>> = {
-    // A side over water at the first crossing in both passes; the second pass of the two below fails at once.
-    'relief-60-42-wall2': [[0, []], [0, [0]], [1, []], [1, [0]]],
-    'relief-60-coarse-197-wall1': [[0, []], [0, [0]], [1, []]],
+    // A long crossing is squared (Q365): the wall is laid on the edge, then once about each line tried, one to three a crossing.
+    'relief-60-1-wall2': [...ONCE, ...ONCE],
+    'relief-60-156-wall2': [...ONCE, ...ONCE, ...ONCE, ...ONCE],
+    'relief-60-coarse-242-wall1': [...ONCE, ...ONCE, ...ONCE],
+    // On the edge a side over water at the first crossing, in both passes; the second pass of the one below fails at once.
+    'relief-60-42-wall2': [[0, []], [0, [0]], [1, []], [1, [0]], ...ONCE, ...ONCE, ...ONCE],
+    'relief-60-coarse-197-wall1': [[0, []], [0, [0]], [1, []], ...ONCE, ...ONCE, ...ONCE, ...ONCE],
   };
+  /** How far the wall moves at most when its edge does (cm), where that is over 30: `coarse` 242 by 60 before its two crossings were squared. */
+  const STEADY: Partial<Record<Stored, number>> = { 'relief-60-1-wall2': 31, 'relief-60-156-wall2': 35, 'relief-60-coarse-242-wall1': 100 };
   /**
-   * Places the wall passes within 50 cm: metres to tens of metres off where a rule is another. Each edge's first is the
-   * round's; the others are left if a crossing's place on the edge followed its slid ends (relief-60 1 and
-   * 42) or the slide stopped on its grid (relief-60 156, `coarse` 242).
+   * Places the wall passes within 50 cm: 1.3 to 38 m off where a rule is another. Each is left if a crossing's place on the edge followed
+   * its slid ends (the first of relief-60 42, 156 and `coarse` 242), or if the slide stopped on its grid (the last of each).
    */
   const PASSES: Partial<Record<Stored, Pt[]>> = {
-    'relief-60-1-wall2': [{ x: 82024, y: 27155 }, { x: 81388, y: -26174 }],
-    'relief-60-42-wall2': [{ x: 82395, y: 10928 }],
-    'relief-60-156-wall2': [{ x: 50905, y: 49589 }, { x: -85658, y: 22532 }],
-    'relief-60-coarse-242-wall1': [{ x: 18779, y: -55314 }, { x: 43169, y: -45695 }],
+    'relief-60-1-wall2': [{ x: -46332, y: -64559 }],
+    'relief-60-42-wall2': [{ x: 83028, y: 9430 }, { x: -84863, y: -12641 }],
+    'relief-60-156-wall2': [{ x: -77508, y: 34747 }, { x: -84045, y: 19700 }],
+    'relief-60-coarse-242-wall1': [{ x: 49912, y: 2277 }, { x: 43169, y: -45695 }],
   };
 
-  /** The eight courses of each edge as they were before `apart` (M0-c-01 S18): a course told of no line to stand off from is what it was. */
+  /** The eight courses of each edge as they were before `apart` (M0-c-01 S18): a course told of no line to stand off from is what it was. Five with a long crossing are S18's. */
   const EIGHT: Record<(typeof STORED)[number], string> = {
     'flat-1-wall1': 'b8f5e8365a648305',
     'relief-3000-7-wall1': '8fe2553a10a45cf1',
     'relief-3000-8-wall1': '55cbc3d3bbdf3883',
-    'relief-60-1-wall2': 'bcd158b90d8efbe1',
+    'relief-60-1-wall2': '7064397f5e09587c',
     'relief-60-5-wall2': '8dd3ebecef35bba1',
-    'relief-60-42-wall2': '183ef6b064640cb5',
-    'relief-60-156-wall2': '601ef7ddeff12a64',
-    'relief-60-coarse-197-wall1': '5f1792a8b194fc2e',
-    'relief-60-coarse-242-wall1': '72887a51fff9a79c',
+    'relief-60-42-wall2': '757eb6dfea7343f4',
+    'relief-60-156-wall2': 'd9572506d6240bff',
+    'relief-60-coarse-197-wall1': '2090f96bb3dc2f80',
+    'relief-60-coarse-242-wall1': 'f1ca06fffb1f8081',
     'river-9-wall2': '546e2f72efadc95c',
   };
 
-  it.each(STORED)('P6: %s: no place of the wall moves by more than 30 cm when the edge moves by a centimetre', (name) => {
+  it.each(STORED)('P6: %s: no place of the wall moves by more than its bar when the edge moves by a centimetre', (name) => {
     const c = stored(name);
     const ref = laid(c);
     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
@@ -297,7 +302,7 @@ describe('the stored CITY edges', () => {
     const digest = createHash('sha256');
     for (let q = 1; q <= 8; q += 1) {
       const moved = laid({ ...c, edge: nudged(c.edge, q) });
-      expect(apart(ref.line, moved.line), `draw ${String(q)}`).toBeLessThanOrEqual(name === 'relief-60-coarse-242-wall1' ? 60 : 30);
+      expect(apart(ref.line, moved.line), `draw ${String(q)}`).toBeLessThanOrEqual(STEADY[name] ?? 30);
       digest.update(JSON.stringify([moved.line, moved.gates, moved.crossings, moved.held]));
     }
     expect(digest.digest('hex').slice(0, 16)).toBe(EIGHT[name]);
@@ -306,9 +311,10 @@ describe('the stored CITY edges', () => {
   it.each(STORED)('P7, P9, P12, P14: %s: in few steps, every outward turn told, no end beside a corner of its shore', (name) => {
     const c = stored(name);
     const ref = laid(c);
-    // P9: two passes, and a laying more for a side over water; P7: relief-60 42 is laid for its first crossing's slide given up.
+    // P9: two passes a line the wall is laid on, and a laying more for a side over water.
+    expect(squaredAsTold(name, ref)).toBe(true);
     expect(ref.counts.layings.map((l) => [l.pass, l.unslid])).toEqual(UNSLID[name] ?? ONCE);
-    for (const l of ref.counts.layings) expect(l.newtonSteps).toBeLessThanOrEqual(45);
+    for (const l of ref.counts.layings) expect(l.newtonSteps).toBeLessThanOrEqual(name === 'relief-60-156-wall2' || name === 'relief-60-coarse-242-wall1' ? 60 : 45);
     expect(ref.counts.layings[0].newtonSteps).toBeGreaterThan(0);
     // P12: the gates and crossings that turn outward by more than 10 degrees, read here, are the ones told; none is left in place.
     const read = [
@@ -320,17 +326,25 @@ describe('the stored CITY edges', () => {
       expect(read.map((h) => h.index)).toEqual([0]);
       expect(Math.abs(read[0].turn - 27.8)).toBeLessThanOrEqual(0.5);
     } else expect(ref.held).toEqual([]);
-    // P14: an end is a corner of its shore or stands more than 50 cm from each; a crossing laid without its slide keeps the ends it had.
-    const given = ref.counts.layings.length > 2 ? [0] : [];
+    // P14: an end is a corner of its shore or stands more than 50 cm from each.
     ref.crossings.forEach((x, i) => {
       const shore = c.waters.filter((w) => w.body === x.body).flatMap((w) => [w.ring, ...(w.holes ?? [])].flat());
       for (const e of [x.entry, x.exit]) {
         const nearest = Math.min(...shore.map((q) => gap(q, e)));
-        if (given.includes(i)) continue;
         expect(nearest === 0 || nearest > 50, `crossing ${String(i)}: ${String(nearest)} cm`).toBe(true);
       }
     });
-    if (name === 'relief-60-42-wall2') expect(Math.min(...c.waters.flatMap((w) => w.ring).map((q) => gap(q, ref.crossings[0].entry)))).toBeCloseTo(45, 0);
+  });
+
+  it('P7: relief-60 42 is laid for its first crossing\'s slide given up, and the crossing keeps the ends it had; long as it is, it stays where no short way holds', () => {
+    // A way across each of the two banks the wall would walk to the short crossing.
+    const c = stored('relief-60-42-wall2');
+    const ref = laid({ ...c, ways: [...c.ways, [P(74_365, 29_774), P(73_949, 26_853)], [P(71_141, 36_071), P(73_222, 38_163)]] });
+    expect(ref.counts.layings.map((l) => [l.pass, l.unslid])).toEqual([[0, []], [0, [0]], [1, []], [1, [0]]]);
+    expect(Math.min(...c.waters.flatMap((w) => w.ring).map((q) => gap(q, ref.crossings[0].entry)))).toBeCloseTo(45, 0);
+    expect(ref.held).toEqual([{ at: 'water', index: 0, why: 'slant' }]);
+    // But for that word the wall as it was before the round, to the byte.
+    expect(createHash('sha256').update(JSON.stringify([ref.line, ref.gates, ref.crossings, [], ref.counts])).digest('hex').slice(0, 16)).toBe('9958cc44be6aebeb');
   });
 
   it('P15: a gate whose street meets its side far along the wall stands there, on its street', () => {
@@ -469,9 +483,9 @@ describe('P10: why there is no course, and what is left as it was', () => {
   };
 
   it('a gate whose street meets its side more than 120 m away keeps its place, told once with its turn', () => {
-    // The side runs 36 m inside the edge at its middle, and a street at 17 degrees meets it 148 m away.
-    const c = laid(inARow(8, 17));
-    const at = inARow(8, 17).streets[3].at;
+    // The side runs some 30 m inside the edge at its middle, and a street at 12 degrees meets it 147 m away.
+    const c = laid(inARow(7, 12));
+    const at = inARow(7, 12).streets[3].at;
     expect(c.gates[3]).toEqual(at);
     expect(c.held).toEqual([{ at: 'gate', index: 3, why: 'far', turnCdeg: Math.round(100 * outwardTurn(c.line, at)) }]);
   });

@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-c-01",
-  "lane": "session/wall-group-14",
-  "lanes": ["build/M0-c-01", "build/M0-c-01-fix1", "build/M0-c-01-int-g12-fix1", "build/M0-c-01-fix-s1", "build/M0-c-01-consolidate-1", "build/M0-c-01-fix-s2", "build/M0-c-01-fix-s3", "build/M0-c-01-fix-s4", "build/M0-c-01-fix-s5", "build/M0-c-01-fix-s6", "session/notes-rows-1", "session/s1-speed-1", "session/old-texts-1", "build/M0-c-01-fix-s8", "build/M0-c-01-fix-s10", "session/s5-speed-1", "session/a08s6-seam-1", "session/wall-seams-2", "build/M0-c-01-fix-s7", "build/M0-c-01-fix-s9", "session/wall-group-2", "session/scan-own-fields-1", "build/M0-c-01-fix-s15", "build/M0-c-01-fix-s11", "session/wall-group-7", "build/M0-c-01-fix-s18", "build/M0-c-01-fix-s20", "session/wall-group-14"],
+  "lane": "session/wall-group-20",
+  "lanes": ["build/M0-c-01", "build/M0-c-01-fix1", "build/M0-c-01-int-g12-fix1", "build/M0-c-01-fix-s1", "build/M0-c-01-consolidate-1", "build/M0-c-01-fix-s2", "build/M0-c-01-fix-s3", "build/M0-c-01-fix-s4", "build/M0-c-01-fix-s5", "build/M0-c-01-fix-s6", "session/notes-rows-1", "session/s1-speed-1", "session/old-texts-1", "build/M0-c-01-fix-s8", "build/M0-c-01-fix-s10", "session/s5-speed-1", "session/a08s6-seam-1", "session/wall-seams-2", "build/M0-c-01-fix-s7", "build/M0-c-01-fix-s9", "session/wall-group-2", "session/scan-own-fields-1", "build/M0-c-01-fix-s15", "build/M0-c-01-fix-s11", "session/wall-group-7", "build/M0-c-01-fix-s18", "build/M0-c-01-fix-s20", "session/wall-group-14", "session/wall-group-20"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-26T00:35:09.711Z",
+  "date": "2026-12-26T03:43:11.045Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/fixtures/", "plat/packages/layout/src/siting/", "plat/packages/layout/test/siting/"],
   "counts": { "created": 46, "changed": 2, "unchanged": 0, "deleted": 0 },
@@ -29,7 +29,7 @@
     { "path": "plat/packages/layout/src/siting/types.ts", "status": "created", "sha256": "89e8fa3cb46b32dccf51adfbc1cb33019207d9bc89e1efb018594ca2459f4ffa", "size": 14335 },
     { "path": "plat/packages/layout/src/siting/wide.ts", "status": "created", "sha256": "bf24d352f0ed213f8b7e323312ebcb90a75291a8e1d7ceb94a9f9d8deb0e093f", "size": 16840 },
     { "path": "plat/packages/layout/test/siting/apart.test.ts", "status": "created", "sha256": "8178fe30ff08ab7de0220b9f1fe1c6b210eb59715cd2f400fc6cc3ee06899701", "size": 5796 },
-    { "path": "plat/packages/layout/test/siting/bank.test.ts", "status": "created", "sha256": "8f3bb6e2d7bbcc9a5ec1f0b74a13deec096902c252607607499684188856cdc5", "size": 40672 },
+    { "path": "plat/packages/layout/test/siting/bank.test.ts", "status": "created", "sha256": "62e10c94833c0c5ab87eace6db770a08c5fe053d61bcc4efefb85ad93f6019ab", "size": 40672 },
     { "path": "plat/packages/layout/test/siting/clear.test.ts", "status": "created", "sha256": "c962dd33d6bc92d2c673ad1ab9d508ab4462dc9366d0980849a8b3ff98d12f14", "size": 23477 },
     { "path": "plat/packages/layout/test/siting/course.test.ts", "status": "created", "sha256": "25895191a9d39b5480b4b7db7a209df641c9afc3b258d4fe35ce37e49d3ca016", "size": 29563 },
     { "path": "plat/packages/layout/test/siting/decks.test.ts", "status": "created", "sha256": "5458f7b4d61238e4bfa3ed1ced9773044598e3d890c7ebb9b55d9b94ad576468", "size": 9180 },
@@ -62,8 +62,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0167", "L-0172", "L-0280", "L-0364", "L-0460", "L-0601", "L-0603", "L-0816", "L-0818", "L-0886", "L-0908", "L-0932", "L-0942", "L-0959", "L-0960", "L-0964", "L-0966", "L-0972", "L-0994", "L-0995", "L-1102", "L-1103", "L-1105", "L-1106", "L-1107", "L-1202", "L-1209", "L-1350", "L-1461"],
-      "lines": ["24ad4209942dd43c", "48dd76938987d2ef", "2d6fbbcf7a79d2e2", "70ca29aa331d1345", "85273013a94471ad", "b71384e936169233", "3b4d5451faa95234", "3544546819aa6e1c", "a5619ab4d2a1be43", "c85a732f2183d213", "5c0ae5aeb000ed91", "5b0f7aab16cf507a", "83971be3406bb246", "0b148737c2687a5b", "d75ea99f2a955c04", "2251d8ff403d5840", "42873dbf64f6be68", "2907f0318dee4549", "ca2458017efacf40", "4fafffa3aa6e17a8", "71bc43bfc15cbd37", "a1aa49570f3c0432", "af627aa1dd21d3d2", "7eb55b45317d39d6", "aff9c365173c6be7", "c671fca9c4fe86c0", "9939f7d3313ece4e", "8cd2ea36444846b9", "bb1bf6354052fd0b"],
+      "ids": ["L-0167", "L-0172", "L-0280", "L-0364", "L-0460", "L-0601", "L-0603", "L-0816", "L-0818", "L-0886", "L-0908", "L-0932", "L-0942", "L-0959", "L-0960", "L-0964", "L-0966", "L-0972", "L-0994", "L-0995", "L-1102", "L-1103", "L-1105", "L-1106", "L-1107", "L-1202", "L-1209", "L-1216", "L-1350", "L-1461"],
+      "lines": ["24ad4209942dd43c", "48dd76938987d2ef", "2d6fbbcf7a79d2e2", "70ca29aa331d1345", "85273013a94471ad", "b71384e936169233", "3b4d5451faa95234", "3544546819aa6e1c", "a5619ab4d2a1be43", "c85a732f2183d213", "5c0ae5aeb000ed91", "5b0f7aab16cf507a", "83971be3406bb246", "0b148737c2687a5b", "d75ea99f2a955c04", "2251d8ff403d5840", "42873dbf64f6be68", "2907f0318dee4549", "ca2458017efacf40", "4fafffa3aa6e17a8", "71bc43bfc15cbd37", "a1aa49570f3c0432", "af627aa1dd21d3d2", "7eb55b45317d39d6", "aff9c365173c6be7", "c671fca9c4fe86c0", "9939f7d3313ece4e", "507f84cc606f0bd0", "8cd2ea36444846b9", "bb1bf6354052fd0b"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
