@@ -1,0 +1,55 @@
+--- a/plat/packages/layout/src/growth/mainRoads.ts
++++ b/plat/packages/layout/src/growth/mainRoads.ts
+@@ -974,6 +974,10 @@
+ const SIDE_STEP_CM = 500;
+ const SIDE_OFF_CM = 6_000;
+ 
++/** A fork that runs side by side with a standing road tries so many nodes of the frame in all, each so far from those tried (cm). */
++const FORK_ENDS = 8;
++const FORK_NEXT_CM = 25_000;
++
+ /** At most so many places on the standing roads are tried for one road's end. */
+ const STOP_TRIES = 24;
+ 
+@@ -1329,9 +1333,22 @@
+     const free = starts.filter((s) => (foot === null || foot[s.node] === 0) && !left.has(placeOf(cand[s.from].at)));
+     if (free.length === 0) return null;
+     const bearing = rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg);
+-    const to = nearestReached(lattice, free.map((s) => s.node), openGround, rims.filter((v) => v === bearing || beside[v] !== 1), bearing);
+-    if (to === -1) return null;
+-    return forkTo(pick, outline, free, to, ground, again);
++    let ends = rims.filter((v) => v === bearing || beside[v] !== 1);
++    let plain: Course | null = null;
++    // Where the road runs side by side with a standing one it tries the next node of the frame, `FORK_NEXT_CM` or more from those
++    // tried, at up to `OFF_ROADS_MOST` times its cost; where none of them keeps it clear, it stands as it is.
++    for (let tried = 0; tried < FORK_ENDS; tried += 1) {
++      const to = nearestReached(lattice, free.map((s) => s.node), openGround, ends, bearing);
++      if (to === -1) break;
++      ends = ends.filter((v) => beside[v] !== 1 && d2(pts[v], pts[to]) >= FORK_NEXT_CM * FORK_NEXT_CM);
++      const r = forkTo(pick, outline, free, to, ground, again);
++      if (r === null && plain === null) return null;
++      if (r === null || (plain !== null && costAlong(lattice, r.nodes) > OFF_ROADS_MOST * costAlong(lattice, plain.nodes))) continue;
++      const run = sideRun(r.points, pick, null, true);
++      if (run === null) return r;
++      plain ??= r;
++    }
++    return plain;
+   };
+   /**
+    * A fork's road over `ground` from one of the places `free` to the node `to` of the frame; null: no way or no lawful line. A line that
+@@ -1465,12 +1482,12 @@
+     return best;
+   };
+   /** Where a road's line runs side by side with the main roads that stand, beyond the edge: the points of it there; null where that is not long. */
+-  const sideRun = (points: readonly LatticePoint[], pick: MainRoadPick, stop: XY | null = null): XY[] | null => {
+-    const off = [...(pick.outside ? [points[0]] : []), ...(stop === null ? [] : [stop])];
++  const sideRun = (points: readonly LatticePoint[], pick: MainRoadPick, stop: XY | null = null, fork = false): XY[] | null => {
++    const off = [...(pick.outside || fork ? [points[0]] : []), ...(stop === null ? [] : [stop])];
+     const run: XY[] = [];
+     const b = boxOf(points);
+     const near = mainSegs.filter((s) => segBoxMeets(s, [b[0] - SIDE_CM, b[1] - SIDE_CM, b[2] + SIDE_CM, b[3] + SIDE_CM]));
+-    let beyond = pick.outside;
++    let beyond = pick.outside || fork;
+     for (let i = 0; i + 1 < points.length; i += 1) {
+       const [p, q] = [points[i], points[i + 1]];
+       beyond ||= same(p, pick.at);

@@ -1,0 +1,19 @@
+Tuning on 28 towns (the sixteen named, and flat 1 2 3, river 1 2 3 5, relief-60 2 3, relief-60c 2, relief-3000 2 5). A line a setting: width in m and length in m of the test, the dear band in lattice steps of 25 m, the bound on the cost of other ground.
+base towns 28 missing 0 | 45/150: 16 towns 21 pairs 18928 m; 100/400: 16 towns 22 pairs 31948 m; 130/400: 20 towns 30 pairs 41211 m; | later gates 132 of 147 | left {(2, 'outer'): 12, (2, 'invalid'): 4} | moved 0
+r1 towns 28 missing 0 | 45/150: 8 towns 11 pairs 8000 m; 100/400: 10 towns 14 pairs 15683 m; 130/400: 16 towns 25 pairs 28338 m; | later gates 132 of 147 | left {(2, 'outer'): 11, (2, 'invalid'): 5} | moved 18
+u45-150 towns 28 missing 0 | 45/150: 4 towns 4 pairs 978 m; 100/400: 7 towns 9 pairs 6726 m; 130/400: 12 towns 19 pairs 15437 m; | later gates 147 of 147 | left {(2, 'invalid'): 1} | moved 14
+  ended 17 gate to junction m: [152, 177, 284, 337, 461, 473, 479, 482, 495, 503, 901, 1309, 1388, 1474, 1567, 1637, 1740] | side runs asked, ended [22, 13]
+u100-400 towns 28 missing 0 | 45/150: 4 towns 4 pairs 1026 m; 100/400: 2 towns 2 pairs 974 m; 130/400: 9 towns 11 pairs 7447 m; | later gates 147 of 147 | left {(2, 'invalid'): 1} | moved 14
+  ended 20 gate to junction m: [102, 103, 152, 177, 190, 264, 284, 339, 467, 495, 503, 702, 1084, 1107, 1295, 1302, 1303, 1484, 1521, 1695] | side runs asked, ended [24, 16]
+u130-250 towns 28 missing 0 | 45/150: 4 towns 4 pairs 3272 m; 100/400: 3 towns 3 pairs 4161 m; 130/400: 8 towns 10 pairs 9595 m; | later gates 147 of 147 | left {(2, 'invalid'): 1} | moved 15
+  ended 24 gate to junction m: [102, 152, 177, 190, 199, 212, 264, 317, 339, 467, 495, 503, 645, 696, 1047, 1125, 1295, 1299, 1301, 1390, 1484, 1521, 1690, 2438] | side runs asked, ended [29, 20]
+u130-400 towns 28 missing 0 | 45/150: 3 towns 3 pairs 816 m; 100/400: 2 towns 2 pairs 974 m; 130/400: 7 towns 9 pairs 6315 m; | later gates 147 of 147 | left {(2, 'invalid'): 1} | moved 15
+  ended 21 gate to junction m: [102, 103, 152, 177, 190, 199, 264, 339, 467, 495, 503, 645, 696, 1047, 1295, 1299, 1301, 1390, 1484, 1521, 1690] | side runs asked, ended [27, 17]
+u130-400-wide towns 28 missing 0 | 45/150: 3 towns 3 pairs 816 m; 100/400: 2 towns 2 pairs 974 m; 130/400: 8 towns 10 pairs 7055 m; | later gates 147 of 147 | left {(2, 'invalid'): 1} | moved 15
+  ended 19 gate to junction m: [102, 103, 152, 177, 190, 199, 264, 339, 467, 495, 503, 1047, 1295, 1299, 1301, 1390, 1484, 1521, 1690] | side runs asked, ended [27, 15]
+u130-400-b1.5 towns 28 missing 0 | 45/150: 3 towns 3 pairs 816 m; 100/400: 2 towns 2 pairs 974 m; 130/400: 7 towns 9 pairs 6315 m; | later gates 147 of 147 | left {(2, 'invalid'): 1} | moved 15
+  ended 21 gate to junction m: [102, 103, 152, 177, 190, 199, 264, 339, 467, 495, 503, 645, 696, 1047, 1295, 1299, 1301, 1390, 1484, 1521, 1690] | side runs asked, ended [27, 17]
+u150-600 towns 28 missing 0 | 45/150: 6 towns 7 pairs 3324 m; 100/400: 3 towns 4 pairs 3583 m; 130/400: 9 towns 13 pairs 10228 m; | later gates 147 of 147 | left {(2, 'invalid'): 1} | moved 15
+  ended 21 gate to junction m: [102, 102, 103, 111, 146, 189, 339, 366, 449, 467, 495, 503, 555, 645, 688, 1047, 1295, 1299, 1301, 1471, 1521] | side runs asked, ended [26, 17]
+alone-3 towns 28 missing 0 | 45/150: 10 towns 16 pairs 15566 m; 100/400: 11 towns 17 pairs 25939 m; 130/400: 15 towns 28 pairs 37014 m; | later gates 132 of 147 | left {(2, 'outer'): 12, (2, 'invalid'): 4} | moved 10
+alone-5 towns 28 missing 0 | 45/150: 10 towns 16 pairs 15550 m; 100/400: 10 towns 17 pairs 24725 m; 130/400: 15 towns 27 pairs 34315 m; | later gates 132 of 147 | left {(2, 'outer'): 12, (2, 'invalid'): 4} | moved 11

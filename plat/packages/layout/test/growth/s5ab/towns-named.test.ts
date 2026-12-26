@@ -29,9 +29,9 @@ describe('flat towns by name', () => {
     // S4's four roads first, then the second wall's.
     expect(out.roads.slice(0, 4).every((r) => r.place < 4)).toBe(true);
     expect(Math.abs(parts(s)[0] - 0.4)).toBeLessThanOrEqual(0.05);
-    // One row, of 230 m (the entry: 210 with the floor at 1 ha).
+    // One row, of 210 m (230 until round S17: a road of the second wall ends on a standing one, C-0960, and the land by it is cut otherwise).
     expect(out.rows.stretches.length).toBe(8);
-    expect(out.rows.rows.map((r) => [r.dropped, Math.abs(r.lengthCm - 23_000) <= 1_000])).toEqual([[null, true]]);
+    expect(out.rows.rows.map((r) => [r.dropped, Math.abs(r.lengthCm - 21_000) <= 1_000])).toEqual([[null, true]]);
   });
 
   it('CITY 2: three bare gates of eight, the largest road 0.47 of the land, and no row', { timeout: 120_000 }, () => {

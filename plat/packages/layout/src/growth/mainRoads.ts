@@ -27,11 +27,18 @@
 //        (`forkStarts`), on the least-cost course over twelve directions to the frame at the pick's bearing (`forkCourse`):
 //        the way along the standing road is a little cheaper than open ground and the ground beside any road dearer, so it
 //        leaves that road soon, at a wide angle, and not beside another one. It does not pass its pick, meets the boundary
-//        nowhere, and no two roads of an unwalled stage leave one vertex. Where that node of the frame is shut off the road goes
+//        nowhere, and no two roads of a stage leave one vertex. Where that node of the frame is shut off the road goes
 //        to the nearest one it comes to that stands beside no road (`nearestReached`). Where there is no such course the road leaves by
 //        its pick, as above, but never by one outside the boundary where the stage has places to fork at: such a pick lies
 //        at the wall's foot, where its road would only turn away again. Every road's course is laid again where it doubles back on
 //        itself (siting/course.ts);
+//        TWO MAIN ROADS DO NOT RUN SIDE BY SIDE in the land, within 130 m for more than 400 m in all (`sideRunOf`), where that can be
+//        helped. A walled stage's road that would takes other ground, off the ground beside the roads that stand, at up to half as
+//        much again as its plain way's cost (`offRoads`). Where there is none, and for any stage's road that leaves by its pick, it ENDS
+//        ON A MAIN ROAD THAT STANDS (`joined`): in a T on a vertex of it outside the edge, 60 m or more from that, farther than
+//        `gateLaw.apartM` from every gate. So does a road that has no way of its own to the frame, but only when none of its pick's places has
+//        one: they are all tried for that first. A fork never ends so; one that would run side by side goes to another node of the frame
+//        (`forkedBy`). Off the foot of the wall goes before off the roads, and other ground before a road to end on.
 //   S5a's trace (walled stages): the wall is the line M0-c-02's `layCourse` lays about the boundary, its gates where that
 //        line crosses the standing roads; where that is not taken, the trace on the boundary, every crossing a gate
 //        (`traceStep`, ./boundary.ts `traceStage`).
@@ -67,6 +74,7 @@ import { TOWN_ROOT as TOWN_HANDLE } from '@plat/site';
 import { loadWorkLimits, workLimitOf } from '@plat/tables';
 import { S4_COUNTERS } from '../backbone/commit.js';
 import { classGeometryCm, widthBandCm } from '../backbone/classify.js';
+import { angleBetweenCdeg } from '../backbone/junctions.js';
 import { routeGraph, routeLadder, type RouteGraph } from '../backbone/route.js';
 import { finishChain, simplifyChain } from '../backbone/smooth.js';
 import { frameEnds, heightsOf, simpleCourse, toEdge, type OutwardCourse, type S4Output } from '../backbone/stage.js';
@@ -89,7 +97,7 @@ import { rimAtBearing } from '../siting/routes.js';
 import { GATE_REDRAWS, stageA } from '../siting/slice.js';
 import { angularGap, bearingCdeg, distToSegment2, insideRing, latticeAt, quot, segmentMeetsRing, segmentsMeet } from '../siting/geom.js';
 import type { Field, Lattice, S3Slice } from '../siting/types.js';
-import { distance, laidPoints, leastPerCm, stepCost, stepEnd, stepsOf, trueMiddles, written, type StepFactor } from '../siting/wide.js';
+import { costAlong, distance, laidPoints, leastPerCm, stepCost, stepEnd, stepsOf, trueMiddles, written, type StepFactor } from '../siting/wide.js';
 import {
   boundaryCrossings,
   crossingsThrough,
@@ -305,9 +313,11 @@ export interface MainRoad {
   readonly nodes: readonly number[];
   /** The polyline as inserted: the junction vertex, the smoothed course (through the destination, if not forked), the frame point. */
   readonly points: readonly LatticePoint[];
-  /** The existing way it leaves and the junction there; the junction at its frame end. */
+  /** The existing way it leaves and the junction there; the junction at its other end. */
   readonly from: { readonly way: Id; readonly junction: Id; readonly at: LatticePoint };
   readonly end: Id;
+  /** The standing main road it ends on and the vertex there, where `end` is a T; absent: it runs to the map's edge. */
+  readonly to?: { readonly way: Id; readonly at: LatticePoint };
   /** 0: smoothed; 1: simplified; 2: the lattice course (each a fallback when the smoother one failed validation). */
   readonly level: 0 | 1 | 2;
 }
@@ -317,8 +327,8 @@ export interface Unserved {
   readonly stage: number;
   readonly pick: number;
   /**
-   * Of the first of its candidates that was routed: no source, no way to the destination, none from it to the frame, or no
-   * lawful line. Where none was routed: `twin` — one was passed over for standing at most `gateLaw.apartM` from another gate
+   * Of the first of its candidates that was routed: no source (none it may leave, or in a walled stage one too near to a vertex that
+   * another road of the stage has left), no way to the destination, none from it to the frame, or no lawful line. Where none was routed: `twin` — one was passed over for standing at most `gateLaw.apartM` from another gate
    * —, else `invalid` with the fault `way` — earlier roads shut every edge.
    */
   readonly why: 'no_source' | 'inner' | 'outer' | 'invalid' | 'twin';
@@ -693,11 +703,11 @@ export type RoadFault = 'start' | 'self' | 'obstacle' | 'way' | 'outline';
 /**
  * Why a road's polyline does not keep the rules (C-0244), or null when it does: it starts at its junction, is simple,
  * meets no obstacle (a wall, the plaza, the water), no standing way but at its first point (the junction, by its first
- * segment only), no earlier road of the batch at all, and crosses the stage's outline as `dest` asks (`outline` null: no
- * outline test). File-level, for its unit fixtures (C-0452 (3)).
+ * segment only) and, where it ends on a standing way, its last (`stop`, by its last segment only), no other place of an earlier
+ * road of the batch, and crosses the stage's outline as `dest` asks (`outline` null: no outline test). File-level, for its unit fixtures (C-0452 (3)).
  */
-export function roadFault(pts: readonly LatticePoint[], start: LatticePoint, dest: RoadDest, obstacles: readonly Seg[], ways: readonly Seg[], outline: readonly XY[] | null): RoadFault | null {
-  if (pts.length < 2 || !same(pts[0], start)) return 'start';
+export function roadFault(pts: readonly LatticePoint[], start: LatticePoint, dest: RoadDest, obstacles: readonly Seg[], ways: readonly Seg[], outline: readonly XY[] | null, stop: LatticePoint | null = null): RoadFault | null {
+  if (pts.length < 2 || !same(pts[0], start) || (stop !== null && !same(pts[pts.length - 1], stop))) return 'start';
   // The road is simple: no two of its segments meet but adjacent ones at their shared point.
   for (let i = 0; i + 1 < pts.length; i += 1) {
     for (let j = i + 2; j + 1 < pts.length; j += 1) if (segmentsMeet(pts[i], pts[i + 1], pts[j], pts[j + 1])) return 'self';
@@ -720,6 +730,11 @@ export function roadFault(pts: readonly LatticePoint[], start: LatticePoint, des
         const other = same(s[0], start) ? s[1] : s[0];
         if (!onSeg(b, s) && !onSeg(other, [a, b])) continue;
       }
+      // So may the last one of a road that ends on a standing way, at that vertex.
+      if (stop !== null && i + 2 === pts.length && (same(s[0], stop) || same(s[1], stop))) {
+        const other = same(s[0], stop) ? s[1] : s[0];
+        if (!onSeg(a, s) && !onSeg(other, [a, b])) continue;
+      }
       return 'way';
     }
   }
@@ -729,10 +744,10 @@ export function roadFault(pts: readonly LatticePoint[], start: LatticePoint, des
   // no junction records — the road laid along its way from the junction, its branching vertex unrecorded (C-0244 (6);
   // C-0452 (3): CITY seed 79's way:21 along way:15 for 1.9 m).
   const reach2 = TOUCH_CM * TOUCH_CM;
-  for (let i = 1; i < pts.length; i += 1) for (const s of ws) if (distToSegment2(pts[i], s[0], s[1]) <= reach2) return 'way';
+  for (let i = 1; i < pts.length - (stop === null ? 0 : 1); i += 1) for (const s of ws) if (distToSegment2(pts[i], s[0], s[1]) <= reach2) return 'way';
   for (const s of ws) {
     for (const q of s) {
-      if (same(q, start)) continue;
+      if (same(q, start) || (stop !== null && same(q, stop))) continue;
       for (let i = 0; i + 1 < pts.length; i += 1) if (distToSegment2(q, pts[i], pts[i + 1]) <= reach2) return 'way';
     }
   }
@@ -758,10 +773,10 @@ function onSeg(p: XY, s: Seg): boolean {
  * keeps them is taken, its level 0 (smoothed), 1 (simplified) or 2 (a lattice course), else none, with each level's
  * fault — the destination left out, reported `invalid`. File-level, for its unit fixtures (C-0452 (3)).
  */
-export function smoothestLawful(levels: readonly (readonly LatticePoint[])[], start: LatticePoint, dest: RoadDest, obstacles: readonly Seg[], ways: readonly Seg[], outline: readonly XY[] | null): { points: readonly LatticePoint[] | null; level: 0 | 1 | 2; faults: RoadFault[] } {
+export function smoothestLawful(levels: readonly (readonly LatticePoint[])[], start: LatticePoint, dest: RoadDest, obstacles: readonly Seg[], ways: readonly Seg[], outline: readonly XY[] | null, stop: LatticePoint | null = null): { points: readonly LatticePoint[] | null; level: 0 | 1 | 2; faults: RoadFault[] } {
   const faults: RoadFault[] = [];
   for (let l = 0; l < levels.length; l += 1) {
-    const fault = roadFault(levels[l], start, dest, obstacles, ways, outline);
+    const fault = roadFault(levels[l], start, dest, obstacles, ways, outline, stop);
     if (fault === null) return { points: levels[l], level: Math.min(l, 2) as 0 | 1 | 2, faults };
     faults.push(fault);
   }
@@ -776,6 +791,8 @@ interface Course {
   readonly points: LatticePoint[];
   readonly level: 0 | 1 | 2;
   readonly from: { way: Id; at: LatticePoint };
+  /** The standing main road it ends on and the vertex there; null: it runs to the map's edge. */
+  readonly to: { way: Id; at: LatticePoint } | null;
   /** The way id the road takes (`way:<n>` after every standing way's). */
   readonly wayId: Id;
   /** 0: the pick itself; n: the n-th of its ranked list (a re-draw). */
@@ -947,11 +964,59 @@ function routing(state: GrowthState, boundary: StageBoundary, lines: readonly Wa
 const FORK_OUT_CM = 6_000;
 /** And at least so far from the frame's nearest side (cm), where that road has such a place. */
 const FORK_OFF_FRAME_CM = 50_000;
+/** A pick that finds no road at any of its places tries so many starts more for a fork whose line is unlawful. */
+const FORK_STARTS = 8;
 /** What a metre along the standing road costs it, as a share of the open ground's cost there. */
 const FORK_ALONG = 0.87;
 /** The ground within so many lattice steps of a road costs it so many times as much. */
 const FORK_BESIDE_STEPS = 3;
 const FORK_BESIDE = 3;
+
+/** Two main roads run side by side where one keeps within so far of the other (cm) for more than so long in all (cm). */
+const SIDE_CM = 13_000;
+const SIDE_LONG_CM = 40_000;
+/** A road takes other ground, off the roads that stand, at up to so many times the cost of its plain way. */
+const OFF_ROADS_MOST = 1.5;
+/** The step such a run is measured in (cm), and how far about a point the two share it is not (cm). */
+const SIDE_STEP_CM = 500;
+const SIDE_OFF_CM = 6_000;
+
+/** A fork that runs side by side with a standing road tries so many nodes of the frame in all, each so far from those tried (cm). */
+const FORK_ENDS = 8;
+const FORK_NEXT_CM = 25_000;
+
+/** At most so many places on the standing roads are tried for one road's end. */
+const STOP_TRIES = 24;
+
+/** Where a line runs side by side with others: the middles of its steps there, and their length in all (cm). */
+export interface SideRun {
+  readonly at: readonly XY[];
+  readonly cm: number;
+}
+
+/**
+ * Does the line, from its vertex `from` on, run side by side with the segments `others`: within `SIDE_CM` of them for more than
+ * `SIDE_LONG_CM` in all, `SIDE_OFF_CM` about the points `shared` left out? Null where it does not. File-level, for its unit fixtures.
+ */
+export function sideRunOf(points: readonly XY[], from: number, others: readonly Seg[], shared: readonly XY[]): SideRun | null {
+  const b = boxOf(points);
+  const near = others.filter((s) => segBoxMeets(s, [b[0] - SIDE_CM, b[1] - SIDE_CM, b[2] + SIDE_CM, b[3] + SIDE_CM]));
+  const at: XY[] = [];
+  let cm = 0;
+  for (let i = from; i + 1 < points.length; i += 1) {
+    const [p, q] = [points[i], points[i + 1]];
+    const long = distance(p, q);
+    const n = Math.max(1, Math.round(quot(long, SIDE_STEP_CM, 'length', 'steps along a road')));
+    for (let t = 0; t < n; t += 1) {
+      const f = quot(t + 0.5, n, 'count', 'step along a road');
+      const m = { x: p.x + f * (q.x - p.x), y: p.y + f * (q.y - p.y) };
+      if (shared.some((o) => d2(o, m) < SIDE_OFF_CM * SIDE_OFF_CM) || !near.some((s) => distToSegment2(m, s[0], s[1]) <= SIDE_CM * SIDE_CM)) continue;
+      at.push(m);
+      cm += quot(long, n, 'length', 'step along a road');
+    }
+  }
+  return cm > SIDE_LONG_CM ? { at, cm } : null;
+}
 
 /** A part of a course: lattice neighbours one after the other, and those of them that are the middle nodes of its long steps. */
 interface Part {
@@ -1008,6 +1073,51 @@ export function forkCourse(lattice: Lattice, starts: readonly Pick<ForkStart, 'n
     }
   }
   return { course: null, labelled };
+}
+
+/** The least-cost courses from one node over open ground: `to` gives the one that leads to a node, null where none does. */
+interface CourseTree {
+  readonly cost: Float64Array;
+  to(node: number): Part;
+  readonly labelled: number;
+}
+
+/** The tree of the least-cost courses from `start` over the lattice's twelve steps under `factor`, to every node within `limit` labels. */
+function courseTree(lattice: Lattice, start: number, factor: StepFactor, limit: number): CourseTree {
+  const n = lattice.points.length;
+  const cost = new Float64Array(n).fill(Infinity);
+  const prev = new Int32Array(n).fill(-1);
+  const by = new Int8Array(n);
+  const done = new Uint8Array(n);
+  const heap = new BinaryHeap();
+  const count = stepsOf(lattice);
+  let labelled = 1;
+  cost[start] = 0;
+  heap.push(start, 0);
+  while (heap.size > 0 && labelled < limit) {
+    const u = heap.pop();
+    if (done[u] === 1) continue;
+    done[u] = 1;
+    for (let k = 0; k < count; k += 1) {
+      const v = stepEnd(lattice, u, k);
+      if (v === -1 || done[v] === 1) continue;
+      const c = cost[u] + stepCost(lattice, factor, u, k);
+      if (!(c < cost[v])) continue;
+      labelled += 1;
+      cost[v] = c;
+      prev[v] = u;
+      by[v] = k;
+      heap.push(v, c);
+    }
+  }
+  const to = (node: number): Part => {
+    const steps: [number, number][] = [];
+    for (let v = node; prev[v] !== -1; v = prev[v]) steps.push([prev[v], by[v]]);
+    const c = written(lattice, steps.reverse(), node, cost[node]);
+    const nodes = simpleCourse(c.nodes);
+    return { nodes, middles: trueMiddles(lattice, nodes, c.middles) };
+  };
+  return { cost, to, labelled };
 }
 
 /**
@@ -1140,8 +1250,8 @@ function markBeside(lattice: Lattice, beside: Uint8Array, nodes: readonly number
  * earlier road of the batch impassable; the polyline from the way vertex through the destination to the frame, smoothed
  * as S4 smooths (simplify, Chaikin, the curvature limit; the junction, the destination and the nodes within
  * `WAY_SPAN_NODES` of it held), taking its smoothest level that keeps the rules (`roadFault`; the simplified and the
- * lattice courses the fallbacks), else left out, reported `invalid`. Each kept road's vertices join the candidates; in an
- * unwalled stage the vertex it left is one no more. Before it is smoothed a course is laid again where it comes near itself or
+ * lattice courses the fallbacks), else left out, reported `invalid`. Each kept road's vertices join the candidates; the vertex
+ * it left, and the one it ends on, is one no more. Before it is smoothed a course is laid again where it comes near itself or
  * turns back (`calmCourse`), its inner and its outer part each on its own side, the straight steps before a gate kept.
  *
  * A pick whose course fails is drawn again from its ranked list, at most `GATE_REDRAWS` times, each re-draw at least
@@ -1154,6 +1264,9 @@ function markBeside(lattice: Lattice, beside: Uint8Array, nodes: readonly number
  * keeps no level lawful is asked for once more over all of them. A candidate that is passed over — for that, or because an
  * earlier road shut its edge and no forked course was tried — is no re-draw. The pins: a walled stage's outline keeps every
  * destination from the start, an unwalled one's those alone its roads leave by.
+ *
+ * All the places of a pick are tried for a way of its own to the frame first; where none has one, all once more, in the same order
+ * and number, for a road that may end on a main road that stands (`joined`) or, for a fork, that may leave by another vertex (`forkTo`).
  */
 function courses(
   state: GrowthState,
@@ -1171,6 +1284,15 @@ function courses(
   const slice = state.slice;
   const site = slice.site;
   const lattice = slice.lattice;
+  const main = mainWays(state);
+  /** The main roads' sides that stand, those of this stage among them, and what a road may not end near: the junctions. */
+  const mainSegs: Seg[] = lines.filter((l) => main.has(l.way)).flatMap((l) => l.runs.flatMap((r) => segsOf(r.points, false)));
+  const met: XY[] = [...junctionPoints(state)].map((q) => {
+    const [x, y] = q.split(',').map(Number);
+    return { x, y };
+  });
+  const mergeCm = site.tables.table('ways').num('graph', 'junctionMergeM') * 100;
+  const leastCdeg = site.tables.table('ways').num('graph', 'minCrossingCdeg');
   const { mask, outside, cand, sourceOf, outsideSourceOf, addSources, weights, rg, grid, standing, rims } = ctx;
   const clearOf = wallClearance(state);
   let wayN = 0;
@@ -1231,23 +1353,49 @@ function courses(
   const left = new Set<string>();
   const beside = new Uint8Array(pts.length);
   markBeside(lattice, beside, besideStanding);
+  // A walled stage's roads keep off the ground beside the standing roads, where there is other ground on the way to the frame.
+  if (walled) markBeside(lattice, beside, standingCourses(state).flatMap((c) => c.nodes.filter((w) => outside[w] === 1)));
+  /** The steps over `ground` that cross no way and take no deck, so much dearer beside a road, but on the nodes `near`, and off the nodes `clear`. */
+  const openOn = (ground: Uint8Array, clear = ground, near: Uint8Array | null = null): StepFactor => (e, _u, v) => (ground[v] === 1 && state.rg.deckOf[e] === -1 && weights[e] < Infinity ? ((beside[v] === 1 && near?.[v] !== 1) || clear[v] !== 1 ? FORK_BESIDE : 1) : Infinity);
   // THE FOOT of a wall: the nodes nearer than `FOOT_CM` to the line a walled stage's wall will stand on, or, in an unwalled stage, to
   // the last wall. No road of the stage runs there but near its gate, where another way is left (J897).
   const foot = walled ? footOf(lattice, grid, boundary.set.outline) : footOf(lattice, grid, lastWall(state));
+  // The same, for the searches that ask for it again whatever their own `foot` is.
+  const stageFoot = foot;
   /**
    * The course from a standing road out in the open to the frame by the pick's bearing, beside no road where the bearing's own node is not
    * reached; or null: no start, no way, no lawful line. Off the foot of the last wall first, and where that gives none over all the ground.
    */
-  const forked = (pick: MainRoadPick, outline: readonly XY[]): Course | null => (foot === null ? null : forkedBy(pick, outline, foot)) ?? forkedBy(pick, outline, null);
-  const forkedBy = (pick: MainRoadPick, outline: readonly XY[], foot: Uint8Array | null): Course | null => {
+  const forked = (pick: MainRoadPick, outline: readonly XY[], again: number): Course | null => (foot === null ? null : forkedBy(pick, outline, foot, again)) ?? forkedBy(pick, outline, null, again);
+  const forkedBy = (pick: MainRoadPick, outline: readonly XY[], foot: Uint8Array | null, again: number): Course | null => {
     const ground = foot === null ? outside : outside.map((o, i) => (o === 1 && foot[i] === 0 ? 1 : 0));
-    const openGround: StepFactor = (e, _u, v) => (ground[v] === 1 && state.rg.deckOf[e] === -1 && weights[e] < Infinity ? (beside[v] === 1 ? FORK_BESIDE : 1) : Infinity);
+    const openGround = openOn(ground);
     const free = starts.filter((s) => (foot === null || foot[s.node] === 0) && !left.has(placeOf(cand[s.from].at)));
     if (free.length === 0) return null;
     const bearing = rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg);
-    const to = nearestReached(lattice, free.map((s) => s.node), openGround, rims.filter((v) => v === bearing || beside[v] !== 1), bearing);
-    if (to === -1) return null;
-    const { course, labelled } = forkCourse(lattice, free, to, openGround, limit);
+    let ends = rims.filter((v) => v === bearing || beside[v] !== 1);
+    let plain: Course | null = null;
+    // Where the road runs side by side with a standing one it tries the next node of the frame, `FORK_NEXT_CM` or more from those
+    // tried, at up to `OFF_ROADS_MOST` times its cost; where none of them keeps it clear, it stands as it is.
+    for (let tried = 0; tried < FORK_ENDS; tried += 1) {
+      const to = nearestReached(lattice, free.map((s) => s.node), openGround, ends, bearing);
+      if (to === -1) break;
+      ends = ends.filter((v) => beside[v] !== 1 && d2(pts[v], pts[to]) >= FORK_NEXT_CM * FORK_NEXT_CM);
+      const r = forkTo(pick, outline, free, to, ground, again);
+      if (r === null && plain === null) return null;
+      if (r === null || (plain !== null && costAlong(lattice, r.nodes) > OFF_ROADS_MOST * costAlong(lattice, plain.nodes))) continue;
+      const run = sideRun(r.points, null);
+      if (run === null) return r;
+      plain ??= r;
+    }
+    return plain;
+  };
+  /**
+   * A fork's road over `ground` from one of the places `free` to the node `to` of the frame; null: no way or no lawful line. A line that
+   * runs along the standing way from its very start is unlawful: that vertex then falls out and the next is searched for, `again` times.
+   */
+  const forkTo = (pick: MainRoadPick, outline: readonly XY[], free: readonly ForkStart[], to: number, ground: Uint8Array, again: number): Course | null => {
+    const { course, labelled } = forkCourse(lattice, free, to, openOn(ground), limit);
     work.n += labelled;
     if (course === null) return null;
     const { nodes, middles } = atEdge(calmed(atEdge(course, 1), ground, -1, -1), 1);
@@ -1255,21 +1403,29 @@ function courses(
     // Its vertex is the one its node had before the stage's first road: no road of the same stage is left so.
     const { from } = free.find((s) => s.node === nodes[0]) as ForkStart;
     const r = lined(pick, from, nodes, middles, null, outline);
-    return 'why' in r ? null : r;
+    if (!('why' in r)) return r;
+    const rest = free.filter((s) => s.from !== from);
+    return again === 0 || rest.length === 0 ? null : forkTo(pick, outline, rest, to, ground, again - 1);
   };
+  /** The nodes of `within` off the foot of a wall, but for those near the pick. */
+  const clearOfFoot = (foot: Uint8Array, within: Uint8Array, pick: MainRoadPick): Uint8Array => within.map((v, i) => (v === 1 && (foot[i] === 0 || d2(pts[i], pick.at) < GATE_ROOM_CM * GATE_ROOM_CM) ? 1 : 0));
   /** The course that leaves by the candidate itself, or why it has none: off the foot where that is a road, and where it is none that can be laid, or shuts its own way in, as if no wall stood. */
-  const attempt = (pick: MainRoadPick, outline: readonly XY[]): Course | Miss => {
-    const r = attemptBy(pick, outline, foot);
-    return foot !== null && 'why' in r && (r.why === 'invalid' || (pick.outside && r.why === 'inner')) ? attemptBy(pick, outline, null) : r;
+  const attempt = (pick: MainRoadPick, outline: readonly XY[], mayEnd: boolean): Course | Miss => {
+    const r = attemptBy(pick, outline, foot, mayEnd);
+    return foot !== null && 'why' in r && (r.why === 'invalid' || (pick.outside && r.why === 'inner')) ? attemptBy(pick, outline, null, mayEnd) : r;
   };
-  const attemptBy = (pick: MainRoadPick, outline: readonly XY[], foot: Uint8Array | null): Course | Miss => {
-    /** The nodes of `within` off the foot, but for those near the pick; null where there is no wall. */
-    const offFoot = (within: Uint8Array): Uint8Array | null => foot === null ? null : within.map((v, i) => (v === 1 && (foot[i] === 0 || d2(pts[i], pick.at) < GATE_ROOM_CM * GATE_ROOM_CM) ? 1 : 0));
+  const attemptBy = (pick: MainRoadPick, outline: readonly XY[], foot: Uint8Array | null, mayEnd: boolean): Course | Miss => {
+    const offFoot = (within: Uint8Array): Uint8Array | null => (foot === null ? null : clearOfFoot(foot, within, pick));
     const leaves = pick.outside ? outsideSourceOf : sourceOf;
-    const sources = [...leaves].filter(([, i]) => !left.has(placeOf(cand[i].at))).map(([node]) => node).sort((a, b) => a - b);
+    // A walled stage's road asks for the vertices one of its stage has left too: where it would take one, it is laid once more
+    // off them, and has no place where the vertex it then finds stands nearer to one than two main roads may.
+    const all = [...leaves].map(([node]) => node).sort((a, b) => a - b);
+    const sources = all.filter((node) => !left.has(placeOf(cand[leaves.get(node) as number].at)));
     if (sources.length === 0) return { why: 'no_source' };
     const [u, v] = pick.edge;
-    const search = (from: readonly number[], to: readonly number[], within: Uint8Array, tag: string, rungs = state.report.rungs): number[] | null => {
+    // A pick asked once more makes the same searches again: what they came to has been told.
+    const told: RouteRung[] = mayEnd ? [] : state.report.rungs;
+    const search = (from: readonly number[], to: readonly number[], within: Uint8Array, tag: string, rungs = told): number[] | null => {
       const r = routeLadder(rg, from, to, { class: 'primary', radiusCm: radius, searchBandCm: band, route: `s5b:${String(k)}/${String(pick.ordinal)}/${tag}`, mask: within, nodeLimit: limit, excludedDecks }, rungs, work);
       return r.ok && r.value !== null ? [...r.value.nodes] : null;
     };
@@ -1278,36 +1434,49 @@ function courses(
       if (within === null || from.length === 0) return null;
       const rungs: RouteRung[] = [];
       const r = search(from, to, within, tag, rungs);
-      if (r !== null) state.report.rungs.push(...rungs);
+      if (r !== null) told.push(...rungs);
       return r;
     };
     /** Those of a road's sources that do not lie in the foot. */
     const offSources = (from: readonly number[]): number[] => (foot === null ? [] : from.filter((w) => foot[w] === 0));
     // Outward at the radial bearing, else to the nearest frame (S3 (5)'s least-cost outward direction): off the foot first, and what
     // is laid again of such a course keeps off it too.
+    const rim = rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg);
+    let plain: number[] | null = null;
     const outward = (before: number): Part | null => {
-      const radial = [rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg)];
       const off = offFoot(outside);
-      const free = clear([v], radial, off, 'out') ?? clear([v], rims, off, 'out-frame');
-      const r = free ?? search([v], radial, outside, 'out') ?? search([v], rims, outside, 'out-frame');
-      return r === null ? null : atEdge(calmed(atEdge({ nodes: r, middles: [] }, WAY_SPAN_NODES), free === null || off === null ? outside : off, before, -1), WAY_SPAN_NODES);
+      const free = clear([v], [rim], off, 'out') ?? clear([v], rims, off, 'out-frame');
+      plain = free ?? search([v], [rim], outside, 'out') ?? search([v], rims, outside, 'out-frame');
+      return plain === null ? null : atEdge(calmed(atEdge({ nodes: plain, middles: [] }, WAY_SPAN_NODES), free === null || off === null ? outside : off, before, -1), WAY_SPAN_NODES);
+    };
+    // The way out again, off the ground beside the roads that stand and to the node of the frame beside none that lies nearest to
+    // its bearing; null where `ground` has none, or where it costs over `OFF_ROADS_MOST` times the first.
+    const offRoads = (before: number, ground: Uint8Array, clear: Uint8Array): Part | null => {
+      const near = new Uint8Array(pts.length);
+      markBeside(lattice, near, [v]);
+      const factor = openOn(ground, clear, near);
+      const to = nearestReached(lattice, [v], factor, rims.filter((w) => beside[w] !== 1), rim);
+      if (to === -1 || plain === null) return null;
+      const { course, labelled } = forkCourse(lattice, [{ node: v, price: 0 }], to, factor, limit);
+      work.n += labelled;
+      if (course === null || costAlong(lattice, course.nodes) > OFF_ROADS_MOST * costAlong(lattice, plain)) return null;
+      return atEdge(calmed(atEdge(course, WAY_SPAN_NODES), ground, before, -1), WAY_SPAN_NODES);
     };
     let inner: Part;
     let outer: Part | null;
     if (pick.outside) {
       // The way to the frame first, as it will lie, then the way to its first node off all its others: the road does not meet itself.
       outer = outward(-1);
-      if (outer === null) return { why: 'outer' };
+      if (outer === null && !mayEnd) return { why: 'outer' };
       const off = Uint8Array.from(outside);
-      for (const w of outer.nodes) off[w] = 0;
+      for (const w of outer?.nodes ?? []) off[w] = 0;
       off[v] = 1;
       const from = sources.filter((w) => off[w] === 1);
       const free = offFoot(off);
       const clearIn = clear(offSources(from), [v], free, 'in');
       const found = clearIn ?? search(from, [v], off, 'in');
       if (found === null) return { why: 'inner' };
-      inner = calmed({ nodes: found, middles: [] }, clearIn === null || free === null ? off : free, -1, outer.nodes[1] ?? -1);
-      outer = { ...outer, nodes: outer.nodes.slice(1) };
+      inner = calmed({ nodes: found, middles: [] }, clearIn === null || free === null ? off : free, -1, outer?.nodes[1] ?? -1);
     } else {
       // A walled stage's road reaches its gate square to the boundary: its last `APPROACH_NODES` steps run straight in
       // from the destination's inside node, each the most inward open neighbour in the ring (C-0244), so the wall,
@@ -1317,23 +1486,105 @@ function courses(
       for (let i = 0; i + 1 < approach.length; i += 1) innerMask[approach[i]] = 0;
       const end = [approach[approach.length - 1]];
       const free = walled ? offFoot(innerMask) : null;
-      const clearIn = clear(offSources(sources), end, free, 'in');
-      const found = clearIn ?? search(sources, end, innerMask, 'in');
+      let clearIn = clear(offSources(walled ? all : sources), end, free, 'in');
+      let found = clearIn ?? search(walled ? all : sources, end, innerMask, 'in');
+      if (found !== null && left.has(placeOf(cand[leaves.get(found[0]) as number].at))) {
+        clearIn = clear(offSources(sources), end, free, 'in');
+        found = clearIn ?? search(sources, end, innerMask, 'in');
+        const q = found === null ? null : cand[leaves.get(found[0]) as number].at;
+        if (q !== null && out.some((x) => d2(x.from.at, q) < nearCm * nearCm)) return { why: 'no_source' };
+      }
       if (found === null) return { why: 'inner' };
       // The straight steps stay: only the way up to them is laid again.
       const straight = approach.slice(0, -1).reverse();
       const way = calmed({ nodes: found, middles: [] }, clearIn === null || free === null ? innerMask : free, -1, straight[0] ?? v);
       inner = { ...way, nodes: [...way.nodes, ...straight] };
       outer = outward(u);
-      if (outer === null) return { why: 'outer' };
     }
-    return lined(pick, leaves.get(inner.nodes[0]) as number, [...inner.nodes, ...outer.nodes], [...inner.middles, ...outer.middles], inner.nodes.length, outline);
+    const from = leaves.get(inner.nodes[0]) as number;
+    // A part laid anew begins on the pick's outside node, on which the way in of a road that stays outside ends.
+    const along = (o: Part, stop: number | null): Course | Miss => lined(pick, from, [...inner.nodes, ...(o.nodes[0] === inner.nodes[inner.nodes.length - 1] ? o.nodes.slice(1) : o.nodes)], [...inner.middles, ...o.middles], inner.nodes.length, outline, stop);
+    const own: Course | Miss = outer === null ? { why: 'outer' } : along(outer, null);
+    const run = 'why' in own ? null : sideRun(own.points, pick);
+    if ('why' in own ? !mayEnd : run === null) return own;
+    // It has no way of its own, or runs side by side with another road. Off the foot of the wall first, then over all the ground, the
+    // foot as dear there as the ground beside a road: a walled stage's road takes other ground, and where there is none any road ends
+    // on one that stands. Where it can do neither, of the ways laid the one stands that runs so for less.
+    let best = own;
+    let least = run?.cm ?? Infinity;
+    const before = pick.outside ? -1 : u;
+    const offTheFoot = stageFoot === null ? outside : clearOfFoot(stageFoot, outside, pick);
+    for (const ground of stageFoot === null ? [outside] : [offTheFoot, outside]) {
+      const other = walled && run !== null ? offRoads(before, ground, offTheFoot) : null;
+      const off: Course | Miss = other === null ? { why: 'outer' } : along(other, null);
+      const still = 'why' in off ? null : sideRun(off.points, pick);
+      if (!('why' in off) && still === null) return off;
+      const ended = joined(pick, before, along, run, ground, offTheFoot);
+      if (ended !== null) return ended;
+      if (still !== null && still.cm < least) [best, least] = [off, still.cm];
+    }
+    return best;
+  };
+  /** How a road's line runs side by side with the main roads that stand, beyond the edge: from its pick's place on, or all of it where it never enters the stage. */
+  const sideRun = (points: readonly LatticePoint[], pick: MainRoadPick | null, stop: XY | null = null): SideRun | null => {
+    const at = pick === null || pick.outside ? 0 : Math.max(0, points.findIndex((p) => same(p, pick.at)));
+    return sideRunOf(points, at, mainSegs, stop === null ? [points[0]] : [points[0], stop]);
+  };
+  /** Per vertex a road may end at (an index of `cand`): a main road's, far enough beyond the edge, from every gate and from every junction. */
+  const mayStop = (i: number, pick: MainRoadPick): boolean => {
+    const { way, at } = cand[i];
+    if (!(main.has(way) || out.some((x) => x.wayId === way)) || insideRing(boundary.set.outline, at)) return false;
+    if (distToRing(at, boundary.set.outline) < FORK_OUT_CM || [...met, ...out.flatMap((x) => [x.points[0], x.points[x.points.length - 1]])].some((q) => d2(q, at) < mergeCm * mergeCm)) return false;
+    return [pick.at, ...crossings.map((c) => c.at), ...out.filter((x) => !x.forked).map((x) => x.pick.at)].every((q) => d2(q, at) > apart2);
+  };
+  /**
+   * The road that ends on a main road that stands: laid anew, the least-cost way over `ground` from its place on the edge to the first
+   * vertex that admits it (`mayStop`) and is met at the graph's least angle or more. The vertices in the order its own way comes beside
+   * them (`run`), or, where it has none, the cheapest to reach first (ties: the nearer, then the list's order). The first whose road
+   * runs side by side with none is taken; else, of the first `STOP_TRIES` laid, the one whose road does so for least, and for less than
+   * its own way. Null: no vertex admits it.
+   */
+  const joined = (pick: MainRoadPick, before: number, along: (o: Part, stop: number) => Course | Miss, run: SideRun | null, ground: Uint8Array, clear: Uint8Array): Course | null => {
+    const v = pick.edge[1];
+    const tree = courseTree(lattice, v, openOn(ground, clear), limit);
+    work.n += tree.labelled;
+    const doors = cand.flatMap((c, i) => {
+      if (!mayStop(i, pick)) return [];
+      const [cx, cy] = grid.cellOf(c.at.x, c.at.y);
+      const nodes: number[] = [];
+      for (let dy = -1; dy <= 1; dy += 1) for (let dx = -1; dx <= 1; dx += 1) for (const w of grid.buckets.get((cy + dy) * grid.cols + (cx + dx)) ?? []) if (tree.cost[w] < Infinity && w !== v && d2(pts[w], c.at) <= lattice.spacingCm * lattice.spacingCm) nodes.push(w);
+      if (nodes.length === 0) return [];
+      nodes.sort((a, b) => tree.cost[a] - tree.cost[b] || a - b);
+      const rank = run === null ? tree.cost[nodes[0]] : run.at.findIndex((p) => d2(p, c.at) <= SIDE_CM * SIDE_CM);
+      return rank === -1 ? [] : [{ i, nodes, rank, d: d2(run === null ? pts[nodes[0]] : run.at[rank], c.at) }];
+    });
+    doors.sort((a, b) => a.rank - b.rank || a.d - b.d || a.i - b.i);
+    /** Does a road that comes to the vertex `z` from `q` meet every side of the main roads there at the graph's least angle or more? */
+    const wide = (q: XY, z: XY): boolean => mainSegs.every((s) => (!same(s[0], z) && !same(s[1], z)) || angleBetweenCdeg({ x: q.x - z.x, y: q.y - z.y }, same(s[0], z) ? { x: s[1].x - z.x, y: s[1].y - z.y } : { x: s[0].x - z.x, y: s[0].y - z.y }) >= leastCdeg);
+    let tries = 0;
+    let best: Course | null = null;
+    let least = run?.cm ?? Infinity;
+    for (const { i, nodes } of doors) {
+      for (const w of nodes) {
+        const raw = tree.to(w);
+        if (raw.nodes.length < WAY_SPAN_NODES + 1 || !wide(pts[raw.nodes[raw.nodes.length - 2]], cand[i].at)) continue;
+        if (tries === STOP_TRIES) return best;
+        tries += 1;
+        const r = along(calmed(raw, ground, before, -1), i);
+        if ('why' in r || !wide(r.points[r.points.length - 2], cand[i].at)) continue;
+        const beside = sideRun(r.points, pick, cand[i].at);
+        if (beside === null) return r;
+        if (beside.cm < least) [best, least] = [r, beside.cm];
+      }
+    }
+    return best;
   };
   /**
    * The road along a course, from the candidate vertex `leaves`, as its smoothest lawful line, or its faults. `cut`: how many
-   * nodes stand before the pick's place, whose corridor is held; null for a forked road, which does not pass it.
+   * nodes stand before the pick's place, whose corridor is held; null for a forked road, which does not pass it. `stop`: the
+   * candidate vertex it ends on, in place of the course's last node; null for a road that runs to the frame.
    */
-  const lined = (pick: MainRoadPick, leaves: number, nodes: readonly number[], middles: readonly number[], cut: number | null, outline: readonly XY[]): Course | Miss => {
+  const lined = (pick: MainRoadPick, leaves: number, nodes: readonly number[], middles: readonly number[], cut: number | null, outline: readonly XY[], stop: number | null = null): Course | Miss => {
     const from = cand[leaves];
     const crosses = cut !== null && !pick.outside;
     const heldAt = (i: number): boolean => cut !== null && (i < cut ? cut - 1 - i : i - cut) < WAY_SPAN_NODES;
@@ -1358,11 +1609,13 @@ function courses(
     const last = line[line.length - 1];
     const prev = line[line.length - 2];
     // The frame's point as S4 takes it (c-03 S7): straight on where that is near, else on the side nearest to the node.
-    const end = frameEnds(prev, last, site.frameRing, lattice.spacingCm).find((e) => !lattice.costs.water.faces.some((r) => segmentMeetsRing(r, last, e.at)));
+    const end = stop !== null ? undefined : frameEnds(prev, last, site.frameRing, lattice.spacingCm).find((e) => !lattice.costs.water.faces.some((r) => segmentMeetsRing(r, last, e.at)));
     if (end?.beyond === true) {
       line.push(end.at);
       held.push(true);
     } else if (end !== undefined) line[line.length - 1] = end.at;
+    // On a standing road its vertex in place of the course's last node, as at the start.
+    if (stop !== null) line[line.length - 1] = cand[stop].at;
     // Consecutive duplicates dropped (the junction vertex may stand on its node).
     const lat0: LatticePoint[] = [];
     const held0: boolean[] = [];
@@ -1377,9 +1630,9 @@ function courses(
     // short one beside the way).
     const lat1 = !lone && !same(from.at, pts[nodes[0]]) ? [lat0[0], pts[nodes[0]], ...lat0.slice(1)] : lat0;
     const ways = [...standing, ...out.flatMap((x) => segsOf(x.points, false))];
-    const chosen = smoothestLawful([fin.points, sm.points, lat0, lat1], from.at, meets(walled, cut === null, pick), obstacles, ways, outline);
+    const chosen = smoothestLawful([fin.points, sm.points, lat0, lat1], from.at, meets(walled, cut === null, pick), obstacles, ways, outline, stop === null ? null : cand[stop].at);
     if (chosen.points === null) return { why: 'invalid', faults: chosen.faults };
-    return { pick, forked: cut === null, nodes, points: chosen.points.slice(), level: chosen.level, from, wayId: `way:${String(wayN + out.length)}`, redraw: 0 };
+    return { pick, forked: cut === null, nodes, points: chosen.points.slice(), level: chosen.level, from, to: stop === null ? null : cand[stop], wayId: `way:${String(wayN + out.length)}`, redraw: 0 };
   };
   // What the outline keeps as vertices, and the outline with them: a road that stays outside leaves at no contour vertex.
   // A walled stage keeps every destination from the start, an unwalled one those its roads leave by.
@@ -1399,14 +1652,14 @@ function courses(
     let miss: Miss | null = null;
     let twin = false;
     /** One candidate of the list: laid, routed and failed, or passed over. */
-    const take = (a: number): 'laid' | 'failed' | 'passed' => {
+    const take = (a: number, mayEnd: boolean): 'laid' | 'failed' | 'passed' => {
       const c = pick.alternatives[a];
       if (gates.some((q) => d2(q, c.at) <= apart2)) {
         twin = true;
         return 'passed';
       }
       const here = { ...pick, ...c };
-      let r: Course | Miss | null = forked(here, outline);
+      let r: Course | Miss | null = forked(here, outline, mayEnd ? FORK_STARTS : 0);
       const forks = r !== null;
       const shut = !c.outside && !edgeOpenNow(c.edge[0], c.edge[1]);
       if (!forks && shut && starts.length === 0) return 'passed';
@@ -1416,7 +1669,7 @@ function courses(
         // A vertex more turns the outline about it: the roads laid already must meet it as they may.
         const stands = pinned || out.every((x) => keepsOutline(x.points, meets(walled, x.forked, x.pick), now));
         // By a pick on closed ground, at the foot of the wall, a road would come back to the wall and pass it at no gate.
-        r = shut || (c.outside && starts.length > 0) ? { why: 'invalid', faults: ['way'] } : stands ? attempt(here, now) : { why: 'invalid', faults: ['outline'] };
+        r = shut || (c.outside && starts.length > 0) ? { why: 'invalid', faults: ['way'] } : stands ? attempt(here, now, mayEnd) : { why: 'invalid', faults: ['outline'] };
       }
       if ('why' in r) {
         miss ??= r;
@@ -1429,10 +1682,10 @@ function courses(
       out.push(course);
       blockEdges(weights, lattice, grid, segsOf(course.points, false));
       for (const w of course.nodes) stoodOn.add(w);
-      if (!walled) {
-        left.add(placeOf(course.from.at));
-        markBeside(lattice, beside, course.nodes);
-      }
+      left.add(placeOf(course.from.at));
+      if (course.to !== null) left.add(placeOf(course.to.at));
+      mainSegs.push(...segsOf(course.points, false));
+      markBeside(lattice, beside, walled ? course.nodes.filter((w) => outside[w] === 1) : course.nodes);
       // The road stands for the later picks: its vertices (but its two junctions) are candidate junctions.
       const at = cand.length;
       for (let q = 1; q + 1 < course.points.length; q += 1) if (clearOf(course.points[q])) cand.push({ way: course.wayId, at: course.points[q] });
@@ -1440,15 +1693,21 @@ function courses(
       return 'laid';
     };
     // F-ROUTE's `unserved` for a destination only after its re-draws (as §4.2 S3 (7) re-draws a gate pick; C-0244).
-    let laid = take(0) === 'laid';
-    for (const nearer of walled ? [false, true] : [false]) {
-      let redraws = 0;
-      for (let a = 1; a < pick.alternatives.length && redraws < GATE_REDRAWS && !laid; a += 1) {
-        const c = pick.alternatives[a];
-        if (keepsFloor(c.bearingCdeg, bearings, n) === nearer || failed.some((q) => d2(q, c.at) < step2)) continue;
-        const r = take(a);
-        if (r !== 'passed') redraws += 1;
-        laid = r === 'laid';
+    // First for a way of its own to the map's edge; where none of them has one, once more for a road it may end on.
+    let laid = false;
+    for (const mayEnd of [false, true]) {
+      if (laid) break;
+      failed.length = 0;
+      laid = take(0, mayEnd) === 'laid';
+      for (const nearer of walled ? [false, true] : [false]) {
+        let redraws = 0;
+        for (let a = 1; a < pick.alternatives.length && redraws < GATE_REDRAWS && !laid; a += 1) {
+          const c = pick.alternatives[a];
+          if (keepsFloor(c.bearingCdeg, bearings, n) === nearer || failed.some((q) => d2(q, c.at) < step2)) continue;
+          const r = take(a, mayEnd);
+          if (r !== 'passed') redraws += 1;
+          laid = r === 'laid';
+        }
       }
     }
     if (!laid) unserved.push({ stage: k, pick: pick.ordinal, ...(miss ?? (twin ? { why: 'twin' } : { why: 'invalid', faults: ['way'] })) });
@@ -1499,8 +1758,8 @@ export function s5bWorkLimit(vertices: number, faces: number): number {
 
 /**
  * S5b's L1 batch (§4.1's S5 row: "S5b L1: the main roads"): one declared batch, one mandatory `insertChain` per road
- * carrying its way's `way` row, the junction it leaves (`T`, on the standing way's vertex) and its frame end (`end`)
- * each a ('junction', id, 0) row.
+ * carrying its way's `way` row, the junction it leaves (`T`, on the standing way's vertex) and its other end (`end` at the
+ * frame, `T` on a standing main road's vertex) each a ('junction', id, 0) row.
  */
 function commitRoads(state: GrowthState, k: number, kept: readonly Course[]): KernelResult<MainRoad[]> {
   const slice = state.slice;
@@ -1537,13 +1796,13 @@ function commitRoads(state: GrowthState, k: number, kept: readonly Course[]): Ke
       spine: { role: 'way', entity: wayId },
       width: width as Cm,
       from: { kind: 'junction', id: jFrom },
-      to: { kind: 'bearing', bearingCdeg: bearingCdeg(end.x - out.x, end.y - out.y) as Cdeg },
+      to: x.to === null ? { kind: 'bearing', bearingCdeg: bearingCdeg(end.x - out.x, end.y - out.y) as Cdeg } : { kind: 'junction', id: jEnd },
       growthStage: k,
       epoch: 0,
       provisional: false,
       lifecycle: generated(0),
     };
-    roads.push({ way, stage: k, pick: x.pick, forked: x.forked, nodes: x.nodes, points: pts, from: { way: x.from.way, junction: jFrom, at: x.from.at }, end: jEnd, level: x.level });
+    roads.push({ way, stage: k, pick: x.pick, forked: x.forked, nodes: x.nodes, points: pts, from: { way: x.from.way, junction: jFrom, at: x.from.at }, end: jEnd, ...(x.to === null ? {} : { to: { way: x.to.way, at: x.to.at } }), level: x.level });
   });
   const committed = state.kernel.tx({
     key: state.key,
@@ -1581,7 +1840,7 @@ function commitRoads(state: GrowthState, k: number, kept: readonly Course[]): Ke
     state.ways.push(r.way);
     const existing = r.from.way;
     state.junctions.push({ id: r.from.junction, vertex: { role: 'junction', entity: r.from.junction, ordinal: 0 }, arms: [existing, r.way.id].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)), kind: 'T', lifecycle: generated(0) });
-    state.junctions.push({ id: r.end, vertex: { role: 'junction', entity: r.end, ordinal: 0 }, arms: [r.way.id], kind: 'end', lifecycle: generated(0) });
+    state.junctions.push({ id: r.end, vertex: { role: 'junction', entity: r.end, ordinal: 0 }, arms: r.to === undefined ? [r.way.id] : [r.to.way, r.way.id].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)), kind: r.to === undefined ? 'end' : 'T', lifecycle: generated(0) });
   }
   return ok(placedRoads, committed.warnings);
 }

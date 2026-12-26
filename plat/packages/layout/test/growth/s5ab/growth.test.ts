@@ -82,7 +82,7 @@ describe('S5a / S5b on the CITY fixture', () => {
     expect(s5bStatistics(g).gateShare).toBe(1);
   });
 
-  it('the S5b roads: ways after S4\'s, a T junction on a standing way, an end at the frame, rows in the arena', { timeout: 300_000 }, () => {
+  it('the S5b roads: ways after S4\'s, a T junction on a standing way, an end at the frame or in a T on a standing main road, rows in the arena', { timeout: 300_000 }, () => {
     const g = cityGrown(2);
     const s4ways = g.s4.network.ways.length;
     const roads = g.growth.stages.flatMap((s) => s.roads);
@@ -90,13 +90,13 @@ describe('S5a / S5b on the CITY fixture', () => {
     roads.forEach((r, i) => {
       expect(r.way.id).toBe(`way:${String(s4ways + i)}`);
       expect(r.way.from).toEqual({ kind: 'junction', id: r.from.junction });
-      expect(r.way.to.kind).toBe('bearing');
+      expect(r.way.to).toEqual(r.to === undefined ? { kind: 'bearing', bearingCdeg: expect.any(Number) as number } : { kind: 'junction', id: r.end });
       const jt = g.growth.junctions.find((j) => j.id === r.from.junction);
       const je = g.growth.junctions.find((j) => j.id === r.end);
       expect(jt?.kind).toBe('T');
       expect(jt?.arms).toEqual([r.from.way, r.way.id].sort());
-      expect(je?.kind).toBe('end');
-      expect(je?.arms).toEqual([r.way.id]);
+      expect(je?.kind).toBe(r.to === undefined ? 'end' : 'T');
+      expect(je?.arms).toEqual(r.to === undefined ? [r.way.id] : [r.to.way, r.way.id].sort());
       expect(verticesWith(g.plat, 'junction', r.from.junction)).toEqual([r.from.at]);
       // The road's edges carry its way row in the arena.
       expect((roleEdges(g.plat, 'way').get(r.way.id) ?? []).length).toBeGreaterThan(0);
@@ -231,7 +231,7 @@ describe('the steps and the Stage declarations', () => {
   // replaced, for stage 3's S5b, by a ring 100 m inside the frame (the walls are among a road's obstacles; the ring and
   // the junctions still read the last wall, stage 2's) — leaves every destination unserved `invalid`, each level's
   // fault named, and commits no road.
-  it('a wall across every course: every destination unserved invalid, its faults named, no road committed', { timeout: 300_000 }, () => {
+  it('a wall across every course: no road crosses it — each ends on a standing road within it or leaves one beyond it — and a destination no road serves is unserved invalid, its faults named, nothing of it committed', { timeout: 300_000 }, () => {
     const site = flatFixture(1, { frameAreaHa: 900, walledHa: 90 });
     const b = baseRun(site);
     const state = growthStart({ slice: b.slice, commit: b.commit, s4: b.s4, kernel: b.k });
@@ -241,20 +241,22 @@ describe('the steps and the Stage declarations', () => {
     const f = b.slice.lattice.frame;
     state.stages[0].wall = [P(f.minX + 10_000, f.minY + 10_000), P(f.maxX - 10_000, f.minY + 10_000), P(f.maxX - 10_000, f.maxY - 10_000), P(f.minX + 10_000, f.maxY - 10_000)];
     const ways = state.ways.length;
-    const version = b.plat.version;
     const r3 = mainRoadsStep(state, 3, stream);
     expect(r3.ok).toBe(true);
     if (!r3.ok) return;
     expect(r3.value.picks.length).toBeGreaterThan(0);
-    expect(r3.value.roads).toEqual([]);
-    expect(r3.value.unserved.length).toBe(r3.value.picks.length);
+    // Three destinations: one road ends on the way to the frame of another gate (C-0960 (3)), one leaves a standing way
+    // between the wall and the frame ((4), another start), and the third has neither.
+    const ring = state.stages[0].wall ?? [];
+    expect(r3.value.roads.map((r) => [r.to !== undefined, r.forked])).toEqual([[true, false], [false, true]]);
+    for (const r of r3.value.roads) expect(new Set(r.points.map((q) => insideRing(ring, q)))).toEqual(new Set([!r.forked]));
+    expect(r3.value.unserved.length).toBe(r3.value.picks.length - r3.value.roads.length);
+    expect(r3.value.unserved.length).toBeGreaterThan(0);
     for (const u of r3.value.unserved) {
       expect(u.why).toBe('invalid');
       expect(u.faults?.length).toBeGreaterThan(0);
     }
-    expect(r3.value.unserved.some((u) => u.faults?.every((x) => x === 'obstacle'))).toBe(true);
-    expect(state.ways.length).toBe(ways);
-    expect(b.plat.version).toBe(version);
+    expect(state.ways.slice(ways)).toEqual(r3.value.roads.map((r) => r.way));
   });
 
   it('a stage capped with nothing to add folds into the last stage with land, its quota with it', { timeout: 300_000 }, () => {
