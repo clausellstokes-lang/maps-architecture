@@ -1,0 +1,149 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/ribbon.test.ts (25 tests) 161284ms
+   ✓ the land along one gate road on even ground (5)
+     ✓ is a wedge along it, 4.6 to 5.2 times as long as half its width at a = 4, and nothing lies along the wall beyond it 1053ms
+     ✓ is half a hexagon round the gate at a = 1: no more than 1.3 times as long as half its width 838ms
+     ✓ two gate roads 200 m apart share one ribbon 314ms
+     ✓ where no road leaves the town there is no land, and the stage folds 505ms
+   ✓ a gate road that takes a bridge right behind its gate (7)
+     ✓ over a river of 20 m the land follows it to the far bank, in one ring 1649ms
+     ✓ over a river of 40 m the land follows it to the far bank, in one ring 1661ms
+     ✓ over a river of 80 m the land follows it to the far bank, in one ring 1654ms
+     ✓ over a river of 150 m the land follows it to the far bank, in one ring 1420ms
+     ✓ over a river of 250 m the land follows it to the far bank, in one ring 1518ms
+     ✓ the same bridge with the road on this bank leaves the far bank empty 563ms
+     ✓ a road that runs 250 m along the quay to its bridge has most of its land over there, and the rest on the quay 456ms
+   ✓ the last stage of flat towns (5)
+     ✓ CITY 1, its own walls and 30 ha outside, shared evenly: nine tenths of that land within 100 m of a main road 18958ms
+     ✓ CITY 7, its own walls and 30 ha outside, shared evenly: nine tenths of that land within 100 m of a main road 13944ms
+     ✓ CITY 101, its own walls and 30 ha outside, shared evenly: nine tenths of that land within 100 m of a main road 13925ms
+     ✓ with one wall it is the second stage, along the gate roads as well, and its boundary says so with other pins too 3793ms
+     ✓ where no wall stands before it the stage grows over T, its count and its crossings read on its own edge 4101ms
+   ✓ how many main roads a ribbon gets (§4.4 S5b) (8)
+     ✓ is read off the edge before it: the same count and the same crossings at a = 4 and a = 1.3, whose outlines are not the same 33296ms
+     ✓ flat CITY 1 with its side streets: the crossings are the last wall's main gates 17791ms
+     ✓ flat CITY 2 with its side streets: the crossings are the last wall's main gates 5965ms
+     ✓ flat CITY 3 with its side streets: the crossings are the last wall's main gates 16218ms
+     ✓ flat CITY 4 with its side streets: the crossings are the last wall's main gates 6055ms
+     ✓ a street and its road beyond the gate that meet on that edge itself are one crossing 1152ms
+     ✓ two walls: the trace of the second and S3's first field are not touched by the ribbon 14135ms
+ ✓ |layout| test/growth/s5ab/proof.test.ts (3 tests) 5188ms
+   ✓ S5a's strips with the pond's stop withheld (N-16) (3)
+     ✓ handed every stop, the strips are laid and keep off the pond and the puddle 2062ms
+     ✓ the puddle's stop withheld: a setback edge crossing it between two dry vertices refuses the strips' batch, nothing written 1614ms
+     ✓ the pond's stop withheld: a setback vertex in the pond refuses the strips' batch, nothing written 1508ms
+ ✓ |layout| test/growth/s5ab/second-try.test.ts (5 tests) 8067ms
+   ✓ a later stage's second try (C-0567) (5)
+     ✓ the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips' 1935ms
+     ✓ nothing beside the wall: the strategy runs once 1722ms
+     ✓ a trace refused for another reason is not tried again 1065ms
+     ✓ the second try refused too: the first refusal is the answer 1127ms
+     ✓ a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14)) 2211ms
+ ✓ |layout| test/growth/s5ab/resettle.test.ts (5 tests) 3048ms
+   ✓ resettleT (5)
+     ✓ equals a full recompute over the extended road set, lowering exactly the nodes whose T falls (60 road sets) 2938ms
+ ❯ |layout| test/growth/s5ab/q173.test.ts (8 tests | 1 failed | 6 skipped) 41546ms
+   ❯ Q173: the boundary S5a hands the stage-2 trace is clean, and the trace commits with every gate of it at its point (8)
+     × relief-60 default seed 118 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point 9139ms
+     ✓ relief-3000 default seed 32 (was E_INVARIANT trace: gate gate:7 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point 32400ms
+     ↓ relief-3000 default seed 81 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point
+     ↓ relief-3000 default seed 188 (was E_INVARIANT trace: gate gate:9 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point
+     ↓ relief-60 coarse seed 118 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point
+     ↓ relief-3000 coarse seed 32 (was E_INVARIANT trace: gate gate:7 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point
+     ↓ relief-3000 coarse seed 81 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point
+     ↓ relief-3000 coarse seed 188 (was E_INVARIANT trace: gate gate:9 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point
+ ❯ |layout| test/growth/s5ab/later-towns.test.ts (10 tests | 3 failed) 721903ms
+   ❯ later stages of whole towns (M0-c-04 S9) (10)
+     ✓ relief-60 coarse 242 at CITY: the second wall, whose first runs along the river, builds on its course, its edge round the first 19041ms
+     × river CITY 9: the last edge stands more than 200 m beyond the last wall along the main roads alone, and not up the river (603 m once), nor where S3 saw a road and none was laid 19319ms
+     × river CITY 16 with two walls, the second 1.6 times the first and let over the river: eight gates (one was lost to a place only a bridge led on from) 16224ms
+     ✓ relief-3000 CITY 1: every gate of the second wall this stage spawned keeps the floor, 22.5 degrees, from every other (three stood within 3 degrees of a road) 45858ms
+     ✓ the hill of 200 m, seed 3, its rings drawn: no two gates of the second wall nearer than 60 m 25530ms
+     ✓ relief-60 CITY 9, its rings drawn: no two gates of the second wall nearer than 60 m 17231ms
+     ✓ relief-3000 CITY 1 to 5: no two roads of the last stage leave one vertex of a standing road, and none of them is unserved 189686ms
+     ✓ relief-3000 CITY 6 to 10: no two roads of the last stage leave one vertex of a standing road, and none of them is unserved 175389ms
+     ✓ relief-3000 CITY 11 to 15: no two roads of the last stage leave one vertex of a standing road, and none of them is unserved 210980ms
+     × the flat town that fills its frame (240 ha, 220 ha walled), seeds 1 to 30: none is refused, every wall inside the next edge 2629ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-towns.test.ts > later stages of whole towns (M0-c-04 S9) > river CITY 9: the last edge stands more than 200 m beyond the last wall along the main roads alone, and not up the river (603 m once), nor where S3 saw a road and none was laid
+AssertionError: expected 31740.05119718618 to be less than or equal to 30000
+ ❯ test/growth/s5ab/later-towns.test.ts:46:95
+     44|     expect(far.length).toBeGreaterThan(100);
+     45|     // 265 m: a suburb that ends at its reach takes in width what it d…
+     46|     expect(Math.max(...far.map((p) => Math.min(...roads.map(([a, b]) =…
+       |                                                                                               ^
+     47|   });
+     48|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-towns.test.ts > later stages of whole towns (M0-c-04 S9) > river CITY 16 with two walls, the second 1.6 times the first and let over the river: eight gates (one was lost to a place only a bridge led on from)
+AssertionError: expected 6 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 6
+
+ ❯ test/growth/s5ab/later-towns.test.ts:52:30
+     50|     const g = grown({ ...RIVER_BLUEPRINT, rings: TWO_WALLS }, 16, 'def…
+     51|     expect(g.stages[1].unserved).toEqual([]);
+     52|     expect(gatesOf(g).count).toBe(8);
+       |                              ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-towns.test.ts > later stages of whole towns (M0-c-04 S9) > the flat town that fills its frame (240 ha, 220 ha walled), seeds 1 to 30: none is refused, every wall inside the next edge
+AssertionError: seed 1: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "stage 2: 3 points of the wall before it outside its boundary",
++ ]
+
+ ❯ test/growth/s5ab/later-towns.test.ts:87:108
+     85|   it('the flat town that fills its frame (240 ha, 220 ha walled), seed…
+     86|     const bp: BaseBlueprint = { ...FLAT_BLUEPRINT, size: { ...FLAT_BLU…
+     87|     for (let seed = 1; seed <= 30; seed += 1) expect(roundBreaks(grown…
+       |                                                                                                            ^
+     88|   });
+     89| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/q173.test.ts > Q173: the boundary S5a hands the stage-2 trace is clean, and the trace commits with every gate of it at its point > relief-60 default seed 118 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point
+AssertionError: expected 'core' to be null
+
+- Expected:
+null
+
++ Received:
+"core"
+
+ ❯ test/growth/s5ab/q173.test.ts:75:43
+     73|         expect(handed.length).toBeGreaterThan(3);
+     74|         expect(selfTouches(handed)).toBe(false);
+     75|         expect(defectOf(handed, [wall1])).toBeNull();
+       |                                           ^
+     76|         const plat = state.kernel.plat(GROUND);
+     77|         const waysNow = roleEdges(plat, 'way');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  4 failed | 46 passed | 6 skipped (56)
+   Start at  03:42:08
+   Duration  951.63s (tests 99%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/near-j3e/chunk-013.json

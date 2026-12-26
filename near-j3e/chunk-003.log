@@ -1,0 +1,70 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/districts/perimeter.test.ts (31 tests) 10537ms
+   ✓ the perimeter: the boundary offset outward by 50 m and rounded (§4.5) (6)
+     ✓ equals §3.4’s buffer of the closed ring united with the boundary (the synthetic towns’ last boundaries) 311ms
+   ✓ the perimeter is the Minkowski sum on sharp reflex corners (C-0245 (1); the first check’s B-1) (6)
+     ✓ on generated notched stars and ribbon fingers, point by point: the land and every point within 50 m inside, none beyond it 6829ms
+   ✓ the sum check’s halving is bounded: a piece budget per ring edge, a typed refusal when it is spent (Q141 / N-s4-2; C-0471) (3)
+     ✓ the ridge ring lies in the overlay’s shell (its bottom sampled each metre); split every 50 m it passes; as one edge its halving spends the budget and the check does not pass it 675ms
+     ✓ settlementPerimeter refuses the ridge ring E_WORK_LIMIT on the overlay and on the buffer rung, the texts pinned verbatim; the split ring stands on the overlay 928ms
+     ✓ where both rungs refuse, the overlay’s code leads and the detail carries both: one unproven, the other no sum, either way round (N-s5c-5) 1000ms
+ ❯ |layout| test/districts/integration.test.ts (4 tests | 1 failed) 39784ms
+   ✓ S6 on the real S3 slice and S4 (flat CITY fixture, S5c stand-in grid) (3)
+     ✓ every land face held; reservation and strip faces keep their owners; the market at the plaza; gate wards at their gates behind the wall 10216ms
+     ✓ S8 cuts S6’s districts as they are (District, Seam, lineage); its child faces keep their district 10158ms
+     ✓ containment through parent: every L2 face corridorUnion lays over a district descends from that district’s L1 faces 1198ms
+   ❯ S6 on the river fixture: the water clause and the water seeds (§4.5; C-0245 (3), (4); note 2) (1)
+     × river at seed 2 (900 ha, 30 ha walled in two walls): no district holds both sides of a shore or bank; one riverbank seed per river; both deck ends of each built arterial bridge seed 18207ms
+ ✓ |layout| test/districts/q133.test.ts (8 tests) 113324ms
+   ✓ Q133 and Q122’s S6 class: the captured perimeter inputs stand on their rungs (C-0458) (7)
+     ✓ B1 (integrated 195, relief-60 172): the overlay’s correct ring now passes the sum check — the overlay rung 439ms
+     ✓ the remaining captured inputs of the long run stand on the rung the fixture names 567ms
+   ✓ Q133: the long run’s eight seeds derive through S6 and commit (the base pipeline, S8 dropped) (1)
+     ✓ seeds 73 195 243 253 310 476 751 999: no bug, S6's districts hold every coarse face inside a simple perimeter; which is the last stage's own edge 111777ms
+ ✓ |layout| test/districts/land.test.ts (8 tests) 4162ms
+   ✓ S6 takes the L1 faces S1’s land components own (N-51; C-0265) (4)
+     ✓ the fixture is S1’s: before S6 every L1 face but the plaza’s inherits land:0 from its L0 face 1048ms
+   ✓ the wall strips keep their owners under S1’s land owner (C-0245 (2), C-0265; note 16) (1)
+     ✓ the CITY run with land:0: every strip face keeps its owner through S6, beside the land S6 re-owns 3099ms
+ ✓ |layout| test/districts/law.test.ts (8 tests) 26ms
+ ❯ |layout| test/districts/loose-check.test.ts (1 test | 1 failed) 7143ms
+   ❯ land in a loose ring that S6 left unclaimed is counted like land under the boundary (1)
+     × no ring, a ring off the map, a ring round the whole frame: 0, 0, every face of the open ground 7142ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/integration.test.ts > S6 on the river fixture: the water clause and the water seeds (§4.5; C-0245 (3), (4); note 2) > river at seed 2 (900 ha, 30 ha walled in two walls): no district holds both sides of a shore or bank; one riverbank seed per river; both deck ends of each built arterial bridge seed
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/districts/integration.test.ts:158:79
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/districts/loose-check.test.ts > land in a loose ring that S6 left unclaimed is counted like land under the boundary > no ring, a ring off the map, a ring round the whole frame: 0, 0, every face of the open ground
+AssertionError: expected 4 to be greater than 5
+ ❯ test/districts/loose-check.test.ts:51:34
+     49|     expect(counted(undefined)).toBe(0);
+     50|     expect(counted([square(10_000_000)])).toBe(0);
+     51|     expect(counted([square(0)])).toBeGreaterThan(5);
+       |                                  ^
+     52|     expect(counted([square(10_000_000), square(0)])).toBeGreaterThan(5…
+     53|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 58 passed (60)
+   Start at  03:28:04
+   Duration  183.43s (tests 96%, transform 2%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/near-j3e/chunk-003.json

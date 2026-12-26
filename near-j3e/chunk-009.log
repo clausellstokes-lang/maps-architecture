@@ -1,0 +1,134 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/trace.test.ts (18 tests) 11945ms
+   ✓ §4.2 S3 (9)'s test on the CITY flat fixture (2)
+     ✓ seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 3257ms
+     ✓ seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 2336ms
+   ✓ §4.2 S3 (9)'s band held on every side, measured from the arena (C-0232; check B-1) (2)
+     ✓ a boundary grazing a lake whose shore lies 100 m off it: the shore stands for the boundary there (C-0700), and the trace goes round it, thinned 327ms
+     ✓ a trace that cannot keep the band is refused E_INVARIANT `band`, nothing committed: a round boundary of 600 m radius across a river 600 m wide, whose chord runs 80 m inside it (a crossing's chord stands for nothing) 341ms
+   ✓ the committed trace (§4.4 S5a (3): a mandatory L1 chain carrying wall, gate vertices carrying their gate) (3)
+     ✓ inserts one closed mandatory chain carrying only wall on the enceinte, at L1 810ms
+     ✓ every wall edge is an L1 edge carrying wall on the enceinte (no wall_gate without a water gate); the chain is one closed run 806ms
+   ✓ the line of a stage no course lies on: smooth and simplify on the flat fixture (§4.4 S5a (3)) (2)
+     ✓ the CITY fixture stands on its course and nothing else ran; its edge alone gives 3 pinned smoothing passes, no rung, and no free vertex below 20 m or 100° 851ms
+     ✓ reads the smoothing passes and the simplify's minimum segment from walls.json (a changed cell changes the trace) 557ms
+   ✓ the registered strategy and its staged branches (§4.12; §4b) (4)
+     ✓ commits the trace and its strips in S5a's one batch (§4.1's S5 row, k = 1; C-0650) after S3's 840ms
+   ✓ determinism (1)
+     ✓ the same slice committed twice on fresh arenas gives the same arena, edge for edge 1286ms
+ ❯ |layout| test/enceinte/water.test.ts (17 tests | 1 failed) 9923ms
+   ❯ the water gate on a synthetic river (C-0087) (7)
+     ✓ seed 1: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged 4378ms
+     ✓ seed 1: the trace crosses the water only at its water gates, each once, the wall's edge between the banks lying across the water 7ms
+     ✓ seed 1: the strips end at the banks — no strip face lies in the water 10ms
+     ✓ seed 5: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged 4868ms
+     × seed 5: the trace crosses the water only at its water gates, each once, the wall's edge between the banks lying across the water 7ms
+     ✓ seed 5: the strips end at the banks — no strip face lies in the water 5ms
+     ✓ waterGates(trace, water, k) reads the water through the façade: one gate per crossing, in trace order 2ms
+   ✓ crossings and grazes (C-0226 (7)) (3)
+     ✓ a boundary crossing the river bank to bank makes one crossing per passage, its bank points on the two banks, the chord across 3ms
+     ✓ a boundary dipping into the water and back to the same bank is a graze: no gate, the trace follows the shore 1ms
+     ✓ a main gate standing in the water keeps the boundary's own course between the banks (no chord across it) 0ms
+   ✓ the chord in the water, tested exactly (N-10): no ring side crossed, the islands among them (3)
+     ✓ a land spit 5 cm wide across the chord between two of its nine-tenths samples: the chord is not taken 1ms
+     ✓ an island under the chord, above the course: the chord crosses the hole's ring and is not taken; the same river without the island takes it 1ms
+     ✓ waterRings reads a water face's holes (its islands) through the façade 8ms
+   ✓ a crossing whose chord would leave the water (C-0226 (7); §2.2 rule 7) (2)
+     ✓ crossWater: the oblique crossing takes no chord and keeps the boundary's own course between its banks; the square crossing takes the chord 1ms
+     ✓ through the strategy: the oblique crossing is routed along its banks to a clear chord and commits, each water gate one wall_gate edge (C-0324; was refused E_INVARIANT `water` under C-0300) 622ms
+   ✓ the generated lifecycle stamp is @plat/model's one builder (Q87, c-02's copy; m-01 S1's L30) (2)
+     ✓ generated(epoch) deep-equals generatedLifecycle(epoch) at epoch 0 and a later epoch, a fresh object per call 1ms
+     ✓ an unlawful epoch is refused as the builder refuses it (the same RangeError) 1ms
+ ✓ |layout| test/enceinte/words.test.ts (8 tests) 26615ms
+   ✓ every call of the enceinte goes to the one engine and names none (C-0650 line 2; M0-a-08 S7) (2)
+     ✓ a CITY town's S3 and its stage 2's wall: `buffer`, from both of its places 20886ms
+     ✓ the bent slot: `booleans`, once 487ms
+   ✓ a refusal keeps its own words (C-0650 line 5) (6)
+     ✓ the union: the engine's refusal comes out of S3 with its code and text; nothing of the wall stands 1196ms
+     ✓ the strips: the engine's refusal of either line comes out of S3 with its code and text 340ms
+     ✓ through S3: the course's strips refused by the engine, the reason told; the traced line's refused as well, S3's own answer 2681ms
+     ✓ the simplify: refused, the line goes on as it was, the refusal's code and text beside `skipped`, or beside the rung it ran in 663ms
+ ✓ |layout| test/enceinte/ways.test.ts (9 tests) 517ms
+stdout | test/growth/s5ab/bar-2.test.ts > the S5a / S5b bar on CITY seeds 21 – 40 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+21: 3.244 km/km², gates on primaries 1 of 13
+22: 3.048 km/km², gates on primaries 1 of 8
+23: 3.477 km/km², gates on primaries 1 of 12
+24: 3.056 km/km², gates on primaries 1 of 13
+25: 3.278 km/km², gates on primaries 1 of 13
+26: 3.519 km/km², gates on primaries 1 of 8
+27: 2.999 km/km², gates on primaries 1 of 12
+28: 3.563 km/km², gates on primaries 1 of 13
+29: 3.466 km/km², gates on primaries 1 of 13
+30: 3.208 km/km², gates on primaries 1 of 12
+31: 3.023 km/km², gates on primaries 1 of 12
+32: 3.413 km/km², gates on primaries 1 of 13
+33: 3.091 km/km², gates on primaries 1 of 13
+34: 3.683 km/km², gates on primaries 1 of 8
+35: 3.277 km/km², gates on primaries 1 of 12
+36: 2.796 km/km², gates on primaries 1 of 13
+37: 3.090 km/km², gates on primaries 1 of 13
+38: 3.288 km/km², gates on primaries 1 of 14
+39: 3.216 km/km², gates on primaries 1 of 12
+40: 3.411 km/km², gates on primaries 1 of 13
+
+ ✓ |layout| test/growth/s5ab/bar-2.test.ts (1 test) 296835ms
+   ✓ the S5a / S5b bar on CITY seeds 21 – 40 (1)
+     ✓ nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 296832ms
+stdout | test/growth/s5ab/bar-1.test.ts > the S5a / S5b bar on CITY seeds 1 – 20 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+1: 3.342 km/km², gates on primaries 1 of 14
+2: 3.355 km/km², gates on primaries 1 of 8
+3: 3.335 km/km², gates on primaries 1 of 12
+4: 3.605 km/km², gates on primaries 1 of 8
+5: 3.485 km/km², gates on primaries 1 of 8
+6: 3.001 km/km², gates on primaries 1 of 12
+7: 3.133 km/km², gates on primaries 1 of 12
+8: 3.306 km/km², gates on primaries 1 of 14
+9: 3.410 km/km², gates on primaries 1 of 12
+10: 3.606 km/km², gates on primaries 1 of 8
+11: 3.743 km/km², gates on primaries 1 of 8
+12: 3.266 km/km², gates on primaries 1 of 13
+13: 3.274 km/km², gates on primaries 1 of 13
+14: 3.684 km/km², gates on primaries 1 of 8
+15: 3.154 km/km², gates on primaries 1 of 13
+16: 3.390 km/km², gates on primaries 1 of 13
+17: 2.849 km/km², gates on primaries 1 of 12
+18: 3.428 km/km², gates on primaries 1 of 8
+19: 3.397 km/km², gates on primaries 1 of 13
+20: 3.127 km/km², gates on primaries 1 of 12
+
+ ✓ |layout| test/growth/s5ab/bar-1.test.ts (1 test) 246678ms
+   ✓ the S5a / S5b bar on CITY seeds 1 – 20 (1)
+     ✓ nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 246675ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/water.test.ts > the water gate on a synthetic river (C-0087) > seed 5: the trace crosses the water only at its water gates, each once, the wall's edge between the banks lying across the water
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/enceinte/water.test.ts:92:23
+     90|       for (const e of across) {
+     91|         const gates = e.rows.filter((r) => r.role === 'wall_gate');
+     92|         expect(gates).toHaveLength(1);
+       |                       ^
+     93|       }
+     94|       for (const g of c.commit.waterGates) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 53 passed (54)
+   Start at  03:32:06
+   Duration  600.77s (tests 99%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/near-j3e/chunk-009.json

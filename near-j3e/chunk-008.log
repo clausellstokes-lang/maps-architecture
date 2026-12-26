@@ -1,0 +1,129 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/enceinte/strips.test.ts (17 tests | 2 failed) 13643ms
+   ✓ the strips (C-0033) (7)
+     ✓ seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1158ms
+     ✓ seed 3: the strips end at each gate's corridor — none enters it, each reaches it 16ms
+     ✓ seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1093ms
+     ✓ seed 5: the strips end at each gate's corridor — none enters it, each reaches it 77ms
+     ✓ the setback lines are L1 chains carrying the structural setback role on the enceinte; a strip cannot be merged away 9ms
+     ✓ reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line 709ms
+     ✓ a sealed town (N = 0): each strip is one ring face, the setback lines closed 604ms
+   ✓ the strips at the map border and from the arena alone (3)
+     ✓ a capped boundary near the border (EP-20's too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate's corridor 284ms
+     ✓ a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border) 493ms
+     ✓ layStrips reads its stops from the arena when none are given: each main gate's way along the trace's normal 626ms
+   ✓ the stops given merge with the arena's (Q27) (1)
+     ✓ a gate the given stops leave out is stopped all the same, its way read from the arena at the given stops' half-width; a given stop keeps its own path 635ms
+   ✓ the wall is a barrier (§4.6): kerb(F) beside the wall stops at the strip (2)
+     ✓ the town face's kerb meets no strip and keeps the inner setback distance from the wall outside the gates' corridors 6ms
+     ✓ a synthetic L1 lane planned through the strip is refused by the barrier; one inside the town is admitted 2ms
+   ❯ steep towns: one corridor a road (Q244, Q280; C-0567) (3)
+     ✓ seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round) 3166ms
+     × seed 1: no line loose, 3 inner and 4 outer strips round three gates (742 m loose in 7 runs before round S8, 1 inner and 5 outer strips) 1955ms
+     × seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report 2728ms
+   ✓ a pocket outside the wall (C-0650) (1)
+     ✓ wider than twice the strip it has a setback line of its own, on the outer side: the strip ends there and the pocket's middle is nobody's 60ms
+ ✓ |layout| test/enceinte/repair.test.ts (34 tests) 127627ms
+   ✓ LINE 1: the course follows a curved shore by the shore's own corners (11)
+     ✓ river-190-2: an edge along a river has its course, no side over water, none shorter than a metre 3477ms
+     ✓ river-239-1: an edge along a river has its course, no side over water, none shorter than a metre 1708ms
+     ✓ river-413-1: an edge along a river has its course, no side over water, none shorter than a metre 722ms
+     ✓ cure-relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 7974ms
+     ✓ relief-60-44-1: an edge along a river has its course, no side over water, none shorter than a metre 3308ms
+     ✓ relief-60c-17-2: an edge along a river has its course, no side over water, none shorter than a metre 1526ms
+     ✓ relief-60c-44-1: an edge along a river has its course, no side over water, none shorter than a metre 2981ms
+     ✓ relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 8339ms
+     ✓ relief-60c-95-1: an edge along a river has its course, no side over water, none shorter than a metre 32625ms
+     ✓ a pond that reaches 38 m inside the edge: the wall goes round it, no two of its points close enough to touch 529ms
+     ✓ an edge that keeps off the water, or on level ground without any: not a byte moves 678ms
+   ✓ LINE 2: a bank the edge comes back to stands for the edge in the band (2)
+     ✓ the course returns the stretch, from where the edge meets the bank to where it leaves it, and lays the wall on that bank 1086ms
+     ✓ a crossing gives none: neither its chord nor an edge without water 823ms
+   ✓ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (21)
+     ✓ relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 8092ms
+     ✓ relief-60-156-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 25290ms
+     ✓ relief-60-coarse-153-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 7309ms
+     ✓ relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight 5973ms
+     ✓ flat-1-wall1: no side is cut beside a gate, and not a byte moves 699ms
+     ✓ relief-3000-7-wall1: no side is cut beside a gate, and not a byte moves 363ms
+     ✓ relief-3000-8-wall1: no side is cut beside a gate, and not a byte moves 861ms
+     ✓ relief-60-1-wall2: no side is cut beside a gate, and not a byte moves 2068ms
+     ✓ relief-60-5-wall2: no side is cut beside a gate, and not a byte moves 1636ms
+     ✓ relief-60-42-wall2: no side is cut beside a gate, and not a byte moves 3259ms
+     ✓ relief-60-156-wall2: no side is cut beside a gate, and not a byte moves 2105ms
+     ✓ relief-60-coarse-197-wall1: no side is cut beside a gate, and not a byte moves 992ms
+     ✓ river-9-wall2: no side is cut beside a gate, and not a byte moves 1385ms
+ ✓ |layout| test/enceinte/sides.test.ts (13 tests) 11201ms
+   ✓ through the strategy: no committed wall edge over water but a water gate's (the property, per edge) (4)
+     ✓ the synthetic river (water.test's seed 1): an edge lies over the water ⇔ it carries a wall_gate; water gates = crossings 4089ms
+     ✓ the synthetic river (water.test's seed 5): an edge lies over the water ⇔ it carries a wall_gate; water gates = crossings 4467ms
+   ✓ the relief-60 CITY seed 9 stage-2 replay (N-54 (1) Q5): the ring and boundary beside a ~22 m river (1)
+     ✓ every committed wall edge is dry or a water gate's course edge; the four crossings are its four water gates 2274ms
+ ✓ |layout| test/enceinte/q173sites.test.ts (8 tests | 7 skipped) 9003ms
+   ✓ Q173 / Q187 (a): the eight runs commit S5's stage-2 trace, every gate crossed at its floor or above (C-0556) (8)
+     ✓ relief-60 default seed 118 (before the round: branches): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 9001ms
+ ✓ |layout| test/enceinte/simplify.test.ts (8 tests) 3495ms
+   ✓ the trace's simplify and its refusals (5)
+     ✓ removes the spike's tip (interior angle 90° < 100°) when nothing refuses it 480ms
+     ✓ a removal that would make the trace touch itself is refused: with a notch reaching up under the spike, the tip stands and the trace stays simple 876ms
+     ✓ a removal that would enter a reservation (the core) is refused 385ms
+     ✓ a removal that would cross the water is refused 385ms
+     ✓ a pinned vertex is never removed: a gate on the spike's tip 417ms
+   ✓ the simplify held within the band (C-0226 (4), C-0232 (1)) (1)
+     ✓ a side of its input that leaves the band is not the simplify's to repair: it returns null (the line then refused), never a result with that side 947ms
+ ✓ |layout| test/enceinte/siteseeds.test.ts (3 tests) 544ms
+   ✓ PLAT_SITE_SEEDS (N-72; C-0567) (3)
+     ✓ no test file of the folder but support.ts holds the process environment 537ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) > seed 1: no line loose, 3 inner and 4 outer strips round three gates (742 m loose in 7 runs before round S8, 1 inner and 5 outer strips)
+AssertionError: expected { inner: 3, outer: 2 } to deeply equal { inner: 3, outer: 4 }
+
+- Expected
++ Received
+
+  {
+    "inner": 3,
+-   "outer": 4,
++   "outer": 2,
+  }
+
+ ❯ test/enceinte/strips.test.ts:423:26
+    421|     const { strips, warnings } = throughS3(1);
+    422|     expect(strips.loose).toEqual([]);
+    423|     expect(strips.faces).toEqual({ inner: 3, outer: 4 });
+       |                          ^
+    424|     expect(warnings).not.toHaveProperty('W_SETBACK_LOOSE');
+    425|   }, 300_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) > seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/enceinte/strips.test.ts:429:26
+    427|   it('seed 3: a tip where the line meets a road at a sharp angle is in…
+    428|     const { strips, warnings } = throughS3(3);
+    429|     expect(strips.loose).toHaveLength(1);
+       |                          ^
+    430|     expect(strips.loose[0].lengthCm).toBeLessThan(100);
+    431|     expect(warnings).not.toHaveProperty('W_SETBACK_LOOSE');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 74 passed | 7 skipped (83)
+   Start at  03:31:09
+   Duration  174.16s (tests 96%, transform 2%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/near-j3e/chunk-008.json

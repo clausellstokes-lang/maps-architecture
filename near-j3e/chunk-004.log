@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/districts/stage.test.ts (29 tests) 7358ms
+   ✓ containment 100 % by construction (§4.5; §5.3) (2)
+     ✓ every land point inside the perimeter lies on a district’s face, every point outside on the hinterland’s 2303ms
+   ✓ the edge test and the patch test (§4.5) (4)
+     ✓ every patch the grower held passed the patch test: area within the band’s top, compactness ≥ 0.5, no hole 596ms
+   ✓ F-WORK (C-0085), the edges of the input, determinism, the Stage (5)
+     ✓ a low grower.turns limit ends the grower by the leftover rule with work_cut; containment still 100 % 823ms
+   ✓ S6’s hand-over, read from its output (N-c1b-3, N-c1c-1, note 4) (4)
+     ✓ the arena key defaults to the ground arena: S6 with `key` omitted equals the keyed run, by runS6 and by the Stage 580ms
+     ✓ each district’s family reaches the quarter tree: one family for every kind gives the tree of no family penalty, not the shipped one 468ms
+     ✓ the run’s tables carry S6’s own table: an `s6` whose edge test starts at secondary stops growth at every grid street 354ms
+   ✓ an outside region cut off from the frame is the hinterland’s (C-0245 (2); note 9) (1)
+     ✓ a primary ring road between the perimeter and the frame: every face it encloses outside the perimeter takes the hinterland’s id 504ms
+   ✓ a bare runS6 signs the perimeter’s buffer rung on its result (Q143 / N-s4c-3; the session’s ruling R11; C-0471) (3)
+     ✓ the bare result’s warnings are the batch’s own, entry for entry, followed by the one sign (N-s5c-3) 354ms
+ ✓ |layout| test/districts/q217.test.ts (33 tests) 45860ms
+   ✓ the bars on real towns (M0-c-04’s three stages, two enceintes; §16 M0 (e)) (3)
+     ✓ growthRun seed 1: |L − N_d| ≤ 1 inside the last wall, the wards’ median below the town’s, no face unowned 19804ms
+     ✓ growthRun seed 2: |L − N_d| ≤ 1 inside the last wall, the wards’ median below the town’s, no face unowned 5747ms
+     ✓ growthRun seed 3: |L − N_d| ≤ 1 inside the last wall, the wards’ median below the town’s, no face unowned 16711ms
+   ✓ a scrap at the stage: its strip owns it, no seam names it, S8 cuts nothing in it (3)
+     ✓ the strip of its own side, else the one across the wall line; counted with its faces, those across the wall apart; `unowned` 0 and containment 100 % 590ms
+     ✓ S8 on every district: none refused, lanes and blocks laid, and neither in the scrap 2196ms
+ ✓ |layout| test/districts/ribbon.test.ts (24 tests) 4206ms
+   ✓ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (9)
+     ✓ the boundary itself, its collinear vertices merged, clipped to the frame, with no overlay and no offset 493ms
+     ✓ the same boundary round no ribbon keeps the cell’s 50 m, whatever walls stand; `ribbon` false and an empty `loose` are nothing 613ms
+     ✓ two loose rings, 1 ha and 0.4 ha: every face in them a district’s, a main road parting the first in two, a lane not the second 336ms
+   ✓ LINE 2: the law counts the land inside the last wall (9)
+     ✓ a suburb of 30 ha or of 90 in faces of 1 ha takes none of the seeds and ends in districts of the band’s top and floor at most 358ms
+     ✓ a ribbon with no wall line given, and a last stage that is none, count every district and all the land 304ms
+     ✓ a bridgehead outside the last wall seeds no ward across it and is named among the dropped, in the features’ order; one inside, or on the line, stands 301ms
+ ✓ |layout| test/districts/ribbon-towns.test.ts (4 tests) 39563ms
+   ✓ flat CITY with the rings a seed draws, S1 to S6 (3)
+     ✓ seed 1: the last stage’s districts hold its land, less what of the strips lies on it, and no more 18720ms
+     ✓ seeds 1 and 3: the law’s number of districts inside the last wall, give or take one; those outside named apart; none on two sides 18097ms
+   ✓ a ribbon S5d’s top-up grew (1)
+     ✓ is still the perimeter itself: the boundary made anew keeps its mark, and S6 is told 2711ms
+ ✓ |layout| test/districts/seeds.test.ts (4 tests) 172ms
+ ✓ |layout| test/districts/quarters.test.ts (6 tests) 10ms
+
+ Test Files  6 passed (6)
+      Tests  100 passed (100)
+   Start at  03:29:01
+   Duration  106.54s (tests 92%, transform 4%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/near-j3e/chunk-004.json

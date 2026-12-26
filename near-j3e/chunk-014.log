@@ -1,0 +1,113 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/span.test.ts (15 tests) 20516ms
+   ✓ S5a: a stage boundary crossing a bridge's span (N-54 (3)) (15)
+     ✓ the gate is the bridgehead on the stage's side, the span stays one edge between its deck ends 2436ms
+     ✓ a refused trace leaves the arena as it found it: no gate split, the span whole, the version unchanged 1315ms
+     ✓ a boundary crossing the span twice (no single deck end on the stage's side) is refused, nothing written 861ms
+     ✓ a finger of the boundary across the span with neither deck end inside is refused, named verbatim, nothing written (carried: the trace beneath a deck is M3a's) 858ms
+     ✓ a crossing in the water off every span is refused, nothing written 781ms
+     ✓ a trace whose wall crosses a span over the water is refused in its own batch by the chord proof, nothing written 1184ms
+     ✓ a trace whose wall would put a vertex on a span is refused in its own batch by the span proof, nothing written (the pond withheld: a caller's miss) 965ms
+     ✓ an outline crossing the dry approach edge 3 m before the bridgehead: the gate split at the crossing, the strips off the pond, the span whole 1435ms
+     ✓ an outline crossing the way 20 m before the bridge: the strips end at the banks, none in the pond 1541ms
+     ✓ the trace makes one callback batch and the strips one, after the gate plan; nothing else is opened 1528ms
+     ✓ two gates at one bridgehead are refused, named, nothing written 751ms
+     ✓ a crossing 20 cm from the far deck end gates at that deck end (the vertex snap first), the span whole 1441ms
+     ✓ a crossing 40 cm from a way vertex takes that vertex as its gate; nothing split beside it 1440ms
+     ✓ a stage-3 trace over the water after stage 2's water gates commits with the lowest free ones, gate:w2 and gate:w3 2447ms
+     ✓ strips that would break a span are refused in their own batch, no setback line written (a line over the deck planted beside theirs) 1522ms
+ ❯ |layout| test/growth/s5ab/shared-towns.test.ts (14 tests | 3 failed) 311552ms
+   ❯ two walls on one bank share one line (LINE 1) (4)
+     ✓ the made town: one shared stretch of a kilometre with clear angles; nowhere else do the walls come nearer than 150 m but beside its two joints 6354ms
+     ✓ the land inside the later wall is what was asked: the land between the walls' line and the river is added elsewhere, once, and the gates are counted on the land inside 14664ms
+     × no place of a later road on the stretch nor within 60 m of its ends, and none of the stage's roads between it and the older wall 11375ms
+     × what its course is asked: the crossings off the stretch, the plaza alone for a core, the river and the older wall in `apart`; where the walls stand 160 m apart, what it was asked before, and the same wall 16127ms
+   ✓ the later wall is laid on the older one's edges, and its strips end on the older one's (LINE 2) (4)
+     ✓ every edge between the seats carries both walls' rows, each wall is one closed run, and the shared points are the older wall's own 4546ms
+     ✓ a joined line with a side over the river is none: the two lines of before stand, the report says why, and nothing is shared 5365ms
+     ✓ the older wall's strips are what they were, but where the later wall's side cuts one: both parts keep the owner; the later strips end on them, and nothing of its line hangs loose at a joint 4210ms
+     ✓ a stream of 12 m under the shared stretch: one `wall_gate` edge there with both walls' rows, one water gate; the later wall has one of its own where it crosses the stream alone 10893ms
+   ✓ one gate serves both walls where they are one (LINE 3) (1)
+     ✓ the bridge's gate is among the gates of both, the older wall's by name; the later wall lays six of its own for the seven it owes, no two within 60 m 4763ms
+   ❯ towns of the base's own families (5)
+     ✓ river CITY 62, whose river turns away from the first wall twice: the two pockets of 2 ha no gate opened on are gone, the walls one line past them 15411ms
+     ✓ river CITY 8: a road that crosses the edge where the walls would be one, but the line where it has left the older wall again, has a gate of the later wall's own 17860ms
+     × a town of 30 ha whose larger edge would hold far more than was asked keeps its first one, the land by the older wall outside the later 1406ms
+     ✓ relief-60 `coarse` 20, a limit of 15 m and its own drawn growth of 4.51, no town between: it shares 466 m within 30 16051ms
+     ✓ through S8: a town whose walls share a line has its quarters and houses, and no stage reports a fault 182525ms
+ ✓ |layout| test/growth/s5ab/shared-line.test.ts (14 tests) 3689ms
+   ✓ the joined line (9)
+     ✓ no side of the joined line is shorter than a metre, wherever the later line's own points stand beside the joint 2547ms
+ ✓ |layout| test/growth/s5ab/spawn.test.ts (10 tests) 1314ms
+   ✓ mainRoadCount (1)
+     ✓ walled: the land law on the land inside the enceinte; unwalled: one per 450 m of boundary at CITY 1133ms
+ ✓ |layout| test/growth/s5ab/shares.test.ts (13 tests) 10410ms
+   ✓ a round town on even ground, four roads a quarter turn apart, each with half the land of the one before (6)
+     ✓ 30 ha: 16, 8, 4 and 2 ha, the first two within a tenth and the last two within a fifth, at two turns of the cross 822ms
+     ✓ a road of weight 0 has a bare gate, and its edges stay cheap for the others 779ms
+     ✓ with reaches and 30 ha asked no road comes near its own: the same threshold, selection and outline as without 471ms
+     ✓ with 200 ha asked each road ends at its reach, 1 200, 1 024, 900 and 812 m, and takes in width what it lost in length 1030ms
+     ✓ an island the reach leaves apart from the town is no part of the edge 329ms
+     ✓ one road alone and more land asked than its reach holds: capped, no throw 309ms
+   ✓ the numbers in a stage (3)
+     ✓ a road reads the number of its own place, also where the second of the list does not leave the town 2484ms
+     ✓ 64 roads are the most a stage serves 2139ms
+     ✓ shared evenly, with no reach, no row and no cluster, it is the plain ribbon to the last bit 1796ms
+ ✓ |layout| test/growth/s5ab/site.test.ts (4 tests) 154782ms
+   ✓ the gate squares that folded against each other: the seeds commit S5 (relief-3000, CITY; C-0475 (1)) (4)
+     ✓ relief-3000 default seed 162: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 52409ms
+     ✓ relief-3000 default seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 25761ms
+     ✓ relief-3000 coarse seed 162: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 51962ms
+     ✓ relief-3000 coarse seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 24646ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-towns.test.ts > two walls on one bank share one line (LINE 1) > no place of a later road on the stretch nor within 60 m of its ends, and none of the stage's roads between it and the older wall
+AssertionError: expected 5 to be greater than 15
+ ❯ test/growth/s5ab/shared-towns.test.ts:136:106
+    134|     for (const g of [...[5, 1, 2].map((seed) => madeTown({ seed })), .…
+    135|       const s2 = secondStage(g, false);
+    136|       expect(s2.boundary.set.contour.filter((p) => ringDist(p, g.stage…
+       |                                                                                                          ^
+    137|       const near = readNear(s2.boundary.set.outline, olderRing(g), D);
+    138|       expect(near.stretches).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-towns.test.ts > two walls on one bank share one line (LINE 1) > what its course is asked: the crossings off the stretch, the plaza alone for a core, the river and the older wall in `apart`; where the walls stand 160 m apart, what it was asked before, and the same wall
+AssertionError: expected '6d8109b46e7c' to be 'e28b451230a5' // Object.is equality
+
+Expected: "e28b451230a5"
+Received: "6d8109b46e7c"
+
+ ❯ test/growth/s5ab/shared-towns.test.ts:163:125
+    161|       expect('shared' in s2).toBe(false);
+    162|       expect(asked.at(-1)?.core).toEqual([dry.slice.plaza.ring, dry.st…
+    163|       expect(createHash('sha256').update(JSON.stringify([s2.wall, s2.g…
+       |                                                                                                                             ^
+    164|     }
+    165|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-towns.test.ts > towns of the base's own families > a town of 30 ha whose larger edge would hold far more than was asked keeps its first one, the land by the older wall outside the later
+AssertionError: expected 2608901528.900622 to be less than 2498612960.603619
+ ❯ test/growth/s5ab/shared-towns.test.ts:320:30
+    318|     expect(s2.shared?.land.addedCm2).toBe(0);
+    319|     expect(s2.boundary.askedCm2).toBe(30 * HA_CM2);
+    320|     expect(s2.count.measure).toBeLessThan(s2.boundary.landCm2 - 5 * HA…
+       |                              ^
+    321|   });
+    322|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  3 failed | 67 passed (70)
+   Start at  03:44:54
+   Duration  510.45s (tests 99%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/near-j3e/chunk-014.json
