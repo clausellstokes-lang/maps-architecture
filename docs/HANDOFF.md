@@ -9,12 +9,12 @@
 | child | session | branch | round |
 |---|---|---|---|
 | FY | session_01FE9mEvMRfqT6KDcEhQYHAJ | `wip/child-e02s6` | both legs handed back: M0-e-03 S7 PASS (270529a8, wip/child-e03s7b) and M0-e-02 S6 PASS (cab35db1, wip/child-e02s6) |
-| GA | session_01FE9mEtqy659CqESvLaKXUs | `wip/child-notes-rows-2` | batch session/notes-rows-2: eleven small edits (docs/validation/older-rows-2026-12-22/batch-3.md), on 7812b823, checker fable |
+| GA | session_01FE9mEtqy659CqESvLaKXUs | `wip/child-notes-rows-2` | batch session/notes-rows-2 = batch 3 (eleven rows), on 965c05bcd |
 | GH | session_01FE9mEx43T15XD4LymYxxaG | `wip/child-wall-reader` | READER: all three tasks handed back 12:45Z (3caeb3a4): seams-7, seams-4b (the share outside 0.05 to 0.30, the wealth ramp's reach), LINE 3 of M0-c-04 S10 built from its text |
 | GP | session_01FE9mEupstSaMprqQKWx4hV | `wip/child-b03s13` | M0-s-02 S2 PASS (30a9fa043); M0-b-03 S13 (the block cutter's switch) builds, next 17 |
 | GN | session_01FE9mEugQPch9fpHJGDnKXU | `wip/child-a05s21` | M0-a-05 S21 LANDED (the 136th); builds M0-a-05 S22 (entry 240, five lines) on wip/child-a05s21-leg1 @ 247536de2; fable; NEXT 27; ids L-1243, C-0712 on |
 | GY | session_01FE9mEueDS64f2gmUQ9eri4 | `wip/child-river-walls` | walls that stop at the river and walls that share one line (Q339, Q341, Q344, J896, J897): texts M0-c-01 S18, M0-c-04 S14, S16 with fresh readers; then builds them itself on wip/wall-joined-2 @ ccc53f284, BUILDONLY (NEXT 20, 21, 23; ids L-1350, C-0800 on) |
-| GX | session_01FE9mEwfh3cGEy9BCizq1kV | `wip/child-c04s10` | M0-e-04 S8 (districts inside and outside the walls): long test chain, then its closing check, next 10; S15 went to HB |
+| GX | session_01FE9mEwfh3cGEy9BCizq1kV | `wip/child-e04s9` | M0-e-04 S9 (neighborhoods), trial first, on bd8386643 |
 | HB | session_01FE9mEwt3SkZZ2HtaymjXSS | `wip/child-c04s15` | M0-c-04 S15 (weights, reach, rows, loose clusters), whole round, next 19; sends its hash when the build lands |
 | HD | session_01FE9mEuJaV6yPFQBKgALYAv | `wip/child-c02s18` | M0-c-02 S18 (Q365: a wall crosses a river by the short way; with Q333, Q334, Q337): trial, text, build, closing check, next 19 |
 | HE | session_01FE9mEwpXMNsvKC6xBwG2ff | `wip/child-c04s20` | M0-c-04 S20, the joining round (five lines): its own fresh reader and binding, build, closing check (fable, NEXT 22) |
@@ -22,6 +22,15 @@
 | HG | session_01FE9mEuwz25npvW3HMtyd6T | `wip/child-c04s17` | M0-c-04 S17 (Q369 with Q361, Q300): roads side by side become one, every gate finds a way; trial on wip/s17-trial-base, then waits for the build's base; NEXT 24; L-1600, C-0960, notes from N-220 |
 | HH | session_01FE9mEskMTowCdM8EnHJjPK | `wip/child-a06s15` | M0-a-06 S15 (Q303, Q373), then M0-a-07 S6 (Q311, Q348): class 2, on my branch at 822fe7276; trial, own binding, build, fable check; NEXT 16 and 7; L-1640, C-0980 |
 | HI | session_01FE9mEwcTaTpfouAXSbmWCH | `wip/child-c03s8` | M0-c-03 S8 (Q301, Q308, Q324, Q347, Q362, N-s11-7): class 2, on J3 @ 1caf2109d; trial, own binding, build, fable check; NEXT 10; L-1680, C-1000 |
+| HJ | session_01FE9mEtGr2zD5LH4Es2qDMn | `wip/near-j3e-runs` | run: the six near folders on bd8386643 (10 runs, seed 779804154) |
+| HK | session_01FE9mEtkdNT9pQ8tyR56vEz | `wip/child-named-towns-1` | batch session/named-towns-1 (shore, clear) on bd8386643 |
+| HL | session_01FE9mEweb4Q7ZpeAJxKDm2t | `wip/child-named-towns-2` | batch session/named-towns-2 (courses, decks, edges, picks) on bd8386643 |
+| HM | session_01FE9mExBccsxDawDT1x1Xvw | `wip/child-e03s6` | M0-e-03 S6 (rivers), trial first, on bd8386643 |
+| HN | session_01FE9mEwEYDEbjQkYi2cyUUs | `wip/child-c05s11` | M0-c-05 S11 (side streets), trial first, on bd8386643 |
+| HO | session_01FE9mEvBQQnZRbAqve43KPn | `wip/child-c01s21` | M0-c-01 S21 (square, bridges, gates), trial on wip/j3-ahead, then waits for the build's base |
+| HP | session_01FE9mEvcfwPNJgQpwtN6LuB | `wip/child-c02s20` | M0-c-02 S20 (the wall's own line), trial on wip/j3-ahead, then waits for the build's base |
+| HQ | session_01FE9mEx5dSjvQGh7geaR8Nz | `wip/child-fault-sheet` | the fault sheet and the lookers, 300 towns on wip/j3-ahead |
+| HR | session_01FE9mEwUuuEuCSRMtoJA3Qj | `wip/child-a05s24` | the text of M0-a-05 S24 on GN's S22 |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 

@@ -540,12 +540,11 @@
    "letter": "GA",
    "session": "session_01FE9mEtqy659CqESvLaKXUs",
    "branch": "wip/child-notes-rows-2",
-   "created": "2026-12-23T03:14Z",
-   "round": "batch session/notes-rows-2: eleven small edits (docs/validation/older-rows-2026-12-22/batch-3.md), on 7812b823, checker fable",
+   "created": "2026-12-26T03:27Z",
+   "round": "batch session/notes-rows-2 = batch 3 (eleven rows), on 965c05bcd",
    "lanes": [
     "session/notes-rows-2"
-   ],
-   "state": "rests since 06:01Z (J870, class 3): nine of eleven rows built, near tests green, second closing check stopped; snapshot e3a5fa98; goes on after the allowance is new (2026-12-25 09:00Z)"
+   ]
   },
   {
    "letter": "GB",
@@ -853,13 +852,12 @@
   {
    "letter": "GX",
    "session": "session_01FE9mEwfh3cGEy9BCizq1kV",
-   "branch": "wip/child-c04s10",
-   "created": "2026-12-25T16:43:13Z",
-   "round": "M0-e-04 S8 (districts inside and outside the walls): long test chain, then its closing check, next 10; S15 went to HB",
+   "branch": "wip/child-e04s9",
+   "created": "2026-12-26T03:20Z",
+   "round": "M0-e-04 S9 (neighborhoods), trial first, on bd8386643",
    "lanes": [
-    "build/M0-c-04-fix-s10",
-    "build/M0-e-04-fix-s8",
-    "build/M0-c-04-fix-s15"
+    "build/M0-e-04-fix-s9",
+    "check/M0-e-04-close-s9"
    ]
   },
   {
@@ -972,6 +970,101 @@
    "lanes": [
     "build/M0-c-03-fix-s8",
     "check/M0-c-03-close-s8"
+   ]
+  },
+  {
+   "letter": "HJ",
+   "session": "session_01FE9mEtGr2zD5LH4Es2qDMn",
+   "branch": "wip/near-j3e-runs",
+   "created": "2026-12-26T03:26Z",
+   "round": "run: the six near folders on bd8386643 (10 runs, seed 779804154)",
+   "lanes": [
+    "run/near-j3e"
+   ]
+  },
+  {
+   "letter": "HK",
+   "session": "session_01FE9mEtkdNT9pQ8tyR56vEz",
+   "branch": "wip/child-named-towns-1",
+   "created": "2026-12-26T03:26Z",
+   "round": "batch session/named-towns-1 (shore, clear) on bd8386643",
+   "lanes": [
+    "session/named-towns-1"
+   ]
+  },
+  {
+   "letter": "HL",
+   "session": "session_01FE9mEweb4Q7ZpeAJxKDm2t",
+   "branch": "wip/child-named-towns-2",
+   "created": "2026-12-26T03:26Z",
+   "round": "batch session/named-towns-2 (courses, decks, edges, picks) on bd8386643",
+   "lanes": [
+    "session/named-towns-2"
+   ]
+  },
+  {
+   "letter": "HM",
+   "session": "session_01FE9mExBccsxDawDT1x1Xvw",
+   "branch": "wip/child-e03s6",
+   "created": "2026-12-26T03:26Z",
+   "round": "M0-e-03 S6 (rivers), trial first, on bd8386643",
+   "lanes": [
+    "build/M0-e-03-fix-s6",
+    "check/M0-e-03-close-s6"
+   ]
+  },
+  {
+   "letter": "HN",
+   "session": "session_01FE9mEwEYDEbjQkYi2cyUUs",
+   "branch": "wip/child-c05s11",
+   "created": "2026-12-26T03:26Z",
+   "round": "M0-c-05 S11 (side streets), trial first, on bd8386643",
+   "lanes": [
+    "build/M0-c-05-fix-s11",
+    "check/M0-c-05-close-s11"
+   ]
+  },
+  {
+   "letter": "HO",
+   "session": "session_01FE9mEvBQQnZRbAqve43KPn",
+   "branch": "wip/child-c01s21",
+   "created": "2026-12-26T03:26Z",
+   "round": "M0-c-01 S21 (square, bridges, gates), trial on wip/j3-ahead, then waits for the build's base",
+   "lanes": [
+    "build/M0-c-01-fix-s21",
+    "check/M0-c-01-close-s21"
+   ]
+  },
+  {
+   "letter": "HP",
+   "session": "session_01FE9mEvcfwPNJgQpwtN6LuB",
+   "branch": "wip/child-c02s20",
+   "created": "2026-12-26T03:26Z",
+   "round": "M0-c-02 S20 (the wall's own line), trial on wip/j3-ahead, then waits for the build's base",
+   "lanes": [
+    "build/M0-c-02-fix-s20",
+    "check/M0-c-02-close-s20"
+   ]
+  },
+  {
+   "letter": "HQ",
+   "session": "session_01FE9mEx5dSjvQGh7geaR8Nz",
+   "branch": "wip/child-fault-sheet",
+   "created": "2026-12-26T03:26Z",
+   "round": "the fault sheet and the lookers, 300 towns on wip/j3-ahead",
+   "lanes": [
+    "docs/whole-towns"
+   ]
+  },
+  {
+   "letter": "HR",
+   "session": "session_01FE9mEwUuuEuCSRMtoJA3Qj",
+   "branch": "wip/child-a05s24",
+   "created": "2026-12-26T03:26Z",
+   "round": "the text of M0-a-05 S24 on GN's S22",
+   "lanes": [
+    "build/M0-a-05-fix-s24",
+    "check/M0-a-05-close-s24"
    ]
   }
  ],
