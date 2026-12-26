@@ -32,14 +32,14 @@
 // water gate takes the lowest `gate:w<i>` no earlier enceinte's gate holds (C-0324 (3)).
 // Every value it reads is a walls.json cell (`trace/*`, the era row). The trace is laid `standing` (no condition is
 // written: the profile is M2b's). The batch is S5a's for k = 1 (§4.1's S5 row commits S3's trace; C-0226 (2)).
-import { err, simplify, STAGES, type Cm, type Kernel, type KernelResult, type KernelTx, type LatticePoint, type PlatKey, type Polygon, type StageId, type VertexRef } from '@plat/kernel';
+import { err, rowKey, rowsOn, simplify, STAGES, type Cm, type HalfEdgeId, type Kernel, type KernelResult, type KernelTx, type LatticePoint, type PlatKey, type Polygon, type StageId, type VertexRef } from '@plat/kernel';
 import type { Enceinte, Gate, GateSite, Id, Reservation, Terrain, WaterSet } from '@plat/model';
 import { classifyArcs } from './closure.js';
 import type { CourseInput } from './course.js';
 import { bandBreaches, bandLimit, ccw, departure, distToRing, footOn, lat, openRing, sideDeparture, sideHolds, thereAndBack, TOUCH_CM } from './plane.js';
 import { cosFloorOf, keepsFloor, pinFloors, smoothPinned } from './pull.js';
 import { defectOf, placePins, rungVerdict, unionOuter } from './rungs.js';
-import type { EnceinteContext, EnceinteStrategy, TraceOptions, TracePolicy, Traced, TraceReport, WallRung, WaterGate, XY } from './types.js';
+import type { EnceinteContext, EnceinteStrategy, LaidLine, TraceOptions, TracePolicy, Traced, TraceReport, WallRung, WaterGate, XY } from './types.js';
 import { arenaVertices, crossWater, generated, GROUND, waterGateOf, waterRings } from './water.js';
 import { wetSides } from './wet.js';
 
@@ -212,8 +212,10 @@ export function traceBase(
   for (const r of reservations) core.push(...ringsOf(k, r.face, arena));
   for (const c of opts.core ?? []) core.push(c.map((p) => lat(p)));
   const barred: Polygon[] = [...waters.map((w) => [...w.ring]), ...core];
-  // The sides' test over the barred rings, each water gate's course exempt over the water (N-54 (1)).
-  const wet = wetSides(barred, waters.length, crossed.crossings.map((c) => c.course));
+  // The sides' test over the barred rings, each water gate's course exempt over the water (N-54 (1)), and on a line joined to an
+  // older wall's that wall's own sides: over water they are its water gates.
+  const older = (laid as JoinedLine | undefined)?.joined;
+  const wet = wetSides(barred, waters.length, [...crossed.crossings.map((c) => c.course), ...(older === undefined ? [] : [[...older, older[0]]])]);
 
   // (2) The line: the laid one as it is, or the boundary smoothed, repaired and simplified. The band is held against the
   // boundary as given (`ring0`), never the ring after the water splice (C-0232 (3)).
@@ -299,7 +301,8 @@ export function traceBase(
     if (loose !== null) return err('E_INVARIANT', `water: ${loose} (§4.4 *Water and the waterfront*, §2.2 rule 7; N-54 (1); C-0300) [${LOOSE_GATE_TAG}]`);
     // The water once more on the wall's edges as committed (the insertion's attraction and its Steiner vertices
     // included): an edge over water carries its water gate's `wall_gate`, or the batch is refused (N-54 (1)).
-    const wetEdge = committedWetEdge(k, arena, chain, wgs.map((w) => w.id), barred, waters.length);
+    const standing = older === undefined ? [] : waterGatesOn(k, arena, chain);
+    const wetEdge = committedWetEdge(k, arena, chain, [...wgs.map((w) => w.id), ...standing], barred, waters.length);
     if (wetEdge !== null) return err('E_INVARIANT', `water: the committed wall edge ${wetEdge} lies over water or a reservation and carries no wall_gate (§4.4 *Water and the waterfront*; N-54 (1))`);
     return { ok: true, value: ins.value, warnings: ins.warnings };
   });
@@ -342,6 +345,12 @@ export function traceBase(
   };
   const traced: Traced = { enceinte, gates: [...mains, ...wgs], waterGates: wgs, line, report };
   return { ok: true, value: { ...enceinte, traced }, warnings: committed.warnings };
+}
+
+/** A later wall's laid line that runs along an older wall's (M0-c-04 S16; J897): two walls on one line there, as a castle's curtain is with the town's (§2.7). */
+export interface JoinedLine extends LaidLine {
+  /** The older wall's closed line as committed: its own sides over water are its water gates, and serve the later wall too. Absent: the line shares none. */
+  readonly joined?: readonly LatticePoint[];
 }
 
 /** A line ready for the checks, with what the report says of its making. */
@@ -542,6 +551,23 @@ function looseGate(k: Kernel, arena: PlatKey, gates: readonly WaterGate[]): stri
     if (!((u === ends[0] && w === ends[1]) || (u === ends[1] && w === ends[0]))) return `the water gate ${g.id}'s wall_gate edge ${at(u)} → ${at(w)} does not join its two gate_end vertices ${at(ends[0])} and ${at(ends[1])}`;
   }
   return null;
+}
+
+/** The water gates standing on the chain's edges: on a line joined to an older wall's, that wall's among them. */
+function waterGatesOn(k: Kernel, arena: PlatKey, chain: { role: string; entity: Id }): Id[] {
+  const r = k.resolve(chain, arena);
+  if (r.view !== 'edges') return [];
+  const p = k.plat(arena);
+  const out = new Set<Id>();
+  for (const h of r.runs.flat()) {
+    for (const hh of [h, h ^ 1]) {
+      for (const row of rowsOn(p, 'edge', hh as HalfEdgeId)) {
+        const { role, entity } = rowKey(p, row);
+        if (role === 'wall_gate') out.add(entity);
+      }
+    }
+  }
+  return [...out];
 }
 
 /**

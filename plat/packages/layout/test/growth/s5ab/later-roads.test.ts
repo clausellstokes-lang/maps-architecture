@@ -266,7 +266,8 @@ describe('the re-draws', () => {
     const st = step(state, 2);
     expect(st.unserved).toEqual([]);
     expect([st.roads.length, st.redraws]).toEqual([1, 1]);
-    const tried = router.made.filter((s) => s.what === 'in').map((s) => s.target);
+    // A place is searched off the foot of the wall first and, where that finds nothing, once more over the whole ring (M0-c-04 S16).
+    const tried = router.made.filter((s) => s.what === 'in').map((s) => s.target).filter((q, i, l) => i === 0 || q !== l[i - 1]);
     expect(tried.length).toBeGreaterThan(1);
     expect(tried.length).toBeLessThanOrEqual(1 + 3 + 3);
     // Read on the courses' inner ends, two steps inside the edge: a little nearer than the places themselves.
@@ -276,20 +277,15 @@ describe('the re-draws', () => {
 
   it('a pick that fails three re-draws outside the floor tries three inside it on a walled stage, and keeps its first reason', { timeout: 120_000 }, () => {
     const state = begins(2);
-    let first = true;
-    router.fail = (s) => {
-      if (s.what === 'in') {
-        const f = first;
-        first = false;
-        return f;
-      }
-      return true;
-    };
+    // The pick's own place has no way in, off the foot of the wall or by it; every other no way out.
+    let first = 2;
+    router.fail = (s) => s.what !== 'in' || (first -= 1) >= 0;
     const st = step(state, 2);
     expect(st.roads).toEqual([]);
     expect(st.unserved).toEqual([{ stage: 2, pick: 0, why: 'inner' }]);
-    // The pick itself, then three and three.
-    expect(router.made.filter((s) => s.what === 'in').length).toBe(7);
+    // The pick itself, then three and three; a place whose way in lies by the wall alone is searched twice.
+    const places = router.made.filter((s) => s.what === 'in').map((s) => s.target).filter((q, i, l) => i === 0 || q !== l[i - 1]);
+    expect(places.length).toBe(7);
   });
 });
 

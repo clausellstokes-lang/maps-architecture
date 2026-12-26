@@ -36,6 +36,7 @@
 //   callback batch: a strategy or a strip stand-in that opened a second is refused, never armed twice (C-0452 (14)).
 import {
   BinaryHeap,
+  buffer,
   CONCERNS,
   dest,
   err,
@@ -58,10 +59,10 @@ import {
 } from '@plat/kernel';
 import type { ChainRef, Enceinte, Gate, GateSite, Id, Reservation, WaterSet, Way } from '@plat/model';
 import { commitS3Batch, PLAZA_ID, siteContext, traceWithStrips, type S3Batch, type S3Commit } from '../enceinte/commit.js';
-import { crossParams, distToRing, lat, selfTouches, TOUCH_CM, unitOf } from '../enceinte/plane.js';
+import { ccw, crossParams, d2, distToRing, footOn, inside, lat, openRing, selfTouches, TOUCH_CM, unitOf } from '../enceinte/plane.js';
 import { layStrips, stripWidths, traceLine, wayThrough } from '../enceinte/strips.js';
-import { BAND_SLACK_CM, bandMoved, baseEnceinte, l1Spec } from '../enceinte/trace.js';
-import type { LaidLine, StripsLaid, StripStop, Traced, WaterGate, XY } from '../enceinte/types.js';
+import { BAND_SLACK_CM, bandMoved, baseEnceinte, l1Spec, type JoinedLine } from '../enceinte/trace.js';
+import type { StripsLaid, StripStop, Traced, WaterGate, XY } from '../enceinte/types.js';
 import { GROUND, waterRings, type WaterRing } from '../enceinte/water.js';
 import { stageThreshold, type WaterPull } from '../siting/field.js';
 import { area2Of, bearingCdeg, distToSegment2, HA_CM2, insideRing, perimeterOf, quot, ringIsSimple } from '../siting/geom.js';
@@ -516,9 +517,11 @@ export interface StageTraceOptions {
   readonly bandSlackCm?: number;
   /**
    * The outline is the line of the stage's course, every gate's vertex as planned a point of it, and `crossings` are that
-   * line's: it is laid as it is. What the trace takes beside it: the edge its band is held against, its water crossings.
+   * line's: it is laid as it is. What the trace takes beside it: the edge its band is held against, its water crossings. With
+   * `joined`, the older wall's line as committed, the outline runs along that line where the two walls are one (J897): the plaza
+   * alone is then the core, and the stage's strips end on that wall's.
    */
-  readonly course?: Omit<LaidLine, 'line'>;
+  readonly course?: Omit<JoinedLine, 'line'>;
 }
 
 /** What `traceStage` laid: the trace, its gates with their ways, and the gate vertices it split onto the ways. */
@@ -610,7 +613,7 @@ export function traceStage(
       key: arena,
       stage: k,
       enceinteId: opts.enceinteId ?? `enceinte:${String(k)}`,
-      core: [previousLine],
+      core: course?.joined === undefined ? [previousLine] : [],
       batchStage: STAGES.S5,
       ...(course === undefined ? {} : { laid: { ...course, line: boundary } }),
       ...slack,
@@ -641,6 +644,11 @@ export function traceStage(
   const widths = stripWidths(era);
   const rings = waterRings(water, kernel, arena);
   const stops = stageStops(t.enceinte, kernel, arena, half, 4 * (widths.inner + widths.outer), rings);
+  if (course?.joined !== undefined) {
+    const older = olderStrips(kernel, arena, k, course.joined, t.line, widths.outer);
+    if (!older.ok) return err(older.code, older.detail);
+    stops.push(older.value);
+  }
   const proved = withinTraceBatch(kernel, () => ok(null), () => {
     const s = brokenSpan(kernel, arena, spans);
     if (!s.ok) return err(s.code, `S5a's strips: ${s.detail}`);
@@ -853,6 +861,108 @@ function stageStops(enceinte: Enceinte, kernel: Kernel, key: PlatKey, halfWidthC
     out.push({ kind: 'water', gate: w.body, ring: w.ring });
   }
   return out;
+}
+
+/** Along the shared stretch the ring stands this far beyond the older wall's setback (cm): the later line there is that one to a hand's breadth, and is none. */
+const BEYOND_STRIP_CM = 100;
+/** A point of the later wall this near the older one's line is on it (cm). */
+const ON_WALL_CM = 2;
+/** A buffered strip line takes the vertices of the older wall's committed setback this near it (cm): the insertion moved them by up to a hand's breadth. */
+const SAME_STRIP_CM = 100;
+
+/**
+ * The older wall's strips as a stop of a later wall that runs along its line (J897): the ring `outerCm` about that wall that holds
+ * it, at which the later strips' lines end and which closes them as a shore does (a stop of kind `water`: `layStrips` reads of it
+ * the ring alone). So the later wall has strips where it runs alone and none of its own on the shared stretch. Each point of the ring
+ * is the vertex of an earlier wall's setback edges within `SAME_STRIP_CM` where one is, so that the two lines meet in one vertex;
+ * and along the outside of a shared stretch, from the point where the later wall's own outer line comes to it, the ring stands
+ * `BEYOND_STRIP_CM` farther out (`beyondShared`).
+ */
+function olderStrips(kernel: Kernel, key: PlatKey, k: number, older: readonly LatticePoint[], later: readonly LatticePoint[], outerCm: number): KernelResult<StripStop> {
+  const b = buffer([[...older, older[0]]], outerCm, 'round', 'round', { by: 'exact' });
+  if (!b.ok) return err(b.code, b.detail);
+  const ring = b.value.find((r) => inside(r, older[0]));
+  if (ring === undefined) return err('E_INVARIANT', "S5a's strips: no ring about the older wall holds it");
+  const p = kernel.plat(key);
+  const laid: XY[] = [];
+  for (let j = 1; j < k; j += 1) {
+    const r = kernel.resolve({ role: 'setback', entity: `enceinte:${String(j)}` }, key);
+    if (r.view === 'edges') for (const h of r.runs.flat()) for (const v of [p.halfEdges.origin[h], p.halfEdges.origin[h ^ 1]]) laid.push({ x: p.vertices.x[v], y: p.vertices.y[v] });
+  }
+  const points = ring.map((q) => {
+    let at: XY = q;
+    let least = SAME_STRIP_CM * SAME_STRIP_CM;
+    for (const w of laid) {
+      const d = d2(w, q);
+      if (d >= least) continue;
+      least = d;
+      at = w;
+    }
+    return at;
+  });
+  return ok({ kind: 'water', gate: `enceinte:${String(k - 1)}`, ring: openRing(beyondShared(ccw(openRing(points)), older, later, outerCm).map(lat)) });
+}
+
+/**
+ * The ring about the older wall with its part along each shared stretch moved out by `BEYOND_STRIP_CM`. A stretch is a run of points of
+ * the later wall `later` (counter-clockwise, as the ring) on the older one's line; the part of the ring goes from where the outer
+ * line of the side that comes to it meets the ring to where that of the side that leaves it does.
+ */
+function beyondShared(ring: readonly XY[], older: readonly XY[], later: readonly XY[], outerCm: number): XY[] {
+  const n = later.length;
+  const at = (i: number): XY => later[((i % n) + n) % n];
+  const on = later.map((q) => distToRing(q, older) < ON_WALL_CM);
+  /** The ring's crossing nearest w with the parallel `outerCm` outside a → b: its index and its place. */
+  const meets = (a: XY, b: XY, w: XY): { side: number; at: XY } | null => {
+    const u = unitOf({ x: b.x - a.x, y: b.y - a.y });
+    if (u === null) return null;
+    const move = (q: XY, on1: number): XY => ({ x: q.x + u.y * outerCm + u.x * on1, y: q.y - u.x * outerCm + u.y * on1 });
+    const [c, d] = [move(a, -2 * outerCm), move(b, 2 * outerCm)];
+    let best: { side: number; at: XY } | null = null;
+    ring.forEach((p, i) => {
+      const x = crossParams(c, d, p, ring[i + 1 === ring.length ? 0 : i + 1]);
+      if (x === null) return;
+      const q = { x: c.x + x.t * (d.x - c.x), y: c.y + x.t * (d.y - c.y) };
+      if (best === null || d2(q, w) < d2(best.at, w)) best = { side: i, at: q };
+    });
+    return best;
+  };
+  const out = new Map<number, XY[]>();
+  const gone = new Set<number>();
+  for (let i = 0; i < n; i += 1) {
+    if (!on[i] || on[(i + n - 1) % n]) continue;
+    let j = i;
+    while (on[(j + 1) % n] && j < i + n) j += 1;
+    const [a, b] = [meets(at(i - 1), at(i), at(i)), meets(at(j), at(j + 1), at(j))];
+    if (a === null || b === null) continue;
+    const far = (q: XY): XY => {
+      const u = unitOf({ x: q.x - nearestOn(q, older).x, y: q.y - nearestOn(q, older).y }) ?? { x: 0, y: 0 };
+      return { x: q.x + u.x * BEYOND_STRIP_CM, y: q.y + u.y * BEYOND_STRIP_CM };
+    };
+    const between: XY[] = [];
+    for (let v = (a.side + 1) % ring.length; v !== (b.side + 1) % ring.length; v = (v + 1) % ring.length) {
+      gone.add(v);
+      between.push(far(ring[v]));
+    }
+    const u = unitOf({ x: b.at.x - a.at.x, y: b.at.y - a.at.y }) ?? { x: 0, y: 0 };
+    const [first, last] = [between[0] ?? b.at, between[between.length - 1] ?? a.at];
+    const step = (q: XY, to: XY): XY => {
+      const v = unitOf({ x: to.x - q.x, y: to.y - q.y }) ?? u;
+      return far({ x: q.x + v.x * BEYOND_STRIP_CM, y: q.y + v.y * BEYOND_STRIP_CM });
+    };
+    out.set(a.side, [a.at, step(a.at, first), ...between, step(b.at, last), b.at]);
+  }
+  return ring.flatMap((q, i) => [...(gone.has(i) ? [] : [q]), ...(out.get(i) ?? [])]);
+}
+
+/** The point of the closed line nearest q. */
+function nearestOn(q: XY, line: readonly XY[]): XY {
+  let best = footOn(q, line[line.length - 1], line[0]);
+  for (let i = 0; i + 1 < line.length; i += 1) {
+    const f = footOn(q, line[i], line[i + 1]);
+    if (f.d2 < best.d2) best = f;
+  }
+  return best.at;
 }
 
 /** How deep in the water a setback vertex may lie (cm): the water-gate receipt's own depth (M0-e-06's WET_DEPTH_CM). */

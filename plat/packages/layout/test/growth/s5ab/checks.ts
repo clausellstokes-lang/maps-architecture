@@ -39,6 +39,8 @@ export function violations(g: Grown): string[] {
     // within one cell (unless capped), and holds the previous enclosure.
     let asked = 0;
     for (let j = 0; j < st.k; j += 1) asked += g.site.land.stagesHa[j] * HA;
+    // The land outside a line shared with the wall before it is asked for beside the stage's own (J897).
+    asked += st.shared?.land.addedCm2 ?? 0;
     let n = 0;
     const T = b.source.T;
     for (let i = 0; i < T.length; i += 1) {
@@ -199,14 +201,18 @@ export function violations(g: Grown): string[] {
       }
       const line = tr.traced.line;
       const mains = st.gates.filter((x) => x.kind === 'main');
-      if (mains.length !== c + grazes + st.roads.length) say(`stage ${String(st.k)}: ${String(mains.length)} gates for ${String(c)} crossings, ${String(grazes)} grazes and ${String(st.roads.length)} roads`);
+      // Where the wall runs on the line of the one before it that wall's gates serve both (J897): they stand on this wall's edges too.
+      const onWall = new Set((wallEdges.get(tr.enceinte.id) ?? []).flat().map((q) => `${String(q.x)},${String(q.y)}`));
+      const older = (st.shared?.stretches.length ?? 0) === 0 ? [] : g.growth.stages.slice(0, st.k - 1).flatMap((s) => s.gates.filter((x) => x.kind === 'main').flatMap((x) => verticesWith(g.plat, 'gate', x.id))).filter((q) => onWall.has(`${String(q.x)},${String(q.y)}`));
+      const count = mains.length + older.length;
+      if (count !== c + grazes + st.roads.length) say(`stage ${String(st.k)}: ${String(count)} gates for ${String(c)} crossings, ${String(grazes)} grazes and ${String(st.roads.length)} roads`);
       const course = tr.traced.report.course;
       if (course === null) say(`stage ${String(st.k)}: its wall's report does not say how it came by its line`);
       const byCourse = course?.laid === true;
       const laidOn = byCourse ? line : b.set.outline;
       // The crossings become the stage's main gates: N_k of them when N_k > c (each spawned primary one gate), else c —
       // and a graze, should one occur, its pin (C-0452 (9)).
-      if (st.short === 0 && st.unserved.length === 0 && mains.length !== Math.max(st.count.n, c) + grazes) say(`stage ${String(st.k)}: ${String(mains.length)} gates for max(N_k ${String(st.count.n)}, c ${String(c)}) and ${String(grazes)} grazes`);
+      if (st.short === 0 && st.unserved.length === 0 && count !== Math.max(st.count.n, c) + grazes) say(`stage ${String(st.k)}: ${String(count)} gates for max(N_k ${String(st.count.n)}, c ${String(c)}) and ${String(grazes)} grazes`);
       const gatePts = mains.map((x) => {
         const v = verticesWith(plat, 'gate', x.id);
         return v.length === 1 ? v[0] : null;
@@ -228,13 +234,15 @@ export function violations(g: Grown): string[] {
       // Read against the wall as committed: the insertion may move it by a hand's breadth off the line it was handed. A road
       // that touches the wall and passes nowhere is no crossing; off a laid wall it is none of the trace's either.
       const wallNow = closedRing(wallEdges.get(tr.enceinte.id) ?? []);
-      const gatesNow = gatePts.filter((q) => q !== null);
+      const gatesNow = [...gatePts.filter((q) => q !== null), ...older];
       const off = passesOffGates([...wayEdges.values()], wallNow, gatesNow);
       if (!byCourse) for (const at of off) say(`stage ${String(st.k)}: a way passes the wall off its gates at ${at}`);
       if (byCourse && off.size !== course.furtherCrossings) say(`stage ${String(st.k)}: ways cross the wall off its gates at ${[...off].join(' ')}, the course's report counts ${String(course.furtherCrossings)}`);
       // The trace encloses the previous one and never crosses it.
-      if (prevWall.some((q) => !insideRing(line, q))) say(`stage ${String(st.k)}: the previous wall is not inside the trace`);
-      if (meetings(prevWall.map((q, i) => [q, prevWall[(i + 1) % prevWall.length]] as [typeof q, typeof q]), line).length > 0) say(`stage ${String(st.k)}: the trace meets the previous wall`);
+      const apart = prevWall.filter((q) => (st.shared?.stretches.length ?? 0) === 0 || ringDist(q, line) > 1);
+      if (apart.some((q) => !insideRing(line, q))) say(`stage ${String(st.k)}: the previous wall is not inside the trace`);
+      const free = prevWall.map((q, i) => [q, prevWall[(i + 1) % prevWall.length]] as [typeof q, typeof q]).filter(([a, b]) => apart.includes(a) && apart.includes(b));
+      if (meetings(free, line).length > 0) say(`stage ${String(st.k)}: the trace meets the previous wall`);
       if (!wallEdges.has(tr.enceinte.id)) say(`stage ${String(st.k)}: no wall row of ${tr.enceinte.id}`);
       prevWall = line;
     }
