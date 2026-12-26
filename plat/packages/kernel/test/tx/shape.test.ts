@@ -1,9 +1,9 @@
 // M0-a-06, hardening round S10 (lane build/M0-a-06-fix-s10; checks/M0-a-06-notes.md 'Hardening round S10'; C-0538): the
 // kernel-internal vertex role `shape` (§2.2 rule 3; amendment ab items 997, 998, 1000, 1001) as tx keeps, strips and
 // settles its rows, the pin rule beside it, and the caller's door closed to it. A chain C's own point v landed on another
-// chain A's run it shares on both sides carries the split flag and the row (shape, C). No writer of this round writes such
-// a row (`insertChain` does, in a later round), so the tests plant it — inside a committed batch, at the chain's level —
-// and it leaves only through the writers.
+// chain A's run it shares on both sides carries the split flag and the row (shape, C). `insertChain`
+// writes such a row (M0-a-05 S21); where a case wants one the insertion does not write, the test plants it — inside a
+// committed batch, at the chain's level — and it leaves only through the writers.
 //
 // The rule (tx/relevel.ts `settleShapeRows`): M1 e on fewer than two of v's edges → the row goes; M2 no split flag → the
 // row goes; M3 v of degree 2 with no other entity's row → the row AND the flag go; M4 else kept — each read in the
@@ -54,7 +54,7 @@ function drop(p: Plat, entity: string, level: Level = L2, role = ROLE): CommitRe
 /** Plants (shape, entity) at the points' vertices, inside one committed batch of the chain's level. */
 function plant(p: Plat, entity: string, at: readonly XY[] = [V], level: Level = L2): void {
   commit(p, level, () => {
-    for (const [x, y] of at) addRole(p, vertexAtPoint(p, x, y), { role: 'shape', entity }, level);
+    for (const [x, y] of at) if (!shapes(p, [x, y]).includes(entity)) addRole(p, vertexAtPoint(p, x, y), { role: 'shape', entity }, level);
     return ok(null);
   });
   valid(p);
@@ -155,18 +155,25 @@ describe('S10 line 1: the shape rows, kept, stripped and settled by one rule (M1
     expect(shapes(p, own[3])).toEqual([]);
   });
 
-  it('(e) a stretch of C ending at v removed: M1 at the end — the row goes', () => {
+  it('(e) a stretch of C ending at v removed: M1 at the end — the row goes, the flag stays (A runs on; round S13); C\'s rest removed: equal to A alone', () => {
     const p = guarded();
     commit(p, L2, (o) => removeEdges(o, stretchOf('base:C', V, C[2])));
     valid(p);
     expect(shapes(p)).toEqual([]);
+    expect(split(p)).toBe(true);
+    drop(p, 'base:C');
+    expect(snapshot(p)).toEqual(alone([[A, 'base:A']]));
   });
 
-  it('(f) C rekeyed from v on: M1 at the cut — the row goes', () => {
+  it('(f) C rekeyed from v on: M1 at the cut — the row goes, the flag stays (round S13); C and K removed: equal to A alone', () => {
     const p = guarded();
     commit(p, L2, (o) => retypeEdges(o, stretchOf('base:C', V, C[2]) as never, [], [], { from: 'base:C', to: 'base:K' }));
     valid(p);
     expect(shapes(p)).toEqual([]);
+    expect(split(p)).toBe(true);
+    drop(p, 'base:C');
+    drop(p, 'base:K');
+    expect(snapshot(p)).toEqual(alone([[A, 'base:A']]));
   });
 
   it('(g) one role of C\'s two removed: C still passes on its other role — the row is kept; the other removed: equal to A alone', () => {
@@ -311,11 +318,10 @@ describe('S10 line 1: the rule is read in the row\'s level view — a finer leve
   }
 });
 
-describe('S10 line 1: the on-stretch reading looks through the shape rows that leave with the batch', () => {
+describe('S10 line 1: a split off its neighbours\' segment, under shape rows that leave with the batch', () => {
   it('three junctions on A, the middle one first, C\'s own points on all three: the outer chains gone, C removed — the middle vertex keeps its flag (its run is A\'s), and A is restored when its chain goes', () => {
-    // The middle vertex (2404, 2491) splits A itself and stands 0.83 cm off its neighbours' segment (beyond the hot pixel,
-    // C-0223): it lies on A only as read past them, to A's ends — through two vertices whose (shape, C) rows are still
-    // there when the flags are read, and gone before the dissolution takes them.
+    // The middle vertex (2404, 2491) splits A itself and stands 0.83 cm off its neighbours' segment (beyond the hot pixel):
+    // it carries C's `shape` row and none of A's, so the rows say that it split A (round S13).
     const LINE: readonly XY[] = [[200, 1766], [3800, 2951]];
     const at: readonly XY[] = [[1563, 2215], [2404, 2491], [3264, 2775]];
     const roads: readonly (readonly XY[])[] = [[[1582, 3800], [1563, 2216]], [[2442, 3800], [2404, 2491]], [[3217, 3800], [3264, 2776]]];

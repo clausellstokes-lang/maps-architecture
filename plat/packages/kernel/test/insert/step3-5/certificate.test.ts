@@ -17,7 +17,8 @@ import type { P2, Rules } from './certificate.js';
 import { certifyChain } from './certifyChain.js';
 import { fidelityProblems } from './fidelity.js';
 import { insert, optsOf, REGISTER, ROUTER_SET_REFUSED, standing, type GateCase } from './gateCases.js';
-import { allProblems, dissolvableProblems, framed, indexed, ins, TIMEOUT, tx } from './support.js';
+import { dissolvableProblems, ins } from './shapeOracle.js';
+import { allProblems, framed, indexed, TIMEOUT, tx } from './support.js';
 
 /** An L0 arena in the 4 000 cm square: polylines, each run's vertices given once (shared points one vertex). */
 function runs(...lines: readonly (readonly P2[])[]): Plat {

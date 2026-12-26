@@ -58,10 +58,16 @@
 // point where a later segment shares an earlier one (§3.11's collinear overlap) — is the chain's own vertex and carries
 // no `split` flag (§2.2 rule 3; `ownShapeVertex`).
 //
+// A point of the chain that stands on ANOTHER chain's run is both: a split of that run, which keeps the flag, and the
+// chain's own point. The op's last act marks it with the kernel-internal vertex row `(shape, entity)` (§2.2 rule 3, item
+// 997; `writeShapeRows`), so that the other chain's removal dissolves no point of a chain that still stands; tx keeps
+// and strips the row (M0-a-06). No caller writes one: `opts.knots` refuses the role.
+//
 // Readings: C-0177, C-0202, C-0209, C-0215, C-0217, C-0221, C-0302, C-0423.
 // Rulings: N-37 – N-46, N-53, N-55, N-61 (checks/M0-spec-notes.md).
 import {
   addRole,
+  compareVertices,
   handleOf,
   isHalfEdgeLive,
   isVertexLive,
@@ -70,12 +76,14 @@ import {
   pointOf,
   roleIdOf,
   roleInfo,
+  rowsOn,
+  VERTEX_SPLIT,
   type HalfEdgeId,
   type Plat,
   type RoleRow,
   type VertexId,
 } from '../arena/index.js';
-import { beginIndexBatch, endIndexBatch, indexChange, indexDelete, indexOf, isItemLive, query } from '../index/index.js';
+import { beginIndexBatch, endIndexBatch, HOT_PIXEL_CM, indexChange, indexDelete, indexOf, isItemLive, query } from '../index/index.js';
 import { belowMinEdge, err, LATTICE, ok, ratio, type KernelResult, type Warning } from '../num/index.js';
 import type { LatticePoint, Level } from '../types/index.js';
 import { applyAttraction, planAttraction } from './attractVertex.js';
@@ -126,7 +134,7 @@ export interface InsertChainOpts {
   readonly closed?: boolean;
   /** Chain indices exempt from decimation (§3.6 step 1) — not the kernel's pinned flag, which only `pinVertices` sets. */
   readonly pinned?: readonly number[];
-  /** Every vertex role row the chain's own vertices take; `entity` defaults to the chain's own (its first row's). */
+  /** Every vertex role row the chain's own vertices take, never a `shape` row; `entity` defaults to the chain's own (its first row's). */
   readonly knots?: readonly Knot[];
 }
 
@@ -1412,6 +1420,130 @@ function refusalClass(ctx: ChainCtx, m: Pick<Mark, 'newPairs' | 'shared'>, a: Ve
   return `class ${k} (notBuilt #2, M4): the design route's farthest vertex (${X[far]}, ${Y[far]}), ${farD.toFixed(1)} cm off`;
 }
 
+// ---- a chain's own points on another chain's run (§2.2 rule 3, the `shape` row) -----------------------------------------
+
+/** The kernel-internal vertex role that marks a chain's own point on a split vertex (§2.2 rule 3, item 997). */
+const SHAPE = 'shape';
+
+/** The hot pixel, 0.71 cm, in whole hundredths of a centimetre, squared: a bend (`addBends`) is judged in integers. */
+const HOT_PIXEL_CENTI_SQ = BigInt(Math.round(100 * HOT_PIXEL_CM) * Math.round(100 * HOT_PIXEL_CM));
+
+/** The squared distance of the vertex v from the closed segment a – b times that segment's squared length (1 for a point): an exact integer. */
+function offSegment(p: Plat, v: VertexId, a: VertexId, b: VertexId): bigint {
+  const X = p.vertices.x;
+  const Y = p.vertices.y;
+  const dx = X[b] - X[a];
+  const dy = Y[b] - Y[a];
+  const ex = X[v] - X[a];
+  const ey = Y[v] - Y[a];
+  const len2 = dx * dx + dy * dy;
+  const along = ex * dx + ey * dy;
+  if (along > 0 && along < len2) {
+    const across = BigInt(dx * ey - dy * ex);
+    return across * across;
+  }
+  const end2 = along <= 0 ? ex * ex + ey * ey : (ex - dx) * (ex - dx) + (ey - dy) * (ey - dy);
+  return BigInt(end2) * BigInt(len2 === 0 ? 1 : len2);
+}
+
+/**
+ * Adds to `own` the vertices at which the path — the chain's route from one of its own points to the next — bends: the
+ * vertex farthest from the segment between the path's two ends, ties to the lower lattice point (y, then x), where it
+ * stands farther than the hot pixel (0.71 cm) from it; then the same of the two halves. A vertex within the hot pixel is
+ * one the segment was split at, not one it was led through.
+ */
+function addBends(p: Plat, path: readonly VertexId[], own: Set<VertexId>): void {
+  const spans: [number, number][] = [[0, path.length - 1]];
+  for (let span = spans.pop(); span !== undefined; span = spans.pop()) {
+    const [i, j] = span;
+    let far = -1;
+    let off = 0n;
+    for (let k = i + 1; k < j; k++) {
+      const q = offSegment(p, path[k], path[i], path[j]);
+      if (q < off || (q === off && far >= 0 && compareVertices(p, path[k], path[far]) > 0)) continue;
+      far = k;
+      off = q;
+    }
+    if (far < 0) continue;
+    const dx = p.vertices.x[path[j]] - p.vertices.x[path[i]];
+    const dy = p.vertices.y[path[j]] - p.vertices.y[path[i]];
+    if (off * 10_000n <= HOT_PIXEL_CENTI_SQ * BigInt(Math.max(1, dx * dx + dy * dy))) continue;
+    own.add(path[far]);
+    spans.push([i, far], [far, j]);
+  }
+}
+
+/**
+ * The vertices that are the chain's own (§2.2 rule 3): those its points became, and those its path bends at (`addBends`)
+ * between two consecutive ones of them — or between one and a vertex the route visits more than once, where the path
+ * divides. The path is the route of THIS insertion (`ChainCtx.route`), never the entity's older run beside it, read in
+ * the batch's level view: a finer vertex on it is passed over.
+ */
+function ownVertices(ctx: ChainCtx, route: ReadonlyMap<number, unknown>, placed: readonly VertexId[]): Set<VertexId> {
+  const { p, n } = ctx;
+  const O = p.halfEdges.origin;
+  const onRoute = (v: VertexId): HalfEdgeId[] => outgoing(p, v).filter((h) => route.has(h >> 1));
+  const stops = new Set(placed);
+  for (const e of route.keys()) for (const v of [O[2 * e], O[2 * e + 1]]) if (onRoute(v).length !== 2) stops.add(v);
+  const own = new Set(placed);
+  const walked = new Set<number>();
+  for (const from of stops) {
+    for (const first of onRoute(from)) {
+      if (walked.has(first >> 1)) continue;
+      const path = [from];
+      let h = first;
+      let v = O[h ^ 1];
+      walked.add(h >> 1);
+      while (!stops.has(v)) {
+        if (p.vertices.level[v] <= n) path.push(v);
+        const [g0, g1] = onRoute(v);
+        h = g0 === (h ^ 1) ? g1 : g0;
+        v = O[h ^ 1];
+        walked.add(h >> 1);
+      }
+      path.push(v);
+      addBends(p, path, own);
+    }
+  }
+  return own;
+}
+
+/**
+ * §2.2 rule 3's `shape` rows, the op's last write (item 997): for each entity e of the chain's rows that are not indexed
+ * and each vertex v of the batch's level or coarser that is the chain's own (`ownVertices`), `(shape, e)` at the batch's
+ * level, unless v carries it, where v carries the split flag; e's rows lie on exactly two of v's edges; another entity
+ * has a row on an edge of v; and at least one of e's two edges gained a row of e in this insertion. The last condition
+ * makes a chain given again the run it already is (§3.6, item 130 (e): no row more); half of a run e already had gained
+ * nothing. Edges and rows are read in the batch's level view — level n or coarser — as tx settles the row
+ * (`settleShapeRows`): what a finer level put there decides nothing. A chain that passes no split vertex returns first.
+ */
+function writeShapeRows(ctx: ChainCtx, placed: readonly VertexId[]): void {
+  const { p, n, route } = ctx;
+  check(route !== undefined, 'the op keeps its route');
+  const O = p.halfEdges.origin;
+  const R = p.roles;
+  const split = (v: VertexId): boolean => (p.vertices.flags[v] & VERTEX_SPLIT) !== 0;
+  let any = false;
+  for (const e of route.keys()) any ||= split(O[2 * e]) || split(O[2 * e + 1]);
+  if (!any) return;
+  const entities = new Set(ctx.rows.filter((r) => !roleInfo(roleIdOf(r.role)).indexed).map((r) => r.entity));
+  const due: (readonly [VertexId, string])[] = [];
+  for (const v of ownVertices(ctx, route, placed)) {
+    if (!split(v) || p.vertices.level[v] > n) continue;
+    const round = outgoing(p, v)
+      .filter((h) => p.halfEdges.level[h >> 1] <= n)
+      .map((h) => ({ pair: h >> 1, on: rowsOn(p, 'edge', h).filter((r) => R.level[r] <= n).map((r) => R.entity[r]) }));
+    for (const entity of entities) {
+      const e = handleOf(p, entity);
+      const own = round.filter((x) => x.on.includes(e));
+      if (own.length !== 2 || !own.some((x) => route.get(x.pair)?.has(entity) === true)) continue;
+      if (!round.some((x) => x.on.some((f) => f !== e))) continue;
+      if (!carriesRow(p, v, roleIdOf(SHAPE), e, 0)) due.push([v, entity]);
+    }
+  }
+  for (const [v, entity] of due) addRole(p, v, { role: SHAPE, entity }, n);
+}
+
 /**
  * §3.4's `insertChain(tx, points, roles, cls, opts)` (see the module comment). `roles` are the chain's edge rows, every
  * new and shared edge gaining each at the batch's level; `opts.knots` its vertex rows.
@@ -1426,6 +1558,7 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
   for (const k of opts.knots ?? []) {
     const id = roleIdOf(k.role);
     check(id >= 0 && roleInfo(id).kind === 'vertex', `a knot row's role (${k.role}) is a vertex role`);
+    check(k.role !== SHAPE, 'a knot row is no shape row: the role is kernel-internal (§2.2 rule 3)');
     check(k.entity !== undefined || roles.length > 0, 'a knot row without an entity takes the chain\'s own, which its first row names');
   }
   const d = decimate(tx, points, cls, opts);
@@ -1433,7 +1566,7 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
   const dec = d.value;
   const journal = chainJournal(tx);
   const pairsFrom = journal.newPairs.length;
-  const ctx: ChainCtx = { tx, p, n, cls, rows: roles, warnings: [], journal, pairsFrom, txPairsFrom: tx.journal.pairs.length, maxPass: 0, strict: false, undo: [], own: ownRunOf(p, roles, n) };
+  const ctx: ChainCtx = { tx, p, n, cls, rows: roles, route: new Map(), warnings: [], journal, pairsFrom, txPairsFrom: tx.journal.pairs.length, maxPass: 0, strict: false, undo: [], own: ownRunOf(p, roles, n) };
   const landed = new Array<VertexId>(dec.points.length).fill(-1);
 
   // The index writes this op makes are read from the batch's log (the transaction's when open, else one opened here).
@@ -2008,6 +2141,8 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
       if (h >= 0 && carriesRow(p, v, roleIdOf(kn.role), h, kn.ordinal)) continue;
       addRole(p, v, { role: kn.role, entity, ordinal: kn.ordinal }, n);
     }
+    // Last, after every check that can refuse: an ok pass is never rolled back, so the rows need no inverse.
+    writeShapeRows(ctx, placed);
     return ok({ placed }, ctx.warnings);
   };
   // One pass of the op from its start: step 1's merges go on with the chain (C-0170 (2)), then `run`.

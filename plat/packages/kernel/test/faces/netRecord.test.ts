@@ -6,14 +6,16 @@
 // PLAT_FUZZ_RUNS / 10 fuzz faces of netSupport.ts (10³ in the PR tier) cut 1 to 20 times.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { outgoing, type FaceId, type Plat, type RoleRow } from '../../src/arena/index.js';
+import { outgoing, rowKey, rowsOn, type FaceId, type Plat, type RoleRow } from '../../src/arena/index.js';
 import { connectHole, splitFace } from '../../src/faces/index.js';
 import { loadSubdivision, proveSubdivision, type SubdivisionRecord } from '../../src/faces/loadSubdivision.js';
 import { cutNet, readNet, recordOf, undoCut, type FaceNet, type NetCut } from '../../src/faces/net.js';
 import { insertChain, splitThrough } from '../../src/insert/index.js';
 import { err, ok } from '../../src/num/index.js';
+import { removeEdges } from '../../src/tx/index.js';
 import { snapshot, TIMEOUT, vertexAtPoint } from '../insert/step3-5/support.js';
-import { commit, content, faceAt, framed, pt } from './support.js';
+import { commit, content, faceAt, framed, halves, pt } from './support.js';
+import { marksIn } from './planned.js';
 import { arbCut, arbNetCase, buildNetCase, evenPrint, netCutPoints, netFields, type Pt } from './netSupport.js';
 
 const RUNS = fc.readConfigureGlobal().numRuns ?? 10_000;
@@ -77,7 +79,7 @@ function equal(one: Plat, two: Plat, net: FaceNet, made: readonly Made[]): Subdi
 
 describe('LINE 3: the record of a net\'s cuts, loaded, is the same cuts made one by one', () => {
   it('on PLAT_FUZZ_RUNS / 10 fuzz faces cut 1 to 20 times', () => {
-    const met = { records: 0, cuts: 0, joins: 0, splits: 0, twice: 0, shared: 0, uncut: 0, rows: 0, coarse: 0, wanted: 0, most: 0 };
+    const met = { records: 0, cuts: 0, joins: 0, splits: 0, twice: 0, shared: 0, uncut: 0, rows: 0, coarse: 0, wanted: 0, most: 0, marked: 0 };
     fc.assert(
       fc.property(arbNetCase, fc.integer({ min: 1, max: 20 }), fc.array(fc.tuple(arbCut, fc.nat()), { minLength: 120, maxLength: 120 }), (c, want, draws) => {
         const b = buildNetCase(c);
@@ -110,6 +112,7 @@ describe('LINE 3: the record of a net\'s cuts, loaded, is the same cuts made one
         met.wanted += made.length === want ? 1 : 0;
         const record = equal(b.p, other.p, net, made);
         met.records++;
+        if (marksIn(b.p) > 0) met.marked++;
         met.cuts += made.length;
         met.most = Math.max(met.most, made.length);
         met.rows += record.vertexRows.length;
@@ -151,8 +154,8 @@ function square2(): Plat {
   return p;
 }
 
-/** The cuts made on a net of the faces at the given points, then `equal`. */
-function record(build: () => Plat, at: readonly Pt[], cuts: readonly { readonly in: Pt; readonly cut: readonly Pt[]; readonly rowAt?: number }[]): { record: SubdivisionRecord; net: FaceNet; made: Made[] } {
+/** The cuts made on a net of the faces at the given points, then `equal`: `one` holds the loaded record, `two` the cuts made one by one. */
+function record(build: () => Plat, at: readonly Pt[], cuts: readonly { readonly in: Pt; readonly cut: readonly Pt[]; readonly rowAt?: number; readonly rows?: readonly RoleRow[] }[]): { record: SubdivisionRecord; net: FaceNet; made: Made[]; one: Plat; two: Plat } {
   const [one, two] = [build(), build()];
   const net = readNet(one, 1, at.map(([x, y]) => faceAt(one, 1, x, y)));
   const holds = (f: number, [x, y]: Pt): boolean => {
@@ -165,12 +168,68 @@ function record(build: () => Plat, at: readonly Pt[], cuts: readonly { readonly 
   };
   const made = cuts.map((c, k): Made => {
     const face = net.faces.findIndex((_, f) => holds(f, c.in));
-    const r = cutNet(net, face, lattice(c.cut), row(k));
+    const rows = c.rows ?? row(k);
+    const r = cutNet(net, face, lattice(c.cut), rows);
     if (!r.ok) throw new Error(`cut ${k}: ${r.code} ${r.detail}`);
-    return { face, cut: c.cut, rows: row(k), parts: r.value, ends: c.rowAt === undefined ? [] : [{ v: r.value.vertices[c.rowAt], row: { role: 'junction', entity: `j:${k}` } }] };
+    return { face, cut: c.cut, rows, parts: r.value, ends: c.rowAt === undefined ? [] : [{ v: r.value.vertices[c.rowAt], row: { role: 'junction', entity: `j:${k}` } }] };
   });
-  return { record: equal(one, two, net, made), net, made };
+  return { record: equal(one, two, net, made), net, made, one, two };
 }
+
+describe('a line\'s own point on a split vertex that another entity meets: the loaded plan carries the insertion\'s `shape` rows (§2.2 rule 3)', () => {
+  const shapes = (p: Plat, x: number, y: number): string[] => rowsOn(p, 'vertex', vertexAtPoint(p, x, y)).map((r) => rowKey(p, r)).filter((w) => w.role === 'shape').map((w) => w.entity).sort();
+  const removed = (p: Plat): string => {
+    commit(p, 1, (o) => removeEdges(o, { role: 'way', entity: 'way:1' }));
+    return content(p);
+  };
+
+  it('three cuts of the same two entities from one point of the frame: the second marks the point for both, the third leaves the marks', () => {
+    const build = (): Plat => {
+      const p = framed();
+      commit(p, 1, (o) => insertChain(o, lattice([[0, 3900], [4000, 3900]]), [{ role: 'way', entity: 'way:1' }], 'mandatory'));
+      return p;
+    };
+    const rows: RoleRow[] = [{ role: 'plot_line', entity: 'a:1' }, { role: 'invisible', entity: 'b:1' }];
+    const to: Pt[] = [[0, 1000], [1000, 3900], [3000, 3900]];
+    for (const [n, marks] of [[1, []], [2, ['a:1', 'b:1']], [3, ['a:1', 'b:1']]] as const) {
+      const { record: r, one, two } = record(build, [[2000, 1000]], to.slice(0, n).map((end) => ({ in: [3900, 100], cut: [[2000, 0], end], rows })));
+      expect(r.rowSets).toHaveLength(n);
+      expect(r.vertexRows).toEqual([]);
+      expect([shapes(one, 2000, 0), shapes(two, 2000, 0)]).toEqual([marks, marks]);
+      expect(removed(one)).toBe(removed(two));
+      expect(shapes(one, 2000, 0)).toEqual(marks);
+    }
+  });
+
+  it('a line ends on an earlier line of its own entity, a second ends there after it: no mark, loaded and doors alike (the order read forwards)', () => {
+    const lot: RoleRow[] = [{ role: 'plot_line', entity: 'a:1' }];
+    const A = { in: [1000, 1000] as Pt, cut: [[1500, 0], [1500, 2000]] as Pt[], rows: [{ role: 'plot_line', entity: 'a:1' }, { role: 'district_bound', entity: 'q:0' }] as RoleRow[] };
+    const B = { in: [100, 100] as Pt, cut: [[1500, 1000], [0, 1000]] as Pt[], rows: [{ role: 'plot_line', entity: 'a:1' }, { role: 'invisible', entity: 'y:1' }] as RoleRow[] };
+    const C = { in: [3900, 100] as Pt, cut: [[1500, 1000], [4000, 1000]] as Pt[], rows: lot };
+    const { one, two } = record(halves, [[2000, 1000]], [A, B, C]);
+    expect([shapes(one, 1500, 1000), shapes(two, 1500, 1000)]).toEqual([[], []]);
+  });
+
+  it('no mark at a corner that splits no edge, nor where a line ends on an earlier one of its own entities', () => {
+    const rows: RoleRow[] = [{ role: 'plot_line', entity: 'a:1' }, { role: 'invisible', entity: 'b:1' }];
+    const { one, two } = record(halves, [[2000, 1000]], [
+      { in: [2000, 1000], cut: [[4000, 0], [3000, 2000]], rows },
+      { in: [2000, 1000], cut: [[4000, 0], [2000, 2000]], rows },
+      { in: [500, 1500], cut: [[1000, 0], [1000, 2000]], rows },
+      { in: [500, 1500], cut: [[0, 1000], [1000, 1000]], rows },
+    ]);
+    expect([marksIn(one), marksIn(two)]).toEqual([0, 0]);
+  });
+
+  it('a lot\'s side drawn from both sides of a way, a cut in each face: the way removed, the lot keeps its own point', () => {
+    // The two cuts bend by less than the hot pixel at the way, so without the row the removal would dissolve their point (Q298, Q236).
+    const rows: RoleRow[] = [{ role: 'plot_line', entity: 'a:1' }];
+    const { one, two } = record(halves, [[2000, 1000], [2000, 3000]], [{ in: [2000, 1000], cut: [[2000, 2000], [2000, 0]], rows }, { in: [2000, 3000], cut: [[2000, 2000], [2001, 4000]], rows }]);
+    expect([shapes(one, 2000, 2000), shapes(two, 2000, 2000)]).toEqual([['a:1'], ['a:1']]);
+    expect(removed(one)).toBe(removed(two));
+    expect(outgoing(one, vertexAtPoint(one, 2000, 2000))).toHaveLength(2);
+  });
+});
 
 describe('recordOf: what stands in the record', () => {
   it('a standing edge split twice, the later split nearer its start: its pieces in order along it', () => {

@@ -743,9 +743,11 @@ export function undoCut(net: FaceNet, cut: NetCut): void {
  * Everything cut since the reading, as the record `proveSubdivision` proves and `loadSubdivision` writes: its sources are
  * the faces read that a cut went through; a face read and not cut stands beyond the outline, as a face never read does,
  * though a cut may have split an edge of it. `vertexRows` are the caller's rows on vertices of the net, each a corner of
- * a source or a vertex a cut made. One row set a cut, so the record's lines are the cuts; a vertex by which a cut split a
- * pair, read or cut before, takes the split flag (§2.2 rule 3). The part that kept a face's index keeps its record.
- * Asserts at least one cut. The net is unchanged and shares nothing with the record but its frozen rows.
+ * a source or a vertex a cut made. One row set a cut, in the order of the cuts, so the record's lines are the cuts and a
+ * line meets an earlier edge at its ends alone (netLand.ts `judge`), as `loadSubdivision` reads them for the insertion's
+ * `shape` rows. A vertex by which a cut split a pair, read or cut before, takes the split flag (§2.2 rule 3). The part that
+ * kept a face's index keeps its record. Asserts at least one cut. The net is unchanged and shares nothing with the record
+ * but its frozen rows.
  */
 export function recordOf(net: FaceNet, vertexRows: readonly { readonly v: number; readonly row: RoleRow }[]): SubdivisionRecord {
   check(net.cuts.length > 0, 'a record is of the cuts made: the net has none');

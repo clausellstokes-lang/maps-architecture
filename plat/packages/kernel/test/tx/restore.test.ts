@@ -176,7 +176,7 @@ describe('B-1: remove(insert(x)) dissolves every crossing of one run, whatever t
     {
       // The other side of the same class: (2311,2576) split the kerb's edge first, (2053,3044) then split the piece
       // (1524,4000)–(2311,2576); measured before the batch against that later neighbour, the first stands off the run, so
-      // it is judged on the stretch the dissolution restores, (1524,4000)–(3583,278) (onStretch).
+      // the rows decide: it carries none of the kerb's (round S13).
       name: 'the widened property\'s case 855: an L2 chain crossing an L2 kerb twice, the earlier crossing off its later neighbour\'s segment',
       bases: [{ level: 2, i: 0, pts: [[2363, 0], [3583, 278], [1524, 4000]] }],
       level: 2,
@@ -187,7 +187,7 @@ describe('B-1: remove(insert(x)) dissolves every crossing of one run, whatever t
       // checks/M0-a-06-s2.md B-1 (probe-double.mts, seeds c × 104 729 + 31 337): the chain crosses the kerb's edge
       // (0,3687)–(2834,2004) four times, inserted in the order (1022,3080), (1489,2803), (2108,2436), (2751,2053).
       // (2108,2436) split the piece (1489,2803)–(2834,2004) and lies 0.62 cm from it, but 0.75 cm from its pre-batch
-      // neighbours' segment and 0.74 cm from the restored edge: on-run only against that piece (onStretch, C-0225).
+      // neighbours' segment and 0.74 cm from the restored edge: on-run only against that piece (C-0225), so the rows decide (round S13).
       name: 'the S2 check\'s case 817: an L2 chain crossing one L2 kerb edge four times, removed by an L2 batch',
       bases: [{ level: 2, i: 0, pts: [[0, 3687], [2834, 2004], [4000, 443]] }],
       level: 2,

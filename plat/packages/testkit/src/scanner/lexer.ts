@@ -11,7 +11,8 @@
 // dict's values, a field across records, the same place one level down or in a call), are one column, and the string
 // keys that stand under the same brackets are one. A function's or a statement's block inside a literal is no part of
 // it: a literal in there is a root of its own. An unclosed literal gives its columns as a closed one does. The braces of
-// an enum and of an interface are a root literal's (N-s2-2: an enum's string members, an interface's literal types), and
+// an enum and of an interface are a root literal's (N-s2-2: an enum's string members, an interface's literal types; a
+// line end closes an interface's member where its type cannot go on, as a semicolon does, K7-6), and
 // the string members of a union type that follow one another (`'a' | 'b' | 'c'`) are a column. A line block
 // whose every cell is in one such column is that column already and is not reported twice. A `/` after the `)` that
 // closes an `if`, `while`, `for` or `with` head starts a regular expression, not a division (K6-2).
@@ -33,6 +34,8 @@ const REGEX_AFTER_WORD = new Set(['return', 'typeof', 'case', 'do', 'else', 'in'
 const CONTROL_HEAD = new Set(['if', 'while', 'for', 'with']);
 /** A `{` after one of these words opens an object literal; after any other word a block (a class's body, `else`, `try`). */
 const LITERAL_AFTER_WORD = new Set(['return', 'default', 'typeof', 'case', 'in', 'of', 'new', 'delete', 'void', 'throw', 'yield', 'await', 'instanceof', 'as', 'satisfies']);
+/** A type goes on after one of these words, over a line end too (K7-6). */
+const TYPE_GOES_ON = new Set(['extends', 'keyof', 'typeof', 'readonly', 'unique', 'infer', 'new', 'is', 'asserts', 'abstract']);
 const PUNCT_ONLY = /^[\s[\](){},;:]*$/;
 
 interface LineInfo {
@@ -67,6 +70,8 @@ interface Frame {
   value: boolean;
   /** `{`: an enum's braces. */
   members: boolean;
+  /** `{`: an interface's braces. */
+  fields: boolean;
   /** `{}`: past a `case` or `default` whose `:` has not come. */
   label: boolean;
 }
@@ -130,14 +135,14 @@ export function readSource(src: string): SourceText {
   const frames: Frame[] = [];
   const roots: Columns[] = [];
   const top = (): Frame | undefined => frames[frames.length - 1];
-  const push = (kind: Frame['kind'], control = false, members = false): void => {
+  const push = (kind: Frame['kind'], control = false, of: 'enum' | 'interface' | null = null): void => {
     let root = kind === '{}' ? null : (top()?.root ?? null);
     const path = root === null ? kind : `${(top() as Frame).path}${kind}`;
     if (root === null && (kind === '[' || kind === '{')) {
       root = new Map();
       roots.push(root);
     }
-    frames.push({ kind, control, root, path, value: false, members, label: false });
+    frames.push({ kind, control, root, path, value: false, members: of === 'enum', fields: of === 'interface', label: false });
   };
   // the unions outside every literal: the string members of a union type, one after the other (N-s2-2)
   const unions: Cell[][] = [];
@@ -175,12 +180,24 @@ export function readSource(src: string): SourceText {
   let afterHead = false; // the previous token is the `)` closing an if / while / for / with head (K6-2)
   let afterArrow = false; // the previous token is `=>`
   let declared: 'enum' | 'interface' | null = null; // an enum or interface whose name is read and whose braces are still to come (N-s2-2)
+  let prevLine = 1; // the line the previous token ends on
+  /**
+   * A token starting with `c` is about to be read: does the line end before it close an interface's member (K7-6)? Not
+   * where the member's type goes on over it: after an operator, a keyword or an arrow, or before a `|`, `&`, `?`, `=>` or `.`.
+   */
+  const startToken = (c: string): void => {
+    const f = top();
+    if (f?.kind !== '{' || !f.fields || !f.value || line === prevLine) return;
+    const ended = prevWord === '' ? /['")\]}>]/.test(prevChar) && !afterArrow : !TYPE_GOES_ON.has(prevWord);
+    if (ended && !/[|&?=.]/.test(c)) f.value = false;
+  };
   /** The token just read; `ch` is `a` for a word, `'` for a string (the one token besides a single `|` that keeps a union open). */
   const after = (ch: string, word = ''): void => {
     if (ch !== "'" && (ch !== '|' || prevChar === '|')) union = null;
     if (prevWord === 'enum' || prevWord === 'interface') declared = word === '' ? null : prevWord;
     prevChar = ch;
     prevWord = word;
+    prevLine = line;
     afterHead = false;
     afterArrow = false;
   };
@@ -337,6 +354,7 @@ export function readSource(src: string): SourceText {
       flush();
       continue;
     }
+    startToken(c);
     if (c === "'" || c === '"') {
       readString(c);
       after("'");
@@ -403,7 +421,7 @@ export function readSource(src: string): SourceText {
     else if (c === '[') push('[');
     else if (c === '{') {
       if (opensDeclared()) {
-        push('{', false, declared === 'enum');
+        push('{', false, declared);
         declared = null;
       } else push(opensLiteral() ? '{' : '{}');
     }

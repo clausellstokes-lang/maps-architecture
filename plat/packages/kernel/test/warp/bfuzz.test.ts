@@ -45,7 +45,7 @@ function arrangement(seed: number, n: number): { p: Plat; live: Live } {
 
 const G = { layer: 'ground' as const, part: 0 };
 const kinds: BrushKind[] = ['displace', 'pinch', 'bloat', 'swirl', 'jitter'];
-const tally = { committed: 0, halved: 0, noops: 0, moved: 0, level0: 0, crossings: 0, crossingsHeld: 0, faceLocks: 0 };
+const tally = { committed: 0, halved: 0, halvings: 0, noops: 0, moved: 0, level0: 0, crossings: 0, crossingsHeld: 0, faceLocks: 0 };
 /** What a case adds before its warp: nothing, or an L1 chain whose first vertex is a `deck_end` or a `gate_end`. */
 type Crossing = 'none' | 'deck_end' | 'gate_end';
 /** What the lock layer's injected list holds: nothing, a random live way, or a random owned L1 block. */
@@ -140,6 +140,7 @@ function oneCase(seed: number, n: number, wanted: Level, kind: BrushKind, centre
     return;
   }
   if (rep.halvings > 0) tally.halved++;
+  tally.halvings += rep.halvings;
   if (r.value.record !== null) tally.committed++;
   tally.moved += rep.moves.length;
   for (const v of rep.held) {
@@ -175,6 +176,7 @@ describe('B-FUZZ: random fields over random arrangements (warp)', () => {
   it(`${RUNS} cases: every committed step valid, held vertices unmoved, ≤ 8 halvings, a no-op writes nothing`, () => {
     tally.committed = 0;
     tally.halved = 0;
+    tally.halvings = 0;
     tally.noops = 0;
     tally.moved = 0;
     tally.level0 = 0;
@@ -224,5 +226,14 @@ describe('B-FUZZ: random fields over random arrangements (warp)', () => {
     tally.halved = 0;
     oneCase(742479849, 7, 3, 'displace', 0, 0, 746, 0, 0, 283, 0, 'none');
     expect(tally.halved).toBe(1);
+  });
+
+  it('a found case: a finer vertex that stands still while the lower end of its route steps aside halves once more (Q263)', () => {
+    // fast-check seed 1797976715 at 1 000 cases, path 524:31:62:61:65:62:62:62:63:62:73:73:73:73:73:73:73:73, shrunk: at ½ the
+    // L2 vertex (1720, 1744) kept its place and the end (3515, 0) of its run to (1412, 2044) went to (3503, 0), which left it
+    // 0.770 cm off the run, beyond §3.10's 0.71. It commits at ¼.
+    tally.halvings = 0;
+    oneCase(440908076, 8, 1, 'swirl', 325831075, 1, 870, 985, 0, 0, 0, 'none', 'none', [0, 0, 0, 0]);
+    expect(tally.halvings).toBe(2);
   });
 });

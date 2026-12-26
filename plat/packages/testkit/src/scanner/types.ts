@@ -19,7 +19,7 @@ export interface ScanHit {
   check: ScanCheck;
   /** A list hit: the line itself or a column of a table (a Markdown table, a JSON table or list, a source list). */
   where?: 'line' | 'column';
-  /** A list hit: the deny-list's list id (M-1's number, never a word). */
+  /** A list hit: the deny-list's list id (M-1's number, never a word); an allow entry names it in `lists`. */
   list?: number;
   /** Silenced by the allow entry at this index of denylist-allow.json. */
   allowedBy?: number;
