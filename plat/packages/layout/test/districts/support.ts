@@ -970,6 +970,17 @@ export function ringDist(ring: readonly { x: number; y: number }[], q: { x: numb
   return best;
 }
 
+/**
+ * How a ring fails to be the outline of a town with land outside its last wall (M0-c-04 S20, Q364): a vertex of the last edge or of the
+ * wall that stands outside it, or one of its own on neither line. A centimetre or two is the overlay's rounding.
+ */
+export function outlineFaults(perimeter: readonly { x: number; y: number }[], edge: readonly { x: number; y: number }[], wall: readonly { x: number; y: number }[]): string[] {
+  const out: string[] = [];
+  for (const [what, line] of [['edge', edge], ['wall', wall]] as const) for (const q of line) if (!insidePoly(perimeter, q) && ringDist(perimeter, q) > 2) out.push(`the ${what} at ${String(q.x)}, ${String(q.y)} stands outside`);
+  for (const q of perimeter) if (ringDist(edge, q) > 2 && ringDist(wall, q) > 2) out.push(`${String(q.x)}, ${String(q.y)} is on neither line`);
+  return out;
+}
+
 // ---- reading S6's merges (Q217) ----------------------------------------------------------------------------------------
 
 /**

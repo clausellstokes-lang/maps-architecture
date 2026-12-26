@@ -13,10 +13,10 @@ import { readFileSync } from 'node:fs';
 import { STAGES, type LatticePoint } from '@plat/kernel';
 import type { Seed } from '@plat/model';
 import { describe, expect, it } from 'vitest';
-import { baseArena, createRegistry, FLAT_BLUEPRINT, isSumRing, mergeCollinear, OVERLAY_TOLERANCE_CM, registerBase, run, simpleCcw, type GrowthState, type S6Output } from '../../src/index.js';
+import { baseArena, createRegistry, FLAT_BLUEPRINT, isSumRing, OVERLAY_TOLERANCE_CM, registerBase, run, simpleCcw, type GrowthState, type S6Output } from '../../src/index.js';
 import { settlementPerimeterRung } from '../../src/districts/perimeter.js';
 import { W_PERIMETER_BUFFER } from '../../src/districts/stage.js';
-import { insidePoly, kernel, ringDist } from './support.js';
+import { insidePoly, kernel, outlineFaults, ringDist } from './support.js';
 
 interface Input {
   readonly id: string;
@@ -92,7 +92,7 @@ describe('Q133 and Q122’s S6 class: the captured perimeter inputs stand on the
 });
 
 /** The flat CITY fixture at `seed` through S6 on the base pipeline (the integrated run's stages, S8 dropped). */
-function deriveThroughS6(seed: number): { bugs: string[]; s6: S6Output | undefined; edge: readonly LatticePoint[]; warnings: Record<string, number> } {
+function deriveThroughS6(seed: number): { bugs: string[]; s6: S6Output | undefined; edge: readonly LatticePoint[]; wall: readonly LatticePoint[]; warnings: Record<string, number> } {
   const registry = createRegistry();
   registerBase(registry);
   const product = registry.products.get('base');
@@ -103,12 +103,12 @@ function deriveThroughS6(seed: number): { bugs: string[]; s6: S6Output | undefin
   const entry = out.report.stages.find((s) => s.name === 'S6');
   const growth = out.model.data.get('s5.growth') as GrowthState | undefined;
   const last = growth?.stages[growth.lastWithLand - 1].boundary;
-  return { bugs: out.report.bugs.map((b) => `${b.stage}:${b.cls}`), s6: out.model.data.get('s6') as S6Output | undefined, edge: last?.ribbon === true ? last.set.outline : [], warnings: entry?.warnings ?? {} };
+  return { bugs: out.report.bugs.map((b) => `${b.stage}:${b.cls}`), s6: out.model.data.get('s6') as S6Output | undefined, edge: last?.ribbon === true ? last.set.outline : [], wall: growth?.stages.filter((s) => s.wall !== null).at(-1)?.wall ?? [], warnings: entry?.warnings ?? {} };
 }
 
 describe('Q133: the long run’s eight seeds derive through S6 and commit (the base pipeline, S8 dropped)', () => {
   const SEEDS = [73, 195, 243, 253, 310, 476, 751, 999];
-  it(`seeds ${SEEDS.join(' ')}: no bug, S6's districts hold every coarse face inside a simple perimeter; which is the last stage's own edge`, { timeout: 900_000 }, () => {
+  it(`seeds ${SEEDS.join(' ')}: no bug, S6's districts hold every coarse face inside a simple perimeter; which is the last stage's own edge with the land inside the last wall`, { timeout: 900_000 }, () => {
     const buffered: number[] = [];
     for (const seed of SEEDS) {
       const d = deriveThroughS6(seed);
@@ -121,13 +121,13 @@ describe('Q133: the long run’s eight seeds derive through S6 and commit (the b
       expect(s6.report.unowned, `seed ${String(seed)}`).toBe(0);
       expect(s6.report.landHa, `seed ${String(seed)}`).toBeGreaterThan(200);
       expect(simpleCcw(s6.perimeter), `seed ${String(seed)}`).toBe(true);
-      expect(s6.perimeter, `seed ${String(seed)}`).toEqual(mergeCollinear(d.edge));
+      expect(outlineFaults(s6.perimeter, d.edge, d.wall), `seed ${String(seed)}`).toEqual([]);
       const w = d.warnings[W_PERIMETER_BUFFER] ?? 0;
       expect(w === 0 || w === 1, `seed ${String(seed)}`).toBe(true);
       if (w === 1) buffered.push(seed);
     }
-    // every one of the eight ends in a ribbon outside its wall since M0-c-04 S10, whose edge is the perimeter itself: no
-    // offset is made, so no rung stands (the captured inputs above keep the rungs)
+    // every one of the eight ends in a ribbon outside its wall since M0-c-04 S10, whose edge is the perimeter, with the wall's
+    // land since its S20: no offset is made, so no rung stands (the captured inputs above keep the rungs)
     expect(buffered).toEqual([]);
   });
 });

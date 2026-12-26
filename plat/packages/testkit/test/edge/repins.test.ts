@@ -17,7 +17,9 @@
 //     all 1 000, its pin retired); bridge × frame on seeds where S4 builds a span (note 5);
 //   * the session's seam at the hardening round S1's landing (session/x06-seam-2; Q140, J691): M0-e-04 S4's buffer
 //     rung (C-0458) absorbs EP-01/S6/self-touching and EP-01/S6/coincident on all 1 000 seeds of each — both pins
-//     retired, their once-named seeds re-pinned absorbed on their first state.
+//     retired, their once-named seeds re-pinned absorbed on their first state;
+//   * M0-c-04 S20 (Q364): EP-01/S6/zero-area absorbed on all 1 000 seeds, the ring S6 is handed being a union — its pin
+//     retired, its once-named seed re-pinned.
 import { describe, expect, it } from 'vitest';
 import { EDGE_FIXTURES, judgeEdgeOutcome, type EdgeOutcome } from '../../src/edge/index.js';
 import { ep01Findings, ep01Pin, type Ep01Stage } from '../../src/edge/ep01.js';
@@ -43,7 +45,6 @@ const REFUSED: readonly [string, number, string, string][] = [
   ['EP-01/S1/collinear', 3531121151, 'E_INVARIANT', 'references-resolve'],
   ['EP-01/S5b/zero-length', 3504584308, 'E_DEGENERATE', "stage 2's main roads were refused"],
   ['EP-01/S5b/self-touching', 1745954339, 'E_INVARIANT', "stage 2's main roads were refused"],
-  ['EP-01/S6/zero-area', 3899199413, 'E_INVARIANT', "settlementPerimeter: the overlay's outer ring is not the boundary's offset"],
 ];
 
 describe('every refused-safe cell, re-pinned on a named seed of the committed tree (B4, Q14)', () => {
@@ -158,6 +159,15 @@ describe('the outcomes the round names, re-pinned to the committed stages (N-56 
       expect(ep01Pin(stage, kind), id).toBeUndefined();
       expect(EDGE_FIXTURES.find((f) => f.id === id)?.expect.allowed, id).not.toContain('refused-safe');
     }
+  });
+  it("EP-01/S6/zero-area at 3899199413, once pinned refused-safe, is absorbed on its first state (M0-c-04 S20: the town's outline is a union, and an antenna is none of it; the cell 1 000 of 1 000)", { timeout: 300_000 }, () => {
+    const o = replay('EP-01/S6/zero-area', 3899199413);
+    expect(o.handling).toBe('absorbed');
+    expect(o.facts.tries).toBe(1);
+    expect(o.lawful).toEqual([]);
+    // the pin is retired, not loosened: the cell allows no refusal now
+    expect(ep01Pin('S6', 'zero-area')).toBeUndefined();
+    expect(EDGE_FIXTURES.find((f) => f.id === 'EP-01/S6/zero-area')?.expect.allowed).not.toContain('refused-safe');
   });
   it('cell/river×frame at 1595424233 commits on its first state: one edge both roles (M0-e-03 s1)', { timeout: 300_000 }, () => {
     const o = replay('cell/river×frame', 1595424233);

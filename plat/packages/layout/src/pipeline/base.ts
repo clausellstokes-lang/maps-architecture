@@ -36,13 +36,14 @@ import { s6Table } from '../districts/table.js';
 import type { S6Output, WallLine } from '../districts/types.js';
 import { commitS3Slice, type S3Commit } from '../enceinte/commit.js';
 import { baseEnceinte, ENCEINTE_STRATEGY_ID } from '../enceinte/trace.js';
+import { waterRings } from '../enceinte/water.js';
 import type { StripsLaid } from '../enceinte/types.js';
 import { fieldDriverSources, fieldFaces } from '../fields/sources.js';
 import { fieldsPass1, type FieldsPass1 } from '../fields/pass1.js';
 import { fieldsOwnTable } from '../fields/table.js';
 import type { ScalarField } from '../fields/types.js';
 import { flatFixture, type Rings } from '../fixtures/flat.js';
-import type { StageBoundary } from '../growth/boundary.js';
+import { townOutline, type StageBoundary } from '../growth/boundary.js';
 import { s5dStage, type S5dRecord } from '../growth/capacity.js';
 import { growthStart, s5aStage, s5bStage, type GrowthState } from '../growth/mainRoads.js';
 import { s5cStage, type S5cRecord } from '../growth/proposals.js';
@@ -711,7 +712,7 @@ interface S6In {
  * The stages' outlines k = 1 … K (a folded stage's is the stage before's), the last with land's, whether that one is a
  * ribbon outside a wall and its loose clusters' rings, and the wall lines.
  */
-function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: LatticePoint[][]; boundary: LatticePoint[]; ribbon: boolean; loose: StageBoundary['loose']; walls: WallLine[] } | null {
+function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: LatticePoint[][]; last: StageBoundary; ribbon: boolean; loose: StageBoundary['loose']; walls: WallLine[] } | null {
   const outlines: LatticePoint[][] = [];
   for (const st of state.stages) {
     if (st.boundary !== null) outlines.push(st.boundary.set.outline.slice());
@@ -720,17 +721,37 @@ function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: Latti
   const last = state.stages[state.lastWithLand - 1]?.boundary ?? null;
   if (last === null) return null;
   const walls: WallLine[] = state.stages.filter((st) => st.wall !== null).map((st) => ({ enceinte: st.trace === null ? commit.enceinte.id : st.trace.enceinte.id, line: (st.wall as LatticePoint[]).slice() }));
-  return { outlines, boundary: last.set.outline.slice(), ribbon: last.ribbon === true, loose: last.loose, walls };
+  return { outlines, last, ribbon: last.ribbon === true, loose: last.loose, walls };
+}
+
+/**
+ * The town's outline (M0-c-04 S20): the last stage's edge, and where the town has land outside its last wall that edge with all the
+ * land the wall holds (../growth/boundary.ts `townOutline`), the wall's water gates read from the trace that laid it.
+ */
+function outlineOfTown(input: S6In, o: { readonly last: StageBoundary; readonly ribbon: boolean; readonly walls: readonly WallLine[] }, kernel: Kernel): KernelResult<readonly LatticePoint[]> {
+  const { outline: edge, selected } = o.last.set;
+  const wall = o.walls.at(-1);
+  if (!o.ribbon || wall === undefined) return ok(edge);
+  const { points, water } = input.slice.lattice;
+  const laid = [...input.state.stages].reverse().find((st) => st.wall !== null)?.trace ?? input.commit;
+  return townOutline(edge, {
+    wall: wall.line as readonly LatticePoint[],
+    chords: laid.waterGates.map((g) => g.bankAt),
+    water: waterRings(input.water, kernel, GROUND).flatMap((r) => [r.ring, ...(r.holes ?? [])] as LatticePoint[][]),
+    dry: points.filter((_, i) => selected[i] === 1 && water[i] === 0),
+  }, kernel);
 }
 
 /**
  * S6's input as the base composes it from S3's, S4's and S5's records (C-0264 (5)), on the run's tables view: S6 and its
  * sited features read the view every stage reads through the context (Q99, J480; x-04 S2, C-0464), never a view of
- * their own.
+ * their own. Its boundary is the town's outline (`outlineOfTown`); `stageBoundaries` are the stages' edges as S5 recorded them.
  */
 export function baseS6Input(input: S6In, kernel: Kernel, ctx: Pick<PipelineContext, 'seedKey' | 'streamOpts' | 'tables'>): KernelResult<S6Input> {
   const o = growthOutlines(input.state, input.commit);
   if (o === null) return err('E_INVARIANT', 'S6: S5 left no stage with land: no last boundary to offset the perimeter from');
+  const boundary = outlineOfTown(input, o, kernel);
+  if (!boundary.ok) return err(boundary.code, `S6: ${boundary.detail}`);
   const p = kernel.plat(GROUND);
   const ways: Way[] = input.state.ways.slice();
   const gates: Gate[] = input.state.stages.flatMap((st) => st.gates);
@@ -746,7 +767,7 @@ export function baseS6Input(input: S6In, kernel: Kernel, ctx: Pick<PipelineConte
     epoch: 0,
     reroll: ctx.streamOpts(CONCERNS['district.seed'], TOWN_ROOT).reroll,
     rung: input.slice.site.rung,
-    boundary: o.boundary,
+    boundary: boundary.value.slice(),
     ...(o.ribbon ? { ribbon: true } : {}),
     ...(o.loose === undefined ? {} : { loose: o.loose }),
     frame: input.slice.site.frameRing,

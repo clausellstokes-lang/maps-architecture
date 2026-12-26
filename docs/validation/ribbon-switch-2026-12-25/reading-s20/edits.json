@@ -1,0 +1,107 @@
+[
+ {
+  "place": "this",
+  "old": "THE TOWNS are named by fixture and seed as bench/src/site/fixtures.ts and packages/layout/src/fixtures/flat.ts give them, their rings drawn:",
+  "new": "THE TOWNS are named by fixture and seed, the blueprints as packages/layout/src/pipeline/base.ts (FLAT_BLUEPRINT, RIVER_BLUEPRINT) and bench/src/site/fixtures.ts (the reliefs; for tests packages/layout/test/growth/s5ab/sitefix.ts) give them, their rings drawn:",
+  "why": "fixtures/flat.ts holds no blueprint; both stand in pipeline/base.ts, and the layout tests take the reliefs from sitefix.ts.",
+  "weight": "small"
+ },
+ {
+  "place": "this",
+  "old": "NO WALL AND NO GATE MOVES:",
+  "new": "STANDING TESTS THAT ARE RED ON THIS BASE, and yours to put right: in later-bank.test.ts, `the quay is no land of the last stage (LINE 3)`, four of six (the made town; a town with one wall; a bridge of 310 m; beyond a long bridge): `exactLand` asks the whole asked land, but M0-c-04 S15 takes the loose clusters' land off it (31 cells in the made town, also where a later road then takes a cluster away), and two floors of 0.5 ha on the far bank fall under S15's sharing; and one town of enceinte/bend.test.ts (LINE 3 cures it). NO WALL AND NO GATE MOVES:",
+  "why": "Run on the base: 4 failed, 2 passed in that describe block; bend.test.ts 1 failed, 13 passed. The order names only the second, so a builder would hunt his own change for the four.",
+  "weight": "costs the builder an hour"
+ },
+ {
+  "place": "lines[0].evidence",
+  "old": "No test holds either.",
+  "new": "Of the tests of M0-c-04 S14 in later-bank.test.ts the one of the top-up and the one of the pocket hold on this base; the others of that block are red there for the reason THIS names, and none asks where S15's rows and clusters stand.",
+  "why": "A test of capacityStep on the stage's own lattice stands and is green on the base ('S5d's top-up grows on the stage's own lattice').",
+  "weight": "small"
+ },
+ {
+  "place": "lines[0].required_change",
+  "old": "the far bank's land lies within 1.2 times the asked land's half width of a standing road;",
+  "new": "the far bank's land lies no farther than the reach of the bridge's road (`suburbReach` of its weight) from the first node by which that road leaves the enclosure, pockets filled apart;",
+  "why": "'The asked land's half width' is a measure of M0-c-04 S10 (one road, equal weights), an order this seat may not open; S15's weights and reaches replaced it. The reach is what `ribbonField` keeps today.",
+  "weight": "costs the builder an hour"
+ },
+ {
+  "place": "lines[1].required_change",
+  "old": "Where it is first or second nothing moves.",
+  "new": "Where it is first or second nothing moves. Of several roads that lead over, only the first in the order is asked: the others keep their places, whatever river they cross.",
+  "why": "A town with two bridges: the text implies it, a builder could lift both. In 82 towns none had two such roads.",
+  "weight": "small"
+ },
+ {
+  "place": "lines[2].evidence",
+  "old": "two walls with `growth` 1.6 (red in packages/layout/test/enceinte/bend.test.ts on this base)",
+  "new": "two walls with `growth` 1.6 and a `riverLimitM` of 1 000 (red in packages/layout/test/enceinte/bend.test.ts on this base)",
+  "why": "Without riverLimitM the town has no water gate at all (run), so the pin would test nothing.",
+  "weight": "costs the builder an hour"
+ },
+ {
+  "place": "lines[2].required_change",
+  "old": "(b) WHERE THE EDGE CROSSES THE CHORD OF A WATER GATE of the last wall, the water between the two is the river's:",
+  "new": "(b) WHERE THE EDGE CROSSES THE CHORD OF A WATER GATE of the last wall (passes from one side of it to the other between its two bank points; an edge that only touches it does not cross, and (c) alone deals with its vertex there), the water between the two is the river's:",
+  "why": "Says what a touch is. From reading: with a touch, dropping the vertex leaves the whole chord inside the ring or on it.",
+  "weight": "small"
+ },
+ {
+  "place": "lines[2].required_change",
+  "old": "(e) One ring, the largest; none at all is a refusal by name.",
+  "new": "(e) One ring, the largest; none at all is a refusal by name. It holds every dry node of the stage that the edge holds: (b) takes water alone, and a part of the suburb that hung on the town by that water alone would fall away with it; a test asks this on river 11, river 20 and relief-60 13.",
+  "why": "(b) can cut a suburb off and 'the largest' would then drop it silently. Run with the prototype on six towns: 0.00 ha lost.",
+  "weight": "small"
+ },
+ {
+  "place": "lines[3].evidence",
+  "old": "In 3 of 24 river cities: river 207",
+  "new": "On this base in river 13 too (290.9 and 3.5 ha, 64 m apart), and in 3 of 24 river cities: river 207",
+  "why": "ringprobe on the base: river 13 has two parts. The figures of river 207 and relief-60 11 hold exactly.",
+  "weight": "small"
+ },
+ {
+  "place": "lines[3].required_change",
+  "old": "of every standing road that leaves the enclosure and comes to dry land on another bank, the nodes",
+  "new": "of every standing road that leaves the enclosure and comes on another bank to dry land that `beyondLongBridges` does not close (so not over a bridge wider than 300 m alone), the nodes",
+  "why": "As written the quay is opened for a road that leads to no land of the stage: in the made town with a river of 310 m a node of the quay is chosen as a stub (run; 1 node with the prototype, 0 without).",
+  "weight": "costs the builder an hour"
+ },
+ {
+  "place": "lines[3].required_change",
+  "old": "The stage's land is one part, joined by the bridge.",
+  "new": "The stage's land is one part, joined by the bridge, as far as the stage's edge spans the river: `spannedWater` takes water between two chosen banks at most twice `trace.edgeReachM` (300 m) apart along an axis of the lattice. In the made town that is so up to a river of 260 m; at 270, 280 and 290 m the far bank's land (2.9 ha) stays a part of its own with this line too. That is siting/'s: pin one part at 250 m, and report the widths beyond in the notes.",
+  "why": "Run with the prototype on the made town of later-bank.test.ts at 60 to 290 m. The unqualified sentence cannot be met from this round's files, while LINE 1 pins 290 m as land.",
+  "weight": "costs the builder an hour"
+ },
+ {
+  "place": "lines[3].required_change",
+  "old": "S14's pin 'the made town: no node of the stage between the wall and the river' is restated: none but the road's own.",
+  "new": "FOUR of S14's pins in later-bank.test.ts ask the quay whole and are restated, none but the road's own: the made town (its `water` and `room` too), the town with one wall (`room`), the pocket of quay and river, and S5d's top-up.",
+  "why": "With the prototype all four are red on the road's one node (8349); the order names one of them.",
+  "weight": "costs the builder an hour"
+ },
+ {
+  "place": "lines[4].required_change",
+  "old": "the node at the bearing itself is taken also where it stands beside one; no such node: no fork.",
+  "new": "the node at the bearing itself, where the open steps lead to it, is taken also where it stands beside one; ties go to the lower node; no such node: no fork.",
+  "why": "The text could be read as taking the node at the bearing unreached, which is the fault this line cures; the tie rule stood only among the mutants.",
+  "weight": "small"
+ },
+ {
+  "place": "lines[4].required_change",
+  "old": "is never laid by its own place: a try of it that finds no fork has failed (`invalid`, `way`) and the next of its list is tried.",
+  "new": "is never laid by its own place, whatever kept the fork from it (no free start left, no node, no way, a course under three nodes, no lawful line): the try has failed (`invalid`, `way`) and the next of its list is tried. FOUR STANDING TESTS go red by this line and are restated: in later-roads.test.ts the three that switch the forks off (`router.forks`) in a stage that has starts and ask for roads by a pick's outside node (they need a stage WITHOUT starts, or ask that no road is laid); in later-fork.test.ts `CITY 1 to 4`, whose forks now leave nearer than 500 m to the frame (396 m) where their road has no start farther in.",
+  "why": "Run with the prototype: 3 of 14 and 1 of 12 fail, all green on the base. The order says nothing of them, and the three of later-roads seem to contradict (c).",
+  "weight": "costs the builder an hour"
+ },
+ {
+  "place": "lines[4].required_change",
+  "old": "PINS: on relief-60 11, relief-60 16, river 13, river 39 and relief-3000 11 no road",
+  "new": "PINS: on relief-60 6 and 16 and river 6, 21, 28, 39 and 43 (with LINES 2 to 4 laid each is red without this line or without its rule (c); relief-60 11, river 13 and relief-3000 11 are not red without the line on this base) no road",
+  "why": "Run with LINES 2 to 4 and no LINE 5: least distance to the wall away from a gate river 39 0 m, 21 3 m, 28 24 m, relief-60 6 3 m, 16 29 m; none under 60 m on relief-60 11, river 13, relief-3000 11. With (a) and (b) but not (c): river 6 11 m, 43 19 m, relief-60 6 20 m.",
+  "weight": "costs the builder an hour"
+ }
+]

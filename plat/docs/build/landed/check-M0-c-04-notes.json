@@ -1,22 +1,22 @@
 {
   "schema": "plat-landed-record/1",
   "item": "check-M0-c-04-notes",
-  "lane": "check/M0-c-04-close-s10",
-  "lanes": ["check/M0-c-04-close-r1", "check/M0-c-04-close-s1", "check/M0-c-04-close-s2", "check/M0-c-04-close-s3", "check/M0-c-04-consolidate-close-1", "check/M0-c-04-close-s4", "check/M0-c-04-close-s5", "check/M0-c-04-close-s6", "check/M0-c-04-close-s7", "check/M0-c-04-close-s9", "check/M0-c-04-close-s10"],
+  "lane": "check/M0-c-04-close-s20",
+  "lanes": ["check/M0-c-04-close-r1", "check/M0-c-04-close-s1", "check/M0-c-04-close-s2", "check/M0-c-04-close-s3", "check/M0-c-04-consolidate-close-1", "check/M0-c-04-close-s4", "check/M0-c-04-close-s5", "check/M0-c-04-close-s6", "check/M0-c-04-close-s7", "check/M0-c-04-close-s9", "check/M0-c-04-close-s10", "check/M0-c-04-close-s20"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T23:59:46.322Z",
+  "date": "2026-12-26T06:23:23.024Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-c-04-notes.md"],
   "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-c-04-notes.md", "status": "created", "sha256": "9b94f09f9f97ffb2e5bae381c712325d24314c9a5a3d48de04025be70ed998d8", "size": 210239 }
+    { "path": "plat/docs/build/checks/M0-c-04-notes.md", "status": "created", "sha256": "5ed60f811647054ef1e007ea1b6ab242f333cefd6ae8e032588af7c264a7e5ee", "size": 235892 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0286", "L-0370", "L-0383", "L-0399", "L-0512", "L-0709", "L-0766", "L-0829", "L-0992", "L-1282", "L-1400"],
-      "lines": ["753b4b1ea29fe46d", "cf2216217a58430a", "a01db8d1621fe987", "7d6f063e044fb655", "18d3bfbcb93fdbb5", "456e61d853f56157", "0f293bbc20c17027", "1e5f0aa8f2bc6d33", "9cc6e920167e45c0", "47bc0734552f59b6", "49f73f644a566526"],
+      "ids": ["L-0286", "L-0370", "L-0383", "L-0399", "L-0512", "L-0709", "L-0766", "L-0829", "L-0992", "L-1282", "L-1400", "L-1521"],
+      "lines": ["753b4b1ea29fe46d", "cf2216217a58430a", "a01db8d1621fe987", "7d6f063e044fb655", "18d3bfbcb93fdbb5", "456e61d853f56157", "0f293bbc20c17027", "1e5f0aa8f2bc6d33", "9cc6e920167e45c0", "47bc0734552f59b6", "49f73f644a566526", "2c071c0130654270"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     }
   ]
