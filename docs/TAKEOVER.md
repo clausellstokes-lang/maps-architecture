@@ -1,0 +1,132 @@
+# TAKE-OVER: start here if you go on with the Maps programme in a new session
+
+**SEAT IN CHARGE:** the session that has pushed to `claude/youthful-rubin-nvkvm0` since 2026-12-22.
+*(The seat that takes over writes its own line here, with the time, and pushes it before anything else. A session that wakes up later and finds another seat named here lands nothing, pushes nothing, tells its children to stop, and ends.)*
+
+**State of this file: 2026-12-26 04:05Z.** Where it and another document differ, this file rules; where it and newer commits differ, the commits do.
+
+## 1. What you take over
+
+Maps (its engine is called PLAT) makes the map of a medieval town from a short description and a seed number: ground and river, the wall with its gates, main streets, side streets, quarters, blocks. The same seed always gives the same town. It becomes the map module of SettlementForge. The design stands in `docs/ARCHITECTURE.md` (with `docs/volumes/`), the code in `plat/`. It is built milestone by milestone. We are in **M0**: the kernel (one exact planar arena that every step writes into) and the steps S1 to S8 up to the blocks. All of it is built; M0 is in its **hardening phase**: tests, counts over hundreds of towns, and pictures find faults, and rounds repair them.
+
+You are the **managing seat**. You do not build. You keep repair rounds running in child cloud sessions, read what they hand back, join or land it, give the next order, keep the books, and talk to the owner. One managing seat at a time.
+
+Words you will meet in every file:
+
+| word | meaning |
+|---|---|
+| item, `M0-c-04` | one of the 72 building pieces of M0. `plat/docs/build/M0-work.json` says which files each owns |
+| round, `S20` | one repair order for an item: an entry in `workflows/lane-prompts/session-fix-cloud/specs.json` made of LINES (evidence, required change). A build seat works it off, an independent seat checks it (the *closing check*), further rounds follow while the verdict is "fail" |
+| lane | the name a seat writes under: `build/M0-c-04-fix-s20`, `check/M0-c-04-close-s20`; the managing seat's own small edits: `session/<name>-<n>`. `docs/lane-events.log` holds the lines STARTED, CHECKPOINT, LANDED |
+| landed record | `plat/docs/build/landed/*.json`: digests of what a lane delivered; `corepack pnpm landed:verify -- flow-7` holds them against the tree |
+| ledgers | `docs/PROGRESS.md` (rows J…: the seat's rulings, each with a way to veto it), `docs/M0-FIX-QUEUE.md` (rows Q…: open faults), `plat/CLEAN-ROOM.md` (rows L…: who wrote and read what), `plat/docs/build/choices.md` (rows C…) |
+| class 1, 2, 3 | 1 = it matters (seen on an ordinary map, or no map at all, or a later stage would build on a wrong result, or a map far too slow to make); 2 = rare or hidden; 3 = tests, measuring tools, records |
+| the one change | every repair that moves a town's map comes out together, one time, so that maps move only once before anyone saves a town |
+| the integration tree, "J3" | the branch `wip/wall-joined-3`, where the pieces of the one change are joined |
+
+## 2. The first hour
+
+1. Get the state, on your own branch (your session's instructions name it):
+
+       cd /home/user/maps-architecture
+       git fetch -q origin '+refs/heads/claude/*:refs/remotes/origin/claude/*' '+refs/heads/wip/*:refs/remotes/origin/wip/*'
+       git log -5 --format='%h %cI %s' origin/claude/youthful-rubin-nvkvm0
+       git checkout -B <your branch> origin/claude/youthful-rubin-nvkvm0
+
+2. Are you alone? Look at the age of the newest commits of the branches in section 5. If one of them is younger than an hour, sessions of the earlier seat still work: ask the owner whether the earlier seat has ended before you push anything.
+3. Write your line into SEAT IN CHARGE above, commit, push.
+   **Every commit of yours goes to two branches, always as a fast-forward: your own and `claude/youthful-rubin-nvkvm0`.** The second is the programme's working line: children clone it, launch files name it. (The owner's text to you allows it.)
+4. The container: `tools/session/takeover-settings.md` section 0 (Node 24.12.0, install). Then `corepack pnpm build` in `plat/`, and `mkdir -p /home/user/maps-scratch && cp -r tools/session/seat/. /home/user/maps-scratch/`.
+5. Two worktrees, each with `corepack pnpm install --offline --frozen-lockfile` and `corepack pnpm build` in its `plat/`: `/home/user/wt-prev` at the head of `wip/wall-joined-3` (joining) and `/home/user/wt-land` at your own head (landing).
+6. The two hourly scheduled tasks and the watch seat: `tools/session/takeover-settings.md` section 4.
+7. Start the children of section 5 again, class 1 first; about twenty sessions side by side work well, thirty-two is the platform's limit, keep six places free.
+8. Tell the owner in three plain sentences that you have taken over, what runs, and what comes next.
+
+How each thing is done, command by command: **`tools/session/seat/HANDBOOK.md`**. Where things stand in the code: `tools/session/seat/CODE-MAP.md`. The older record of the programme: `docs/HANDOFF.md`.
+
+## 3. The owner
+
+Write to them in plain words: no ids, no file names, no jargon; short; what was found, what changed, what comes next. They like pictures of towns before and after. Use they/them.
+
+**Standing words, all in force:**
+- "I give you all permissions and defer all judgement to you", and for later decisions: they leave them to the seat (J854). So you rule, record every ruling as vetoable, tell them in plain words, and come to them only with what needs them in person or cannot be undone: a release, money, a public claim, rewriting history.
+- "Keep going for perfection. But always prioritize those that matter before rare before test/measurements/paperwork" (J870). No finish line is drawn (J238, J754).
+- "Run as many child sessions as you need, can or want" (J909). "Use the best, most efficient and effective use of tokens per task."
+- Every merge into main is wanted (J861, J462, J492): by the rules in the handbook, without a pull request. No pull request unless they ask for one.
+- The multi-agent review gate before M1 was removed on their word: never bring it back. M1's build waits for M0's close (J567). New ideas are parked until after M1 (J156).
+- Back streets may be laid out anew ONE time (J848): so everything that moves streets or walls belongs into the one change.
+- The faster way of cutting blocks may not cost detail: no kind of detail may fall by more than 2 % against the same settings (J827).
+- The question tabled at J866 is not asked again. The repository stays public (J864).
+- On walls (J855 to J858, J896, J897): straight between towers, no gate on an outward bend, water gates stand like road gates; walls usually stop at a river instead of crossing it; where two walls come nearer than a real neighborhood needs (about 150 m) the later wall takes the older one's line; at least a quarter of the homes stand outside the walls, densest along the gate roads, with uneven patches elsewhere.
+- On roads (J872): streets are bent by ground, never at random; rich and poor along the streets comes in a later phase.
+
+**Told them last (stay consistent):** M0 stands at about 88 %: 64 of 72 building pieces, about 245 of roughly 280 repairs; the first week of January is the estimate, "as long as the joined version shows no big new fault". What needs them in person: one evening of timing on their Mac, for which they get a step-by-step page (class 3, not written yet; `docs/validation/m0-record-rehearsal-2026-12-22/runbook.md` section 7).
+**How the count is made:** entries of specs.json whose verdict file `plat/docs/build/checks/<ID>-s<from>.md` stands on the commit, plus eight older rounds without such a file, plus the rounds checked but not landed yet; the total adds what is bound in children and what is still to bind.
+
+**Not told yet, for a natural moment:** roads that run right along a wall fell from 15.8 to 4.6 km over the test towns; walls that crossed a river lengthwise: 16 crossings before, none now; gate at the bridge in 155 of 181 river towns (153 before); streets that double back are cured; land lost where two walls merge grows back elsewhere: 74 of 75 cities end within 3 % of their intended land; the sample towns of the tests are renewed in two batches now, the rest at the end; a market square stood partly in the river in 4 of 160 cities (told as a finding, the repair is ordered); M1's choices once, in plain words (`docs/validation/m1-plan-review-2026-12-23/owner.md`).
+
+**Never said to them or written anywhere:** our own choices as history. The studies hold lists of what must not be said: `docs/validation/{outside-the-walls-2026-12-23,road-shape-2026-12-23,walls-at-rivers-2026-12-25,slanted-crossings-2026-12-25,wall-rings-2026-12-23}/`, `ribbon-switch-2026-12-25/side-by-side.md`. Read the list before you answer a question on history, and hold every order's evidence against it.
+
+## 4. Rules that bind every push
+
+1. **The repository is public.** Whatever is pushed, on any branch, is read by strangers: no personal data, no text or code of others, no unfair sentence about a named person or project, no session or account detail that serves nobody. Never write a note that points at sensitive things. Never hide that something happened; never change words inside quotation marks.
+2. **Clean room.** Building seats read `docs/ARCHITECTURE.md`, `docs/volumes/INDEX.md`, `plat/` and public papers, never `research/`, `captures/`, `reference/`, `docs/calibration/`, `docs/design/`, `docs/digest-candidate/`; of `docs/validation/` only what their order names. The published programs of the generators studied are not opened again by anyone (`docs/ARCHITECTURE.md` §17.1 (1)). `corepack pnpm scan` in `plat/` must end with 0 unreviewed hits before every push that touches `plat/`; a hit is named by check, file and line, never quoted.
+3. **Trailers.** Commits are written as Claude <noreply@anthropic.com> with the attribution lines your own session gives you. No model name anywhere in a pushed file.
+4. **Branches.** main and the design branch `claude/great-galileo-b4mzbq` move only to gated commits. An ungated landing goes to the working line only. Never force-push a branch that is not your own backup. No pull request.
+5. **Nothing under `plat/` is edited by the seat by hand** except the small *session seams* of the handbook, each with a ledger row, a log line and a landed record.
+6. A refusal on lawful input is a defect: it is made to succeed, or carried only with a proof that no way exists (J264).
+7. A figure is looked up or counted before it is written. A failing test is told as failing.
+
+## 5. The children
+
+<!-- children -->
+| child | class | what it repairs | branch | base | next round number, ledger rows | where it stands, what a new session of it reads |
+|---|---|---|---|---|---|---|
+| GN | 1 | the kernel's insertion: a chain's end beside its corner, a refused chain that leaves traces | `wip/child-a05s21` | 9fcbbf012 (wip/kernel-base) | NEXT 27 (25 stays free); L-1243, C-0712 on | M0-a-05 S22 (five lines) is built, last chain since 03:09Z; then LANDED and the closing check (fable). LINE 5 cures Q346, for which the design branch and main wait. Pattern gn-create.json |
+| GP | 1 | the faster block cutter becomes the town's cutter | `wip/child-b03s13` | 30a9fa043 (M0-s-02 S2 with its PASS) | NEXT 17; L-1302, C-0781 on | M0-b-03 S13 is built, its last test chain runs since 03:03Z; then LANDED and the closing check (fable). Text: docs/validation/s8-switch-2026-12-25/; pattern mk-gp.py |
+| GY | 1 | later walls that share a line with the older wall; the land that is lost there grows back | `wip/child-river-walls` | 9a20da63f (M0-c-04 S16 as built) | S16: L-1353, C-0803 on; S23: NEXT 25, L-1354, C-0805 on | the closing check of M0-c-04 S16 (fable, maxRounds 1; source sound so far). Then M0-c-04 S23, bound: text docs/validation/walls-at-rivers-2026-12-25/s23/; it starts on the integration tree that holds M0-c-04 S20. Rulings: launches/rulings-2026-12-26.md |
+| HB | 1 | rows of houses along the wall, loose groups, roads of unequal weight | `wip/child-c04s15` | 1a18eb3a2 (integration tree with M0-e-04 S8 as built) | NEXT 19; L-1431 on | the closing check of M0-c-04 S15 (fable), at work since 02:00Z; the build is joined already. hb-create.json |
+| HD | 1 | a wall crosses a river by the short way | `wip/child-c02s18` | 954237561 (integration tree) | NEXT 19; L-1491 on | M0-c-02 S18 is built (5f16e3eb8, joined on f2953d298); its closing check (fable) runs since 03:40Z. hd-create.json; docs/validation/slanted-crossings-2026-12-25/ |
+| HE | 1 | the joining round: suburbs across the bridge, one outline for the town, roads that find their gate | `wip/child-c04s20` | 1caf2109d (integration tree with S15) | NEXT 22; L-1520, C-0920 on | M0-c-04 S20 is built, its last chain runs since 02:36Z; then LANDED, JOIN IT FIRST (s20join.py), and the closing check (fable). he-create.json, rulings file; round-c04-s20.json on the branch is the bound text |
+| HG | 1 | main roads side by side become one; every gate finds its way | `wip/child-c04s17` | 05244901f (wip/s17-trial-base) for the trial | NEXT 24; L-1600, C-0960 on; notes N-220 on | M0-c-04 S17: trial done (docs/validation/ribbon-switch-2026-12-25/s17-trial/, round-c04-s17.json on the branch), ruled (rulings file); it recounts 168 towns on wip/j3-ahead and tries one more line; the build stands on the integration tree with S20. hg-create.json. Its closing check reads the whole joined form on whole towns |
+| HO | 1 | the market square on dry ground, a road over every bounding river, gates | `wip/child-c01s21` | 260b53dd8 (wip/j3-ahead) | NEXT 22; L-1880, C-1100 on | launches/ho.md; trial first, docs/validation/walls-and-gates-2026-12-26/; the build waits for the integration tree with S20 |
+| HQ | 1 | what is still wrong on 300 whole towns, with fresh eyes | `wip/child-fault-sheet` | 2be3e1e61; its towns on 260b53dd8 (wip/j3-ahead) |  | launches/hq.md; docs/validation/whole-towns-2026-12-26/brief.md |
+| GX | 2 | quarters outside the wall, scraps of land no quarter owns | `wip/child-e04s9` | bd8386643 (wip/wall-joined-3) | NEXT 10; L-1334, C-0792 on | trial since 03:25Z in docs/validation/neighborhoods-2026-12-26/, then text, build, check. launches/gx-s9.md |
+| HH | 2 | the kernel: what a removal leaves beside an edge | `wip/child-a06s15` | 822fe7276 | S15: NEXT 16; S6: NEXT 7; L-1640, C-0980 on | M0-a-06 S15 builds since 03:27Z (docs/validation/removals-2026-12-26/), then M0-a-07 S6 (Q311, Q348). Lands on the working line by itself. hh-create.json, rulings file |
+| HI | 2 | the first main streets: detours, short ends at the edge, refused streets | `wip/child-c03s8` | 1caf2109d (integration tree with S15) | NEXT 10; L-1680, C-1000 on | M0-c-03 S8 is written, counts and mutants run since 03:07Z; then LANDED and the check (fable). docs/validation/first-streets-2026-12-26/; hi-create.json, rulings file |
+| HM | 2 | what is left of the rivers | `wip/child-e03s6` | bd8386643 (wip/wall-joined-3) | NEXT 8; L-1800, C-1060 on | launches/hm.md; trial first, docs/validation/rivers-2026-12-26/ |
+| HN | 2 | what is left of the side streets | `wip/child-c05s11` | bd8386643 (wip/wall-joined-3) | NEXT 12; L-1840, C-1080 on | launches/hn.md; trial first, docs/validation/side-streets-2026-12-26/ |
+| HP | 2 | the wall's own line: weaving over a small river, courses given up | `wip/child-c02s20` | 260b53dd8 (wip/j3-ahead) | NEXT 21; L-1920, C-1120 on | launches/hp.md; trial first, same folder; the build waits for the same tree |
+| HR | 2 | the last lawful lines the kernel refuses | `wip/child-a05s24` | 965c05bcd; its probes on the newest of wip/child-a05s21 | NEXT 28; L-1960, C-1140 on | launches/hr.md; the text of M0-a-05 S24, built after M0-a-05 S22 has landed |
+| GA | 3 | small edits to tests, tools and notes | `wip/child-notes-rows-2` | 965c05bcd | L-2000, C-1160 on | batch 3 (docs/validation/older-rows-2026-12-22/batch-3.md, launch-batch.md): eleven rows, seven of them on this base; view.test.ts, watermask.test.ts, lattice.test.ts and the re-export that water/faces.ts needs are left out on my order and lie as patches in batch-3-state/ on the branch. One check (opus), then land_batch.py |
+| HJ | 3 | a test run | `wip/near-j3e-runs` | bd8386643 (wip/wall-joined-3) |  | the six near folders at ten runs, seed 779804154; its list becomes docs/validation/ribbon-switch-2026-12-25/reds-j3e.txt. launches/hj.md |
+| HK | 3 | recorded towns of the first wall, batch 1 | `wip/child-named-towns-1` | bd8386643 (wip/wall-joined-3) | L-1720, C-1020 on | launches/hk.md; docs/validation/named-towns-2026-12-26/ |
+| HL | 3 | recorded towns of the first wall, batch 2 | `wip/child-named-towns-2` | bd8386643 (wip/wall-joined-3) | L-1760, C-1040 on | launches/hl.md; docs/validation/named-towns-2026-12-26/ |
+<!-- /children -->
+
+**To start one of them again** (their containers are gone for you, their branches are not): handbook, section "Go on from a branch". The old branch stays as it is; the new child pushes to `<old name>-b`.
+
+## 6. The integration tree
+
+`wip/wall-joined-3` holds the working line as of 2026-12-25 plus the pieces of the one change, in this order: M0-e-03 S7 and M0-e-02 S6 (rivers); M0-a-08 S7, S8 (one engine for the kernel's ring work); M0-c-01 S7, S9, S11, S15, S18, S20 and M0-c-02 S8, S9, S10, S16, S17, S18 (the edge and the first wall, walls that stop at a river, the short way across); M0-c-03 S7, S9 (main streets); M0-c-04 S9, S10, S14, S15, S16 (later walls, last-stage roads, what stands outside, shared walls); M0-c-05 S9, S10 (side streets); M0-e-04 S8 (quarters inside and outside). Its known red tests: `docs/validation/ribbon-switch-2026-12-25/reds-j3d.txt`, soon `reds-j3e.txt`; the kind of each is in the lists' first lines.
+
+`wip/j3-ahead` @ 260b53dd8 = that tree with the sources of M0-c-04 S20 and M0-c-02 S18 laid ahead; it never lands, it is for trials and town counts.
+
+**To join, in this order as they come:** M0-c-04 S20 (`tools/session/seat/s20join.py` settles its conflicts with S16; first run the whole of `test/growth/s5ab`, `test/districts`, `test/pipeline`), M0-c-03 S8, the closing checks of S15, S16, S18 (c-02), S20, then M0-c-04 S17, S23, M0-e-04 S9, M0-c-01 S21, M0-c-02 S20, M0-c-05 S11, M0-e-03 S6, the two batches of named towns, then batch s5-speed-2 (`docs/validation/s5-s4-speed-2026-12-22/batch-5.md`, five rows that make S4 and S5 faster with the same map). Never land the group without M0-c-04 S9, never S14 without S16.
+
+## 7. What is left of M0, in order
+
+1. **The kernel's round M0-a-05 S22** (child GN) lands on the working line. It cures Q346, for which the design branch and main wait. Then gate **main9** over everything since `f5194b3e` (three containers), read it against the declared reds, and move the design branch and main up.
+2. **The one change.** When the integration tree holds everything of section 6: count some 300 to 560 towns S1 to S6 (nobody refused, the fault sheet of `docs/validation/whole-towns-2026-12-26/brief.md`), look at drawn towns, lay the design's sentences (`docs/validation/spec-river-towns-2026-12-23/design-sentences.json`, the README files of the studies, `walls-at-rivers-2026-12-25/design-sentences.json`), join M0-s-02 S2 with M0-b-03 S13 (child GP: the faster block cutter; three-way in pipeline/base.ts), run S1 to S8 on forty towns, raise `ENGINE_VERSION` once, land it on the working line as one piece, gate it.
+   **Before it counts as done (J827, J856):** the four comparisons with the reference (fusion-ng and bentcut-ng, phases a and b, never `--apply`) on the built form; the largest blocks read by hand (at most 5 % of the block land over 7 000 m², rows along walls counted apart); S8 under 8 s and S5's time at the new share outside; no kind of detail down by more than 2 %.
+3. After it: M0-a-09 S23 with M0-a-08 S9 (the kernel's shape joining: Q178, Q204, Q223, Q224, Q295, Q329, Q335, Q336, Q353, Q357), M0-a-05 S24 (child HR writes its text), M0-c-04 S8 with Q302, Q375, Q381, the batches of class 3 (GA's; M0-x-04 S5; `docs/validation/m0-remaining-2026-12-22/README.md` section 2 says what each must hold).
+4. The end of the phase: M0-e-06's last round, M0-f-03b S4, then the final runs R1 to R20 by `docs/validation/m0-record-rehearsal-2026-12-22/runbook.md` with the tools in `tools/session/gates/final/`, the owner's Mac evening, the record M0-x-01, main.
+5. Then M1: its plan is ready and closed until then (`docs/build-prep/M1/`, `docs/validation/m1-plan-review-2026-12-23/`).
+
+## 8. Numbers that are free
+
+Ledger rows: J after the last row of `docs/PROGRESS.md`; Q after the last row of the queue; on the working line CLEAN-ROOM from L-1019, choices from C-0583 (look before use). On the integration tree the seat's own seams run on: the next is `session/wall-group-21`, row L-1217. Blocks given to children stand in the table of section 5; the next free block is L-2040 / C-1180. Gate child G27; child letters from HS. Round numbers per item: the handbook, section "Numbers".
+
+## 9. When something looks wrong
+
+A child silent for over fifty minutes: look at its state once (`get_session`), it may wait for a permission; then send one message. A container that restarted keeps `/home/user`, loses every process. An idle session's container sleeps and its detached runs with it. A usage limit stops every session of an account at once: so each branch, this file, the ledgers and `live.json` are pushed after every step.

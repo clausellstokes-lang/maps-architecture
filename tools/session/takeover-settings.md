@@ -1,5 +1,7 @@
 # Takeover settings — everything a managing seat in ANOTHER session must recreate (written at the stop of 2026-11-13, J813)
 
+> **2026-12-26: read `docs/TAKEOVER.md` first; it rules where this file differs.** What has changed since this was written: the working line that children clone is `claude/youthful-rubin-nvkvm0` (not the design branch, which holds gated commits only), so `source_revision` is that branch everywhere below, and every commit of the seat goes to its own branch and to that one. Launch texts lie in `workflows/lane-prompts/session-seats/children/launches/`. A round or reader child gets `extra_allowed_tools` ["Workflow", "Agent", "mcp__claude-code-remote__send_message"], and its `append_system_prompt` is the one in `tools/session/seat/hi-create.json` with your own id as the parent. The container (section 0), the gate child (2), the watch seat with the two scheduled tasks (4) and the landing (6) hold as written.
+
 Another session sees none of this account's sessions, containers, scheduled tasks or scratch folders. The branches are
 everything. This file holds the exact settings of every kind of session and scheduled task the programme runs, with two
 placeholders to fill:

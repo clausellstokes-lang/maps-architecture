@@ -525,7 +525,7 @@
     "build/M0-e-02-fix-s6",
     "check/M0-e-02-close-s6"
    ],
-   "state": "rests: both wait for the one change"
+   "state": "done: both rounds passed and stand on the integration tree"
   },
   {
    "letter": "FZ",
@@ -544,7 +544,12 @@
    "round": "batch session/notes-rows-2 = batch 3 (eleven rows), on 965c05bcd",
    "lanes": [
     "session/notes-rows-2"
-   ]
+   ],
+   "base": "965c05bcd",
+   "ids": "L-2000, C-1160 on",
+   "again": "batch 3 (docs/validation/older-rows-2026-12-22/batch-3.md, launch-batch.md): eleven rows, seven of them on this base; view.test.ts, watermask.test.ts, lattice.test.ts and the re-export that water/faces.ts needs are left out on my order and lie as patches in batch-3-state/ on the branch. One check (opus), then land_batch.py",
+   "class": 3,
+   "plain": "small edits to tests, tools and notes"
   },
   {
    "letter": "GB",
@@ -627,7 +632,7 @@
    "created": "2026-12-23T08:05Z",
    "round": "READER: all three tasks handed back 12:45Z (3caeb3a4): seams-7, seams-4b (the share outside 0.05 to 0.30, the wealth ramp's reach), LINE 3 of M0-c-04 S10 built from its text",
    "lanes": [],
-   "state": "rests: all handed back; its chain over the named towns is not run again (J887)"
+   "state": "done: all handed back 2026-12-23"
   },
   {
    "letter": "GI",
@@ -683,7 +688,12 @@
    "lanes": [
     "build/M0-b-03-fix-s12",
     "check/M0-b-03-close-s12"
-   ]
+   ],
+   "base": "30a9fa043 (M0-s-02 S2 with its PASS)",
+   "ids": "NEXT 17; L-1302, C-0781 on",
+   "again": "M0-b-03 S13 is built, its last test chain runs since 03:03Z; then LANDED and the closing check (fable). Text: docs/validation/s8-switch-2026-12-25/; pattern mk-gp.py",
+   "class": 1,
+   "plain": "the faster block cutter becomes the town's cutter"
   },
   {
    "letter": "GM",
@@ -743,7 +753,12 @@
     "check/M0-a-05-close-s21",
     "build/M0-a-05-fix-s22",
     "check/M0-a-05-close-s22"
-   ]
+   ],
+   "base": "9fcbbf012 (wip/kernel-base)",
+   "ids": "NEXT 27 (25 stays free); L-1243, C-0712 on",
+   "again": "M0-a-05 S22 (five lines) is built, last chain since 03:09Z; then LANDED and the closing check (fable). LINE 5 cures Q346, for which the design branch and main wait. Pattern gn-create.json",
+   "class": 1,
+   "plain": "the kernel's insertion: a chain's end beside its corner, a refused chain that leaves traces"
   },
   {
    "letter": "GV",
@@ -836,7 +851,12 @@
     "build/M0-c-01-fix-s18",
     "build/M0-c-04-fix-s14",
     "build/M0-c-04-fix-s16"
-   ]
+   ],
+   "base": "9a20da63f (M0-c-04 S16 as built)",
+   "ids": "S16: L-1353, C-0803 on; S23: NEXT 25, L-1354, C-0805 on",
+   "again": "the closing check of M0-c-04 S16 (fable, maxRounds 1; source sound so far). Then M0-c-04 S23, bound: text docs/validation/walls-at-rivers-2026-12-25/s23/; it starts on the integration tree that holds M0-c-04 S20. Rulings: launches/rulings-2026-12-26.md",
+   "class": 1,
+   "plain": "later walls that share a line with the older wall; the land that is lost there grows back"
   },
   {
    "letter": "GT",
@@ -858,7 +878,12 @@
    "lanes": [
     "build/M0-e-04-fix-s9",
     "check/M0-e-04-close-s9"
-   ]
+   ],
+   "base": "bd8386643 (wip/wall-joined-3)",
+   "ids": "NEXT 10; L-1334, C-0792 on",
+   "again": "trial since 03:25Z in docs/validation/neighborhoods-2026-12-26/, then text, build, check. launches/gx-s9.md",
+   "class": 2,
+   "plain": "quarters outside the wall, scraps of land no quarter owns"
   },
   {
    "letter": "GZ",
@@ -903,7 +928,12 @@
    "lanes": [
     "build/M0-c-04-fix-s15",
     "check/M0-c-04-close-s15"
-   ]
+   ],
+   "base": "1a18eb3a2 (integration tree with M0-e-04 S8 as built)",
+   "ids": "NEXT 19; L-1431 on",
+   "again": "the closing check of M0-c-04 S15 (fable), at work since 02:00Z; the build is joined already. hb-create.json",
+   "class": 1,
+   "plain": "rows of houses along the wall, loose groups, roads of unequal weight"
   },
   {
    "letter": "HD",
@@ -914,7 +944,12 @@
    "lanes": [
     "build/M0-c-02-fix-s18",
     "check/M0-c-02-close-s18"
-   ]
+   ],
+   "base": "954237561 (integration tree)",
+   "ids": "NEXT 19; L-1491 on",
+   "again": "M0-c-02 S18 is built (5f16e3eb8, joined on f2953d298); its closing check (fable) runs since 03:40Z. hd-create.json; docs/validation/slanted-crossings-2026-12-25/",
+   "class": 1,
+   "plain": "a wall crosses a river by the short way"
   },
   {
    "letter": "HE",
@@ -925,7 +960,12 @@
    "lanes": [
     "build/M0-c-04-fix-s20",
     "check/M0-c-04-close-s20"
-   ]
+   ],
+   "base": "1caf2109d (integration tree with S15)",
+   "ids": "NEXT 22; L-1520, C-0920 on",
+   "again": "M0-c-04 S20 is built, its last chain runs since 02:36Z; then LANDED, JOIN IT FIRST (s20join.py), and the closing check (fable). he-create.json, rulings file; round-c04-s20.json on the branch is the bound text",
+   "class": 1,
+   "plain": "the joining round: suburbs across the bridge, one outline for the town, roads that find their gate"
   },
   {
    "letter": "HF",
@@ -935,7 +975,8 @@
    "round": "M0-c-04 S14's closing check (later walls that stop at a river), CHECKONLY, fable; base 74df7c3ae; NEXT 21; L-1560, C-0940",
    "lanes": [
     "check/M0-c-04-close-s14"
-   ]
+   ],
+   "state": "done 03:31Z: M0-c-04 S14 right, two tests laid, joined (f2953d298)"
   },
   {
    "letter": "HG",
@@ -946,7 +987,12 @@
    "lanes": [
     "build/M0-c-04-fix-s17",
     "check/M0-c-04-close-s17"
-   ]
+   ],
+   "base": "05244901f (wip/s17-trial-base) for the trial",
+   "ids": "NEXT 24; L-1600, C-0960 on; notes N-220 on",
+   "again": "M0-c-04 S17: trial done (docs/validation/ribbon-switch-2026-12-25/s17-trial/, round-c04-s17.json on the branch), ruled (rulings file); it recounts 168 towns on wip/j3-ahead and tries one more line; the build stands on the integration tree with S20. hg-create.json. Its closing check reads the whole joined form on whole towns",
+   "class": 1,
+   "plain": "main roads side by side become one; every gate finds its way"
   },
   {
    "letter": "HH",
@@ -959,7 +1005,12 @@
     "check/M0-a-06-close-s15",
     "build/M0-a-07-fix-s6",
     "check/M0-a-07-close-s6"
-   ]
+   ],
+   "base": "822fe7276",
+   "ids": "S15: NEXT 16; S6: NEXT 7; L-1640, C-0980 on",
+   "again": "M0-a-06 S15 builds since 03:27Z (docs/validation/removals-2026-12-26/), then M0-a-07 S6 (Q311, Q348). Lands on the working line by itself. hh-create.json, rulings file",
+   "class": 2,
+   "plain": "the kernel: what a removal leaves beside an edge"
   },
   {
    "letter": "HI",
@@ -970,7 +1021,12 @@
    "lanes": [
     "build/M0-c-03-fix-s8",
     "check/M0-c-03-close-s8"
-   ]
+   ],
+   "base": "1caf2109d (integration tree with S15)",
+   "ids": "NEXT 10; L-1680, C-1000 on",
+   "again": "M0-c-03 S8 is written, counts and mutants run since 03:07Z; then LANDED and the check (fable). docs/validation/first-streets-2026-12-26/; hi-create.json, rulings file",
+   "class": 2,
+   "plain": "the first main streets: detours, short ends at the edge, refused streets"
   },
   {
    "letter": "HJ",
@@ -980,7 +1036,12 @@
    "round": "run: the six near folders on bd8386643 (10 runs, seed 779804154)",
    "lanes": [
     "run/near-j3e"
-   ]
+   ],
+   "base": "bd8386643 (wip/wall-joined-3)",
+   "ids": "",
+   "again": "the six near folders at ten runs, seed 779804154; its list becomes docs/validation/ribbon-switch-2026-12-25/reds-j3e.txt. launches/hj.md",
+   "class": 3,
+   "plain": "a test run"
   },
   {
    "letter": "HK",
@@ -990,7 +1051,12 @@
    "round": "batch session/named-towns-1 (shore, clear) on bd8386643",
    "lanes": [
     "session/named-towns-1"
-   ]
+   ],
+   "base": "bd8386643 (wip/wall-joined-3)",
+   "ids": "L-1720, C-1020 on",
+   "again": "launches/hk.md; docs/validation/named-towns-2026-12-26/",
+   "class": 3,
+   "plain": "recorded towns of the first wall, batch 1"
   },
   {
    "letter": "HL",
@@ -1000,7 +1066,12 @@
    "round": "batch session/named-towns-2 (courses, decks, edges, picks) on bd8386643",
    "lanes": [
     "session/named-towns-2"
-   ]
+   ],
+   "base": "bd8386643 (wip/wall-joined-3)",
+   "ids": "L-1760, C-1040 on",
+   "again": "launches/hl.md; docs/validation/named-towns-2026-12-26/",
+   "class": 3,
+   "plain": "recorded towns of the first wall, batch 2"
   },
   {
    "letter": "HM",
@@ -1011,7 +1082,12 @@
    "lanes": [
     "build/M0-e-03-fix-s6",
     "check/M0-e-03-close-s6"
-   ]
+   ],
+   "base": "bd8386643 (wip/wall-joined-3)",
+   "ids": "NEXT 8; L-1800, C-1060 on",
+   "again": "launches/hm.md; trial first, docs/validation/rivers-2026-12-26/",
+   "class": 2,
+   "plain": "what is left of the rivers"
   },
   {
    "letter": "HN",
@@ -1022,7 +1098,12 @@
    "lanes": [
     "build/M0-c-05-fix-s11",
     "check/M0-c-05-close-s11"
-   ]
+   ],
+   "base": "bd8386643 (wip/wall-joined-3)",
+   "ids": "NEXT 12; L-1840, C-1080 on",
+   "again": "launches/hn.md; trial first, docs/validation/side-streets-2026-12-26/",
+   "class": 2,
+   "plain": "what is left of the side streets"
   },
   {
    "letter": "HO",
@@ -1033,7 +1114,12 @@
    "lanes": [
     "build/M0-c-01-fix-s21",
     "check/M0-c-01-close-s21"
-   ]
+   ],
+   "base": "260b53dd8 (wip/j3-ahead)",
+   "ids": "NEXT 22; L-1880, C-1100 on",
+   "again": "launches/ho.md; trial first, docs/validation/walls-and-gates-2026-12-26/; the build waits for the integration tree with S20",
+   "class": 1,
+   "plain": "the market square on dry ground, a road over every bounding river, gates"
   },
   {
    "letter": "HP",
@@ -1044,7 +1130,12 @@
    "lanes": [
     "build/M0-c-02-fix-s20",
     "check/M0-c-02-close-s20"
-   ]
+   ],
+   "base": "260b53dd8 (wip/j3-ahead)",
+   "ids": "NEXT 21; L-1920, C-1120 on",
+   "again": "launches/hp.md; trial first, same folder; the build waits for the same tree",
+   "class": 2,
+   "plain": "the wall's own line: weaving over a small river, courses given up"
   },
   {
    "letter": "HQ",
@@ -1054,7 +1145,12 @@
    "round": "the fault sheet and the lookers, 300 towns on wip/j3-ahead",
    "lanes": [
     "docs/whole-towns"
-   ]
+   ],
+   "base": "2be3e1e61; its towns on 260b53dd8 (wip/j3-ahead)",
+   "ids": "",
+   "again": "launches/hq.md; docs/validation/whole-towns-2026-12-26/brief.md",
+   "class": 1,
+   "plain": "what is still wrong on 300 whole towns, with fresh eyes"
   },
   {
    "letter": "HR",
@@ -1065,7 +1161,12 @@
    "lanes": [
     "build/M0-a-05-fix-s24",
     "check/M0-a-05-close-s24"
-   ]
+   ],
+   "base": "965c05bcd; its probes on the newest of wip/child-a05s21",
+   "ids": "NEXT 28; L-1960, C-1140 on",
+   "again": "launches/hr.md; the text of M0-a-05 S24, built after M0-a-05 S22 has landed",
+   "class": 2,
+   "plain": "the last lawful lines the kernel refuses"
   }
  ],
  "runs": [
