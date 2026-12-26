@@ -20,7 +20,7 @@
 | HL | session_01FE9mEweb4Q7ZpeAJxKDm2t | `wip/child-named-towns-2` | batch session/named-towns-2 (courses, decks, edges, picks) on bd8386643 |
 | HM | session_01FE9mExBccsxDawDT1x1Xvw | `wip/child-e03s6` | M0-e-03 S6 (rivers), trial first, on bd8386643 |
 | HN | session_01FE9mEwEYDEbjQkYi2cyUUs | `wip/child-c05s11` | M0-c-05 S11 (side streets) and S12 (faces no street divides, Q391), one closing check over both, on bd8386643 |
-| HO | session_01FE9mEvBQQnZRbAqve43KPn | `wip/child-c01s21` | M0-c-01 S21 (square, bridges, gates), trial on wip/j3-ahead, then waits for the build's base |
+| HO | session_01FE9mEvBQQnZRbAqve43KPn | `wip/child-c01s21` | M0-c-01 S21, five lines, bound 1cd2dba73 (06:10Z), builds on eb6b5101b; beside it a count: every deck made reachable (Q406) |
 | HP | session_01FE9mEvcfwPNJgQpwtN6LuB | `wip/child-c02s20` | M0-c-02 S20 (the wall's own line), trial on wip/j3-ahead, then waits for the build's base |
 | HQ | session_01FE9mEx5dSjvQGh7geaR8Nz | `wip/child-fault-sheet` | the fault sheet and the lookers, 300 towns on wip/j3-ahead |
 | HR | session_01FE9mEwUuuEuCSRMtoJA3Qj | `wip/child-a05s24` | the text of M0-a-05 S24 on GN's S22 |

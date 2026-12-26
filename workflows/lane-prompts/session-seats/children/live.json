@@ -1132,14 +1132,14 @@
    "session": "session_01FE9mEvBQQnZRbAqve43KPn",
    "branch": "wip/child-c01s21",
    "created": "2026-12-26T03:26Z",
-   "round": "M0-c-01 S21 (square, bridges, gates), trial on wip/j3-ahead, then waits for the build's base",
+   "round": "M0-c-01 S21, five lines, bound 1cd2dba73 (06:10Z), builds on eb6b5101b; beside it a count: every deck made reachable (Q406)",
    "lanes": [
     "build/M0-c-01-fix-s21",
     "check/M0-c-01-close-s21"
    ],
-   "base": "eb6b5101b (wip/wall-joined-3), sent 05:13Z; the trial stands on bd8386643",
+   "base": "eb6b5101b (wip/wall-joined-3)",
    "ids": "NEXT 22; L-1880, C-1100 on",
-   "again": "launches/ho.md; trial first, docs/validation/walls-and-gates-2026-12-26/; the build waits for the integration tree with S20",
+   "again": "launches/ho.md; the bound text is entry M0-c-01 S21 in specs.json on wip/child-c01s21 @ 1cd2dba73",
    "class": 1,
    "plain": "the market square on dry ground, a road over every bounding river, gates",
    "launch": "workflows/lane-prompts/session-seats/children/launches/ho.md"
