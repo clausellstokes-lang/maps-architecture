@@ -1,0 +1,28 @@
+// PIN 1 (B3, N-s5c-2): belongs to plat/packages/kernel/test/faces/proveSubdivision.test.ts, describe 'a vertex put into an outline edge, and what stands beyond it (line 5)', straight after the case '... (N-s4c-2)'. The checker's zz-chk-s5c.test.ts is that whole file plus these lines, verbatim.
+  it('zz-chk-s5c: a twice-split edge whose FIRST vertex passes an edge that leaves its start (the mirror of N-s4c-2 at the end a)', () => {
+    const strip = (from: number, to: number): Drawn => ({ outer: [[from, 0], [to, 0], [to, 2000], [from, 2000]] });
+    const cut = (y: number): [Plat, Draft] => {
+      const p = halves();
+      commit(p, 1, (o) => insertChain(o, [pt(4000, 2000), pt(3000, 2087)], [{ role: 'way', entity: 'way:5' }], 'mandatory'));
+      return [p, move(plan(p, [faceAt(p, 1, 2000, 1000)], [strip(0, 1000), strip(1000, 3974), strip(3974, 4000)]), [3974, 2000], [3974, y])];
+    };
+    const [p, r] = cut(2003);
+    const q = r.outline.find((x) => x.pieces.length === 3 && r.y[r.origin[2 * x.pieces[0]]] === 2000);
+    expect(q?.pieces.map((e) => r.x[r.origin[2 * e]])).toEqual([4000, 3974, 1000]);
+    expect(refusedInArena(p, r)).toContain(PASSES);
+    for (const y of [2002, 2000]) {
+      const [near, clear] = cut(y);
+      expect(load(near, clear).code).toBe('ok');
+      content(near);
+    }
+  });
+
+// PIN 2 (A24, N-s5c-1): belongs to plat/packages/kernel/test/faces/netRecord.test.ts, describe 'a line's own point on a split vertex that another entity meets: ...', beside 'three cuts ...' (it uses that block's `shapes`). From the checker's zz-chk-s5b.test.ts: its console line left out, the `lot` line moved in from its describe block.
+  it('a line ends on an earlier line of its own entity, a second ends there after it: no mark, loaded and doors alike (the order read forwards)', () => {
+    const lot: RoleRow[] = [{ role: 'plot_line', entity: 'a:1' }];
+    const A = { in: [1000, 1000] as Pt, cut: [[1500, 0], [1500, 2000]] as Pt[], rows: [{ role: 'plot_line', entity: 'a:1' }, { role: 'district_bound', entity: 'q:0' }] as RoleRow[] };
+    const B = { in: [100, 100] as Pt, cut: [[1500, 1000], [0, 1000]] as Pt[], rows: [{ role: 'plot_line', entity: 'a:1' }, { role: 'invisible', entity: 'y:1' }] as RoleRow[] };
+    const C = { in: [3900, 100] as Pt, cut: [[1500, 1000], [4000, 1000]] as Pt[], rows: lot };
+    const { one, two } = record(halves, [[2000, 1000]], [A, B, C]);
+    expect([shapes(one, 1500, 1000), shapes(two, 1500, 1000)]).toEqual([[], []]);
+  });

@@ -3,12 +3,12 @@
 //
 // `removeEdges`, `clearFiner` and `retypeEdges` (§3.4) all end the same way: rows are added and stripped, edges left
 // with no row are deleted, and then — rule 3 — (a) an edge whose remaining rows are all above its birth level takes the
-// lowest of them; (b) a `split` vertex keeps its flag only while a run it split survives the batch whole, and a vertex
+// lowest of them; (b) a `split` vertex keeps its flag only while a run it split survives the batch, and a vertex
 // stripped of its last vertex role row other than knot and `shape` rows loses its kernel pin; then the vertices' `shape`
 // rows are settled (`settleShapeRows`); (c) in canonical order (y, then x), a vertex with no incident edge and no vertex
 // row of its level or coarser takes the lowest level among its edges and rows (with neither it is freed); then the
-// dissolution rule; then split restoration. `rewriteRows` is that sequence, with the face records and the index kept as
-// §2.2 rule 2 and §3.3 state:
+// dissolution rule and split restoration, vertex by vertex, for those of the batch's level or finer. `rewriteRows` is
+// that sequence, with the face records and the index kept as §2.2 rule 2 and §3.3 state:
 //
 // * the faces a deleted or demoted edge no longer bounds are re-walked at each level it vanished from: the old records
 //   beside it (found before any write) give the new cycles; a cycle of positive exact area is a face's outer ring, every
@@ -80,10 +80,10 @@ import {
 } from '../index/index.js';
 import { setHome } from '../index/items.js';
 import { TX_FACES_WALKED } from '../insert/index.js';
-import { HOT_PIXEL_SQ } from '../insert/placement.js';
+import { HOT_PIXEL_SQ, segmentCloserThan } from '../insert/placement.js';
 import { WALK_REACH_CM } from '../insert/rewalk.js';
 import { comparePoints, insideDoubledRing } from '../num/exact.js';
-import { area2, orient2d } from '../num/index.js';
+import { area2, LATTICE, orient2d } from '../num/index.js';
 import type { Cm, LatticePoint, Level } from '../types/index.js';
 import { chargeTx, check, noteRow, type OpenTx } from './state.js';
 import { setFacesOuter, setFacesParent, setFacesStage, setHalfEdgesLevel, setHalfEdgesNext, setHalfEdgesOrigin, setHalfEdgesPrev, setVerticesFlags, setVerticesLevel, setVerticesOut } from '../arena/write.js';
@@ -191,31 +191,41 @@ function lowestHalf(p: Plat, cycle: readonly HalfEdgeId[]): HalfEdgeId {
   return best;
 }
 
+/** The far end of h in the level-l view: along its run, past every vertex finer than l, to the first of level l or coarser. */
+function viewEnd(p: Plat, h: HalfEdgeId, l: number): VertexId {
+  const T = p.halfEdges;
+  let g = h;
+  for (let guard = 0; ; guard++) {
+    check(guard <= T.origin.length, `the run along half-edge ${h} does not end`);
+    const u = dest(p, g);
+    if (p.vertices.level[u] <= l) return u;
+    const on = outgoing(p, u).filter((x) => x !== (g ^ 1) && T.level[x >> 1] <= l);
+    if (on.length !== 1) return u;
+    g = on[0];
+  }
+}
+
+/** v's two neighbours along its edges ha, hb of one level, in the pair's level view (v's own, where v is finer than they are). */
+function neighboursOn(p: Plat, v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId): [VertexId, VertexId] {
+  const l = Math.max(p.halfEdges.level[ha >> 1], p.vertices.level[v]);
+  return [viewEnd(p, ha, l), viewEnd(p, hb, l)];
+}
+
 /**
  * Does v lie on the run its two incident edges ha, hb form — within the hot pixel (0.71 cm, §3.6's placement bound) of
  * that run's own-level route: for a vertex finer than the edges, the route between the run's ends of their level; for
- * one of their level, the segment joining their far ends? A chain's own corner that a split vertex carries (a chain
- * landing on another's edge) has two edges with identical rows but splits no run of its own; this is what tells the
- * two apart (C-0185 (4)). Exact: integer orientation and dot products against 0.71².
+ * one of their level or coarser, the segment joining its two neighbours in their level view? A chain's own corner that a
+ * split vertex carries (a chain landing on another's edge) has two edges with identical rows but splits no run of its
+ * own; this is what tells the two apart (C-0185 (4)). Exact: integer orientation and dot products against 0.71².
  */
 function onRun(p: Plat, v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId): boolean {
-  const X = p.vertices.x;
-  const Y = p.vertices.y;
-  let a: VertexId;
-  let b: VertexId;
-  if (p.vertices.level[v] > p.halfEdges.level[ha >> 1]) {
-    const run = routeRun(p, ha).halfEdges;
-    a = p.halfEdges.origin[run[0]];
-    b = dest(p, run[run.length - 1]);
-  } else {
-    a = dest(p, ha);
-    b = dest(p, hb);
-  }
-  return nearSegment(p, v, a, b);
+  if (p.vertices.level[v] <= p.halfEdges.level[ha >> 1]) return nearSegment(p, v, ...neighboursOn(p, v, ha, hb));
+  const run = routeRun(p, ha).halfEdges;
+  return nearSegment(p, v, p.halfEdges.origin[run[0]], dest(p, run[run.length - 1]));
 }
 
-/** Is v within the hot pixel of the segment a–b, its projection on it? Exact: integer orientation and dot products. */
-function nearSegment(p: Plat, v: VertexId, a: VertexId, b: VertexId): boolean {
+/** Is v within `times` hot pixels of the segment a–b, its projection on it? Exact: integer orientation and dot products. */
+function nearSegment(p: Plat, v: VertexId, a: VertexId, b: VertexId, times: 1 | 2 = 1): boolean {
   const X = p.vertices.x;
   const Y = p.vertices.y;
   if (a === b) return false;
@@ -225,7 +235,27 @@ function nearSegment(p: Plat, v: VertexId, a: VertexId, b: VertexId): boolean {
   const dot = (X[v] - X[a]) * dx + (Y[v] - Y[a]) * dy;
   if (dot < 0 || dot > l2) return false;
   const o = orient2d(X[a], Y[a], X[b], Y[b], X[v], Y[v]);
-  return o * o <= HOT_PIXEL_SQ * l2;
+  return o * o <= times * times * HOT_PIXEL_SQ * l2;
+}
+
+/**
+ * Do the rows say that v split a run its edges ha, hb of one level m form (§2.2 rule 3; hardening round S13, Q228) — a
+ * run of an entity e with a level-m row on both, on exactly two of v's edges, where v carries no `(shape, e)` row and
+ * stands within twice the hot pixel (1.42 cm) of the segment between its two neighbours? `insertChain` marks every own
+ * point and every bend of e's chain on a split vertex with that row, so a split vertex without it is one e's edge was cut
+ * at — also where the piece it was placed on is long gone, which no segment of the standing arena can show. The bound
+ * holds what no writer marks: a chain can come to bend at v by a join, a warp, or the removal of its entity's second
+ * chain. Everything is read in the level-m view, as `settleShapeRows` reads it.
+ */
+function splitByRows(p: Plat, v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId): boolean {
+  if (!nearSegment(p, v, ...neighboursOn(p, v, ha, hb), 2)) return false;
+  const R = p.roles;
+  const m = p.halfEdges.level[ha >> 1];
+  const other = levelRows(p, hb, m);
+  const shared = rowsOn(p, 'edge', ha).filter((r) => R.level[r] === m && other.includes(rowText(p, r))).map((r) => R.entity[r]);
+  const own = rowsOn(p, 'vertex', v).filter((r) => isShape(R.kind[r]) && R.level[r] <= m).map((r) => R.entity[r]);
+  const round = entitiesRound(p, v, m);
+  return shared.some((e) => !own.includes(e) && round.filter((es) => es.includes(e)).length === 2);
 }
 
 /** Is a vertex role the kernel-internal `shape` (§2.2 rule 3; registry version 2)? */
@@ -305,56 +335,6 @@ export function settleUnflagged(t: OpenTx): void {
   for (const v of t.log.moved) if (isVertexLive(p, v) && (p.vertices.flags[v] & VERTEX_SPLIT) === 0) vs.add(v);
   const live = [...vs].filter((v) => isVertexLive(p, v)).sort((a, b) => compareVertices(p, a, b));
   for (const v of live) if (settleShapeRows(t, v)) t.log.vertices.push(v);
-}
-
-/**
- * Could the dissolution remove u — a `split` vertex with no vertex row that stays and no pin whose two edges carry one
- * level and identical rows (§2.2 rule 3's conditions, its flag as it stands and the on-run test aside)? A `shape` row of
- * an entity on fewer than two of u's edges does not stay (`settleShapeRows`' M1): it leaves before the dissolution.
- */
-function dissolvable(p: Plat, u: VertexId): boolean {
-  if (!isVertexLive(p, u)) return false;
-  const flags = p.vertices.flags[u];
-  if ((flags & VERTEX_SPLIT) === 0 || (flags & VERTEX_PINNED) !== 0) return false;
-  if (rowsOn(p, 'vertex', u).some((r) => !isShape(p.roles.kind[r]) || !passesNoMore(p, u, r))) return false;
-  const inc = outgoing(p, u);
-  if (inc.length !== 2 || inc[0] >> 1 === inc[1] >> 1) return false;
-  const T = p.halfEdges;
-  return T.level[inc[0] >> 1] === T.level[inc[1] >> 1] && sameList(pairRows(p, inc[0]), pairRows(p, inc[1]));
-}
-
-/**
- * Does v, of its edges' level, lie on the stretch its edges ha, hb form — within the hot pixel of the segment a–b for SOME
- * a on ha's side and b on hb's side, each a vertex the dissolution walks through (a split vertex with no row, no pin,
- * degree 2, one level, identical rows) or the first vertex each way it cannot remove (C-0223, C-0225)? A split vertex
- * was placed within the hot pixel of the PIECE of the edge it split, and that piece's ends were the edge's ends or
- * earlier splits of it, all still on the stretch before the batch (only a removal dissolves them): one of these segments
- * is that piece, whatever the order the splits came in — no history read. The neighbours' segment (an earlier split
- * standing off its LATER neighbour) and the restored stretch's are two of them; an edge split three or more times can
- * place a middle split near a piece that is neither. Positions never change in a rewrite, so the segments are the
- * pre-batch arena's; the walk reads the topology the deletions left (the removed chain's edges gone, its crossings of
- * degree 2). A stretch that closes on v (a ring of such vertices) has no ends: false.
- */
-function onStretch(p: Plat, v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId): boolean {
-  const T = p.halfEdges;
-  const side = (h0: HalfEdgeId): VertexId[] | null => {
-    const out: VertexId[] = [];
-    let h = h0;
-    for (let guard = 0; ; guard++) {
-      check(guard <= T.origin.length, `the stretch through vertex ${v} does not end`);
-      const u = dest(p, h);
-      if (u === v) return null;
-      out.push(u);
-      if (!dissolvable(p, u)) return out;
-      const [g1, g2] = outgoing(p, u);
-      h = g1 === (h ^ 1) ? g2 : g1;
-    }
-  };
-  const as = side(ha);
-  const bs = side(hb);
-  if (as === null || bs === null) return false;
-  for (const a of as) for (const b of bs) if (nearSegment(p, v, a, b)) return true;
-  return false;
 }
 
 /** Removes an edge pair (no row left on it) from both endpoints' rotations and frees it (§2.2's half-edge links). */
@@ -477,40 +457,63 @@ export function rewriteRows(t: OpenTx, w: Rewrite): boolean {
   for (const a of w.add) if (roleInfo(a.role).kind === 'vertex') vstar.add(a.element);
 
   // ---- the before-image of what the consequences read (every index read is here) ----
-  // C-0185 (4)'s on-run test, decided for every split vertex before the first merge: every pair of its incident edges of
-  // one level that it lies on — here against its neighbours before the batch, and (below, once the deletions are done)
-  // against the stretch the dissolution will restore. Rule 3 (b), dissolution and split restoration read these pairs
-  // (followed through the batch's earlier merges), never the geometry after a merge: dissolving one crossing of a run
-  // moves the far end of the next, which was placed within the hot pixel of the piece it split, not of the restored edge
-  // (C-0223).
-  const onRunBefore = new Map<VertexId, [number, number][]>();
-  // (b): each split vertex's run candidates — pairs of its incident edges of its lowest incident level with identical rows
-  // there; a pair is one of its runs when it is also on onRunBefore's list.
-  const runsBefore = new Map<VertexId, [number, number][]>();
+  // The runs each split vertex split (C-0185 (4), C-0223; hardening round S13): every pair of its incident edges of one
+  // level, whatever that level, that survives the batch at one level and that the vertex lies on — by the segment between
+  // its neighbours (`onRun`) or by the rows (`splitByRows`). Decided for every split vertex on the arena as the batch found
+  // it: rule 3 (b), dissolution and split restoration read these pairs (followed through the batch's earlier merges), never
+  // the geometry after a merge — dissolving one crossing of a run moves the far end of the next.
+  const levelAfter = (e: number): Level => demoted.get(e) ?? (T.level[e] as Level);
+  /**
+   * Every vertex near the run a pair of v's edges may become: of the run's level or coarser, in the box of the stretch
+   * the batch may join through v, grown by minEdge — on each side on to the first vertex that is no split of the run
+   * (unflagged, pinned, or not between two edges of it once the batch's edges are gone).
+   */
+  const nearStretch = (v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId): readonly VertexId[] => {
+    const m = levelAfter(ha >> 1);
+    const box: { minX: number; minY: number; maxX: number; maxY: number } = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
+    const take = (u: VertexId): void => {
+      box.minX = Math.min(box.minX, p.vertices.x[u] - LATTICE.minEdgeCm);
+      box.minY = Math.min(box.minY, p.vertices.y[u] - LATTICE.minEdgeCm);
+      box.maxX = Math.max(box.maxX, p.vertices.x[u] + LATTICE.minEdgeCm);
+      box.maxY = Math.max(box.maxY, p.vertices.y[u] + LATTICE.minEdgeCm);
+    };
+    take(v);
+    for (const h0 of [ha, hb]) {
+      let h = h0;
+      for (let guard = 0; dest(p, h) !== v; guard++) {
+        check(guard <= T.origin.length, `the stretch through vertex ${v} does not end`);
+        const u = dest(p, h);
+        take(u);
+        const flags = p.vertices.flags[u];
+        if (L[u] <= m && ((flags & VERTEX_SPLIT) === 0 || (flags & VERTEX_PINNED) !== 0)) break;
+        const on = outgoing(p, u).filter((g) => g !== (h ^ 1) && !deleted.has(g >> 1) && levelAfter(g >> 1) <= m);
+        if (on.length !== 1) break;
+        h = on[0];
+      }
+    }
+    return query(p, t.key, m, box, { vertices: true }).vertices;
+  };
+  /** A run of a split vertex: its two pairs, and — where the rows alone say so — the vertices near the stretch. */
+  interface SplitRun {
+    readonly x: number;
+    readonly y: number;
+    readonly near: readonly VertexId[] | null;
+  }
+  const runsOf = new Map<VertexId, SplitRun[]>();
   for (const v of vstar) {
     if ((p.vertices.flags[v] & VERTEX_SPLIT) === 0) continue;
-    const inc = outgoing(p, v);
-    if (inc.length === 0) continue;
-    const on: [number, number][] = [];
-    for (let i = 0; i < inc.length; i++) {
-      for (let j = i + 1; j < inc.length; j++) {
-        if (T.level[inc[i] >> 1] === T.level[inc[j] >> 1] && onRun(p, v, inc[i], inc[j])) on.push([inc[i] >> 1, inc[j] >> 1]);
+    const inc = outgoing(p, v).filter((h) => !deleted.has(h >> 1));
+    const runs: SplitRun[] = [];
+    inc.forEach((ha, i) => {
+      for (const hb of inc.slice(i + 1)) {
+        const x = ha >> 1;
+        const y = hb >> 1;
+        if (T.level[x] !== T.level[y] || levelAfter(x) !== levelAfter(y)) continue;
+        if (onRun(p, v, ha, hb)) runs.push({ x, y, near: null });
+        else if (splitByRows(p, v, ha, hb)) runs.push({ x, y, near: nearStretch(v, ha, hb) });
       }
-    }
-    onRunBefore.set(v, on);
-    let m0 = 5;
-    for (const h of inc) m0 = Math.min(m0, T.level[h >> 1]);
-    const at = inc.filter((h) => T.level[h >> 1] === m0);
-    const pairs: [number, number][] = [];
-    for (let i = 0; i < at.length; i++) {
-      for (let j = i + 1; j < at.length; j++) {
-        // Identical rows before the batch are read with the batch's stripped rows left out, C-0287: a run a removed chain
-        // shared at the run's own level carried that chain's row on the shared side only, yet the run it split survives
-        // whole. The pre-batch arena and the batch's own strip set decide — no history is needed.
-        if (sameList(levelRows(p, at[i], m0, strip), levelRows(p, at[j], m0, strip))) pairs.push([at[i] >> 1, at[j] >> 1]);
-      }
-    }
-    runsBefore.set(v, pairs);
+    });
+    runsOf.set(v, runs);
   }
   // The records beside every edge that vanishes from a level's view, and the cleared records.
   const old: Map<FaceId, OldRecord>[] = LV.map(() => new Map());
@@ -705,32 +708,16 @@ export function rewriteRows(t: OpenTx, w: Rewrite): boolean {
   const faceWrites = pass.writes;
   faceWrites.push(...materialise(t, materialisePlan, pass.coveredBy));
 
-  // The on-run test's second reading (C-0223, C-0225), on the arena the deletions left and before any flag, level or
-  // merge changes: a surviving same-level pair of a split vertex of its level lies on its run when the vertex is within
-  // the hot pixel of a segment joining a vertex of the stretch on one side to one on the other (onStretch: every piece it
-  // could have split) — beside onRunBefore's pre-batch neighbour test.
   const canonical = (vs: Iterable<VertexId>): VertexId[] => [...vs].filter((v) => isVertexLive(p, v)).sort((a, b) => compareVertices(p, a, b));
+  // (b) flags: a split vertex keeps its flag while a run it split survives (hardening round S13, Q181): two of its edges of
+  // one level, on such a run, still carry a row of their level in common — whatever else rides along on either side, begins
+  // or ends at the vertex, and at whatever level the run is.
   for (const v of canonical(vstar)) {
     if ((p.vertices.flags[v] & VERTEX_SPLIT) === 0) continue;
-    const on = onRunBefore.get(v) ?? [];
-    const inc = outgoing(p, v);
-    for (let i = 0; i < inc.length; i++) {
-      for (let j = i + 1; j < inc.length; j++) {
-        const x = inc[i] >> 1;
-        const y = inc[j] >> 1;
-        if (T.level[x] !== T.level[y] || L[v] > T.level[x] || on.some(([a, b]) => (a === x && b === y) || (a === y && b === x))) continue;
-        if (onStretch(p, v, inc[i], inc[j])) on.push([x, y]);
-      }
-    }
-    onRunBefore.set(v, on);
-  }
-  const isOn = (v: VertexId, x: number, y: number): boolean => (onRunBefore.get(v) ?? []).some(([a, b]) => (a === x && b === y) || (a === y && b === x));
-  // (b) flags: a split vertex keeps its flag only while a run it split survives whole.
-  for (const v of canonical(vstar)) {
-    if ((p.vertices.flags[v] & VERTEX_SPLIT) === 0) continue;
-    const before = runsBefore.get(v) ?? [];
-    const survives = before.some(([x, y]) => isHalfEdgeLive(p, 2 * x) && isHalfEdgeLive(p, 2 * y) && T.level[x] === T.level[y]
-      && sameList(levelRows(p, 2 * x, T.level[x]), levelRows(p, 2 * y, T.level[y])) && isOn(v, x, y));
+    const survives = (runsOf.get(v) ?? []).some(({ x, y }) => {
+      const other = levelRows(p, 2 * y, T.level[y]);
+      return levelRows(p, 2 * x, T.level[x]).some((r) => other.includes(r));
+    });
     if (!survives) {
       setVerticesFlags(p, v, p.vertices.flags[v] & ~VERTEX_SPLIT);
       t.log.unflagged.push(v);
@@ -791,20 +778,31 @@ export function rewriteRows(t: OpenTx, w: Rewrite): boolean {
     }
     return g;
   };
-  // Did v lie, before the batch, on the run its edges ha, hb form now — a pair of onRunBefore's, each edge followed
-  // through the merges made since (an edge a dissolution extended is the kept pair of the one v had)?
-  const wasOnRun = (v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId): boolean => {
-    const ea = ha >> 1;
-    const eb = hb >> 1;
-    return (onRunBefore.get(v) ?? []).some(([x, y]) => {
+  // May v leave the run its edges ha, hb form now? Only where that run is one it split (runsOf's, each edge followed
+  // through the merges made since: an edge a dissolution extended is the kept pair of the one v had). Where the rows alone
+  // say so, only within the same bound of the edge restored, and only where that edge comes within minEdge of no vertex of
+  // its level or coarser but its own two ends: the clearance row would refuse the batch. Otherwise v stays, flag and all,
+  // and a later removal asks again. A FINER vertex in the way is not read — a coarse level never depends on whether a finer
+  // one is there (§2.2 rule 2) — so there the row refuses, as it does for any restored edge.
+  const mayLeave = (v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId): boolean => {
+    const run = (runsOf.get(v) ?? []).find(({ x, y }) => {
       const cx = follow(2 * x) >> 1;
       const cy = follow(2 * y) >> 1;
-      return (cx === ea && cy === eb) || (cx === eb && cy === ea);
+      return (cx === ha >> 1 && cy === hb >> 1) || (cx === hb >> 1 && cy === ha >> 1);
     });
+    if (run === undefined || run.near === null) return run !== undefined;
+    const [a, b] = neighboursOn(p, v, ha, hb);
+    if (!nearSegment(p, v, a, b, 2)) return false;
+    const X = p.vertices.x;
+    const Y = p.vertices.y;
+    return !run.near.some((w) => w !== v && w !== a && w !== b && isVertexLive(p, w) && L[w] <= T.level[ha >> 1]
+      && segmentCloserThan(X[w], Y[w], X[a], Y[a], X[b], Y[b], LATTICE.minEdgeCm));
   };
   const changedFaces: Around[] = [];
-  for (const v of canonical(vstar)) dissolve(t, v, aroundV.get(v) ?? [], moved, changedFaces, wasOnRun);
-  for (const v of canonical(vstar)) restoreSplit(t, v, aroundV.get(v) ?? [], changedFaces, wasOnRun);
+  for (const v of canonical(vstar)) {
+    dissolve(t, v, aroundV.get(v) ?? [], moved, changedFaces, mayLeave);
+    restoreSplit(t, v, aroundV.get(v) ?? [], changedFaces, mayLeave);
+  }
   // Every record that stored a dropped half-edge stores the kept one (the chain of replacements followed).
   if (moved.size > 0) {
     const fixed = new Set<string>();
@@ -892,12 +890,9 @@ export function rewriteRows(t: OpenTx, w: Rewrite): boolean {
   return t.work.total <= t.workLimit;
 }
 
-/**
- * The rows of a pair of exactly one level, as texts (the rows a run's identity reads, rule 3 (b)), leaving out the row
- * slots in `except` (the batch's strip set, where rule 3 (b) reads the pre-batch arena; C-0287).
- */
-function levelRows(p: Plat, h: HalfEdgeId, level: number, except?: ReadonlySet<number>): string[] {
-  return rowsOn(p, 'edge', h).filter((r) => p.roles.level[r] === level && !(except?.has(r) ?? false)).map((r) => rowText(p, r));
+/** The rows of a pair of exactly one level, as texts (the rows a run's identity reads, rule 3 (b)). */
+function levelRows(p: Plat, h: HalfEdgeId, level: number): string[] {
+  return rowsOn(p, 'edge', h).filter((r) => p.roles.level[r] === level).map((r) => rowText(p, r));
 }
 
 /** The rows a level-r run reads as one along its edges: those of level r, and at r = 1 those of level ≤ 1. */
@@ -1353,11 +1348,13 @@ function materialise(t: OpenTx, plans: readonly MaterialisePlan[], coveredBy: re
 /**
  * The dissolution rule (§2.2 rule 3): a vertex left with degree 2 that carries the `split` flag, no vertex role row and
  * no pin, whose two edges carry identical role sets and one birth level, is removed and its two edges become one — the
- * edge it was created on, restored. The two edges must be a pair the vertex lay on as the batch decided before its first
- * merge (`wasOnRun`, C-0185 (4), C-0223), so the order of the dissolutions never changes which vertices go. The pair at the run's start end is kept (for a vertex finer than the run, the pair
- * first in the run's order; for one of the run's level, the pair toward the lower (y, x) neighbour), so the run's
- * handle and every coarser route stay as they were; `moved` maps the dropped pair's half-edges to the kept ones, which
- * every record that stored them takes (the caller). `near` are the records round v found before any write.
+ * edge it was created on, restored. The two edges must be a run it split, which it may leave (`mayLeave`). A vertex of a
+ * level coarser than the batch's stays, flag and all (§3.3: a batch writes no coarser level): a finer chain's own point
+ * that a coarser chain promoted may outlive that chain, and the next batch of its level that touches it asks again. The
+ * pair at the run's start end is kept (for a vertex finer than the run, the pair first in the run's order; for one of the
+ * run's level, the pair toward the lower (y, x) neighbour), so the run's handle and every coarser route stay as they
+ * were; `moved` maps the dropped pair's half-edges to the kept ones, which every record that stored them takes (the
+ * caller). `near` are the records round v found before any write.
  */
 function dissolve(
   t: OpenTx,
@@ -1365,13 +1362,13 @@ function dissolve(
   near: readonly Around[],
   moved: Map<HalfEdgeId, HalfEdgeId>,
   changedFaces: Around[],
-  wasOnRun: (v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId) => boolean,
+  mayLeave: (v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId) => boolean,
 ): void {
   const p = t.plat;
   const T = p.halfEdges;
   if (!isVertexLive(p, v)) return;
   const flags = p.vertices.flags[v];
-  if ((flags & VERTEX_SPLIT) === 0 || (flags & VERTEX_PINNED) !== 0) return;
+  if ((flags & VERTEX_SPLIT) === 0 || (flags & VERTEX_PINNED) !== 0 || p.vertices.level[v] < t.level) return;
   if (p.roles.vertexFirst[v] !== -1) return;
   const inc = outgoing(p, v);
   if (inc.length !== 2) return;
@@ -1380,7 +1377,7 @@ function dissolve(
   const eb = hb >> 1;
   if (ea === eb || T.level[ea] !== T.level[eb]) return;
   if (!sameList(pairRows(p, ha), pairRows(p, hb))) return;
-  if (!wasOnRun(v, ha, hb)) return;
+  if (!mayLeave(v, ha, hb)) return;
   const ua = dest(p, ha);
   const ub = dest(p, hb);
   if (ua === ub) return;
@@ -1431,7 +1428,9 @@ function dissolve(
  * exactly two, of one level, with identical rows of its level or coarser, which carries no vertex row of its level or
  * coarser and no pin, but still meets finer edges or carries finer vertex rows, takes the lowest level among those —
  * the vertex dissolution would take but for that finer geometry — and keeps its flag (now a Steiner vertex of the run).
- * The on-run test is `wasOnRun`'s, decided before the first merge (C-0223). A finer chain that ENDS at the vertex along
+ * The run is one it split and may leave (`mayLeave`), read in the vertex's level view as `dissolve` reads it, and the
+ * two are decided in one canonical pass: a level's route is the same whether or not finer geometry keeps the vertex. A
+ * vertex of a level coarser than the batch's stays, as in `dissolve`. A finer chain that ENDS at the vertex along
  * the run — a row finer than the vertex on one of its two edges and not the other (a kerb along a way, ending at the
  * junction a removed way left) — is finer geometry it meets too: the level is at most that row's, so every level's rows
  * stay constant along the run the vertex now stands inside (§3.10's level consistency; the encoder's `runRows`) and the
@@ -1443,22 +1442,22 @@ function restoreSplit(
   v: VertexId,
   near: readonly Around[],
   changedFaces: Around[],
-  wasOnRun: (v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId) => boolean,
+  mayLeave: (v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId) => boolean,
 ): void {
   const p = t.plat;
   const T = p.halfEdges;
   const R = p.roles;
   if (!isVertexLive(p, v)) return;
   const flags = p.vertices.flags[v];
-  if ((flags & VERTEX_SPLIT) === 0 || (flags & VERTEX_PINNED) !== 0) return;
   const lv = p.vertices.level[v];
+  if ((flags & VERTEX_SPLIT) === 0 || (flags & VERTEX_PINNED) !== 0 || lv < t.level) return;
   const inc = outgoing(p, v);
   const coarse = inc.filter((h) => T.level[h >> 1] <= lv);
   if (coarse.length !== 2 || (coarse[0] >> 1) === (coarse[1] >> 1)) return;
   const m = T.level[coarse[0] >> 1];
   if (T.level[coarse[1] >> 1] !== m) return;
   if (!sameList(pairRows(p, coarse[0], lv), pairRows(p, coarse[1], lv))) return;
-  if (!wasOnRun(v, coarse[0], coarse[1])) return;
+  if (!mayLeave(v, coarse[0], coarse[1])) return;
   const vr = rowsOn(p, 'vertex', v);
   if (vr.some((r) => R.level[r] <= lv)) return;
   let finer = 5;

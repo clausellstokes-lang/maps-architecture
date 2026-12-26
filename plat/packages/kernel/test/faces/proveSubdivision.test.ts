@@ -123,6 +123,14 @@ function plan(p: Plat, sources: readonly FaceId[], faces: readonly Drawn[], spli
   };
 }
 
+/** The record with each new edge a line of its own, in the order of the edges: a row set is one line, and a line passes no earlier edge. */
+function apart(r: Draft): Draft {
+  const [set] = r.rowSets;
+  r.rowSets = [];
+  r.rows = r.rows.map((k) => (k < 0 ? k : r.rowSets.push([...set]) - 1));
+  return r;
+}
+
 /** Turns a whole outline edge about: the same edge of the net, directed the other way. */
 function turn(r: Draft, q: Draft['outline'][number]): void {
   const [e] = q.pieces;
@@ -167,6 +175,13 @@ function farOf(p: Plat, h: HalfEdgeId): FaceId {
   return -1;
 }
 
+/** The two halves (sources 0 and 1) each cut in two at x = 1500. */
+const QUARTERS: readonly Drawn[] = [
+  { outer: [[0, 0], [1500, 0], [1500, 2000], [0, 2000]] },
+  { outer: [[1500, 0], [4000, 0], [4000, 2000], [1500, 2000]] },
+  { source: 1, outer: [[0, 2000], [1500, 2000], [1500, 4000], [0, 4000]] },
+  { source: 1, outer: [[1500, 2000], [4000, 2000], [4000, 4000], [1500, 4000]] },
+];
 const ISLAND: readonly P[] = [[2500, 600], [3200, 600], [3200, 1200], [2500, 1200]];
 const back = (r: readonly P[]): P[] => [...r].reverse();
 
@@ -281,12 +296,7 @@ describe('the proof on the record alone: one planted fault each', () => {
 
   it('source: two sources of one area, all the faces of each counted to the other', () => {
     const { p, lower, upper } = ownedHalves();
-    const drawn = (): Draft => plan(p, [lower, upper], [
-      { outer: [[0, 0], [1500, 0], [1500, 2000], [0, 2000]] },
-      { outer: [[1500, 0], [4000, 0], [4000, 2000], [1500, 2000]] },
-      { source: 1, outer: [[0, 2000], [1500, 2000], [1500, 4000], [0, 4000]] },
-      { source: 1, outer: [[1500, 2000], [4000, 2000], [4000, 4000], [1500, 4000]] },
-    ]);
+    const drawn = (): Draft => apart(plan(p, [lower, upper], QUARTERS));
     const r = drawn();
     for (const f of r.faces) f.source = 1 - f.source;
     // Every sum agrees and no new edge parts two sources: only the outline's sides show it.
@@ -385,6 +395,20 @@ describe('the proof on the record alone: one planted fault each', () => {
     faulty(halves(), dead([3983, 1983]), 'clearance'); // 24.04 cm
   });
 
+  it('clearance: a new edge with a standing end, past a standing vertex no edge joins to it: the pure proof refuses it, not the door alone (N-s4c-1)', () => {
+    // The L-shaped face cut from its corner (0, 0): the line to (3900, 2000) passes 23 cm above the reflex corner (2000, 1000).
+    const p = halves();
+    commit(p, 1, (o) => insertChain(o, [pt(2000, 0), pt(2000, 1000), pt(4000, 1000)], [{ role: 'way', entity: 'way:7' }], 'mandatory'));
+    const cut = (x: number): Draft => plan(p, [faceAt(p, 1, 1000, 1500)], [
+      { outer: [[0, 0], [2000, 0], [2000, 1000], [4000, 1000], [4000, 2000], [x, 2000]] },
+      { outer: [[0, 0], [x, 2000], [0, 2000]] },
+    ]);
+    expect(faulty(p, cut(3900), 'clearance')).toContain('the vertex (2000, 1000) stands within minEdge of an edge it does not meet at the edge ');
+    expect(proveSubdivision(cut(3800)).ok).toBe(true);
+    expect(load(p, cut(3800)).code).toBe('ok');
+    content(p);
+  });
+
   it('attract: two consecutive new points of one line 26 cm apart, which insertChain draws together and splitFace refuses; 27 cm loads', () => {
     const p = halves();
     const mid = (d: number): P[] => [[1500, 1000], [1500, 1000 + d]];
@@ -424,6 +448,11 @@ describe('the proof on the record alone: one planted fault each', () => {
         if (set >= 0 && ends.includes(cv) && ends.includes(one ? dv : ev)) r.rows[i] = 1;
         if (set >= 0 && one && ends.includes(cv) && ends.includes(ev)) r.rows[i] = 1;
       });
+      if (one) {
+        // The first line ends on the second then, so it is drawn after it.
+        r.rows = r.rows.map((set) => (set < 0 ? set : 1 - set));
+        r.rowSets.reverse();
+      }
       return r;
     };
     expect(proveSubdivision(drawn([c], false)).ok).toBe(true);
@@ -442,7 +471,7 @@ describe('the proof on the record alone: one planted fault each', () => {
       r.rowSets.push([{ role: 'way', entity: 'way:8' }], [{ role: 'way', entity: 'way:9' }]);
       r.rows.forEach((set, i) => {
         const [u, v] = [r.x[r.origin[2 * i]], r.x[r.origin[2 * i + 1]]];
-        if (set >= 0) r.rows[i] = u !== v ? 1 : u === 1500 ? 0 : 2;
+        if (set >= 0) r.rows[i] = u !== v ? 2 : u === 1500 ? 0 : 1; // the rung last: it ends on the other two
       });
       return r;
     };
@@ -467,6 +496,28 @@ describe('the proof on the record alone: one planted fault each', () => {
     r.rowSets.push([{ role: 'way', entity: 'way:8' }]);
     r.rows.forEach((set, i) => { if (set >= 0 && r.y[r.origin[2 * i]] === 1600 && r.y[r.origin[2 * i + 1]] === 1600) r.rows[i] = 1; });
     expect(load(q, r).code).toBe('ok');
+  });
+
+  it('shape: a line that meets a standing edge or an earlier line between its ends; a later line may end there', () => {
+    const p = halves();
+    const across = 'subdivision shape: a line meets an earlier edge between its ends at the edge ';
+    // The line a – c – d and the line c – e that ends on it, drawn after it or before it.
+    const [a, c, d, e]: P[] = [[1500, 0], [1500, 1000], [1500, 2000], [4000, 1000]];
+    const drawn = (later: boolean): Draft => {
+      const r = plan(p, [faceAt(p, 1, 1000, 1000)], [{ outer: [[0, 0], a, c, d, [0, 2000]] }, { outer: [a, [4000, 0], e, c] }, { outer: [c, e, [4000, 2000], d] }], [c]);
+      r.rowSets.push([{ role: 'way', entity: 'way:8' }]);
+      if (!later) r.rowSets.reverse();
+      r.rows = r.rows.map((set, i) => (set < 0 ? set : (r.y[r.origin[2 * i]] === r.y[r.origin[2 * i + 1]]) === later ? 1 : 0));
+      return r;
+    };
+    expect(faulty(p, drawn(false), 'shape')).toBe(`${across}(1500, 0)–(1500, 1000)`);
+    expect(load(p, drawn(true)).code).toBe('ok');
+    content(p);
+    // One line through the standing edge that parts two sources; as two lines that end on it, it loads.
+    const two = ownedHalves();
+    expect(faulty(two.p, plan(two.p, [two.lower, two.upper], QUARTERS), 'shape')).toBe(`${across}(1500, 0)–(1500, 2000)`);
+    expect(load(two.p, apart(plan(two.p, [two.lower, two.upper], QUARTERS))).code).toBe('ok');
+    content(two.p);
   });
 
   it('rotation: two rings joined across a crossing, their areas and sides whole', () => {
@@ -879,6 +930,25 @@ describe('a vertex put into an outline edge, and what stands beyond it (line 5)'
     const [off, clear] = drawn([[4000, 2000], [3000, 2100]], 3970, 2002);
     expect(load(off, clear).code).toBe('ok');
     content(off);
+  });
+
+  it('bend: a twice-split edge whose last vertex passes an edge that leaves its end, 1 cm nearer it loads (N-s4c-2)', () => {
+    const strip = (from: number, to: number): Drawn => ({ outer: [[from, 0], [to, 0], [to, 2000], [from, 2000]] });
+    const cut = (y: number): [Plat, Draft] => {
+      const p = halves();
+      commit(p, 1, (o) => insertChain(o, [pt(0, 2000), pt(1000, 2087)], [{ role: 'way', entity: 'way:5' }], 'mandatory'));
+      return [p, move(plan(p, [faceAt(p, 1, 2000, 1000)], [strip(0, 26), strip(26, 3000), strip(3000, 4000)]), [26, 2000], [26, y])];
+    };
+    const [p, r] = cut(2003);
+    // The edge runs towards (0, 2000): the vertex moved is the last of the two put into it.
+    const q = r.outline.find((x) => x.pieces.length === 3 && r.y[r.origin[2 * x.pieces[0]]] === 2000);
+    expect(q?.pieces.map((e) => r.x[r.origin[2 * e]])).toEqual([4000, 3000, 26]);
+    expect(refusedInArena(p, r)).toBe(`${PASSES} (26, 2003)–(0, 2000)`);
+    for (const y of [2002, 2000]) {
+      const [near, clear] = cut(y);
+      expect(load(near, clear).code).toBe('ok');
+      content(near);
+    }
   });
 
   it('bend: beside the same edge the door\'s own cut loads and equals splitFace\'s', () => {
