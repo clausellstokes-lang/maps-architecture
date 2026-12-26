@@ -39,3 +39,7 @@ They lie here so that a new container has them. They run from `/home/user/maps-s
 | `mk-wave.py <commit>`, `mk-hs.py <commit> <tree>`, `mk-chk.py <spec.json>`, `<letter>-create.json`, `addchild.py`, `j910.py`, `rec.py` | launch texts of a wave, of one child of it, of a closing check, and those that were sent; a child entered in live.json; the newest record script (`rec.py - "<subject>" <body> <paths> --own` commits and pushes them) |
 | `bothrows.py <file> …`, `s13join.py <worktree>`, `whole3.sh`, `readwhole7.py`, `bigblocks.py`, `depthcmp.py`, `longblocks.py`, `cropblocks.py`, `whyuncut.py` | conflicts of tables and notes where both sides stay; the block cutter's round settled on the integration tree; whole towns S1 to S8 and their readers: blocks by size, place, quarter and length, two folders compared, a quarter drawn twice, why pieces were left whole |
 | `HANDBOOK.md`, `CODE-MAP.md` | how the seat's work is done; where things stand in the code |
+| `mk-hs.py <commit> <hash>`, `mk-ht.py <commit> <hash>` | launch texts of single children made with mk-wave's own form |
+| `partdraw.py <out.png> <x m> <y m> <half m> "<file.jsonl>=<title>" …` | a window of whole towns drawn side by side: outline, water, blocks, all ways, walls with their gates |
+| `rulings.py <transcript> <out.md> <from ISO time> [write]` | the seat's messages to the children since a time, appended word for word to the wave's rulings file |
+| `j911.py`, `wg21.py` | the newest record scripts: a ruling with its queue rows, a join's row and log line |
