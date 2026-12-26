@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import { dmath } from '@plat/kernel';
 import type { Course, CourseInput } from '../../src/enceinte/course.js';
-import { along, apart, DEG, FOUR, gap, input, isCrossing, laid, nudged, outwardTurn, point, RING, ringOf, river, same, shoreEdge, SHORES, sidesOf, stored, type Pt, type Stored } from './courses.js';
+import { along, apart, DEG, FOUR, gap, input, isCrossing, laid, made, nudged, outwardTurn, RING, ringOf, river, same, shoreEdge, SHORES, sidesOf, slant, squaredAsTold, stored, west, type Pt, type Stored, type Street } from './courses.js';
 import { depthOf, P, segDist } from './support.js';
 
 vi.setConfig({ testTimeout: 120_000 });
@@ -27,22 +27,24 @@ const shortest = (c: Course): number => Math.min(...sidesOf(c.line).map(([a, b])
 
 describe('LINE 1: the course follows a curved shore by the shore\'s own corners', () => {
   // The points as the round's working form gave them; the middle nearest corner alone on a short stretch gives one less on the fourth.
+  // Five are those of S18: four had long crossings (`SQUARED`), and relief-60 44 a corner of 93 degrees in its first laying (60, 101, 89, 101, 108 before).
   const POINTS: Record<(typeof SHORES)[number], number> = {
     'river-190-2': 104,
     'river-239-1': 64,
-    'river-413-1': 60,
-    'cure-relief-60-95-1': 101,
-    'relief-60-44-1': 89,
+    'river-413-1': 62,
+    'cure-relief-60-95-1': 115,
+    'relief-60-44-1': 94,
     'relief-60c-17-2': 106,
     'relief-60c-44-1': 96,
-    'relief-60-95-1': 101,
-    'relief-60c-95-1': 108,
+    'relief-60-95-1': 113,
+    'relief-60c-95-1': 116,
   };
   // The last is an edge with a knot: one laying of it takes ten times the others'.
   it.each(SHORES)('%s: an edge along a river has its course, no side over water, none shorter than a metre', (name) => {
     const i = shoreEdge(name);
     const c = laid(i);
     expect(c.line).toHaveLength(POINTS[name]);
+    expect(squaredAsTold(name, c)).toBe(true);
     expect(shortest(c)).toBeGreaterThanOrEqual(100);
     expect(deepest(c, i.waters)).toBeLessThanOrEqual(3);
     expect(nearest(c.line)).toBeGreaterThan(26);
@@ -142,8 +144,9 @@ const beside = (c: Course): number => Math.min(...c.line.filter((p) => !c.gates.
 describe('LINE 3: a gate whose straight side the laws cut is put again on the sides that are there', () => {
   const WALLS: readonly [Stored, number, Course['held'], number][] = [
     ['relief-60-67-wall1', 73, [], 30],
-    ['relief-60-156-wall1', 71, [{ at: 'water', index: 1, why: 'unslid' }], 60],
-    ['relief-60-coarse-153-wall1', 70, [], 30],
+    // Before S18 71 and 70 points, the first with a crossing of 286 m that no slide held for.
+    ['relief-60-156-wall1', 78, [], 30],
+    ['relief-60-coarse-153-wall1', 76, [], 55],
   ];
   it.each(WALLS)('%s: every gate on its straight side, no sharp corner beside one, steady under a centimetre', (name, points, held, cm) => {
     const i = stored(name);
@@ -151,6 +154,7 @@ describe('LINE 3: a gate whose straight side the laws cut is put again on the si
     expect(bent(c)).toEqual([]);
     expect(c.line).toHaveLength(points);
     expect(c.held).toEqual(held);
+    expect(squaredAsTold(name, c)).toBe(true);
     expect(corners(c, i.edge)).toEqual([]);
     for (let q = 1; q <= 8; q += 1) expect(apart(c.line, laid({ ...i, edge: nudged(i.edge, q) }).line), `draw ${String(q)}`).toBeLessThanOrEqual(cm);
   }, 300_000);
@@ -159,34 +163,21 @@ describe('LINE 3: a gate whose straight side the laws cut is put again on the si
     const c = laid(stored('relief-60-233-wall1'));
     expect(bent(c)).toEqual([]);
     expect(c.line).toHaveLength(81);
-    outward(c, [[5, 41.4]]);
+    expect(squaredAsTold('relief-60-233-wall1', c)).toBe(true);
+    outward(c, [[5, 23.4]]);
     const d = laid(stored('relief-60-coarse-242-wall1'));
     expect(bent(d)).toEqual([]);
-    expect(d.line).toHaveLength(79);
+    expect(d.line).toHaveLength(87);
     expect(d.held).toEqual([]);
   });
 
-  /** A square of half width h (m), its corners arcs of radius r in twelve steps, from the south end of the north-east one. */
-  const square = (h: number, r: number) =>
-    [[1, 1], [-1, 1], [-1, -1], [1, -1]].flatMap(([x, y], q) =>
-      Array.from({ length: 13 }, (_, i) => {
-        const a = ((q + i / 12) * Math.PI) / 2;
-        return point(100 * (x * (h - r) + r * Math.cos(a)), 100 * (y * (h - r) + r * Math.sin(a)));
-      }),
-    );
-  type Street = CourseInput['streets'][number];
-  /** A straight street through the side at (h, y) (m), so many degrees from the east, from 150 m inside to `out` m outside. */
-  const slant = (h: number, y: number, deg: number, out = 150): Street => {
-    const at = (m: number) => point(100 * (h + m * Math.cos(deg * DEG)), 100 * (y + m * Math.sin(deg * DEG)));
-    return { at: at(0), line: [at(-150), at(out)] };
-  };
-  const west = (h: number): Street => ({ at: P(-100 * h, 0), line: [P(-100 * (h - 150), 0), P(-100 * (h + 150), 0)] });
-  const made = (h: number, r: number, streets: readonly Street[], more: Partial<CourseInput> = {}): CourseInput => input(square(h, r), [], { streets, ...more });
-
-  /** Two gates on one side beside a crossing's bank; then sides cut between two gates; the first gates' turns, and how near a corner stands to a gate (cm). */
+  /** A river 30 m wide that runs north from the square's middle, its east bank at x (m). */
+  const north = (x: number): CourseInput['waters'][number] => ({ body: 'w', ring: [P(100 * x, 0), P(100 * x, 120000), P(100 * (x - 30), 120000), P(100 * (x - 30), 0)] });
+  /** Gates on one side beside a crossing's bank, and two that the first putting leaves and a cut side then places; then sides cut between two gates; the first gates' turns, and how near a corner stands to a gate (cm). */
   const MADE: readonly [string, CourseInput, readonly (readonly [number, number])[], number][] = [
-    ['TWO', made(430, 60, [slant(430, 390, -25), slant(430, 360, -20), west(430)], { crossingSlideCm: 0, waters: [{ body: 'w', ring: [P(34500, 0), P(34500, 120000), P(31500, 120000), P(31500, 0)] }] }), [[0, 40.1]], 1500],
-    ['BETWEEN', made(470, 10, [slant(470, 455, 50), slant(470, 450, 20), west(470)], { crossingSlideCm: 0 }), [[0, 12.3], [1, 20.9]], 2000],
+    ['TWO', made(410, 40, [slant(410, 375, -10), slant(410, 335, -40, 20), slant(410, 290, 0), west(410)], { crossingSlideCm: 0, waters: [north(290)] }), [[0, 11.9], [1, 18.9]], 2700],
+    ['STAYS', made(460, 40, [slant(460, 440, -5, 20), slant(460, 415, -5, 20), slant(460, 380, -35), west(460)], { crossingSlideCm: 0, waters: [north(340)] }), [[1, 68.0], [2, 25.4]], 350],
+    ['BETWEEN', made(470, 10, [slant(470, 455, 50), slant(470, 450, 20), west(470)], { crossingSlideCm: 0 }), [[0, 33.7], [1, 28.1]], 2500],
     ['THREE', made(430, 20, [slant(430, 410, 35, 20), slant(430, 385, -15), slant(430, 345, -35), west(430)], { crossingSlideCm: 0 }), [[0, 17.9], [1, 23.2]], 2000],
     ['SHORT', made(430, 60, [slant(430, 405, 5), slant(430, 380, 40), west(430)]), [[0, 36.2]], 2000],
   ];
@@ -201,8 +192,8 @@ describe('LINE 3: a gate whose straight side the laws cut is put again on the si
   it('AGAIN: a street that doubles back: the gate put again takes the cut nearest its old place', () => {
     const c = laid(made(430, 20, [{ at: P(43000, 41500), line: [P(28000, 36500), P(46000, 36500), P(46000, 41500), P(28000, 41500)] }, west(430)]));
     expect(bent(c)).toEqual([]);
-    expect(c.held).toEqual([]);
-    expect(gap(c.gates[0], { x: 36077, y: 41500 })).toBeLessThanOrEqual(5);
+    outward(c, [[0, 11.6]]);
+    expect(gap(c.gates[0], { x: 37418, y: 41500 })).toBeLessThanOrEqual(5);
   });
 
   /** Four streets that cross one another in a corner, a pond south of them; `more` is what the first one's line runs on to. */
@@ -219,15 +210,16 @@ describe('LINE 3: a gate whose straight side the laws cut is put again on the si
   };
   // The first putting sets gate 0 72 m from its old place, on the straight side that the laws then cut; no side of the cut
   // line meets its street there any more. In the second case the street comes back 141 m south and meets one: over three bands
-  // off. Asked for by the gate's coordinates: `bent` reads a placed gate beside one left at its old place as bent (N-122).
+  // off. The gate beside it stands on the straight side from it on (S18 LINE 3), told with its outward turn.
   it.each([
-    ['no lawful cut on the sides that are there', 'missed', sentBack()],
-    ['its nearest cut there over three bands off', 'far', sentBack({ x: 50561, y: 21000 }, { x: 30000, y: 21000 })],
-  ] as const)('SENT BACK: a gate the first putting places, %s: it goes back to its old place, told as %s', (_name, why, i) => {
+    ['no lawful cut on the sides that are there', 'missed', 10.7, sentBack()],
+    ['its nearest cut there over three bands off', 'far', 23.8, sentBack({ x: 50561, y: 21000 }, { x: 30000, y: 21000 })],
+  ] as const)('SENT BACK: a gate the first putting places, %s: it goes back to its old place, told as %s', (_name, why, deg, i) => {
     const c = laid(i);
     expect(c.gates[0]).toEqual(i.streets[0].at);
     expect(c.line.filter((p) => same(p, i.streets[0].at))).toHaveLength(1);
-    expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual([['gate', 0, why]]);
+    expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual([['gate', 0, why], ['gate', 1, 'outward']]);
+    expect(Math.abs((c.held[1].turnCdeg as number) / 100 - deg)).toBeLessThanOrEqual(0.5);
     expect(nearest(c.line)).toBeGreaterThan(26);
   });
 
@@ -242,16 +234,16 @@ describe('LINE 3: a gate whose straight side the laws cut is put again on the si
     expect(bytes(hairpin)).toBe('7021e5d73463d589');
   });
 
-  /** The walls as the round before gave them, by their bytes. */
+  /** The walls as the round before gave them, by their bytes; four with a long crossing as S18 squares it (`SQUARED`). */
   const BEFORE: readonly [Stored, string][] = [
     ['flat-1-wall1', '577780cc44f123a3'],
     ['relief-3000-7-wall1', '011185fc71a47065'],
     ['relief-3000-8-wall1', '12162016afaead1e'],
-    ['relief-60-1-wall2', 'd74b93f5f0eb5f6a'],
+    ['relief-60-1-wall2', '11d3a6b68c46e4c7'],
     ['relief-60-5-wall2', '34d0ffa575d9aaa0'],
-    ['relief-60-42-wall2', '9958cc44be6aebeb'],
-    ['relief-60-156-wall2', 'f9888a2e852bc32d'],
-    ['relief-60-coarse-197-wall1', '2fbf0700935cd329'],
+    ['relief-60-42-wall2', '3b8240b52ff7e8df'],
+    ['relief-60-156-wall2', '062b4d54a50eaf01'],
+    ['relief-60-coarse-197-wall1', '92f77829911f5131'],
     ['river-9-wall2', 'f9a74c43f6822f2e'],
   ];
   it.each(BEFORE)('%s: no side is cut beside a gate, and not a byte moves', (name, was) => {

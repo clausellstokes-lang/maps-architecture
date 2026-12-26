@@ -412,3 +412,58 @@ export function clipOutside(line: readonly XY[], closed: boolean, regions: reado
   }
   return pieces;
 }
+
+/** The point of the segment ab at the share t of its way. */
+export const pointOn = (a: XY, b: XY, t: number): XY => ({ x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) });
+
+/** A closed line read by arc length. */
+export interface Loop {
+  readonly length: number;
+  /** The arc length of each point. */
+  readonly along: Float64Array;
+  /** The point at arc length s, read round the line. */
+  at(s: number): XY;
+  /** The arc length of the line's point nearest p. */
+  of(p: XY): number;
+}
+
+export function loopOf(pts: readonly XY[]): Loop {
+  const n = pts.length;
+  const along = new Float64Array(n + 1);
+  for (let i = 0; i < n; i += 1) along[i + 1] = along[i] + dist(pts[i], pts[i + 1 === n ? 0 : i + 1]);
+  const length = along[n];
+  return {
+    length,
+    along,
+    at: (s) => {
+      const u = roundOf(s, length);
+      let lo = 0;
+      let hi = n;
+      while (hi - lo > 1) {
+        const m = (lo + hi) >> 1;
+        if (along[m] <= u) lo = m;
+        else hi = m;
+      }
+      const l = along[lo + 1] - along[lo];
+      return pointOn(pts[lo], pts[lo + 1 === n ? 0 : lo + 1], l < 1 ? 0 : quot(u - along[lo], l, 'length', 'course arc'));
+    },
+    of: (p) => {
+      let best = Infinity;
+      let s = 0;
+      for (let i = 0; i < n; i += 1) {
+        const f = footOn(p, pts[i], pts[i + 1 === n ? 0 : i + 1]);
+        if (f.d2 < best) {
+          best = f.d2;
+          s = along[i] + f.t * (along[i + 1] - along[i]);
+        }
+      }
+      return s;
+    },
+  };
+}
+
+/** s brought into [0, length). */
+export function roundOf(s: number, length: number): number {
+  const u = s % length;
+  return u < 0 ? u + length : u;
+}
