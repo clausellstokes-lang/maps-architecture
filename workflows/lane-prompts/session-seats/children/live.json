@@ -938,6 +938,17 @@
    "lanes": [
     "check/M0-c-04-close-s14"
    ]
+  },
+  {
+   "letter": "HG",
+   "session": "session_01FE9mEuwz25npvW3HMtyd6T",
+   "branch": "wip/child-c04s17",
+   "created": "2026-12-26T01:28:37Z",
+   "round": "M0-c-04 S17 (Q369 with Q361, Q300): roads side by side become one, every gate finds a way; trial on wip/s17-trial-base, then waits for the build's base; NEXT 24; L-1600, C-0960, notes from N-220",
+   "lanes": [
+    "build/M0-c-04-fix-s17",
+    "check/M0-c-04-close-s17"
+   ]
   }
  ],
  "runs": [
