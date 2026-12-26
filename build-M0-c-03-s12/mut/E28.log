@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s12/plat
+
+ ❯ |layout| test/backbone/outward.test.ts (30 tests | 1 failed | 22 skipped) 9639ms
+   ❯ a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) (12)
+     × toEdge: a course ends at its first rim node, or, where its way there from its first node at the edge is longer than 75 m, at that node (c-03 S12) 41ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 8 passed | 46 skipped (55)
+   Start at  07:37:13
+   Duration  21.47s (tests 46%, transform 42%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 8.77s · 42% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1856449233 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1856449233 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > toEdge: a course ends at its first rim node, or, where its way there from its first node at the edge is longer than 75 m, at that node (c-03 S12)
+AssertionError: expected 3 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ test/backbone/outward.test.ts:476:97
+    474|     expect(cutOf(turning(93_999, 9), (i) => i === 29)).toBe(30);
+    475|     // A rim node is at the edge wherever it stands.
+    476|     expect(cutOf([P(80_000, 30_000), P(93_000, 30_000), P(93_000, 32_5…
+       |                                                                                                 ^
+    477|     // Straight out from 60 m, and at 30 degrees to the side: as they …
+    478|     expect(cutOf([P(80_000, 30_000), P(94_000, 30_000), P(96_500, 30_0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

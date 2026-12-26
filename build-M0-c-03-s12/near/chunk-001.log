@@ -1,0 +1,58 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/backbone/outward.test.ts (30 tests | 5 failed) 292988ms
+   ✓ a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) (10)
+     ✓ frameEnds: the frame point takes the node's place under 1 m, stands beyond it from 1 m on; a node past the line goes to its foot; one on the line stays 18ms
+     ✓ a made route: 63 cm inside and 9 cm beyond it ends on the line, with no point more; 2 m inside it gets the extra point; on the line it is unchanged 13169ms
+     ✓ across water it ends at its node, 63 cm short of the line as 2 m short of it (C-0250) 10503ms
+     ✓ straight on across water, dry to the nearest side: it ends at that side (LINE 4) 2851ms
+     ✓ dry straight on, across water to the nearest side: it ends at the point straight on, as with no water (LINE 4) 3764ms
+     ✓ 50 m inside, on an edge at 27 degrees to that side: at 30 degrees to it; across water on that way alone, the foot (c-03 S12) 7653ms
+     ✓ a road out given up for water has no row in the record `outward`; the other gates keep theirs 4640ms
+     ✓ flat CITY 1: each road out reaches the map border 10846ms
+     ✓ flat CITY 2: each road out reaches the map border 11381ms
+     ✓ flat CITY 3: each road out reaches the map border 5130ms
+   ❯ a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) (8)
+     ✓ own end on this bank, round the river: the new course ends there 3078ms
+     ✓ own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so 2429ms
+     ✓ water before the frame at that rim node: the nearest one with dry ground there, and the road ends on the edge (LINE 4) 2545ms
+     × a route kept as given is unchanged, and the record holds its own nodes for it, the last inside the edge first 2851ms
+     × to that rim node the course stays dry, though a bridge it could use would shorten it 3070ms
+     × no ground way to the frame at all: any rim node is a target, as it was before, and the rung says so; the search cut at route.nodes stops the ladder 2657ms
+     ✓ rimByGround: the lower index on a tie, the start itself where it is the only one, -1 where the ground reaches none 286ms
+     × river CITY 9: no outward course ends within 5 degrees of west; the one solved again goes down along the river 18340ms
+   ❯ a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) (12)
+     ✓ frameEnds: straight on where that is at most two lattice steps away, then the foot on the nearest side; an edge nearly along the frame gives the foot alone 1ms
+     ✓ toEdge: a course ends at its first rim node, or, where its way there from its first node at the edge is longer than 75 m, at that node (c-03 S12) 14ms
+     ✓ toEdge: the way counts from the first node at the edge that comes after one farther in (c-03 S12) 35ms
+     ✓ toEdge: with water before the frame at the cut the road goes on to the first of all its next nodes at the edge with a dry way, else to its first rim node, else it is cut there (c-03 S12) 24ms
+     ✓ frameEnds: from a road cut more than a step and a half before the frame it goes on straight, or at some 30 degrees to the side, no farther than the corner; nearer than that all is as it was (c-03 S12) 5ms
+     ✓ rimByGround: a node with dry ground before the frame goes before a nearer one without; of equals the nearest, then the lower index 220ms
+     ✓ a cut that would fall in the middle of a bridge moves on to its far bank 2439ms
+     ✓ flat CITY 61: no last piece of a road out is longer than 121 m (4 097 m on the way of gate:1 before c-03 S7) 9805ms
+     × river CITY 10: every road out ends on the map border, one of them straight on where the nearest side is across water 11569ms
+     ✓ flat CITY 1 to 5: every road out ends on the map border, or where every way to it is water; some course is cut at the edge 38066ms
+     ✓ river CITY 1 to 5: every road out ends on the map border, or where every way to it is water; some course is cut at the edge 48832ms
+     ✓ relief-60 CITY 1 to 5: every road out ends on the map border, or where every way to it is water; some course is cut at the edge 76740ms
+ ✓ |layout| test/backbone/graph.test.ts (32 tests) 12645ms
+   ✓ a fold whose join crosses the kept course (c-03 S5; Q187 (b)) (9)
+     ✓ any two simple lattice courses: the folded part is simple, keeps its pins and held points in order, and is the routed one where no fold is taken 5251ms
+   ✓ a merge that makes a route cross itself (c-03 S5) (6)
+     ✓ any two simple lattice courses, their junctions merged at 20 m: each is simple and keeps its pins and held points where the merge puts them (c-03 S6; N-s5-2) 7172ms
+ ✓ |layout| test/backbone/meet.test.ts (25 tests) 61167ms
+   ✓ two streets that meet off the lattice share a point (row Q301) (11)
+     ✓ three streets, two of them with a common point: it gives way in both or in neither, in every order of the three 2455ms
+   ✓ such a street is committed (row Q324) (2)
+     ✓ 1 200 made streets: no other is refused than the ones named; every way is one open path between its ends, and the held point is on the street 17712ms
+   ✓ a road's end at the map's edge (rows Q347, Q362) (9)
+     ✓ relief-3000 at the test size 61: a street of gate:0 runs through gate:2, and no street ends beside another 8074ms
+     ✓ relief-3000 at the test size 64: a street of gate:2 runs through gate:0, and no street ends beside another 11004ms
+     ✓ relief-3000 at the test size 81: a street of gate:0 runs through gate:2, and no street ends beside another 5833ms
+     ✓ relief-3000 at the test size 89: a street of gate:1 runs through gate:2, and no street ends beside another 4685ms
+     ✓ small river 58: the road of gate 0 leaves by the west side and does not go round the town (1 161 m for 184) 564ms
+     ✓ river at the test size { size: [Object], site: [Object], …(3) } 30: the road of gate:2/out ends on the frame 4383ms
+     ✓ river CITY { size: [Object], site: [Object], …(1) } 21: the road of gate:4/out ends on the frame 5700ms
+ ✓ |layout| test/backbone/route.test.ts (18 tests) 2245ms
+   ✓ F-ROUTE's slope and unserved rungs on a synthetic impassable edge (§5.2; C-0085) (3)
+     ✓ a 1 m step is too steep for through (0.01) but not for primary: the route relaxes one class 322ms

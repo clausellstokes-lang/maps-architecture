@@ -1,0 +1,113 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s12/plat
+
+ ❯ |layout| test/backbone/outward.test.ts (30 tests | 3 failed | 22 skipped) 3053ms
+   ❯ a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) (10)
+     × 50 m inside, on an edge at 27 degrees to that side: at 30 degrees to it; across water on that way alone, the foot (c-03 S12) 1529ms
+   ❯ a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) (12)
+     × frameEnds: straight on where that is at most two lattice steps away, then the foot on the nearest side; an edge nearly along the frame gives the foot alone 10ms
+     × frameEnds: from a road cut more than a step and a half before the frame it goes on straight, or at some 30 degrees to the side, no farther than the corner; nearer than that all is as it was (c-03 S12) 3ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 6 passed | 46 skipped (55)
+   Start at  07:36:07
+   Duration  12.68s (transform 58%, tests 25%, import 16%, setup 1%)
+
+  Transform  |layout| transforming modules took 7.05s · 58% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -210409300 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-210409300 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > 50 m inside, on an edge at 27 degrees to that side: at 30 degrees to it; across water on that way alone, the foot (c-03 S12)
+AssertionError: expected [ { at: { x: 93900, y: 1176 } }, …(2) ] to deeply equal [ { at: { x: 93900, y: 1176 } }, …(2) ]
+
+- Expected
++ Received
+
+@@ -12,10 +12,10 @@
+      },
+    },
+    {
+      "at": {
+        "x": 100000,
+-       "y": 11876,
++       "y": 3376,
+      },
+      "pin": "frame",
+    },
+  ]
+
+ ❯ test/backbone/outward.test.ts:140:34
+    138|     const dry = eastRoad(5000, [], 2200, 6100);
+    139|     const x1 = dry.node.x + 5000;
+    140|     expect(dry.points.slice(-3)).toEqual([{ at: dry.before }, { at: dr…
+       |                                  ^
+    141|     // A pool of 10 cm half way to that place, then one there and one …
+    142|     const pool = (y: number): LatticePoint[] => [P(x1 - 2505, y - 5), …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > frameEnds: straight on where that is at most two lattice steps away, then the foot on the nearest side; an edge nearly along the frame gives the foot alone
+AssertionError: expected [ { …(2) }, { …(2) } ] to deeply equal [ { …(2) }, { …(2) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 9999,
+-       "y": 10000,
++       "x": 10000,
++       "y": 5000,
+      },
+-     "beyond": true,
++     "beyond": false,
+    },
+    {
+      "at": {
+-       "x": 10000,
+-       "y": 5000,
++       "x": 9999,
++       "y": 10000,
+      },
+-     "beyond": false,
++     "beyond": true,
+    },
+  ]
+
+ ❯ test/backbone/outward.test.ts:427:66
+    425|     // The ray of this last edge meets the north side 50.004 m on: ove…
+    426|     expect(frameEnds(P(9900, 2000), P(9937, 5000), FRAME, STEP)).toEqu…
+    427|     expect(frameEnds(P(9900, 2000), P(9937, 5000), FRAME, 2600)).toEqu…
+       |                                                                  ^
+    428|     // A slant edge 40 m from the frame, 44.7 m along its ray.
+    429|     expect(frameEnds(P(5000, 5000), P(6000, 5500), FRAME, STEP)).toEqu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > frameEnds: from a road cut more than a step and a half before the frame it goes on straight, or at some 30 degrees to the side, no farther than the corner; nearer than that all is as it was (c-03 S12)
+AssertionError: expected [ '100000,50000', '100000,58321' ] to deeply equal [ '100000,58321', '100000,50000' ]
+
+- Expected
++ Received
+
+  [
+-   "100000,58321",
+    "100000,50000",
++   "100000,58321",
+  ]
+
+ ❯ test/backbone/outward.test.ts:536:28
+    534|     };
+    535|     // 50 m from the side. At 31 degrees to it straight on; at 29 it i…
+    536|     expect(ends(5000, 31)).toEqual(['100000,58321', '100000,50000']);
+       |                            ^
+    537|     expect(ends(5000, 29)).toEqual(['100000,58500', '100000,50000']);
+    538|     expect(ends(5000, 151)).toEqual(['100000,41500', '100000,50000']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

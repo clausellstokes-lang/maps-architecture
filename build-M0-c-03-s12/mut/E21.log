@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s12/plat
+
+ ❯ |layout| test/backbone/outward.test.ts (30 tests | 1 failed | 22 skipped) 5783ms
+   ❯ a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) (12)
+     × frameEnds: from a road cut more than a step and a half before the frame it goes on straight, or at some 30 degrees to the side, no farther than the corner; nearer than that all is as it was (c-03 S12) 16ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 8 passed | 46 skipped (55)
+   Start at  07:33:11
+   Duration  11.36s (tests 53%, transform 33%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.64s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 606617531 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=606617531 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > frameEnds: from a road cut more than a step and a half before the frame it goes on straight, or at some 30 degrees to the side, no farther than the corner; nearer than that all is as it was (c-03 S12)
+AssertionError: expected [ '100000,59020', '100000,50000' ] to deeply equal [ '100000,58500', '100000,50000' ]
+
+- Expected
++ Received
+
+  [
+-   "100000,58500",
++   "100000,59020",
+    "100000,50000",
+  ]
+
+ ❯ test/backbone/outward.test.ts:537:28
+    535|     // 50 m from the side. At 31 degrees to it straight on; at 29 it i…
+    536|     expect(ends(5000, 31)).toEqual(['100000,58321', '100000,50000']);
+    537|     expect(ends(5000, 29)).toEqual(['100000,58500', '100000,50000']);
+       |                            ^
+    538|     expect(ends(5000, 151)).toEqual(['100000,41500', '100000,50000']);
+    539|     expect(ends(5000, 0)).toEqual(['100000,58500', '100000,50000']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s12/plat
+
+ ❯ |layout| test/backbone/outward.test.ts (30 tests | 1 failed | 22 skipped) 10062ms
+   ❯ a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) (12)
+     × a cut that would fall in the middle of a bridge moves on to its far bank 2012ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 8 passed | 46 skipped (55)
+   Start at  07:35:00
+   Duration  21.79s (tests 48%, transform 42%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 8.76s · 42% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1260641780 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1260641780 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > a cut that would fall in the middle of a bridge moves on to its far bank
+AssertionError: expected 3830 to be 3831 // Object.is equality
+
+- Expected
++ Received
+
+- 3831
++ 3830
+
+ ❯ test/backbone/outward.test.ts:612:74
+    610|     const id = `gate:${String(g.ordinal)}/out`;
+    611|     expect(r.unserved).toEqual([]);
+    612|     expect(r.outward.find((x) => x.ordinal === g.ordinal)?.nodes.at(-1…
+       |                                                                          ^
+    613|     const part = r.routes.find((q) => q.id === id);
+    614|     expect(part?.spans.map((x) => x.bridge)).toEqual([deck.id]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
