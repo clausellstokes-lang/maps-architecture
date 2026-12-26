@@ -182,9 +182,9 @@ describe('a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7),
     expect(far.s.levelSet.outline).toEqual(dry.levelSet.outline);
   });
 
-  // A town of 6 ha whose plaza stands less than 38 m from the river at x 39 – 79 m: no quay fits between, so the river does not
-  // bound it (C-0800 (2)) and its walls cross. One deck, 140 m south, over which gate 1's road leaves the stage; the west bank
-  // stands 20 cm past the gate. Of seeds 1 to 17 the first with such a gate (bands from x 30 to 60 m, decks 80 to 200 m off).
+  // A first wall of 6 ha, the river at x 39 – 79 m under the plaza's east corner: no quay fits between the two, so the river does not
+  // bound the town (C-0800 (2)) and its walls cross it. One deck, 140 m south, over which gate 1's road leaves the stage; the west
+  // bank stands 20 cm past the gate. Of seeds 1 to 17 the first with such a gate (banks at x 30 to 60 m, decks 80 to 200 m off).
   const x0 = 3_904;
   const band = [P(x0, -100_000), P(x0 + 4_000, -100_000), P(x0 + 4_000, 100_000), P(x0, 100_000)];
   const beyond = (faces: Ring[]): Site => smallSite(17, { water: { faces, decks: [{ id: 'bridge:0', a: P(x0, -14_000), b: P(x0 + 4_000, -14_000) }] } });
@@ -310,7 +310,7 @@ describe('an edge that hugs the shore from end to end is shut and the route solv
     expect(s.levelSet.selected).toEqual(dry.levelSet.selected);
     expect(s.report.work['route.nodes']).toBeGreaterThan(dry.report.work['route.nodes']);
     expectOnePointEach(s, [pond]);
-    // The new road leaves beside gate 1's: the course would touch itself between them, and the wall is the traced one.
+    // Here the course touches itself and is not taken: the wall is the trace, its gates where the slice has them (C-0650 (4)).
     expectCommits(s, [pond], { laid: false, why: 'touches itself' });
   });
 
