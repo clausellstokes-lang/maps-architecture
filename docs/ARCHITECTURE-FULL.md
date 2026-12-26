@@ -6,7 +6,7 @@
 
 | file | sha256 (16) | lines |
 |---|---|---|
-| `docs/ARCHITECTURE.md` | cfb04c9f4606d652 | 24982 |
+| `docs/ARCHITECTURE.md` | 560766e3fbf73e5f | 25000 |
 | `docs/volumes/INDEX.md` | f444e98f6f48e0e8 | 262 |
 | `docs/volumes/V01-neighbourhoods.md` | 4e91e64b71cf8619 | 3772 |
 | `docs/volumes/V02-buildings.md` | e55b173f223febdf | 4256 |
@@ -1054,13 +1054,17 @@ Rules that make it the single spatial truth:
 
    **Dissolution.** `clearFiner` (regeneration, undo) and `removeEdges` remove edges and roles, then dissolve each vertex
    left with degree 2 that carries the `split` flag, no vertex role and no pin, and whose two remaining edges carry
-   identical role sets and one birth level.
+   identical role sets and one birth level, on a run it split (demotion (b), below). Where its rows alone name that run,
+   it leaves only within 1.42 cm (twice the hot pixel) of the edge restored, and only if that edge comes within `minEdge`
+   of no vertex of the run's level or coarser but its own two ends; else it stays, flag and all, and a later batch asks
+   again. A finer vertex is never read there: the clearance row (§3.10) refuses a removal that would leave one too near
+   an edge.
 
    **The `split` flag** marks a vertex whose dissolution restores exactly the edge it was created on. It is set when the
    vertex is created on an existing edge (a split foot, a crossing, every Steiner vertex) and cleared (a) by a promotion
    that makes it a coarse chain's own vertex — a prepared contact (§3.3 rule 3) or a stretch end (§3.4); (b) by a move
    of it, or of the nearest vertex beside it on a run it split, as §3.6's "split flag under moves" states; (c) by a
-   removal that breaks the run it split (demotion (b)) or leaves the vertex to its own chain alone (*The `shape` row*,
+   removal that breaks every run it split (demotion (b)) or leaves the vertex to its own chain alone (*The `shape` row*,
    below). A promotion onto the route it already lies on (§3.6 candidate (b)) keeps it. A chain's own shape vertices
    never carry it.
 
@@ -1096,12 +1100,17 @@ Rules that make it the single spatial truth:
    * (a) *edges:* an edge whose remaining rows are all above its birth level takes the lowest of them — a quay on an old
      shore stretch, left with its `way` row when a moved river takes the `shore` and `bank` rows, becomes L1, as does a
      wall on an old bank, so the L0 view stays land and water only (rule 1);
-   * (b) *flags:* a `split` vertex keeps its flag only while a run it split survives the batch whole — a pair of its
-     incident edges of its lowest incident level that it lies on (within the hot pixel, 0.71 cm, of a segment joining a
-     vertex of the run on one side of it to one on the other: the two edges of a chain's own corner are no such pair)
-     and that carried identical rows of that level before the batch (the rows the batch strips left out) still exists
-     after it, at one level, with identical rows (a crossing has two such pairs, a T-junction one); otherwise the
-     flag is cleared (where a quay left the old shore stretch it shared, that point becomes a shape vertex of the quay; a
+   * (b) *flags:* a `split` vertex keeps its flag while a run it split survives the batch: while two of its incident
+     edges of one level, on such a run, are after the batch two live edges of one level that carry a row of that level in
+     common. Whatever else rides along, begins or ends on either side does not matter, and a row the batch itself wrote on
+     both sides counts, so a rekey renames a run and does not break it. Pairs of every level are read; two edges of
+     different levels, before or after the batch, are no pair. *A run it split* is one the vertex lies on, within the hot
+     pixel (0.71 cm) of the segment between its two neighbours (the two edges of a chain's own corner are no such pair),
+     or one its rows name: an entity with a row on both edges, on exactly two of the vertex's edges, without a `shape` row
+     there, the vertex within 1.42 cm of that segment. Both are read on the arena as the batch found it, in the level
+     view of the pair: its rows, its edges, and as neighbours the next vertices of that level or coarser along the run.
+     Where no such run survives, the flag is cleared (where a quay left the old shore stretch it shared, that point becomes
+     a shape vertex of the quay; a
      quay that shared the whole stretch on both sides of a street end keeps that end restorable). A vertex from which
      the batch strips its last vertex role row other than knot rows and `shape` rows loses its kernel `pinned` flag,
      since a pin guards
@@ -1115,18 +1124,25 @@ Rules that make it the single spatial truth:
      over land by moved water takes its way's level at once when its `deck_end` rows are L1 (a preparation batch placed
      them), and keeps L0, with no L0 edge at it, while they are L0 (an L0 batch placed them; which batches place them at
      which level is §4.2 S1 (5)'s), until F-REDERIVE removes the deck's `deck` and `deck_end` rows (§7.3 (b) 9). Then
-     the dissolution rule; then **split restoration**: a `split` vertex whose incident edges of its level or coarser are
+     the dissolution rule and **split restoration**, asked of each vertex in this one pass, so that a coarse level comes
+     out the same whether or not a finer one is there: a `split` vertex whose incident edges of its level or coarser are
      exactly two, of one level, with identical rows of its level or coarser, and which carries no vertex role row of its
      level or coarser and no pin but still meets finer edges or carries finer vertex role rows (the vertex dissolution
      would take but for that finer geometry), takes the lowest level among those finer edges and rows and keeps its
-     flag. The flag is the whole guard: it stands only while neither the vertex nor its neighbours on the run have
-     moved since it split the run (clearing (b)), so restoring it gives the run's route before its promotion, changed
-     only by the same-level vertices added or removed since, which move nothing.
+     flag, under the same bound and with the same clear edge as the dissolution. The flag stands only while neither the
+     vertex nor its neighbours on the run have moved since it split the run (clearing (b)), so restoring it gives the
+     run's route before its promotion, changed only by the same-level vertices added or removed since, which move
+     nothing by more than that bound. Neither the dissolution rule nor split restoration takes a vertex out of a level
+     coarser than the batch's (§3.3: no finer batch moves a coarser level): such a vertex, promoted by a coarser chain
+     laid over a finer chain's point, stays as it is, flag and all, when that finer chain goes, and the next batch of its
+     level that touches it asks again. Two kinds of vertex stay on a run for good, both lawful: a chain's own point that
+     stood first, with another chain laid along it later; and a split that stood farther than 1.42 cm off what its
+     neighbours left when they went.
 
    So a plot-line end or footprint corner that II.1 (3)'s neighbour step promoted to L2 returns to its level when the
    street is removed — by an undo, the district's reroll or any later edit — and the kerb's L2 route, index and digest
    are those before the step (restored vertex for vertex on 100 000 of 100 000 random routes,
-   `docs/validation/bench/fixall_kernel_r4_checks.out` A, and, with the flag as the whole guard, by construction for any
+   `docs/validation/bench/fixall_kernel_r4_checks.out` A, and, with the flag and the bound as the guard, by construction for any
    number of later same-level vertices on that route). A promoted vertex that a move has unflagged stays in the coarser
    route, which is then its true shape. Each demotion re-indexes the items it changes (§3.3 "No item changes in place")
    and re-walks the faces beside a demoted edge at the levels it no longer bounds (§3.6 step 5); the per-level digests
@@ -5691,7 +5707,8 @@ whole-step validation. The rules, in the order the step applies them:
   the segment between its endpoints (a re-seated Steiner vertex keeps its flag, so a later `clearFiner` dissolves it and
   the next derivation meets the clean coarser edge); and (b′) of every flagged vertex it does **not** move that is of the
   same level as a run it split — a same-level split foot or crossing, or a vertex promoted onto that run — when the
-  nearest vertex of that level or coarser beside it along that run moves in the step (a re-seat or a slide included):
+  nearest vertex of that level or coarser beside it along that run moves in the step (a re-seat or a slide included;
+  a run is here two edges of one level at the vertex that carry a row of that level in common, as in §2.2 rule 3 (b)):
   the run's line has moved from under it, so dissolving it, or restoring it by demotion, would no longer give the edge it
   split. A Steiner vertex of a coarser run keeps its flag, because it is re-seated with that run. So a warped same-level
   T-junction or crossing becomes a shape vertex of the warped chains — whether the warp moved it or only the chain around
@@ -5701,7 +5718,8 @@ whole-step validation. The rules, in the order the step applies them:
   rule, in the order above) and the **whole step** is validated: every edge incident to a moved vertex — including edges
   between two moved vertices and the edges at re-seated or sliding Steiner vertices — is at least `minEdge` long and is
   tested against the index for crossings; every unmoved vertex is tested against the triangles swept by the moved edges;
-  no two vertices may land on one lattice point; no held vertex moved; the clearance invariant holds; and the edit
+  no two vertices may land on one lattice point; no held vertex moved; every re-seated or sliding vertex that moves, or
+  an end of whose route moves, stands within the placement bound of its route (§3.10); the clearance invariant holds; and the edit
   layer's `recordCheck` passes (§7.4's held point records, §2.6's wing-carrying rule and rule 4's tiered test, run after
   the kernel's own checks pass and stopping at the first failing building in address order). On failure the step's
   strength is halved globally — deterministic, at most 8 halvings, after which the step is a reported no-op. The commit
