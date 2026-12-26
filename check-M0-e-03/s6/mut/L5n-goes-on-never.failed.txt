@@ -1,0 +1,2 @@
+hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one `basin`, river from 160°, three tributaries, seed 1: the third ends at another river's shore and stands; the piece beyond is named, where its course goes on
+hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump its last sound water at an earlier shore: it stands, the piece beyond named, where the course goes on; in dry land: refused by name

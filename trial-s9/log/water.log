@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/s9-wt/plat
+
+ ❯ |site| test/water/hardening-s6.test.ts (38 tests | 2 failed) 3875ms
+   ❯ LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one (10)
+     × `basin`, river from 160°, three tributaries, seed 1: the third ends at another river's shore and stands; the piece beyond is named, where its course goes on 789ms
+     × `basin`, coarse, river from 80°, three tributaries, seed 1: the third would end in dry land, no part of it left out: refused by name 259ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one > `basin`, river from 160°, three tributaries, seed 1: the third ends at another river's shore and stands; the piece beyond is named, where its course goes on
+AssertionError: expected 'mended on the kernel\'s rings: its ba…' to match /a part of 1186 m² at \(71310, 19268\)…/
+
+- Expected:
+/a part of 1186 m² at \(71310, 19268\) left out$/
+
++ Received:
+"mended on the kernel's rings: its banks drawn onto the shore they lie beside, a part of 1555 m² at (66861, -72511) left out, where its course goes on, a part of 1266 m² at (71310, 19268) left out"
+
+ ❯ test/water/hardening-s6.test.ts:220:17
+    218|     const why = out.report.fallbacks.filter((f) => f.id === 'water:tri…
+    219|     expect(why).toContain('a part of 1555 m² at (66861, -72511) left o…
+    220|     expect(why).toMatch(/a part of 1186 m² at \(71310, 19268\) left ou…
+       |                 ^
+    221|   });
+    222|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one > `basin`, coarse, river from 80°, three tributaries, seed 1: the third would end in dry land, no part of it left out: refused by name
+AssertionError: expected [] to deeply equal [ { id: 'water:tributary:2', …(1) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "id": "water:tributary:2",
+-     "reason": "refused",
+-   },
+- ]
++ []
+
+ ❯ test/water/hardening-s6.test.ts:226:32
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 15 passed (16)
+      Tests  2 failed | 214 passed (216)
+   Start at  06:44:06
+   Duration  71.34s (tests 86%, import 8%, transform 5%, setup 1%)
+

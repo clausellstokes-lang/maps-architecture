@@ -1,0 +1,143 @@
+{
+ "barbs": {
+  "rings": 5,
+  "proofsPass": 5,
+  "near": 0,
+  "far": 5,
+  "rawRefusedNear": 0,
+  "rawRefusedFar": 0,
+  "cleanedChanged": 0,
+  "cleanedRefusedNear": 0,
+  "cleanedRefusedFar": 0,
+  "cleanNull": 0,
+  "worstLossCm2": 0,
+  "examples": []
+ },
+ "endAtShore": {
+  "land 0 cm before the earlier shore": [
+   "shards dropped"
+  ],
+  "land 1 cm before the earlier shore": [
+   "shards dropped"
+  ],
+  "land 60 cm before the earlier shore": [
+   "shards dropped"
+  ],
+  "land 97 cm before the earlier shore": [
+   "shards dropped"
+  ],
+  "land 98 cm before the earlier shore": [
+   "shards dropped"
+  ],
+  "land 99 cm before the earlier shore": "its sound parts end in dry land",
+  "land 100 cm before the earlier shore": "its sound parts end in dry land",
+  "land 101 cm before the earlier shore": "its sound parts end in dry land",
+  "land 102 cm before the earlier shore": "its sound parts end in dry land",
+  "land 150 cm before the earlier shore": "its sound parts end in dry land"
+ },
+ "endAtEdge": {
+  "land 0 cm before the arena's edge": [
+   "shards dropped"
+  ],
+  "land 60 cm before the arena's edge": [
+   "shards dropped"
+  ],
+  "land 98 cm before the arena's edge": [
+   "shards dropped"
+  ],
+  "land 99 cm before the arena's edge": [
+   "shards dropped"
+  ],
+  "land 100 cm before the arena's edge": "its sound parts end in dry land",
+  "land 101 cm before the arena's edge": "its sound parts end in dry land",
+  "land 102 cm before the arena's edge": "its sound parts end in dry land"
+ },
+ "stump": {
+  "part 1598 cm long, width 800": "no sound part as long as twice its width of 800 cm",
+  "part 1599 cm long, width 800": "no sound part as long as twice its width of 800 cm",
+  "part 1600 cm long, width 800": [
+   "shards dropped"
+  ],
+  "part 1601 cm long, width 800": [
+   "shards dropped"
+  ]
+ },
+ "firstBody": null,
+ "headInLand": [
+  "shards dropped"
+ ],
+ "secondSetStands": [
+  [
+   24000,
+   300
+  ],
+  [
+   30000,
+   300
+  ],
+  [
+   30000,
+   1100
+  ],
+  [
+   24000,
+   1100
+  ]
+ ],
+ "folds": {
+  "crossing at 20 degrees": {
+   "m2": 719.97,
+   "afterTheCleanAlone": 719.97,
+   "afterStep1": 261.1236,
+   "how": [
+    "a fold along the shore dropped"
+   ],
+   "left": null,
+   "provedAlone": 719.97
+  },
+  "crossing at 25 degrees": {
+   "m2": 719.84405,
+   "afterTheCleanAlone": 719.84405,
+   "afterStep1": 282.62605,
+   "how": [
+    "a fold along the shore dropped"
+   ],
+   "left": null,
+   "provedAlone": 719.84405
+  },
+  "crossing at 29 degrees": {
+   "m2": 720.3061,
+   "afterTheCleanAlone": 720.3061,
+   "afterStep1": 295.1769,
+   "how": [
+    "a fold along the shore dropped"
+   ],
+   "left": null,
+   "provedAlone": 720.3061
+  },
+  "crossing at 31 degrees": {
+   "m2": 720.14705,
+   "afterTheCleanAlone": 720.14705,
+   "afterStep1": 720.14705,
+   "how": [],
+   "left": null,
+   "provedAlone": 720.14705
+  },
+  "crossing at 45 degrees": {
+   "m2": 720.3765,
+   "afterTheCleanAlone": 720.3765,
+   "afterStep1": 720.3765,
+   "how": [],
+   "left": null,
+   "provedAlone": 720.3765
+  },
+  "crossing at 90 degrees": {
+   "m2": 720,
+   "afterTheCleanAlone": 720,
+   "afterStep1": 720,
+   "how": [],
+   "left": null,
+   "provedAlone": 720
+  }
+ }
+}

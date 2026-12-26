@@ -1,0 +1,10 @@
+hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one `basin`, coarse, river from 80°, three tributaries, seed 1: the third would end in dry land, no part of it left out: refused by name
+hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one by hand: a shard of 0.5 m² beside a later body's part goes and the part stands; for a first body the same two rings stay refused `rings meet`
+hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one by hand: a part in a film along the shore is left out with its area, the larger part stands; where the film is the larger, or the body is the first, the refusal stands
+hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one by hand: the parts kept are the larger by area, never the equal
+hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one by hand: two parts that pass one by one and stand 40 cm apart stay refused; a part whose side runs through the earlier body's water is left out
+hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump its last sound water at an earlier shore: it stands, the piece beyond named, where the course goes on; in dry land: refused by name
+hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump a metre of land before the shore stands, more does not; the edge of the arena ends a course too
+hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump a chain that ends in the part's water past its last whole metre stands, one that never enters it does not, though it starts at the arena's edge
+hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump a kept part of twice the width stands, one a centimetre shorter is refused by name
+hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump the ring sets are read in order: the first that stands is taken, and where none does the first one's text is given

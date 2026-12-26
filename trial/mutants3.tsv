@@ -1,0 +1,7 @@
+R3-half-not-read	      Tests  1 failed | 30 passed (31)
+S1-mouth-never	      Tests  1 failed | 30 passed (31)
+S2-mouth-always	      Tests  3 failed | 28 passed (31)
+S3-short-not-read	      Tests  1 failed | 30 passed (31)
+S4-strict	      Tests  1 failed | 30 passed (31)
+S5-half-for-width	      Tests  1 failed | 30 passed (31)
+control	      Tests  31 passed (31)

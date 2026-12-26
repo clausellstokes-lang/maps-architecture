@@ -1,0 +1,506 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-e-03/s6/m1
+
+ ❯ |site| test/water/hardening-s6.test.ts (38 tests | 13 failed) 2210ms
+   ✓ LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean (12)
+     ✓ by hand, turn 0: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits 63ms
+     ✓ by hand, turn 1: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits 16ms
+     ✓ by hand, turn 2: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits 13ms
+     ✓ by hand, turn 3: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits 15ms
+     ✓ by hand, turn 4: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits 11ms
+     ✓ by hand, turn 5: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits 12ms
+     ✓ by hand, turn 6: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits 16ms
+     ✓ by hand, turn 7: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits 9ms
+     ✓ by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a corner over 60° stays though its edge is under 26 cm; a corner on the arena's edge or a shore stays 2ms
+     ✓ by hand: the needles go first, so a ring without a barb once they are gone is the ring they leave 0ms
+     ✓ by hand: a barb that goes leaves a needle, and the needle goes too; two barbs of one ring both go 0ms
+     ✓ the slice of relief-3000 `default` 683 as its river ran on M0-e-03 S7's tree: the fast ring stands, S1 commits it on the first try 202ms
+   ✓ LINE 4 (Q289 (a)): a river along the arena's edge holds its side (2)
+     ✓ a river 8 m wide that leaves the west edge by 1.2 m in 200 m: the kernel's ring holds the edge on both sides of its inlet 10ms
+     ✓ by hand: the edge step moves a vertex 37 cm off the edge and leaves one 38 cm off it 0ms
+   ✓ LINE 1 (Q205, L26): the stage reads the refused body from the kernel's field (7)
+     ✓ P1: a refusal whose field names the tributary's shore, its text naming none: the tributary is left out `refused`, the river commits 57ms
+     ✓ P2: the field naming the river: the stage refuses, no further rung 33ms
+     ✓ P3: the field naming the estuary: the river stands whole, no estuary 33ms
+     ✓ P4: a text naming the tributary and no field: the stage stops with that text 28ms
+     ✓ P5: a field of another role: the stage stops with that text 23ms
+     ✓ P6: a text naming the estuary and no field: the stage stops with that text 17ms
+     ✓ the kernel's own refusals: on the four rings of Q20 the old expression, read off the text, names what the field names 270ms
+   ❯ LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one (10)
+     ✓ Q313: `valleyWithCrater`, river from 270°, tributaries from 0° and 180°, seed 1, mouth none: the 64 m tributary beside the other's exit stands 178ms
+     ✓ Q313: `valleyWithCrater`, river from 270°, tributaries from 0° and 180°, seed 1, mouth estuary: the 64 m tributary beside the other's exit stands 147ms
+     × `basin`, river from 240°, two tributaries, seed 1: the kernel's ring of the second, refused `not simple`, is mended beside the first 213ms
+     × `basin`, river from 120°, three tributaries, seed 1: of the third, cut into parts by the others, one part of 719 m² is left out and named; the rest stands 287ms
+     × `basin`, river from 160°, three tributaries, seed 1: the third ends at another river's shore and stands; the piece beyond is named, where its course goes on 379ms
+     × `basin`, coarse, river from 80°, three tributaries, seed 1: the third would end in dry land, no part of it left out: refused by name 154ms
+     × by hand: a shard of 0.5 m² beside a later body's part goes and the part stands; for a first body the same two rings stay refused `rings meet` 1ms
+     × by hand: a part in a film along the shore is left out with its area, the larger part stands; where the film is the larger, or the body is the first, the refusal stands 1ms
+     × by hand: the parts kept are the larger by area, never the equal 6ms
+     × by hand: two parts that pass one by one and stand 40 cm apart stay refused; a part whose side runs through the earlier body's water is left out 1ms
+   ❯ LINE 5: where a body that lost a part may end, and the stump (5)
+     × its last sound water at an earlier shore: it stands, the piece beyond named, where the course goes on; in dry land: refused by name 1ms
+     × a metre of land before the shore stands, more does not; the edge of the arena ends a course too 1ms
+     × a chain that ends in the part's water past its last whole metre stands, one that never enters it does not, though it starts at the arena's edge 0ms
+     × a kept part of twice the width stands, one a centimetre shorter is refused by name 1ms
+     × the ring sets are read in order: the first that stands is taken, and where none does the first one's text is given 0ms
+   ✓ LINE 2 (N-s5c-1, N-s5c-2): `provedRings` at 4 m² exactly, and the hole as it was made (2)
+     ✓ a hole the clean leaves at 4 m² is kept and proved, one 1 cm lower is dropped 4ms
+     ✓ a ring made a hole whose clean winds the other way is dropped as a hole; its mirror, made an outer ring, is proved 0ms
+ ✓ |site| test/water/mouths.test.ts (11 tests) 1595ms
+   ✓ LINE 4: a mouth the overlay left beside its shore (N-s5c-4) (11)
+     ✓ valley, river from 200°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 411ms
+     ✓ basin, river from 0°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 420ms
+ ✓ |site| test/water/exit-bar.test.ts (2 tests) 26673ms
+   ✓ the exit bar: S1's L0 batch on 100 river seeds (§4.2 S1 (5), (8), (9); §16 M0 (e)) (2)
+     ✓ 100 seeds on the CITY rung (100 ha frame): every commit holds every hard invariant, every deck_end resolves, sites ≥ 40 m apart, every deck within ±10° of the averaged flow's normal 12011ms
+     ✓ three full CITY frames, among them a ring the fast path refuses (the kernel's buffer takes it): the same checks 14660ms
+ ✓ |site| test/water/hardening-s4.test.ts (6 tests) 4557ms
+   ✓ Q114: a bank outfall the snap moves across a hydro cell edge takes the cell holding its moved point (2)
+     ✓ seed 1 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 365ms
+     ✓ seed 2 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 308ms
+   ✓ Q122 (S1): a ring the clean leaves under SLIVER_AREA_CM2 is dropped before the proofs — relief-3000 seed 184 commits (2)
+     ✓ relief-3000 (default configuration) seed 184: the river's fast ring refused once, the kernel's ring with its two islets commits — S1 no longer refuses the lawful river 3737ms
+ ✓ |site| test/water/outfalls-rows.test.ts (8 tests) 3115ms
+   ✓ a body's cells by rows give the outfalls the reading of every side gives: hand-built water (5)
+     ✓ rings drawn on the half-cell lattice, crossing themselves or not 1249ms
+   ✓ the river fixtures' outfalls (3)
+     ✓ seed 2, rolling: the same list, no centre read against every side 417ms
+     ✓ seed 5, hilly: the same list, no centre read against every side 349ms
+ ✓ |site| test/water/stage.test.ts (10 tests) 2110ms
+   ✓ §4.1's S1 row under a hand-built StageContext (C-0123) (10)
+     ✓ the outer ring is the first L0 chain, committed alone: every L0 face has a boundary before any water exists 439ms
+     ✓ note 10: a deck end the insertion moves is the site's deck — each site and its Bridge read back from the committed deck_end vertices 306ms
+     ✓ deterministic: two runs on fresh arenas give the same arena, water, sites, land and outfalls 342ms
+ ✓ |site| test/water/one-door.test.ts (2 tests) 1986ms
+   ✓ the water stage under the one door (M0-e-01, range.test.ts) (2)
+     ✓ no source of src/water/ writes an Int32Array's cells (a type-checked scan; outfalls.ts among them) 1875ms
+ ✓ |site| test/water/references-row.test.ts (9 tests) 1600ms
+   ✓ Q31: S1 evaluates and reports its declared stage-end row references-resolve (9)
+     ✓ the honest twin: one evaluation reported, passing (the line reads pass with count 1); the row finds zero problems over the committed references 430ms
+ ✓ |site| test/water/hardening-s7.test.ts (46 tests) 1255ms
+ ✓ |site| test/water/slow-rings.test.ts (19 tests) 881ms
+ ✓ |site| test/water/faces.test.ts (8 tests) 115ms
+ ✓ |site| test/water/crossings.test.ts (12 tests) 75ms
+ ✓ |site| test/water/outfalls.test.ts (7 tests) 14ms
+ ✓ |site| test/water/rings.test.ts (13 tests) 19ms
+ ✓ |site| test/water/hardening-s5.test.ts (4 tests) 6ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one > `basin`, river from 240°, two tributaries, seed 1: the kernel's ring of the second, refused `not simple`, is mended beside the first
+AssertionError: expected [ { id: 'water:tributary:1', …(1) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "id": "water:tributary:1",
++     "reason": "refused",
++   },
++ ]
+
+ ❯ test/water/hardening-s6.test.ts:203:32
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one > `basin`, river from 120°, three tributaries, seed 1: of the third, cut into parts by the others, one part of 719 m² is left out and named; the rest stands
+AssertionError: expected [ { id: 'water:tributary:2', …(1) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "id": "water:tributary:2",
++     "reason": "refused",
++   },
++ ]
+
+ ❯ test/water/hardening-s6.test.ts:210:32
+    208|     const { out, failed } = family(basin, 120, [90, -90, 180], 1);
+    209|     expect(failed).toEqual([]);
+    210|     expect(out.report.dropped).toEqual([]);
+       |                                ^
+    211|     expect(out.report.fallbacks.filter((f) => f.id === 'water:tributar…
+    212|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one > `basin`, river from 160°, three tributaries, seed 1: the third ends at another river's shore and stands; the piece beyond is named, where its course goes on
+AssertionError: expected [ { id: 'water:tributary:2', …(1) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "id": "water:tributary:2",
++     "reason": "refused",
++   },
++ ]
+
+ ❯ test/water/hardening-s6.test.ts:217:32
+    215|     const { out, failed } = family(basin, 160, [90, -90, 180], 1);
+    216|     expect(failed).toEqual([]);
+    217|     expect(out.report.dropped).toEqual([]);
+       |                                ^
+    218|     const why = out.report.fallbacks.filter((f) => f.id === 'water:tri…
+    219|     expect(why).toContain('a part of 1555 m² at (66861, -72511) left o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one > `basin`, coarse, river from 80°, three tributaries, seed 1: the third would end in dry land, no part of it left out: refused by name
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "meets an earlier body; the kernel's ring: not clear (rings meet); its sound parts end in dry land",
++   "meets an earlier body; the kernel's ring: not clear (rings meet)",
+  ]
+
+ ❯ test/water/hardening-s6.test.ts:227:96
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one > by hand: a shard of 0.5 m² beside a later body's part goes and the part stands; for a first body the same two rings stay refused `rings meet`
+AssertionError: expected null to deeply equal { rings: [ [ …(4) ] ], …(2) }
+
+- Expected:
+{
+  "how": [
+    "shards dropped",
+  ],
+  "rings": [
+    [
+      {
+        "x": 0,
+        "y": 0,
+      },
+      {
+        "x": 1000,
+        "y": 0,
+      },
+      {
+        "x": 1000,
+        "y": 9000,
+      },
+      {
+        "x": 0,
+        "y": 9000,
+      },
+    ],
+  ],
+  "warnings": [],
+}
+
++ Received:
+null
+
+ ❯ test/water/hardening-s6.test.ts:241:104
+    239|     const rings = [box(0, 1000, 9000), pts([[1040, 0], [1140, 0], [114…
+    240|     expect(provedRings(rings, REACH_800, shore)).toBe('not clear (ring…
+    241|     expect(mendedRings([{ rings, cause: 'not clear (rings meet)' }], s…
+       |                                                                                                        ^
+    242|     expect(provedRings(rings, REACH_800, [])).toBe('not clear (rings m…
+    243|     for (const cause of ['not clear (rings meet)', 'not clear (not sim…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one > by hand: a part in a film along the shore is left out with its area, the larger part stands; where the film is the larger, or the body is the first, the refusal stands
+AssertionError: expected null to deeply equal { rings: [ [ …(4) ] ], …(2) }
+
+- Expected:
+{
+  "how": [
+    "a part of 219 m² at (5000, 0) left out",
+  ],
+  "rings": [
+    [
+      {
+        "x": 0,
+        "y": 0,
+      },
+      {
+        "x": 1000,
+        "y": 0,
+      },
+      {
+        "x": 1000,
+        "y": 9000,
+      },
+      {
+        "x": 0,
+        "y": 9000,
+      },
+    ],
+  ],
+  "warnings": [],
+}
+
++ Received:
+null
+
+ ❯ test/water/hardening-s6.test.ts:251:15
+    249|     expect(Math.round(areaM2([f]))).toBe(219);
+    250|     const m = mendedRings([{ rings: [box(0, 1000, 9000), f], cause: 'n…
+    251|     expect(m).toEqual({ rings: [box(0, 1000, 9000)], how: ['a part of …
+       |               ^
+    252|     expect(mendedRings([{ rings: [box(0, 1000, 2100), f], cause: 'not …
+    253|     expect(mendedRings([{ rings: [box(0, 1000, 9000), f], cause: 'not …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one > by hand: the parts kept are the larger by area, never the equal
+AssertionError: expected null to match object { rings: [ [ …(4) ] ] }
+
+- Expected:
+{
+  "rings": [
+    [
+      {
+        "x": 250,
+        "y": 0,
+      },
+      {
+        "x": 750,
+        "y": 0,
+      },
+      {
+        "x": 750,
+        "y": 4372,
+      },
+      {
+        "x": 250,
+        "y": 4372,
+      },
+    ],
+  ],
+}
+
++ Received:
+null
+
+ ❯ test/water/hardening-s6.test.ts:260:26
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one > by hand: two parts that pass one by one and stand 40 cm apart stay refused; a part whose side runs through the earlier body's water is left out
+AssertionError: expected null to deeply equal { rings: [ [ …(4) ] ], …(2) }
+
+- Expected:
+{
+  "how": [
+    "a part of 500 m² at (5000, 0) left out",
+  ],
+  "rings": [
+    [
+      {
+        "x": 0,
+        "y": 0,
+      },
+      {
+        "x": 1000,
+        "y": 0,
+      },
+      {
+        "x": 1000,
+        "y": 9000,
+      },
+      {
+        "x": 0,
+        "y": 9000,
+      },
+    ],
+  ],
+  "warnings": [],
+}
+
++ Received:
+null
+
+ ❯ test/water/hardening-s6.test.ts:267:21
+    265|     const bulge = [pts([[-40_000, -2000], [40_000, -2000], [40_000, 0]…
+    266|     const through = mendedRings([{ rings: [box(0, 1000, 9000), box(500…
+    267|     expect(through).toEqual({ rings: [box(0, 1000, 9000)], how: ['a pa…
+       |                     ^
+    268|   });
+    269| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump > its last sound water at an earlier shore: it stands, the piece beyond named, where the course goes on; in dry land: refused by name
+AssertionError: expected null to match object { rings: [ [ …(4) ] ], …(1) }
+
+- Expected:
+{
+  "how": [
+    "a part of 219 m² at (5000, 0) left out, where its course goes on",
+  ],
+  "rings": [
+    [
+      {
+        "x": 0,
+        "y": 0,
+      },
+      {
+        "x": 1000,
+        "y": 0,
+      },
+      {
+        "x": 1000,
+        "y": 9000,
+      },
+      {
+        "x": 0,
+        "y": 9000,
+      },
+    ],
+  ],
+}
+
++ Received:
+null
+
+ ❯ test/water/hardening-s6.test.ts:280:81
+    278|   it('its last sound water at an earlier shore: it stands, the piece b…
+    279|     const rings = [box(0, 1000, 9000), film];
+    280|     expect(run(rings, [[500, 8950], [500, -1000], [6000, -1000], [6000…
+       |                                                                                 ^
+    281|     expect(run(rings, [[500, 8950], [500, 500], [9000, 500]])).toBe('i…
+    282|     // the course the other way round ends inside the sound part: the …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump > a metre of land before the shore stands, more does not; the edge of the arena ends a course too
+AssertionError: expected null to match object { rings: [ [ …(4) ] ] }
+
+- Expected:
+{
+  "rings": [
+    [
+      {
+        "x": 0,
+        "y": 98,
+      },
+      {
+        "x": 1000,
+        "y": 98,
+      },
+      {
+        "x": 1000,
+        "y": 8098,
+      },
+      {
+        "x": 0,
+        "y": 8098,
+      },
+    ],
+  ],
+}
+
++ Received:
+null
+
+ ❯ test/water/hardening-s6.test.ts:288:56
+    286|   it('a metre of land before the shore stands, more does not; the edge…
+    287|     const line: Pair[] = [[500, 9050], [500, -950]];
+    288|     expect(run([box(0, 1000, 8000, 98), shard], line)).toMatchObject({…
+       |                                                        ^
+    289|     // the last point in the part stands a centimetre in, and the shor…
+    290|     expect(run([box(0, 1000, 8000, 99), shard], line)).toBe('its sound…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump > a chain that ends in the part's water past its last whole metre stands, one that never enters it does not, though it starts at the arena's edge
+AssertionError: expected null to match object { rings: [ [ …(4) ] ] }
+
+- Expected:
+{
+  "rings": [
+    [
+      {
+        "x": 0,
+        "y": 3000,
+      },
+      {
+        "x": 1000,
+        "y": 3000,
+      },
+      {
+        "x": 1000,
+        "y": 8000,
+      },
+      {
+        "x": 0,
+        "y": 8000,
+      },
+    ],
+  ],
+}
+
++ Received:
+null
+
+ ❯ test/water/hardening-s6.test.ts:296:95
+    294|   it('a chain that ends in the part\'s water past its last whole metre…
+    295|     // 45.1 m of chain beside the part, its last 10 cm in it
+    296|     expect(run([box(0, 1000, 5000, 3000), shard], [[1500, 3000], [1500…
+       |                                                                                               ^
+    297|     expect(run([box(0, 1000, 5000, 3000), shard], [[-80_100, 20_000], …
+    298|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump > a kept part of twice the width stands, one a centimetre shorter is refused by name
+AssertionError: expected null to match object { how: [ 'shards dropped' ] }
+
+- Expected:
+{
+  "how": [
+    "shards dropped",
+  ],
+}
+
++ Received:
+null
+
+ ❯ test/water/hardening-s6.test.ts:301:52
+    299|   it('a kept part of twice the width stands, one a centimetre shorter …
+    300|     const line: Pair[] = [[500, 9000], [500, -1000]];
+    301|     expect(run([box(0, 1000, 2000), shard], line)).toMatchObject({ how…
+       |                                                    ^
+    302|     expect(run([box(0, 1000, 1999), shard], line)).toBe('no sound part…
+    303|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump > the ring sets are read in order: the first that stands is taken, and where none does the first one's text is given
+AssertionError: expected null to be 'its sound parts end in dry land' // Object.is equality
+
+- Expected:
+"its sound parts end in dry land"
+
++ Received:
+null
+
+ ❯ test/water/hardening-s6.test.ts:310:30
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  1 failed | 14 passed (15)
+      Tests  13 failed | 182 passed (195)
+   Start at  06:53:22
+   Duration  56.71s (tests 84%, import 8%, transform 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-03/s6/mut/L5a-step-off.json

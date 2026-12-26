@@ -1,0 +1,1 @@
+hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean by hand: the needles go first, so a ring without a barb once they are gone is the ring they leave

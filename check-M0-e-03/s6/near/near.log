@@ -1,0 +1,57 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1328172505 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1328172505 draws the same cases (Q96, C-0057)
+ ✓ |site| test/water/outfalls-rows.test.ts (8 tests) 3697ms
+   ✓ a body's cells by rows give the outfalls the reading of every side gives: hand-built water (5)
+     ✓ a body no centre lies in, one off the grid, one of two parts, and none at all 360ms
+     ✓ rings drawn on the half-cell lattice, crossing themselves or not 1283ms
+   ✓ the river fixtures' outfalls (3)
+     ✓ seed 2, rolling: the same list, no centre read against every side 586ms
+     ✓ seed 5, hilly: the same list, no centre read against every side 396ms
+ ✓ |site| test/water/hardening-s4.test.ts (6 tests) 5146ms
+   ✓ Q114: a bank outfall the snap moves across a hydro cell edge takes the cell holding its moved point (2)
+     ✓ seed 1 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 499ms
+     ✓ seed 2 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 385ms
+   ✓ Q122 (S1): a ring the clean leaves under SLIVER_AREA_CM2 is dropped before the proofs — relief-3000 seed 184 commits (2)
+     ✓ relief-3000 (default configuration) seed 184: the river's fast ring refused once, the kernel's ring with its two islets commits — S1 no longer refuses the lawful river 4117ms
+ ✓ |site| test/water/hardening-s6.test.ts (38 tests) 3712ms
+   ✓ LINE 1 (Q205, L26): the stage reads the refused body from the kernel's field (7)
+     ✓ the kernel's own refusals: on the four rings of Q20 the old expression, read off the text, names what the field names 343ms
+   ✓ LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one (10)
+     ✓ `basin`, river from 240°, two tributaries, seed 1: the kernel's ring of the second, refused `not simple`, is mended beside the first 500ms
+     ✓ `basin`, river from 120°, three tributaries, seed 1: of the third, cut into parts by the others, one part of 719 m² is left out and named; the rest stands 841ms
+     ✓ `basin`, river from 160°, three tributaries, seed 1: the third ends at another river's shore and stands; the piece beyond is named, where its course goes on 781ms
+ ✓ |site| test/water/one-door.test.ts (2 tests) 2422ms
+   ✓ the water stage under the one door (M0-e-01, range.test.ts) (2)
+     ✓ no source of src/water/ writes an Int32Array's cells (a type-checked scan; outfalls.ts among them) 2291ms
+ ✓ |site| test/water/mouths.test.ts (11 tests) 1921ms
+   ✓ LINE 4: a mouth the overlay left beside its shore (N-s5c-4) (11)
+     ✓ valley, river from 200°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 495ms
+     ✓ basin, river from 0°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 490ms
+     ✓ a tributary that already stood on the kernel's ring keeps every byte: `basin`, river from 0°, coarse cells, seed 3 — a vertex of it lies off the shore within the weld's reach, but the proofs pass and the rung is never entered 321ms
+ ✓ |site| test/water/stage.test.ts (10 tests) 2150ms
+   ✓ §4.1's S1 row under a hand-built StageContext (C-0123) (10)
+     ✓ the outer ring is the first L0 chain, committed alone: every L0 face has a boundary before any water exists 529ms
+     ✓ deterministic: two runs on fresh arenas give the same arena, water, sites, land and outfalls 418ms
+ ✓ |site| test/water/slow-rings.test.ts (19 tests) 1120ms
+ ✓ |site| test/water/references-row.test.ts (9 tests) 1729ms
+   ✓ Q31: S1 evaluates and reports its declared stage-end row references-resolve (9)
+     ✓ the honest twin: one evaluation reported, passing (the line reads pass with count 1); the row finds zero problems over the committed references 413ms
+ ✓ |site| test/water/faces.test.ts (8 tests) 144ms
+ ✓ |site| test/water/hardening-s7.test.ts (46 tests) 1035ms
+ ✓ |site| test/water/crossings.test.ts (12 tests) 127ms
+ ✓ |site| test/water/rings.test.ts (13 tests) 18ms
+ ✓ |site| test/water/outfalls.test.ts (7 tests) 18ms
+ ✓ |site| test/water/hardening-s5.test.ts (4 tests) 6ms
+ ✓ |site| test/water/exit-bar.test.ts (2 tests) 28547ms
+   ✓ the exit bar: S1's L0 batch on 100 river seeds (§4.2 S1 (5), (8), (9); §16 M0 (e)) (2)
+     ✓ 100 seeds on the CITY rung (100 ha frame): every commit holds every hard invariant, every deck_end resolves, sites ≥ 40 m apart, every deck within ±10° of the averaged flow's normal 14200ms
+     ✓ three full CITY frames, among them a ring the fast path refuses (the kernel's buffer takes it): the same checks 14344ms
+
+ Test Files  15 passed (15)
+      Tests  195 passed (195)
+   Start at  06:26:48
+   Duration  30.78s (tests 81%, transform 10%, import 8%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-03/s6/near/near.json

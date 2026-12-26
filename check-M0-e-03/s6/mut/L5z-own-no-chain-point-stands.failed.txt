@@ -1,0 +1,1 @@
+hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump a chain that ends in the part's water past its last whole metre stands, one that never enters it does not, though it starts at the arena's edge

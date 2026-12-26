@@ -1,0 +1,4 @@
+hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one `basin`, river from 240°, two tributaries, seed 1: the kernel's ring of the second, refused `not simple`, is mended beside the first
+hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one `basin`, river from 120°, three tributaries, seed 1: of the third, cut into parts by the others, one part of 719 m² is left out and named; the rest stands
+hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one `basin`, river from 160°, three tributaries, seed 1: the third ends at another river's shore and stands; the piece beyond is named, where its course goes on
+hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one `basin`, coarse, river from 80°, three tributaries, seed 1: the third would end in dry land, no part of it left out: refused by name

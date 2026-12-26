@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |site| test/water/outfalls-rows.test.ts (8 tests) 3336ms
+   ✓ a body's cells by rows give the outfalls the reading of every side gives: hand-built water (5)
+     ✓ rings drawn on the half-cell lattice, crossing themselves or not 1257ms
+   ✓ the river fixtures' outfalls (3)
+     ✓ seed 2, rolling: the same list, no centre read against every side 488ms
+     ✓ seed 5, hilly: the same list, no centre read against every side 388ms
+ ✓ |site| test/water/one-door.test.ts (2 tests) 1927ms
+   ✓ the water stage under the one door (M0-e-01, range.test.ts) (2)
+     ✓ no source of src/water/ writes an Int32Array's cells (a type-checked scan; outfalls.ts among them) 1854ms
+ ✓ |site| test/water/references-row.test.ts (9 tests) 1507ms
+   ✓ Q31: S1 evaluates and reports its declared stage-end row references-resolve (9)
+     ✓ the honest twin: one evaluation reported, passing (the line reads pass with count 1); the row finds zero problems over the committed references 424ms
+ ✓ |site| test/water/slow-rings.test.ts (19 tests) 1076ms
+ ✓ |site| test/water/rings.test.ts (13 tests) 18ms
+ ✓ |site| test/water/outfalls.test.ts (7 tests) 18ms
+
+ Test Files  6 passed (6)
+      Tests  58 passed (58)
+   Start at  06:12:06
+   Duration  13.55s (tests 62%, transform 21%, import 16%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/e03s6/near-tree/chunk-007.json

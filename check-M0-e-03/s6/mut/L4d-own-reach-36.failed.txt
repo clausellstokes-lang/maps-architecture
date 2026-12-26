@@ -1,0 +1,2 @@
+hardening-s6.test.ts > LINE 4 (Q289 (a)): a river along the arena's edge holds its side by hand: the edge step moves a vertex 37 cm off the edge and leaves one 38 cm off it
+mouths.test.ts > LINE 4: a mouth the overlay left beside its shore (N-s5c-4) by hand: the weld reaches 37 cm on either side of the shore and no farther — a vertex 45 cm off it stays where it is — and leaves a vertex within 2 cm, and one on the arena's edge, alone

@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |site| test/water/hardening-s4.test.ts (6 tests) 5088ms
+   ✓ Q114: a bank outfall the snap moves across a hydro cell edge takes the cell holding its moved point (2)
+     ✓ seed 1 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 418ms
+     ✓ seed 2 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 373ms
+   ✓ Q122 (S1): a ring the clean leaves under SLIVER_AREA_CM2 is dropped before the proofs — relief-3000 seed 184 commits (2)
+     ✓ relief-3000 (default configuration) seed 184: the river's fast ring refused once, the kernel's ring with its two islets commits — S1 no longer refuses the lawful river 4186ms
+ ✓ |site| test/water/hardening-s6.test.ts (38 tests) 3151ms
+   ✓ LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one (10)
+     ✓ `basin`, river from 240°, two tributaries, seed 1: the kernel's ring of the second, refused `not simple`, is mended beside the first 376ms
+     ✓ `basin`, river from 120°, three tributaries, seed 1: of the third, cut into parts by the others, one part of 719 m² is left out and named; the rest stands 639ms
+     ✓ `basin`, river from 160°, three tributaries, seed 1: the third ends at another river's shore and stands; the piece beyond is named, where its course goes on 686ms
+ ✓ |site| test/water/mouths.test.ts (11 tests) 1684ms
+   ✓ LINE 4: a mouth the overlay left beside its shore (N-s5c-4) (11)
+     ✓ valley, river from 200°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 437ms
+     ✓ basin, river from 0°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 420ms
+     ✓ eastward, river from 320°, coarse cells, seed 3: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 309ms
+ ✓ |site| test/water/hardening-s7.test.ts (46 tests) 1061ms
+ ✓ |site| test/water/faces.test.ts (8 tests) 149ms
+ ✓ |site| test/water/hardening-s5.test.ts (4 tests) 6ms
+
+ Test Files  6 passed (6)
+      Tests  113 passed (113)
+   Start at  06:11:49
+   Duration  16.83s (tests 69%, transform 17%, import 12%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/e03s6/near-tree/chunk-006.json

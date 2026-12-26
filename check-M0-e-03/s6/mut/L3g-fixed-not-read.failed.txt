@@ -1,0 +1,5 @@
+hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a corner over 60° stays though its edge is under 26 cm; a corner on the arena's edge or a shore stays
+hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one `basin`, river from 240°, two tributaries, seed 1: the kernel's ring of the second, refused `not simple`, is mended beside the first
+hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one `basin`, river from 160°, three tributaries, seed 1: the third ends at another river's shore and stands; the piece beyond is named, where its course goes on
+hardening-s7.test.ts > LINE 5: the kernel's clip leaves its vertices beside the arena's edge the step never makes a refusal: a ring that folds back along the edge once its vertex is on it stands as the overlay left it (the shape of relief-3000 `default` 854)
+mouths.test.ts > LINE 4: a mouth the overlay left beside its shore (N-s5c-4) by hand: a fold that lies along the shore as the overlay left it goes too, no vertex drawn

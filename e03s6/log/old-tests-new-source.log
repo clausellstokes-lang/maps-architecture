@@ -1,0 +1,237 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-03-fix-s6/plat
+
+ ❯ |site| test/water/mouths.test.ts (11 tests | 5 failed) 1928ms
+   ❯ LINE 4: a mouth the overlay left beside its shore (N-s5c-4) (11)
+     × valley, river from 200°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 534ms
+     × basin, river from 0°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 501ms
+     × basin, river from 0°, default cells, seed 2: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 244ms
+     × eastward, river from 320°, coarse cells, seed 3: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 287ms
+     × a tributary that already stood on the kernel's ring keeps every byte: `basin`, river from 0°, coarse cells, seed 3 — a vertex of it lies off the shore within the weld's reach, but the proofs pass and the rung is never entered 298ms
+ ❯ |site| test/water/hardening-s7.test.ts (46 tests | 5 failed) 1692ms
+   ❯ LINE 2: a jog of the bank (Q248) (6)
+     × the slice of town 980, on the kernel's ring only: the body stands on the refused ring less the jog's one vertex, the mend reported after the fast ring's cause 30ms
+     × the slice of town 411, on the kernel's ring only: the body stands on the refused ring less the jog's one vertex, the mend reported after the fast ring's cause 7ms
+   ❯ LINE 2: a neck of land under 60 cm (Q248) (7)
+     × a mended river whose batch the kernel refuses is refused with the fast ring's cause alone: the mend's text never enters the stage's detail 33ms
+     × a ring refused for another cause never enters the rung: rings that meet, and a ring that is not simple, keep today's text 2ms
+   ❯ LINE 5: the kernel's clip leaves its vertices beside the arena's edge (9)
+     × a river entering at a slope of 0.0125, on the kernel's ring only: the kept water is the clip's within 1 %, S1 commits it, and it holds the edge at its inlet 4ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |site| test/water/hardening-s7.test.ts > LINE 2: a jog of the bank (Q248) > the slice of town 980, on the kernel's ring only: the body stands on the refused ring less the jog's one vertex, the mend reported after the fast ring's cause
+AssertionError: expected [ [ { x: -852, y: -4480 }, …(41) ] ] to deeply equal [ [ { x: -852, y: -4480 }, …(41) ] ]
+
+- Expected
++ Received
+
+@@ -103,20 +103,20 @@
+      {
+        "x": -3646,
+        "y": 1853,
+      },
+      {
+-       "x": -2362,
+-       "y": 1149,
++       "x": -2310,
++       "y": 1113,
+      },
+      {
+-       "x": -1641,
+-       "y": 628,
++       "x": -1737,
++       "y": 721,
+      },
+      {
+-       "x": -1473,
+-       "y": 458,
++       "x": -1457,
++       "y": 426,
+      },
+      {
+        "x": -1332,
+        "y": 178,
+      },
+@@ -131,24 +131,24 @@
+      {
+        "x": -1126,
+        "y": 84,
+      },
+      {
+-       "x": -900,
++       "x": -899,
+        "y": 130,
+      },
+      {
+        "x": -501,
+        "y": -11,
+      },
+      {
+-       "x": -651,
+-       "y": -2642,
++       "x": -625,
++       "y": -2578,
+      },
+      {
+-       "x": -850,
+-       "y": -3173,
++       "x": -809,
++       "y": -3117,
+      },
+      {
+        "x": -1216,
+        "y": -3694,
+      },
+
+ ❯ test/water/hardening-s7.test.ts:128:21
+    126|     expect(p.whys).toEqual(['slow only', JOG]);
+    127|     const { refused, dropped } = rings[town];
+    128|     expect(p.rings).toEqual([pts(refused.filter((q) => q[0] !== droppe…
+       |                     ^
+    129|   });
+    130|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |site| test/water/hardening-s7.test.ts > LINE 2: a jog of the bank (Q248) > the slice of town 411, on the kernel's ring only: the body stands on the refused ring less the jog's one vertex, the mend reported after the fast ring's cause
+AssertionError: expected [ 'slow only' ] to deeply equal [ 'slow only', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "slow only",
+-   "mended on the kernel's rings: a jog of the bank dropped",
+  ]
+
+ ❯ test/water/hardening-s7.test.ts:126:20
+    124|     const p = polygonsOf(riverOn(slices[town].course, slices[town].wid…
+    125|     expect(p.dropped).toEqual([]);
+    126|     expect(p.whys).toEqual(['slow only', JOG]);
+       |                    ^
+    127|     const { refused, dropped } = rings[town];
+    128|     expect(p.rings).toEqual([pts(refused.filter((q) => q[0] !== droppe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |site| test/water/hardening-s7.test.ts > LINE 2: a neck of land under 60 cm (Q248) > a mended river whose batch the kernel refuses is refused with the fast ring's cause alone: the mend's text never enters the stage's detail
+AssertionError: expected 'S1 water: water:river:0 ring 0.0: rol…' to contain 'S1 water: the river\'s ring was refus…'
+
+Expected: "S1 water: the river's ring was refused on the kernel's polygons (the fast ring: near-touch); no further rung — "
+Received: "S1 water: water:river:0 ring 0.0: role consistency: (shore, water:river:0) branches (planted)"
+
+ ❯ test/water/hardening-s7.test.ts:208:22
+    206|     if (r.ok) throw new Error('committed');
+    207|     expect(r.code).toBe('E_INVARIANT');
+    208|     expect(r.detail).toContain("S1 water: the river's ring was refused…
+       |                      ^
+    209|     expect(r.detail).toContain(planted);
+    210|     expect(r.detail).not.toContain('mended');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |site| test/water/hardening-s7.test.ts > LINE 2: a neck of land under 60 cm (Q248) > a ring refused for another cause never enters the rung: rings that meet, and a ring that is not simple, keep today's text
+AssertionError: expected 'hole outside; the kernel\'s ring: not…' to match /; the kernel's ring: not clear \((rin…/
+
+- Expected:
+/; the kernel's ring: not clear \((rings meet|not simple)\)$/
+
++ Received:
+"hole outside; the kernel's ring: not clear (near-touch)"
+
+ ❯ test/water/hardening-s7.test.ts:219:23
+    217|     expect(p.dropped).toEqual(['refused']);
+    218|     expect(p.whys).toHaveLength(1);
+    219|     expect(p.whys[0]).toMatch(/; the kernel's ring: not clear \((rings…
+       |                       ^
+    220|   });
+    221| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |site| test/water/hardening-s7.test.ts > LINE 5: the kernel's clip leaves its vertices beside the arena's edge > a river entering at a slope of 0.0125, on the kernel's ring only: the kept water is the clip's within 1 %, S1 commits it, and it holds the edge at its inlet
+AssertionError: expected 20854 to be 20735 // Object.is equality
+
+- Expected
++ Received
+
+- 20735
++ 20854
+
+ ❯ test/water/hardening-s7.test.ts:368:38
+    366|     const p = polygonsOf(b, REACH_800, true);
+    367|     // 16 833 of 20 735 m² were kept when the clean dropped the tip
+    368|     expect(Math.round(areaM2(clip))).toBe(20_735);
+       |                                      ^
+    369|     expect(Math.abs(areaM2(p.rings) / areaM2(clip) - 1)).toBeLessThan(…
+    370|     const run = runOn([b]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |site| test/water/mouths.test.ts > LINE 4: a mouth the overlay left beside its shore (N-s5c-4) > valley, river from 200°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding
+ FAIL  |site| test/water/mouths.test.ts > LINE 4: a mouth the overlay left beside its shore (N-s5c-4) > basin, river from 0°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding
+ FAIL  |site| test/water/mouths.test.ts > LINE 4: a mouth the overlay left beside its shore (N-s5c-4) > basin, river from 0°, default cells, seed 2: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding
+AssertionError: expected undefined to be 'mended on the kernel\'s rings: its ba…' // Object.is equality
+
+- Expected:
+"mended on the kernel's rings: its banks drawn onto the shore they lie beside"
+
++ Received:
+undefined
+
+ ❯ test/water/mouths.test.ts:69:23
+     67|     // the fast ring's cause, the mend, and then only parts under 1 m …
+     68|     expect(mended[0]).not.toContain('mended');
+     69|     expect(mended[1]).toBe(WELD);
+       |                       ^
+     70|     expect(mended.slice(2).filter((w) => !w.startsWith(PART_DROPPED)))…
+     71|     const mouth = along(ringsOf(bodies, 'water:tributary:0')[0], rings…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  |site| test/water/mouths.test.ts > LINE 4: a mouth the overlay left beside its shore (N-s5c-4) > eastward, river from 320°, coarse cells, seed 3: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding
+AssertionError: expected 'a part with no point 100 cm inside, d…' to be 'mended on the kernel\'s rings: its ba…' // Object.is equality
+
+Expected: "mended on the kernel's rings: its banks drawn onto the shore they lie beside"
+Received: "a part with no point 100 cm inside, dropped: 17 m²"
+
+ ❯ test/water/mouths.test.ts:69:23
+     67|     // the fast ring's cause, the mend, and then only parts under 1 m …
+     68|     expect(mended[0]).not.toContain('mended');
+     69|     expect(mended[1]).toBe(WELD);
+       |                       ^
+     70|     expect(mended.slice(2).filter((w) => !w.startsWith(PART_DROPPED)))…
+     71|     const mouth = along(ringsOf(bodies, 'water:tributary:0')[0], rings…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  |site| test/water/mouths.test.ts > LINE 4: a mouth the overlay left beside its shore (N-s5c-4) > a tributary that already stood on the kernel's ring keeps every byte: `basin`, river from 0°, coarse cells, seed 3 — a vertex of it lies off the shore within the weld's reach, but the proofs pass and the rung is never entered
+AssertionError: expected [ { x: 80000, y: -361 }, …(49) ] to have a length of 48 but got 50
+
+- Expected
++ Received
+
+- 48
++ 50
+
+ ❯ test/water/mouths.test.ts:84:18
+     82|     expect(weldRing(ring, river, REACH_800)).not.toEqual(ring);
+     83|     // the ring as it was before the round (its count and its bytes' d…
+     84|     expect(ring).toHaveLength(48);
+       |                  ^
+     85|     expect(createHash('sha256').update(JSON.stringify([ring])).digest(…
+     86|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  10 failed | 47 passed (57)
+   Start at  05:52:31
+   Duration  7.26s (tests 52%, transform 34%, import 12%, setup 1%)
+
+  Transform  |site| transforming modules took 2.38s · 34% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

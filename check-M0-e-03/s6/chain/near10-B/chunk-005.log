@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-e-03/s6/mB
+
+ ✓ |site| test/hydro/river.test.ts (39 tests) 9797ms
+   ✓ the control knots (GEO-36) (6)
+     ✓ knot offsets stay within half the control spacing; the knots are recorded with ordinals in course order 381ms
+     ✓ the course is the knots’ Chaikin smoothing, three rounds, rounded to the centimetre (§4.2 S1 (3); hardening round S1, note N-c1-5) 370ms
+     ✓ knots sit mostly on alternating sides: a knot keeps the previous side with chance MEANDER_SAME_SIDE (C-0173 (4)) 387ms
+   ✓ F-RIVER and F-WORK: each M0 rung reached by a fixture and reported (§5.2; C-0085) (12)
+     ✓ the inlet rung (rung 3, an attempt): a course leaving the frame before the core moves the inlet along its edge 341ms
+     ✓ re-trace at its limit (rung 2): when no halving of the offsets cures the course, the descent line itself is re-traced from the inlet and delivered if it fits — a gully (hardening round S2, Q123) 692ms
+     ✓ the degraded pick breaks a tie on the distance by the earlier attempt (C-0173 (6); hardening round S2, note N-s1c-2) 394ms
+   ✓ tributaries, by the same rule from secondary inlets (11)
+     ✓ a tributary down a steep gully into the river: its meandered courses fail three re-traces, and its descent line, re-traced from its inlet, stops beside the river and joins it — flowTo, outfall join, the confluence on the river’s course (hardening round S3, note N-s2c-4) 884ms
+     ✓ a joining tributary digs no pit in the river: both beds descend on the final raster, the tributary arrives at or above the river at the joined cell, the river carries the confluence on — valleyWithSide, river 90°, tributary 180° (hardening round S3, N-s2c-1) 708ms
+     ✓ no course’s channel lowers another course’s centreline: where a channel reaches the other course’s centreline cells, both beds still descend on the final raster and a joining tributary arrives at or above the receiving bed at the joined cell (hardening round S4, N-s3c-1) 952ms
+     ✓ a tributary received by another tributary arrives at or above that tributary’s bed at the joined cell; both tributaries’ beds descend on the final raster — eastward, river 160°, tributaries 250° and 70° (hardening round S4, N-s3c-2) 1025ms
+     ✓ the reported deepest cut is read on the joint bed: where the re-level below a confluence is a course’s deepest cut, its maxCarveCm is that cut on the raster, deeper than its own planCarve cut — valley, river 80° / tributary 170° and river 200° / tributary 290°, seed 1 (hardening round S4, N-s3c-3) 513ms
+ ✓ |site| test/water/crossings.test.ts (12 tests) 209ms
+ ✓ |site| test/hydro/widths.test.ts (16 tests) 6312ms
+   ✓ the eased widths of whole runs (hardening round S6, Q281; refines C-0173 (7)) (8)
+     ✓ the river of the 3 000 m relief, default cells: the law steps from 2822 to 5217 cm between two vertices 515 cm apart; its widths are the law eased, vertex for vertex, and the end's stays 1294ms
+     ✓ the same river with an estuary, default cells: the step lies in the last 400 m, and every width is the eased one times the estuary's factor there 1248ms
+     ✓ the river of the 3 000 m relief, hydroCoarsen: the law steps from 2593 to 5217 cm between two vertices 388 cm apart; its widths are the law eased, vertex for vertex, and the end's stays 910ms
+     ✓ the same river with an estuary, hydroCoarsen: the step lies in the last 400 m, and every width is the eased one times the estuary's factor there 845ms
+     ✓ no river and no tributary widens in one step: the ten small fixtures, each with a tributary at +90°, and the 3 000 m relief, both cells 1836ms
+ ✓ |site| test/hydro/strategy.test.ts (9 tests) 702ms
+   ✓ baseRivers.rivers(bp, terrain, water, ctx, k) (§4.12) (8)
+     ✓ two runs of one blueprint and seed are byte-identical; the water and the terrain arrays alike 470ms
+ ✓ |site| test/hydro/surface.test.ts (7 tests) 752ms
+   ✓ the river's surface (§4.2 S1 (3); C-0175 (1)) (7)
+     ✓ outlets are the open border; walls are never admitted; levels within the cap of the height; parents lead down to an outlet 705ms
+ ✓ |site| test/water/exit-bar.test.ts (2 tests) 38825ms
+   ✓ the exit bar: S1's L0 batch on 100 river seeds (§4.2 S1 (5), (8), (9); §16 M0 (e)) (2)
+     ✓ 100 seeds on the CITY rung (100 ha frame): every commit holds every hard invariant, every deck_end resolves, sites ≥ 40 m apart, every deck within ±10° of the averaged flow's normal 21555ms
+     ✓ three full CITY frames, among them a ring the fast path refuses (the kernel's buffer takes it): the same checks 17266ms
+
+ Test Files  6 passed (6)
+      Tests  85 passed (85)
+   Start at  07:27:06
+   Duration  68.13s (tests 85%, transform 10%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-03/s6/chain/near10-B/chunk-005.json

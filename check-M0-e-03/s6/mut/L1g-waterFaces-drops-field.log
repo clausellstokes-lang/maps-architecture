@@ -1,0 +1,259 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-e-03/s6/m1
+
+ ❯ |site| test/water/hardening-s6.test.ts (38 tests | 12 failed) 2772ms
+   ❯ LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean (12)
+     × by hand, turn 0: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits 58ms
+     × by hand, turn 1: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits 12ms
+     × by hand, turn 2: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits 10ms
+     × by hand, turn 3: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits 9ms
+     × by hand, turn 4: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits 9ms
+     × by hand, turn 5: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits 15ms
+     × by hand, turn 6: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits 13ms
+     × by hand, turn 7: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits 13ms
+     ✓ by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a corner over 60° stays though its edge is under 26 cm; a corner on the arena's edge or a shore stays 2ms
+     ✓ by hand: the needles go first, so a ring without a barb once they are gone is the ring they leave 0ms
+     ✓ by hand: a barb that goes leaves a needle, and the needle goes too; two barbs of one ring both go 0ms
+     ✓ the slice of relief-3000 `default` 683 as its river ran on M0-e-03 S7's tree: the fast ring stands, S1 commits it on the first try 183ms
+   ✓ LINE 4 (Q289 (a)): a river along the arena's edge holds its side (2)
+     ✓ a river 8 m wide that leaves the west edge by 1.2 m in 200 m: the kernel's ring holds the edge on both sides of its inlet 14ms
+     ✓ by hand: the edge step moves a vertex 37 cm off the edge and leaves one 38 cm off it 0ms
+   ❯ LINE 1 (Q205, L26): the stage reads the refused body from the kernel's field (7)
+     × P1: a refusal whose field names the tributary's shore, its text naming none: the tributary is left out `refused`, the river commits 47ms
+     × P2: the field naming the river: the stage refuses, no further rung 42ms
+     × P3: the field naming the estuary: the river stands whole, no estuary 35ms
+     ✓ P4: a text naming the tributary and no field: the stage stops with that text 33ms
+     ✓ P5: a field of another role: the stage stops with that text 21ms
+     ✓ P6: a text naming the estuary and no field: the stage stops with that text 13ms
+     × the kernel's own refusals: on the four rings of Q20 the old expression, read off the text, names what the field names 113ms
+   ✓ LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one (10)
+     ✓ Q313: `valleyWithCrater`, river from 270°, tributaries from 0° and 180°, seed 1, mouth none: the 64 m tributary beside the other's exit stands 186ms
+     ✓ Q313: `valleyWithCrater`, river from 270°, tributaries from 0° and 180°, seed 1, mouth estuary: the 64 m tributary beside the other's exit stands 153ms
+     ✓ `basin`, river from 240°, two tributaries, seed 1: the kernel's ring of the second, refused `not simple`, is mended beside the first 318ms
+     ✓ `basin`, river from 120°, three tributaries, seed 1: of the third, cut into parts by the others, one part of 719 m² is left out and named; the rest stands 592ms
+     ✓ `basin`, river from 160°, three tributaries, seed 1: the third ends at another river's shore and stands; the piece beyond is named, where its course goes on 681ms
+     ✓ `basin`, coarse, river from 80°, three tributaries, seed 1: the third would end in dry land, no part of it left out: refused by name 173ms
+     ✓ by hand: a shard of 0.5 m² beside a later body's part goes and the part stands; for a first body the same two rings stay refused `rings meet` 1ms
+     ✓ by hand: a part in a film along the shore is left out with its area, the larger part stands; where the film is the larger, or the body is the first, the refusal stands 2ms
+     ✓ by hand: the parts kept are the larger by area, never the equal 1ms
+     ✓ by hand: two parts that pass one by one and stand 40 cm apart stay refused; a part whose side runs through the earlier body's water is left out 0ms
+   ✓ LINE 5: where a body that lost a part may end, and the stump (5)
+     ✓ its last sound water at an earlier shore: it stands, the piece beyond named, where the course goes on; in dry land: refused by name 1ms
+     ✓ a metre of land before the shore stands, more does not; the edge of the arena ends a course too 1ms
+     ✓ a chain that ends in the part's water past its last whole metre stands, one that never enters it does not, though it starts at the arena's edge 1ms
+     ✓ a kept part of twice the width stands, one a centimetre shorter is refused by name 1ms
+     ✓ the ring sets are read in order: the first that stands is taken, and where none does the first one's text is given 1ms
+   ✓ LINE 2 (N-s5c-1, N-s5c-2): `provedRings` at 4 m² exactly, and the hole as it was made (2)
+     ✓ a hole the clean leaves at 4 m² is kept and proved, one 1 cm lower is dropped 0ms
+     ✓ a ring made a hole whose clean winds the other way is dropped as a hole; its mirror, made an outer ring, is proved 2ms
+ ✓ |site| test/water/exit-bar.test.ts (2 tests) 26491ms
+   ✓ the exit bar: S1's L0 batch on 100 river seeds (§4.2 S1 (5), (8), (9); §16 M0 (e)) (2)
+     ✓ 100 seeds on the CITY rung (100 ha frame): every commit holds every hard invariant, every deck_end resolves, sites ≥ 40 m apart, every deck within ±10° of the averaged flow's normal 12182ms
+     ✓ three full CITY frames, among them a ring the fast path refuses (the kernel's buffer takes it): the same checks 14307ms
+ ✓ |site| test/water/hardening-s4.test.ts (6 tests) 4765ms
+   ✓ Q114: a bank outfall the snap moves across a hydro cell edge takes the cell holding its moved point (2)
+     ✓ seed 1 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 397ms
+     ✓ seed 2 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 344ms
+   ✓ Q122 (S1): a ring the clean leaves under SLIVER_AREA_CM2 is dropped before the proofs — relief-3000 seed 184 commits (2)
+     ✓ relief-3000 (default configuration) seed 184: the river's fast ring refused once, the kernel's ring with its two islets commits — S1 no longer refuses the lawful river 3887ms
+ ✓ |site| test/water/outfalls-rows.test.ts (8 tests) 3207ms
+   ✓ a body's cells by rows give the outfalls the reading of every side gives: hand-built water (5)
+     ✓ rings drawn on the half-cell lattice, crossing themselves or not 1231ms
+   ✓ the river fixtures' outfalls (3)
+     ✓ seed 2, rolling: the same list, no centre read against every side 479ms
+     ✓ seed 5, hilly: the same list, no centre read against every side 372ms
+ ✓ |site| test/water/one-door.test.ts (2 tests) 1976ms
+   ✓ the water stage under the one door (M0-e-01, range.test.ts) (2)
+     ✓ no source of src/water/ writes an Int32Array's cells (a type-checked scan; outfalls.ts among them) 1772ms
+ ✓ |site| test/water/stage.test.ts (10 tests) 1825ms
+   ✓ §4.1's S1 row under a hand-built StageContext (C-0123) (10)
+     ✓ the outer ring is the first L0 chain, committed alone: every L0 face has a boundary before any water exists 381ms
+     ✓ deterministic: two runs on fresh arenas give the same arena, water, sites, land and outfalls 332ms
+ ✓ |site| test/water/mouths.test.ts (11 tests) 1612ms
+   ✓ LINE 4: a mouth the overlay left beside its shore (N-s5c-4) (11)
+     ✓ valley, river from 200°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 424ms
+     ✓ basin, river from 0°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 415ms
+ ✓ |site| test/water/references-row.test.ts (9 tests) 1453ms
+   ✓ Q31: S1 evaluates and reports its declared stage-end row references-resolve (9)
+     ✓ the honest twin: one evaluation reported, passing (the line reads pass with count 1); the row finds zero problems over the committed references 388ms
+ ✓ |site| test/water/slow-rings.test.ts (19 tests) 925ms
+ ❯ |site| test/water/hardening-s7.test.ts (46 tests | 1 failed) 1132ms
+   ✓ LINE 1: two segments parallel up to rounding have no crossing (Q248's cause) (6)
+     ✓ two segments 8 m apart, parallel but for the rounding of their coordinates, have none; the same two exactly parallel have none 2ms
+     ✓ a true crossing at a very small angle is still found: two 20 cm segments 0.06° apart, their determinant 0.4 0ms
+     ✓ a river back along itself in a slanted direction, 3 m of open land between its limbs: one fast ring without a hole and no fallback, its area the course's times the width 5ms
+     ✓ relief-3000 `default` 980, one of the four towns refused at S1: its river's fast ring stands, no fallback 154ms
+     ✓ relief-3000 `coarse` 947: the fast ring keeps the 13 000 m² of water that a false crossing cut away 147ms
+     ✓ a ring that folds back on itself, or runs twice along one line, is not simple; a course that runs twice along one stretch stands on the kernel's ring 9ms
+   ✓ LINE 2: a jog of the bank (Q248) (6)
+     ✓ the slice of town 980, on the kernel's ring only: the body stands on the refused ring less the jog's one vertex, the mend reported after the fast ring's cause 5ms
+     ✓ the slice of town 411, on the kernel's ring only: the body stands on the refused ring less the jog's one vertex, the mend reported after the fast ring's cause 4ms
+     ✓ by hand, town 980's refused ring as a literal: refused `near-touch` by the proofs, and by `mendStep` one vertex less and clear 1ms
+     ✓ by hand, town 411's refused ring as a literal: refused `near-touch` by the proofs, and by `mendStep` one vertex less and clear 1ms
+     ✓ a vertex on the arena's edge is never the one dropped: a river that touches the edge at one vertex between two 50 cm apart stays refused 0ms
+     ✓ a jog is measured as `clearRing` measures: neighbours 59 cm apart lose the vertex between them, neighbours 61 cm apart keep it 0ms
+   ❯ LINE 2: a neck of land under 60 cm (Q248) (7)
+     ✓ half-width 500 cm, 46 cm of land between the limbs: S1 commits the river cut through its neck — one hole of the loop's land, three land components — and reports the mend 173ms
+     ✓ half-width 1200 cm, 40 cm of land between the limbs: S1 commits the river cut through its neck — one hole of the loop's land, three land components — and reports the mend 131ms
+     ✓ half-width 2400 cm, 52 cm of land between the limbs: S1 commits the river cut through its neck — one hole of the loop's land, three land components — and reports the mend 121ms
+     ✓ 70 cm of land is not cut: one ring without a hole, the fast ring's bytes, no fallback; on the kernel's ring the same shape, nothing mended 6ms
+     ✓ two bends on one river, 40 cm of land in the first neck and 70 cm in the second: the first is cut, the second is left 16ms
+     × a mended river whose batch the kernel refuses is refused with the fast ring's cause alone: the mend's text never enters the stage's detail 59ms
+     ✓ a ring refused for another cause never enters the rung: rings that meet keep today's text 3ms
+   ✓ LINE 2: the causes the rung answers (1)
+     ✓ by hand: rings refused `rings meet` are not mended, though dropping a hole's jog would part them; the same jog on the outer ring, refused `near-touch`, is 1ms
+   ✓ LINE 3: a water tip under 1° against the arena's edge (Q249) (17)
+     ✓ relief-60 default 708: the ring with its tip has no middle line (`sharpCorner`), the river's ring has one, and only the tip is gone 25ms
+     ✓ relief-60 default 126: the ring with its tip has no middle line (`sharpCorner`), the river's ring has one, and only the tip is gone 8ms
+     ✓ relief-3000 default 251: a tip of 1.16° or 1.18° is lawful and keeps every byte 5ms
+     ✓ relief-60 default 298: a tip of 1.16° or 1.18° is lawful and keeps every byte 5ms
+     ✓ a river that grazes the edge, the west side, at its inlet: one cut, 1 m deep and square to the edge; S1 commits it, and the edge under the old tip carries no shore 30ms
+     ✓ a river that grazes the edge, the west side, at its outlet: one cut, 1 m deep and square to the edge; S1 commits it, and the edge under the old tip carries no shore 23ms
+     ✓ a river that grazes the edge, mirrored in x, the east side, at its inlet: one cut, 1 m deep and square to the edge; S1 commits it, and the edge under the old tip carries no shore 21ms
+     ✓ a river that grazes the edge, mirrored in x, the east side, at its outlet: one cut, 1 m deep and square to the edge; S1 commits it, and the edge under the old tip carries no shore 16ms
+     ✓ a river that grazes the edge, mirrored in y, the west side from the other end, at its inlet: one cut, 1 m deep and square to the edge; S1 commits it, and the edge under the old tip carries no shore 18ms
+     ✓ a river that grazes the edge, mirrored in y, the west side from the other end, at its outlet: one cut, 1 m deep and square to the edge; S1 commits it, and the edge under the old tip carries no shore 23ms
+     ✓ a river that grazes the edge, turned, the south side, at its inlet: one cut, 1 m deep and square to the edge; S1 commits it, and the edge under the old tip carries no shore 30ms
+     ✓ a river that grazes the edge, turned, the south side, at its outlet: one cut, 1 m deep and square to the edge; S1 commits it, and the edge under the old tip carries no shore 17ms
+     ✓ a river that grazes the edge, turned and mirrored in y, the north side, at its inlet: one cut, 1 m deep and square to the edge; S1 commits it, and the edge under the old tip carries no shore 14ms
+     ✓ a river that grazes the edge, turned and mirrored in y, the north side, at its outlet: one cut, 1 m deep and square to the edge; S1 commits it, and the edge under the old tip carries no shore 21ms
+     ✓ by hand: a bank with a vertex 99, 100 or 101 cm deep is cut at the same place within a lattice step, the vertex exactly at the depth gone with the tip 1ms
+     ✓ by hand: a corner over 1° stays, the ring returned as it came; so does a tip whose stretch on the edge is too short for the cut 0ms
+     ✓ by hand: where the cut ring fails the proofs, the uncut rings stand — the cut's inner vertex would lie 59.5 cm from a side of the bank two vertices on 0ms
+   ✓ LINE 5: the kernel's clip leaves its vertices beside the arena's edge (9)
+     ✓ a river entering at a slope of 0.0125, on the kernel's ring only: the kept water is the clip's within 1 %, S1 commits it, and it holds the edge at its inlet 22ms
+     ✓ by hand, the west side: a vertex 26 cm inside the edge and one 26 cm outside it are moved onto it, square to it; one 45 cm from it stays 0ms
+     ✓ by hand, mirrored in x, the east side: a vertex 26 cm inside the edge and one 26 cm outside it are moved onto it, square to it; one 45 cm from it stays 0ms
+     ✓ by hand, mirrored in y, the west side from the other end: a vertex 26 cm inside the edge and one 26 cm outside it are moved onto it, square to it; one 45 cm from it stays 0ms
+     ✓ by hand, turned, the south side: a vertex 26 cm inside the edge and one 26 cm outside it are moved onto it, square to it; one 45 cm from it stays 0ms
+     ✓ by hand, turned and mirrored in y, the north side: a vertex 26 cm inside the edge and one 26 cm outside it are moved onto it, square to it; one 45 cm from it stays 0ms
+     ✓ by hand: two vertices moved onto one point are one; rings with no vertex near the edge come back as they were 0ms
+     ✓ a river that crosses the edge squarely, on the kernel's ring only, is the clean of the kernel's ring, byte for byte 1ms
+     ✓ the step never makes a refusal: a ring that folds back along the edge once its vertex is on it stands as the overlay left it (the shape of relief-3000 `default` 854) 1ms
+ ✓ |site| test/water/faces.test.ts (8 tests) 139ms
+ ✓ |site| test/water/crossings.test.ts (12 tests) 85ms
+ ✓ |site| test/water/outfalls.test.ts (7 tests) 20ms
+ ✓ |site| test/water/rings.test.ts (13 tests) 19ms
+ ✓ |site| test/water/hardening-s5.test.ts (4 tests) 6ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean > by hand, turn 0: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean > by hand, turn 1: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean > by hand, turn 2: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean > by hand, turn 3: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean > by hand, turn 4: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean > by hand, turn 5: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean > by hand, turn 6: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean > by hand, turn 7: the proofs pass the ring and the insertion refuses it; cleaned it is one vertex less, the corner, and commits
+AssertionError: expected undefined to deeply equal { role: 'shore', …(2) }
+
+- Expected:
+{
+  "entity": "water:river:0",
+  "ordinal": 0,
+  "role": "shore",
+}
+
++ Received:
+undefined
+
+ ❯ test/water/hardening-s6.test.ts:46:47
+     44|     const [sx, sy] = turn([2500, 3000]);
+     45|     expect([isSimple(ring), clearRing(ring)]).toEqual([true, true]);
+     46|     expect(commit(ring, pt(sx, sy))?.refused).toEqual({ role: 'shore',…
+       |                                               ^
+     47|     const clean = cleanRing(ring) as LatticePoint[];
+     48|     expect([...clean].sort((a, b) => a.x - b.x || a.y - b.y)).toEqual(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 1 (Q205, L26): the stage reads the refused body from the kernel's field > P1: a refusal whose field names the tributary's shore, its text naming none: the tributary is left out `refused`, the river commits
+Error: E_INVARIANT S1 water: planted: this text names no body
+ ❯ held test/water/s7.ts:65:24
+     63| /** The output of an ok run, every hard row of the kernel's CI sweep c…
+     64| export function held(run: { r: ReturnType<typeof runS1>; plat: Plat })…
+     65|   if (!run.r.ok) throw new Error(`${run.r.code} ${run.r.detail}`);
+       |                        ^
+     66|   const { refs, live } = heldRefs(run.r.value.terrain.id, run.r.value);
+     67|   return { out: run.r.value, failed: hardFailures(run.plat, refs, live…
+ ❯ test/water/hardening-s6.test.ts:136:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 1 (Q205, L26): the stage reads the refused body from the kernel's field > P2: the field naming the river: the stage refuses, no further rung
+AssertionError: expected [ 'E_INVARIANT', …(1) ] to deeply equal [ 'E_INVARIANT', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "E_INVARIANT",
+-   "S1 water: the river's ring was refused on the kernel's polygons (the fast ring: inserted, refused at commit); no further rung — S1 water: planted: this text names no body",
++   "S1 water: planted: this text names no body",
+  ]
+
+ ❯ test/water/hardening-s6.test.ts:144:46
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 1 (Q205, L26): the stage reads the refused body from the kernel's field > P3: the field naming the estuary: the river stands whole, no estuary
+Error: E_INVARIANT S1 water: planted: this text names no body
+ ❯ held test/water/s7.ts:65:24
+     63| /** The output of an ok run, every hard row of the kernel's CI sweep c…
+     64| export function held(run: { r: ReturnType<typeof runS1>; plat: Plat })…
+     65|   if (!run.r.ok) throw new Error(`${run.r.code} ${run.r.detail}`);
+       |                        ^
+     66|   const { refs, live } = heldRefs(run.r.value.terrain.id, run.r.value);
+     67|   return { out: run.r.value, failed: hardFailures(run.plat, refs, live…
+ ❯ test/water/hardening-s6.test.ts:148:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |site| test/water/hardening-s6.test.ts > LINE 1 (Q205, L26): the stage reads the refused body from the kernel's field > the kernel's own refusals: on the four rings of Q20 the old expression, read off the text, names what the field names
+AssertionError: expected undefined to deeply equal { role: 'shore', …(2) }
+
+- Expected:
+{
+  "entity": "water:river:0",
+  "ordinal": 0,
+  "role": "shore",
+}
+
++ Received:
+undefined
+
+ ❯ test/water/hardening-s6.test.ts:175:25
+    173|       const r = waterFaces([{ body: waterBody('water:river:0', 'river'…
+    174|       if (r.ok) throw new Error('committed');
+    175|       expect(r.refused).toEqual(key('shore', 'water:river:0'));
+       |                         ^
+    176|       expect(/\(shore, ([^)]+)\)/.exec(r.detail)?.[1]).toBe(r.refused?…
+    177|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |site| test/water/hardening-s7.test.ts > LINE 2: a neck of land under 60 cm (Q248) > a mended river whose batch the kernel refuses is refused with the fast ring's cause alone: the mend's text never enters the stage's detail
+AssertionError: expected 'S1 water: role consistency: (shore, w…' to contain 'S1 water: the river\'s ring was refus…'
+
+Expected: "S1 water: the river's ring was refused on the kernel's polygons (the fast ring: near-touch); no further rung — "
+Received: "S1 water: role consistency: (shore, water:river:0) branches (planted)"
+
+ ❯ test/water/hardening-s7.test.ts:220:22
+    218|     if (r.ok) throw new Error('committed');
+    219|     expect(r.code).toBe('E_INVARIANT');
+    220|     expect(r.detail).toContain("S1 water: the river's ring was refused…
+       |                      ^
+    221|     expect(r.detail).toContain(planted);
+    222|     expect(r.detail).not.toContain('mended');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+
+ Test Files  2 failed | 13 passed (15)
+      Tests  13 failed | 182 passed (195)
+   Start at  06:36:51
+   Duration  56.84s (tests 84%, import 9%, transform 6%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-03/s6/mut/L1g-waterFaces-drops-field.json

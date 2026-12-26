@@ -1,0 +1,1 @@
+hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one by hand: the parts kept are the larger by area, never the equal

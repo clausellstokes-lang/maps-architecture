@@ -1,0 +1,2 @@
+hardening-s6.test.ts > LINE 1 (Q205, L26): the stage reads the refused body from the kernel's field P2: the field naming the river: the stage refuses, no further rung
+hardening-s7.test.ts > LINE 2: a neck of land under 60 cm (Q248) a mended river whose batch the kernel refuses is refused with the fast ring's cause alone: the mend's text never enters the stage's detail

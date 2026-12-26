@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/s9-wt/plat
+
+ ✓ |site| test/water/outfalls-rows.test.ts (8 tests) 3406ms
+   ✓ a body's cells by rows give the outfalls the reading of every side gives: hand-built water (5)
+     ✓ a body no centre lies in, one off the grid, one of two parts, and none at all 304ms
+     ✓ rings drawn on the half-cell lattice, crossing themselves or not 1335ms
+   ✓ the river fixtures' outfalls (3)
+     ✓ seed 2, rolling: the same list, no centre read against every side 482ms
+     ✓ seed 5, hilly: the same list, no centre read against every side 408ms
+ ✓ |site| test/water/one-door.test.ts (2 tests) 2264ms
+   ✓ the water stage under the one door (M0-e-01, range.test.ts) (2)
+     ✓ no source of src/water/ writes an Int32Array's cells (a type-checked scan; outfalls.ts among them) 2139ms
+ ✓ |site| test/water/mouths.test.ts (11 tests) 1677ms
+   ✓ LINE 4: a mouth the overlay left beside its shore (N-s5c-4) (11)
+     ✓ valley, river from 200°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 446ms
+     ✓ basin, river from 0°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 466ms
+ ✓ |site| test/water/references-row.test.ts (9 tests) 1695ms
+   ✓ Q31: S1 evaluates and reports its declared stage-end row references-resolve (9)
+     ✓ the honest twin: one evaluation reported, passing (the line reads pass with count 1); the row finds zero problems over the committed references 477ms
+ ✓ |site| test/water/rings.test.ts (13 tests) 18ms
+ ✓ |site| test/water/outfalls.test.ts (7 tests) 24ms
+
+ Test Files  6 passed (6)
+      Tests  50 passed (50)
+   Start at  07:09:06
+   Duration  15.06s (tests 64%, transform 19%, import 15%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/trial-s9/near/chunk-007.json

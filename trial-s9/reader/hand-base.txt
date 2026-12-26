@@ -1,0 +1,23 @@
+A8m water:river:0 [[-80000,0],[80000,0]] flowTo undefined m2 32000
+A8m water:tributary:0 [[0,30000],[0,-3000]] flowTo water:river:0 m2 1754
+A8m water:tributary:1 [[30000,-20000],[800,-3000]] flowTo water:tributary:0 m2 2101
+A8m [] [{"id":"water:tributary:1","why":"mouth: no mouth"}]
+A300 water:river:0 [[-80000,0],[80000,0]] flowTo undefined m2 32000
+A300 water:tributary:0 [[0,30000],[0,-30000]] flowTo water:river:0 m2 3507
+A300 water:tributary:1 [[30000,-25000],[800,-25000]] flowTo water:tributary:0 m2 1796
+A300 [] [{"id":"water:tributary:0","why":"meets an earlier body"}]
+Drop water:river:0 [[-80000,0],[80000,0]] flowTo undefined m2 32000
+Drop water:tributary:1 [[0,30000],[-4000,1500]] flowTo water:tributary:0 m2 1770
+Drop [{"id":"water:tributary:0","reason":"empty"}] [{"id":"water:tributary:0","why":"mouth: no mouth"}]
+estuary cut undefined
+file:///home/user/maps-scratch/waves/trial-s9/reader/fz-base.mjs:28145
+  for (const off of [0, 50]) show("Est" + off, waterPolygons([rv, wb("water:tributary:0", "tributary", [[cut3.x - 1e4 + off, 3e4 + 0], [cut3.x - 1e4 + off, 500], [cut3.x + 5e3, 500]], 600, { flowTo: "water:river:0" })], R, { mouth: "estuary" }));
+                                                                                                              ^
+
+TypeError: Cannot read properties of undefined (reading 'x')
+    at file:///home/user/maps-scratch/waves/trial-s9/reader/fz-base.mjs:28145:111
+    at ModuleJob.run (node:internal/modules/esm/module_job:413:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:660:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.12.0

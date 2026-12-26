@@ -1,0 +1,3 @@
+relief-3000 default 119 base rung fast [ 1099 ]
+relief-3000 default 440 base rung retried [ 964 ]
+part 1 rivers 1333

@@ -1,0 +1,1 @@
+hardening-s6.test.ts > LINE 3 (Q289 (b)): a short edge at a sharp corner is dropped in the clean by hand: the far vertex 26 cm off the side goes, 27 cm off it stays; a corner over 60° stays though its edge is under 26 cm; a corner on the arena's edge or a shore stays

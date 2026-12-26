@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/s9-wt/plat
+
+ ✓ |site| test/water/hardening-s9.test.ts (23 tests) 6002ms
+   ✓ LINE 1 (N-s6-6): a corner is no fold (13)
+     ✓ `basin`, river from 40°, three tributaries, coarse cells, seed 3: the third keeps the corners where it crosses the others 842ms
+     ✓ a bowl, river from 200°, two tributaries, coarse cells, seed 2: the second keeps the corners where it crosses the others 1135ms
+     ✓ `basin`, river from 80°, three tributaries, coarse cells, seed 1: the third ended in dry land for want of a corner the mend cut off; it stands (the pin of round S6, re-made) 341ms
+     ✓ a bowl, river from 120°, three tributaries, seed 1: the third does not stand with its corners; it stands as before, and what it lacks is named 1000ms
+     ✓ the same, coarse cells, seed 2: the whole body short of its corners goes before its parts, of which one of 2 995 m² would be left out 630ms
+   ✓ LINE 2 (N-s6-3): the course of a body that ends at an earlier body's water (10)
+     ✓ a bowl, river from 240°, three tributaries, coarse cells, seed 2: the third ends at the second's water, 354 m of its course over land beyond gone, and no land drains to it from there 617ms
+     ✓ `basin`, river from 160°, three tributaries, coarse cells, seed 3: the dry bed beyond the third's end drains to the second, two bank points of it in place of one of the third 1142ms
+ ✓ |site| test/water/hardening-s4.test.ts (6 tests) 5834ms
+   ✓ Q114: a bank outfall the snap moves across a hydro cell edge takes the cell holding its moved point (2)
+     ✓ seed 1 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 448ms
+     ✓ seed 2 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 431ms
+   ✓ Q122 (S1): a ring the clean leaves under SLIVER_AREA_CM2 is dropped before the proofs — relief-3000 seed 184 commits (2)
+     ✓ relief-3000 (default configuration) seed 184: the river's fast ring refused once, the kernel's ring with its two islets commits — S1 no longer refuses the lawful river 4779ms
+ ✓ |site| test/water/hardening-s6.test.ts (39 tests) 3370ms
+   ✓ LINE 1 (Q205, L26): the stage reads the refused body from the kernel's field (7)
+     ✓ the kernel's own refusals: on the four rings of Q20 the old expression, read off the text, names what the field names 345ms
+   ✓ LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one (11)
+     ✓ `basin`, river from 240°, two tributaries, seed 1: the kernel's ring of the second, refused `not simple`, is mended beside the first 375ms
+     ✓ `basin`, river from 120°, three tributaries, seed 1: of the third, cut into parts by the others, one part of 719 m² is left out and named; the rest stands 772ms
+     ✓ `basin`, river from 160°, three tributaries, seed 1: the third ends at another river's shore and stands; the piece beyond is named, where its course goes on 789ms
+ ✓ |site| test/water/hardening-s7.test.ts (46 tests) 1386ms
+ ✓ |site| test/water/faces.test.ts (8 tests) 187ms
+ ✓ |site| test/water/hardening-s5.test.ts (4 tests) 6ms
+
+ Test Files  6 passed (6)
+      Tests  126 passed (126)
+   Start at  07:08:42
+   Duration  22.60s (tests 77%, transform 12%, import 10%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/trial-s9/near/chunk-006.json

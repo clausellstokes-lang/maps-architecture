@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/trial-wt/plat
+
+ ✓ |site| test/water/stage.test.ts (10 tests) 2022ms
+   ✓ §4.1's S1 row under a hand-built StageContext (C-0123) (10)
+     ✓ the outer ring is the first L0 chain, committed alone: every L0 face has a boundary before any water exists 471ms
+     ✓ deterministic: two runs on fresh arenas give the same arena, water, sites, land and outfalls 370ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  05:05:41
+   Duration  4.82s (transform 47%, tests 43%, import 8%, setup 1%)
+
+  Transform  |site| transforming modules took 2.20s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/trial/near-proto/chunk-008.json

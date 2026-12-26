@@ -1,0 +1,2 @@
+hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one by hand: a shard of 0.5 m² beside a later body's part goes and the part stands; for a first body the same two rings stay refused `rings meet`
+hardening-s6.test.ts > LINE 5: where a body that lost a part may end, and the stump a kept part of twice the width stands, one a centimetre shorter is refused by name

@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-e-03/s6/mB
+
+ ✓ |site| test/water/outfalls-rows.test.ts (8 tests) 4742ms
+   ✓ a body's cells by rows give the outfalls the reading of every side gives: hand-built water (5)
+     ✓ a square whose four sides pass through centres: a centre on a side is land 366ms
+     ✓ a square with a square hole, a diamond with a diamond hole: every vertex on a centre, centres level with each 329ms
+     ✓ a body no centre lies in, one off the grid, one of two parts, and none at all 404ms
+     ✓ rings drawn on the half-cell lattice, crossing themselves or not 1633ms
+   ✓ the river fixtures' outfalls (3)
+     ✓ seed 1, rolling: the same list, no centre read against every side 383ms
+     ✓ seed 2, rolling: the same list, no centre read against every side 832ms
+     ✓ seed 5, hilly: the same list, no centre read against every side 500ms
+ ✓ |site| test/water/stage.test.ts (10 tests) 3167ms
+   ✓ §4.1's S1 row under a hand-built StageContext (C-0123) (10)
+     ✓ the outer ring is the first L0 chain, committed alone: every L0 face has a boundary before any water exists 546ms
+     ✓ every water face carries its shore (and bank on a river); every L0 face assigned — to a body or a land component 331ms
+     ✓ note 10: a deck end the insertion moves is the site's deck — each site and its Bridge read back from the committed deck_end vertices 521ms
+     ✓ deterministic: two runs on fresh arenas give the same arena, water, sites, land and outfalls 588ms
+ ✓ |site| test/water/references-row.test.ts (9 tests) 2008ms
+   ✓ Q31: S1 evaluates and reports its declared stage-end row references-resolve (9)
+     ✓ the honest twin: one evaluation reported, passing (the line reads pass with count 1); the row finds zero problems over the committed references 539ms
+ ✓ |site| test/water/slow-rings.test.ts (19 tests) 1379ms
+ ✓ |site| test/water/rings.test.ts (13 tests) 31ms
+ ✓ |site| test/water/outfalls.test.ts (7 tests) 25ms
+
+ Test Files  6 passed (6)
+      Tests  66 passed (66)
+   Start at  07:28:40
+   Duration  20.45s (tests 59%, transform 27%, import 13%, setup 1%)
+
+  Transform  |site| transforming modules took 5.15s · 27% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-03/s6/chain/near10-B/chunk-007.json

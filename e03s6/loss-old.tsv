@@ -1,0 +1,41 @@
+valleyWithRidge coarse 315 t1 none 3	water:tributary:0	3762	3739	3739	mended on the kernel's rings: its banks drawn onto the shore they lie beside
+valley coarse 270 t2 none 3	water:tributary:1	631	629	629	mended on the kernel's rings: a fold along the shore dropped
+valley coarse 270 t2 estuary 3	water:tributary:1	631	629	629	mended on the kernel's rings: a fold along the shore dropped
+valleyWithSink default 270 t2 none 3	water:tributary:1	684	683	683	mended on the kernel's rings: its banks drawn onto the shore they lie beside
+valleyWithSink coarse 270 t2 none 3	water:tributary:1	631	629	629	mended on the kernel's rings: a fold along the shore dropped
+valleyWithSink default 270 t2 estuary 3	water:tributary:1	684	683	683	mended on the kernel's rings: its banks drawn onto the shore they lie beside
+valleyWithSink coarse 270 t2 estuary 3	water:tributary:1	631	629	629	mended on the kernel's rings: a fold along the shore dropped
+valleyWithRidge coarse 315 t2 none 3	water:tributary:0	3762	3739	3739	mended on the kernel's rings: its banks drawn onto the shore they lie beside
+basin default 90 t2 none 3	water:tributary:1	6801	6743	6743	mended on the kernel's rings: a fold along the shore dropped, its banks drawn onto the shore they lie beside
+valleyWithGully default 270 t2 none 3	water:tributary:1	683	682	682	mended on the kernel's rings: its banks drawn onto the shore they lie beside
+valleyWithGully default 270 t2 estuary 3	water:tributary:1	683	682	682	mended on the kernel's rings: its banks drawn onto the shore they lie beside
+valleyWithRidge coarse 315 t1 estuary 2	water:tributary:0	5035	4981	4981	mended on the kernel's rings: its banks drawn onto the shore they lie beside, a fold along the shore dropped
+valley default 270 t2 none 2	water:tributary:1	356	341	333	mended on the kernel's rings: a fold along the shore dropped
+valley default 270 t2 estuary 2	water:tributary:1	356	341	333	mended on the kernel's rings: a fold along the shore dropped
+valleyWithSink default 270 t2 none 2	water:tributary:1	356	341	333	mended on the kernel's rings: a fold along the shore dropped
+valleyWithSink default 270 t2 estuary 2	water:tributary:1	356	341	333	mended on the kernel's rings: a fold along the shore dropped
+valleyWithRidge coarse 315 t2 estuary 2	water:tributary:0	5035	4981	4981	mended on the kernel's rings: its banks drawn onto the shore they lie beside, a fold along the shore dropped
+valleyWithGully default 90 t2 none 2	water:tributary:1	5228	5219	5219	mended on the kernel's rings: a fold along the shore dropped
+valleyWithGully default 90 t2 estuary 2	water:tributary:1	5228	5219	5219	mended on the kernel's rings: a fold along the shore dropped
+basin default 0 t3 estuary 1	water:tributary:2	4835	4642	4642	mended on the kernel's rings: a fold along the shore dropped, its banks drawn onto the shore they lie beside
+basin default 160 t3 estuary 1	water:tributary:2	20252	19861	19861	mended on the kernel's rings: a fold along the shore dropped, its banks drawn onto the shore they lie beside
+bowlR default 120 t3 none 1	water:tributary:2	18705	18223	18223	mended on the kernel's rings: a fold along the shore dropped, its banks drawn onto the shore they lie beside
+bowlR default 120 t3 estuary 1	water:tributary:2	18705	18223	18223	mended on the kernel's rings: a fold along the shore dropped, its banks drawn onto the shore they lie beside
+bowlR coarse 200 t2 none 2	water:tributary:1	2085	851	795	mended on the kernel's rings: a fold along the shore dropped, its banks drawn onto the shore they lie beside
+bowlR coarse 200 t2 estuary 2	water:tributary:1	2085	851	795	mended on the kernel's rings: a fold along the shore dropped, its banks drawn onto the shore they lie beside
+basin coarse 240 t3 none 2	water:tributary:2	16502	16338	16337	mended on the kernel's rings: its banks drawn onto the shore they lie beside, a fold along the shore dropped
+basin coarse 240 t3 estuary 2	water:tributary:2	16456	16293	16293	mended on the kernel's rings: its banks drawn onto the shore they lie beside, a fold along the shore dropped
+basin default 280 t3 none 2	water:tributary:2	15734	15667	15667	mended on the kernel's rings: its banks drawn onto the shore they lie beside
+bowlR default 120 t3 none 2	water:tributary:2	11653	11515	11514	mended on the kernel's rings: a fold along the shore dropped, its banks drawn onto the shore they lie beside
+bowlR coarse 120 t3 none 2	water:tributary:2	17584	17312	17312	mended on the kernel's rings: a fold along the shore dropped
+bowlR default 120 t3 estuary 2	water:tributary:2	11653	11515	11514	mended on the kernel's rings: a fold along the shore dropped, its banks drawn onto the shore they lie beside
+bowlR coarse 120 t3 estuary 2	water:tributary:2	17584	17312	17312	mended on the kernel's rings: a fold along the shore dropped
+bowlR coarse 200 t3 none 2	water:tributary:1	2085	851	795	mended on the kernel's rings: a fold along the shore dropped, its banks drawn onto the shore they lie beside
+bowlR coarse 200 t3 estuary 2	water:tributary:1	2085	851	795	mended on the kernel's rings: a fold along the shore dropped, its banks drawn onto the shore they lie beside
+valleyWithRidge coarse 160 t3 none 3	water:tributary:2	4293	4303	4371	mended on the kernel's rings: a neck of land cut through
+valleyWithRidge coarse 160 t3 estuary 3	water:tributary:2	4293	4303	4371	mended on the kernel's rings: a neck of land cut through
+basin default 240 t3 none 3	water:tributary:2	18193	17987	17979	mended on the kernel's rings: its banks drawn onto the shore they lie beside, a fold along the shore dropped
+bowlR default 200 t3 none 3	water:tributary:2	15295	15060	15056	mended on the kernel's rings: a fold along the shore dropped, its banks drawn onto the shore they lie beside
+bowlR default 200 t3 estuary 3	water:tributary:2	15295	15060	15056	mended on the kernel's rings: a fold along the shore dropped, its banks drawn onto the shore they lie beside
+valleyWithGully default 90 t2 none 1	water:tributary:1	5125	5118	5118	mended on the kernel's rings: a fold along the shore dropped
+valleyWithGully default 90 t2 estuary 1	water:tributary:1	5125	5118	5118	mended on the kernel's rings: a fold along the shore dropped

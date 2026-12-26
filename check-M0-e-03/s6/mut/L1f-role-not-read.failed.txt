@@ -1,0 +1,1 @@
+hardening-s6.test.ts > LINE 1 (Q205, L26): the stage reads the refused body from the kernel's field P5: a field of another role: the stage stops with that text

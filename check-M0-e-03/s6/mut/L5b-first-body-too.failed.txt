@@ -1,0 +1,3 @@
+hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one by hand: a shard of 0.5 m² beside a later body's part goes and the part stands; for a first body the same two rings stay refused `rings meet`
+hardening-s6.test.ts > LINE 5 (Q313, N-s7c-8): what a later body loses beside an earlier one by hand: a part in a film along the shore is left out with its area, the larger part stands; where the film is the larger, or the body is the first, the refusal stands
+hardening-s7.test.ts > LINE 2: the causes the rung answers by hand: rings refused `rings meet` are not mended, though dropping a hole's jog would part them; the same jog on the outer ring, refused `near-touch`, is

@@ -1,0 +1,20 @@
+import { runRivers } from '/home/user/maps-scratch/s9-wt/plat/packages/site/src/hydro/index.ts';
+import { waterPolygons, insideRings } from '/home/user/maps-scratch/s9-wt/plat/packages/site/src/water/index.ts';
+import * as P from '/home/user/maps-scratch/s9-wt/plat/packages/site/src/water/polygons.ts';
+import { area2, lineOf, nearestOnLine, ringsDist2 } from '/home/user/maps-scratch/s9-wt/plat/packages/site/src/water/geometry.ts';
+import { terrainFrom } from '/home/user/maps-scratch/s9-wt/plat/packages/site/test/hydro/support.ts';
+import * as F from '/home/user/maps-scratch/s9-wt/plat/packages/site/test/hydro/fixtures.ts';
+import { buffer, booleans } from '@plat/kernel';
+import { siteContext } from './support.ts';
+const REACH = { x: 80000, y: 80000 }; const FR = [[{ x: -80000, y: -80000 }, { x: 80000, y: -80000 }, { x: 80000, y: 80000 }, { x: -80000, y: 80000 }]] as any;
+const H: any = { ...F, bowlR: (x: number, y: number) => 30 + 0.05 * (Math.hypot(x, y) / 100) };
+const m2 = (rs: any[]) => (rs.reduce((s, r) => s + area2(r), 0) / 20000).toFixed(1);
+for (const l of process.argv[2].split(';')) { const [id, bid] = l.split('|'); const [h, c, bS, tn, mouth, sS] = id.split(' '); const b = Number(bS);
+  const at = (d: number) => ({ inflowBearingCdeg: ((b + d + 360) % 360) * 100 }); const terrain = terrainFrom(F.SMALL, H[h]);
+  const w = runRivers({ size: F.SMALL, site: { river: { inflowBearingCdeg: b * 100, tributaries: tn === 't2' ? [at(90), at(-90)] : [at(90), at(-90), at(180)], ...(mouth === 'none' ? {} : { mouth }) } } } as any, terrain, { bodies: [], bridges: [] }, siteContext(Number(sS)), c === 'coarse' ? { hydroCoarsen: true } : {}) as any;
+  const R = (waterPolygons(w.value.water.bodies, REACH, { mouth: mouth as any }) as any).value.reaches; const i = R.findIndex((r: any) => r.body.id === bid); const cov = R.slice(0, i).flatMap((r: any) => r.parts.flatMap((q: any) => q.rings)); const own = R[i].parts.flatMap((q: any) => q.rings);
+  const orig = w.value.water.bodies.find((q: any) => q.id === bid); const ch = P.chainOf(orig, REACH, R.slice(0, i).map((r: any) => r.body))!; const s = P.simplifyChain(ch.pts, ch.half); const L = lineOf(orig.course);
+  const buf = buffer([s.pts], s.half, 'round', 'round') as any; const clip = booleans('intersection', buf.value, FR, 'nonzero') as any; const df = booleans('difference', clip.value, cov, 'nonzero') as any; const miss = booleans('difference', df.value, own, 'nonzero') as any;
+  console.log('##', id, bid, 'width', Math.max(...orig.widthProfile), 'made', m2(df.value), 'kept', m2(own), 'course', Math.round(L.arcs.at(-1)! / 100), 'm end', JSON.stringify(orig.course.at(-1)));
+  const say = (r: any[]) => { const a = r.map((q) => nearestOnLine(L, q)); const ar = a.map((q) => q.arc / 100); return `${m2([r])} m2, course metres ${Math.min(...ar).toFixed(0)}-${Math.max(...ar).toFixed(0)}, x ${Math.min(...r.map((q) => q.x))}..${Math.max(...r.map((q) => q.x))} y ${Math.min(...r.map((q) => q.y))}..${Math.max(...r.map((q) => q.y))}`; };
+  for (const r of df.value) console.log('  made  ', say(r)); for (const r of own) console.log('  kept  ', say(r)); for (const r of miss.value) if (Math.abs(area2(r)) > 40000) console.log('  missing', say(r)); }
