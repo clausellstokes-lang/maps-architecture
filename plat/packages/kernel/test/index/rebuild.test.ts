@@ -3,13 +3,16 @@
 // the smaller key taking an item two partitions share; tombstoning through the home entry; rebuilds at a stage's end
 // (an eager stage's every dirty partition, a per-district stage's own), at an editing session's grid overflow past
 // max(256, ¼ of the static size), and at the pool freeze's hook (every grid and tombstone set then empty, §3.10's
-// frozen-base row); `index.rebuilds` charged; and the exit bar's second half — rebuild work never grows with the number
-// of commits (§13.2's cost-model claim), measured on the fixtures.
+// frozen-base row); `index.rebuilds` charged; a rebuild under an open batch refused in the debug build; and the exit
+// bar's second half — rebuild work never grows with the number of commits (§13.2's cost-model claim), measured on the
+// fixtures.
 import { describe, expect, it } from 'vitest';
-import { isHalfEdgeLive, type Plat } from '../../src/arena/index.js';
+import { isHalfEdgeLive, setDebugAssertions, type Plat } from '../../src/arena/index.js';
 import {
   attachIndex,
+  beginIndexBatch,
   checkIndexState,
+  endIndexBatch,
   gridDelete,
   homeOf,
   INDEX_REBUILDS,
@@ -28,7 +31,10 @@ import {
   tombstone,
   tombstonesOf,
 } from '../../src/index/index.js';
+import { insertChain } from '../../src/insert/index.js';
+import { tx, type Overlay } from '../../src/tx/index.js';
 import type { Level } from '../../src/types/index.js';
+import { bits, commit, framed, healthy, pt as latticePt, spec } from '../tx/support.js';
 import {
   buildArena,
   CELLS,
@@ -182,6 +188,54 @@ describe('the rebuild moments (§3.3) and index.rebuilds', () => {
     expect(n).toBe(part.keys.length);
     expect(idx.work.rebuilds - r0).toBe(1);
     expect(idx.work.items - i0).toBe(n);
+  });
+
+  it('a rebuild runs between batches: under an open batch the debug build throws its message, by the partition and, where one is dirty, by rebuildDirty, the stage end and the freeze, the arena and the index unchanged, and the batch commits; with the assertions off nothing is thrown', () => {
+    const REFUSED = 'index: rebuildPartition while a batch is open on the arena (rebuild between batches)';
+    const threw = (f: () => unknown): string => {
+      try {
+        f();
+      } catch (e) {
+        return (e as Error).message;
+      }
+      return 'no throw';
+    };
+    const way = (o: Overlay, id: string, a: [number, number], b: [number, number]) => insertChain(o, [latticePt(a[0], a[1]), latticePt(b[0], b[1])], [{ role: 'way', entity: id }], 'mandatory');
+    const p = framed();
+    commit(p, 1, (o) => way(o, 'way:0', [0, 2000], [4000, 2000]));
+    const idx = p.index;
+    if (idx === undefined) throw new Error('no index');
+    const r = tx(p, spec(1), (o) => {
+      expect(way(o, 'way:1', [1000, 0], [1000, 4000]).ok).toBe(true);
+      const part = partitionById(p, idx.byKey[1].get('') ?? -1);
+      expect(isDirty(p, part)).toBe(true);
+      const at = bits(p);
+      const work = { ...idx.work };
+      const writes = idx.log?.writes.length;
+      for (const go of [() => rebuildPartition(p, part.id), () => rebuildDirty(p), () => rebuildAtStageEnd(p), () => rebuildForFreeze(p)]) expect(threw(go)).toBe(REFUSED);
+      expect(bits(p)).toBe(at);
+      expect(idx.work).toEqual(work);
+      expect(idx.log?.writes.length).toBe(writes);
+      return way(o, 'way:2', [3000, 0], [3000, 4000]);
+    });
+    expect(r.ok).toBe(true);
+    healthy(p);
+    // between batches the same rebuilds run, and a fresh index is built whole (attachIndex's own rebuildDirty)
+    expect(rebuildAtStageEnd(p)).toBeGreaterThan(0);
+    expect(dirtyCount(p)).toBe(0);
+    attachIndex(p, { gridCellCm: 5000 });
+    healthy(p);
+    const q = framed();
+    beginIndexBatch(q, 1);
+    setDebugAssertions(false);
+    try {
+      expect(threw(() => rebuildPartition(q, 0))).toBe('no throw');
+    } finally {
+      setDebugAssertions(true);
+    }
+    expect(threw(() => rebuildPartition(q, 0))).toBe(REFUSED);
+    endIndexBatch(q);
+    expect(threw(() => rebuildPartition(q, 0))).toBe('no throw');
   });
 });
 

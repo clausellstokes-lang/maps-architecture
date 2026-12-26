@@ -2650,7 +2650,7 @@
     "0 lanes cross a wall strip; lane ends square on the setback line (on M0-c-02's committed strips)",
     "the derivation unit: blocks and lanes keyed by the cell; a re-run of one district's transaction reproduces its lanes bit for bit (the callback issue order, through M0-d-08's harness) — in plat/packages/testkit/test/layout/infill-fabric/ (C-0122)",
     "F-WORK: a test-side workLimits table with a low cut.recursionDepth floor makes the stage stop recursing and report work_cut; the map stays valid and the face count never decreases (C-0085)",
-    "placement (C-0122): T34-1's commit clause and the derivation-unit re-run in plat/packages/testkit/test/layout/infill-fabric/; T39-1, T40-1, T41-1, the holes, the portal invariant, the strips and F-WORK in plat/packages/layout/test/infill/fabric/ (the layout, the kernel, the model and the tables only)"
+    "placement (C-0122): T34-1's commit clause and the derivation-unit re-run in plat/packages/testkit/test/layout/infill-fabric/; T39-1, T40-1, T41-1, the holes, the portal invariant, the strips and F-WORK in plat/packages/layout/test/infill/fabric/ (the layout, the kernel, the model and the tables only); the plan-first cut's runs in plat/bench/test/plan-first/"
    ],
    "exitBars": [
     {
@@ -4434,7 +4434,8 @@
    "estHours": "4–6",
    "owns": [
     "plat/docs/build/M0-record.md",
-    "plat/docs/build/M0-record.json"
+    "plat/docs/build/M0-record.json",
+    "plat/bench/test/record/ (the record's own tests; C-0745 (1))"
    ],
    "handsOver": [
     "plat/docs/build/M0-record.json → M0-x-03 (the AFTER-M-1 bars appended)"
@@ -4445,7 +4446,7 @@
     "§12.1 (the host record with every timing)",
     "§3.7, §4.4, §6.2, §12.4, §13.8 (each fallback's declaration where applied)"
    ],
-   "builds": "M0-record.md: every bar of M0.md §1 (a)–(f) and §2's items with its verdict and executed evidence (the command, the report file and the quoted numbers; each CONFIRMED or PLAUSIBLE), every fallback applied with its choices row, every timing with its authority stamp and host record (M0-t-01's rows and M0-t-02's re-run block, C-0080; the fusion and site gates with both figures, C-0082), every deferred clause with its milestone, the AFTER-M-1 bars listed as pending with what they need (afterM1Needs; the two start conditions of C-0071) — M0-k-07's with its verdict instead when it has landed before the record (C-0121); the configuration decisions taken (switches) and the budget amendments declared under §3.7's ≤ 2× rule, each a choices row; the checks/<item>.md verdicts indexed. M0-record.json: §13.3's MilestoneRecord shape with milestone 'M0', outputVersions [], shifts [], cascades [], parity (pending-after-M-1: the parity CLI runs only once baselines.json is committed, §13.5's T-RIG-1 edge; the entry names the file, C-0068), d5 [], knownDefects, and exitCriteria one row per bar (result pass | fail | fallback-applied | pending-after-M-1 as not-achieved with the evidence 'AFTER-M-1'), plus the host record and the authority stamps as an M0 extension block (C-0042). R12-4's rows (C-0084): each §12.4 row of M0's stages whose measured p50 exceeds its figure is restated at the measured value in a choices row routed to the fix list; a row within its figure is recorded as holding. The record indexes every item's landed record (docs/build/landed/<item id>.json) and the waves' landed:verify results (C-0104).",
+   "builds": "M0-record.md: every bar of M0.md §1 (a)–(f) and §2's items with its verdict and executed evidence (the command, the report file and the quoted numbers; each CONFIRMED or PLAUSIBLE), every fallback applied with its choices row, every timing with its authority stamp and host record (M0-t-01's rows and M0-t-02's re-run block, C-0080; the fusion and site gates with both figures, C-0082), every deferred clause with its milestone, the AFTER-M-1 bars listed as pending with what they need (afterM1Needs; the two start conditions of C-0071) — M0-k-07's with its verdict instead when it has landed before the record (C-0121); the configuration decisions taken (switches) and the budget amendments declared under §3.7's ≤ 2× rule, each a choices row; the checks/<item>.md verdicts indexed. M0-record.json: §13.3's MilestoneRecord shape with milestone 'M0', outputVersions [], shifts [], cascades [], parity (pending-after-M-1: the parity CLI runs only once baselines.json is committed, §13.5's T-RIG-1 edge; the entry names the file, C-0068), d5 [], knownDefects, and exitCriteria one row per bar (its id the item's id and the bar's place in the item's exitBars, counted from 1: M0-a-01.1; result pass | fail | fallback-applied | pending-after-M-1 as not-achieved, its evidence plat/docs/build/M0-work.json (afterM1Needs); C-0745), plus the host record and the authority stamps as an M0 extension block (C-0042). R12-4's rows (C-0084): each §12.4 row of M0's stages whose measured p50 exceeds its figure is restated at the measured value in a choices row routed to the fix list; a row within its figure is recorded as holding. The record indexes every item's landed record (docs/build/landed/<item id>.json) and the waves' landed:verify results (C-0104). M0-record.md carries one line with version, row count and sha256 of packages/kernel/src/registry/{concerns,stages}.json and says that from M0's exit their rows may only be appended (C-0020, C-0745). The record is written first, with its pending rows; the runs against the reference data come after it (C-0746).",
    "interfaces": [
     "M0-record.md",
     "M0-record.json (MilestoneRecord shape + m0: { host, timings })"
@@ -4454,9 +4455,9 @@
     "the golden tooling, shift and cascade records → M1 (C-0042)"
    ],
    "tests": [
-    "M0-record.json validates against §13.3's MilestoneRecord field list (a schema test in testkit)",
-    "every exitCriteria id maps to a bar of M0-work.json (no bar unrecorded, no row without a bar)",
-    "every evidence string names a file under plat/docs/build/ (checks/, summaries/, M0-timings.json) — never a scratchpad path (C-0067)"
+    "M0-record.json validates against §13.3's MilestoneRecord field list (a schema test in plat/bench/test/record/, C-0745 (1))",
+    "every exitCriteria id, <item id>.<place in exitBars from 1>, maps to a bar of M0-work.json (no bar unrecorded, no row without a bar; C-0745)",
+    "every evidence string names a file under plat/docs/build/ (checks/, summaries/, M0-timings.json; a pending row M0-work.json, afterM1Needs, C-0745) — never a scratchpad path (C-0067)"
    ],
    "exitBars": [
     {
@@ -4485,7 +4486,10 @@
     "C-0080",
     "C-0084",
     "C-0104",
-    "C-0121"
+    "C-0121",
+    "C-0744",
+    "C-0745",
+    "C-0746"
    ],
    "checker": "a seat other than the author re-runs three bars at random from the record and compares the quoted numbers; confirms the exitCriteria rows equal the bar list"
   },
