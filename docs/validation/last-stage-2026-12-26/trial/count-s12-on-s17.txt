@@ -1,0 +1,5 @@
+towns 10 no map 0 logs 0 | 7i over 150 m (towns, runs, m): later (1, 2, 360) first (0, 0, 0) | beside over 60 m: later (3, 5, 390) first (1, 1, 72) | ends short: later (1, 1, 14) first (0, 0, 0) | roads [92, 60, 32, 0] at the edge 95 gates 109 unserved 3 km 357.4 S5 s 94
+towns 10 no map 0 logs 0 | 7i over 150 m (towns, runs, m): later (3, 3, 1163) first (0, 0, 0) | beside over 60 m: later (3, 3, 553) first (0, 0, 0) | ends short: later (0, 0, 0) first (0, 0, 0) | roads [92, 59, 34, 0] at the edge 98 gates 109 unserved 2 km 357.9 S5 s 94
+moved 10 flat-22 flat-23 relief-3000-29 relief-3000-32 relief-3000-37 relief-3000-38 relief-3000-44 relief-3000-48 relief-60-6 river-6
+DIFF relief-3000-32 ('roads', [10, 7, 2, 0], [10, 7, 4, 0]) ('uns', 2, 0) ('ends', 5, 9)
+DIFF relief-3000-44 ('roads', [2, 10, 0, 0], [2, 9, 0, 0]) ('uns', 1, 2) ('ends', 11, 10)

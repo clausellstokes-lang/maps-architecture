@@ -1,0 +1,7 @@
+towns with a road beside the edge before {'towns': 113, 'walls differ': 3, 'streets differ': 38, 'moved': 113}
+   first roads 531 end the same 449 to 10 m 13 10-60 41 60-200 21 over 200 7
+   later roads 848 end the same 561 to 10 m 25 10-60 120 60-200 100 over 200 42
+towns without {'towns': 124, 'walls differ': 5, 'streets differ': 47, 'moved': 109}
+   first roads 582 end the same 522 to 10 m 12 10-60 34 60-200 13 over 200 1
+   later roads 910 end the same 701 to 10 m 35 10-60 111 60-200 45 over 200 18
+later roads that start within 60 m of the edge: before 11 [('flat-13', 'way:63', 3, 52), ('flat-19', 'way:87', 3, 50), ('flat-28', 'way:66', 3, 48), ('flat-51', 'way:78', 3, 58), ('relief-3000-44', 'way:97', 2, 51), ('relief-60-39', 'way:65', 3, 41), ('relief-60-6', 'way:69', 3, 56), ('relief-60c-12', 'way:81', 3, 47), ('relief-60c-39', 'way:65', 3, 41), ('river-64', 'way:64', 3, 32), ('river-8', 'way:73', 3, 50)] after 10 [('flat-19', 'way:85', 3, 34), ('flat-22', 'way:109', 2, 16), ('flat-23', 'way:65', 3, 8), ('flat-51', 'way:78', 3, 29), ('relief-60-39', 'way:65', 3, 41), ('relief-60-6', 'way:69', 3, 56), ('relief-60-6', 'way:71', 3, 22), ('relief-60c-39', 'way:65', 3, 41), ('river-6', 'way:77', 3, 22), ('river-8', 'way:73', 3, 50)]
