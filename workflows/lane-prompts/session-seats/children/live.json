@@ -1289,7 +1289,7 @@
    "session": "session_01FE9mEvDe6sDvJCBaPUWmrK",
    "branch": "wip/child-e02s7",
    "created": "2026-12-26T05:48Z",
-   "round": "M0-e-02 S7 bound 06:41Z (Q400, three lines), builds on 74d1cbdc4; beside it the trials of S8: side rivers (Q411), the bends' length by the width (Q413, count first, bound after I have read it); one check over both legs",
+   "round": "M0-e-02 S7 bound 06:41Z (Q400, three lines), builds on 74d1cbdc4; then S8 on its landed tree: side rivers, one line (Q411); one check over both; the bends' length counted, no line (J920)",
    "lanes": [
     "build/M0-e-02-fix-s7",
     "check/M0-e-02-close-s7"

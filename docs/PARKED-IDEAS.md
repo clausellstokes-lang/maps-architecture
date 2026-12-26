@@ -26,7 +26,13 @@ gap is packaging, plus a few small features.
 6. **Import from a world map.** Seed a town's site (terrain, river, coast, neighbours, climate) from a world or continent
    map, for worldbuilders who start at continent scale. This has to respect item 125: the dossier stays the only
    SettlementForge input, so a world-map import is a separate, standalone option.
-7. **Positioning for game developers.** Present the deterministic seeds, the embedding API and the 3D and tabletop
+7. **A river's bend drawn from its width.** Today a river's bends come from points set every 150 m along the line the water
+   takes, on drawn sides. In nature a full bend is 7 to 12 widths long and most bends have a radius of 2 to 3 widths
+   (Leopold and Wolman 1957, 1960). Counted on 157 rivers our middle bend is 10, 8.3 and 6.1 widths long (narrow, middle,
+   wide), but only one single bend in three lies inside the range. A cure is a new construction: length and radius drawn
+   from the width, then laid on the ground. Read it with the next phase's items on river islands and deltas; the count and
+   its tools: `docs/validation/river-line-s8-2026-12-26/bend-length/`.
+8. **Positioning for game developers.** Present the deterministic seeds, the embedding API and the 3D and tabletop
    exports as a procedural town source for games.
 
 ## B. Making the design buildable

@@ -27,7 +27,7 @@
 | HU | session_01FE9mEtRFJJBnJwNrxD4MdJ | `wip/child-a09s23` | M0-a-09 S23 bound 06:36Z (seven lines, no map moves), builds on a97cd8a53; M0-a-09 S28 and M0-a-08 S9 have their text accepted and wait for the tree with S22, S23 and the cutter switch |
 | HV | session_01FE9mEsYGCJhRiZJ9o8yPx6 | `wip/child-c04s8` | M0-c-03 S12 bound 06:57Z (237 towns: 152 runs along the edge to 6), builds on 73647546b; M0-c-04 S8 tried on wip/whole-ahead-3 |
 | HW | session_01FE9mEtqvs6aWNtmitdjsBL | `wip/child-c03s13` | M0-c-03 S13 (the main road at its gate, its bridge and the square: Q397, Q404): trial, text, second reader, then built when the seat sends BOUND |
-| HX | session_01FE9mEvDe6sDvJCBaPUWmrK | `wip/child-e02s7` | M0-e-02 S7 bound 06:41Z (Q400, three lines), builds on 74d1cbdc4; beside it the trials of S8: side rivers (Q411), the bends' length by the width (Q413, count first, bound after I have read it); one check over both legs |
+| HX | session_01FE9mEvDe6sDvJCBaPUWmrK | `wip/child-e02s7` | M0-e-02 S7 bound 06:41Z (Q400, three lines), builds on 74d1cbdc4; then S8 on its landed tree: side rivers, one line (Q411); one check over both; the bends' length counted, no line (J920) |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 
