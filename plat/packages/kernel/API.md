@@ -26,6 +26,10 @@ Revised 2026-12-22 (lane session/appendix-b-1): Appendix B holds `tx`'s stage im
 `docs/build/choices.md` C-0287, C-0299), and Appendix A's `tx` entry names it. No other line changed; the line references
 are those of 2026-10-07.
 
+Revised 2026-12-25 (lane build/M0-b-03-fix-s13; J263): Appendix B holds 24 names more, the net of an owner's faces with the proof
+and the write of its record (`faces`) and the exact road edge with the closing of its necks (`arr`), and Appendix A's two
+entries name them. No other line changed.
+
 > Fable-reviewed 2026-10-18: PASS-WITH-CORRECTIONS — applied as recorded; the held-set clause and six wording and evidence points corrected (lane retrovalidation/small; J392)
 
 ---
@@ -1044,10 +1048,13 @@ The principal names `src/index.ts` re-exports, by module folder (types in *itali
   *Savepoint* (between batches only, never a batch's substitute).
 - **faces**: `connectHole`, `splitFace`, *CutOpts*, `absorbSliver`, `FACE_KIND_RESIDUE`, `mergeFaces`,
   `radialSplit`, `ringBand`, `claimSubFace`, `isPinned`, `pinVertices`, *ScoreRaster*, *SubFaceClaim*, the `op…`
-  constructors.
+  constructors; the plan of many cuts on a copy of an owner's faces, written once: `readNet`, `cutNet`, `undoCut`, `recordOf`,
+  `ringFrom`, `ringsOfNet`, `insideNetRing`, `pointAt`, `judgeNetCut`, `OFF_RINGS`, `ACROSS_TIP`, `proveSubdivision`,
+  `loadSubdivision`, *FaceNet*, *NetCut*, *NetRow*, *SubdivisionRecord*, *SubdivisionLoaded*.
 - **arr**: `booleans`, `arcSteps`, `buffer`, `bufferParts`, `maxArcStep`,
   `ringEdgeParts`, `SAGITTA_CM`, `canonicalFaceRings`, `faceEdges`, `offsetFace`, `insetRing`,
-  `kerb`, `corridorUnion`, `opCorridorUnion`, `bandUnion`, `opBandUnion`, `tileRings`, and their types.
+  `kerb`, `corridorUnion`, `opCorridorUnion`, `bandUnion`, `opBandUnion`, `tileRings`, `exactRegionOfRecord`, `closeNecks`,
+  and their types.
 - **geom**: `hull`, `obb`, `lir`, `lirAxes`, `LIR_LEVELS`, `LIR_MARGIN`, `regularFit`, `runTangent`, `sideRuns`,
   `faceRings`, `sampleBoundary`, `faceNeighbours`, `hexLattice`, curves, `BinaryHeap`, path search.
 - **skeleton**: `skeleton`, `DOWNGRADE_OF`, `validateSkeleton`, `skeletonEventLimit`, `COALESCE_CM`, roof helpers,
@@ -1064,8 +1071,9 @@ The principal names `src/index.ts` re-exports, by module folder (types in *itali
 ## Appendix B. Complete export inventory
 
 Generated on 2026-10-07 from the TypeScript compiler's view of `src/index.ts` and brought up to date on 2026-12-22 with
-the stage image in `tx`, and on 2026-12-25 without the scratch overlay's five in `arr` (668 names: 419 values, which the
-compiled `dist/index.js` exports exactly, and 249 types).
+the stage image in `tx` and on 2026-12-25 with the plan of many cuts in `faces`, the exact road edge in `arr`
+and without the scratch overlay's five there
+(692 names: 434 values, which the compiled `dist/index.js` exports exactly, and 258 types).
 Grouped by the module folder whose `index.ts` re-exports the name, in `src/index.ts`'s order; values in `code`, types in
 *italics*. `test/num/api-surface.test.ts` compares this list with the exports name for name.
 
@@ -1078,8 +1086,8 @@ Grouped by the module folder whose `index.ts` re-exports the name, in `src/index
 - **index** (54 values, 20 types): `HOT_PIXEL_CM`, `INDEX_REBUILDS`, `ITEM_EDGE`, `ITEM_FACE`, `ITEM_VERTEX`, `MAX_ITEM_CELLS`, `MAX_PARTITIONS`, `OUTSIDE`, `OVERFLOW_FLOOR`, `attachIndex`, `beginIndexBatch`, `boxCovers`, `boxesMeet`, `checkIndexBatch`, `checkIndexState`, `createGrid`, `endIndexBatch`, `faceBox`, `faceMeetsBox`, `faceRouteRings`, `gridCandidates`, `gridDelete`, `gridInsert`, `homeOf`, `indexAdd`, `indexChange`, `indexDelete`, `indexOf`, `indexRelevel`, `isDirty`, `isItemLive`, `itemBox`, `itemKey`, `keyKind`, `keySlot`, `levelItems`, `overflowThreshold`, `partitionById`, `partitionKeyOf`, `pointInBox`, `pointLocate`, `query`, `rebuildAtStageEnd`, `rebuildDirty`, `rebuildForFreeze`, `rebuildOverflowing`, `rebuildPartition`, `routeHandlePair`, `routePieces`, `routeRun`, `runBox`, `segmentMeetsBox`, `tombstone`, `tombstonesOf`, *BatchIndexFacts*, *Box*, *ChangedItem*, *GridEntry*, *IndexBatchLog*, *IndexConfig*, *IndexWork*, *IndexWrite*, *ItemKind*, *ItemRef*, *LevelIndex*, *Location*, *PackedIndex*, *PartitionResolver*, *QueryKinds*, *QueryResult*, *RoutePiece*, *RouteRun*, *SpatialIndex*, *UniformGrid*.
 - **insert** (34 values, 28 types): `CHAIN_CLASSES`, `CLASS_OUTCOMES`, `INSERT_ATTRACT_QUERIES`, `INSERT_CROSSINGS`, `INSERT_PLACEMENT_CANDIDATES`, `INSERT_POINTS`, `MAX_PASSES`, `TX_FACES_WALKED`, `addWarning`, `allocateAnchor`, `applyAttraction`, `applySplitPlan`, `attractRun`, `attractStretch`, `attractVertex`, `chainCorner`, `chainJournal`, `charge`, `classOutcome`, `classRefusal`, `decimate`, `exactCrossings`, `insertChain`, `insertTx`, `placePoint`, `planAttraction`, `planSplitThrough`, `promote`, `resolveCrossings`, `rewalk`, `simpleRuns`, `snapRound`, `splitThrough`, `wedgeBound`, *Attraction*, *AttractionPlan*, *ChainClass*, *ChainCorner*, *ChainCtx*, *ChainInsert*, *ChainJournal*, *ChainRun*, *ClassOutcome*, *ClassReason*, *Crossing*, *DecimateOpts*, *Decimated*, *ExactCrossing*, *FaceDelta*, *FirstCrossing*, *InsertChainOpts*, *InsertJournal*, *InsertTx*, *Knot*, *Landing*, *Placement*, *PlannedRow*, *RunVertex*, *SplitPlan*, *StretchObstacle*, *Touched*, *WorkCharged*.
 - **tx** (30 values, 26 types): `JOIN_TOLERANCE_CM`, `LINEAR_PARTS`, `OP_KINDS`, `canonicalOrder`, `clearFiner`, `cutKnot`, `joinProfiles`, `kernelOp`, `knotLines`, `opClearFiner`, `opInsertChain`, `opRemoveEdges`, `opRetypeEdges`, `opSetOwner`, `opSplitThrough`, `removeEdges`, `renumberKnots`, `resolveStretch`, `restoreGeneration`, `restoreSavepoint`, `retypeEdges`, `routeLines`, `runsOfPairs`, `sameValue`, `sampleChain`, `sampleProfile`, `setOwner`, `takeSavepoint`, `touchedFaces`, `tx`, *AnyProfile*, *BatchScope*, *ClassFloor*, *CommitRecord*, *Committed*, *Conflict*, *DirtySet*, *ExpectView*, *KernelOp*, *KernelTx*, *KnotLine*, *LevelDirt*, *OnFail*, *OpKind*, *Overlay*, *ProfileKnot*, *ProfileOut*, *ProfileValue*, *RemoveResult*, *RetypeResult*, *RouteLine*, *Savepoint*, *Span*, *TransientKeyShape*, *TxEnv*, *TxKey*.
-- **faces** (18 values, 3 types): `FACE_KIND_RESIDUE`, `absorbSliver`, `claimSubFace`, `connectHole`, `isPinned`, `mergeFaces`, `opAbsorbSliver`, `opClaimSubFace`, `opConnectHole`, `opMergeFaces`, `opPinVertices`, `opRadialSplit`, `opRingBand`, `opSplitFace`, `pinVertices`, `radialSplit`, `ringBand`, `splitFace`, *CutOpts*, *ScoreRaster*, *SubFaceClaim*.
-- **arr** (17 values, 14 types): `SAGITTA_CM`, `arcSteps`, `bandUnion`, `booleans`, `buffer`, `bufferParts`, `canonicalFaceRings`, `corridorUnion`, `faceEdges`, `insetRing`, `kerb`, `maxArcStep`, `offsetFace`, `opBandUnion`, `opCorridorUnion`, `ringEdgeParts`, `tileRings`, *BandChain*, *BandResult*, *BooleanOp*, *EmptyResult*, *EndKind*, *FaceEdge*, *FillRule*, *InsetCollapsed*, *JoinKind*, *Ring*, *SpineEnd*, *SpineWidth*, *SpineWidths*, *TileOverlap*.
+- **faces** (31 values, 8 types): `ACROSS_TIP`, `FACE_KIND_RESIDUE`, `OFF_RINGS`, `absorbSliver`, `claimSubFace`, `connectHole`, `cutNet`, `insideNetRing`, `isPinned`, `judgeNetCut`, `loadSubdivision`, `mergeFaces`, `opAbsorbSliver`, `opClaimSubFace`, `opConnectHole`, `opMergeFaces`, `opPinVertices`, `opRadialSplit`, `opRingBand`, `opSplitFace`, `pinVertices`, `pointAt`, `proveSubdivision`, `radialSplit`, `readNet`, `recordOf`, `ringBand`, `ringFrom`, `ringsOfNet`, `splitFace`, `undoCut`, *CutOpts*, *FaceNet*, *NetCut*, *NetRow*, *ScoreRaster*, *SubFaceClaim*, *SubdivisionLoaded*, *SubdivisionRecord*.
+- **arr** (19 values, 18 types): `SAGITTA_CM`, `arcSteps`, `bandUnion`, `booleans`, `buffer`, `bufferParts`, `canonicalFaceRings`, `closeNecks`, `corridorUnion`, `exactRegionOfRecord`, `faceEdges`, `insetRing`, `kerb`, `maxArcStep`, `offsetFace`, `opBandUnion`, `opCorridorUnion`, `ringEdgeParts`, `tileRings`, *BandChain*, *BandResult*, *BooleanOp*, *EmptyResult*, *EndKind*, *FaceEdge*, *FillRule*, *InsetCollapsed*, *JoinKind*, *NecksClosed*, *RegionRecord*, *RegionRun*, *RegionSpine*, *Ring*, *SpineEnd*, *SpineWidth*, *SpineWidths*, *TileOverlap*.
 - **geom** (23 values, 13 types): `BinaryHeap`, `LIR_LEVELS`, `LIR_MARGIN`, `astar`, `catmullRom`, `chaikin`, `dijkstra`, `dijkstraTree`, `faceNeighbours`, `faceRings`, `fillet`, `graphFromEdges`, `hexLattice`, `hull`, `laplacianPinned`, `lir`, `lirAxes`, `obb`, `regularFit`, `runTangent`, `sampleBoundary`, `sampleCubics`, `sideRuns`, *CostRaster*, *Cubic*, *FaceNeighbours*, *FaceRings*, *Fillet*, *HexLattice*, *Lir*, *Obb*, *RegularFit*, *Run*, *SearchGraph*, *SearchPath*, *SideRunOptions*.
 - **skeleton** (9 values, 19 types): `COALESCE_CM`, `DOWNGRADE_OF`, `NEAR_RECT_AREA_SHARE`, `NEAR_RECT_CORNER_CM`, `convexNearRectangle`, `exactRoof`, `skeleton`, `skeletonEventLimit`, `validateSkeleton`, *ContractRefusal*, *DowngradePath*, *ExactRoof*, *ExactRoofResult*, *NearRectangle*, *NearRectangleFail*, *RoofForm*, *RoofWing*, *Skeleton*, *SkeletonArc*, *SkeletonDowngrade*, *SkeletonEdge*, *SkeletonFailure*, *SkeletonGraph*, *SkeletonNode*, *SkeletonOptions*, *SkeletonUse*, *SkeletonVerdict*, *ValidatorCheck*.
 - **medial** (13 values, 5 types): `MEDIAL_CROSS_SLACK_CM`, `MEDIAL_MERGE_CM`, `MEDIAL_PRUNE_RATIO`, `MEDIAL_REFINE_CAP`, `MEDIAL_REFINE_FLOOR_CM`, `MEDIAL_REFINE_MARGIN_CM`, `MEDIAL_STEP_CM`, `MEDIAL_TOUCH_CM`, `circumcentres`, `delaunay`, `medialAxis`, `nextHalfEdge`, `voronoiEdges`, *Delaunay*, *MedialArc*, *MedialAxis*, *MedialNode*, *VoronoiEdge*.

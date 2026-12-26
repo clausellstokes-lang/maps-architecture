@@ -6,10 +6,11 @@ import { CONCERNS, createRng, obb, STAGES, type LatticePoint } from '@plat/kerne
 import { describe, expect, it } from 'vitest';
 import { judge as judged, needleSuspect, type Judgement } from '../../../src/infill/ladder.js';
 import { circleOf, interiorOf, judgeCut, needleSuspected, poleOf, shortSide } from '../../../src/infill/plan/judge.js';
+import { PARTS } from '../../../src/infill/plan/parts.js';
 import { canonicalRings } from '../../../src/infill/sides.js';
 import { deepInterior, localThickness, type InteriorRow } from '../../../src/index.js';
 import { fixture, P } from '../fabric/support.js';
-import { PARTS, townOf } from './support.js';
+import { townOf } from './support.js';
 
 const FLOOR = { minWidthCm: 1200, minAngleCdeg: 1200 };
 type Ring = readonly LatticePoint[];

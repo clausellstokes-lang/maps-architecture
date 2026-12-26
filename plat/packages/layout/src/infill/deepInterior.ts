@@ -18,7 +18,7 @@
 // `back_lane` or `through_alley` asks for are cut by bentCutFabric.ts in the district's batch (`interiorSpine`).
 import { BinaryHeap, obb, type LatticePoint, type Stream } from '@plat/kernel';
 import type { Block } from '@plat/model';
-import { bandInterpolate, defaultBandCuts, loadTable, type BandCuts, type Table } from '@plat/tables';
+import { bandInterpolate, bandOf, defaultBandCuts, discreteCell, loadTable, type BandCuts, type Table } from '@plat/tables';
 import { div } from './ladder.js';
 import { insideFace, nearestOnSegment, type XY } from './sides.js';
 
@@ -102,6 +102,18 @@ export function interiorRow(prosperity: number, density: number, rung: 'TOWN' | 
   const factor = opts.deepFactor ?? DEEP_FACTOR;
   if (!(factor > 0)) throw new RangeError('deep interior: the deep factor must be positive');
   return { plotDepthCm, shares, reach: [reach[0], reach[1] * scale, reach[2] * scale], deepFactor: factor };
+}
+
+/**
+ * May a back lane that is too wide for its block be tried as an alley in this quarter (plan/refused.ts; J859)? A yes or no is not
+ * interpolated: it is the row's of the band the quarter lies in, so it changes at a cut of the band set.
+ */
+export function laneFallsToAlley(prosperity: number, t: Table = loadTable('interior'), set: BandCuts = defaultBandCuts()): boolean {
+  const rows: Record<string, unknown> = {};
+  for (const b of set.bands) if (t.has(b, 'laneFallsToAlley')) rows[b] = t.cell(b, 'laneFallsToAlley').value;
+  const v = discreteCell(rows, bandOf(prosperity, set), set.bands);
+  if (typeof v !== 'boolean') throw new RangeError(`deep interior: laneFallsToAlley at ${String(prosperity)} is not a yes or no`);
+  return v;
 }
 
 /** The signed distance (cm) from p to the face's boundary: positive inside. */

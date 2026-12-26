@@ -78,6 +78,7 @@ export const STAGE_LADDERS: readonly LadderRung[] = Object.freeze([
   built('F-CUT', 'S8', '(b) the straight cut on the mean normal', 'b', 'cut/mean-normal'),
   built('F-CUT', 'S8', '(c) the perpendicular cut through the longest run’s midpoint, its foot sliding until the contact rule passes', 'W_CUT_SLID', 'cut/slide'),
   built('F-CUT', 'S8', '(d) substitution: a face within step 8 (d)’s area bound becomes a court block', 'd', 'cut/court'),
+  built('F-CUT', 'S8', 'the commit rung: a planned lane refused by the proof or at the write is barred and the plan made again without it', 'commit', 'cut/commit'),
   later('F-CUT', 'S8', '(d) the green, landmark and joined-plot substitutions (the allocation’s largest unplaced class, §4.7)', 'd', 'S10 / S10b’s allocation (§4.7); the court only at M0 (C-0036)', 'M1'),
   later('F-CUT', 'S10', 'the plot re-cuts of S10 on the bent cut’s ladder', 'pre … d', 'S10 (§4.7)', 'M1'),
   // ---- F-ROUTE (§4.3; M0-c-03's S4 and the router S5b reuses at stages k ≥ 2, M0-c-04: one ladder, one leaf) ----

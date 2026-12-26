@@ -1,7 +1,8 @@
-// The S8 Stage (§4.6, §4.1: callback form; §14 `Stage`, `StrategyRegistry.fabric`; M0-b-03): the per-district loop that
-// calls each district's registered FabricStrategy — `BentCutFabric` for `bent-cut` — in lineage order, one callback L1
-// transaction per district (the strategy's), over the kernel façade the runner hands it. Its registration into the base
-// table is M0-x-04's. Readings: C-0237.
+// The S8 Stage (§4.6, §4.1: callback form; §14 `Stage`, `StrategyRegistry.fabric`; M0-b-03): it hands each district to its
+// registered FabricStrategy over the kernel façade the runner hands it, in L1 callback transactions of the strategy's own, and
+// gathers the results in lineage order. A fabric with `partitionAll` — `PlannedFabric`, `bent-cut`'s — gets all its districts
+// together when the first of them comes; one without it is asked for each at its turn. Its registration into the base table is
+// M0-x-04's. Readings: C-0237.
 //
 // The stage's input is the record the runner's model hands it (C-0237 (9), as S1's L0 batch takes its own, C-0229 (1)):
 // the façade and the arena key, the seed key, the districts with their pass-1 values and lineage, the ways that bound
@@ -13,7 +14,8 @@ import { compareKeys, STAGES, err, ok, type Hash128, type Invariant, type Kernel
 import { compareLineage, type Block, type District, type Id, type Junction, type LiveEntry, type Rung, type Scope, type Seam, type Stage, type StageContext, type Way, type WorkLimitLaw } from '@plat/model';
 import { GROUND_KEY } from '@plat/site';
 import { loadTable, loadWorkLimits, rungProfile, type PresetId, type Row, type Table, type WorkLimitsTable } from '@plat/tables';
-import { BLOCK_FLOOR_ROW, BentCutFabric, BENT_CUT, S8_COUNTERS, type BlockFaces, type DistrictContext, type FabricFaults, type DistrictReport, type FabricStrategy, type PartitionResult } from './bentCutFabric.js';
+import { BLOCK_FLOOR_ROW, BENT_CUT, S8_COUNTERS, type AskedDistrict, type BlockFaces, type DistrictContext, type FabricFaults, type DistrictReport, type FabricStrategy, type PartitionResult, type SharedRecords } from './bentCutFabric.js';
+import { PlannedFabric } from './plan/fabric.js';
 import { granularityBands, type GranularityBands } from './granularityBands.js';
 import { cutCells } from './planner.js';
 import { portalInvariant, type PortalProblem } from './portals.js';
@@ -51,7 +53,7 @@ export interface S8Input {
   readonly widths: Map<Id, number>;
   readonly live?: readonly LiveEntry[];
   readonly preset?: PresetId;
-  /** The registered fabrics (§14's StrategyRegistry.fabric); default `bent-cut` → BentCutFabric. */
+  /** The registered fabrics (§14's StrategyRegistry.fabric); default `bent-cut` → PlannedFabric. */
   readonly fabrics?: ReadonlyMap<string, FabricStrategy>;
   readonly tables?: { readonly cut?: Table; readonly ways?: Table; readonly interior?: Table; readonly faces?: Table; readonly workLimits?: WorkLimitsTable };
   readonly deepFactor?: number;
@@ -73,11 +75,12 @@ export interface S8Output {
 }
 
 /** The default fabric registry: the base's `bent-cut` (§4.6 *The strategy slot*). */
-export const BASE_FABRICS: ReadonlyMap<string, FabricStrategy> = new Map([[BENT_CUT, BentCutFabric]]);
+export const BASE_FABRICS: ReadonlyMap<string, FabricStrategy> = new Map([[BENT_CUT, PlannedFabric]]);
 
 /**
- * S8 (§4.6): every district in lineage order through its registered fabric's `partition`; the seams carry each
- * district's new portals into the next; the lanes' widths join the shared map. Refused districts are reported.
+ * S8 (§4.6): every district through its registered fabric (the module comment); the seams carry each district's new
+ * portals to those cut after it; the lanes' widths join the shared map. The outputs stand in lineage order. Refused
+ * districts are reported.
  */
 export function runS8(input: S8Input, ctx: StageContext): KernelResult<S8Output> {
   const key = input.key ?? GROUND;
@@ -85,7 +88,7 @@ export function runS8(input: S8Input, ctx: StageContext): KernelResult<S8Output>
   const profile = rungProfile(input.rung);
   const live: LiveEntry[] = (input.live ?? []).slice();
   const ways = new Map<Id, Way>(input.ways.map((w) => [w.id, w]));
-  let seams: Seam[] = input.seams.map((s) => ({ ...s, portals: s.portals.slice() }));
+  const shared: SharedRecords = { ways, widths: input.widths, live, seams: input.seams.map((s) => ({ ...s, portals: s.portals.slice() })) };
   const order = input.districts.slice().sort((a, b) => compareLineage(a.lineage, b.lineage) || compareKeys(a.district.id, b.district.id));
   const lanes: Way[] = [];
   const blocks: Block[] = [];
@@ -95,42 +98,59 @@ export function runS8(input: S8Input, ctx: StageContext): KernelResult<S8Output>
   /** Each lane's district (the seam-portal row asks a portal only of its district's seams, C-0298). */
   const laneDistrict = new Map<Id, Id>();
   const refused: { district: Id; code: string; detail: string }[] = [];
+  const contextOf = (d: S8District): DistrictContext => ({
+    key,
+    lineage: d.lineage,
+    reroll: d.reroll ?? 0,
+    seedKey: input.seedKey,
+    epoch: input.epoch ?? 0,
+    prosperity: d.prosperity,
+    density: d.density,
+    rung: input.rung,
+    bands: d.bands ?? granularityBands(d.prosperity, profile),
+    ...(d.regime === undefined ? {} : { regime: d.regime }),
+    walled: d.walled ?? false,
+    ...(d.laneLengthM === undefined ? {} : { laneLengthM: d.laneLengthM }),
+    ...(input.preset === undefined ? {} : { preset: input.preset }),
+    ways,
+    widths: input.widths,
+    live,
+    ...(input.tables === undefined ? {} : { tables: input.tables }),
+    ...(input.deepFactor === undefined ? {} : { deepFactor: input.deepFactor }),
+    ...(input.faults === undefined ? {} : { faults: input.faults }),
+  });
+  /** The answers of each fabric that cuts its districts together. */
+  const together = new Map<FabricStrategy, ReadonlyMap<Id, KernelResult<PartitionResult>>>();
+  const cut = (d: S8District, fabric: FabricStrategy): KernelResult<PartitionResult> => {
+    if (fabric.partitionAll === undefined) {
+      const r = fabric.partition(d.district, shared.seams, contextOf(d), ctx, input.kernel);
+      if (r.ok) {
+        shared.seams = r.value.seams;
+        for (const w of r.value.ways) ways.set(w.id, w);
+      }
+      return r;
+    }
+    let all = together.get(fabric);
+    if (all === undefined) {
+      const own = order.filter((x) => fabrics.get(x.district.fabric) === fabric);
+      all = fabric.partitionAll(own.map((x): AskedDistrict => ({ district: x.district.id, lineage: x.lineage, record: x.district, ctx: contextOf(x) })), shared, ctx, input.kernel);
+      together.set(fabric, all);
+    }
+    return all.get(d.district.id) ?? err('E_INVARIANT', `the fabric '${d.district.fabric}' gave no answer for the district ${d.district.id}`);
+  };
   for (const d of order) {
     const fabric = fabrics.get(d.district.fabric);
     if (fabric === undefined) {
       refused.push({ district: d.district.id, code: 'not_built', detail: `no fabric registered for '${d.district.fabric}'` });
       continue;
     }
-    const dctx: DistrictContext = {
-      key,
-      lineage: d.lineage,
-      reroll: d.reroll ?? 0,
-      seedKey: input.seedKey,
-      epoch: input.epoch ?? 0,
-      prosperity: d.prosperity,
-      density: d.density,
-      rung: input.rung,
-      bands: d.bands ?? granularityBands(d.prosperity, profile),
-      ...(d.regime === undefined ? {} : { regime: d.regime }),
-      walled: d.walled ?? false,
-      ...(d.laneLengthM === undefined ? {} : { laneLengthM: d.laneLengthM }),
-      ...(input.preset === undefined ? {} : { preset: input.preset }),
-      ways,
-      widths: input.widths,
-      live,
-      ...(input.tables === undefined ? {} : { tables: input.tables }),
-      ...(input.deepFactor === undefined ? {} : { deepFactor: input.deepFactor }),
-      ...(input.faults === undefined ? {} : { faults: input.faults }),
-    };
-    const r = fabric.partition(d.district, seams, dctx, ctx, input.kernel);
+    const r = cut(d, fabric);
     if (!r.ok) {
       refused.push({ district: d.district.id, code: r.code, detail: r.detail });
       continue;
     }
     const v: PartitionResult = r.value;
-    seams = v.seams;
     for (const w of v.ways) {
-      ways.set(w.id, w);
       lanes.push(w);
       laneDistrict.set(w.id, d.district.id);
     }
@@ -139,6 +159,7 @@ export function runS8(input: S8Input, ctx: StageContext): KernelResult<S8Output>
     blockFaces.push(...v.blockFaces);
     reports.push(v.report);
   }
+  const { seams } = shared;
   // The stage's end: the L1 partitions rebuilt once (§3.3's rebuild moment (1)).
   input.kernel.index.rebuildAtStageEnd(key);
   // The stage-end hard row (§5.3's and §13.2's seam-portal row; C-0298): evaluated once over the committed seams and the
@@ -208,7 +229,7 @@ export function s8Stage(opts: { workLimits?: WorkLimitsTable } = {}): Stage<S8In
     streamKeys: ['cut.stop', 'cut.t', 'cut.arc', 'cut.width', 'cut.interior'] as string[],
     invariants: [BLOCK_FLOOR_ROW, SEAM_PORTAL_ROW],
     ladder: [
-      { failureClass: 'F-CUT', rungs: ['reflexPreCut', 'antennaSplit', 'turnedFrame', 'meanNormal', 'perpendicularSlide', 'substitution'] },
+      { failureClass: 'F-CUT', rungs: ['reflexPreCut', 'antennaSplit', 'turnedFrame', 'meanNormal', 'perpendicularSlide', 'substitution', 'commit'] },
       { failureClass: 'F-WORK', rungs: ['recursionStops'] },
     ],
     workLimits: laws(wl),

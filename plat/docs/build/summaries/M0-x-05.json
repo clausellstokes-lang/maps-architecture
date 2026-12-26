@@ -3,10 +3,10 @@
   "ladders": 46,
   "kernelRows": 16,
   "kernelCovered": true,
-  "stageRows": 79,
-  "builtRows": 28,
-  "builtReached": 28,
-  "builtClean": 28,
+  "stageRows": 80,
+  "builtRows": 29,
+  "builtReached": 29,
+  "builtClean": 29,
   "deferredRows": {
     "M1": 23,
     "M2a": 1,
@@ -35,19 +35,19 @@
       "fixture": 1,
       "control": 0,
       "bugs": 0,
-      "plain": 29
+      "plain": 16
     },
     "S8 F-CUT antenna": {
       "fixture": 1,
       "control": 0,
       "bugs": 0,
-      "plain": 24
+      "plain": 28
     },
     "S8 F-CUT a@attempt>=1": {
       "fixture": 1,
       "control": 0,
       "bugs": 0,
-      "plain": 97
+      "plain": 86
     },
     "S8 F-CUT b": {
       "fixture": 1,
@@ -56,16 +56,22 @@
       "plain": 5
     },
     "S8 F-CUT W_CUT_SLID": {
-      "fixture": 30,
+      "fixture": 3,
       "control": 0,
       "bugs": 0,
-      "plain": 95
+      "plain": 0
     },
     "S8 F-CUT d": {
       "fixture": 1,
       "control": 0,
       "bugs": 0,
-      "plain": 4
+      "plain": 10
+    },
+    "S8 F-CUT commit": {
+      "fixture": 1,
+      "control": 0,
+      "bugs": 0,
+      "plain": 0
     },
     "S4/S5b F-ROUTE another_site": {
       "fixture": 1,
@@ -202,7 +208,7 @@
   },
   "plain": {
     "seed": 1,
-    "reached": 7,
+    "reached": 6,
     "bugs": 0
   }
 }

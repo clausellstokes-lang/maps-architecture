@@ -7,7 +7,7 @@ import { recomputeLevelDigest } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
 import { needleSuspect, needleTips } from '../../../src/infill/ladder.js';
 import { portalInvariant, type RungUse, type S8Input, type S8Output } from '../../../src/index.js';
-import { arenaWays, CELLS, GROUND, needleWedge, P, runFixture, waySegments, type Fixture } from './support.js';
+import { ARENA, arenaWays, CELLS, GROUND, needleWedge, P, runFixture, waySegments, type Fixture } from './support.js';
 
 const DEG = Math.PI / 180;
 
@@ -142,12 +142,13 @@ describe('S8 refuses a cut whose child’s kerb is a needle, and goes on (queue 
 });
 
 describe('a child whose kerb cannot be read refuses the cut, under its own cause (queue row Q199)', () => {
+  // On the arena's ladder, whose fault it is; the plan's own reading is held in test/infill/plan/ladder.test.ts ('kerb-unread').
   // The needle wedge's first cut is the antenna split, refused 'needle' by its second child: the run's second needle read.
   // The test-side fault refuses that read, so nothing says the child has a needle — nor that it has none. (At the first
   // or the third read the cut is refused 'needle' by its other child, with the fault or without.)
   const run = (faults: S8Input['faults']): { f: Fixture; out: S8Output } => {
     const f = needleWedge();
-    return { f, out: runFixture(f, faults === undefined ? {} : { faults }) };
+    return { f, out: runFixture(f, faults === undefined ? ARENA : { ...ARENA, faults }) };
   };
   const rungsOf = (out: S8Output): readonly RungUse[] => out.infill.report.districts[0].rungs;
 

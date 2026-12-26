@@ -1,5 +1,5 @@
 // M0-b-03, hardening round S11, line 4: every call the plan makes to its judgements over twelve towns, beside the original it
-// stands for, bit for bit; the reading of queue row Q290 off, as in the comparison with the arena.
+// stands for, bit for bit; the readings of queue rows Q290 and Q291 off, as in the comparison with the arena.
 import { createRng, obb, type LatticePoint } from '@plat/kernel';
 import { deepInterior, localThickness } from '@plat/layout';
 import { describe, expect, it, vi } from 'vitest';
@@ -18,7 +18,7 @@ vi.mock('../../../packages/layout/src/infill/plan/judge.js', async (original) =>
     calls.hold?.(name, args, got);
     return got;
   }) as F;
-  return { ...real, poleOf: watched('poleOf', real.poleOf), shortSide: watched('shortSide', real.shortSide), judgeCut: watched('judgeCut', real.judgeCut), needleSuspected: watched('needleSuspected', real.needleSuspected), interiorOf: watched('interiorOf', real.interiorOf) };
+  return { ...real, poleOf: watched('poleOf', real.poleOf), underFloor: watched('underFloor', real.underFloor), judgeCut: watched('judgeCut', real.judgeCut), needleSuspected: watched('needleSuspected', real.needleSuspected), interiorOf: watched('interiorOf', real.interiorOf) };
 });
 
 describe('every judgement of twelve towns is its original to the bit', () => {
@@ -31,9 +31,10 @@ describe('every judgement of twelve towns is its original to the bit', () => {
       const { thicknessCm, centre } = localThickness(rings);
       return !(thicknessCm > 0) || thicknessCm < floor ? null : { x: Math.round(centre.x), y: Math.round(centre.y) };
     }
-    if (name === 'shortSide') {
-      const box = obb(args[0] as readonly LatticePoint[]);
-      return box.ok ? box.value.minorCm : 0;
+    if (name === 'underFloor') {
+      const [rings, minWidthCm, ground] = args as Parameters<Judgements['underFloor']>;
+      const box = obb(rings[0]);
+      return ground ? 'the reading is on' : !((box.ok ? box.value.minorCm : 0) >= minWidthCm);
     }
     if (name === 'judgeCut') {
       const [rings, chain, floor, extra, onLeft] = args as Parameters<Judgements['judgeCut']>;
@@ -58,6 +59,6 @@ describe('every judgement of twelve towns is its original to the bit', () => {
   });
   it('all five asked', () => {
     console.log(`plan-first, the judge on towns: ${JSON.stringify(calls.n)}`);
-    for (const k of ['poleOf', 'shortSide', 'judgeCut', 'needleSuspected', 'interiorOf']) expect(calls.n[k] ?? 0, k).toBeGreaterThan(100);
+    for (const k of ['poleOf', 'underFloor', 'judgeCut', 'needleSuspected', 'interiorOf']) expect(calls.n[k] ?? 0, k).toBeGreaterThan(100);
   });
 });

@@ -13,6 +13,9 @@
 // the table re-signed it 'M-1 ⟨date⟩' (handover.ts), and the golden test reports the bump (C-0162 (1), C-0416). The
 // snapshots of the extension markers and the key values are exact while a table is at its golden version; past it a
 // hand-over may add to them and never take a committed one away. The simulated hand-overs below prove every half.
+//
+// granularity.json, interior.json and cut.json stand at version 2, written by this item itself (C-0780): the block of
+// version-2 pins below names each of its cells, so a later change of one is a round of this item.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { LATTICE } from '@plat/kernel';
@@ -317,6 +320,56 @@ describe('cut.json and interior.json (§4.6)', () => {
   });
 });
 
+// ---- version 2, written by the item itself (C-0780) ----------------------------------------------------------------
+
+describe('the cells of version 2 (C-0780)', () => {
+  it("granularity.json: version 2 and the four rows' plot depths", () => {
+    const t = loadTable('granularity');
+    expect(t.version).toBe(2);
+    expect(t.pair('poor', 'depthM')).toEqual([14.5, 28]);
+    expect(t.pair('modest', 'depthM')).toEqual([22, 42]);
+    expect(t.pair('prosperous', 'depthM')).toEqual([30.5, 48.5]);
+    expect(t.pair('rich', 'depthM')).toEqual([36.5, 66.5]);
+    for (const r of ROWED) expect(t.cell(r, 'depthM').provenance, r).toBe('M-1 2026-10-04');
+  });
+
+  it("interior.json: version 2 and the four rows' shares, rich's through alley left at 0 and 'own'", () => {
+    const t = loadTable('interior');
+    const share = (b: string): number[] => SHARES.map((c) => t.num(b, c));
+    expect(t.version).toBe(2);
+    expect(share('poor')).toEqual([0.355, 0.248, 0.298, 0.099]);
+    expect(share('modest')).toEqual([0.457, 0.296, 0.148, 0.099]);
+    expect(share('prosperous')).toEqual([0.659, 0.146, 0.049, 0.146]);
+    expect(share('rich')).toEqual([0.761, 0.096, 0, 0.143]);
+    for (const r of ROWED) {
+      for (const c of SHARES) {
+        const untouched = r === 'rich' && c === 'shares.throughAlley';
+        expect(t.cell(r, c).provenance, `${r}/${c}`).toBe(untouched ? 'own' : 'M-1 2026-10-04');
+      }
+    }
+  });
+
+  it('interior.json: a refused back lane may fall to an alley in the squalid, poor, modest and comfortable bands alone', () => {
+    const t = loadTable('interior');
+    const flag = (value: boolean): unknown => ({ value, unit: 'none', provenance: 'own', calibratable: false });
+    expect(t.cell('squalid', 'laneFallsToAlley')).toEqual(flag(true));
+    expect(t.cell('poor', 'laneFallsToAlley')).toEqual(flag(true));
+    expect(t.cell('modest', 'laneFallsToAlley')).toEqual(flag(true));
+    expect(t.cell('comfortable', 'laneFallsToAlley')).toEqual(flag(true));
+    expect(t.cell('prosperous', 'laneFallsToAlley')).toEqual(flag(false));
+    expect(t.cell('rich', 'laneFallsToAlley')).toEqual(flag(false));
+  });
+
+  it("cut.json: version 2, the corner rule's width factor and the smallest kept bend with its MFCG preset", () => {
+    const t = loadTable('cut');
+    expect(t.version).toBe(2);
+    expect(t.cell('arc', 'frontageFactor')).toEqual({ value: 1.75, unit: 'ratio', provenance: 'M-1 2026-12-23', calibratable: true });
+    const flat = t.cell('settings', 'flattenM');
+    expect([flat.value, flat.provenance]).toEqual([1.6, 'M-1 2026-12-25']);
+    expect(flat.presets).toEqual({ MFCG: { value: 8, provenance: 'ref:MFCG 12710731 square test (code), P5' } });
+  });
+});
+
 // ---- the hand-overs, simulated (M0.md §2's chains; C-0162 (1)) ------------------------------------------------------
 
 const none = (): void => undefined;
@@ -425,6 +478,16 @@ describe('a run item\'s hand-over keeps the tests green and the invariants bite'
     expect(handOverProblems(quiet('stop', 'uniforms', (c) => ((c.value = 5), (c.unit = 'ratio'), (c.provenance = 'M-1 2026-10-20'))))).toEqual([
       'cut/stop/uniforms: its unit or calibratable flag moved',
     ]);
+  });
+
+  it("a run item that changes or loses one of the item's own cells, or adds another cell to a band's row, is refused, each named", () => {
+    const of = (edit: (rows: RawTable['rows']) => void): string[] => handOverProblems(bumped('interior', (raw) => edit(raw.rows)));
+    expect(of(none)).toEqual([]);
+    expect(of((rows) => (rows.rich.laneFallsToAlley.value = true))).toEqual(["interior/rich/laneFallsToAlley: one of the item's own cells changed"]);
+    expect(of((rows) => (rows.poor.laneFallsToAlley.provenance = 'M-1 2026-12-25'))).toEqual(["interior/poor/laneFallsToAlley: one of the item's own cells changed"]);
+    expect(of((rows) => delete rows.squalid.laneFallsToAlley)).toEqual(["interior/squalid/laneFallsToAlley: one of the item's own cells lost"]);
+    const extra = { value: 1, unit: 'm', provenance: 'M-1 2026-12-25', calibratable: false } as RawCell;
+    expect(of((rows) => (rows.rich.extra = extra))).toEqual(["interior/rich/extra: added outside the table's hand-overs"]);
   });
 
   it('a version-1 cell lost, a cell added outside a whole-table hand-over, a move without a bump or a moved table no item receives is refused (N1, N2)', () => {

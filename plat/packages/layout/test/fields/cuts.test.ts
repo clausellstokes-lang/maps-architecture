@@ -4,10 +4,11 @@
 // target is reported, never hidden; no land, the default cuts; a block keeps its band until its value crosses a cut by
 // more than the hysteresis.
 import { describe, expect, it } from 'vitest';
-import { bandOf } from '@plat/tables';
+import { bandOf, loadTable } from '@plat/tables';
 import { cutPoints, fieldBands, holdBand, middleOf } from '../../src/index.js';
+import { districtValue, placeInOrder, quarterOrder } from '../../src/fields/cuts.js';
 import { fixtureRandom } from '../districts/support.js';
-import { CELLS } from './support.js';
+import { all, CELLS, fieldTown, pass1 } from './support.js';
 
 function landPerBand(values: Float64Array, land: Uint8Array, cuts: readonly number[], bands: readonly string[]): number[] {
   const out = bands.map(() => 0);
@@ -114,5 +115,80 @@ describe('holdBand: the hysteresis (0.02)', () => {
     // a crossing by exactly the hysteresis keeps the band, on either side
     expect(holdBand(fb.cuts[3] + fb.hysteresis, 'comfortable', fb)).toBe('comfortable');
     expect(holdBand(fb.cuts[2] - fb.hysteresis, 'comfortable', fb)).toBe('comfortable');
+  });
+});
+
+describe('a quarter’s place in the order of its town’s quarters (M0-b-03, hardening round S13, line 5; J866)', () => {
+  const H = 0.02;
+  const quarters = (...list: [mean: number, land: number][]) => list.map(([mean, land], i) => ({ district: `d:${String(i + 1)}`, mean, land }));
+  const placeOf = (order: ReturnType<typeof quarters>, h = H): number[] => order.map((q) => placeInOrder(q.mean, q.district, order, h));
+
+  it('the share of the quarters’ land that is poorer, its own by half: three far apart, of land 1, 2 and 1, stand at 0.125, 0.5 and 0.875; their order in the list is nothing', () => {
+    const p = placeOf(quarters([0.2, 1], [0.5, 2], [0.8, 1]));
+    [0.125, 0.5, 0.875].forEach((want, i) => expect(p[i]).toBeCloseTo(want, 14));
+    const turned = placeOf(quarters([0.8, 1], [0.2, 1], [0.5, 2]));
+    [0.875, 0.125, 0.5].forEach((want, i) => expect(turned[i]).toBeCloseTo(want, 14));
+    expect(placeOf(quarters([0.7, 9])), 'one quarter alone').toEqual([0.5]);
+  });
+
+  it('two of one mean stand at one place; a quarter without land gets a place and takes none; no land at all is a half', () => {
+    const [a, b, c] = placeOf(quarters([0.4, 3], [0.4, 3], [0.9, 2]));
+    expect(a).toBe(b);
+    expect(a).toBeCloseTo((1.5 + 1.5) / 8, 14);
+    expect(c).toBeCloseTo(7 / 8, 14);
+    const bare = quarters([0.4, 3], [0.6, 0], [0.9, 1]);
+    const p = placeOf(bare);
+    expect(p[1]).toBeCloseTo(3 / 4, 14);
+    expect([p[0], p[2]]).toEqual(placeOf([bare[0], bare[2]]));
+    expect(placeOf(quarters([0.4, 0], [0.6, 0]))).toEqual([0.5, 0.5]);
+  });
+
+  it('within the hysteresis the land of one counts for the other by a linear ramp; without a hysteresis by a step, a half at equal means', () => {
+    // 0.01 above: three quarters of the other's land.
+    const [low, high] = placeOf(quarters([0.5, 4], [0.51, 4]));
+    expect(high).toBeCloseTo((2 + 3) / 8, 12);
+    expect(low).toBeCloseTo((2 + 1) / 8, 12);
+    const at = (gap: number, h: number): number => placeInOrder(0.5 + gap, 'd:1', quarters([0.5, 1], [0.5, 1]), h) * 2 - 0.5;
+    for (const [gap, share] of [[-0.03, 0], [-0.02, 0], [-0.01, 0.25], [0, 0.5], [0.005, 0.625], [0.02, 1], [0.03, 1]] as const) expect(at(gap, H), String(gap)).toBeCloseTo(share, 12);
+    expect([at(-1e-9, 0), at(0, 0), at(1e-9, 0)]).toEqual([0, 0.5, 1]);
+  });
+
+  it('as a quarter’s mean goes from 0 to 1 past close neighbours its place never falls, and stays in [0, 1]', () => {
+    const order = quarters([0.3, 2], [0.31, 5], [0.33, 1], [0.335, 7], [0.6, 3], [0.62, 0], [0.5, 4]);
+    let last = -1;
+    for (let i = 0; i <= 2000; i += 1) {
+      const p = placeInOrder(i / 2000, 'd:7', order, H);
+      expect(p).toBeGreaterThanOrEqual(last);
+      expect(p).toBeLessThanOrEqual(1);
+      last = p;
+    }
+    expect(placeInOrder(0, 'd:7', order, H)).toBeCloseTo(2 / 22, 14);
+    expect(last).toBeCloseTo(20 / 22, 14);
+  });
+
+  it('a brushed quarter: its mean as it reads now against the others’ recorded ones, its own land by half whatever it was recorded at; the record is not changed', () => {
+    const order = quarters([0.1, 2], [0.4, 3], [0.7, 5]);
+    const before = structuredClone(order);
+    expect(placeInOrder(0.9, 'd:1', order, H)).toBeCloseTo((1 + 3 + 5) / 10, 14);
+    expect(placeInOrder(0.1, 'd:1', order, H)).toBeCloseTo(1 / 10, 14);
+    expect(order).toEqual(before);
+  });
+
+  it('the record: every district with its mean and its land in cells, as the districts are handed in, one without a face left out; on the prosperity bands alone', () => {
+    const field = { field: 'prosperity', faces: [['d:b', 3, 0.2], ['d:a', 5, 0.9], ['d:b', 1, 0.6], [null, 7, 0]].map(([owner, cells, value], i) => ({ key: [i, 0, 0, 0], owner, cells, value })) } as unknown as Parameters<typeof quarterOrder>[0];
+    const order = quarterOrder(field, [{ id: 'd:b' }, { id: 'd:none' }, { id: 'd:a' }]);
+    expect(order).toEqual([{ district: 'd:b', mean: expect.closeTo(0.3, 12) as number, land: 4 }, { district: 'd:a', mean: 0.9, land: 5 }]);
+
+    const town = fieldTown(1);
+    const r = pass1(town);
+    const bands = r.prosperity.bands.order;
+    expect(bands?.map((q) => q.district)).toEqual(town.districts.districts.map((d) => d.id));
+    for (const q of bands ?? []) {
+      expect(q.mean).toBe(districtValue(r.prosperity, q.district));
+      expect(q.land).toBe(r.prosperity.faces.filter((f) => f.owner === q.district).reduce((n, f) => n + f.cells, 0));
+    }
+    expect((bands ?? []).reduce((n, q) => n + q.land, 0)).toBe(r.report.landCells);
+    expect(all(r).map((f) => 'order' in f.bands)).toEqual(all(r).map((f) => f.field === 'prosperity'));
+    expect(loadTable('bands').cell('settings', 'hysteresis').value).toBe(H);
   });
 });

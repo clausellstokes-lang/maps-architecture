@@ -28,9 +28,15 @@ import {
 } from '@plat/kernel';
 import { lineageHash, mint, type District, type Id, type LiveEntry, type Seam, type Way } from '@plat/model';
 import { rungProfile } from '@plat/tables';
-import { cutCells, granularityBands, runS8, spineWidthsOf, type S8District, type S8Input } from '../../../src/index.js';
+import { BENT_CUT, BentCutFabric, cutCells, granularityBands, runS8, spineWidthsOf, type S8District, type S8Input } from '../../../src/index.js';
 
 export const GROUND: PlatKey = { layer: 'ground', part: 0 };
+
+/**
+ * S8's input with the ladder on the arena in the place of its registered fabric: for a test that sets one of that ladder's faults,
+ * reads its count of calls or compares a plan with it.
+ */
+export const ARENA: Pick<S8Input, 'fabrics'> = { fabrics: new Map([[BENT_CUT, BentCutFabric]]) };
 
 /** A lattice point. */
 export function P(x: number, y: number): LatticePoint {
