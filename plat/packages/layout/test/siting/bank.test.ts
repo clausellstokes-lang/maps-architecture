@@ -501,6 +501,21 @@ describe('the gates by the river and the bridge\'s (LINE 4)', () => {
     }
   });
 
+  it('the point the front nodes are ranked to lies the quay\'s 30 m before the deck, no more; and both ends of an edge over the river lie beside the deck', () => {
+    // At 60 m for 30 the pick of seed 3 is another node of the front, which lies farther from the point 30 m before the deck.
+    const s = s3Slice(made({ seed: 3 }));
+    const room = s.levelSet.field.lattice.room as Float64Array;
+    const toPoint = (p: XY): number => Math.hypot(p.x - 12_000, p.y);
+    const front = s.levelSet.contourEdges.filter(([, v]) => room[v] <= 0).map(([u]) => toPoint(s.lattice.points[u]));
+    expect(toPoint(s.picks[0].at)).toBeLessThanOrEqual(Math.min(...front) + 1);
+    // With one end enough, the way from the node nearest deck 0 runs over the second deck; it is refused and the pick moves on.
+    for (const seed of [6, 7]) {
+      const two = s3Slice(made({ seed, decks: [deck(0, P(15_000, 0), P(21_000, 3_000)), deck(1, P(15_000, 3_000), P(21_000, 3_000))] }));
+      expect(two.report.river?.gates?.bridge).toBe('bridge:0');
+      expect(besideItsDeck(two)).toBeLessThan(1_000);
+    }
+  });
+
   it('a deck whose far bank ends at a second water 40 m on is passed over for the next; where none is in reach there is no bridge\'s gate', () => {
     const pond = [P(25_000, -12_000), P(45_000, -12_000), P(45_000, 12_000), P(25_000, 12_000)];
     const decks = [deck(0, P(15_000, 0), P(21_000, 0)), deck(1, P(15_000, 30_000), P(21_000, 30_000))];

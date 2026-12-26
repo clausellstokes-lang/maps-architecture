@@ -1725,3 +1725,32 @@ In 29 of the 72 the bridge's gate stands where it stood and the road to it, or a
 | id | observation | suggested handling | milestone |
 |---|---|---|---|
 | N-s20-1 | On small river 32 the bridge's gate comes to stand 49 m on, and the course is refused beside the next gate (`layStrips`: "a side's lines closed no strip face — the inner side: vertex (5353, -57) is gate:1's gate vertex (the face crosses its corridor)"); the trace stands in its place, off the bank, S4 whole. N-s18-3's kind: gates near one another on a wall of 60 m radius. | With N-s18-3. | M0's hardening |
+
+## Closing check of fix round S20 (lane `check/M0-c-01-close-s20`, 2026-12-26) — PASS, the notes here
+
+Verdict in `checks/M0-c-01-s20.md`. F1 and F2 are mended and pinned. Two mutants of this check's own live; both are tightenings of a promise that has a test now, and no failing lines. Logs and stores: `/home/user/maps-scratch/waves/check-M0-c-01/s20/`.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s20c-1 | Mutant g (the front nodes ranked to the point 60 m before the deck for the 30 m of the line, `beyond(near, far, 2 * quay)`) lives: LINE 4's 13 cases of `bank.test.ts` are green. It is not equivalent: 29 of 61 bounded towns have another S3 digest, and river CITY 9 at 45 m with its centre moved takes another deck. The cases ask for a pick within 10 m of the deck's line, which both points give. The source has 30 m, as the line says. | The first half of the test below. | M4, or with the next change of `bank.test.ts` |
+| N-s20c-2 | Mutant f (an edge over a bounding river allowed where ONE of its ends lies beside the deck, for the two of the line) lives too. It moves 3 of 100 made two-deck towns (two of them by the pick's node) and none of the 61 bounded towns. L4p, the restriction left out whole, is red. | The second half of the test below. | the same |
+| N-s20c-3 | Made towns with the river turned about them in steps of 30 degrees (seeds 1 to 6, one deck of 60 m square to it, 72 towns): 24 have no bridge gate, by the bearing 0 to 5 of six. S18's source gives the same 24, so S20 did not make it. LINE 4 (d) allows it ("no lawful way either: no bridge gate"), and of the census's real towns 155 of 181 have one. Why the count hangs on the bearing was not looked into. | A look at which of the three parts or which approach fails at those bearings. | M4 |
+
+The test for N-s20c-1 and -2, whole (for `packages/layout/test/siting/bank.test.ts`, after 'the way over the river takes the deck it is looked for at …'; its names are that file's own). Tried in this check's mirror: green on the tree, red under f (25.3 m) and under g.
+
+```ts
+  it('the point the front nodes are ranked to lies the quay\'s 30 m before the deck, no more; and both ends of an edge over the river lie beside the deck', () => {
+    // At 60 m for 30 the pick of seed 3 is another node of the front, which lies farther from the point 30 m before the deck.
+    const s = s3Slice(made({ seed: 3 }));
+    const room = s.levelSet.field.lattice.room as Float64Array;
+    const toPoint = (p: XY): number => Math.hypot(p.x - 12_000, p.y);
+    const front = s.levelSet.contourEdges.filter(([, v]) => room[v] <= 0).map(([u]) => toPoint(s.lattice.points[u]));
+    expect(toPoint(s.picks[0].at)).toBeLessThanOrEqual(Math.min(...front) + 1);
+    // With one end enough, the way from the node nearest deck 0 runs over the second deck; it is refused and the pick moves on.
+    for (const seed of [6, 7]) {
+      const two = s3Slice(made({ seed, decks: [deck(0, P(15_000, 0), P(21_000, 3_000)), deck(1, P(15_000, 3_000), P(21_000, 3_000))] }));
+      expect(two.report.river?.gates?.bridge).toBe('bridge:0');
+      expect(besideItsDeck(two)).toBeLessThan(1_000);
+    }
+  });
+```
