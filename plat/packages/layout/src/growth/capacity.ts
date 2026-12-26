@@ -438,9 +438,11 @@ export function capacityStep(state: GrowthState, k: number, streams: GrowthStrea
   const site = state.slice.site;
   const stagesHa = site.land.stagesHa.slice();
   stagesHa[k - 1] += quot(extra, HA_CM2, 'count', 'top-up ha');
-  // A ribbon grows on over the field its own boundary was laid by, along the gate roads, and stays one; every other stage over T.
+  // A ribbon grows on over the field its own boundary was laid by, along the gate roads, and stays one; every other stage over T as
+  // it stands now, on the ground it was laid on: by a river that bounds the walls the boundary's lattice is its own.
   const ribbon = b.ribbon === true;
-  const wider = stageBoundary(ribbon ? b.source : state.field, k, { stagesHa }, { enclosure: b.set.selected, ...(b.spanReachCm === undefined ? {} : { spanReachCm: b.spanReachCm }) });
+  const from = ribbon ? b.source : { ...state.field, lattice: b.source.lattice };
+  const wider = stageBoundary(from, k, { stagesHa }, { enclosure: b.set.selected, ...(b.spanReachCm === undefined ? {} : { spanReachCm: b.spanReachCm }) });
   const grown: StageBoundary = ribbon ? { ...wider, ribbon } : wider;
   const rungs: BudgetRung[] = [{ cause: 'F-BUDGET-STAGE', rung: 'top_up', shortfallCm2: check.shortfallCm2 }];
   // The rim's streets continue the stage's acceptance index (§6.3; no lineage key reused).

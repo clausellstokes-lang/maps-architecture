@@ -11,7 +11,7 @@ import { boundaryCrossings, wayLines } from '../../../src/growth/boundary.js';
 import type { Course } from '../../../src/enceinte/course.js';
 import type { TraceOptions } from '../../../src/enceinte/types.js';
 import { closedRing, passesOffGates } from './checks.js';
-import { deriveToS5, RELIEF_3000, RELIEF_60, testSized } from './sitefix.js';
+import { deriveToS5, letOver, RELIEF_3000, RELIEF_60, testSized } from './sitefix.js';
 import { baseRun, GROUND, ringDist, roleEdges, verticesWith } from './support.js';
 
 const TAG = '[band: moved by the insertion]';
@@ -137,7 +137,7 @@ describe('a later wall is laid by its course (§4.4 S5a *Trace*)', () => {
   });
 
   it('over a river: the water crossings handed on are the course\'s, a water gate at each', { timeout: 300_000 }, () => {
-    const state = deriveToS5(testSized(RELIEF_60), 12, 'default');
+    const state = letOver(deriveToS5(testSized(RELIEF_60), 12, 'default'));
     expect(mainRoadsStep(state, 2, mainRoadStream(state.slice)).ok).toBe(true);
     onItsCourse(state, asked(state), state.nextGateOrdinal);
     expect(seen.courses[0].crossings.length).toBe(2);

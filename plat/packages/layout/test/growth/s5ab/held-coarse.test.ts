@@ -10,11 +10,12 @@
 // switch (the RiverStrategy with `hydroCoarsen`).
 import { describe, expect, it } from 'vitest';
 import { RIVER_BLUEPRINT } from '../../../src/index.js';
-import { deriveThroughS5, RELIEF_60, roundBreaks } from './sitefix.js';
+import { crossing, deriveThroughS5, RELIEF_60, roundBreaks } from './sitefix.js';
 
 const TOWNS = [
   ...[88, 178, 188, 196, 197, 1, 239].map((seed) => ({ name: 'relief-60', bp: RELIEF_60, config: 'coarse' as const, seed })),
-  ...[1, 11, 12, 15, 23, 42, 44, 47].map((seed) => ({ name: 'relief-60', bp: RELIEF_60, config: 'default' as const, seed })),
+  // On 11 and 44 the walls are let over the river: stopped at it, the two share its bank and the second falls back to its trace there (N-119).
+  ...[1, 11, 12, 15, 23, 42, 44, 47].map((seed) => ({ name: 'relief-60', bp: seed === 11 || seed === 44 ? crossing(RELIEF_60) : RELIEF_60, config: 'default' as const, seed })),
   { name: 'river', bp: RIVER_BLUEPRINT, config: 'default' as const, seed: 239 },
 ];
 

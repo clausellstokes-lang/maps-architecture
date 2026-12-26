@@ -5,10 +5,11 @@
 //        trace is never handed a boundary through that wall; an unwalled stage's over the previous selection, taking water
 //        only between two of its own banks, and where the town has a wall a RIBBON: its land taken along the main roads that
 //        stand, by a field of its own (./boundary.ts `ribbonField`; `heldBoundary`);
-//   S5b: N_k by the gate law of §4.2 S3 (4) on the land inside the stage's enceinte (walled; no waterfront or closed-arc
-//        reduction at M0, C-0032's slice) or one primary per `mainRoadSpacingM` of boundary (unwalled); the crossings c of
-//        the existing ways with the boundary on ground part 0 (M0 has no raised way); a ribbon's boundary runs out and back
-//        along every road, so both are read on the edge before it, of the main roads alone; when N_k > c, N_k − c radial
+//   S5b: N_k by the gate law of §4.2 S3 (4) on the land inside the stage's enceinte (walled; fewer where a river bounds it,
+//        no other waterfront's nor a closed arc's reduction at M0, C-0032's slice) or one primary per `mainRoadSpacingM` of
+//        boundary (unwalled); the crossings c of the existing ways with the boundary on ground part 0 (M0 has no raised way);
+//        a ribbon's boundary runs out and back along every road, so both are read on the edge before it, of the main roads
+//        alone; when N_k > c, N_k − c radial
 //        destinations on the boundary by sequential nested picks — largest angular gaps first, terrain-scored like S3's
 //        gates (one uniform per whole degree of bearing per pick from the `growth.mainroad` stream, of which every stage
 //        takes the same block whatever it needs, so no stage's count moves the next one's numbers) — each routed by S4's
@@ -30,6 +31,9 @@
 //   S5a's trace (walled stages): the wall is the line M0-c-02's `layCourse` lays about the boundary, its gates where that
 //        line crosses the standing roads; where that is not taken, the trace on the boundary, every crossing a gate
 //        (`traceStep`, ./boundary.ts `traceStage`).
+// Where a river stops the town's walls (`S3Slice.bankLater`, siting/bank.ts; Q339, J896) a later walled stage grows on the plaza's
+// bank alone, on a field of its own (`walledField`), and no gate but the bridge's opens on the river; the last stage takes no ground
+// between that wall and the river, but takes land at the bridge's far end (`unwalledLattice`). T itself stays over every deck.
 // Stage 1 is S3's: its boundary S3's contour over S3's field, its trace S3's (committed with S3's batch, `commitS3Slice`, or by
 // `traceStage1`), no S5b. T itself is made once anew when S5 begins, from the roads as S4 laid them (`growthStart`). The
 // between-stage prune and trim and S5c / S5d are M0-c-05's; their order between stages is the registration's (M0-x-04).
@@ -66,10 +70,12 @@ import { stripWidths, traceLine } from '../enceinte/strips.js';
 import { BAND_SLACK_CM, bandMoved, courseCells, l1Spec } from '../enceinte/trace.js';
 import type { CourseReport, EnceinteEnv, XY } from '../enceinte/types.js';
 import { arenaVertices, generated, GROUND, waterRings } from '../enceinte/water.js';
+import { frontShare, gatesByWater, quayCm, walledView, type Bank } from '../siting/bank.js';
 import { calmCourse, type CourseWeight } from '../siting/course.js';
-import { fieldT, type WaterPull } from '../siting/field.js';
+import { fieldSources, fieldT, type WaterPull } from '../siting/field.js';
 import { bearingDraws, PICK_JITTER, PICK_RANKED, PICK_SLOPE_WEIGHT, gateCount } from '../siting/gates.js';
 import { boxOf } from '../siting/lattice.js';
+import { isClosed } from '../siting/rounded.js';
 import { rimAtBearing } from '../siting/routes.js';
 import { GATE_REDRAWS, stageA } from '../siting/slice.js';
 import { angularGap, bearingCdeg, distToSegment2, insideRing, latticeAt, quot, segmentMeetsRing, segmentsMeet } from '../siting/geom.js';
@@ -109,7 +115,7 @@ export interface MainRoadCount {
   /** What the rule read: the land inside the enceinte (cm², gate law) or the boundary's length (cm, spacing; a ribbon's, the length of the one before). */
   readonly measure: number;
   readonly walled: boolean;
-  /** `gateLaw`: the land law on the land inside the enceinte; `spacing`: one per `mainRoadSpacingM` of boundary. */
+  /** `gateLaw`: the land law on the land inside the enceinte, fewer by a river that bounds it; `spacing`: one per `mainRoadSpacingM` of boundary. */
   readonly rule: 'gateLaw' | 'spacing';
 }
 
@@ -120,12 +126,18 @@ export function stageWalled(site: S3Slice['site'], k: number): boolean {
 
 /**
  * N_k (§4.4 S5b): walled — §4.2 S3 (4)'s land law on the land inside the stage's enceinte (the boundary's land, stages
- * 1 … k), with no reduction at M0 (C-0032's slice); unwalled — one primary per `mainRoadSpacingM` of the boundary's
- * length, rounded to the nearest whole road (C-0244). A ribbon's own outline runs out and back along every road, so its count
- * is read off `before`, the boundary of the last stage that holds land before it.
+ * 1 … k), and where a river bounds the stage its reduction by the water, by the front's share of the stage's own contour
+ * (`gatesByWater`; the other reductions are M1's, C-0032's slice); unwalled — one primary per `mainRoadSpacingM` of the
+ * boundary's length, rounded to the nearest whole road (C-0244). A ribbon's own outline runs out and back along every road, so
+ * its count is read off `before`, the boundary of the last stage that holds land before it.
  */
 export function mainRoadCount(site: S3Slice['site'], k: number, boundary: StageBoundary, before: StageBoundary = boundary): MainRoadCount {
-  if (stageWalled(site, k)) return { n: gateCount(quot(boundary.landCm2, HA_CM2, 'count', 'land in ha'), site.tables), measure: boundary.landCm2, walled: true, rule: 'gateLaw' };
+  if (stageWalled(site, k)) {
+    const byLand = gateCount(quot(boundary.landCm2, HA_CM2, 'count', 'land in ha'), site.tables);
+    const view = boundary.field.lattice;
+    const n = view.room === undefined ? byLand : gatesByWater(byLand, frontShare(boundary.set, view), site.tables.table('walls').num('gateLaw', 'waterfrontShare'));
+    return { n, measure: boundary.landCm2, walled: true, rule: 'gateLaw' };
+  }
   const spacing = site.tables.table('regimes').num(site.land.regimes[k - 1], `mainRoadSpacingM.${site.rung}`) * 100;
   const per = outlineMeasures((boundary.ribbon === true ? before : boundary).set.outline).perimeterCm;
   return { n: Math.round(quot(per, spacing, 'length', 'main-road spacing')), measure: per, walled: false, rule: 'spacing' };
@@ -196,7 +208,8 @@ export const RADIAL_COS = 0.8191520442889918;
  * S5b's spawned destinations (§4.4 S5b): `n − crossings.length` (none when n ≤ c) nested picks on the boundary's contour
  * from `stream`. Candidates: the contour's crossed edges whose inside node is interior dry land (and in `mask`), running
  * within 35° of the outward radial direction, the destination the edge's contour vertex — or, with `outsideReach`, the
- * edge's outside node where the inside is barred. Pick i scores every candidate by its angular gap (from the nucleus) to the
+ * edge's outside node where the inside is barred. An edge that ends on closed ground, the quay of a river that bounds the
+ * stage, is none: along the quay every such road would reach the frame. Pick i scores every candidate by its angular gap (from the nucleus) to the
  * crossings and the earlier picks (largest gaps first), the terrain (steep ground down) and a jitter, the number of its
  * whole degree of bearing in pick i's own 360 (`bearingDraws`, as S3's gate picks): a candidate more or less moves no other
  * candidate's number. The numbers of the first `DRAW_BLOCK_PICKS` picks are drawn before anything is asked, also where no
@@ -214,7 +227,7 @@ export function spawnPrimaries(boundary: StageBoundary, n: number, crossings: re
   const seen = new Set<number>();
   const cands: MainRoadCandidate[] = [];
   set.contourEdges.forEach(([u, v], i) => {
-    if (lattice.interior[u] !== 1 || lattice.water[u] !== 0) return;
+    if (lattice.interior[u] !== 1 || lattice.water[u] !== 0 || isClosed(lattice, v)) return;
     if (opts.outerMask !== undefined && opts.outerMask[v] !== 1) return;
     const inner = (opts.mask === undefined || opts.mask[u] === 1) && (opts.edgeOpen === undefined || opts.edgeOpen(u, v));
     if (!inner && opts.outsideReach?.[v] !== 1) return;
@@ -295,6 +308,14 @@ export interface Unserved {
   readonly faults?: readonly RoadFault[];
 }
 
+/** A standing road's bridge over a river that bounds the walls, too long for the last stage to take land at its far end (Q352). */
+export interface LongBridge {
+  readonly way: Id;
+  readonly bridge: Id;
+  /** The bridge's length: the river's width there. */
+  readonly widthM: number;
+}
+
 /** One growth stage's S5a / S5b record. */
 export interface GrowthStage {
   readonly k: number;
@@ -321,6 +342,8 @@ export interface GrowthStage {
   unserved: Unserved[];
   /** The nodes the stage's new roads lowered T at. */
   lowered: number;
+  /** An unwalled stage's: the standing roads that lead over a bounding river on a bridge too long for town beyond it. Absent: none. */
+  longBridges?: readonly LongBridge[];
   /** The trace (walled stages; stage 1: S3's). */
   trace: StageTraceResult | null;
   /** The stage's gates (walled): one per crossing of the final boundary, the spawned roads' among them. */
@@ -384,7 +407,7 @@ export function growthStart(input: GrowthInput): GrowthState {
   const b1: StageBoundary = {
     k: 1,
     source: slice.field,
-    field: slice.field,
+    field: slice.levelSet.field,
     threshold: slice.threshold,
     set: slice.levelSet,
     askedCm2: site.land.stagesHa[0] * HA_CM2,
@@ -1416,26 +1439,110 @@ function heldEnclosure(state: GrowthState): Uint8Array {
 }
 
 /**
+ * The field a walled stage k grows on where a river bounds it (`S3Slice.bankLater`; J896): the least cost from T's sources over
+ * the stage's own view of the lattice (`walledView`: the river's edges shut, its far bank and the quay closed, the nodes `held`
+ * open), with T's road set and its 1/a as they stand. T itself, over every deck, stays the one field that is re-settled. A
+ * held node has the room of its own distance from the bank, the quay not taken off: the stage's line then passes about half way
+ * between it and the water, and not within a step of the wall it is held for.
+ */
+function walledField(state: GrowthState, k: number, bank: Bank, held: Uint8Array): Field {
+  const T = state.field;
+  const seen = walledView(T.lattice, bank, quayCm(state.slice.site, k, bank.between), held);
+  const room = seen.room?.map((r, i) => (held[i] === 1 && r > 0 ? Math.max(r, bank.off[i]) : r));
+  const view: Lattice = { ...seen, room };
+  const { n, offsets, targets } = view.graph;
+  const roads: { nodes: number[] }[] = [];
+  for (let u = 0; u < n; u += 1) for (let e = offsets[u]; e < offsets[u + 1]; e += 1) if (T.road[e] === 1 && u < targets[e]) roads.push({ nodes: [u, targets[e]] });
+  return fieldT(view, roads, T.a, state.pull === undefined ? {} : { pull: state.pull });
+}
+
+/** The last stage takes land at the far end of a bridge at most so long (cm; Q352). */
+const TOWN_BEYOND_CM = 30_000;
+
+/**
+ * What lies beyond the bounding rivers for long bridges alone (Q352): 1 on the nodes the standing roads' bridges lead to from the
+ * plaza, but not those of at most `TOWN_BEYOND_CM`; and the roads whose longer bridges lead there. Null where no node is such.
+ */
+function beyondLongBridges(state: GrowthState, bank: Bank): { nodes: Uint8Array; roads: LongBridge[] } | null {
+  const { lattice, deckOf, decks } = state.rg;
+  const { targets, offsets, weights } = lattice.graph;
+  const wayOver = new Map(state.ways.flatMap((w) => (w.bridge === undefined ? [] : [[w.bridge, w.id] as const])));
+  const lengths = decks.map((d) => (wayOver.has(d.id) ? Math.sqrt(d2(d.a, d.b)) : Infinity));
+  const reached = (most: number): Uint8Array => {
+    const open = weights.map((w, e) => (bank.shut[e] < Infinity || (deckOf[e] !== -1 && lengths[deckOf[e]] <= most) ? w : Infinity));
+    return reach(lattice, open, new Uint8Array(lattice.points.length).fill(1), fieldSources(lattice));
+  };
+  if (!lengths.some((cm) => cm > TOWN_BEYOND_CM && cm < Infinity)) return null;
+  const near = reached(TOWN_BEYOND_CM);
+  const nodes = reached(Number.MAX_VALUE).map((v, i) => (v === 1 && near[i] === 0 && lattice.water[i] === 0 ? 1 : 0));
+  // The decks that end there, in the plan's order.
+  const ends = new Set<number>();
+  for (let u = 0; u < nodes.length; u += 1) {
+    if (nodes[u] !== 1) continue;
+    for (let e = offsets[u]; e < offsets[u + 1]; e += 1) if (bank.shut[e] === Infinity && lengths[deckOf[e]] > TOWN_BEYOND_CM && lengths[deckOf[e]] < Infinity) ends.add(deckOf[e]);
+  }
+  if (ends.size === 0) return null;
+  return { nodes, roads: [...ends].sort((a, b) => a - b).map((d) => ({ way: wayOver.get(decks[d].id) as Id, bridge: decks[d].id, widthM: quot(Math.round(lengths[d]), 100, 'length', 'a long bridge') })) };
+}
+
+/**
+ * The lattice an unwalled stage after a wall lays its level set on where a river bounds the walls (`S3Slice.bankLater`; J896): the
+ * ground between the last wall and the river is no land, nor is what lies beyond a long bridge alone. The first are the dry nodes of
+ * the plaza's bank outside the enclosure that stand nearer the river than that wall's quay and two outer strips, and nearer that
+ * wall's line than that. They are CLOSED as a walled stage's quay is: water, with no `room`. Their edges stay open, so that the
+ * bridge's road carries the stage over them. They and the bounding rivers count as the lattice's rim, from which the level set fills
+ * its pockets: one that holds such a node, as between the wall and a suburb beyond the river, stays out of the stage.
+ */
+function unwalledLattice(state: GrowthState, bank: Bank): { lattice: Lattice; longBridges: LongBridge[] } {
+  const { lattice, site } = state.slice;
+  let before = state.stages.length;
+  while (before > 0 && state.stages[before - 1].wall === null) before -= 1;
+  const wall = before === 0 ? null : state.stages[before - 1].wall;
+  if (wall === null) return { lattice, longBridges: [] };
+  const near = quayCm(site, before, bank.between) + 2 * stripWidths(site.tables.table('walls').row('era.default')).outer;
+  const long = beyondLongBridges(state, bank);
+  const room = new Float64Array(lattice.points.length).fill(Infinity);
+  const water = lattice.water.slice();
+  const rim = lattice.rim.slice();
+  for (let i = 0; i < room.length; i += 1) {
+    if (bank.wet[i] === 1) rim[i] = 1;
+    if (lattice.water[i] === 1 || state.enclosure[i] === 1) continue;
+    const onQuay = bank.own[i] === 1 && bank.off[i] < near && distToRing(lattice.points[i], wall) < near;
+    if (!onQuay && long?.nodes[i] !== 1) continue;
+    room[i] = 0;
+    water[i] = 1;
+    rim[i] = 1;
+  }
+  return { lattice: { ...lattice, water, room, rim }, longBridges: long?.roads ?? [] };
+}
+
+/**
  * Stage k's boundary (§4.4 S5a). An unwalled stage's: the level set over the previous selection, its water taken by
  * `edgeReachCm`; it lays no trace, and may leave points of the wall before it outside; where the town has a wall it is a ribbon,
  * its land taken over a field of its own from the main roads that stand (`ribbonField`), T untouched. A walled stage's: rounded by the same
  * reach, always over the held enclosure (`heldEnclosure`), so that it keeps its clearance from the wall before it and not
- * only off it. With the held nodes at T = 0, `t_k` and `landCm2` are exact to one cell as before unless the held nodes alone
+ * only off it. Where a river bounds the later walls (`S3Slice.bankLater`) a walled stage is laid on its own field
+ * (`walledField`) and an unwalled one over its own lattice (`unwalledLattice`), a ribbon's field too; where none does, both on T's
+ * as it stands. With the held nodes at T = 0, `t_k` and `landCm2` are exact to one cell as before unless the held nodes alone
  * hold more than stages 1 … k ask (then `t_k` is 0 and the land the held set's, over `askedCm2`); the enclosure's land, the
  * land the stage adds and the fold read the previous selection, the held nodes being land the stage adds.
  */
-function heldBoundary(state: GrowthState, k: number, walled: boolean): StageBoundary {
-  const land = state.slice.site.land;
-  const reachCm = edgeReachCm(state.slice.site);
+function heldBoundary(state: GrowthState, k: number, walled: boolean): { boundary: StageBoundary; longBridges: LongBridge[] } {
+  const { bankLater: bank, site } = state.slice;
+  const reachCm = edgeReachCm(site);
   if (!walled) {
+    const { lattice, longBridges } = bank === null ? { lattice: null, longBridges: [] } : unwalledLattice(state, bank);
+    const field = lattice === null ? state.field : { ...state.field, lattice };
     const asked = { enclosure: state.enclosure, spanReachCm: reachCm };
-    if (lastWall(state) === null) return stageBoundary(state.field, k, land, asked);
-    return { ...stageBoundary(ribbonField(state.field, state.enclosure, standingCourses(state), stageA(state.slice.site, k - 1)), k, land, asked), ribbon: true };
+    if (lastWall(state) === null) return { boundary: stageBoundary(field, k, site.land, asked), longBridges };
+    const along = ribbonField(field, state.enclosure, standingCourses(state), stageA(site, k - 1));
+    return { boundary: { ...stageBoundary(along, k, site.land, asked), ribbon: true }, longBridges };
   }
-  const b = stageBoundary(state.field, k, land, { enclosure: heldEnclosure(state), roundReachCm: reachCm });
+  const held = heldEnclosure(state);
+  const b = stageBoundary(bank === null ? state.field : walledField(state, k, bank, held), k, site.land, { enclosure: held, roundReachCm: reachCm });
   const enclosureCm2 = landOf(state.field, state.enclosure);
   const addedCm2 = b.landCm2 - enclosureCm2;
-  return { ...b, enclosureCm2, addedCm2, folded: b.capped && addedCm2 <= 0 };
+  return { boundary: { ...b, enclosureCm2, addedCm2, folded: b.capped && addedCm2 <= 0 }, longBridges: [] };
 }
 
 /**
@@ -1449,7 +1556,7 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
   if (!(Number.isInteger(k) && k >= 2 && k <= K)) throw new RangeError(`mainRoadsStep: k is a stage 2 … ${String(K)}, got ${String(k)}`);
   if (state.stages.length !== k - 1) throw new RangeError(`mainRoadsStep: stage ${String(k)} follows stage ${String(state.stages.length)}`);
   const walled = stageWalled(site, k);
-  const b0 = heldBoundary(state, k, walled);
+  const { boundary: b0, longBridges } = heldBoundary(state, k, walled);
   const rec: GrowthStage = {
     k,
     regime: site.land.regimes[k - 1],
@@ -1464,6 +1571,7 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
     roads: [],
     unserved: [],
     lowered: 0,
+    ...(longBridges.length === 0 ? {} : { longBridges }),
     trace: null,
     gates: [],
     wall: null,
@@ -1567,7 +1675,8 @@ function crossingsOffGates(lines: readonly WayLine[], wall: readonly XY[], gates
 /**
  * The course of a later wall (§4.4 S5a *Trace*; M0-c-02's `layCourse`, as commit.ts `courseOf` asks it for stage 1): laid
  * about the stage's edge, a street for each crossing `xs` of the standing ways with it, the plaza and the wall before it the
- * core. A gate is taken where the line crosses its own road: the crossing nearest its point and at most `OWN_CROSSING_CM`
+ * core. Where a river bounds the later walls the line keeps off it by the outer strip, and off the wall before it by the two
+ * strips, or by the least distance between two walls where town is to stand between them. A gate is taken where the line crosses its own road: the crossing nearest its point and at most `OWN_CROSSING_CM`
  * from it; its vertex, put on the road by the gate plan and at most as far away, takes the point's place in the line. The
  * course is not taken, with a reason, where `layCourse` gives none, where a road does not cross the line at its own gate,
  * where two gates find one crossing (one road crosses the edge twice and its two places slid together: a gate would be
@@ -1575,7 +1684,9 @@ function crossingsOffGates(lines: readonly WayLine[], wall: readonly XY[], gates
  */
 function stageCourse(state: GrowthState, edge: readonly LatticePoint[], lines: readonly WayLine[], xs: readonly BoundaryCrossing[], prev: readonly LatticePoint[]): StageCourse {
   const { slice, kernel, key, water } = state;
-  const site = slice.site;
+  const { site, bankLater: bank } = slice;
+  const walls = site.tables.table('walls');
+  const strips = stripWidths(walls.row('era.default'));
   const c = layCourse({
     edge,
     streets: xs.map((x) => {
@@ -1587,7 +1698,8 @@ function stageCourse(state: GrowthState, edge: readonly LatticePoint[], lines: r
     core: [slice.plaza.ring, prev],
     height: heightAt(site.terrain),
     near: arenaVertices(kernel, key),
-    frame: { ring: site.frameRing, clearanceCm: stripWidths(site.tables.table('walls').row('era.default')).outer },
+    frame: { ring: site.frameRing, clearanceCm: strips.outer },
+    ...(bank === null ? {} : { apart: [...bank.rivers.map((r) => ({ ring: r.ring, cm: strips.outer })), { ring: prev, cm: bank.between ? walls.num('gateLaw', 'wallsApartM') * 100 : strips.inner + strips.outer }] }),
     ...courseCells(site),
   });
   if ('why' in c) return { laid: null, report: { laid: false, why: c.why, held: [], furtherCrossings: 0 } };
