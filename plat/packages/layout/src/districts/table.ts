@@ -1,11 +1,12 @@
 // S6's cells (M0-e-04; §4.5; C-0035, C-0245): the design's laws and rates are `district.json`'s (M0-s-02's table:
 // `district.growthRate`, the count law, the patch test's compactness, the perimeter's offset, the quarter law and its
-// two penalties); the edge test's class, the scraps' widths, the least land outside a wall that is a district's, the wards' reach, the typing stand-in's synthetic demand table and the synthetic roster's
-// building count are this folder's own table `s6.json`, checked by @plat/tables' `parseTable` like every table
-// (unit, provenance, calibratable on every cell). No rate or law constant is written in code. S6 reads `s6` from the
-// run's TableView when the view carries one (a calibration's or a test's variant handed in through the run's tables),
-// else this folder's (`s6TableIn`); the registry's view does not list `s6`, so its cells are not in the view's hash
-// until @plat/tables registers the table (its owner's step).
+// two penalties); the edge test's class, the scraps' widths and the area under which one goes past the merge's bound,
+// the least land outside a wall that is a district's, the wards' reach, the typing stand-in's synthetic demand table
+// and the synthetic roster's building count are this folder's own table `s6.json`, checked by @plat/tables'
+// `parseTable` like every table (unit, provenance, calibratable on every cell). No rate or law constant is written in
+// code. S6 reads `s6` from the run's TableView when the view carries one (a calibration's or a test's variant handed
+// in through the run's tables), else this folder's (`s6TableIn`); the registry's view does not list `s6`, so its
+// cells are not in the view's hash until @plat/tables registers the table (its owner's step).
 import { parseTable, TableError, tableView, type Table, type TableView } from '@plat/tables';
 import raw from './s6.json';
 import type { SeedKind } from './types.js';
@@ -87,12 +88,14 @@ export function minBarrierClass(t: Table = s6Table()): string {
 
 /**
  * S6's own cells of the small districts and the wards' seats (Q217), in cm. Two hold outside a ribbon town's last wall alone
- * (./stage.ts): `scrap.apartWidthM`, the scrap's width there where no face of the district meets the wall's line — a row of
- * plots one plot deep along the wall is no scrap, at 20 m two rows of river CITY 9 were —, and `open.leastM2`, under which a
- * part of that land is no district's (`openLeastCm2`, cm²).
+ * (./stage.ts): `scrap.apartWidthM`, the scrap's width there of a district clear of the wall's line, or of a row of plots
+ * that touches it for `scrap.widthM` at most (./grow.ts) — a row one plot deep along the wall is no scrap, at 20 m two rows
+ * of river CITY 9 were —, and `open.leastM2`, under which a part of that land is no district's (`openLeastCm2`, cm²).
+ * `scrap.pastBoundM2` holds on both sides of the wall: a district under it that no neighbour takes within the merge's bound
+ * goes past the bound (`pastBoundCm2`, cm²; Q388).
  */
-export function mergeCells(t: Table = s6Table()): { readonly scrapWidthCm: number; readonly wardReachCm: number; readonly apartScrapWidthCm: number; readonly openLeastCm2: number } {
-  return { scrapWidthCm: t.num('scrap', 'widthM') * 100, wardReachCm: t.num('ward', 'reachM') * 100, apartScrapWidthCm: t.num('scrap', 'apartWidthM') * 100, openLeastCm2: t.num('open', 'leastM2') * 10_000 };
+export function mergeCells(t: Table = s6Table()): { readonly scrapWidthCm: number; readonly wardReachCm: number; readonly apartScrapWidthCm: number; readonly pastBoundCm2: number; readonly openLeastCm2: number } {
+  return { scrapWidthCm: t.num('scrap', 'widthM') * 100, wardReachCm: t.num('ward', 'reachM') * 100, apartScrapWidthCm: t.num('scrap', 'apartWidthM') * 100, pastBoundCm2: t.num('scrap', 'pastBoundM2') * 10_000, openLeastCm2: t.num('open', 'leastM2') * 10_000 };
 }
 
 /** The synthetic roster's building count B at a rung (§4.5's N_q; C-0035). */

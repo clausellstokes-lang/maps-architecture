@@ -1,0 +1,28 @@
+--- a/plat/packages/layout/src/districts/grow.ts
++++ b/plat/packages/layout/src/districts/grow.ts
+@@ -368,10 +368,9 @@
+     for (const f of d.faces) owner[f] = -1;
+     d.mergedInto = STRIP_TOOK;
+   };
+-  /** Sends one small district on its way, by the first rule that takes it; false when none does. */
+-  const goes = (d: Grown): boolean => {
+-    // the merge stops at the band's top and floor together: what one last small one may bring there
+-    const met = longestFirst(d).filter((m) => d.areaCm2 + (byOrder.get(m.order) as Grown).areaCm2 <= top + floor);
++  /** Sends one small district on its way, by the first rule that takes it, to a union of at most `most`; false when none does. */
++  const sends = (d: Grown, most: number): boolean => {
++    const met = longestFirst(d).filter((m) => d.areaCm2 + (byOrder.get(m.order) as Grown).areaCm2 <= most);
+     const refused = blocked(d.seed.kind);
+     const across = holeless(d, met.filter((m) => (m.barriers & refused) === 0));
+     if (across !== undefined) {
+@@ -406,6 +405,11 @@
+     merge(d, holeless(d, beside) ?? beside[0], 'scrap');
+     return true;
+   };
++  /**
++   * The merge stops at the band's top and floor together: what one last small one may bring there. A scrap always goes: with
++   * no way within that, by the same rules without it.
++   */
++  const goes = (d: Grown): boolean => sends(d, top + floor) || (isScrap(d) && sends(d, Infinity));
+   // One walk: the smallest first; when one goes, the list, the scraps and the stop's count are read again.
+   for (;;) {
+     const standing = alive();

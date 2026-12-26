@@ -116,8 +116,8 @@ export interface S6Input {
   readonly ribbon?: boolean;
   /**
    * Rings of land beside the last stage's boundary, each counter-clockwise, simple, clear of the boundary and of each other:
-   * what lies in one is the town's, what lies between them the hinterland's. The land on each side of a main road in one is
-   * a district of its own, however small.
+   * what lies in one is the town's, what lies between them the hinterland's. The land of one is a district, a main road
+   * through it or not: its parts below the band's floor go together across the road.
    */
   readonly loose?: readonly (readonly LatticePoint[])[];
   /** The frame rectangle (counter-clockwise): the perimeter is clipped to it. */
@@ -358,6 +358,7 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
       leftoverRate: cells.rate('leftover'),
       count: law.n,
       scrapWidthCm: small.scrapWidthCm,
+      pastBoundCm2: small.pastBoundCm2,
       stripOf: (i) => stripOwnerOf(g.faces[i]),
       ...(lastWall === undefined ? {} : { apart: (i: number) => beyond[i], apartScrapWidthCm: small.apartScrapWidthCm }),
       ...(loose.length === 0 ? {} : { alone: (i: number) => loose.some((ring) => faceInRing(g, i, ring)) }),

@@ -1,0 +1,20 @@
+--- a/plat/packages/layout/src/districts/grow.ts
++++ b/plat/packages/layout/src/districts/grow.ts
+@@ -387,8 +387,15 @@
+       return true;
+     }
+     const over = strip(d, true);
+-    if (over !== null) giveToStrip(d, over);
+-    return over !== null;
++    if (over !== null) {
++      giveToStrip(d, over);
++      return true;
++    }
++    // the last resort: across a reservation's line, to the district it shares the most border with
++    const beside = met.filter((m) => (m.barriers & (refused | BARRIER.WALL_LINE) & ~(BARRIER.ARTERIAL | BARRIER.WALL | BARRIER.RESERVED)) === 0);
++    if (beside.length === 0) return false;
++    merge(d, holeless(d, beside) ?? beside[0], 'scrap');
++    return true;
+   };
+   // One walk: the smallest first; when one goes, the list, the scraps and the stop's count are read again.
+   for (;;) {

@@ -6,7 +6,7 @@
 import { createRng, entityKey, CONCERNS, faceRings, isFaceLive, STAGES } from '@plat/kernel';
 import { lineageHash, type Id } from '@plat/model';
 import { describe, expect, it } from 'vitest';
-import { countLaw, grow, mergeCollinear, textLineage, type FaceGraph, type GrowOptions, type GrowResult, type GrowSeed, type S6Input, type S6Output, type SeedFeature, type TurnStream } from '../../src/index.js';
+import { countLaw, grow, mergeCollinear, textLineage, type FaceGraph, type GrowOptions, type GrowResult, type GrowSeed, type S6Input, type S6Output, type SeedFeature, type SeedKind, type TurnStream } from '../../src/index.js';
 import { stripOwnerOf } from '../../src/districts/faces.js';
 import { settlementPerimeterRung } from '../../src/districts/perimeter.js';
 import { mergeCells } from '../../src/districts/table.js';
@@ -107,7 +107,7 @@ describe('LINE 1: the perimeter round a ribbon is the ribbon’s own edge', () =
     expect(JSON.stringify([u.out.report, u.out.districts, u.out.seams, u.out.perimeter])).toBe(JSON.stringify([t.out.report, t.out.districts, t.out.seams, t.out.perimeter]));
   });
 
-  it('two loose rings, 1 ha and 0.4 ha: every face in them a district’s, a main road parting the first in two, a lane not the second', () => {
+  it('two loose rings, 1 ha and 0.4 ha: every face in them a district’s, neither a main road through the first nor a lane in the second parting it', () => {
     // 100 m clear of the ribbon along the same road, and of each other
     const rings = [
       [[1400, 450], [1500, 450], [1500, 550], [1400, 550]],
@@ -127,22 +127,23 @@ describe('LINE 1: the perimeter round a ribbon is the ribbon’s own edge', () =
       }
       return own;
     });
-    expect(inRing.map((s) => s.size)).toEqual([2, 1]);
-    // the two of the first lie one on each side of the road
-    expect(at(t, 1450, 480)).not.toBe(at(t, 1450, 520));
+    // the first is one on both sides of the road, though each half alone is under the floor
+    expect(inRing.map((s) => s.size)).toEqual([1, 1]);
+    expect(at(t, 1450, 480)).toBe(at(t, 1450, 520));
+    expect(t.out.grow.merges.filter((m) => m.areaCm2 === 0.5 * HA).map((m) => m.by)).toEqual(['street']);
     // no district holds land of two of the three
     const s = sides(t);
     const [one, two] = inRing;
     for (const id of one) expect(two.has(id)).toBe(false);
     const ribbons = s.outside.filter((id) => !one.has(id) && !two.has(id));
     expect(ribbons.map((id) => Math.round(s.areaCm2(id) / 1e6))).toEqual([300, 300, 300]);
-    expect([...one].map((id) => Math.round(s.areaCm2(id) / 1e6))).toEqual([50, 50]);
+    expect([...one].map((id) => Math.round(s.areaCm2(id) / 1e6))).toEqual([100]);
     expect([...two].map((id) => Math.round(s.areaCm2(id) / 1e6))).toEqual([40]);
     // the ground between is the hinterland's
     for (const [x, y] of [[1350, 480], [1350, 520], [1450, 600], [1550, 520], [1440, 720]]) expect(at(t, x, y)).toBe(t.out.hinterland);
     // counted among the districts beside the law's; those inside the last wall as without them
-    expect(t.out.report.apart.length).toBe(6);
-    expect(s.outside.length).toBe(6);
+    expect(t.out.report.apart.length).toBe(5);
+    expect(s.outside.length).toBe(5);
     const b = sides(bare);
     expect([s.inside.length, t.out.report.nd, t.out.report.landHa]).toEqual([b.inside.length, bare.out.report.nd, bare.out.report.landHa]);
     expect(b.outside.length).toBe(3);
@@ -301,20 +302,20 @@ function centre(t: Run, i: number): { x: number; y: number } {
 
 // ---- the grower alone --------------------------------------------------------------------------------------------------------
 
-const seedAt = (order: number, face: number): GrowSeed => ({ order, kind: 'remainder', face, lineage: textLineage(`seed:${String(order)}`), rate: 1 });
+const seedAt = (order: number, face: number, kind: SeedKind = 'remainder'): GrowSeed => ({ order, kind, face, lineage: textLineage(`seed:${String(order)}`), rate: 1 });
 const stream: TurnStream = (lineage, turn) => createRng().stream(entityKey([1, 2, 3, 4], lineageHash({ arena: GROUND, unit: lineage, stage: STAGES.S6, epoch: 0, index: turn, reroll: 0 }), GROUND), STAGES.S6, CONCERNS['district.seed'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
 const pairs = (r: GrowResult): [number, number][] => r.merges.map((m) => [m.from, m.into]);
 
-/** One seed a cell of a row of cells 100 m high between main roads, the last `out` of them apart, behind a wall line (or none). */
-function row(widths: readonly number[], out: number, count: number, over: Partial<GrowOptions> = {}, wall = true): { g: FaceGraph; r: GrowResult } {
+/** One seed a cell (a remainder's, or of the kind given) of a row of cells 100 m high between main roads, the last `out` of them apart, behind a wall line (or none). */
+function row(widths: readonly number[], out: number, count: number, over: Partial<GrowOptions> = {}, wall = true, kinds: Readonly<Record<number, SeedKind>> = {}): { g: FaceGraph; r: GrowResult } {
   const xs = widths.reduce<number[]>((x, w) => [...x, x[x.length - 1] + w], [0]);
   const a = rectArena(xs, [0, 100], () => 'primary');
   const w = xs[widths.length - out] * 100;
   if (out > 0 && wall) layChain(a.k, [P(w, 0), P(w, 10_000)], [{ role: 'wall', entity: 'enceinte:0' }]);
   const g = graphOf(a);
   const apart = new Set(widths.map((_, i) => i).filter((i) => i >= widths.length - out).map((i) => cell(a, g, i, 0)));
-  const seeds = widths.map((_, i) => seedAt(i, cell(a, g, i, 0)));
-  const r = grow(seeds, { graph: g, claimable: claimableOf(g) }, stream, { bandCm2: [5 * HA, 9 * HA], compactnessMin: 0, turnLimit: 100_000, leftoverRate: 1, scrapWidthCm: 0, apartScrapWidthCm: 0, count, apart: (i) => apart.has(i), ...over });
+  const seeds = widths.map((_, i) => seedAt(i, cell(a, g, i, 0), kinds[i]));
+  const r = grow(seeds, { graph: g, claimable: claimableOf(g) }, stream, { bandCm2: [5 * HA, 9 * HA], compactnessMin: 0, turnLimit: 100_000, leftoverRate: 1, scrapWidthCm: 0, apartScrapWidthCm: 0, pastBoundCm2: mergeCells().pastBoundCm2, count, apart: (i) => apart.has(i), ...over });
   return { g, r };
 }
 
@@ -343,10 +344,15 @@ describe('the districts beside N_d in the grower', () => {
     expect(pairs(row([300, 310, 320, 100], 1, 1, open, false).r)).toEqual([[0, 1]]);
   });
 
-  it('in a loose ring the two sides of a main road stay two; elsewhere they go together', () => {
-    expect(pairs(row([600, 100, 110], 2, 5, { alone: (i) => i > 0 }).r)).toEqual([]);
+  it('in a loose ring the two sides of a main road go together as elsewhere, but for two at the floor or above; the count step leaves them', () => {
+    const inRing: Partial<GrowOptions> = { alone: (i) => i > 0 };
     expect(pairs(row([600, 100, 110], 2, 5).r)).toEqual([[1, 2]]);
-    // the count step leaves them too, in a town whose last stage is no ribbon
+    // the smaller goes, on whichever hand it lies, and goes too where the other is no small one
+    for (const [w, want] of [[[100, 110], [1, 2]], [[110, 100], [2, 1]], [[100, 650], [1, 2]], [[650, 100], [2, 1]]] as const) {
+      expect(row([600, ...w], 2, 5, inRing).r.merges.map((m) => [m.from, m.into, m.by]), String(w)).toEqual([[...want, 'street']]);
+    }
+    expect(pairs(row([600, 510, 520], 2, 5, inRing).r)).toEqual([]);
+    // the count step moves none of them, in a town whose last stage is no ribbon
     const open: Partial<GrowOptions> = { bandCm2: [0, 9 * HA] };
     expect(pairs(row([600, 100, 110], 0, 1, { ...open, alone: (i) => i > 0 }).r)).toEqual([]);
     // each of the two alone, the wide one not: neither goes into it, nor does either take the other in
@@ -355,6 +361,216 @@ describe('the districts beside N_d in the grower', () => {
     expect(two.has(-1)).toBe(false);
     expect(pairs(row([600, 100, 110], 0, 1, { ...open, alone: (i) => two.has(i) }).r)).toEqual([]);
     expect(pairs(row([600, 100, 110], 0, 1, open).r)).toEqual([[1, 2]]);
+  });
+});
+
+describe('the most a district takes in, inside the last wall and outside: the band’s top and floor together', () => {
+  // the band is 5 to 9 ha, so the bound is 14; a cell 100 m wide holds 1 ha
+  const into = (widths: readonly number[], out: number, over: Partial<GrowOptions> = {}): [number, number][] => pairs(row([600, 610, ...widths], out, 5, over).r);
+
+  it('a chain of small ones stops there: each merge is asked anew, with the one that comes counted', () => {
+    // 8.9 ha takes 4.5 and holds 13.4; 4.6 more would be 18, and stands on its own
+    const { r } = row([600, 610, 450, 890, 460], 3, 5);
+    expect([pairs(r), r.belowFloor]).toEqual([[[2, 3]], [4]]);
+    expect(r.grown[3].areaCm2).toBe(13.4 * HA);
+    // a union of exactly 14 ha passes, one a metre wider does not
+    expect(into([490, 910], 2)).toEqual([[2, 3]]);
+    expect(into([490, 911], 2)).toEqual([]);
+  });
+
+  it('the first neighbour that holds it takes it, although another shares as long an edge or longer', () => {
+    expect(into([1000, 450, 600], 3)).toEqual([[3, 4]]);
+    // across passing edges too, on both sides of the wall: 450 m to the one of 10 ha above it, 100 to the one of 6 on its right
+    const a = rectArena([0, 450, 1050], [0, 100, 323], () => 'secondary', [{ i: 1, j: 1, owner: 'plaza:0' }]);
+    const g = graphOf(a);
+    const seeds = [cell(a, g, 0, 1), cell(a, g, 0, 0), cell(a, g, 1, 0)].map((c, i) => seedAt(i, c));
+    for (const out of [true, false]) {
+      const r = grow(seeds, { graph: g, claimable: claimableOf(g) }, stream, { bandCm2: [5 * HA, 9 * HA], compactnessMin: 0, turnLimit: 1000, leftoverRate: 1, scrapWidthCm: 0, count: 2, ...(out ? { apart: () => true, apartScrapWidthCm: 0 } : {}) });
+      expect(r.merges.map((m) => [m.from, m.into, m.sharedCm, m.by]), String(out)).toEqual([[1, 2, 10_000, undefined]]);
+    }
+  });
+
+  it('inside the wall too: the third of a chain stays, a union of exactly 14 ha passes', () => {
+    for (const out of [0, 3]) {
+      const { r } = row([480, 850, 490], out, 1);
+      expect([pairs(r), r.belowFloor], String(out)).toEqual([[[0, 1]], [2]]);
+    }
+    expect(pairs(row([450, 890, 460], 0, 1).r)).toEqual([[0, 1]]);
+    expect(pairs(row([490, 910], 0, 1).r)).toEqual([[0, 1]]);
+    expect(pairs(row([491, 910], 0, 1).r)).toEqual([]);
+    // each side of the wall by itself
+    expect(pairs(row([600, 480, 850, 490], 3, 5).r)).toEqual([[1, 2]]);
+  });
+
+  it('a scrap whose neighbour is too large goes on to a strip; with none it stands, told of no area under which it goes past', () => {
+    for (const strip of [true, false]) {
+      // 8 m by 100 between 14 ha across a street and a strip (or a plaza's ground)
+      const a = rectArena([0, 1400, 1408, 1508], [0, 100], (d, i) => (d === 'x' && i === 1 ? 'primary' : 'secondary'), [{ i: 2, j: 0, owner: strip ? 'wall_strip:0-outer' : 'plaza:0' }]);
+      const g = graphOf(a);
+      const r = grow([0, 1].map((i) => seedAt(i, cell(a, g, i, 0))), { graph: g, claimable: claimableOf(g) }, stream, { bandCm2: [5 * HA, 9 * HA], compactnessMin: 0, turnLimit: 1000, leftoverRate: 1, scrapWidthCm: 2000, apartScrapWidthCm: 1000, stripOf: (i) => stripOwnerOf(g.faces[i]), count: 3, apart: () => true });
+      expect([pairs(r), r.scraps.length, r.belowFloor], String(strip)).toEqual([[], strip ? 1 : 0, strip ? [] : [1]]);
+    }
+  });
+});
+
+/** A piece of land `w` by `h` m, which the lines laid in it part: its graph and the face at a point (m). */
+function parted(w: number, h: number, lines: readonly (readonly (readonly [number, number])[])[]): { g: FaceGraph; at: (x: number, y: number) => number } {
+  const a = rectArena([0, w], [0, h], () => 'secondary');
+  lines.forEach((l, i) => {
+    layChain(a.k, l.map(([x, y]) => P(x * 100, y * 100)), [{ role: 'way', entity: `way:lane${String(i)}` }]);
+    a.ways.push(wayRecord(`way:lane${String(i)}`, 'lane'));
+  });
+  const g = graphOf(a);
+  return { g, at: (x, y) => cell({ ...a, centre: () => P(x * 100, y * 100) }, g, 0, 0) };
+}
+
+describe('a district under 1 000 m² that nothing within the bound takes goes past it', () => {
+  // the band 5 to 9 ha and the bound 14 again; cells 100 m deep, so 9 m of width are 900 m²
+  it('to the one neighbour it has, although that is above the bound alone; 1 000 m² itself stays', () => {
+    const { r } = row([9, 1450], 0, 1);
+    expect(r.merges.map((m) => [m.from, m.into, m.areaCm2, m.by])).toEqual([[0, 1, 0.09 * HA, 'scrap']]);
+    expect([r.grown[1].areaCm2, r.belowFloor]).toEqual([14.59 * HA, []]);
+    expect(pairs(row([10, 1450], 0, 1).r)).toEqual([]);
+    expect(mergeCells().pastBoundCm2).toBe(0.1 * HA);
+    // only where the caller names such an area
+    expect(pairs(row([9, 1450], 0, 1, { pastBoundCm2: undefined }).r)).toEqual([]);
+  });
+
+  it('to the least excess of two, ties to the lower order', () => {
+    expect(pairs(row([1450, 9, 1420], 0, 1).r)).toEqual([[1, 2]]);
+    expect(pairs(row([1420, 9, 1450], 0, 1).r)).toEqual([[1, 0]]);
+    expect(pairs(row([1450, 9, 1450], 0, 1).r)).toEqual([[1, 0]]);
+  });
+
+  it('not while a neighbour within the bound takes it, by its own rule', () => {
+    expect(pairs(row([1450, 9, 1380], 0, 1).r)).toEqual([[1, 2]]);
+    // two within it: the first of two equal edges, not the smaller of the two
+    const { r } = row([1380, 9, 1000], 0, 1);
+    expect(r.merges.map((m) => [m.from, m.into, m.by])).toEqual([[1, 0, 'street']]);
+  });
+
+  it('outside the last wall alike, never across its line', () => {
+    expect(pairs(row([600, 9, 1450], 2, 5).r)).toEqual([[1, 2]]);
+    for (const [w, out] of [[[1450, 9], 1], [[9, 1450], 1]] as const) expect(pairs(row(w, out, 5).r), String(w)).toEqual([]);
+  });
+
+  it('although the floor’s merge has stopped by the count; a larger one waits', () => {
+    // N_d 5 and three stand: nothing goes but what is so small, within the bound first, else past it
+    expect(row([600, 9, 1450], 0, 5).r.merges.map((m) => [m.from, m.into, m.by])).toEqual([[1, 0, 'street']]);
+    expect(row([1450, 9, 1450], 0, 5).r.merges.map((m) => [m.from, m.into, m.by])).toEqual([[1, 0, 'scrap']]);
+    expect(pairs(row([600, 10, 1450], 0, 5).r)).toEqual([]);
+  });
+
+  it('a feature’s own district stays; it takes one in like any other', () => {
+    for (const kind of ['market', 'temple'] as const) {
+      expect(pairs(row([9, 1450], 0, 1, {}, true, { 0: kind }).r), kind).toEqual([]);
+      expect(pairs(row([9, 1450], 0, 1, {}, true, { 1: kind }).r), kind).toEqual([[0, 1]]);
+    }
+  });
+
+  it('is no longer counted: the count step joins no two others for its sake', () => {
+    // three whole ones for N_d 2; with the 900 m² standing beside them they would be four
+    expect(pairs(row([9, 1450, 600, 610], 0, 2).r)).toEqual([[0, 1]]);
+  });
+
+  it('ties to the longest shared edge, whatever the order', () => {
+    // a row 100 m by 3 over two of 0.36 ha: 60 m of it over the one, 40 over the other, the ground under the first no one’s
+    const { g, at } = parted(100, 93, [[[0, 90], [60, 90], [100, 90]], [[60, 90], [60, 30], [60, 0]], [[0, 30], [60, 30]]]);
+    const none = at(30, 15);
+    for (const turned of [false, true]) {
+      const [wide, narrow] = turned ? [1, 0] : [0, 1];
+      const seeds = [...(turned ? [at(80, 45), at(30, 60)] : [at(30, 60), at(80, 45)]), at(50, 91.5)].map((f, i) => seedAt(i, f));
+      const r = grow(seeds, { graph: g, claimable: claimableOf(g).map((c, i) => c && i !== none) }, stream, { bandCm2: [0.1 * HA, 0.1 * HA], compactnessMin: 0, turnLimit: 1000, leftoverRate: 1, scrapWidthCm: 2000, pastBoundCm2: 0.1 * HA, stripOf: () => null, count: 9 });
+      expect([r.grown[wide].areaCm2, r.grown[narrow].areaCm2], String(turned)).toEqual([0.39 * HA, 0.36 * HA]);
+      expect(r.merges.map((m) => [m.from, m.into, m.sharedCm, m.by])).toEqual([[2, wide, 6000, 'scrap']]);
+    }
+  });
+
+  it('a union without a hole before the least; with none such the least, although it makes one', () => {
+    // 10 m by 15 in the mouth of a face of 1.83 ha that lies round a plaza; to its right one of 2.76 ha, or no one’s ground
+    const { g, at } = parted(500, 95, [[[210, 0], [210, 40], [210, 55], [210, 95]], [[210, 40], [200, 40], [100, 40], [100, 55], [200, 55], [210, 55]], [[200, 40], [200, 55]]]);
+    const plaza = at(150, 47.5);
+    for (const right of [true, false]) {
+      const claimable = claimableOf(g).map((c, i) => c && i !== plaza && (right || i !== at(400, 47.5)));
+      const seeds = [at(50, 47.5), at(205, 47.5), ...(right ? [at(400, 47.5)] : [])].map((f, i) => seedAt(i, f));
+      const r = grow(seeds, { graph: g, claimable }, stream, { bandCm2: [0.1 * HA, 0.1 * HA], compactnessMin: 0, turnLimit: 1000, leftoverRate: 1, scrapWidthCm: 2000, pastBoundCm2: 0.1 * HA, stripOf: () => null, count: 9 });
+      expect(r.merges.map((m) => [m.from, m.into, m.sharedCm, m.by]), String(right)).toEqual([[1, right ? 2 : 0, right ? 1500 : 2000, 'scrap']]);
+    }
+  });
+});
+
+describe('a scrap with no other way crosses a reservation’s line', () => {
+  /**
+   * A row 3 m deep and 100 long, the river above it, below it two districts 60 m deep whose ground ends at `left` m, the line
+   * between them and it a reservation's; `role` lays another line on the boundary with the wider of the two, or with the
+   * narrower (`district_bound` with the perimeter's entity in `graphOf`, 'none'). The bound is far above both but where `topHa` is given.
+   */
+  const beside = (left: number, o: { deep?: number; role?: string; onNarrow?: boolean; above?: Id; line?: 'setback' | 'wall'; floorHa?: number; topHa?: number; count?: number } = {}): GrowResult => {
+    const y = 6000 + (o.deep ?? 3) * 100;
+    const a = rectArena([0, left, 100], [0, 60, y / 100, y / 100 + 50], () => 'secondary', [0, 1].map((i) => ({ i, j: 2, owner: o.above ?? 'plaza:0' })));
+    layChain(a.k, [P(0, 6000), P(10_000, 6000)], [{ role: 'reserved', entity: 'plaza:0' }]);
+    // two lots of ground beside each other, which nothing but this rule brings together
+    layChain(a.k, [P(left * 100, 0), P(left * 100, 6000)], [{ role: 'bank', entity: 'water:river:1' }]);
+    layChain(a.k, [P(0, y), P(10_000, y)], [o.above === undefined ? { role: 'bank', entity: 'water:river:0' } : { role: o.line ?? 'setback', entity: 'enceinte:0' }]);
+    if (o.role !== undefined) layChain(a.k, left > 50 !== (o.onNarrow ?? false) ? [P(0, 6000), P(left * 100, 6000)] : [P(left * 100, 6000), P(10_000, 6000)], [{ role: o.role, entity: o.role === 'district_bound' ? 'none' : 'line:0' }]);
+    const g = graphOf(a);
+    const c = mergeCells();
+    const seeds = [seedAt(0, cell(a, g, 0, 0)), seedAt(1, cell(a, g, 1, 0)), seedAt(2, cell(a, g, 0, 1))];
+    return grow(seeds, { graph: g, claimable: claimableOf(g) }, stream, { bandCm2: [(o.floorHa ?? 0.2) * HA, o.topHa === undefined ? 1e15 : o.topHa * HA], compactnessMin: 0, turnLimit: 1000, leftoverRate: 1, scrapWidthCm: c.scrapWidthCm, pastBoundCm2: c.pastBoundCm2, stripOf: (i) => stripOwnerOf(g.faces[i]), count: o.count ?? 9 });
+  };
+
+  it('to the district it shares the longest boundary with, on whichever side it lies', () => {
+    for (const [left, taker] of [[60, 0], [40, 1]] as const) {
+      const r = beside(left);
+      expect(r.merges, String(left)).toEqual([{ from: 2, into: taker, sharedCm: 6000, areaCm2: 0.03 * HA, by: 'scrap' }]);
+      expect([r.scraps, r.belowFloor]).toEqual([[], []]);
+    }
+  });
+
+  it('never across water, the wall’s line or the perimeter: the other one takes it; across a setback line too it goes', () => {
+    for (const role of ['bank', 'shore', 'wall', 'wall_gate', 'district_bound']) for (const [left, other] of [[60, 1], [40, 0]] as const) {
+      expect(pairs(beside(left, { role })), `${role} ${String(left)}`).toEqual([[2, other]]);
+    }
+    expect(pairs(beside(60, { role: 'setback' }))).toEqual([[2, 0]]);
+  });
+
+  it('past the bound by the same lines: the narrower takes it, but across water, the wall’s line or the perimeter the wider; a strip before both', () => {
+    // 0.36 and 0.24 ha, a bound of 0.2
+    const past = { floorHa: 0.1, topHa: 0.1 };
+    for (const [left, narrow, wide] of [[60, 1, 0], [40, 0, 1]] as const) {
+      expect(beside(left, past).merges.map((m) => [m.into, m.sharedCm, m.by]), String(left)).toEqual([[narrow, 4000, 'scrap']]);
+      expect(pairs(beside(left, { ...past, role: 'setback', onNarrow: true }))).toEqual([[2, narrow]]);
+      for (const role of ['bank', 'shore', 'wall', 'wall_gate', 'district_bound']) expect(pairs(beside(left, { ...past, role, onNarrow: true })), `${role} ${String(left)}`).toEqual([[2, wide]]);
+    }
+    for (const line of ['setback', 'wall'] as const) {
+      const r = beside(60, { ...past, above: 'wall_strip:0-inner', line });
+      expect([r.merges, r.scraps.map((x) => [x.strip, x.acrossWall])], line).toEqual([[], [['wall_strip:0-inner', line === 'wall']]]);
+    }
+  });
+
+  it('a strip goes before it, and what is no scrap stays', () => {
+    // on its own side, and across the wall's line too
+    for (const line of ['setback', 'wall'] as const) {
+      const r = beside(60, { above: 'wall_strip:0-inner', line });
+      expect([r.merges, r.scraps.map((x) => [x.strip, x.acrossWall])], line).toEqual([[], [['wall_strip:0-inner', line === 'wall']]]);
+    }
+    // 35 m deep: 2 × 0.35 ha ÷ 270 m is 26 m, over a scrap's 20; under the floor all the same, and at N_d 1 no stop holds it
+    const wide = beside(50, { deep: 35, floorHa: 0.36, count: 1 });
+    expect(wide.grown[2].areaCm2).toBe(0.35 * HA);
+    expect([wide.merges, wide.scraps, wide.belowFloor]).toEqual([[], [], [0, 1, 2]]);
+  });
+
+  it('a union without a hole first; with none such the longest, although it makes one', () => {
+    // the cell of 10 m by 15 closes the first one's ring round the plaza, or joins the one to its right (15 m for 20)
+    for (const x of [true, false]) {
+      const plaza = (i: number, j: number): { i: number; j: number; owner: Id } => ({ i, j, owner: 'plaza:0' });
+      const a = rectArena([0, 100, 200, 210, 310], [0, 40, 55, 95], () => 'secondary', [plaza(1, 1), plaza(3, 0), plaza(3, 2), ...(x ? [] : [plaza(3, 1)])]);
+      layChain(a.k, [P(20_000, 4000), P(21_000, 4000), P(21_000, 5500), P(20_000, 5500)], [{ role: 'reserved', entity: 'plaza:0' }]);
+      const g = graphOf(a);
+      const seeds = [cell(a, g, 0, 0), cell(a, g, 2, 1), ...(x ? [cell(a, g, 3, 1)] : [])].map((f, i) => seedAt(i, f));
+      const r = grow(seeds, { graph: g, claimable: claimableOf(g) }, stream, { bandCm2: [0.05 * HA, 1e15], compactnessMin: 0, turnLimit: 1000, leftoverRate: 1, scrapWidthCm: 2000, stripOf: () => null, count: 9 });
+      expect(r.merges.map((m) => [m.from, m.into, m.sharedCm, m.by]), String(x)).toEqual([[1, x ? 2 : 0, x ? 1500 : 2000, 'scrap']]);
+    }
   });
 });
 
@@ -397,5 +613,47 @@ describe('the scraps outside the last wall', () => {
     expect(gone(plots(30, 'wall', true, true))).toBe(false);
     expect(gone(plots(42, 'wall', false, false))).toBe(false);
     expect(gone(plots(42, 'wall', true, false))).toBe(true);
+  });
+
+  /**
+   * A row 331 m long in two halves with a plain line between, along a strip: the wall's line under `touch` m of it, half in each
+   * half, the strip's setback line under the rest; `lane` a lane that ends in the second half.
+   */
+  const touching = (touch: number, o: { deep?: number; lane?: boolean; apart?: boolean } = {}): GrowResult => {
+    const deep = o.deep ?? 20;
+    const a: GridArena = rectArena([0, 165, 331], [0, 10, 10 + deep, 110 + deep], () => 'secondary', [0, 1].flatMap((i) => [{ i, j: 0, owner: 'wall_strip:0-outer' as Id }, { i, j: 2, owner: 'plaza:0' as Id }]));
+    const [from, to] = [16_500 - touch * 50, 16_500 + touch * 50];
+    layChain(a.k, [P(0, 1000), P(from, 1000)], [{ role: 'setback', entity: 'enceinte:0' }]);
+    layChain(a.k, [P(from, 1000), P(16_500, 1000), P(to, 1000)], [{ role: 'wall', entity: 'enceinte:0' }]);
+    layChain(a.k, [P(to, 1000), P(33_100, 1000)], [{ role: 'setback', entity: 'enceinte:0' }]);
+    if (o.lane !== false) {
+      const y = (10 + deep / 2) * 100;
+      layChain(a.k, [P(33_100, y), P(17_000, y)], [{ role: 'way', entity: 'way:lane' }]);
+      a.ways.push(wayRecord('way:lane', 'lane'));
+    }
+    const g = graphOf(a);
+    const c = mergeCells();
+    const r = grow([], { graph: g, claimable: claimableOf(g) }, stream, { bandCm2: [5 * HA, 9 * HA], compactnessMin: 0, turnLimit: 1000, leftoverRate: 1, scrapWidthCm: c.scrapWidthCm, stripOf: (i) => stripOwnerOf(g.faces[i]), count: 3, ...(o.apart === false ? {} : { apart: () => true, apartScrapWidthCm: c.apartScrapWidthCm }) });
+    expect(r.grown.map((d) => d.faces.length)).toEqual([2]);
+    return r;
+  };
+
+  it('a row of plots 20 m deep that touches the wall’s line for 20 m or less stands: by its lane and the short touch both', () => {
+    // 18.9 m wide, its lane's sides out: over 10 and under 20. The touch is summed over the two faces, the setback beside it not read
+    for (const touch of [7, 20]) {
+      const r = touching(touch);
+      expect([r.scraps, r.belowFloor], String(touch)).toEqual([[], [0]]);
+    }
+    for (const touch of [21, 40, 300]) expect(touching(touch).scraps.length, String(touch)).toBe(1);
+    // with no lane it is a bare corner, whatever the touch
+    for (const touch of [7, 20, 40]) expect(touching(touch, { lane: false }).scraps.length, String(touch)).toBe(1);
+    // 9 m deep it is under the 10 m that it is asked instead
+    expect(touching(7, { deep: 9 }).scraps.length).toBe(1);
+  });
+
+  it('inside the last wall a row with a lane and a short touch is asked 20 m, its lane counted', () => {
+    // 24 m deep: 14 m wide with the lane's sides, 22 without
+    expect(touching(7, { deep: 24, apart: false }).scraps.length).toBe(1);
+    expect(touching(7, { deep: 24, apart: false, lane: false }).scraps.length).toBe(0);
   });
 });

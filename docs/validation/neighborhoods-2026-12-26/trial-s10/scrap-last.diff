@@ -1,0 +1,45 @@
+--- a/plat/packages/layout/src/districts/grow.ts
++++ b/plat/packages/layout/src/districts/grow.ts
+@@ -84,6 +84,9 @@
+ /** `mergedInto` of a scrap a wall strip took: no district holds it, and no seed order reaches it. */
+ export const STRIP_TOOK = 0x7fff_ffff;
+ 
++/** A district under this may go past the merge's bound when nothing within it takes it (1 000 m²). */
++const PAST_MOST_CM2 = 10_000_000;
++
+ /** A district met along a boundary: its seed order, the length shared and every barrier bit on it. */
+ interface Meeting {
+   readonly order: number;
+@@ -368,8 +371,8 @@
+     for (const f of d.faces) owner[f] = -1;
+     d.mergedInto = STRIP_TOOK;
+   };
+-  /** Sends one small district on its way, by the first rule that takes it; false when none does. */
+-  const goes = (d: Grown): boolean => {
++  /** Sends one small district on its way within the band's top and floor together, by the first rule that takes it; false when none does. */
++  const goesWithin = (d: Grown): boolean => {
+     // the merge stops at the band's top and floor together: what one last small one may bring there
+     const met = longestFirst(d).filter((m) => d.areaCm2 + (byOrder.get(m.order) as Grown).areaCm2 <= top + floor);
+     const refused = blocked(d.seed.kind);
+@@ -406,6 +409,21 @@
+     merge(d, holeless(d, beside) ?? beside[0], 'scrap');
+     return true;
+   };
++  /**
++   * The last way of a district under `PAST_MOST_CM2` that nothing within the bound takes: past it, to the neighbour whose union with
++   * it is the least above, ties the longest shared edge, then the lower order; never across the wall line, water, the perimeter or the frame.
++   */
++  const goesPast = (d: Grown): boolean => {
++    if (opts.count === undefined || !plain(d) || !(d.areaCm2 < PAST_MOST_CM2)) return false;
++    const closed = (blocked(d.seed.kind) | BARRIER.WALL_LINE) & ~(BARRIER.ARTERIAL | BARRIER.WALL | BARRIER.RESERVED);
++    const areaOf = (m: Meeting): number => (byOrder.get(m.order) as Grown).areaCm2;
++    // longest first already, so a stable sort by the area leaves the ties in their order
++    const met = longestFirst(d).filter((m) => (m.barriers & closed) === 0).sort((a, b) => areaOf(a) - areaOf(b));
++    if (met.length === 0) return false;
++    merge(d, holeless(d, met) ?? met[0], 'scrap');
++    return true;
++  };
++  const goes = (d: Grown): boolean => goesWithin(d) || goesPast(d);
+   // One walk: the smallest first; when one goes, the list, the scraps and the stop's count are read again.
+   for (;;) {
+     const standing = alive();

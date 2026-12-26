@@ -1,0 +1,12 @@
+--- a/plat/packages/layout/src/districts/grow.ts
++++ b/plat/packages/layout/src/districts/grow.ts
+@@ -362,7 +362,8 @@
+   };
+   /** Sends one small district on its way, by the first rule that takes it; false when none does. */
+   const goes = (d: Grown): boolean => {
+-    const met = longestFirst(d);
++    // outside the last wall the merge stops at the band's top and floor together: what one last small one may bring there
++    const met = longestFirst(d).filter((m) => !isApart(d) || d.areaCm2 + (byOrder.get(m.order) as Grown).areaCm2 <= top + floor);
+     const refused = blocked(d.seed.kind);
+     const across = holeless(d, met.filter((m) => (m.barriers & refused) === 0));
+     if (across !== undefined) {

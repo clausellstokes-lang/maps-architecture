@@ -1,0 +1,49 @@
+{'towns': 116, 'all': 79, 'two runs one digest': 116, 'Z = trial': 116, 'Y = trial': 116, 'tree = trial L': 23, 'with a fault of LINE 1': 93, 'hq': 37}
+{'Z to tree': 93, 'Z to Y': 93, 'Y to tree': 5}
+Z {'N_d +0': 30, 'N_d +1': 8, 'N_d -1': 78, 'areaOff': 0, 'count merges': 0, 'in': 1675, 'in over': 142, 'in over towns': 96, 'in over twice top': 35, 'in over, several faces': 133, 'out': 1313, 'out over': 7, 'out over towns': 7, 'out over twice top': 2, 'out over, several faces': 0, 'split': 0, 'unowned': 0}
+Y {'N_d +0': 33, 'N_d +1': 19, 'N_d -1': 64, 'areaOff': 0, 'count merges': 2, 'in': 1700, 'in over': 80, 'in over towns': 68, 'in over twice top': 23, 'in over, several faces': 0, 'out': 1313, 'out over': 7, 'out over towns': 7, 'out over twice top': 2, 'out over, several faces': 0, 'split': 0, 'unowned': 0}
+tree {'N_d +0': 31, 'N_d +1': 19, 'N_d -1': 66, 'areaOff': 0, 'count merges': 0, 'in': 1698, 'in over': 80, 'in over towns': 68, 'in over twice top': 23, 'in over, several faces': 4, 'out': 1312, 'out over': 7, 'out over towns': 7, 'out over twice top': 2, 'out over, several faces': 1, 'split': 0, 'unowned': 0}
+largest ('Y', 'in') [(81.2956, 'relief3000 13 rings=drawn', 1), (80.0029, 'relief3000 17 rings=drawn', 1), (75.5617, 'relief3000 20 rings=drawn', 1)] several faces [(26.7766, 'flat 61 rings=drawn', 4), (26.5955, 'flat 2 area=300', 2)]
+largest ('Y', 'out') [(130.0957, 'relief3000 21 rings=drawn', 1), (44.2212, 'relief3000 23 rings=drawn', 1), (32.9055, 'relief3000 14 rings=drawn coarse=1', 1)] several faces [(26.3375, 'flat 4 area=400', 18), (26.2927, 'relief3000 11 rings=drawn', 22)]
+largest ('Z', 'in') [(91.134, 'relief3000 17 rings=drawn', 6), (88.8807, 'relief3000 49 rings=drawn coarse=1', 7), (86.4328, 'relief3000 13 rings=drawn', 3)] several faces [(91.134, 'relief3000 17 rings=drawn', 6), (88.8807, 'relief3000 49 rings=drawn coarse=1', 7)]
+largest ('Z', 'out') [(130.0957, 'relief3000 21 rings=drawn', 1), (44.2212, 'relief3000 23 rings=drawn', 1), (32.9055, 'relief3000 14 rings=drawn coarse=1', 1)] several faces [(26.3375, 'flat 4 area=400', 18), (26.2927, 'relief3000 11 rings=drawn', 22)]
+largest ('tree', 'in') [(81.2956, 'relief3000 13 rings=drawn', 1), (80.0029, 'relief3000 17 rings=drawn', 1), (75.5682, 'relief3000 20 rings=drawn', 2)] several faces [(75.5682, 'relief3000 20 rings=drawn', 2), (35.9459, 'relief3000 25 rings=drawn', 2)]
+largest ('tree', 'out') [(130.0957, 'relief3000 21 rings=drawn', 1), (44.2212, 'relief3000 23 rings=drawn', 1), (32.9055, 'relief3000 14 rings=drawn coarse=1', 1)] several faces [(28.0869, 'relief60 36 rings=drawn', 2), (26.3375, 'flat 4 area=400', 18)]
+smallest inside gets smaller [('flat 47 rings=drawn', 20487, 18879), ('relief3000 18 rings=drawn', 19588, 14118), ('relief3000 26 rings=drawn', 22933, 13629)]
+*
+   Z under 1000 m2
+   1
+   ('relief60 36 rings=drawn', 90, 'leftover', 'out')
+*
+   Z several faces over
+   0
+*
+   Y under 1000 m2
+   5
+   ('relief3000 20 rings=drawn', 65, 'leftover', 'in')
+   ('relief3000 25 rings=drawn', 1, 'leftover', 'in')
+   ('relief3000 6 rings=drawn', 121, 'leftover', 'in')
+   ('relief3000 6 rings=drawn coarse=1', 121, 'leftover', 'in')
+   ('relief60 36 rings=drawn', 90, 'leftover', 'out')
+*
+   Y several faces over
+   0
+*
+   tree under 1000 m2
+   0
+*
+   tree several faces over
+   5
+   ('relief3000 20 rings=drawn', 755682, 2, 26.29)
+   ('relief3000 25 rings=drawn', 359459, 2, 25.73)
+   ('relief3000 6 rings=drawn', 326186, 2, 25.83)
+   ('relief3000 6 rings=drawn coarse=1', 326186, 2, 25.83)
+   ('relief60 36 rings=drawn', 280869, 2, 26.15)
+*
+   past the bound
+   5
+   ('relief3000 20 rings=drawn', [[49, 6, 29.1, 65, 'scrap']], 'gone', [], 'inside 16 -> 15 N_d 16', 'smallest inside 65 -> 34017', [(6, 755617, 755682, 2, 492782)])
+   ('relief3000 25 rings=drawn', [[40, 0, 4.6, 1, 'scrap']], 'gone', [], 'inside 16 -> 15 N_d 16', 'smallest inside 1 -> 10216', [(0, 359458, 359459, 2, 102159)])
+   ('relief3000 6 rings=drawn', [[20, 0, 37, 121, 'scrap']], 'gone', [[15, 10, 400, 84252, 'count']], 'inside 17 -> 17 N_d 16', 'smallest inside 121 -> 19416', [(0, 326065, 326186, 2, 67886), (10, 192555, 108304, 2, -149996)])
+   ('relief3000 6 rings=drawn coarse=1', [[20, 0, 37, 121, 'scrap']], 'gone', [[15, 10, 400, 84252, 'count']], 'inside 17 -> 17 N_d 16', 'smallest inside 121 -> 19416', [(0, 326065, 326186, 2, 67886), (10, 192555, 108304, 2, -149996)])
+   ('relief60 36 rings=drawn', [[47, 31, 47.7, 90, 'scrap']], 'gone', [], 'inside 16 -> 16 N_d 16', 'smallest inside 16393 -> 16393', [(31, 280778, 280869, 2, 19369)])

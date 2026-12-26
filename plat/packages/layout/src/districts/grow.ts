@@ -16,24 +16,35 @@
 //   * the merge rule: a district whose area ends below the band's floor merges into the neighbour with the longest
 //     shared edge — among the neighbours across edges that pass the edge test, whose union with it encloses no hole the
 //     two did not hold (the patch test's hole check, applied to the merge too) — smallest first; a district grown from a
-//     seed of rate < 1 is never merged away, so it keeps its seed face and the rates set its size (C-0245 (9));
+//     seed of rate < 1 is never merged away, so it keeps its seed face and the rates set its size (C-0245 (9)). A neighbour
+//     counts only where the two together stay within the band's top and floor together (Q376 (c) outside the last wall,
+//     Q388 everywhere), so no chain of small ones makes a district without a bound; with none such the small one stands;
 //   * with N_d given (`count`), a remainder or leftover district without such a neighbour takes the longest edge across
 //     streets alone (`BARRIER.ARTERIAL`): the growers stop at a street, the floor's merge does not. A small district that
 //     is no scrap goes only while more than N_d − 1 districts that are no scraps stand (Q217 (1));
 //   * a scrap — a remainder or leftover district below the floor and thinner than `scrapWidthCm` — always goes: as above,
 //     else to the wall strip of its own side (it is then no district), else to a district across a setback line or a
-//     street, else to a strip across the wall line. Nothing joins a district across the wall line or water. Scraps and
-//     the other small districts are one list, read again after each that goes (Q217 (2));
+//     street, else to a strip across the wall line, else to the district it shares the longest boundary with, a
+//     reservation's line between them or not (Q306: a scrap between the market's line and the river). Nothing joins a
+//     district across the wall line or water. Scraps and the other small districts are one list, read again after each
+//     that goes (Q217 (2));
+//   * a remainder or leftover district under `pastBoundCm2` that none of these ways takes goes past the bound, to the
+//     neighbour with the least excess over it, ties the longest shared edge, then the lower seed order: a street, a setback
+//     line and a reservation's line may lie between, never the wall line, water, the perimeter or the frame (Q388, Q306).
+//     It goes whatever the stop says, thin or not;
 //   * the count step: beyond N_d + 1 districts a remainder or leftover district and a neighbour across passing edges or
 //     a street merge, the smallest union within the band's top first, one with a district of rate < 1 after the others,
 //     one past the top last; the smaller goes into the larger, a feature's district survives (Q217 (4)). A district
 //     none of these takes stays, and is reported when below the floor;
-//   * with `apart` given (a town whose last stage is a ribbon outside its wall), a district whose seed face it holds stands
-//     beside N_d: neither the floor's stop nor the count step counts it, and the count step moves none; below the floor it
-//     merges with an apart neighbour as any small one, whatever the stop says. Its scraps are thinner than
-//     `apartScrapWidthCm` where no face of it meets the wall's line (else `scrapWidthCm`, as inside), its edge read as its own
-//     outline: a way that ends inside one of its faces is no edge of it. A district seeded in a loose ring (`alone`)
-//     goes across no street, so a main road through the ring leaves one on each hand;
+//   * with `apart` given (a town whose last stage is a ribbon outside its wall), a district whose seed face it holds
+//     stands beside N_d: neither the floor's stop nor the count step counts it, and the count step moves none; below
+//     the floor it merges with an apart neighbour as any small one, whatever the stop says. Its scraps are thinner
+//     than `apartScrapWidthCm`, its edge read as its own outline: a way that ends inside one of its faces is no edge
+//     of it. Where it meets the wall's line the width is `scrapWidthCm`, as inside, but for a row of plots: one that
+//     holds such a way and meets that line for no more than `scrapWidthCm`, as beside a gate where the strip stops
+//     (Q376 (b); N-124). A district seeded in a loose ring goes across a street like any other small one, so a group
+//     of houses with a main road through it is one district (Q376 (a)): the ring's own line is a barrier, and nothing
+//     but its land is in reach. The count step moves none of them (`alone`);
 //   * F-WORK (C-0085): when grower.turns reaches its limit, growth stops and the leftover rule assigns every face still
 //     unowned without turns — each connected run of them one district, a face joining a run only when every edge it
 //     shares with the run's faces passes the edge test (the grower's own rule), so no run holds a barrier between two of
@@ -41,7 +52,7 @@
 //     count (C-0245 (10));
 //   * a degenerate face (area ≤ 0) joins the district across its longest shared edge among the districts every edge it
 //     shares with passes the edge test (the same rule); with none it stays unowned and counted (C-0245 (21)).
-import type { Stream } from '@plat/kernel';
+import { roleInfo, rowsOn, type HalfEdgeId, type Plat, type Stream } from '@plat/kernel';
 import type { Id } from '@plat/model';
 import { BARRIER, boundaryLoops, EDGE_TEST_BARRIERS, edgeLength, faceLineage, hullCompactness, type FaceGraph, type FaceLink } from './faces.js';
 import type { GrowResult, GrowSeed, Grown, MergeRecord, ScrapRecord, SeedKind, TurnRecord } from './types.js';
@@ -69,11 +80,13 @@ export interface GrowOptions {
   readonly count?: number;
   /** With `count`: a small district thinner than this (2 × area ÷ perimeter, cm) is a scrap (`s6.scrap.widthM`; default none). */
   readonly scrapWidthCm?: number;
+  /** With `count`: a remainder or leftover district under this goes past the merge's bound when nothing within it takes it (`s6.scrap.pastBoundM2`; default none). */
+  readonly pastBoundCm2?: number;
   /** With `count`: the faces outside the last wall of a ribbon town; a district seeded on one stands beside N_d (default: none does). */
   readonly apart?: (i: number) => boolean;
-  /** With `apart`: the scrap's width of an apart district that meets no wall line (`s6.scrap.apartWidthM`; default `scrapWidthCm`). */
+  /** With `apart`: the scrap's width of an apart district clear of the wall line, or a row of plots that touches it (`s6.scrap.apartWidthM`; default `scrapWidthCm`). */
   readonly apartScrapWidthCm?: number;
-  /** With `count`: the faces of the loose rings; a district seeded on one merges across no street (default: every one may). */
+  /** With `count`: the faces of the loose rings; the count step moves no district seeded on one (default: none is held). */
   readonly alone?: (i: number) => boolean;
   /** With `count`: the wall strip that owns face i, or null (`stripOwnerOf`; default none is a strip's). */
   readonly stripOf?: (i: number) => Id | null;
@@ -97,6 +110,11 @@ export type TurnStream = (lineage: GrowSeed['lineage'], turn: number) => Stream;
 /** A degenerate face (§4.1's S6 row: "a degenerate district face merges into its neighbour"): area ≤ 0. */
 function degenerate(g: FaceGraph, i: number): boolean {
   return !(g.faces[i].areaCm2 > 0);
+}
+
+/** Does the edge carry the wall line itself (`BARRIER.WALL_LINE`'s roles)? */
+function onWallLine(p: Plat, h: HalfEdgeId): boolean {
+  return rowsOn(p, 'edge', h).some((r) => ['wall', 'wall_gate'].includes(roleInfo(p.roles.kind[r]).name));
 }
 
 /**
@@ -301,14 +319,27 @@ export function grow(seeds: readonly GrowSeed[], faces: GrowFaces, stream: TurnS
     }
     return sum;
   };
-  const meetsWall = (d: Grown): boolean => d.faces.some((i) => (g.ringBarriers[i] & BARRIER.WALL_LINE) !== 0);
+  /** The length of the edges of `d`'s faces on the wall line itself, whatever else the boundary with a neighbour runs on. */
+  const wallCm = (d: Grown): number => {
+    let sum = 0;
+    for (const i of d.faces) {
+      if ((g.ringBarriers[i] & BARRIER.WALL_LINE) === 0) continue;
+      for (const ring of g.rings[i]) for (const h of ring) if (onWallLine(g.plat, h)) sum += edgeLength(g.plat, h);
+    }
+    return sum;
+  };
   /** Is `d` thinner than a scrap's width? An apart district by its own width and outline (see the module comment). */
   const thin = (d: Grown): boolean => {
     if (!isApart(d)) return 2 * d.areaCm2 < width * d.perimeterCm;
-    const least = meetsWall(d) ? width : (opts.apartScrapWidthCm ?? width);
-    return 2 * d.areaCm2 < least * d.faces.reduce((sum, i) => sum - spurCm(i), d.perimeterCm);
+    const laneCm = d.faces.reduce((sum, i) => sum + spurCm(i), 0);
+    const touchCm = wallCm(d);
+    // a row of plots, by the lane that ends in it, may touch the line where the strip stops beside a gate
+    const least = touchCm > 0 && !(laneCm > 0 && touchCm <= width) ? width : (opts.apartScrapWidthCm ?? width);
+    return 2 * d.areaCm2 < least * (d.perimeterCm - laneCm);
   };
   const isScrap = (d: Grown): boolean => opts.count !== undefined && plain(d) && d.areaCm2 < floor && thin(d);
+  /** So small that it goes past the merge's bound when nothing within it takes it. */
+  const isBit = (d: Grown): boolean => opts.count !== undefined && plain(d) && d.areaCm2 < (opts.pastBoundCm2 ?? 0);
   /** Every district `d` meets: the boundary they share and the union of its barrier bits. */
   const meets = (d: Grown): Map<number, Meeting> => {
     const out = new Map<number, Meeting>();
@@ -360,9 +391,14 @@ export function grow(seeds: readonly GrowSeed[], faces: GrowFaces, stream: TurnS
     for (const f of d.faces) owner[f] = -1;
     d.mergedInto = STRIP_TOOK;
   };
-  /** Sends one small district on its way, by the first rule that takes it; false when none does. */
-  const goes = (d: Grown): boolean => {
-    const met = longestFirst(d);
+  const together = (d: Grown, m: Meeting): number => d.areaCm2 + (byOrder.get(m.order) as Grown).areaCm2;
+  /** The neighbours of `ms` with nothing but a street, a setback line or a reservation's line between them and `d`. */
+  const besideOf = (d: Grown, ms: readonly Meeting[]): Meeting[] =>
+    ms.filter((m) => (m.barriers & (blocked(d.seed.kind) | BARRIER.WALL_LINE) & ~(BARRIER.ARTERIAL | BARRIER.WALL | BARRIER.RESERVED)) === 0);
+  /** Sends one small district on its way within the bound, by the first rule that takes it; false when none does. */
+  const goesWithin = (d: Grown): boolean => {
+    // only the neighbours with which it stays within the band's top and floor together
+    const met = longestFirst(d).filter((m) => together(d, m) <= top + floor);
     const refused = blocked(d.seed.kind);
     const across = holeless(d, met.filter((m) => (m.barriers & refused) === 0));
     if (across !== undefined) {
@@ -370,7 +406,7 @@ export function grow(seeds: readonly GrowSeed[], faces: GrowFaces, stream: TurnS
       return true;
     }
     if (opts.count === undefined || !plain(d)) return false;
-    const street = isAlone(d) ? undefined : holeless(d, met.filter((m) => (m.barriers & refused & ~BARRIER.ARTERIAL) === 0));
+    const street = holeless(d, met.filter((m) => (m.barriers & refused & ~BARRIER.ARTERIAL) === 0));
     if (street !== undefined) {
       merge(d, street, 'street');
       return true;
@@ -387,16 +423,31 @@ export function grow(seeds: readonly GrowSeed[], faces: GrowFaces, stream: TurnS
       return true;
     }
     const over = strip(d, true);
-    if (over !== null) giveToStrip(d, over);
-    return over !== null;
+    if (over !== null) {
+      giveToStrip(d, over);
+      return true;
+    }
+    const beside = besideOf(d, met);
+    if (beside.length === 0) return false;
+    merge(d, holeless(d, beside) ?? beside[0], 'scrap');
+    return true;
   };
+  /** The last way of a bit: past the bound, to the least union (the least excess); the sort is stable, so ties stay longest edge first. */
+  const goesPast = (d: Grown): boolean => {
+    if (!isBit(d)) return false;
+    const beside = besideOf(d, longestFirst(d)).sort((a, b) => together(d, a) - together(d, b));
+    if (beside.length === 0) return false;
+    merge(d, holeless(d, beside) ?? beside[0], 'scrap');
+    return true;
+  };
+  const goes = (d: Grown): boolean => goesWithin(d) || goesPast(d);
   // One walk: the smallest first; when one goes, the list, the scraps and the stop's count are read again.
   for (;;) {
     const standing = alive();
     const solid = standing.filter((d) => !isApart(d) && !isScrap(d)).length;
     const small = standing.filter((d) => d.seed.rate >= 1 && d.areaCm2 < floor).sort((a, b) => a.areaCm2 - b.areaCm2 || a.seed.order - b.seed.order);
     const stopped = opts.count !== undefined && solid <= opts.count - 1;
-    if (!small.some((d) => (!stopped || isApart(d) || isScrap(d)) && goes(d))) break;
+    if (!small.some((d) => (!stopped || isApart(d) || isScrap(d) || isBit(d)) && goes(d))) break;
   }
   // The count step: beyond N_d + 1 one pair merges at a time, the districts beside N_d neither counted nor moved.
   const counted = (): Grown[] => alive().filter((d) => !isApart(d));

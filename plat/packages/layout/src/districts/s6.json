@@ -8,7 +8,8 @@
     },
     "scrap": {
       "widthM": {"value": 20, "unit": "m", "provenance": "own", "calibratable": true, "note": "Q217: a remainder or leftover district below the band's floor with 2 x area / perimeter under this is a scrap; for a long ribbon the measure is its width, for a square HALF its side, so a 39 m square is a scrap. On 31 CITY towns the scraps end at 18.2 m and the next compartment is 37 m"},
-      "apartWidthM": {"value": 10, "unit": "m", "provenance": "own", "calibratable": true}
+      "apartWidthM": {"value": 10, "unit": "m", "provenance": "own", "calibratable": true},
+      "pastBoundM2": {"value": 1000, "unit": "m2", "provenance": "own", "calibratable": true}
     },
     "open": {
       "leastM2": {"value": 1000, "unit": "m2", "provenance": "own", "calibratable": true}

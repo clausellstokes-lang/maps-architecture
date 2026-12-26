@@ -1,0 +1,10 @@
+towns 583
+stand under 1 000 m2
+  ('relief3000 6 rings=drawn', 121, 'leftover', 'inside', {'d0|1': 37, 'd11|130': 31.1})
+  ('relief60 197 rings=drawn coarse=1', 22, 'leftover', 'inside', {'hinterland|16': 14.1, 'water|4': 15.3})
+  ('relief60 1 rings=drawn', 33, 'riverbank', 'inside', {'wall_strip|130': 40.1, 'wall_strip|2': 56.4, 'water|134': 16.2})
+  ('relief3000 20 rings=drawn', 65, 'leftover', 'inside', {'d6|1': 29.1, 'd1|130': 27})
+  ('relief3000 25 rings=drawn', 1, 'leftover', 'inside', {'d0|2': 4.6})
+  ('relief3000 6 rings=drawn coarse=1', 121, 'leftover', 'inside', {'d0|1': 37, 'd11|130': 31.1})
+  ('relief60 36 rings=drawn', 90, 'leftover', 'outside', {'d31|0': 47.7})
+went out of order [] went by the count step []

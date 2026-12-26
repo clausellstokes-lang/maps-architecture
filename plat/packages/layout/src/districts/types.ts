@@ -94,7 +94,8 @@ export interface MergeRecord {
   readonly areaCm2: number;
   /**
    * What let it go, absent for the floor's merge across a passing edge: 'street', the floor's merge across an arterial;
-   * 'scrap', a scrap to a district across a setback line or although the union has a hole; 'count', the count step.
+   * 'scrap', a scrap to a district across a setback line or a reservation's, or although the union has a hole, or one under
+   * `s6.scrap.pastBoundM2` past the band's top and floor together (read off the areas); 'count', the count step.
    */
   readonly by?: 'street' | 'scrap' | 'count';
 }
@@ -126,7 +127,10 @@ export interface GrowResult {
   readonly leftovers: number[];
   /** The scraps given to wall strips, in the order they went. */
   readonly scraps: ScrapRecord[];
-  /** Districts left below the floor: rate < 1 (kept, §4.5), no lawful partner, or the stop at N_d − 1 reached. */
+  /**
+   * Districts left below the floor: rate < 1 (kept, §4.5), no lawful partner (none with which it stays within the
+   * band's top and floor together), or the stop at N_d − 1 reached.
+   */
   readonly belowFloor: number[];
 }
 
