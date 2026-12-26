@@ -314,7 +314,7 @@ index fd313996f..1a977031c 100644
      ctx.chainPath = null;
      if (fifth.ok) result = fifth;
 diff --git a/plat/packages/kernel/src/insert/snapRound.ts b/plat/packages/kernel/src/insert/snapRound.ts
-index fdb699d4a..18d01b00a 100644
+index fdb699d4a..a321dbbce 100644
 --- a/plat/packages/kernel/src/insert/snapRound.ts
 +++ b/plat/packages/kernel/src/insert/snapRound.ts
 @@ -618,7 +618,15 @@ function route(ctx: ChainCtx, a: VertexId, b: VertexId, pass: number, exclude: R
@@ -470,7 +470,18 @@ index fdb699d4a..18d01b00a 100644
  
    const onEdge = (g: Port, k: number): boolean => g.on === k || (g.vertex >= 0 && (edges[k].s === g.vertex || edges[k].t === g.vertex));
    /** The arc along an existing level-≤ n sub-edge both ports stand on, never the chain's own (null: they stand on no common edge). */
-@@ -1312,38 +1362,51 @@ export function portSearch(ctx: ChainCtx, ends: PortEnds): KernelResult<PortSear
+@@ -1285,7 +1335,10 @@ export function portSearch(ctx: ChainCtx, ends: PortEnds): KernelResult<PortSear
+     const at = i < j ? i * N + j : j * N + i;
+     if (tested[at] === 0) {
+       if (arcs * rings >= PORT_ARCS * ring) return false;
++      // The third attempt's budget (round S24): its searches test PORT_ARCS arcs together, not each.
++      if (ctx.fifth?.pairs === true && (ctx.fifth.arcs ?? 0) >= PORT_ARCS) return false;
+       arcs += 1;
++      if (ctx.fifth != null) ctx.fifth.arcs = (ctx.fifth.arcs ?? 0) + 1;
+       if (!charge(tx, INSERT_ATTRACT_QUERIES, 1)) {
+         over = true;
+         return false;
+@@ -1312,38 +1365,51 @@ export function portSearch(ctx: ChainCtx, ends: PortEnds): KernelResult<PortSear
    };
    const seatA = ends.a >= 0 ? null : seatOf(pa);
    const seatB = ends.b >= 0 ? null : seatOf(pb);
@@ -532,7 +543,7 @@ index fdb699d4a..18d01b00a 100644
            if (from[to] !== -2) continue;
            if (u.needs.some((k, b) => (at & (1 << b)) === 0 && !onEdge(w, k))) continue;
            if (optional && before !== null && acute(before.x - u.x, before.y - u.y, w.x - u.x, w.y - u.y)) continue;
-@@ -1352,24 +1415,72 @@ export function portSearch(ctx: ChainCtx, ends: PortEnds): KernelResult<PortSear
+@@ -1352,24 +1418,72 @@ export function portSearch(ctx: ChainCtx, ends: PortEnds): KernelResult<PortSear
              continue;
            }
            let met = false;
@@ -611,7 +622,7 @@ index fdb699d4a..18d01b00a 100644
  
  /** A port path not written (its port and the refusal), or the two ends' vertices as written and every port's vertex. */
 diff --git a/plat/packages/kernel/src/insert/stretch.ts b/plat/packages/kernel/src/insert/stretch.ts
-index e7730431a..8f2d4e5ed 100644
+index e7730431a..61bdffdd1 100644
 --- a/plat/packages/kernel/src/insert/stretch.ts
 +++ b/plat/packages/kernel/src/insert/stretch.ts
 @@ -211,7 +211,7 @@ export interface ChainCtx {
@@ -619,7 +630,7 @@ index e7730431a..8f2d4e5ed 100644
     * the port route, `twisted` that a run of it is no simple path or ring — together they end the pass (insertChain).
     */
 -  fifth?: { a: LatticePoint | null; b: LatticePoint | null; readonly ports?: boolean; viaPorts?: boolean; twisted?: boolean } | null;
-+  fifth?: { a: LatticePoint | null; b: LatticePoint | null; readonly ports?: boolean; readonly pairs?: boolean; viaPorts?: boolean; twisted?: boolean } | null;
++  fifth?: { a: LatticePoint | null; b: LatticePoint | null; readonly ports?: boolean; readonly pairs?: boolean; viaPorts?: boolean; twisted?: boolean; arcs?: number } | null;
    /**
     * Pass 5's reading r8 (round S14, LINE 3; J697: a re-reading of C-0177 (2) under §3.6 step 3's own sentence, which
     * excludes no piece at an end): set by insertChain's `readings` for that reading alone, inside the fifth pass. Set, a

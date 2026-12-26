@@ -82,12 +82,30 @@ All folded: 1 EXACT is no proof any more (rule off unless asked, a class of its 
 (`proto/seam-demotion-test.diff`) and the design's missing sentence is named; 4 the census sentence, the work, the walk judge; 5 the loop's count, the misplaced comment. Not run by the refuter or me: layout and testkit
 beyond the 38 towns; the readings asked in the second attempt; the kernel's tests outside insert/, tx/ and faces/.
 
-## 10 Questions
-1. **flat-9 (and integrated-751): is 'refused by step 2' enough to carry the refusal under J264?** Recommended: YES. S22 LINE 5 already rules that an end asked on a standing vertex ends there or the route keeps nothing; a route
-   that ends beside it is what that ruling forbids. The other way is to leave both open.
-2. **The 45 chains that touch themselves under a key of one chain: unlawful by the input's own form?** Recommended: YES, said once as a rule of the input (step 1 cuts the chain into several runs, and its key allows one), so that no proof is owed
-   for each. A few commit when the touch is drawn together; that stays allowed.
-3. **LINE 4's sentence in the design** (§3.4 and the comment of `E_LEVEL`): 'a key (role, entity, ordinal) stands at one level; an insertion, a rekey or a stretch that would give it a second, or meets one, is E_LEVEL.' Recommended as it stands.
-4. **Q327 closed; Q304 and Q331 out of this round**, cure (B) to M0-a-06. Recommended.
+## 10 Rulings (the managing session, 2026-12-26, 05:00Z)
+1. flat-9 and integrated-751: 'refused by step 2' is a lawful refusal under J264, a class of its own, pinned with the distance (68.6 and 42.0 cm).
+2. Lawfulness is read off the chain AS GIVEN, by the exact predicates. **THE SPLIT (`probes/exactsplit.py`, `measured/exactsplit.tsv`): the second kind is EMPTY.** Of the 45, 42 cross themselves and 3 touch themselves as given; the 32 all cross;
+   the 2 that sections 1 and 3 call lawful cross too. 5903 mandatory 8359 is a ring of four points whose sides 1 and 3 cross; its route exists because the bound draws the crossing together, not because the input is simple. So nothing of
+   the 79 stays open, and the lawful inputs are the TWELVE (all twelve are simple as given, the same script): 5 commit, 6 certified, 1 refused by step 2. This overrides the word 'fourteen' above.
+3. The sentence of §3.4 and `E_LEVEL` is written by the managing session at the landing: 'a key (role, entity, ordinal) stands at one level; an insertion, a rekey or a stretch that would give it a second, or meets one, is E_LEVEL.'
+   Beside it: the removal of a WHOLE chain that stands at two levels stays lawful (section 11).
+4. Q327 closed; Q331 to M0-a-06; Q304 open with its count (291 of 302).
+
+LINE 1's budget, new since the ruling: the third attempt's searches test 262 144 arcs together; the census is the same with it, bit for bit and in work (`measured/cenT-*.jsonl`).
+
+## 11 Two lines for M0-a-06, ready to bind
+`seam-a06-lines.json` holds them in the entry's form; the trial is `proto/seam-a06-key-levels.diff`.
+
+**LINE A — A REKEY MEETS A KEY AT TWO LEVELS AND THROWS: REFUSED BY NAME AT THE DOOR.**
+
+Evidence. tx/writers.ts `retypeEdgesIn`: `chainLevel` answers the coarsest level of a key, and `routesOf` then reads the finer run at it: 'tx: a run has route vertices at its own level' (tx/chains.ts `linesOfRuns`). Run on wip/child-a05s21 @ 91381b09 for L1+L4, L2+L3 and L1+L2, the batch at either level, the old name at two levels or the new one: 12 of 12 throw, the arena as before (docs/validation/spec-a05-s24-2026-12-26/measured/key-base.txt, probes/zzkey.test.ts). RULED unlawful (J843, J892). Since M0-a-05 S24 no insertion makes such a key; a loaded arena may hold one.
+
+Required change. In `retypeEdgesIn`, right after `enterWriter` and only where a rekey is asked, both names: where the rows of (role, name) stand at more than one level, E_LEVEL '(<role>, <name>) stands at L<a> and L<b>: one key, one level (§3.4)', before anything is resolved, charged or written. The check that the two names' levels are equal stays after it. A trial of lines A and B is proto/seam-a06-key-levels.diff: 24 of 24 readings as asked, 9 files of test/tx beside it green, 321 tests. PINS: the twelve cases, arena, index and version as before; the arena is built through the arena's own `addRole` on a chain inserted at one level under another name, for the insertion's door refuses it. MUTANTS: the old name alone read; the new name alone; the check after the resolving (the throw comes back).
+
+**LINE B — THE REMOVAL OF A STRETCH MEETS SUCH A KEY AND THROWS: REFUSED BY THE SAME TEXT.**
+
+Evidence. The same file, `removeEdgesIn`, its part for a stretch: at the coarser level the same throw (3 of 3), at the finer one E_LEVEL of the strip rule, whose text names the batch and not the key (measured/key-base.txt).
+
+Required change. The same test at the head of the part for a stretch, before `resolveStretch`. THE WHOLE CHAIN'S REMOVAL STAYS AS IT IS: a batch at the coarser level takes such a key out today, and that is the one way to mend an arena that holds one. PINS: the stretch at either level refused with the key's text, nothing written; the whole chain gone at the coarser level, the arena sound after it. MUTANTS: the test missing (the throw); the test put before the branch, so that the whole removal is refused too.
 
 **New faults met:** none beyond the rows named here. That today's commit refuses 5903 mandatory 8359 alone although a route exists is question 2's matter (class 2).

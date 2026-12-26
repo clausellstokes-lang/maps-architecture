@@ -9,7 +9,7 @@ it('pts', () => {
     const [seed, prop, n, way] = key.split('/'); let hit = false;
     replay(prop, Number(seed), Number(n), (p, s) => {
       if (hit) return; const o = { closed: s.closed, ...(s.pinned === undefined ? {} : { pinned: s.pinned }) };
-      if (s.entity === way) { hit = true; const d = decimate(tx(p, s.level), s.points.map(([x, y]) => ({ x, y })), s.cls, o); appendFileSync(process.env.ZZ_OUT as string, `${JSON.stringify({ key, cls: s.cls, closed: s.closed, points: d.ok ? d.value.points.map((q) => [q.x, q.y]) : [], of: d.ok ? d.value.of : [], runs: d.ok ? d.value.runs : [], why: d.ok ? '' : d.detail })}\n`); return; }
+      if (s.entity === way) { hit = true; const d = decimate(tx(p, s.level), s.points.map(([x, y]) => ({ x, y })), s.cls, o); appendFileSync(process.env.ZZ_OUT as string, `${JSON.stringify({ key, cls: s.cls, closed: s.closed, given: s.points, points: d.ok ? d.value.points.map((q) => [q.x, q.y]) : [], of: d.ok ? d.value.of : [], runs: d.ok ? d.value.runs : [], why: d.ok ? '' : d.detail })}\n`); return; }
       ins(tx(p, s.level), s.points, [{ role: s.role, entity: s.entity }], s.cls, o);
     });
   }

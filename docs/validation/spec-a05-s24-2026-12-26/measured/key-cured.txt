@@ -1,0 +1,24 @@
+L1+L4 rekey at L1: E_LEVEL (invisible, x) stands at L1 and L4: one key, one level (§3.4) | arena as before
+L1+L4 rekey onto at L1: E_LEVEL (invisible, k) stands at L1 and L4: one key, one level (§3.4) | arena as before
+L1+L4 stretch at L1: E_LEVEL (invisible, x) stands at L1 and L4: one key, one level (§3.4) | arena as before
+L1+L4 whole at L1: ok | arena changed
+L1+L4 rekey at L4: E_LEVEL (invisible, x) stands at L1 and L4: one key, one level (§3.4) | arena as before
+L1+L4 rekey onto at L4: E_LEVEL (invisible, k) stands at L1 and L4: one key, one level (§3.4) | arena as before
+L1+L4 stretch at L4: E_LEVEL (invisible, x) stands at L1 and L4: one key, one level (§3.4) | arena as before
+L1+L4 whole at L4: E_LEVEL an L4 batch strips no L1 row (§3.3: one level per transaction) | arena as before
+L2+L3 rekey at L2: E_LEVEL (invisible, x) stands at L2 and L3: one key, one level (§3.4) | arena as before
+L2+L3 rekey onto at L2: E_LEVEL (invisible, k) stands at L2 and L3: one key, one level (§3.4) | arena as before
+L2+L3 stretch at L2: E_LEVEL (invisible, x) stands at L2 and L3: one key, one level (§3.4) | arena as before
+L2+L3 whole at L2: ok | arena changed
+L2+L3 rekey at L3: E_LEVEL (invisible, x) stands at L2 and L3: one key, one level (§3.4) | arena as before
+L2+L3 rekey onto at L3: E_LEVEL (invisible, k) stands at L2 and L3: one key, one level (§3.4) | arena as before
+L2+L3 stretch at L3: E_LEVEL (invisible, x) stands at L2 and L3: one key, one level (§3.4) | arena as before
+L2+L3 whole at L3: E_LEVEL an L3 batch strips no L2 row (§3.3: one level per transaction) | arena as before
+L1+L2 rekey at L1: E_LEVEL (invisible, x) stands at L1 and L2: one key, one level (§3.4) | arena as before
+L1+L2 rekey onto at L1: E_LEVEL (invisible, k) stands at L1 and L2: one key, one level (§3.4) | arena as before
+L1+L2 stretch at L1: E_LEVEL (invisible, x) stands at L1 and L2: one key, one level (§3.4) | arena as before
+L1+L2 whole at L1: ok | arena changed
+L1+L2 rekey at L2: E_LEVEL (invisible, x) stands at L1 and L2: one key, one level (§3.4) | arena as before
+L1+L2 rekey onto at L2: E_LEVEL (invisible, k) stands at L1 and L2: one key, one level (§3.4) | arena as before
+L1+L2 stretch at L2: E_LEVEL (invisible, x) stands at L1 and L2: one key, one level (§3.4) | arena as before
+L1+L2 whole at L2: E_LEVEL an L2 batch strips no L1 row (§3.3: one level per transaction) | arena as before

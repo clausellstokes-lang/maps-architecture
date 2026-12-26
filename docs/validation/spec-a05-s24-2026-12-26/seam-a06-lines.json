@@ -1,0 +1,12 @@
+[
+ {
+  "line": "LINE A — A REKEY MEETS A KEY AT TWO LEVELS AND THROWS: REFUSED BY NAME AT THE DOOR.",
+  "evidence": "tx/writers.ts `retypeEdgesIn`: `chainLevel` answers the coarsest level of a key, and `routesOf` then reads the finer run at it: 'tx: a run has route vertices at its own level' (tx/chains.ts `linesOfRuns`). Run on wip/child-a05s21 @ 91381b09 for L1+L4, L2+L3 and L1+L2, the batch at either level, the old name at two levels or the new one: 12 of 12 throw, the arena as before (docs/validation/spec-a05-s24-2026-12-26/measured/key-base.txt, probes/zzkey.test.ts). RULED unlawful (J843, J892). Since M0-a-05 S24 no insertion makes such a key; a loaded arena may hold one.",
+  "required_change": "In `retypeEdgesIn`, right after `enterWriter` and only where a rekey is asked, both names: where the rows of (role, name) stand at more than one level, E_LEVEL '(<role>, <name>) stands at L<a> and L<b>: one key, one level (§3.4)', before anything is resolved, charged or written. The check that the two names' levels are equal stays after it. A trial of lines A and B is proto/seam-a06-key-levels.diff: 24 of 24 readings as asked, 9 files of test/tx beside it green, 321 tests. PINS: the twelve cases, arena, index and version as before; the arena is built through the arena's own `addRole` on a chain inserted at one level under another name, for the insertion's door refuses it. MUTANTS: the old name alone read; the new name alone; the check after the resolving (the throw comes back)."
+ },
+ {
+  "line": "LINE B — THE REMOVAL OF A STRETCH MEETS SUCH A KEY AND THROWS: REFUSED BY THE SAME TEXT.",
+  "evidence": "The same file, `removeEdgesIn`, its part for a stretch: at the coarser level the same throw (3 of 3), at the finer one E_LEVEL of the strip rule, whose text names the batch and not the key (measured/key-base.txt).",
+  "required_change": "The same test at the head of the part for a stretch, before `resolveStretch`. THE WHOLE CHAIN'S REMOVAL STAYS AS IT IS: a batch at the coarser level takes such a key out today, and that is the one way to mend an arena that holds one. PINS: the stretch at either level refused with the key's text, nothing written; the whole chain gone at the coarser level, the arena sound after it. MUTANTS: the test missing (the throw); the test put before the branch, so that the whole removal is refused too."
+ }
+]
