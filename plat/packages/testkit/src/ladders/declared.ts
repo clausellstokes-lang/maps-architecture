@@ -61,6 +61,7 @@ export const DECLARED_RUNGS: Readonly<Record<string, DeclaredTarget>> = Object.f
   'S8 F-CUT meanNormal': { rows: [row('F-CUT', 'S8', 'b')] },
   'S8 F-CUT perpendicularSlide': { rows: [row('F-CUT', 'S8', 'W_CUT_SLID')] },
   'S8 F-CUT substitution': { rows: [row('F-CUT', 'S8', 'd')] },
+  'S8 F-CUT commit': { rows: [row('F-CUT', 'S8', 'commit')] },
   'S8 F-WORK recursionStops': { rows: [row('F-WORK', 'S8', 'work_cut')] },
 });
 

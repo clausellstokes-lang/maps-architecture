@@ -51,7 +51,7 @@ const DESIGN_FIELDS: { readonly [K in RecordKind]: { record: string; fields: rea
     fields: ['id', 'kind', 'rank', 'face', 'areaBandM2', 'compactnessMin', 'owner', 'handedFrom', 'attach', 'stage', 'lifecycle'],
   },
   allocation: { record: 'Allocation', fields: ['id', 'level', 'target', 'rows', 'lifecycle'] },
-  fieldBands: { record: 'FieldBands', fields: ['field', 'cuts', 'hysteresis', 'bands', 'middle', 'source', 'epoch'] },
+  fieldBands: { record: 'FieldBands', fields: ['field', 'cuts', 'hysteresis', 'bands', 'middle', 'source', 'epoch', 'order'] },
   enceinte: {
     record: 'Enceinte',
     fields: ['id', 'kind', 'trace', 'closure', 'anchors', 'arcs', 'waterfront', 'placement', 'strips', 'band', 'glacis', 'thicknessCm', 'walkCm', 'heightCm', 'stretchClass', 'base', 'setbackCm', 'intervallum', 'material', 'supersededBy', 'pathway', 'underuseSince', 'condition', 'conditionMaterial', 'conditionEpoch', 'laidAt', 'gates', 'towers', 'moat', 'stage', 'lifecycle'],

@@ -3,6 +3,7 @@
 // length; a split block's children against the parent's kerb at the cut less the spine's band; and the S8 ≡ S9 reading's
 // boundaries loop by loop (a hole touching the outer ring at a vertex), on the smoke's own blocks and synthetic ones.
 import { readFileSync } from 'node:fs';
+import type { S8Output } from '@plat/layout';
 import { describe, expect, it } from 'vitest';
 import {
   bandPolygon,
@@ -639,7 +640,8 @@ describe('S8 ≡ S9 boundaries loop by loop (C-0437 (3))', () => {
 
 /**
  * A run's S8 ≡ S9 record beside its counts recounted from the blocks (C-0437 (2), (5); the fourth continuation's
- * self-check, C-0439 (3)): a split block is one of more than one seed, every seed compared once; drifted, drift beyond and
+ * self-check, C-0439 (3)): a split block is one of more than one seed, every seed compared once, and every further part of a
+ * block that lists its land with an edge of its own (M0-b-03 S13 LINE 6); drifted, drift beyond and
  * the seedless stop parts are the sums of each block's own drift reading, the working blocks as s8s9 compared them (an
  * identity plant records each).
  */
@@ -649,13 +651,20 @@ function recounted(d: ReturnType<typeof derive>) {
     working.set(block, [...(working.get(block) ?? []), ring.slice()]);
     return ring;
   });
-  const blockFaces = (d.model.data.get('infill') as { blockFaces: { block: string; kerb: Pt[]; seeds: Pt[] }[] }).blockFaces;
-  const lanes = laneBands(d);
-  const rows = blockFaces.map((b) => blockDrift(stopKerb(b as never), working.get(b.block) ?? [], lanes, b.seeds));
+  const { blockFaces } = d.model.data.get('infill') as S8Output['infill'];
+  /** Each piece of a block against the edge recorded for it, by itself. */
+  const rows = blockFaces.map((b) => {
+    const halves = (b.land ?? []).filter((x) => x.kind === 'half');
+    const further = (b.land ?? []).filter((x) => x.kind === 'further');
+    const edges = [...(halves.length > 0 ? halves.map((x) => x.kerb) : b.seeds.map(() => stopKerb(b))), ...further.map((x) => x.kerb)];
+    expect((working.get(b.block) ?? []).length).toBe(edges.length);
+    const each = (working.get(b.block) ?? []).map((w, i) => blockDrift(edges[i], [w], []));
+    return { rows: each.flatMap((x) => x.rows), seedless: 0, pieces: edges.length };
+  });
   const sums = {
     blocks: blockFaces.length,
     split: blockFaces.filter((b) => b.seeds.length > 1).length,
-    compared: blockFaces.reduce((n, b) => n + b.seeds.length, 0),
+    compared: rows.reduce((n, r) => n + r.pieces, 0),
     drifted: rows.reduce((n, r) => n + r.rows.filter((x) => x.drifted).length, 0),
     driftBeyond: rows.reduce((n, r) => n + r.rows.filter((x) => !x.within).length, 0),
     driftSeedless: rows.reduce((n, r) => n + r.seedless, 0),

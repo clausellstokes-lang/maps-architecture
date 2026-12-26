@@ -201,8 +201,9 @@ describe('S8 ≡ S9 on the flat fixture (the test size)', () => {
     expect(base.beyond).toBe(0);
     // The stop kerb drifts on the fixture (C-0270 (18): later lanes' T-junctions re-shape it) and the drift is measured.
     expect(base.drifted).toBeGreaterThan(0);
+    // The largest distance is reported, no clause: at a sharp tip the exact edge S8 records and the served one end metres apart (M0-a-09 S23).
     expect(base.driftMaxCm).toBeGreaterThan(1);
-    expect(base.driftMaxCm).toBeLessThanOrEqual(S8S9_BOUND_CM);
+    expect(base.driftBeyond).toBe(0);
     // Each ring's first turning vertex moved 1 cm east (a collinear vertex moved along its line would move no point).
     const shifted = s8s9(derive('fusion', 1, TEST_SIZE), (_block, ring) => canonicalRing(ring).map((q, i) => (i === 0 ? { x: q.x + 1, y: q.y } : q)) as unknown as typeof ring);
     expect(shifted.compared).toBe(base.compared);
@@ -275,7 +276,7 @@ describe('S8 ≡ S9 on the flat fixture (the test size)', () => {
       for (const seed of [1, 2]) for (const run of ['fusion', 'integrated'] as const) recs.push(measure(derive(run, seed, TEST_SIZE)));
     }, 900_000);
 
-    it('the Hausdorff check equals 0 on every seed (seeds 1 – 2, both runs): no block beyond 2 · √2 · attractCm, the stop kerb’s drift within it, the exact share ≥ N-52 (5)’s 0.95 (C-0438 (4); C-0320 (4)’s 0.91 raised)', () => {
+    it('the Hausdorff check equals 0 on every seed (seeds 1 – 2, both runs): no block beyond 2 · √2 · attractCm, the recorded edge’s sliver within it, the exact share ≥ N-52 (5)’s 0.95 (C-0438 (4); C-0320 (4)’s 0.91 raised)', () => {
       expect(recs).toHaveLength(4);
       for (const r of recs) {
         const h = r.hausdorff;
@@ -283,7 +284,7 @@ describe('S8 ≡ S9 on the flat fixture (the test size)', () => {
         expect(h.compared, at).toBeGreaterThan(0);
         expect({ at, beyond: h.beyond, driftBeyond: h.driftBeyond, s9Refused: h.s9Refused, kerbReads: h.kerbReads, firstBeyond: h.misses.find((m) => m.beyond) ?? null }).toEqual({ at, beyond: 0, driftBeyond: 0, s9Refused: 0, kerbReads: 0, firstBeyond: null });
         expect(h.maxCm, at).toBeLessThanOrEqual(S8S9_BOUND_CM + 1e-9);
-        expect(h.driftMaxCm, at).toBeLessThanOrEqual(S8S9_BOUND_CM + 1e-9);
+        expect(h.driftSliverMaxCm, at).toBeLessThanOrEqual(S8S9_BOUND_CM + 1e-9);
         expect(h.zero / h.compared, at).toBeGreaterThanOrEqual(S8S9_EXACT_FLOOR);
         expect(h.missCm).toHaveLength(h.compared - h.zero);
       }

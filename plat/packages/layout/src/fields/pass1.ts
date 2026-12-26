@@ -28,7 +28,7 @@ import { coveringGrid, terrainSampler, type SiteResources } from '@plat/site';
 import { loadWorkLimits, workLimitOf, type Table, type TableView, type WorkLimitsTable } from '@plat/tables';
 import { PI } from '../siting/geom.js';
 import { blur3, boxFor, type BoxSpec } from './blur.js';
-import { cutPoints, fieldBands } from './cuts.js';
+import { cutPoints, fieldBands, quarterOrder } from './cuts.js';
 import { distanceTransform, type DistanceField } from './edt.js';
 import { cellOf, cx, cy, fieldGrid, fillRings, invCell, markArea, markPath, markPoint } from './grid.js';
 import { fieldsCells, fieldsOwnTable, isDistanceClass, type FieldCells, type FieldsCells, type TermCells } from './table.js';
@@ -547,6 +547,8 @@ export function fieldsPass1(site: FieldSite, districts: FieldDistricts, tables: 
     });
     const cut: CutResult = cutPoints(values, cells.shares, land);
     const bands: FieldBands = fieldBands(fc.field, cut, cells.bands, cells.shares, cells.hysteresis, opts.epoch ?? 0);
+    // the prosperity record alone holds the order of the town's quarters, taken with its cuts
+    if (fc.field === 'prosperity') bands.order = quarterOrder({ field: fc.field, faces }, districts.districts);
     // the oracle's per-term rasters, computed on first read (each term weighted and smoothed alone)
     const cache = new Map<DriverTerm, Float64Array>();
     const termRaster = (t: TermCells): Float64Array => {
@@ -661,6 +663,13 @@ export function fieldsDigest(r: FieldsPass1): Hash128 {
     b.text(f.bands.middle);
     b.text(f.bands.source);
     b.f64(f.bands.epoch);
+    if (f.bands.order === undefined) continue;
+    b.f64(f.bands.order.length);
+    for (const q of f.bands.order) {
+      b.text(q.district);
+      b.f64(q.mean);
+      b.f64(q.land);
+    }
   }
   return H128(b.bytes());
 }

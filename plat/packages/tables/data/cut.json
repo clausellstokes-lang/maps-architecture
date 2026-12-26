@@ -1,6 +1,6 @@
 {
   "table": "cut",
-  "version": 1,
+  "version": 2,
   "section": "§4.6",
   "rows": {
     "stop": {
@@ -18,7 +18,8 @@
       "tangentWindowM": {"value": 5, "unit": "m", "provenance": "architecture 2026-09-25", "calibratable": false}
     },
     "arc": {
-      "minSamplePoints": {"value": 3, "unit": "count", "provenance": "ref:NG 1.2.2 fillet rule (code), P6", "calibratable": false}
+      "minSamplePoints": {"value": 3, "unit": "count", "provenance": "ref:NG 1.2.2 fillet rule (code), P6", "calibratable": false},
+      "frontageFactor": {"value": 1.75, "unit": "ratio", "provenance": "M-1 2026-12-23", "calibratable": true}
     },
     "width": {
       "pMin": {"value": 0.5, "unit": "ratio", "provenance": "ref:NG 1.2.2 width law (code), P8", "calibratable": false},
@@ -41,7 +42,7 @@
     },
     "settings": {
       "bendMode": {"value": "flatten", "unit": "none", "provenance": "ref:NG 1.2.2 flatten test (code), P5", "calibratable": false, "presets": {"MFCG": {"value": "straightFirst", "provenance": "ref:MFCG 12710731 square test (code), P5"}}},
-      "flattenM": {"value": 0.7, "unit": "m", "provenance": "own", "calibratable": true, "presets": {"MFCG": {"value": 8, "provenance": "ref:MFCG 12710731 square test (code), P5"}}},
+      "flattenM": {"value": 1.6, "unit": "m", "provenance": "M-1 2026-12-25", "calibratable": true, "presets": {"MFCG": {"value": 8, "provenance": "ref:MFCG 12710731 square test (code), P5"}}},
       "flattenShare": {"value": 0.02, "unit": "share", "provenance": "ref:NG 1.2.2 flatten test (code), P5", "calibratable": false},
       "straightCross2": {"value": 0.99, "unit": "ratio", "provenance": "ref:MFCG 12710731 square test (code), P5", "calibratable": false},
       "continuationCdeg": {"value": 600, "unit": "cdeg", "provenance": "architecture 2026-09-25", "calibratable": false},

@@ -7,9 +7,9 @@ import { attachIndex, createKernel, createPlat, outgoing, pointLocate, splitThro
 import type { Id, Portal, Seam } from '@plat/model';
 import { readFace } from '../../../../kernel/src/arr/kerb.js';
 import { chainRuns, portalGap, spinePortals, spineWidthsOf } from '../../../src/index.js';
+import { PARTS } from '../../../src/infill/plan/parts.js';
 import { cutLane, lineEnds, readDistrict, runPortals, seamAt, undoLane, wholeLine, type Town, type TownLane } from '../../../src/infill/plan/town.js';
 import { CELLS, facesOf, GROUND, P } from '../fabric/support.js';
-import { PARTS } from './support.js';
 
 
 const REACH = (w: number): number => portalGap(CELLS, w, 400);

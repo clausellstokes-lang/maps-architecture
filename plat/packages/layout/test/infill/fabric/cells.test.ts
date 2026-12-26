@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { parseTable } from '@plat/tables';
 import { describe, expect, it } from 'vitest';
-import { runFixture, twoDistricts } from './support.js';
+import { ARENA, runFixture, twoDistricts } from './support.js';
 
 const RAW = JSON.parse(readFileSync(new URL('../../../../tables/data/cut.json', import.meta.url), 'utf8')) as { rows: Record<string, Record<string, { value: unknown }>> };
 
@@ -23,7 +23,9 @@ describe('S8 refuses an unreadable cut cell instead of standing in a constant (n
   ] as const) {
     it(`cut/${row}/${cell} not a number: the run is refused, naming the cell`, { timeout: 120_000 }, () => {
       const f = twoDistricts();
-      expect(() => runFixture(f, { tables: { cut: cutWith(row, cell, 'unset') } })).toThrow(`BentCutFabric: cut/${row}/${cell} is not a number`);
+      const tables = { cut: cutWith(row, cell, 'unset') };
+      expect(() => runFixture(f, { tables })).toThrow(`plan/ladder: cut/${row}/${cell} is not a number`);
+      expect(() => runFixture(f, { tables, ...ARENA })).toThrow(`BentCutFabric: cut/${row}/${cell} is not a number`);
     });
   }
 

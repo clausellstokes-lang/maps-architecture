@@ -174,6 +174,8 @@ export interface CutCells {
   readonly holedMarginMax: number;
   readonly holedOffsetShare: number;
   readonly minSamplePoints: number;
+  /** How many times w_min the corner rule asks of a leg and of the arc's chord (`arc.frontageFactor`; J857). */
+  readonly frontageFactor: number;
   readonly bendMode: 'flatten' | 'straightFirst';
   readonly flattenCm: number;
   readonly flattenShare: number;
@@ -234,6 +236,7 @@ export function cutCells(table: Table = loadTable('cut'), preset?: PresetId): Cu
     holedMarginMax: num(table, 't', 'holedMarginMax', preset),
     holedOffsetShare: num(table, 'corner', 'holedOffsetShare', preset),
     minSamplePoints: num(table, 'arc', 'minSamplePoints', preset),
+    frontageFactor: num(table, 'arc', 'frontageFactor', preset),
     bendMode: mode,
     flattenCm: num(table, 'settings', 'flattenM', preset) * M_TO_CM,
     flattenShare: num(table, 'settings', 'flattenShare', preset),
@@ -1191,8 +1194,12 @@ export function sharpChance(A: XY, K: XY, B: XY, wMinCm: number): { cosDelta: nu
   return { cosDelta, pSharp: s + (1 - s) * short };
 }
 
-/** Step 6 on the legs A–K–B (§4.6): the fillet decision and the arc, with one cut.arc uniform on a way cut. */
-function filletOf(sides: FaceSides, A: XY, K: XY, B: XY, ctx: PlanContext, cells: CutCells, wMin: number, draws: Draws): FilletPlan {
+/**
+ * Step 6 on the legs A–K–B (§4.6): the fillet decision and the arc, with one cut.arc uniform on a way cut. The width both compare
+ * with is `arc.frontageFactor` times the minimum frontage, multiplied here and nowhere else: w_min itself stays what it is.
+ */
+function filletOf(sides: FaceSides, A: XY, K: XY, B: XY, ctx: PlanContext, cells: CutCells, minFrontageCm: number, draws: Draws): FilletPlan {
+  const wMin = cells.frontageFactor * minFrontageCm;
   const { cosDelta, pSharp } = sharpChance(A, K, B, wMin);
   const floor = Math.max(wMin, LATTICE.minEdgeCm);
   const sharp = (u: number | null, why: FilletPlan['sharpBecause'], chordCm = floor): FilletPlan => ({ cosDelta, pSharp, u, filleted: false, arc: [], sharpBecause: why, chordCm });

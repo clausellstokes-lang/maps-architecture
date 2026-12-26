@@ -296,6 +296,11 @@ export interface FieldBands {
   middle: string;
   source: 'roster-shares' | 'table' | 'edit';
   epoch: number;
+  /**
+   * On the prosperity record alone: the town's quarters as the cuts were taken, in lineage order, each with its mean value
+   * and its land in cells of the field. S8 reads a quarter's band by its place among them (§4.5, §4.6). Absent elsewhere.
+   */
+  order?: { district: Id; mean: number; land: number }[];
 }
 
 /**

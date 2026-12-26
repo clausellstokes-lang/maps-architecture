@@ -1,6 +1,6 @@
 // The ladder of §4.6 (steps 1 – 11, *The deep-interior rule*, *Holes*; §5.1 (5); §6.3) on the copy of a district (town.ts)
 // in place of the arena (M0-b-03, hardening rounds S11 and S12). `planDistrict` plans every lane and block of a district and writes
-// nothing to the arena, to the width map or to the live list. In the dark: only tests call it.
+// nothing to the arena, to the width map or to the live list. S8 calls it through fabric.ts, with every switch on.
 //
 // WITH EVERY SWITCH OFF (`AS_THE_ARENA`) it is bentCutFabric.ts's ladder, statement for statement: the same rungs in the
 // same order, the same judge, draws, counts and ids, the same record — held against it on towns and on stress faces
@@ -11,7 +11,7 @@
 //   * The road edge comes from a reader (edge.ts), its necks closed where the caller asks for it.
 //   * Nothing can be lost: a face of the copy keeps its number, so no run is ever abandoned.
 //
-// THE SWITCHES (`PlanHow`), each off for the comparison and on when the form is switched to:
+// THE SWITCHES (`PlanHow`), each on in S8 (`AT_THE_SWITCH`) and off for the comparison:
 //   `ownCount`   a face's `kernelCalls` in the report counts the lanes written for it, 0 or 1: a try on the copy is no kernel
 //                call. The tries stay in the rungs and the work counters; `most` is the largest number on one face.
 //   `cutOnLeft`  judge.ts's reading of a landing on a lane the face walks twice (queue row Q290).
@@ -21,6 +21,9 @@
 //                one running count a cell and one count of portals a district.
 //   `allLand`    A FACE'S EDGE CAN STAND IN SEVERAL PARTS (queue row Q220); see "The parts of a face".
 //   `settled`    THE EDGE A BLOCK RECORDS IS THE FINISHED NET'S: see `settle`.
+//   `ground`     THE GROUND ITSELF IS READ. A child must pass the class floor by its largest circle as well as by its box (judge.ts
+//                `underFloor`; queue row Q291). A block whose road edge cannot be read counts the ground of its face as built and as residue, with
+//                the warning W_BLOCK_EDGE_UNREAD (Q286).
 //   `spines`     what follows a refused back lane or alley (refused.ts).
 //
 // THE PARTS OF A FACE (`allLand`). The ladder plans on the largest part. Cut, a further part goes with the child face that
@@ -33,6 +36,7 @@
 // FOR THE WRITE (prove.ts, groups.ts). As a face ends, the plan writes down the block it is (`DistrictPlan.ended`). A plan made
 // again after a refusal is handed the chains it may not lay (`barred`); a try on one is charged as a candidate and refused.
 import {
+  ACROSS_TIP,
   CONCERNS,
   createRng,
   dmath,
@@ -40,6 +44,7 @@ import {
   keyText,
   LATTICE,
   obb,
+  OFF_RINGS,
   orient2d,
   ratio,
   STAGES,
@@ -51,7 +56,7 @@ import {
 } from '@plat/kernel';
 import { addressOf, generatedLifecycle, lineageHash, mint, type Block, type Id, type Junction, type LineageKey, type LiveEntry } from '@plat/model';
 import { loadTable, loadWorkLimits, workLimitOf } from '@plat/tables';
-import type { BlockFaces, DistrictContext, DistrictReport, FaceLadder, RungUse, StopUse, WorkCut } from '../bentCutFabric.js';
+import type { BlockFaces, BlockLand, DistrictContext, DistrictReport, FabricFaults, FaceLadder, RungUse, StopUse, WorkCut } from '../bentCutFabric.js';
 import { interiorRow, type InteriorRow } from '../deepInterior.js';
 import { bandPlotDepth, blockDepthRange, minFrontage } from '../granularityBands.js';
 import {
@@ -76,7 +81,7 @@ import { portalGap } from '../portals.js';
 import { canonicalRings, faceSides, lengthAtKept, lineLength, rayHit } from '../sides.js';
 import { cutClass, drawWidthExponent, widthCells, widthOf, type CutClass, type WidthCells } from '../width.js';
 import { edgeReader, insidePart, partsOf, partsWithin, ringPoints, type EdgeRead, type Rings, type SeededPart } from './edge.js';
-import { interiorOf, judgeCut, needleSuspected, poleOf, shortSide } from './judge.js';
+import { interiorOf, judgeCut, needleSuspected, poleOf, underFloor } from './judge.js';
 import type { PlanParts } from './parts.js';
 import { fallingSpines, todaysSpines, type SpineKind, type SpineRule } from './refused.js';
 import { cutLane, linesAt, runPortals, undoLane, wholeLine, type Town, type TownJunction, type TownLane, type TownPortal } from './town.js';
@@ -91,22 +96,23 @@ export interface PlanHow {
   readonly byTree: boolean;
   readonly allLand: boolean;
   readonly settled: boolean;
+  readonly ground: boolean;
   readonly spines: SpineRule;
 }
 
 /** The arena ladder's own way: every switch off. */
-export const AS_THE_ARENA: PlanHow = Object.freeze({ necks: false, ownCount: false, cutOnLeft: false, byTree: false, allLand: false, settled: false, spines: todaysSpines });
-/** The way the form is switched to: every switch on. */
-export const AT_THE_SWITCH: PlanHow = Object.freeze({ necks: true, ownCount: true, cutOnLeft: true, byTree: true, allLand: true, settled: true, spines: fallingSpines });
+export const AS_THE_ARENA: PlanHow = Object.freeze({ necks: false, ownCount: false, cutOnLeft: false, byTree: false, allLand: false, settled: false, ground: false, spines: todaysSpines });
+/** S8's way: every switch on. */
+export const AT_THE_SWITCH: PlanHow = Object.freeze({ necks: true, ownCount: true, cutOnLeft: true, byTree: true, allLand: true, settled: true, ground: true, spines: fallingSpines });
 
 /** The places in a face's cut: a child of the tree is 1 or 2, a further part 6 + its rank. No index is used twice. */
 export const PLACE = Object.freeze({ lane: 0, children: 1, junctions: 3, portals: 5, furtherPart: 6 });
 
 /**
- * What a district is planned from: S8's own context (its ways hold the classes step 10 reads, beside their widths), and
- * the band's flag for a back lane that may fall to an alley (refused.ts; false where none is handed in).
+ * What a district is planned from: S8's own context (its ways hold the classes step 10 reads, beside their widths), the
+ * band's flag for a back lane that may fall to an alley (refused.ts; false where none is handed in), and a harness's ear.
  */
-export type PlanInput = Omit<DistrictContext, 'faults'> & { readonly laneFallsToAlley?: boolean };
+export type PlanInput = Omit<DistrictContext, 'faults'> & { readonly laneFallsToAlley?: boolean } & Pick<FabricFaults, 'laid'>;
 
 /** What is read of a district as the stage begins, before any lane of a neighbour's: L_ref and the three work limits. */
 export interface PlanEntry {
@@ -124,13 +130,6 @@ export interface PlannedLane {
   readonly on: TownLane;
   readonly junctions: readonly [Id, Id];
   readonly portals: readonly [Id | null, Id | null];
-}
-
-/** Land of a block beside its one edge: a further part of its face, or one part of a half its own spine left. */
-export interface BlockLand {
-  readonly kind: 'further' | 'half';
-  readonly seed: LatticePoint;
-  readonly kerb: readonly LatticePoint[];
 }
 
 /**
@@ -182,8 +181,8 @@ export interface DistrictPlan {
     readonly most: number;
     /** `allLand`: the further parts recorded, those cut, those under the bound; the blocks with one. */
     readonly further: { readonly stopped: number; readonly cut: number; readonly under: number; readonly blocks: number };
-    /** `settled`: the pieces read again as the net was complete, and those whose edge had changed. */
-    readonly settled: { readonly read: number; readonly moved: number };
+    /** `settled`: the pieces read again as the net was complete, those whose edge had changed, and those lost (`record`). */
+    readonly settled: { readonly read: number; readonly moved: number; readonly lost: number };
     /** The road edges read. */
     readonly edges: number;
     /** The ids for which the mint had to step aside (§6.3's collision rule). */
@@ -224,6 +223,9 @@ interface View {
 }
 
 type Tried = { readonly ok: true; readonly children: readonly number[]; readonly slit: boolean } | { readonly ok: false; readonly why: string };
+
+/** The two cuts the copy refuses and the arena would make (the kernel's netLand.ts), by the name the report gives each. */
+const COPY_ONLY: ReadonlyMap<string, string> = new Map([[OFF_RINGS, 'off-rings'], [ACROSS_TIP, 'across-tip']]);
 
 /** Twice an area is exact on the lattice; the area as bentCutFabric.ts takes it. */
 function areaOf(ring: readonly LatticePoint[]): number {
@@ -401,7 +403,7 @@ class Run {
   private most = 0;
   private edges = 0;
   private readonly further = { stopped: 0, cut: 0, under: 0, blocks: 0 };
-  private readonly settledCount = { read: 0, moved: 0 };
+  private readonly settledCount = { read: 0, moved: 0, lost: 0 };
 
   constructor(
     private readonly town: Town,
@@ -676,7 +678,7 @@ class Run {
     this.face.calls += 1;
     const planned = cand.ends.map((end, e) => (end.kind === 'spine' && end.index >= 0 ? view.lines[end.index] : cand.rung === 'antenna' && e === 0 ? this.antennaLine(cand.chain[0]) : -1));
     const r = cutLane(town, parts, view.face, cand.chain, { id: lane, widthCm: width, spines: [planned[0], planned[1]] });
-    if (!r.ok) return forget(r.code);
+    if (!r.ok) return forget(COPY_ONLY.get(r.detail) ?? r.code);
     const on = r.value;
     this.face.laid += 1;
     const back = (why: string): Tried => {
@@ -690,7 +692,7 @@ class Run {
       return forget('E_HOLE_CONTACT');
     }
     const children = slit ? [on.cut.left] : [on.cut.left, on.cut.right];
-    if (!slit && children.some((c) => !(shortSide(ringPoints(town, parts, c)[0]) >= this.floor.minWidthCm))) {
+    if (!slit && children.some((c) => underFloor(ringPoints(town, parts, c), this.floor.minWidthCm, this.how.ground))) {
       this.charge('kernelCalls');
       return back('floor');
     }
@@ -789,13 +791,16 @@ class Run {
   private makeBlock(view: View | null, item: Pending, how: BlockFaces['how'], stop: StopUse | null): number {
     const rings = view === null ? [] : view.kf.rings;
     const m = this.mint('block', item);
-    const area = rings.length > 0 ? areaOf(rings[0]) : 0;
+    // Without a road edge to read, the block's ground is its face's, and the block is named.
+    const unread = view === null && this.how.ground;
+    const area = unread ? areaOf(this.canonical(item.face)[0] ?? []) : rings.length > 0 ? areaOf(rings[0]) : 0;
+    if (unread) this.warn('W_BLOCK_EDGE_UNREAD');
     this.builtArea += area;
     let d = { depthClass: 'standard', interior: how === 'court' ? 'court' : how === 'empty' ? 'empty' : 'plots', reach: 'open' } as Pick<Block, 'depthClass' | 'interior' | 'reach'>;
     let seed: LatticePoint | null;
     let split: readonly (SeededPart & { readonly face: number })[] | null = null;
     if (how === 'empty' || how === 'court' || view === null) {
-      if (how === 'court') this.residueArea += area;
+      if (how === 'court' || unread) this.residueArea += area;
       seed = poleOf(rings);
     } else {
       const deep = interiorOf(rings, this.interior, this.stream(m.key, 'cut.interior'));
@@ -967,7 +972,10 @@ class Run {
           if (chain === null) continue;
           const cand: Candidate = { rung: 'a', chain, kerbPoints: g.points, ends: [g.ends[0], g.ends[1]], slide: 0 };
           const t = this.tryOn(view, item, cand, attempt, key);
-          if (t.ok) return children(t);
+          if (t.ok) {
+            this.input.laid?.(this.lanes[this.lanes.length - 1].id, kf, plan, g);
+            return children(t);
+          }
           rung({ rung: 'a', attempt, outcome: 'refused', why: t.why, ...key });
           if (t.why === 'kerb-arrival') planned.push(cand);
         }
@@ -1064,17 +1072,19 @@ class Run {
 
   /**
    * The net is complete: a piece of land at one of whose corners a street has ended since it stopped, or whose face was cut
-   * again, is read once more, and its edge and seed are those of the finished net. No cut is made, no draw taken.
+   * again, is read once more, and its edge and seed are those of the finished net. No cut is made, no draw taken. A piece the
+   * finished net no longer shows keeps its record and is warned of (W_BLOCK_SEED_LOST).
    */
   private settle(): void {
     for (const s of this.stopped) {
       if (!s.recut && s.corners.every((c) => edgesAt(this.town, c.vertex) === c.edges)) continue;
       const face = faceWith(this.town, this.parts, s.seed, s.face);
-      if (face < 0) continue;
       this.settledCount.read += 1;
-      const now = this.edgeOf(this.town, face);
-      if (now.ok && record(this.blockFaces, s, now.value)) this.settledCount.moved += 1;
-      s.corners = this.corners(face);
+      const now = face < 0 ? null : this.edgeOf(this.town, face);
+      const was = now?.ok === true ? record(this.blockFaces, s, now.value) : 'lost';
+      if (was !== 'same') this.settledCount[was] += 1;
+      if (was === 'lost') this.warn('W_BLOCK_SEED_LOST');
+      if (face >= 0) s.corners = this.corners(face);
     }
   }
 
@@ -1140,12 +1150,15 @@ export function faceWith(town: Town, parts: Pick<PlanParts, 'ringsOfNet' | 'poin
   return town.net.faces.findIndex((_, f) => holds(f));
 }
 
-/** Writes the edge read again into a piece's record: the part that holds its seed. True where the edge had changed. */
-export function record(blockFaces: PlannedBlockFaces[], s: Stopped, edge: Rings): boolean {
+/**
+ * Writes the edge read again into a piece's record: the part that holds its seed. The answer says whether the edge had changed;
+ * 'lost' where no part of it holds the seed, and then the record stands as it was.
+ */
+export function record(blockFaces: PlannedBlockFaces[], s: Stopped, edge: Rings): 'same' | 'moved' | 'lost' {
   const part = partsOf(edge).find((x) => insidePart(x.rings, s.seed));
-  if (part === undefined) return false;
+  if (part === undefined) return 'lost';
   const same = part.rings.length === s.rings.length && part.rings.every((r, i) => r.length === s.rings[i].length && r.every((q, k) => q.x === s.rings[i][k].x && q.y === s.rings[i][k].y));
-  if (same) return false;
+  if (same) return 'same';
   const seed = poleOf(part.rings) ?? s.seed;
   s.rings = part.rings;
   s.seed = seed;
@@ -1160,7 +1173,7 @@ export function record(blockFaces: PlannedBlockFaces[], s: Stopped, edge: Rings)
       land: b.land.map((x, i) => (i === s.land ? { ...x, seed, kerb } : x)),
     };
   }
-  return true;
+  return 'moved';
 }
 
 /**

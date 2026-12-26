@@ -1,6 +1,6 @@
 // M0-c-06: the content of one measured derivation (seed 1, both runs, the test size) — what the report's clauses read,
 // recomputed here from the derived model rather than taken from the record: the fusion run's stand-in districts and
-// their ramp bands (C-0034; C-0270 (2)), the integrated run's bands (C-0270 (4)), the street network the junction, turn
+// their ramp bands (C-0034; C-0270 (2)), the integrated run's bands (C-0270 (4); M0-b-03 S13 LINE 5: by place in the order), the street network the junction, turn
 // and drift rows measure (every way of S4, S5 and S8; S5c's streets read from their origin, C-0258 (5)), the roads
 // leaving each walled stage against its main gates (§13.5), the lanes in a wall strip (§4.6, §13.2), the district faces
 // the corpus bar re-runs on (read before S8, C-0067), the face counts (§12.4), the work per unit (C-0091) and the
@@ -9,6 +9,7 @@ import { stageReach, districtValue, type FieldsPass1, type GrowthState, type S5R
 import type { District, Way } from '@plat/model';
 import { bandOf, defaultBandCuts, loadWorkLimits } from '@plat/tables';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { placeInOrder } from '../../../packages/layout/src/fields/cuts.js';
 import { derive, measure, metricDocOf, ringCentroid, roadsLeaving, stripFaces, wallLines, type Derivation, type SeedRecord } from '../../src/fusion/index.js';
 import { faceInside, GROUND } from '../../src/fusion/runs.js';
 import { TEST_SIZE } from './support.js';
@@ -82,12 +83,17 @@ describe('the fusion run’s stand-in districts (C-0034)', () => {
 });
 
 describe('the integrated run’s districts', () => {
-  it('banded by the district’s pass-1 prosperity cut by the town’s FieldBands; the corpus on S6’s faces, before S8', () => {
+  it('banded by the district’s rank among the quarters of its town, read between the default cuts, as S8 reads it; the corpus on S6’s faces, before S8', () => {
     const { d, r } = runs.integrated;
     const fields = d.model.data.get('fields') as FieldsPass1;
     const districts = d.model.data.get('districts') as readonly District[];
     expect(r.faces.districts).toBe(districts.length);
-    for (const x of districts) expect(d.ins.bandOf.get(x.id)).toBe(bandOf(districtValue(fields.prosperity, x.id), fields.prosperity.bands));
+    const { order = [], hysteresis } = fields.prosperity.bands;
+    expect(order.map((q) => q.district)).toEqual(districts.map((x) => x.id));
+    for (const x of districts) expect(d.ins.bandOf.get(x.id), x.id).toBe(bandOf(placeInOrder(districtValue(fields.prosperity, x.id), x.id, order, hysteresis), defaultBandCuts()));
+    // Which is not the band of its mean, by the town's cuts or by the default ones.
+    expect(districts.some((x) => d.ins.bandOf.get(x.id) !== bandOf(districtValue(fields.prosperity, x.id), fields.prosperity.bands))).toBe(true);
+    expect(districts.some((x) => d.ins.bandOf.get(x.id) !== bandOf(districtValue(fields.prosperity, x.id), defaultBandCuts()))).toBe(true);
     const expected = new Set(districts.map((x) => d.ins.bandOf.get(x.id)));
     for (const b of Object.keys(r.bands)) expect(expected.has(b), b).toBe(true);
     expect(r.corpus.faces).toBeGreaterThanOrEqual(districts.length);

@@ -5,6 +5,7 @@
 // lower one is dropped (A → foot); under `straightFirst` (the MFCG preset) every first leg that arrives within
 // asin(√0.99) of square is straight, with the flatten plan beside it for step 8's checks; no cut bends twice;
 // E_NOT_TWO_CROSSINGS when no far run qualifies.
+import { loadTable } from '@plat/tables';
 import { describe, expect, it } from 'vitest';
 import { cutCells, farSide, planCut } from '../../../src/infill/planner.js';
 import { faceSides, isCurved, leftOf, lineLength, pointAtLength, segmentClear, sideDir, type FaceSides, type XY } from '../../../src/infill/sides.js';
@@ -233,7 +234,8 @@ describe('T37-1: flatten (the default bendMode)', () => {
   /** A trapezoid whose north side rises `rise` cm over 12 000 cm. */
   const lean = (rise: number) => ({ rings: [ring([[0, 0], [12000, 0], [12000, 7000 + rise], [0, 7000]])] });
 
-  it('drops K when the triangle A–K–foot is lower than max(0.7 m, 0.02 × |A–foot|), keeps it at or above', () => {
+  it('drops K when the triangle A–K–foot is lower than max(cut.flattenM, 0.02 × |A–foot|), keeps it at or above', () => {
+    const { flattenCm } = cutCells();
     let dropped = 0;
     let kept = 0;
     for (const rise of [60, 150, 250, 400, 900, 2000]) {
@@ -245,7 +247,7 @@ describe('T37-1: flatten (the default bendMode)', () => {
         const F = p.far.foot;
         const base = norm(sub(F, A));
         const h = Math.abs(cross(sub(F, A), sub(K, A))) / base;
-        const thr = Math.max(70, 0.02 * base);
+        const thr = Math.max(flattenCm, 0.02 * base);
         expect(p.cut.flattenThresholdCm).toBeCloseTo(thr, 9);
         expect(p.cut.heightCm).toBeCloseTo(h, 6);
         if (h < thr) {
@@ -263,13 +265,16 @@ describe('T37-1: flatten (the default bendMode)', () => {
     expect(kept).toBeGreaterThan(10);
   });
 
-  it('reads the 2 % share: a triangle between 0.7 m and 0.02 × |A–foot| high is dropped', () => {
-    // |A–foot| ≈ 7 000: the share's 140 cm governs; heights between 70 and 140 cm must flatten.
+  it('reads the 2 % share: a triangle between cut.flattenM and 0.02 × |A–foot| high is dropped', () => {
+    // A face so deep that |A–foot| ≈ 13 000 is over 50 × cut.flattenM: the share governs; heights between the two must flatten.
+    const { flattenCm } = cutCells();
+    const deep = { rings: [ring([[0, 0], [20_000, 0], [20_000, 14_000], [0, 12_500]])] };
+    expect(0.02 * 12_500).toBeGreaterThan(flattenCm);
     let inBand = 0;
     for (let seed = 1; seed <= 120; seed += 1) {
-      const p = asCut(planCut(lean(900), CTX, streamsFor(seed)));
+      const p = asCut(planCut(deep, CTX, streamsFor(seed)));
       if (p.far === null) continue;
-      if (p.cut.heightCm >= 70 && p.cut.heightCm < p.cut.flattenThresholdCm) {
+      if (p.cut.heightCm >= flattenCm && p.cut.heightCm < p.cut.flattenThresholdCm) {
         inBand += 1;
         expect(p.cut.bent).toBe(false);
       }
@@ -296,7 +301,7 @@ describe('T37-1: straightFirst (the MFCG preset)', () => {
     expect(c.bendMode).toBe('straightFirst');
     expect(c.flattenCm).toBe(800);
     expect(cutCells().bendMode).toBe('flatten');
-    expect(cutCells().flattenCm).toBe(70);
+    expect(cutCells().flattenCm).toBe((loadTable('cut').cell('settings', 'flattenM').value as number) * 100);
   });
 
   it('keeps a first leg straight to its hit when it arrives within asin(√0.99) of square, the flatten plan beside it', () => {

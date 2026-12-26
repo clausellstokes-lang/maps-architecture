@@ -5,8 +5,8 @@ import { spineWidthsOf, wayWidthCm, type GrowthState } from '@plat/layout';
 import type { Way } from '@plat/model';
 import { exactRegionOfFace } from '../../../packages/kernel/src/arr/kerb.js';
 import { insidePart, partsOf, type Rings } from '../../../packages/layout/src/infill/plan/edge.js';
+import { PARTS } from '../../../packages/layout/src/infill/plan/parts.js';
 import { GROUND, type Derivation } from '../../src/fusion/runs.js';
-import { PARTS } from './support.js';
 
 /** The part of a town's finished road edge that holds a point, its outer ring first; empty where none does. */
 export function finishedParts(d: Derivation): (q: LatticePoint) => Rings {
