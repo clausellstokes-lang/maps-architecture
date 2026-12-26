@@ -781,7 +781,8 @@
     "check/M0-a-06-close-s13",
     "build/M0-a-13-fix-s4",
     "check/M0-a-13-close-s4"
-   ]
+   ],
+   "state": "done 2026-12-26 00:58Z: M0-a-06 S13 and M0-a-13 S4 PASS (pin wip/child-a07s5-done), to be landed"
   },
   {
    "letter": "GU",
@@ -870,7 +871,8 @@
    "lanes": [
     "build/M0-c-05-fix-s10",
     "check/M0-c-05-close-s10"
-   ]
+   ],
+   "state": "done 2026-12-26 00:37Z: M0-c-05 S9 and S10 PASS, both on the integration tree (pins wip/child-c05s9-done, -c05s10-done)"
   },
   {
    "letter": "HA",
@@ -891,7 +893,8 @@
    "round": "M0-c-01 S18, closing check (walls that stop at a river), check only, next 20",
    "lanes": [
     "check/M0-c-01-close-s18"
-   ]
+   ],
+   "state": "done 2026-12-26 00:27Z: M0-c-01 S18's check and its mend S20, PASS, on the integration tree (pin wip/child-c01s18-done)"
   },
   {
    "letter": "HB",
@@ -913,6 +916,17 @@
    "lanes": [
     "build/M0-c-02-fix-s18",
     "check/M0-c-02-close-s18"
+   ]
+  },
+  {
+   "letter": "HE",
+   "session": "session_01FE9mEwpXMNsvKC6xBwG2ff",
+   "branch": "wip/child-c04s20",
+   "created": "2026-12-26T01:04Z",
+   "round": "M0-c-04 S20, the joining round (five lines): its own fresh reader and binding, build, closing check (fable, NEXT 22)",
+   "lanes": [
+    "build/M0-c-04-fix-s20",
+    "check/M0-c-04-close-s20"
    ]
   }
  ],

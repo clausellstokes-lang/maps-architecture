@@ -13,13 +13,11 @@
 | GH | session_01FE9mEx43T15XD4LymYxxaG | `wip/child-wall-reader` | READER: all three tasks handed back 12:45Z (3caeb3a4): seams-7, seams-4b (the share outside 0.05 to 0.30, the wealth ramp's reach), LINE 3 of M0-c-04 S10 built from its text |
 | GP | session_01FE9mEupstSaMprqQKWx4hV | `wip/child-b03s13` | M0-s-02 S2 PASS (30a9fa043); M0-b-03 S13 (the block cutter's switch) builds, next 17 |
 | GN | session_01FE9mEugQPch9fpHJGDnKXU | `wip/child-a05s21` | M0-a-05 S21 LANDED (the 136th); builds M0-a-05 S22 (entry 240, five lines) on wip/child-a05s21-leg1 @ 247536de2; fable; NEXT 27; ids L-1243, C-0712 on |
-| GO | session_01FE9mEwYjakgofZimxbiSXJ | `wip/child-a07s5` | M0-a-07 S5 LANDED (the 137th); M0-a-06 S13 (entry 242, NEXT 15) in its closing check, then M0-a-13 S4 (entry 243, NEXT 5), base 9a167e5d; both land together; ids L-1260, C-0730 on |
 | GY | session_01FE9mEueDS64f2gmUQ9eri4 | `wip/child-river-walls` | walls that stop at the river and walls that share one line (Q339, Q341, Q344, J896, J897): texts M0-c-01 S18, M0-c-04 S14, S16 with fresh readers; then builds them itself on wip/wall-joined-2 @ ccc53f284, BUILDONLY (NEXT 20, 21, 23; ids L-1350, C-0800 on) |
 | GX | session_01FE9mEwfh3cGEy9BCizq1kV | `wip/child-c04s10` | M0-e-04 S8 (districts inside and outside the walls): long test chain, then its closing check, next 10; S15 went to HB |
-| GZ | session_01FE9mEsqWXgHX2Ua1K6FAz4 | `wip/child-c05s10` | M0-c-05 S10 (one line: a street does not hook back over a crossing), from 10, next 11 |
-| HC | session_01FE9mEtNP9v9qav9DBMY5Wb | `wip/child-c01s18-check` | M0-c-01 S18, closing check (walls that stop at a river), check only, next 20 |
 | HB | session_01FE9mEwt3SkZZ2HtaymjXSS | `wip/child-c04s15` | M0-c-04 S15 (weights, reach, rows, loose clusters), whole round, next 19; sends its hash when the build lands |
 | HD | session_01FE9mEuJaV6yPFQBKgALYAv | `wip/child-c02s18` | M0-c-02 S18 (Q365: a wall crosses a river by the short way; with Q333, Q334, Q337): trial, text, build, closing check, next 19 |
+| HE | session_01FE9mEwpXMNsvKC6xBwG2ff | `wip/child-c04s20` | M0-c-04 S20, the joining round (five lines): its own fresh reader and binding, build, closing check (fable, NEXT 22) |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 

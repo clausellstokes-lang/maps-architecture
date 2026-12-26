@@ -1,0 +1,40 @@
+diff --git a/plat/packages/layout/src/growth/legality.ts b/plat/packages/layout/src/growth/legality.ts
+index 50bc87e4..2156cf1b 100644
+--- a/plat/packages/layout/src/growth/legality.ts
++++ b/plat/packages/layout/src/growth/legality.ts
+@@ -637,6 +637,8 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
+   let provisional = false;
+   let metFeature = -1;
+   let via: Accepted['via'] = null;
++  // The foot lies ahead of the step's last crossing (no hook back over it).
++  const past = (p: XY): boolean => crossings.length === 0 || (p.x - crossings[crossings.length - 1].at.x) * dir.x + (p.y - crossings[crossings.length - 1].at.y) * dir.y > 0;
+   for (const hit of hits) {
+     const f = F[hit.i];
+     const pt = { x: at.x + hit.t * seg.x, y: at.y + hit.t * seg.y };
+@@ -687,7 +689,7 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
+     if (!biased) {
+       // §4.3's Y → T: the meeting bent square within the class's curvature limit.
+       const sq = squareFoot(f, at, dir, L, L, maxTurn, r.legalAngle, ctx.index, skipOf);
+-      if (sq !== null && !blocked(ctx.index, c, sq.at, sq.i)) {
++      if (sq !== null && past(sq.at) && !blocked(ctx.index, c, sq.at, sq.i)) {
+         to = sq.at;
+         metFeature = sq.i;
+         h = dmath.atan2(sq.at.y - at.y, sq.at.x - at.x);
+@@ -717,7 +719,7 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
+       const foot = footOn(q, f.a, f.b);
+       if (!(foot.d2 < bestD2)) continue;
+       // Ahead of the step's start (no hook back).
+-      if ((foot.at.x - at.x) * dir.x + (foot.at.y - at.y) * dir.y <= 0) continue;
++      if ((foot.at.x - at.x) * dir.x + (foot.at.y - at.y) * dir.y <= 0 || !past(foot.at)) continue;
+       best = i;
+       bestD2 = foot.d2;
+       bestAt = foot.at;
+@@ -725,7 +727,7 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
+     if (best >= 0) {
+       const f = F[best];
+       const sq = squareFoot(f, at, dir, L, L + reach, maxTurn, r.legalAngle, ctx.index, skipOf);
+-      if (sq !== null) {
++      if (sq !== null && past(sq.at)) {
+         bestAt = sq.at;
+         best = sq.i;
+       }
