@@ -1,0 +1,79 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s10/M3/plat
+
+ ❯ |layout| test/growth/s5cd/crossed.test.ts (22 tests | 1 failed) 2782ms
+   ❯ a near miss behind a crossing (9)
+     ✓ the hook: a way’s foot that lies before a way crossed a few metres before the step’s end is no near miss, and the crossing stays 6ms
+     ✓ a foot ahead of the crossing, within the reach that is left, is joined in a T; the crossing stays, and the turn there is a step’s 1ms
+     ✓ the reach is that of what is left: a foot within 0.35 of the whole step alone is no near miss 3ms
+     ✓ the square foot is the foot of the crossing, not of the step’s start 2ms
+     ✓ the legal angle is asked of the leg, at the way that it joins and at the way that it has crossed 2ms
+     ✓ what stands before the foot is asked of the leg alone 1ms
+     ✓ of two crossings the last one counts 1ms
+     ✓ a crossing at the step’s very end leaves nothing: no near miss, and the walk goes on 0ms
+     × one within twice the attraction distance of the crossing is none: the step ends on the way that it would have crossed 18ms
+   ✓ the square foot of a meeting behind a crossing (4)
+     ✓ before the crossing it is not taken: the T stands on the step’s own line 1ms
+     ✓ ahead of it, it is taken, the turn read on the leg 1ms
+     ✓ nor where the leg to it leaves the crossed way under the legal angle, or something stands before it 1ms
+     ✓ of a step that runs to a junction the turn is read off the line it runs on, not off its heading 1ms
+   ✓ the clearance is asked of the path as it is laid (3)
+     ✓ a way beside the one leg or the other refuses the step, though it runs across the straight line between their ends 1ms
+     ✓ so does one beside the crossing alone, where the bent path leaves the box of its two ends 2ms
+     ✓ each leg is asked on its own what the way that the street left lies between 3ms
+   ✓ property: behind a crossing no end lies before it, no leg turns by more than a step of its length, and the leg is legal at both ends, open and clear 441ms
+   ✓ a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round (3)
+     ✓ ways that the step may not cross (the crossing matrix: every one of them ranks above it) 946ms
+     ✓ ways that it crosses, with no reach for a near miss and no turn for a square foot 594ms
+     ✓ under the shipped rules, but for the areas where a foot was or is taken behind a crossing 628ms
+   ✓ laid by S5c’s own batch (2)
+     ✓ the hook of S9-1: the street goes on over the way that it crosses, and does not come back 63ms
+     ✓ a foot within twice the attraction distance of the crossing, which the insertion may lay before it: the street ends on the way it would have crossed, and its `to` is the last vertex of its line 51ms
+ ✓ |layout| test/growth/s5cd/legality.test.ts (49 tests) 1540ms
+   ✓ no strip thinner than a plot depth between parallel spines (4)
+     ✓ property: every accepted step is ≥ 30° off a spine or keeps the clearance from it 512ms
+   ✓ the destination bias turns a step at most the legal angle (C-0260 (3)) (2)
+     ✓ property: a biased step never turns more than the legal angle from its heading 310ms
+   ✓ the wall, shores and reservations (4)
+     ✓ property: a step never crosses a band (the wall is never crossed) 368ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > one within twice the attraction distance of the crossing is none: the step ends on the way that it would have crossed
+AssertionError: expected [ 'T hit', [ 1000, +0 ], +0, …(1) ] to deeply equal [ 'T hit', [ 2960, +0 ], +0, …(1) ]
+
+- Expected
++ Received
+
+  [
+    "T hit",
+    [
+-     2960,
++     1000,
+      0,
+    ],
+    0,
+    "way:4 1000,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:112:88
+    110|     expect.soft(read([across('way:3', 2_951), tip(3_005, 7)])).toEqual…
+    111|     // the crossing before it stays
+    112|     expect.soft(read([across('way:4', 1_000), across('way:3', 2_960), …
+       |                                                                                        ^
+    113|   });
+    114| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 70 passed (71)
+   Start at  00:17:01
+   Duration  11.26s (transform 47%, tests 40%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 5.06s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s10/m/m18.json

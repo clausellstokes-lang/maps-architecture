@@ -1,0 +1,51 @@
+== 99 towns: base against line.patch (the trial's files)
+99 towns; errors []
+b90              4.0        0.0 -100.00 %
+b60              4.0        0.0 -100.00 %
+b45              6.0        2.0 -66.67 %
+beside5        934.0      937.0 +0.32 %
+beside10      1283.0     1290.0 +0.55 %
+dead         21974.0    21953.0 -0.10 %
+streets      24290.0    24279.0 -0.05 %
+km            2804.3     2804.3 -0.00 %
+refused          0.0        0.0 +0.00 %
+T            27359.0    27358.0 -0.00 %
+10 towns move
+Traceback (most recent call last):
+  File "/home/user/maps-scratch/waves/check-M0-c-05/s10/ana.py", line 52, in <module>
+    print(len(mv),'towns move'); [print(*m) for m in mv]
+                                  ~~~~~^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+== the trial's ten: base against tree
+10 towns; errors []
+b90              4.0        0.0 -100.00 %
+b60              4.0        0.0 -100.00 %
+b45              5.0        0.0 -100.00 %
+beside5         93.0       94.0 +1.08 %
+beside10       132.0      131.0 -0.76 %
+dead          2323.0     2306.0 -0.73 %
+streets       2577.0     2575.0 -0.08 %
+km             299.2      299.0 -0.07 %
+refused          0.0        0.0 +0.00 %
+T             2904.0     2917.0 +0.45 %
+8 towns move
+== the trial's ten: base against the smaller form (trial's files)
+10 towns; errors []
+b90              4.0        0.0 -100.00 %
+b60              4.0        0.0 -100.00 %
+b45              5.0        1.0 -80.00 %
+beside5         93.0       92.0 -1.08 %
+beside10       132.0      125.0 -5.30 %
+dead          2323.0     2318.0 -0.22 %
+streets       2577.0     2584.0 +0.27 %
+km             299.2      300.8 +0.53 %
+refused          0.0        0.0 +0.00 %
+T             2904.0     2923.0 +0.65 %
+4 towns move
+Traceback (most recent call last):
+  File "/home/user/maps-scratch/waves/check-M0-c-05/s10/ana.py", line 52, in <module>
+    print(len(mv),'towns move'); [print(*m) for m in mv]
+                                  ~~~~~^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+[exited with code 0]

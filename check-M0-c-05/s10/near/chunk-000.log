@@ -1,0 +1,194 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s10/T/plat
+
+ ✓ |layout| test/growth/s5cd/crossed.test.ts (22 tests) 1908ms
+   ✓ property: behind a crossing no end lies before it, no leg turns by more than a step of its length, and the leg is legal at both ends, open and clear 345ms
+   ✓ a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round (3)
+     ✓ ways that the step may not cross (the crossing matrix: every one of them ranks above it) 579ms
+     ✓ ways that it crosses, with no reach for a near miss and no turn for a square foot 459ms
+     ✓ under the shipped rules, but for the areas where a foot was or is taken behind a crossing 409ms
+ ✓ |layout| test/growth/s5cd/edge.test.ts (25 tests) 33533ms
+   ✓ the towns whose streets went out into the fields (Q345) (2)
+     ✓ flat CITY, seed 86: no street of the last stage stands more than 5 m outside its edge and the last wall 17097ms
+     ✓ flat CITY, seed 31: no street of the last stage stands more than 5 m outside its edge and the last wall 16035ms
+ ❯ |layout| test/growth/s5cd/capacity.test.ts (13 tests | 1 failed) 63208ms
+   ❯ the plain fixture takes no top-up (the stand-in demand, C-0016) (7)
+     ✓ seed 1 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: every stage within 5 %, no top-up, a whole report 3859ms
+     ✓ seed 2 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: every stage within 5 %, no top-up, a whole report 3028ms
+     ✓ seed 1 {}: every stage within 5 %, no top-up, a whole report 17101ms
+     ✓ faces: built land = land − reserve, floored at 0; a reservation or a wall strip holds none; the bands from the centroid 3ms
+     × the ramp reaches as far as the land grown so far: no built face of a walled stage is priced at 0, however small the first wall (Q293) 2705ms
+     ✓ stage 2’s cut points split the built land of stages 1 and 2 together by the shares (over the land grown so far) 4ms
+     ✓ the cut points split the built land grown so far by the household shares (within one face’s land) 1ms
+   ✓ the 5 % test (capacityCheck) (1)
+     ✓ a demand 4 % above the land is within 5 %; 6 % above is short; a demand moved between bands is short by the move 14ms
+   ✓ the top-up (F-BUDGET-STAGE) (5)
+     ✓ an unwalled stage short by > 5 % takes ONE top-up: its level set grows, S5c grows the rim, the remainder is reported 6296ms
+     ✓ the rim’s streets continue the stage’s acceptance index: their lineage keys are the stage’s next, none reused (§6.3) 15016ms
+     ✓ a stage within 5 % takes none 7037ms
+     ✓ a walled stage short by > 5 % accepts and reports its shortfall (its arc’s re-trace is M1’s); its boundary unchanged 2150ms
+     ✓ a capped stage (no reachable land left) takes none: its shortfall reported 5980ms
+ ❯ |layout| test/growth/s5cd/city.test.ts (11 tests | 3 failed) 44233ms
+   ❯ S5 on the flat fixture (5)
+     × seed 1 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: streets in their stage, no wall crossed, records = arena 3991ms
+     × seed 2 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: streets in their stage, no wall crossed, records = arena 3110ms
+     × seed 1 {}: streets in their stage, no wall crossed, records = arena 18725ms
+     ✓ is deterministic: two runs give the same records and the same level digests 4885ms
+     ✓ the growth stage keys its ways in acceptance order (§6.3): the stage’s lineage unit, S5, the acceptance index 1ms
+   ✓ the seeds (C-0254 (3)) (4)
+     ✓ lie on the arterials inside stage 1’s wall, half a seed spacing apart along each, their sides alternating, clear of the bands 1012ms
+     ✓ each seed’s side follows its position along its run — left at an even n, right at an odd one — never the count of seeds kept (C-0260 (2)) 6705ms
+     ✓ seed 1 {}: S5c's streets leave their arterials on both sides 11ms
+     ✓ seed 2 {}: S5c's streets leave their arterials on both sides 5789ms
+   ✓ the Stage declarations (2)
+     ✓ S5c: callback form under S5, the three growth concerns, F-NUM and F-WORK, the growth counters’ laws 1ms
+     ✓ S5d: under S5, F-BUDGET-STAGE’s two rungs 0ms
+ ✓ |layout| test/growth/s5cd/ends.test.ts (16 tests) 236ms
+ ❯ |layout| test/growth/s5cd/draws.test.ts (15 tests | 3 failed) 45824ms
+   ✓ Q150: the growth stage draws at every seed of the site fixture from the sweep's boundary frame (1 100 ha, 50 ha walled) (12)
+     ✓ seed 1: S5c seeds stage 1 and draws from the growth stage's own streams 4133ms
+     ✓ seed 2: S5c seeds stage 1 and draws from the growth stage's own streams 4972ms
+     ✓ seed 3: S5c seeds stage 1 and draws from the growth stage's own streams 3144ms
+     ✓ seed 4: S5c seeds stage 1 and draws from the growth stage's own streams 3429ms
+     ✓ seed 5: S5c seeds stage 1 and draws from the growth stage's own streams 3431ms
+     ✓ seed 6: S5c seeds stage 1 and draws from the growth stage's own streams 3011ms
+     ✓ seed 7: S5c seeds stage 1 and draws from the growth stage's own streams 2650ms
+     ✓ seed 8: S5c seeds stage 1 and draws from the growth stage's own streams 2691ms
+     ✓ seed 9: S5c seeds stage 1 and draws from the growth stage's own streams 3401ms
+     ✓ seed 10: S5c seeds stage 1 and draws from the growth stage's own streams 3175ms
+     ✓ seed 11: S5c seeds stage 1 and draws from the growth stage's own streams 4717ms
+     ✓ seed 12: S5c seeds stage 1 and draws from the growth stage's own streams 3539ms
+   ❯ Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for (3)
+     × seed 1: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 1516ms
+     × seed 4: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 1162ms
+     × seed 9: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 848ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/capacity.test.ts > the plain fixture takes no top-up (the stand-in demand, C-0016) > the ramp reaches as far as the land grown so far: no built face of a walled stage is priced at 0, however small the first wall (Q293)
+AssertionError: expected 0 to be greater than 0
+ ❯ test/growth/s5cd/capacity.test.ts:104:44
+    102|     const built = g.run.capacity[1].check.faces.filter((f) => f.builtC…
+    103|     expect(built.length).toBeGreaterThan(2);
+    104|     for (const f of built) expect(f.value).toBeGreaterThan(0);
+       |                                            ^
+    105|     expect(() => stageReach(state, 0)).toThrow(RangeError);
+    106|     expect(() => stageReach(state, 4)).toThrow(RangeError);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |layout| test/growth/s5cd/city.test.ts > S5 on the flat fixture > seed 1 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: streets in their stage, no wall crossed, records = arena
+ FAIL  |layout| test/growth/s5cd/city.test.ts > S5 on the flat fixture > seed 2 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: streets in their stage, no wall crossed, records = arena
+ FAIL  |layout| test/growth/s5cd/city.test.ts > S5 on the flat fixture > seed 1 {}: streets in their stage, no wall crossed, records = arena
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/growth/s5cd/city.test.ts:44:101
+     42|           const inner = k >= 2 ? walls[k - 2] : null;
+     43|           for (const q of s.points) {
+     44|             expect(insideRing(outer, q) || outer.some((o) => Math.hypo…
+       |                                                                                                     ^
+     45|             if (inner !== null) expect(insideRing(inner, q)).toBe(fals…
+     46|           }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |layout| test/growth/s5cd/draws.test.ts > Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for > seed 1: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's)
+AssertionError: expected [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] to deeply equal [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ]
+
+- Expected
++ Received
+
+@@ -9,9 +9,9 @@
+      0,
+      0,
+    ],
+    [
+      3,
+-     0,
+-     0,
++     8,
++     8,
+    ],
+  ]
+
+ ❯ test/growth/s5cd/draws.test.ts:41:72
+     39|       const t = throughS5(sized(RIVER_BLUEPRINT, TEST_FRAME.areaHa, TE…
+     40|       expect(t.model.refusals.size).toBe(0);
+     41|       expect(t.s5?.growth.map((g) => [g.k, g.seeds, g.proposalsMade]))…
+       |                                                                        ^
+     42|         [1, 0, 0],
+     43|         [2, 0, 0],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |layout| test/growth/s5cd/draws.test.ts > Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for > seed 4: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's)
+AssertionError: expected [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] to deeply equal [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ]
+
+- Expected
++ Received
+
+@@ -9,9 +9,9 @@
+      0,
+      0,
+    ],
+    [
+      3,
+-     0,
+-     0,
++     11,
++     11,
+    ],
+  ]
+
+ ❯ test/growth/s5cd/draws.test.ts:41:72
+     39|       const t = throughS5(sized(RIVER_BLUEPRINT, TEST_FRAME.areaHa, TE…
+     40|       expect(t.model.refusals.size).toBe(0);
+     41|       expect(t.s5?.growth.map((g) => [g.k, g.seeds, g.proposalsMade]))…
+       |                                                                        ^
+     42|         [1, 0, 0],
+     43|         [2, 0, 0],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |layout| test/growth/s5cd/draws.test.ts > Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for > seed 9: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's)
+AssertionError: expected [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] to deeply equal [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ]
+
+- Expected
++ Received
+
+@@ -9,9 +9,9 @@
+      0,
+      0,
+    ],
+    [
+      3,
+-     0,
+-     0,
++     10,
++     10,
+    ],
+  ]
+
+ ❯ test/growth/s5cd/draws.test.ts:41:72
+     39|       const t = throughS5(sized(RIVER_BLUEPRINT, TEST_FRAME.areaHa, TE…
+     40|       expect(t.model.refusals.size).toBe(0);
+     41|       expect(t.s5?.growth.map((g) => [g.k, g.seeds, g.proposalsMade]))…
+       |                                                                        ^
+     42|         [1, 0, 0],
+     43|         [2, 0, 0],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  7 failed | 95 passed (102)
+   Start at  23:53:21
+   Duration  196.40s (tests 97%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s10/near/chunk-000.json

@@ -1,0 +1,174 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s10/M2/plat
+
+ ❯ |layout| test/growth/s5cd/crossed.test.ts (22 tests | 4 failed) 2722ms
+   ❯ a near miss behind a crossing (9)
+     ✓ the hook: a way’s foot that lies before a way crossed a few metres before the step’s end is no near miss, and the crossing stays 12ms
+     ✓ a foot ahead of the crossing, within the reach that is left, is joined in a T; the crossing stays, and the turn there is a step’s 2ms
+     ✓ the reach is that of what is left: a foot within 0.35 of the whole step alone is no near miss 3ms
+     ✓ the square foot is the foot of the crossing, not of the step’s start 3ms
+     × the legal angle is asked of the leg, at the way that it joins and at the way that it has crossed 24ms
+     ✓ what stands before the foot is asked of the leg alone 1ms
+     ✓ of two crossings the last one counts 2ms
+     ✓ a crossing at the step’s very end leaves nothing: no near miss, and the walk goes on 1ms
+     ✓ one within twice the attraction distance of the crossing is none: the step ends on the way that it would have crossed 2ms
+   ❯ the square foot of a meeting behind a crossing (4)
+     ✓ before the crossing it is not taken: the T stands on the step’s own line 2ms
+     ✓ ahead of it, it is taken, the turn read on the leg 1ms
+     × nor where the leg to it leaves the crossed way under the legal angle, or something stands before it 3ms
+     ✓ of a step that runs to a junction the turn is read off the line it runs on, not off its heading 4ms
+   ✓ the clearance is asked of the path as it is laid (3)
+     ✓ a way beside the one leg or the other refuses the step, though it runs across the straight line between their ends 1ms
+     ✓ so does one beside the crossing alone, where the bent path leaves the box of its two ends 3ms
+     ✓ each leg is asked on its own what the way that the street left lies between 4ms
+   × property: behind a crossing no end lies before it, no leg turns by more than a step of its length, and the leg is legal at both ends, open and clear 131ms
+   ❯ a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round (3)
+     ✓ ways that the step may not cross (the crossing matrix: every one of them ranks above it) 843ms
+     ✓ ways that it crosses, with no reach for a near miss and no turn for a square foot 773ms
+     × under the shipped rules, but for the areas where a foot was or is taken behind a crossing 707ms
+   ✓ laid by S5c’s own batch (2)
+     ✓ the hook of S9-1: the street goes on over the way that it crosses, and does not come back 117ms
+     ✓ a foot within twice the attraction distance of the crossing, which the insertion may lay before it: the street ends on the way it would have crossed, and its `to` is the last vertex of its line 72ms
+ ✓ |layout| test/growth/s5cd/legality.test.ts (49 tests) 1643ms
+   ✓ no strip thinner than a plot depth between parallel spines (4)
+     ✓ property: every accepted step is ≥ 30° off a spine or keeps the clearance from it 522ms
+   ✓ the deflection’s limit and the first step (C-0258 (2), (3)) (4)
+     ✓ property: an accepted deflection never turns the step more than the legal angle 311ms
+   ✓ the destination bias turns a step at most the legal angle (C-0260 (3)) (2)
+     ✓ property: a biased step never turns more than the legal angle from its heading 359ms
+   ✓ the wall, shores and reservations (4)
+     ✓ property: a step never crosses a band (the wall is never crossed) 390ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the legal angle is asked of the leg, at the way that it joins and at the way that it has crossed
+AssertionError: expected [ 'T nearMiss', [ 2900, 500 ], …(2) ] to deeply equal [ null, [ 3000, +0 ], +0, …(1) ]
+
+- Expected
++ Received
+
+  [
+-   null,
++   "T nearMiss",
+    [
+-     3000,
+-     0,
++     2900,
++     500,
+    ],
+-   0,
++   1474,
+    "way:3 1000,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:81:75
+     79|     expect.soft(read([across('way:3', 1_000), tip(2_900, 500, 45)])).t…
+     80|     // the crossed way at 40 degrees: crossed at 40, left at 25.3; at …
+     81|     expect.soft(read([across('way:3', 1_000, 40), tip(2_900, 500, 100)…
+       |                                                                           ^
+     82|     expect.soft(read([across('way:3', 1_000, 45), tip(2_900, 500, 100)…
+     83|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > the square foot of a meeting behind a crossing > nor where the leg to it leaves the crossed way under the legal angle, or something stands before it
+AssertionError: expected [ Array(4) ] to deeply equal [ 'T hit', [ 2800, +0 ], +0, …(1) ]
+
+- Expected
++ Received
+
+  [
+    "T hit",
+    [
+-     2800,
+-     0,
++     2478,
++     -689,
+    ],
+-   0,
++   -2500,
+    "way:3 1000,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:135:57
+    133|     const b = across('way:9', 2_800, 65, 20_000, 20_000, 'primary');
+    134|     // the crossed way at 130 degrees, 50 off the step's line and 25 o…
+    135|     expect.soft(read([across('way:3', 1_000, 130), b])).toEqual(['T hi…
+       |                                                         ^
+    136|     expect.soft(read([across('way:3', 1_000), b, line([1_800, -300], […
+    137|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > property: behind a crossing no end lies before it, no leg turns by more than a step of its length, and the leg is legal at both ends, open and clear
+Error: Property failed after 15 tests
+{ seed: 20261226, path: "14:0:1:1:7:7:10:8:7:9:9:4:2:1:2:4:2:2:2:3:4:1:5:1:2:2:2:4:2:2:2:2:2:2:2:3:1:6:2:4:2:3:4:2:2:2:2:4:2:2:2:5:4:5:4:4:4:8:4:6:5:5:5:7:2:9:6", endOnFailure: true }
+Counterexample: [{"heading":0,"cls":"lane","crossed":[{"x":100,"deg":63}],"other":[{"x":1000,"y":-42,"deg":1,"l":986,"m":946}]}]
+Shrunk 66 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/growth/s5cd/crossed.test.ts:213:6
+    211| it('property: behind a crossing no end lies before it, no leg turns by…
+    212|   let moved = 0;
+    213|   fc.assert(
+       |      ^
+    214|     fc.property(areas, ({ heading, cls, crossed, other }) => {
+    215|       const dir = { x: Math.cos(heading), y: Math.sin(heading) };
+
+Caused by: AssertionError: the legal angle: expected 27.988415103083884 to be greater than 28.024577055458554
+ ❯ test/growth/s5cd/crossed.test.ts:245:87
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/growth/s5cd/crossed.test.ts:213:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round > under the shipped rules, but for the areas where a foot was or is taken behind a crossing
+AssertionError: expected [ 'f6f41029', '9bfcf71b', 13593, …(2) ] to deeply equal [ 'bcc3c614', '180eb5e2', 13592, …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "bcc3c614",
+-   "180eb5e2",
+-   13592,
+-   935,
+-   2942,
++   "f6f41029",
++   "9bfcf71b",
++   13593,
++   936,
++   2946,
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:337:73
+    335|
+    336|   it('under the shipped rules, but for the areas where a foot was or i…
+    337|     expect(digest(20_000, ['secondary', 'lane', 'primary'], {}, MOVED)…
+       |                                                                         ^
+    338|   });
+    339| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 67 passed (71)
+   Start at  00:16:48
+   Duration  12.02s (transform 48%, tests 38%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 5.62s · 48% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s10/m/m14.json

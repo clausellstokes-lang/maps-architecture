@@ -1,0 +1,20 @@
+99 towns; errors []
+b90              4.0        0.0 -100.00 %
+b60              4.0        0.0 -100.00 %
+b45              6.0        1.0 -83.33 %
+beside5        934.0      935.0 +0.11 %
+beside10      1283.0     1282.0 -0.08 %
+dead         21974.0    21957.0 -0.08 %
+streets      24290.0    24288.0 -0.01 %
+km            2804.3     2804.1 -0.01 %
+refused          0.0        0.0 +0.00 %
+T            27359.0    27372.0 +0.05 %
+8 towns move
+flat-1 lines ways 232>231 b45 [] > [] first ['way:5', 'way:7', 'way:8']
+flat-149 lines ways 303>317 b45 [('way:65', 108)] > [] first ['way:0', 'way:1', 'way:3']
+flat-45 lines ways 209>209 b45 [] > [] first ['way:119', 'way:178']
+flat-53 lines ways 302>300 b45 [('way:312', 56)] > [] first ['way:40', 'way:87', 'way:88']
+flat-59 lines ways 305>299 b45 [] > [] first ['way:1', 'way:3', 'way:5']
+flat-65 lines ways 236>235 b45 [('way:96', 97)] > [] first ['way:1', 'way:3', 'way:5']
+plain-11 lines ways 317>311 b45 [('way:78', 111)] > [] first ['way:1', 'way:5', 'way:11']
+river-8 lines ways 235>235 b45 [('way:263', 121)] > [] first ['way:86', 'way:87', 'way:89']

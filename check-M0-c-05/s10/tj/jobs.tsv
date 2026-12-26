@@ -1,0 +1,30 @@
+tree-00	D	c-tree	flat:1 flat:2 flat:3 flat:4 flat:5 flat:6
+tree-01	D	c-tree	flat:7 flat:8 flat:9 flat:10 flat:11 flat:12
+tree-02	D	c-tree	flat:13 flat:14 flat:15 flat:16 flat:17 flat:18
+tree-03	D	c-tree	flat:19 flat:20 flat:21 flat:22 flat:23 flat:24
+tree-04	D	c-tree	flat:25 flat:26 flat:27 flat:28 flat:29 flat:30
+tree-05	D	c-tree	flat:31 flat:32 flat:33 flat:34 flat:35 flat:36
+tree-06	D	c-tree	flat:37 flat:38 flat:39 flat:40 flat:41 flat:42
+tree-07	D	c-tree	flat:43 flat:44 flat:45 flat:46 flat:47 flat:48
+tree-08	D	c-tree	flat:49 flat:50 flat:51 flat:52 flat:53 flat:54
+tree-09	D	c-tree	flat:55 flat:56 flat:57 flat:58 flat:59 flat:60
+tree-10	D	c-tree	flat:65 flat:83 flat:116 flat:144 flat:149 river:1
+tree-11	D	c-tree	river:2 river:3 river:4 river:5 river:6 river:7
+tree-12	D	c-tree	river:8 relief:1 relief:2 relief:3 relief:4 relief:5
+tree-13	D	c-tree	relief:6 plain:1 plain:2 plain:3 plain:4 plain:5
+tree-14	D	c-tree	plain:6 plain:7 plain:8 plain:9 plain:10 plain:11
+tree-15	D	c-tree	plain:12 plain:13 plain:14 plain:15 plain:16 plain:17
+tree-16	D	c-tree	plain:18 plain:19 plain:20
+treeX-00	D	c-treeX	plain:21 plain:22 plain:23 plain:24 plain:25 plain:26 plain:27 plain:28
+treeX-01	D	c-treeX	plain:29 plain:30 plain:31 plain:32 plain:33 plain:34 plain:35 plain:36
+treeX-02	D	c-treeX	plain:37 plain:38 plain:39 plain:40 plain:41 plain:42 plain:43 plain:44
+treeX-03	D	c-treeX	plain:45 ha900:1 ha900:2 ha900:3 ha900:4 ha900:5 ha900:6 ha900:7
+treeX-04	D	c-treeX	ha900:8 ha900:9 ha900:10 small:1 small:2 small:3 small:4 small:5
+treeX-05	D	c-treeX	small:6 small:7 small:8 small:9 small:10 rim:1 rim:2 rim:3
+baseX-00	B	c-baseX	plain:21 plain:22 plain:23 plain:24 plain:25 plain:26 plain:27 plain:28
+baseX-01	B	c-baseX	plain:29 plain:30 plain:31 plain:32 plain:33 plain:34 plain:35 plain:36
+baseX-02	B	c-baseX	plain:37 plain:38 plain:39 plain:40 plain:41 plain:42 plain:43 plain:44
+baseX-03	B	c-baseX	plain:45 ha900:1 ha900:2 ha900:3 ha900:4 ha900:5 ha900:6 ha900:7
+baseX-04	B	c-baseX	ha900:8 ha900:9 ha900:10 small:1 small:2 small:3 small:4 small:5
+baseX-05	B	c-baseX	small:6 small:7 small:8 small:9 small:10 rim:1 rim:2 rim:3
+baseS-00	B	c-baseS	flat:149 flat:65 plain:11 river:8 flat:7

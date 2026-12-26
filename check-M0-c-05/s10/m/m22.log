@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s10/M1/plat
+
+ ✓ |layout| test/growth/s5cd/crossed.test.ts (22 tests) 2315ms
+   ✓ property: behind a crossing no end lies before it, no leg turns by more than a step of its length, and the leg is legal at both ends, open and clear 403ms
+   ✓ a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round (3)
+     ✓ ways that the step may not cross (the crossing matrix: every one of them ranks above it) 633ms
+     ✓ ways that it crosses, with no reach for a near miss and no turn for a square foot 632ms
+     ✓ under the shipped rules, but for the areas where a foot was or is taken behind a crossing 457ms
+ ✓ |layout| test/growth/s5cd/legality.test.ts (49 tests) 1301ms
+   ✓ no strip thinner than a plot depth between parallel spines (4)
+     ✓ property: every accepted step is ≥ 30° off a spine or keeps the clearance from it 387ms
+   ✓ the destination bias turns a step at most the legal angle (C-0260 (3)) (2)
+     ✓ property: a biased step never turns more than the legal angle from its heading 326ms
+
+ Test Files  2 passed (2)
+      Tests  71 passed (71)
+   Start at  00:17:26
+   Duration  9.92s (transform 49%, tests 38%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.67s · 49% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s10/m/m22.json

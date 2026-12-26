@@ -1,0 +1,564 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s10/M3/plat
+
+ ❯ |layout| test/growth/s5cd/crossed.test.ts (22 tests | 13 failed) 2139ms
+   ❯ a near miss behind a crossing (9)
+     ✓ the hook: a way’s foot that lies before a way crossed a few metres before the step’s end is no near miss, and the crossing stays 7ms
+     × a foot ahead of the crossing, within the reach that is left, is joined in a T; the crossing stays, and the turn there is a step’s 18ms
+     × the reach is that of what is left: a foot within 0.35 of the whole step alone is no near miss 7ms
+     × the square foot is the foot of the crossing, not of the step’s start 4ms
+     × the legal angle is asked of the leg, at the way that it joins and at the way that it has crossed 3ms
+     × what stands before the foot is asked of the leg alone 1ms
+     × of two crossings the last one counts 8ms
+     ✓ a crossing at the step’s very end leaves nothing: no near miss, and the walk goes on 1ms
+     × one within twice the attraction distance of the crossing is none: the step ends on the way that it would have crossed 2ms
+   ❯ the square foot of a meeting behind a crossing (4)
+     ✓ before the crossing it is not taken: the T stands on the step’s own line 1ms
+     × ahead of it, it is taken, the turn read on the leg 1ms
+     ✓ nor where the leg to it leaves the crossed way under the legal angle, or something stands before it 1ms
+     × of a step that runs to a junction the turn is read off the line it runs on, not off its heading 1ms
+   ❯ the clearance is asked of the path as it is laid (3)
+     × a way beside the one leg or the other refuses the step, though it runs across the straight line between their ends 2ms
+     × so does one beside the crossing alone, where the bent path leaves the box of its two ends 2ms
+     × each leg is asked on its own what the way that the street left lies between 10ms
+   × property: behind a crossing no end lies before it, no leg turns by more than a step of its length, and the leg is legal at both ends, open and clear 85ms
+   ✓ a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round (3)
+     ✓ ways that the step may not cross (the crossing matrix: every one of them ranks above it) 817ms
+     ✓ ways that it crosses, with no reach for a near miss and no turn for a square foot 631ms
+     ✓ under the shipped rules, but for the areas where a foot was or is taken behind a crossing 442ms
+   ✓ laid by S5c’s own batch (2)
+     ✓ the hook of S9-1: the street goes on over the way that it crosses, and does not come back 45ms
+     ✓ a foot within twice the attraction distance of the crossing, which the insertion may lay before it: the street ends on the way it would have crossed, and its `to` is the last vertex of its line 45ms
+ ✓ |layout| test/growth/s5cd/legality.test.ts (49 tests) 1267ms
+   ✓ no strip thinner than a plot depth between parallel spines (4)
+     ✓ property: every accepted step is ≥ 30° off a spine or keeps the clearance from it 426ms
+   ✓ the destination bias turns a step at most the legal angle (C-0260 (3)) (2)
+     ✓ property: a biased step never turns more than the legal angle from its heading 333ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > a foot ahead of the crossing, within the reach that is left, is joined in a T; the crossing stays, and the turn there is a step’s
+AssertionError: expected [ 'T nearMiss', [ 2900, 500 ], …(2) ] to deeply equal [ 'T nearMiss', [ 2900, 500 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    "T nearMiss",
+    [
+      2900,
+      500,
+    ],
+-   1474,
++   978,
+    "way:3 1000,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:53:66
+     51|
+     52|   it('a foot ahead of the crossing, within the reach that is left, is …
+     53|     expect.soft(read([across('way:3', 1_000), tip(2_900, 500)])).toEqu…
+       |                                                                  ^
+     54|     expect(Math.atan2(500, 1_900)).toBeLessThan(2_000 / LEAST);
+     55|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the reach is that of what is left: a foot within 0.35 of the whole step alone is no near miss
+AssertionError: expected [ 'T nearMiss', [ 2900, 500 ], …(2) ] to deeply equal [ 'T nearMiss', [ 2900, 500 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    "T nearMiss",
+    [
+      2900,
+      500,
+    ],
+-   2019,
++   978,
+    "way:3 1540,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:61:66
+     59|     expect.soft(read([across('way:3', 2_000), tip(2_900, 500)])).toEqu…
+     60|     expect.soft(read([across('way:3', 1_560), tip(2_900, 500)])).toEqu…
+     61|     expect.soft(read([across('way:3', 1_540), tip(2_900, 500)])).toEqu…
+       |                                                                  ^
+     62|   });
+     63|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the square foot is the foot of the crossing, not of the step’s start
+AssertionError: expected [ 'T nearMiss', [ 3031, -739 ], …(2) ] to deeply equal [ 'T nearMiss', [ 3031, -739 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    "T nearMiss",
+    [
+      3031,
+      -739,
+    ],
+-   -2000,
++   -1371,
+    "way:3 1000,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:68:52
+     66|     const b = across('way:9', 3_300, 70, 20_000, 20_000, 'primary');
+     67|     const d = 2_300 * Math.sin(70 * DEG);
+     68|     expect.soft(read([across('way:3', 1_000), b])).toEqual(['T nearMis…
+       |                                                    ^
+     69|     // where that turn is more than what is left may make (700 cm ÷ 25…
+     70|     const c = across('way:9', 3_100, 70, 20_000, 20_000, 'primary');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the square foot is the foot of the crossing, not of the step’s start
+AssertionError: expected [ 'T nearMiss', [ 3088, -32 ], …(2) ] to deeply equal [ 'T nearMiss', [ 3088, -32 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    "T nearMiss",
+    [
+      3088,
+      -32,
+    ],
+-   NumberCloseTo -233 (-1 digits),
++   -60,
+    "way:3 2300,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:73:52
+     71|     const e = 100 * Math.cos(70 * DEG);
+     72|     const foot: Pt = [Math.round(3_100 - e * Math.cos(70 * DEG)), Math…
+     73|     expect.soft(read([across('way:3', 2_300), c])).toEqual(['T nearMis…
+       |                                                    ^
+     74|   });
+     75|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the legal angle is asked of the leg, at the way that it joins and at the way that it has crossed
+AssertionError: expected [ 'T nearMiss', [ 2900, 500 ], …(2) ] to deeply equal [ 'T nearMiss', [ 2900, 500 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    "T nearMiss",
+    [
+      2900,
+      500,
+    ],
+-   1474,
++   978,
+    "way:3 1000,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:79:70
+     77|     // 14.7 degrees up from the crossing, 9.8 from the start: 27.3 and…
+     78|     expect.soft(read([across('way:3', 1_000), tip(2_900, 500, 42)])).t…
+     79|     expect.soft(read([across('way:3', 1_000), tip(2_900, 500, 45)])).t…
+       |                                                                      ^
+     80|     // the crossed way at 40 degrees: crossed at 40, left at 25.3; at …
+     81|     expect.soft(read([across('way:3', 1_000, 40), tip(2_900, 500, 100)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the legal angle is asked of the leg, at the way that it joins and at the way that it has crossed
+AssertionError: expected [ 'T nearMiss', [ 2900, 500 ], …(2) ] to deeply equal [ 'T nearMiss', [ 2900, 500 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    "T nearMiss",
+    [
+      2900,
+      500,
+    ],
+-   1474,
++   978,
+    "way:3 1000,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:82:75
+     80|     // the crossed way at 40 degrees: crossed at 40, left at 25.3; at …
+     81|     expect.soft(read([across('way:3', 1_000, 40), tip(2_900, 500, 100)…
+     82|     expect.soft(read([across('way:3', 1_000, 45), tip(2_900, 500, 100)…
+       |                                                                           ^
+     83|   });
+     84|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > what stands before the foot is asked of the leg alone
+AssertionError: expected [ 'T nearMiss', [ 2900, 500 ], …(2) ] to deeply equal [ 'T nearMiss', [ 2900, 500 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    "T nearMiss",
+    [
+      2900,
+      500,
+    ],
+-   1474,
++   978,
+    "way:3 1000,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:90:94
+     88|     expect.soft(read([across('way:3', 1_000), tip(2_900, 500), bar([1_…
+     89|     // across the straight path from the start to the foot, which the …
+     90|     expect.soft(read([across('way:3', 1_000), tip(2_900, 500), bar([58…
+       |                                                                                              ^
+     91|   });
+     92|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > of two crossings the last one counts
+AssertionError: expected [ 'T nearMiss', [ 2900, 500 ], …(3) ] to deeply equal [ 'T nearMiss', [ 2900, 500 ], …(3) ]
+
+- Expected
++ Received
+
+@@ -2,9 +2,9 @@
+    "T nearMiss",
+    [
+      2900,
+      500,
+    ],
+-   1474,
++   978,
+    "way:3 500,0",
+    "way:4 1000,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:95:50
+     93|   it('of two crossings the last one counts', () => {
+     94|     const two = [across('way:3', 500), across('way:4', 1_000)];
+     95|     expect.soft(read([...two, tip(2_900, 500)])).toEqual(['T nearMiss'…
+       |                                                  ^
+     96|     // 0.35 of 2 500 cm holds the foot, 0.35 of 1 000 does not
+     97|     expect.soft(read([across('way:3', 500), across('way:4', 2_000), ti…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/19]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > one within twice the attraction distance of the crossing is none: the step ends on the way that it would have crossed
+AssertionError: expected [ 'T nearMiss', [ 3005, 7 ], 13, …(1) ] to deeply equal [ Array(4) ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    "T nearMiss",
+    [
+      3005,
+      7,
+    ],
+-   739,
++   13,
+    "way:3 2951,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:110:64
+    108|     // 45.7 cm from the crossing at 2 960; 54.4 from one at 2 951
+    109|     expect.soft(read([across('way:3', 2_960), tip(3_005, 8)])).toEqual…
+    110|     expect.soft(read([across('way:3', 2_951), tip(3_005, 7)])).toEqual…
+       |                                                                ^
+    111|     // the crossing before it stays
+    112|     expect.soft(read([across('way:4', 1_000), across('way:3', 2_960), …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/19]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > the square foot of a meeting behind a crossing > ahead of it, it is taken, the turn read on the leg
+AssertionError: expected [ Array(4) ] to deeply equal [ 'T hit', …(3) ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    "T hit",
+    [
+      2478,
+      -689,
+    ],
+-   -2500,
++   -1554,
+    "way:3 1000,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:128:52
+    126|     const d = 1_800 * Math.sin(65 * DEG);
+    127|     const b = across('way:9', 2_800, 65, 20_000, 20_000, 'primary');
+    128|     expect.soft(read([across('way:3', 1_000), b])).toEqual(['T hit', […
+       |                                                    ^
+    129|     expect.soft(read([across('way:3', 2_000), b])).toEqual(['T hit', […
+    130|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/19]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > the square foot of a meeting behind a crossing > of a step that runs to a junction the turn is read off the line it runs on, not off its heading
+AssertionError: expected [ 'T hit', [ 2316, -349 ], -857, …(1) ] to deeply equal [ Array(4) ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    "T hit",
+    [
+      2316,
+      -349,
+    ],
+-   -1822,
++   -857,
+    "way:3 1000,84",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:146:28
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/19]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > the clearance is asked of the path as it is laid > a way beside the one leg or the other refuses the step, though it runs across the straight line between their ends
+AssertionError: expected [ 'T nearMiss', [ 2900, 500 ], …(2) ] to deeply equal [ 'T nearMiss', [ 2900, 500 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    "T nearMiss",
+    [
+      2900,
+      500,
+    ],
+-   1474,
++   978,
+    "way:3 1000,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:161:47
+    159|     expect.soft(near(beside(300, -100, -25))).toBe('parallel');
+    160|     expect.soft(near(beside(1_700, 350, 42))).toBe('parallel');
+    161|     expect.soft(near(beside(300, -100, -35))).toEqual(joined);
+       |                                               ^
+    162|     expect.soft(near(beside(1_700, 350, 46))).toEqual(joined);
+    163|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/19]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > the clearance is asked of the path as it is laid > a way beside the one leg or the other refuses the step, though it runs across the straight line between their ends
+AssertionError: expected [ 'T nearMiss', [ 2900, 500 ], …(2) ] to deeply equal [ 'T nearMiss', [ 2900, 500 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    "T nearMiss",
+    [
+      2900,
+      500,
+    ],
+-   1474,
++   978,
+    "way:3 1000,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:162:47
+    160|     expect.soft(near(beside(1_700, 350, 42))).toBe('parallel');
+    161|     expect.soft(near(beside(300, -100, -35))).toEqual(joined);
+    162|     expect.soft(near(beside(1_700, 350, 46))).toEqual(joined);
+       |                                               ^
+    163|   });
+    164|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/19]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > the clearance is asked of the path as it is laid > so does one beside the crossing alone, where the bent path leaves the box of its two ends
+AssertionError: expected [ 'T nearMiss', [ 1788, 861 ], …(2) ] to deeply equal [ 'T nearMiss', [ 1788, 861 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    "T nearMiss",
+    [
+      1788,
+      861,
+    ],
+-   -1000,
++   2571,
+    "way:3 1000,1000",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:173:25
+    171|     const b = line([Math.round(foot.x - 9_000 * Math.sin(t)), Math.rou…
+    172|     const at = (extra: Feature[]): unknown => read([w, b, ...extra], {…
+    173|     expect.soft(at([])).toEqual(['T nearMiss', [Math.round(foot.x), Ma…
+       |                         ^
+    174|     expect.soft(at([line([700, 1_280], [980, 1_280], 'way:6')])).toBe(…
+    175|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/19]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > the clearance is asked of the path as it is laid > each leg is asked on its own what the way that the street left lies between
+AssertionError: expected [ 'T hit', [ 609, 524 ], 4075, …(1) ] to deeply equal [ 'T hit', [ 609, 524 ], 5950, …(1) ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    "T hit",
+    [
+      609,
+      524,
+    ],
+-   5950,
++   4075,
+    "way:3 300,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:184:36
+    182|     const first = { step: { class: 'lane' as const, stepCm: 1_700, ste…
+    183|     const to = ['T hit', [609, 524], 5_950, 'way:3 300,0'];
+    184|     expect.soft(read(left, first)).toEqual(to);
+       |                                    ^
+    185|     expect.soft(read([...left, line([-1_500, 150], [-60, 150], 'way:6'…
+    186|     // on the leg's own side of way:0 it refuses the step
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/19]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > the clearance is asked of the path as it is laid > each leg is asked on its own what the way that the street left lies between
+AssertionError: expected [ 'T hit', [ 609, 524 ], 4075, …(1) ] to deeply equal [ 'T hit', [ 609, 524 ], 5950, …(1) ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    "T hit",
+    [
+      609,
+      524,
+    ],
+-   5950,
++   4075,
+    "way:3 300,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:185:83
+    183|     const to = ['T hit', [609, 524], 5_950, 'way:3 300,0'];
+    184|     expect.soft(read(left, first)).toEqual(to);
+    185|     expect.soft(read([...left, line([-1_500, 150], [-60, 150], 'way:6'…
+       |                                                                                   ^
+    186|     // on the leg's own side of way:0 it refuses the step
+    187|     expect.soft(read([...left, line([60, -150], [280, -150], 'way:6')]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/19]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > the clearance is asked of the path as it is laid > each leg is asked on its own what the way that the street left lies between
+AssertionError: expected [ 'T nearMiss', [ 2271, 919 ], …(2) ] to deeply equal [ 'T nearMiss', [ 2271, 919 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    "T nearMiss",
+    [
+      2271,
+      919,
+    ],
+-   5000,
++   2203,
+    "way:3 1500,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:197:95
+    195|     const later = { step: { class: 'lane' as const, origin: { way: 'wa…
+    196|     const joinedAt = ['T nearMiss', [2_271, 919], 5_000, 'way:3 1500,0…
+    197|     expect.soft(read([...bent2, line(...seg(...off(400, 100), 95, 80, …
+       |                                                                                               ^
+    198|     expect.soft(read([...bent2, line(...seg(...off(400, 100), 95, 80, …
+    199|     expect.soft(read([...bent2, beside2], later)).toBe('parallel');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/19]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > the clearance is asked of the path as it is laid > each leg is asked on its own what the way that the street left lies between
+AssertionError: expected [ 'T nearMiss', [ 2271, 919 ], …(2) ] to deeply equal [ 'T nearMiss', [ 2271, 919 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    "T nearMiss",
+    [
+      2271,
+      919,
+    ],
+-   5000,
++   2203,
+    "way:3 1500,0",
+  ]
+
+ ❯ test/growth/s5cd/crossed.test.ts:198:104
+    196|     const joinedAt = ['T nearMiss', [2_271, 919], 5_000, 'way:3 1500,0…
+    197|     expect.soft(read([...bent2, line(...seg(...off(400, 100), 95, 80, …
+    198|     expect.soft(read([...bent2, line(...seg(...off(400, 100), 95, 80, …
+       |                                                                                                        ^
+    199|     expect.soft(read([...bent2, beside2], later)).toBe('parallel');
+    200|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/19]⎯
+
+ FAIL  |layout| test/growth/s5cd/crossed.test.ts > property: behind a crossing no end lies before it, no leg turns by more than a step of its length, and the leg is legal at both ends, open and clear
+Error: Property failed after 6 tests
+{ seed: 20261226, path: "5:0:1:1:0:1:2:0:2:2:3:0:0:0:0:1:4:2:4:3:1:7:7:7:9:8:9:8:7:8:0:1:0:1:0:2:0:7:9:5:8", endOnFailure: true }
+Counterexample: [{"heading":0,"cls":"secondary","crossed":[{"x":100,"deg":32}],"other":[{"x":1000,"y":0,"deg":30,"l":0,"m":4834}]}]
+Shrunk 40 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/growth/s5cd/crossed.test.ts:213:6
+    211| it('property: behind a crossing no end lies before it, no leg turns by…
+    212|   let moved = 0;
+    213|   fc.assert(
+       |      ^
+    214|     fc.property(areas, ({ heading, cls, crossed, other }) => {
+    215|       const dir = { x: Math.cos(heading), y: Math.sin(heading) };
+
+Caused by: AssertionError: the heading: expected 0.1707351990748519 to be less than 0.004450536508353284
+ ❯ test/growth/s5cd/crossed.test.ts:241:139
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/growth/s5cd/crossed.test.ts:213:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/19]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  13 failed | 58 passed (71)
+   Start at  00:16:24
+   Duration  9.62s (transform 49%, tests 37%, import 14%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.53s · 49% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s10/m/m09.json

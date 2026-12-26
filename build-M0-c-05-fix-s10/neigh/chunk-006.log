@@ -1,0 +1,52 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/plan/commit.test.ts (16 tests) 17089ms
+   ✓ a plan refused is made again without its lane (line 2) (4)
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, alone 766ms
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three 624ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three 469ms
+   ✓ today's form at the end (line 2) (4)
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone 1465ms
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three 1295ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, alone 791ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, in a group of three 929ms
+   ✓ what a grouped run hands on (line 1) (4)
+     ✓ two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, as the arena's ladder cuts 419ms
+     ✓ two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, with every switch on 450ms
+     ✓ today's form cuts the first of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 3676ms
+     ✓ today's form cuts the second of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 3718ms
+   ✓ a record the door refuses (2)
+     ✓ after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, alone 773ms
+     ✓ after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, in a group of three 915ms
+ ✓ |layout| test/infill/plan/groups.test.ts (10 tests) 8783ms
+   ✓ districts in groups (line 2) (6)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 595ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 499ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2247ms
+     ✓ a district planned again after a refusal keeps them too (round S12, line 2) 2528ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 2843ms
+ ✓ |layout| test/infill/fabric/splitSeeds.test.ts (11 tests) 7106ms
+   ✓ a split child’s seed lies inside the parent’s kerb at the cut, on its side of the spine (J318, C-0338) (5)
+     ✓ fixture seed 4: the face splits; each child's seed lies in the block's part on its side, never in the other component 1733ms
+     ✓ fixture seed 2: the face splits; each child's seed lies in the block's part on its side, never in the other component 2053ms
+   ✓ the CITY reproductions: integrated 4 and 7, fusion 3 (J318) — red before, green after (4)
+     ✓ fusion 3 block:9hfkbahxmkdbk: each side's part of the kerb at the cut holds exactly one seed — the recorded ones after, not before; kerbSeed with the parent on the rebuilt arena 314ms
+   ✓ a split child whose kerb holds no part of the parent’s records no seed — fewer seeds than L1 faces, never a wrong one (notes N-26 C11; queue row L25) (2)
+     ✓ fixture seed 4: every back-lane / through-alley block records no seed, every other block its one; S8 commits 925ms
+     ✓ fixture seed 2: every back-lane / through-alley block records no seed, every other block its one; S8 commits 1362ms
+ ✓ |layout| test/infill/fabric/stage.test.ts (8 tests) 2631ms
+   ✓ S8 over two districts sharing an arterial (7)
+     ✓ each lane’s width reaches the kerb: the width map holds it, and every block’s kerb keeps half of it off the lane’s centreline 764ms
+     ✓ two runs of one input give equal outputs and equal arenas 1192ms
+   ✓ a district whose fabric no strategy is registered for (1)
+     ✓ is refused, reported not_built, and the others are cut 594ms
+ ✓ |layout| test/infill/fabric/strips.test.ts (4 tests) 69ms
+ ✓ |layout| test/infill/fabric/width.test.ts (8 tests) 56ms
+
+ Test Files  6 passed (6)
+      Tests  57 passed (57)
+   Start at  23:34:53
+   Duration  50.35s (tests 72%, import 19%, transform 9%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-05-fix-s10/neigh/chunk-006.json

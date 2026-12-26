@@ -1,0 +1,29 @@
+tree: tests 298 red 23 | base: tests 276 red 23
+red on the tree and not on the base: []
+red on the base and not on the tree: []
+SAME WORDS  capacity.test.ts > the plain fixture takes no top-up (the stand-in demand, C-0016) the ramp reaches as far as | AssertionError: expected 0 to be greater than 0
+SAME WORDS  city.test.ts > S5 on the flat fixture seed 1 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth" | AssertionError: expected false to be true // Object.is equality
+SAME WORDS  city.test.ts > S5 on the flat fixture seed 1 {}: streets in their stage, no wall crossed, records = arena | AssertionError: expected false to be true // Object.is equality
+SAME WORDS  city.test.ts > S5 on the flat fixture seed 2 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth" | AssertionError: expected false to be true // Object.is equality
+SAME WORDS  draws.test.ts > Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage | AssertionError: expected [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] to deeply equal [ [ 1, +0, +0 ], [ 2, +0, +0 ]
+SAME WORDS  draws.test.ts > Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage | AssertionError: expected [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] to deeply equal [ [ 1, +0, +0 ], [ 2, +0, +0 ]
+SAME WORDS  draws.test.ts > Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage | AssertionError: expected [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] to deeply equal [ [ 1, +0, +0 ], [ 2, +0, +0 ]
+SAME WORDS  prune.test.ts > the prune and trim on the CITY town (frame 900 ha) seed 2: arterials untouched; trims at t | AssertionError: expected 4.549907567808802 to be less than 2
+SAME WORDS  rim.test.ts > S5d's rim hands the trim provisional streets (the small fixture, seed 1, stage 3 asked for | AssertionError: way:51: expected 3504.6924258770555 to be close to 3505.5807178112477, received difference is 
+SAME WORDS  rim.test.ts > S5d's rim hands the trim provisional streets (the small fixture, seed 1, stage 3 asked for | AssertionError: expected [ 'way:47', 'way:48', 'way:49', …(30) ] to deeply equal [ 'way:22', 'way:23', 'way:24
+SAME WORDS  rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) seed 28: way:2 | AssertionError: expected [ undefined, undefined ] to deeply equal [ 59826, 9609 ]
+SAME WORDS  rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) seed 31: `way: | AssertionError: expected undefined to deeply equal { x: 61851, y: -7252 }
+SAME WORDS  rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) seed 54: way:2 | AssertionError: expected [ undefined, undefined ] to deeply equal [ -55601, 19040 ]
+SAME WORDS  seeds.test.ts > Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — th | AssertionError: expected 59 to be +0 // Object.is equality
+SAME WORDS  seeds.test.ts > Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — th | AssertionError: expected 48 to be +0 // Object.is equality
+SAME WORDS  seeds.test.ts > Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — th | AssertionError: expected 59 to be +0 // Object.is equality
+SAME WORDS  trim.test.ts > the trim on a town whose street it read from the wrong end (Q247) flat CITY, integrated se | AssertionError: expected 1003.0611717574031 to be close to 3013.81, received difference is 2010.7488282425968,
+SAME WORDS  trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, n | AssertionError: expected [ 62, 26 ] to deeply equal [ 13, 11 ]
+SAME WORDS  trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, n | AssertionError: expected [ 70, 36 ] to deeply equal [ 9, 9 ]
+SAME WORDS  intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) over the thr | AssertionError: expected { crossing: +0, wall: +0, …(2) } to deeply equal { crossing: 1, wall: 2, …(2) }
+SAME WORDS  intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) plain seed 2 | AssertionError: expected +0 to be 1 // Object.is equality
+SAME WORDS  intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) plain seed 4 | AssertionError: expected +0 to be 1 // Object.is equality
+SAME WORDS  intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) plain seed 6 | AssertionError: expected +0 to be 1 // Object.is equality
+same words, whole message: 23 of 23
+tests of the tree that the base has not: ['packages/layout/test/growth/s5cd/crossed.test.ts']
+not run/skipped on the tree: []

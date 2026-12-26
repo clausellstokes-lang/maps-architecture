@@ -1,0 +1,106 @@
+green   0 control
+RED    6 length: the whole step
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > a crossing at the step’s very end leaves nothing: no near miss, and the walk goes on
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > of two crossings the last one counts
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the reach is that of what is left: a foot within 0.35 of the whole step alone is no near miss
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round > under the shipped rules, but for the areas where a foot was or is taken behind a crossing
+RED    6 reach: of the whole step
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > a crossing at the step’s very end leaves nothing: no near miss, and the walk goes on
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > of two crossings the last one counts
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the reach is that of what is left: a foot within 0.35 of the whole step alone is no near miss
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round > under the shipped rules, but for the areas where a foot was or is taken behind a crossing
+green   0 side: near miss asked from the start
+RED    6 side: the meeting's square foot is the start's
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round > under the shipped rules, but for the areas where a foot was or is taken behind a crossing
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > laid by S5c’s own batch > a foot within twice the attraction distance of the crossing, which the insertion may lay before it: the street ends on the way it would have crossed, and its `to` is the last vertex of its line
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > property: behind a crossing no end lies before it, no leg turns by more than a step of its length, and the leg is legal at both ends, open and clear
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > the square foot of a meeting behind a crossing > ahead of it, it is taken, the turn read on the leg
+RED    4 side: the near miss's square foot is the start's
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the legal angle is asked of the leg, at the way that it joins and at the way that it has crossed
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the square foot is the foot of the crossing, not of the step’s start
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > property: behind a crossing no end lies before it, no leg turns by more than a step of its length, and the leg is legal at both ends, open and clear
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > the clearance is asked of the path as it is laid > so does one beside the crossing alone, where the bent path leaves the box of its two ends
+RED    6 turn: the whole step's
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the square foot is the foot of the crossing, not of the step’s start
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round > under the shipped rules, but for the areas where a foot was or is taken behind a crossing
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > property: behind a crossing no end lies before it, no leg turns by more than a step of its length, and the leg is legal at both ends, open and clear
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > the square foot of a meeting behind a crossing > ahead of it, it is taken, the turn read on the leg
+RED    1 turn: off the heading, not the line
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > the square foot of a meeting behind a crossing > of a step that runs to a junction the turn is read off the line it runs on, not off its heading
+RED    2 angle at the way joined: from the start
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the legal angle is asked of the leg, at the way that it joins and at the way that it has crossed
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round > under the shipped rules, but for the areas where a foot was or is taken behind a crossing
+RED    4 angle at the crossing not asked
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the legal angle is asked of the leg, at the way that it joins and at the way that it has crossed
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round > under the shipped rules, but for the areas where a foot was or is taken behind a crossing
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > property: behind a crossing no end lies before it, no leg turns by more than a step of its length, and the leg is legal at both ends, open and clear
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > the square foot of a meeting behind a crossing > nor where the leg to it leaves the crossed way under the legal angle, or something stands before it
+RED    4 angle at the crossing: from the start
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the legal angle is asked of the leg, at the way that it joins and at the way that it has crossed
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round > under the shipped rules, but for the areas where a foot was or is taken behind a crossing
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > property: behind a crossing no end lies before it, no leg turns by more than a step of its length, and the leg is legal at both ends, open and clear
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > the square foot of a meeting behind a crossing > nor where the leg to it leaves the crossed way under the legal angle, or something stands before it
+RED   13 blocked: from the start
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > a foot ahead of the crossing, within the reach that is left, is joined in a T; the crossing stays, and the turn there is a step’s
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > of two crossings the last one counts
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the legal angle is asked of the leg, at the way that it joins and at the way that it has crossed
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the reach is that of what is left: a foot within 0.35 of the whole step alone is no near miss
+RED    4 blocked: not asked behind a crossing
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > what stands before the foot is asked of the leg alone
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round > under the shipped rules, but for the areas where a foot was or is taken behind a crossing
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > property: behind a crossing no end lies before it, no leg turns by more than a step of its length, and the leg is legal at both ends, open and clear
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > the square foot of a meeting behind a crossing > nor where the leg to it leaves the crossed way under the legal angle, or something stands before it
+RED   11 heading: from the start
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > a foot ahead of the crossing, within the reach that is left, is joined in a T; the crossing stays, and the turn there is a step’s
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > of two crossings the last one counts
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the legal angle is asked of the leg, at the way that it joins and at the way that it has crossed
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the reach is that of what is left: a foot within 0.35 of the whole step alone is no near miss
+RED   11 heading: the step's
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > a foot ahead of the crossing, within the reach that is left, is joined in a T; the crossing stays, and the turn there is a step’s
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > of two crossings the last one counts
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the legal angle is asked of the leg, at the way that it joins and at the way that it has crossed
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the reach is that of what is left: a foot within 0.35 of the whole step alone is no near miss
+RED    3 the first crossing for the last
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > of two crossings the last one counts
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round > under the shipped rules, but for the areas where a foot was or is taken behind a crossing
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > property: behind a crossing no end lies before it, no leg turns by more than a step of its length, and the leg is legal at both ends, open and clear
+RED    4 clearance: on the straight line
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round > under the shipped rules, but for the areas where a foot was or is taken behind a crossing
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > property: behind a crossing no end lies before it, no leg turns by more than a step of its length, and the leg is legal at both ends, open and clear
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > the clearance is asked of the path as it is laid > a way beside the one leg or the other refuses the step, though it runs across the straight line between their ends
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > the clearance is asked of the path as it is laid > so does one beside the crossing alone, where the bent path leaves the box of its two ends
+RED    3 clearance: the second leg alone
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round > under the shipped rules, but for the areas where a foot was or is taken behind a crossing
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > property: behind a crossing no end lies before it, no leg turns by more than a step of its length, and the leg is legal at both ends, open and clear
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > the clearance is asked of the path as it is laid > a way beside the one leg or the other refuses the step, though it runs across the straight line between their ends
+RED    4 clearance: the first leg alone
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round > under the shipped rules, but for the areas where a foot was or is taken behind a crossing
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > property: behind a crossing no end lies before it, no leg turns by more than a step of its length, and the leg is legal at both ends, open and clear
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > the clearance is asked of the path as it is laid > a way beside the one leg or the other refuses the step, though it runs across the straight line between their ends
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > the clearance is asked of the path as it is laid > so does one beside the crossing alone, where the bent path leaves the box of its two ends
+RED    1 clearance: the crossing not in the box
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > the clearance is asked of the path as it is laid > so does one beside the crossing alone, where the bent path leaves the box of its two ends
+green   0 clearance: the side left read at the end for both legs
+green   0 clearance: the way between read on the straight line
+RED    1 too near: joined all the same
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > laid by S5c’s own batch > a foot within twice the attraction distance of the crossing, which the insertion may lay before it: the street ends on the way it would have crossed, and its `to` is the last vertex of its line
+RED   13 too near: asked of every foot
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > a foot ahead of the crossing, within the reach that is left, is joined in a T; the crossing stays, and the turn there is a step’s
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > of two crossings the last one counts
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the legal angle is asked of the leg, at the way that it joins and at the way that it has crossed
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the reach is that of what is left: a foot within 0.35 of the whole step alone is no near miss
+RED    1 too near: the crossing kept
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > laid by S5c’s own batch > a foot within twice the attraction distance of the crossing, which the insertion may lay before it: the street ends on the way it would have crossed, and its `to` is the last vertex of its line
+green   0 too near: said a near miss
+green   0 the near side read from the start
+green   0 left not held at nothing
+RED   13 no foot behind a crossing at all
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > a foot ahead of the crossing, within the reach that is left, is joined in a T; the crossing stays, and the turn there is a step’s
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > of two crossings the last one counts
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the legal angle is asked of the leg, at the way that it joins and at the way that it has crossed
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the reach is that of what is left: a foot within 0.35 of the whole step alone is no near miss
+RED   16 THE BASE
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > a crossing at the step’s very end leaves nothing: no near miss, and the walk goes on
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > a foot ahead of the crossing, within the reach that is left, is joined in a T; the crossing stays, and the turn there is a step’s
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > of two crossings the last one counts
+          FAIL  |layout| test/growth/s5cd/crossed.test.ts > a near miss behind a crossing > the hook: a way’s foot that lies before a way crossed a few metres before the step’s end is no near miss, and the crossing stays

@@ -1,0 +1,34 @@
+control	rc 0	SURVIVES	0 red	the tree as it stands	
+base	rc 1	KILLED	18 red	the base's whole legality.ts	crossed.test.ts: a near miss behind a crossing the hook: a way’s foot that lies before 
+m01	rc 1	KILLED	5 red	length: the leg is as long as the whole step	crossed.test.ts: a near miss behind a crossing the reach is that of what is left: a foo
+m02	rc 1	KILLED	5 red	reach: snapShare of the whole step	crossed.test.ts: a near miss behind a crossing the reach is that of what is left: a foo
+m03	rc 0	SURVIVES	0 red	side: the near miss is ahead of the step's start	
+m04	rc 1	KILLED	3 red	side: the square foot may lie behind the leg's start	crossed.test.ts: property: behind a crossing no end lies before it, no leg turns by mor
+m05	rc 1	KILLED	14 red	start: the leg begins at the step's start (foot, side, blocked, ignored read from there)	crossed.test.ts: a near miss behind a crossing a foot ahead of the crossing, within the
+m06	rc 1	KILLED	6 red	turn: the whole step's greatest turn	crossed.test.ts: a near miss behind a crossing the square foot is the foot of the cross
+m07	rc 1	KILLED	3 red	angle: the near miss's angle read on the line from the step's start	crossed.test.ts: a near miss behind a crossing the legal angle is asked of the leg, at 
+m08	rc 1	KILLED	15 red	blocked: the path asked is the straight line from the step's start	crossed.test.ts: a near miss behind a crossing a foot ahead of the crossing, within the
+m09	rc 1	KILLED	13 red	heading: handed back as that of the line from the step's start	crossed.test.ts: a near miss behind a crossing a foot ahead of the crossing, within the
+m10	rc 1	KILLED	4 red	the first crossing taken for the last	crossed.test.ts: a near miss behind a crossing of two crossings the last one counts
+m11	rc 1	KILLED	5 red	the clearance on the straight line	crossed.test.ts: the clearance is asked of the path as it is laid a way beside the one 
+m12	rc 1	KILLED	4 red	the clearance on the leg from the crossing alone	crossed.test.ts: the clearance is asked of the path as it is laid a way beside the one 
+m13	rc 1	KILLED	5 red	the clearance on the leg to the crossing alone	crossed.test.ts: the clearance is asked of the path as it is laid a way beside the one 
+m14	rc 1	KILLED	4 red	the leg may leave its crossing under the legal angle	crossed.test.ts: a near miss behind a crossing the legal angle is asked of the leg, at 
+m15	rc 1	KILLED	2 red	a foot beside the crossing is joined all the same (point 1 open)	crossed.test.ts: a near miss behind a crossing one within twice the attraction distance
+m16	rc 1	KILLED	2 red	the distance of point 1 at 30 cm	crossed.test.ts: a near miss behind a crossing one within twice the attraction distance
+m17	rc 1	KILLED	1 red	the distance of point 1 at 60 cm	crossed.test.ts: a near miss behind a crossing one within twice the attraction distance
+m18	rc 1	KILLED	1 red	the step ends on the FIRST way crossed, not the last	crossed.test.ts: a near miss behind a crossing one within twice the attraction distance
+m19	rc 1	KILLED	1 red	the step that ends on the way crossed keeps `nearMiss` and the foot's way	crossed.test.ts: a near miss behind a crossing one within twice the attraction distance
+m20	rc 1	KILLED	1 red	the crossings before the last are dropped where the end is moved	crossed.test.ts: a near miss behind a crossing of two crossings the last one counts
+m21	rc 0	SURVIVES	0 red	near miss: the ways ignored are those that hold the step's start	
+m22	rc 0	SURVIVES	0 red	near miss: the arms at the foot skipped as from the step's start	
+m23	rc 0	SURVIVES	0 red	the meeting's square foot within the whole step's length	
+m24	rc 1	KILLED	1 red	the near miss's square foot within the whole step's length and reach	crossed.test.ts: a step that crosses nothing, or that crosses and whose end nothing mov
+m25	rc 1	KILLED	6 red	the meeting's square foot read from the step's start, as before the round	crossed.test.ts: the square foot of a meeting behind a crossing before the crossing it 
+m26	rc 1	KILLED	14 red	the near miss read from the step's start, as before the round	crossed.test.ts: a near miss behind a crossing the hook: a way’s foot that lies before 
+m27	rc 1	KILLED	1 red	the leg's line is the heading, not the line a snapped step runs on	crossed.test.ts: the square foot of a meeting behind a crossing of a step that runs to 
+m28	rc 0	SURVIVES	0 red	what is left may be negative (no floor at 0)	
+m29	rc 1	KILLED	1 red	the box of the clearance without the crossing	crossed.test.ts: the clearance is asked of the path as it is laid so does one beside th
+m30	rc 1	KILLED	5 red	the bend is not recorded for the meeting's square foot or the near miss: the heading is the leg's, the clearance the straight line's	crossed.test.ts: the clearance is asked of the path as it is laid a way beside the one 
+m31	rc 1	KILLED	8 red	the turn at the crossing unbounded for the square foot	crossed.test.ts: a near miss behind a crossing the square foot is the foot of the cross
+m32	rc 1	KILLED	2 red	the leg's legal angle at the way joined read on the step's own line	crossed.test.ts: a step that crosses nothing, or that crosses and whose end nothing mov

@@ -1,0 +1,5 @@
+48 runs on both sides: 46 equal (every field but the time), 2 differ
+   ha900:4 moves 1 differing verdicts; first: street 41 step 4 from (24729, 18566) L 3453: base: T/nearMiss on way:18 behind way:83, turn 64 deg (foot ahead); tree: reject parallel  faults 0
+   plain:42 moves 1 differing verdicts; first: street 1 step 4 from (-43388, -6458) L 3550: base: T/nearMiss on way:69 behind way:72, turn 80 deg (foot ahead); tree: None/None meets None X['way:72'] on its own line  faults 0
+census base {'runs': 48, 'errors': 0, 'refused': 0, 'batchRefused': 0, 'pruneRefused': 0, 'rimPruneRefused': 0, 'unmarked': 0, 'fnumReject': 9, 'bugs': 0, 'stray': 0}
+census tree {'runs': 48, 'errors': 0, 'refused': 0, 'batchRefused': 0, 'pruneRefused': 0, 'rimPruneRefused': 0, 'unmarked': 0, 'fnumReject': 9, 'bugs': 0, 'stray': 0}

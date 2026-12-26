@@ -1,0 +1,20 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/planner/fillet.test.ts (9 tests) 426ms
+ ✓ |layout| test/infill/planner/faceset.test.ts (8 tests) 348ms
+ ✓ |layout| test/infill/planner/ends.test.ts (22 tests) 233ms
+ ✓ |layout| test/infill/planner/holed.test.ts (8 tests) 164ms
+ ✓ |layout| test/infill/planner/determinism.test.ts (12 tests) 103ms
+ ✓ |layout| test/infill/planner/frame.test.ts (7 tests) 18ms
+
+ Test Files  6 passed (6)
+      Tests  66 passed (66)
+   Start at  23:35:22
+   Duration  6.82s (transform 46%, import 29%, tests 21%, setup 3%)
+
+  Transform  |layout| transforming modules took 2.78s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-05-fix-s10/neigh/chunk-008.json

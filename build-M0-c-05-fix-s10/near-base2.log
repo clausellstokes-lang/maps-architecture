@@ -1,0 +1,5 @@
+near rc=1: 1 of 1 files, 0 tests passed, 4 failed, seed 284413344, strength full
+  red: packages/testkit/test/layout/growth-s5cd/intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) plain seed 43: the stage succeeds; the moved end is named, never a refusal
+  red: packages/testkit/test/layout/growth-s5cd/intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) plain seed 6: the stage succeeds; the moved end is named, F-NUM rejects on its proposal, never a refusal
+  red: packages/testkit/test/layout/growth-s5cd/intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) plain seed 20: the stage succeeds; the moved end is named, F-NUM rejects on its proposal, never a refusal
+  red: packages/testkit/test/layout/growth-s5cd/intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) over the three seeds: one end on its own crossing, two on the setback line, none unmarked, two F-NUM rejects, every run whole

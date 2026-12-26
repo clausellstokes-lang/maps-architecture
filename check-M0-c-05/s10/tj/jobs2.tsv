@@ -1,0 +1,4 @@
+s6-00	D	c-tree6	flat6:1 flat6:45 flat6:53 flat6:59
+s6-01	D	c-tree6	flat6:65 flat6:149 river6:8
+spotT-00	T	c-treeT	flat:1 flat:45 flat:53 flat:59 flat:65
+spotT-01	T	c-treeT	flat:149 river:8 plain:11 flat:2 relief:3 ha900:4 plain:42

@@ -1,0 +1,58 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/layout/growth-s5cd/drift-grown.test.ts > §13.5 growth drift on S5c’s grown streets (a pool that can fail) > dense_core: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows
+{"regime":"dense_core","windows":192,"p50":19.94259235144255,"p90":48.96895634060298,"over90":1}
+
+stdout | test/layout/growth-s5cd/drift-grown.test.ts > §13.5 growth drift on S5c’s grown streets (a pool that can fail) > ribbon: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows
+{"regime":"ribbon","windows":662,"p50":19.030854635419878,"p90":44.39645623650287,"over90":2}
+
+ ✓ |testkit| test/layout/growth-s5cd/drift-grown.test.ts (2 tests) 161306ms
+   ✓ §13.5 growth drift on S5c’s grown streets (a pool that can fail) (2)
+     ✓ dense_core: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows 12948ms
+     ✓ ribbon: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows 148356ms
+stdout | test/layout/growth-s5cd/bar-3.test.ts > the S5 bar on the flat fixture, seeds 13 – 18 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"13-18","junctions":{"p5":81.38369179661493,"median":91.17623137408239,"share4":0.020652898067954697},"drift":{"windows":3,"p50":10.705808668555582,"over90":0},"seeds":[{"seed":13,"p5":84.38174319544973,"median":91.57611212302118,"share4":0,"grown":184},{"seed":14,"p5":81.76080914145483,"median":91.04987481037622,"share4":0.018072289156626505,"grown":296},{"seed":15,"p5":82.0903500347563,"median":91.25621578963074,"share4":0.015810276679841896,"grown":231},{"seed":16,"p5":81.92252327543522,"median":91.08339549435048,"share4":0.016216216216216217,"grown":165},{"seed":17,"p5":74.69402071008295,"median":91.45832584331148,"share4":0.04590163934426229,"grown":251},{"seed":18,"p5":80.82491760452756,"median":90.70935781804913,"share4":0.017467248908296942,"grown":201}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-3.test.ts (7 tests) 75011ms
+   ✓ the S5 bar on the flat fixture, seeds 13 – 18 (7)
+     ✓ seed 13 17023ms
+     ✓ seed 14 5478ms
+     ✓ seed 15 15174ms
+     ✓ seed 16 15792ms
+     ✓ seed 17 16685ms
+     ✓ seed 18 4723ms
+stdout | test/layout/growth-s5cd/bar-4.test.ts > the S5 bar on the flat fixture, seeds 19 – 24 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"19-24","junctions":{"p5":82.21935071800829,"median":91.18557670531375,"share4":0.013125},"drift":{"windows":2,"p50":29.522670444421976,"over90":0},"seeds":[{"seed":19,"p5":82.05682308234309,"median":91.26472074428767,"share4":0.014925373134328358,"grown":238},{"seed":20,"p5":83.36506576793948,"median":91.41351323008487,"share4":0.00847457627118644,"grown":211},{"seed":21,"p5":81.93099602299868,"median":91.05886830972123,"share4":0.015772870662460567,"grown":276},{"seed":22,"p5":81.58295520923588,"median":91.16643333206633,"share4":0.02023121387283237,"grown":302},{"seed":23,"p5":83.29744839635681,"median":91.03485847694252,"share4":0,"grown":159},{"seed":24,"p5":82.98179898801361,"median":91.2897949263007,"share4":0.011811023622047244,"grown":227}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-4.test.ts (7 tests) 96435ms
+   ✓ the S5 bar on the flat fixture, seeds 19 – 24 (7)
+     ✓ seed 19 17056ms
+     ✓ seed 20 20546ms
+     ✓ seed 21 16500ms
+     ✓ seed 22 5458ms
+     ✓ seed 23 17731ms
+     ✓ seed 24 19003ms
+ ✓ |testkit| test/layout/growth-s5cd/derivation-unit.test.ts (2 tests) 2901ms
+   ✓ S5c’s batch through the issue-order harness (M0-d-08) (2)
+     ✓ commits bit for bit alike: fresh, again, slots reversed, slots renumbered 1717ms
+     ✓ its record — ways keyed by the growth stage in acceptance order — is the same on every slot assignment 1182ms
+ ✓ |testkit| test/layout/growth-s5cd/bar-row.test.ts (2 tests) 7ms
+stdout | test/layout/growth-s5cd/bar-2.test.ts > the S5 bar on the flat fixture, seeds 7 – 12 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"7-12","junctions":{"p5":82.85326523214182,"median":91.16263350407738,"share4":0.011568123393316195},"drift":{"windows":2,"p50":18.4809852911716,"over90":0},"seeds":[{"seed":7,"p5":83.04945422759049,"median":91.51114213226374,"share4":0.008620689655172414,"grown":211},{"seed":8,"p5":82.67809113051479,"median":90.99969787847282,"share4":0.00823045267489712,"grown":222},{"seed":9,"p5":83.78626510915481,"median":90.82380550805132,"share4":0,"grown":221},{"seed":10,"p5":82.02706040959265,"median":91.0457957114669,"share4":0.016025641025641024,"grown":277},{"seed":11,"p5":82.44521065814212,"median":91.26219766692037,"share4":0.026865671641791045,"grown":290},{"seed":12,"p5":84.19087933233095,"median":91.47664985763461,"share4":0,"grown":178}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-2.test.ts (7 tests) 73283ms
+   ✓ the S5 bar on the flat fixture, seeds 7 – 12 (7)
+     ✓ seed 7 15711ms
+     ✓ seed 8 16728ms
+     ✓ seed 9 14789ms
+     ✓ seed 10 5541ms
+     ✓ seed 11 5674ms
+     ✓ seed 12 14704ms
+
+ Test Files  6 passed (6)
+      Tests  27 passed (27)
+   Start at  23:11:59
+   Duration  416.58s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-05-fix-s10/near/chunk-003.json

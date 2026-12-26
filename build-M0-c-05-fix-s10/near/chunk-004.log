@@ -1,0 +1,67 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |testkit| test/layout/growth-s5cd/intermediates.test.ts (4 tests | 4 failed) 49121ms
+   ❯ S5c absorbs its own intermediates on the registered plain seeds (census R-36) (4)
+     × plain seed 43: the stage succeeds; the moved end is named, never a refusal 16870ms
+     × plain seed 6: the stage succeeds; the moved end is named, F-NUM rejects on its proposal, never a refusal 14451ms
+     × plain seed 20: the stage succeeds; the moved end is named, F-NUM rejects on its proposal, never a refusal 17796ms
+     × over the three seeds: one end on its own crossing, two on the setback line, none unmarked, two F-NUM rejects, every run whole 2ms
+ ✓ |testkit| test/layout/growth-s5cd/drift.test.ts (7 tests) 632ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/layout/growth-s5cd/intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) > plain seed 43: the stage succeeds; the moved end is named, never a refusal
+ FAIL  |testkit| test/layout/growth-s5cd/intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) > plain seed 6: the stage succeeds; the moved end is named, F-NUM rejects on its proposal, never a refusal
+ FAIL  |testkit| test/layout/growth-s5cd/intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) > plain seed 20: the stage succeeds; the moved end is named, F-NUM rejects on its proposal, never a refusal
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/layout/growth-s5cd/intermediates.test.ts:39:28
+     37|         return (s.ends === 'dead' || (s.ends === 'T' && s.endVia === u…
+     38|       });
+     39|       expect(moved.length).toBe(1);
+       |                            ^
+     40|       const [s] = moved;
+     41|       const j = r.run.state.junctions.find((q) => s.way.to.kind === 'j…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |testkit| test/layout/growth-s5cd/intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) > over the three seeds: one end on its own crossing, two on the setback line, none unmarked, two F-NUM rejects, every run whole
+AssertionError: expected { crossing: +0, wall: +0, …(2) } to deeply equal { crossing: 1, wall: 2, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "crossing": 1,
+-   "rejects": 2,
++   "crossing": 0,
++   "rejects": 0,
+    "unmarked": 0,
+-   "wall": 2,
++   "wall": 0,
+  }
+
+ ❯ test/layout/growth-s5cd/intermediates.test.ts:53:19
+     51|   }
+     52|   it('over the three seeds: one end on its own crossing, two on the se…
+     53|     expect(tally).toEqual({ crossing: 1, wall: 2, unmarked: 0, rejects…
+       |                   ^
+     54|   });
+     55| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 7 passed (11)
+   Start at  23:12:57
+   Duration  53.85s (tests 93%, transform 5%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-05-fix-s10/near/chunk-004.json

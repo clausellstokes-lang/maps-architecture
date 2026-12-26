@@ -1,0 +1,52 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s10/T/plat
+
+ ✓ |layout| test/growth/s5cd/legality.test.ts (49 tests) 1145ms
+   ✓ no strip thinner than a plot depth between parallel spines (4)
+     ✓ property: every accepted step is ≥ 30° off a spine or keeps the clearance from it 353ms
+ ✓ |layout| test/growth/s5cd/growth.test.ts (22 tests) 6144ms
+   ✓ S5c on a walled hand case (9)
+     ✓ every junction it made has its arms ≥ 30° apart (the 30° rule) 407ms
+     ✓ both sides of the arterial grow streets: the seeds alternate sides along it (C-0254 (3)), walled and ribbon 476ms
+     ✓ at growthArea’s own spacing — seeds half a seed spacing apart, the sides alternating — every seed’s street grows, on both sides (C-0260 (1)) 1710ms
+     ✓ walled, at growthArea’s spacing and at 0.9 of it, no street leaving the arterial dead-ends after one or two steps: every later step reads the far side of the way its street left (C-0263 (1)) 748ms
+     ✓ on a bent arterial at growthArea’s spacing — 8° (walled) and 6° (ribbon) per seed spacing, short segments — every seed’s street grows, on its own side (C-0262 (1)) 2024ms
+ ❯ |layout| test/growth/s5cd/prune.test.ts (6 tests | 1 failed) 28277ms
+   ❯ the prune and trim on the CITY town (frame 900 ha) (5)
+     ✓ seed 1: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 7413ms
+     × seed 2: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 7260ms
+     ✓ seed 3: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 6936ms
+     ✓ over the three seeds the trim and the prune both ran 1ms
+     ✓ an arterial handed to the trim as a provisional street is never trimmed 6657ms
+   ✓ a junction the prune re-arms keeps its arms in key order (1)
+     ✓ a short dangling secondary pruned from a junction of three arms leaves its two others sorted by compareKeys (`way:10` before `way:7`) 5ms
+ ✓ |layout| test/growth/s5cd/locator.test.ts (8 tests) 44275ms
+   ✓ faceLocator equals pointLocate on the CITY fixture (2)
+     ✓ for every cell and its three neighbour points 41171ms
+     ✓ every vertex of level 1 or coarser lies on an edge of level 1 or coarser 2862ms
+ ✓ |layout| test/growth/s5cd/heading.test.ts (9 tests) 288ms
+ ✓ |layout| test/growth/s5cd/reach.test.ts (1 test) 6227ms
+   ✓ S5d's top-up lays the edge with its stage's reach over water (1)
+     ✓ hands on the reach the stage's boundary carries, and none where it carries none 6225ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/prune.test.ts > the prune and trim on the CITY town (frame 900 ha) > seed 2: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries
+AssertionError: expected 4.549907567808802 to be less than 2
+ ❯ test/growth/s5cd/prune.test.ts:101:21
+     99|           let d = Infinity;
+    100|           for (let i = 0; i < outline.length; i += 1) d = Math.min(d, …
+    101|           expect(d).toBeLessThan(2);
+       |                     ^
+    102|           for (const q of st.points.slice(0, -1)) expect(insideRing(ou…
+    103|           const line = wayLines(state.kernel, [t.way], GROUND)[0];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 94 passed (95)
+   Start at  23:53:21
+   Duration  94.13s (tests 93%, transform 4%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s10/near/chunk-001.json
