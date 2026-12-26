@@ -3,7 +3,8 @@
 // large hand-built area (./hand.ts: a 4 km square crossed by three primaries, seeded as growthArea seeds), walled
 // (`dense_core`, district scale) and extramural (`ribbon`, block scale), every legality rule acting — each street read
 // from its origin, measured by M0-k-05's `growth.drift600m` (one metricVersion): net turn over 600 m p50 15–30°, > 90° on
-// ≤ 1 %, over at least 100 windows.
+// ≤ 1 %, over at least 100 windows. The dense core's pool is 40 seeds, some 1 900 windows: on four seeds (about 195) two windows
+// more or less decide the row (C-1080).
 import { wayLines } from '@plat/layout';
 import { describe, expect, it } from 'vitest';
 import { quantile7, type MetricWay } from '../../../src/metrics/index.js';
@@ -29,7 +30,7 @@ function windows(regime: 'dense_core' | 'ribbon', seeds: readonly number[]): num
 
 describe('§13.5 growth drift on S5c’s grown streets (a pool that can fail)', () => {
   for (const [regime, seeds] of [
-    ['dense_core', [1, 2, 3, 4]],
+    ['dense_core', Array.from({ length: 40 }, (_, i) => i + 1)],
     ['ribbon', [1, 2, 3, 4, 5, 6, 7, 8]],
   ] as const) {
     it(`${regime}: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows`, { timeout: 1_200_000 }, () => {

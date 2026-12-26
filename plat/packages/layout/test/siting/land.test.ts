@@ -187,9 +187,9 @@ describe('what the draw hangs on (C-0604)', () => {
     expect(w.opened).not.toContain(CONCERNS['site.land']);
     const L = unlaid(s);
     for (let u = 0; u < L.graph.n; u += 1) for (let e = L.graph.offsets[u]; e < L.graph.offsets[u + 1]; e += 1) if (L.graph.weights[e] < Infinity) expect(L.graph.weights[e]).toBe(edgeCost(L.costs, L.points[u], L.points[L.graph.targets[e]], 0, 0, L.spacingCm));
-    // Recorded on this round's tree with the two factors of `buildLattice` taken out.
-    expect(digestOf(s)).toBe('9e8233640c542191');
-    expect(digestOf(s3Slice(flatFixture(2, { tables: EVEN })))).toBe('07151603a00a19ce');
+    // Recorded with the land's factor in `buildLattice` taken out, on the towns with the walls their key draws (Q293; ledger row L-1202).
+    expect(digestOf(s)).toBe('8bb502c8035f66f6');
+    expect(digestOf(s3Slice(flatFixture(2, { tables: EVEN })))).toBe('b40fc33643fd449e');
   });
 });
 

@@ -198,7 +198,8 @@ describe('a road re-routed outside keeps its end (§4.2 S3 (7); C-0603)', () => 
     const i = s.gates.findIndex((g) => g.ordinal === rung.ordinal);
     return { route: s.solvedRoutes[i], gate: s.gates[i].routeIndex };
   };
-  const s = s3Slice(tilted(flatFixture(9, { tables: EVEN }), 0.2, 0.05));
+  // The first of the flat towns, two looked at, where on this plane a road is re-routed and another rim node lies nearer than its own.
+  const s = s3Slice(tilted(flatFixture(2, { tables: EVEN }), 0.2, 0.05));
 
   it('its one target is the rim node it had, by the least-cost way outside the stage', () => {
     const re = s.report.gateRungs.filter((r) => r.rung === 'reroute');

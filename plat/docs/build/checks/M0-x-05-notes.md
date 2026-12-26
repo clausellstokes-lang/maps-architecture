@@ -208,3 +208,15 @@ N-45): the round is tests only by J552 / J749, and nothing it touched computes a
 | id | observation | suggested handling | milestone |
 |---|---|---|---|
 | S3c-1 | **The deferred-by-name classes live only in the test, so the coverage report cannot name them.** Since Q116 the six classes §5.2 gained after M0's list (F-TERRACE → M5, F-LAST → M1, F-WORLD / F-GW / F-PLACE → V13, `F-SITE†V14` → V14) are held as `DEFERRED_BY_NAME` in `test/ladders/table.test.ts`; `SECTION_5_2` / `STAGE_LADDERS` (40 classes) are unchanged, so `stageLadderCoverage()`'s report and the `bench -- ladder-coverage` summary (§13.1's evidence) say "every §5.2 ladder named" against the 40-list and are silent on the six. Checked: the design's §5.2 (ARCHITECTURE.md l. 10162 – 10206) yields 46 first-cell class ids, equal to the test's `DESIGN_5_2` with the repeated F-SITE renamed; §16 places §5.5 (F-LAST) in M1 and §4.14 (3) – (7) (F-TERRACE) in M5, as the test says. The builder's KI on `table.ts`'s header comment is the comment side of the same gap. | When a source round next touches `table.ts` (or M1 rebases M0's list on the amended §5.2), carry the six as `later(...)` rows of `STAGE_LADDERS` with these milestones (so the report and the summary name them), move `DEFERRED_BY_NAME`'s assertions onto those rows, and correct the header comment. Not M0's: J552 rules this round tests only. | M1 |
+
+## Named towns, batch 2 (lane `session/named-towns-2`, 2026-12-26) — nothing to record anew in `rungs-river.test.ts`
+
+The batch's list names one red title of `packages/testkit/test/ladders/rungs-river.test.ts`, 'the twin of `fwall.test.ts`'s title on a route that enters the stage again'. **On the batch's base (`wip/wall-joined-3` @ bd8386643) the file's eight titles are green**, in the tree and in a copy of the base, at full strength,
+and none of them has a route that enters the stage again: the file holds F-RIVER's rungs, the trace's union rung and the kernel's own limit. The folder has no test of F-WALL's `reroute`; `table.test.ts` alone names it, as a declared extra, and is green. So the file was not touched.
+
+| title | kind | cause | old | new | seeds looked at |
+|---|---|---|---|---|---|
+| (none red) | – | – | – | – | – |
+
+**The folder's reds on the base, for the session** (no title of this batch; 15, `logs/ladders-base.json`): `coverage` 1 (S8 F-CUT antenna), `plain` 1, `rungs-growth` 8 (each with 'S3 F-WALL drop' beside its rung: the small flat town's first wall is smaller since the towns draw their walls, Q293, and a gate is dropped as a
+twin, C-0603), `rungs-route` 4 (the small river town of seed 2 leaves another road: another_site and the water's `unserved` are gone), `rungs-s8` 1.

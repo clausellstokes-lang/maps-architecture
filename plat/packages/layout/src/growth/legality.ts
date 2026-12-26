@@ -12,7 +12,10 @@
 //   * a street does not hook back over a way that it has just crossed (C-0821): behind a crossing, what moves the step's end off
 //     its own line — a near miss, the square foot of a meeting — is read from the last crossing on, as if the step began there:
 //     its length, its reach, its greatest turn, the legal angle at both ends, what stands before the foot (a foot so near the
-//     crossing that the insertion may lay the two in either order ends the step on the way crossed);
+//     crossing that the insertion may lay the two in either order ends the step on the way crossed); the foot lies strictly across
+//     the way crossed, and one that the clearance refuses leaves the step on its own line, judged once more with no end moved;
+//   * a moved end leaves the step's start, or its last crossing, at ≥ the legal angle to every other way that stands there, as
+//     the step's own line must: else the foot is not taken and the step keeps that line (no second foot is looked for);
 //   * along the step, the first feature met decides: a setback line or a wall stops the proposal there (a wall is never
 //     crossed); a shore or a reservation met at ≥ 30° ends it there; a way is met by the preset's crossing matrix — stop
 //     in a T, or cross with a materialised crossroads — and at < 30° is no junction at all; the stage boundary of an
@@ -578,8 +581,11 @@ function reject(why: RejectWhy, deflected: boolean, against: Feature | null): At
   return { v: { verdict: 'reject', why, deflected }, against };
 }
 
-/** One judgement of the step at `heading` (see the module comment); `deflected` marks the second. */
-function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflected: boolean): Attempt {
+/**
+ * One judgement of the step at `heading` (see the module comment); `deflected` marks the second. With `ownLine` no foot moves
+ * the step's end: what is left of a step whose end, moved behind a crossing, the clearance refuses.
+ */
+function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflected: boolean, ownLine = false): Attempt {
   const r = ctx.rules;
   const L = c.stepCm;
   const dir = { x: dmath.cos(heading), y: dmath.sin(heading) };
@@ -668,6 +674,8 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
   let via: Accepted['via'] = null;
   // The crossing behind which the step's end was moved off its own line (null: the step is laid straight).
   let bend: XY | null = null;
+  // The step's end was moved behind a crossing: to a foot there, or back onto the way crossed.
+  let movedBehind = false;
   // What the end may be moved to is read from the step's last crossing on, as if the step began there, on its own line.
   const leg = (): Leg => {
     if (crossings.length === 0) return { c, dir, L, maxTurn };
@@ -675,12 +683,17 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
     const left = Math.max(0, L - Math.sqrt((from.x - at.x) * (from.x - at.x) + (from.y - at.y) * (from.y - at.y)));
     return { c: { ...c, at: from }, dir: seg, L: left, maxTurn: quot(left, r.minRadiusCm(c.class), 'length', 'curvature limit') };
   };
-  // The foot is open: the leg leaves its crossing at the legal angle, as a step leaves its start, and meets nothing on the way.
-  const open = (g: Leg, foot: XY, i: number): boolean => (g.c === c || leavesFlat(ctx.index, g.c, sub(foot, g.c.at), r.legalAngle) === null) && !blocked(ctx.index, g.c, foot, i);
+  // The foot is open: the leg leaves its start or its crossing at the legal angle to every other way standing there, lies across
+  // the line of the way segment that it has crossed, and meets nothing on the way.
+  const open = (g: Leg, foot: XY, i: number): boolean =>
+    leavesFlat(ctx.index, g.c, sub(foot, g.c.at), r.legalAngle) === null &&
+    (crossed.length === 0 || strictlyAcross(at, foot, F[crossed[crossed.length - 1].i])) &&
+    !blocked(ctx.index, g.c, foot, i);
   // The step's end is moved to the foot, in a T. One so near the last crossing that the insertion may lay the two in either order
   // is none: the step ends on the way that it would have crossed there.
   const join = (g: Leg, foot: XY, i: number): void => {
     ends = 'T';
+    movedBehind = g.c !== c;
     const v = sub(foot, g.c.at);
     if (g.c !== c && v.x * v.x + v.y * v.y < DRAWN_TOGETHER * DRAWN_TOGETHER) {
       crossings.pop();
@@ -743,7 +756,7 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
     meets = f.way ?? null;
     to = pt;
     metFeature = hit.i;
-    if (!biased) {
+    if (!biased && !ownLine) {
       // §4.3's Y → T: the meeting bent square within the class's curvature limit.
       const g = leg();
       const sq = squareFoot(f, g, g.L, r.legalAngle, ctx.index);
@@ -761,8 +774,9 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
     via = 'snap';
     meets = snapped.id;
   }
-  // A near miss: a way within the snap reach of the end is joined at its foot (no crossing on the way there).
-  if (ends === null) {
+  // A near miss: a way within the snap reach of the end is joined at its foot (no crossing on the way there): its square foot, or
+  // where it has none the end's own foot, and where that one is not open no other is tried.
+  if (ends === null && !ownLine) {
     const g = leg();
     const start = g.c.at;
     const reach = r.snapShare * g.L;
@@ -795,6 +809,8 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
       }
     }
   }
+  // The lattice's near side is read from the step's start, for a bent leg too: the leg meets the way joined square, or at the legal
+  // angle or more after a turn of less, so its crossing and the step's start lie on one side of that way.
   const toL = metFeature >= 0 && ends !== 'boundary' ? nearSide(at, to, F[metFeature]) : lat(to);
   const step = sub(toL, at);
   if (step.x * step.x + step.y * step.y < 1) return reject('short', deflected, null);
@@ -824,7 +840,8 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
       // come nearest, is no spine it runs beside (C-0263 (1)).
       return !(o !== undefined && f.origin !== undefined && f.street !== undefined && f.origin.way === o.way && f.origin.side === -o.side && wayBetween(ctx.index, o.way, p, e, f));
     });
-    if (beside) return reject('parallel', deflected, f);
+    // The step whose end was moved behind a crossing falls back to its own line, and that verdict is the step's.
+    if (beside) return movedBehind ? attempt(c, heading, ctx, deflected, true) : reject('parallel', deflected, f);
   }
   return {
     v: { verdict: 'accept', to: toL, heading: h, ends, meets, crossings, deflected, biased, via, provisional },

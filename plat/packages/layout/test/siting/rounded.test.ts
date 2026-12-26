@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { fieldSources } from '../../src/siting/field.js';
 import type { XY } from '../../src/siting/geom.js';
 import { crossingAt, landShare, roundSelection, spannedWater, type Rounded, type RoundOptions } from '../../src/siting/rounded.js';
-import { buildLattice, levelSet, marchingRings, selectNodes, siteCosts, type Field, type Lattice } from '../../src/index.js';
+import { buildLattice, levelSet, marchingRings, selectNodes, siteCosts, type Field, type Lattice, type LevelSet } from '../../src/index.js';
 import { derived, P, RELIEF_60, SEEDS, sharpest, sliceOf, smallSite, solvedField } from './support.js';
 
 const M = 100;
@@ -540,7 +540,7 @@ describe('a bank the rounding takes itself: the water between two banks of the r
     const [c, s] = [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)];
     return [(p.x * c + p.y * s) / M, (p.y * c - p.x * s) / M];
   };
-  const leftOut = (L: Lattice, r: Rounded): number[] => {
+  const leftOut = (L: Lattice, r: Pick<Rounded, 'selected'>): number[] => {
     const between = spannedWater(fieldOn(L), r.selected, REACH);
     return [...between.keys()].filter((i) => between[i] === 1 && r.selected[i] === 0);
   };
@@ -599,27 +599,46 @@ describe('a bank the rounding takes itself: the water between two banks of the r
     }
   });
 
-  it('relief-60 at CITY, seed 95: S3 commits, and no two sides of the edge fold onto one another', { timeout: 300_000 }, () => {
-    const { bugs, slice } = derived(RELIEF_60, 95);
-    expect(bugs).toEqual([]);
-    const ring = slice?.levelSet.outline ?? [];
-    const s = [0];
-    ring.forEach((p, i) => s.push(s[i] + Math.hypot(ring[(i + 1) % ring.length].x - p.x, ring[(i + 1) % ring.length].y - p.y)));
-    const length = s[ring.length];
-    // Read every 10 m along the edge.
-    const points: XY[] = [];
-    for (let t = 0, k = 0; t < length; t += 1_000) {
-      while (s[k + 1] < t) k += 1;
-      const f = (t - s[k]) / (s[k + 1] - s[k]);
-      const [a, b] = [ring[k], ring[(k + 1) % ring.length]];
-      points.push({ x: a.x + f * (b.x - a.x), y: a.y + f * (b.y - a.y) });
-    }
-    expect(points.length).toBeGreaterThan(300);
-    for (let i = 0; i < points.length; i += 1) {
-      for (let j = i + 3; j < points.length; j += 1) {
-        const way = Math.min((j - i) * 1_000, length - (j - i) * 1_000);
-        if (way >= 3_000) expect(Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y)).toBeGreaterThan(way / 2 - 1_000);
+  // Two CITY towns where the rounding takes a bank itself: of 188 looked at six do. At the other four (38, 64, 127, 169) and at seed 23 two
+  // far sides of the town's own shape miss the bar: they stand 394 to 1 427 m apart with a little over twice as much way between them,
+  // which is no fold. Seed 188 holds the bar for every length of way, and the nodes left out; its edge does not fold without the rule
+  // either. Seed 23 alone holds the fold: without the rule its edge comes back to within 24 m of itself after 70 m of way. Its own shape
+  // misses the bar from 810 m of way on, so there the bar is read for ways of up to 800 m.
+  for (const [seed, upTo] of [[188, Infinity], [23, 80_000]] as const) {
+    it(`relief-60 at CITY, seed ${String(seed)}: S3 commits, and no two sides of the edge fold onto one another`, { timeout: 300_000 }, () => {
+      const { bugs, slice } = derived(RELIEF_60, seed);
+      expect(bugs).toEqual([]);
+      if (slice === undefined) throw new Error('no slice');
+      const { levelSet: set, plaza: square, threshold } = slice;
+      // The premise: the wall crosses the river, and by the banks of the threshold's land alone water between two banks stays out.
+      expect(slice.bank).toBeNull();
+      const field = solvedField(slice);
+      const L = field.lattice;
+      const first = firstValues(L, levelSet(field, threshold.t, { keepClear: [square.ring] }).selected);
+      const { share, level } = set.rounded as NonNullable<LevelSet['rounded']>;
+      // The nodes held about the plaza have the value 1.
+      const once = atLevel(L, first.map((v, i) => (share[i] === 1 ? 1 : v)), level, fieldSources(L));
+      expect(leftOut(L, { selected: once.sel }).length).toBeGreaterThan(0);
+      expect(leftOut(L, set)).toEqual([]);
+      const ring = set.outline;
+      const s = [0];
+      ring.forEach((p, i) => s.push(s[i] + Math.hypot(ring[(i + 1) % ring.length].x - p.x, ring[(i + 1) % ring.length].y - p.y)));
+      const length = s[ring.length];
+      // Read every 10 m along the edge.
+      const points: XY[] = [];
+      for (let t = 0, k = 0; t < length; t += 1_000) {
+        while (s[k + 1] < t) k += 1;
+        const f = (t - s[k]) / (s[k + 1] - s[k]);
+        const [a, b] = [ring[k], ring[(k + 1) % ring.length]];
+        points.push({ x: a.x + f * (b.x - a.x), y: a.y + f * (b.y - a.y) });
       }
-    }
-  });
+      expect(points.length).toBeGreaterThan(seed === 23 ? 250 : 300);
+      for (let i = 0; i < points.length; i += 1) {
+        for (let j = i + 3; j < points.length; j += 1) {
+          const way = Math.min((j - i) * 1_000, length - (j - i) * 1_000);
+          if (way >= 3_000 && way <= upTo) expect(Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y)).toBeGreaterThan(way / 2 - 1_000);
+        }
+      }
+    });
+  }
 });
