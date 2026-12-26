@@ -43,4 +43,4 @@ They lie here so that a new container has them. They run from `/home/user/maps-s
 | `partdraw.py <out.png> <x m> <y m> <half m> "<file.jsonl>=<title>" …` | a window of whole towns drawn side by side: outline, water, blocks, all ways, walls with their gates |
 | `rulings.py <transcript> <out.md> <from ISO time> [write]` | the seat's messages to the children since a time, appended word for word to the wave's rulings file |
 | `j911.py`, `wg21.py` | the newest record scripts: a ruling with its queue rows, a join's row and log line |
-| `s15cjoin.py <worktree>`, `mk-hu.py` | how a finished check with its missing test is laid on the integration tree with its notes renumbered; the launch text of a reader |
+| `s15cjoin.py <worktree>`, `mk-hu.py`, `mk-hv.py` | how a finished check with its missing test is laid on the integration tree with its notes renumbered; the launch texts of two children that write a round before they run it |
