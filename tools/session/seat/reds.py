@@ -1,6 +1,8 @@
-"""The known reds of a near run made with near-j2.sh: python3 reds.py <results folder> <out file> <tree> (one line a red)"""
-import json,glob,sys,re,os
+"""The known reds of a near run (tools/session/near.sh): python3 reds.py <results folder> <out file> <tree> ["<which folders, strength, seed>"] [<date>] (one line a red)"""
+import json,glob,sys,re,os,datetime
 O,out,tree=sys.argv[1:4]
+what=sys.argv[4] if len(sys.argv)>4 else 'folders and strength not told'
+day=sys.argv[5] if len(sys.argv)>5 else datetime.date.today().isoformat()
 R=[];n=p=f=files=0;bad=[]
 for j in sorted(glob.glob(O+'/*.json')):
     d=json.load(open(j))
@@ -19,8 +21,8 @@ print('files',files,'tests',n,'passed',p,'failed',f,'files that did not run',bad
 R.sort()
 import collections
 C=collections.Counter(r[0] for r in R)
-head=[f"# The known red tests of {tree} (the chain's common base), made on 2026-12-25",
-"# The folders siting, backbone, enceinte, growth, pipeline, districts of packages/layout/test, at PLAT_FUZZ_RUNS=10, PLAT_FUZZ_SEED=779804154.",
+head=[f"# The known red tests of {tree} made on {day}",
+f"# Run: {what}.",
 f"# {files} files, {n} tests, {p} passed, {f} failed. One line a red: file | title | what failed | line of the test.",
 "# A red of a round on this base that stands here with the same words is not the round's; one that is new, or whose words changed, is.",
 "# By file: "+', '.join(f"{k.replace('layout/test/','')} {v}" for k,v in sorted(C.items())),""]
