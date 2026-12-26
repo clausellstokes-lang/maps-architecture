@@ -686,17 +686,18 @@
    "session": "session_01FE9mEupstSaMprqQKWx4hV",
    "branch": "wip/child-b03s13",
    "created": "2026-12-25T10:02Z",
-   "round": "M0-s-02 S2 PASS (30a9fa043); M0-b-03 S13 (the block cutter's switch) builds, next 17",
+   "round": "M0-b-03 S13 (the block cutter's switch) built (ec282daf6); its closing check without a verdict",
    "lanes": [
     "build/M0-b-03-fix-s12",
     "check/M0-b-03-close-s12"
    ],
-   "base": "30a9fa043 (M0-s-02 S2 with its PASS)",
+   "base": "30a9fa0433003593aefe5653adaa7223f3ee3cef (M0-s-02 S2 with its PASS)",
    "ids": "NEXT 17; the check from L-1303, C-0782 on",
-   "again": "M0-b-03 S13 is built (landed on its branch 04:22Z, pinned wip/child-b03s13-build @ ec282daf6); its closing check (fable, NEXT 17) runs in its session since 04:23Z. gp-s13.md",
+   "again": "PAUSED @ ca44a14ab; resume/gp.md. M0-b-03 S13: its check lacks 37 of 69 foreign jobs at 10 runs and the verdict. RULED: LINE 7's 5 % (5.59 on this tree) is read on M0-b-03 S14's tree, whose order brings it to 3.3 %: no failing line here; mutants C13 and E10 alive are missing tests, noted, laid with S14; the piece 155.5 cm off its finished face (relief-60 4) is named with its block and goes to M0-a-09 S28, whose bar is 73.5 cm.",
    "class": 1,
    "plain": "the faster block cutter becomes the town's cutter",
-   "launch": "workflows/lane-prompts/session-seats/children/launches/gp-s13.md"
+   "launch": "workflows/lane-prompts/session-seats/children/launches/gp-s13.md",
+   "paused": "ca44a14ab"
   },
   {
    "letter": "GM",
@@ -750,19 +751,20 @@
    "session": "session_01FE9mEugQPch9fpHJGDnKXU",
    "branch": "wip/child-a05s21",
    "created": "2026-12-25T12:42:57Z",
-   "round": "M0-a-05 S21 LANDED (the 136th); builds M0-a-05 S22 (entry 240, five lines) on wip/child-a05s21-leg1 @ 247536de2; fable; NEXT 27; ids L-1243, C-0712 on",
+   "round": "M0-a-05 S22 built and checked: two missing tests, which the seat lays and lands itself; NO SESSION NEEDED",
    "lanes": [
     "build/M0-a-05-fix-s21",
     "check/M0-a-05-close-s21",
     "build/M0-a-05-fix-s22",
     "check/M0-a-05-close-s22"
    ],
-   "base": "247536de28c70c35e939abe61aabef669c09c98b (leg 1, M0-a-05 S21, which has landed)",
+   "base": "247536de28c70c35e939abe61aabef669c09c98b (S21, landed)",
    "ids": "NEXT 27 (25 stays free); L-1244, C-0713 on",
-   "again": "M0-a-05 S22 (five lines) is BUILT and LANDED on its branch (9a167e5d1, pinned wip/child-a05s21-build); its closing check (fable) runs since 03:25Z. PASS: land it on the working line with `bash landgo.sh child-a05s21 247536de28c70c35e939abe61aabef669c09c98b M0-a-05 s22 M0-a-05,build-M0-a-05-notes,check-M0-a-05-s22` (the notes record owns four paths; look into the standing one). LINE 5 cures Q346, for which the design branch and main wait. N-s22-4: ladderfuzz.test.ts at full strength is read at the landing",
+   "again": "PAUSED @ ab5370f0e; resume/gn.md. M0-a-05 S22: its closing check has ended: FAIL on two MISSING TESTS, no line of source wrong (`nothingFiner` of LINE 2; the order of the tie's keys of LINE 5; everything else held). RULED (J922): the seat lays the two tests itself, on the landed commit, before the push (HANDBOOK section 2 (5)); no round s27 and no new session is needed. The exact cases: resume/gn-failing-lines-s22.json; the pattern of such a seam is row L-1018 (session/shape-pins-1), the new one is session/shape-pins-2, row L-1019. First the landing: `bash landgo.sh child-a05s21 247536de28c70c35e939abe61aabef669c09c98b M0-a-05 s22 M0-a-05,build-M0-a-05-notes,check-M0-a-05-s22` (the notes record owns four paths: look into the standing one). It cures Q346, for which the design branch and main wait. The build as it landed on its branch is pinned as wip/child-a05s22-build @ 34a921dd7 (wip/child-a05s21-build is S21's).",
    "class": 1,
    "plain": "the kernel's insertion: a chain's end beside its corner, a refused chain that leaves traces",
-   "launch": "tools/session/seat/gn-create.json"
+   "launch": "tools/session/seat/gn-create.json",
+   "paused": "ab5370f0e"
   },
   {
    "letter": "GV",
@@ -880,18 +882,19 @@
    "session": "session_01FE9mEwfh3cGEy9BCizq1kV",
    "branch": "wip/child-e04s9",
    "created": "2026-12-26T03:20Z",
-   "round": "M0-e-04 S9 in its long runs; S10 bound (two lines), builds after it; one check over both",
+   "round": "M0-e-04 S9 landed (27f5babf1, joined with L-1223); S10 in its last runs; one check over both",
    "lanes": [
     "build/M0-e-04-fix-s9",
     "build/M0-e-04-fix-s10",
     "check/M0-e-04-close-s10"
    ],
-   "base": "bd8386643 (wip/wall-joined-3)",
+   "base": "bd8386643b2285f2430ca7e1fd2539eec8fc2104 (wip/wall-joined-3)",
    "ids": "NEXT 11; its block goes on from L-1334, C-0792",
-   "again": "S9 (four lines) builds, build only; then S10 (Q388) on its landed tree; then one closing check over both legs (fable). docs/validation/neighborhoods-2026-12-26/ on its branch; at its join the pin of growth/s5ab/towns-case.ts:109 becomes the empty list",
+   "again": "PAUSED @ 730da09c9; resume/gx.md. M0-e-04 S10: source, tests and 34 mutants final; left: four of six near parts, growth and infill at 10 runs, the census (116 of 583 towns), the drafts laid, records, LANDED, then ONE check over S9 and S10. S9 is joined already; the list in growth/s5ab/towns-case.ts is emptied there.",
    "class": 1,
    "plain": "quarters outside the wall, scraps of land no quarter owns",
-   "launch": "workflows/lane-prompts/session-seats/children/launches/gx-s9.md"
+   "launch": "workflows/lane-prompts/session-seats/children/launches/gx-s9.md",
+   "paused": "730da09c9"
   },
   {
    "letter": "GZ",
@@ -968,17 +971,18 @@
    "session": "session_01FE9mEwpXMNsvKC6xBwG2ff",
    "branch": "wip/child-c04s18",
    "created": "2026-12-26T01:04Z",
-   "round": "M0-c-04 S20 PASS (pinned wip/child-c04s20-done); now M0-c-04 S18: LINE 1 (lanes of loose groups, Q399) in trial on 7e56dc1b9; LINES 2 and 3 (Q394 (a), Q403 (a)) are the second leg on the tree with S17 and S23; one check over both",
+   "round": "M0-c-04 S18 (three lines, one leg) tried, not bound",
    "lanes": [
     "build/M0-c-04-fix-s18",
     "check/M0-c-04-close-s18"
    ],
-   "base": "7e56dc1b9 (wip/wall-joined-3)",
+   "base": "bd6f6f764ac725f692a22eecea6288acb45c53a8 (wip/chain-base-1)",
    "ids": "NEXT 30; L-1522, C-0921 on; notes from N-240",
-   "again": "the order of 06:30Z to child HE in launches/rulings-2026-12-26.md",
+   "again": "PAUSED @ 4fa1dd701; resume/he.md. M0-c-04 S18: the patch applies on the base; 41 of 107 towns laid there. RULED on its two questions: (1) Q403 (c): the reach is measured STRAIGHT from the gate to where the road leaves the map, less 100 m, as the patch does; (2) the round may own `ribbonField` in growth/boundary.ts. Reds of the base, partial: docs/validation/ribbon-switch-2026-12-25/reds-s17s23.txt. Text and count to the seat, then BOUND.",
    "class": 1,
    "plain": "lanes of loose groups of houses, suburbs too thin for a plot",
-   "launch": "tools/session/seat/he-create.json"
+   "launch": "workflows/lane-prompts/session-seats/children/launches/he-s18.md",
+   "paused": "4fa1dd701"
   },
   {
    "letter": "HF",
@@ -996,53 +1000,56 @@
    "session": "session_01FE9mEuwz25npvW3HMtyd6T",
    "branch": "wip/child-c04s17",
    "created": "2026-12-26T01:28:37Z",
-   "round": "M0-c-04 S17 written (e746ee673), its five folders at 10 run; the hash at the landing, then its check",
+   "round": "M0-c-04 S17 landed on its branch (159470424, pinned wip/child-c04s17-build); its closing check has not run",
    "lanes": [
     "build/M0-c-04-fix-s17",
     "check/M0-c-04-close-s17"
    ],
-   "base": "260b53dd8 (wip/j3-ahead); the join is the seat's, on eb6b5101b",
+   "base": "260b53dd8926b94230e71494ab5ae3fd2fda1691 (wip/j3-ahead)",
    "ids": "NEXT 24; L-1600, C-0960 on; notes N-220 on",
-   "again": "M0-c-04 S17, four lines, builds since 05:08Z on 260b53dd8; NEXT 24; its folder docs/validation/side-by-side-2026-12-26 or as its branch names it; it also sends a count of main roads along the map's edge (Q392)",
+   "again": "PAUSED @ 159470424; resume/hg.md. M0-c-04 S17: left: the closing check and beside it the scan tests at 1 000, growth/s5ab at full strength, the 168 towns once more on the final source (owed: the builder's figures were taken a few lines earlier). Its source equals the one in wip/chain-base-1 to the byte.",
    "class": 1,
    "plain": "main roads side by side become one; every gate finds its way",
-   "launch": "tools/session/seat/hg-create.json"
+   "launch": "tools/session/seat/hg-create.json",
+   "paused": "159470424"
   },
   {
    "letter": "HH",
    "session": "session_01FE9mEskMTowCdM8EnHJjPK",
    "branch": "wip/child-a06s15",
    "created": "2026-12-26T01:41:34Z",
-   "round": "M0-a-06 S15 (Q303, Q373), then M0-a-07 S6 (Q311, Q348): class 2, on my branch at 822fe7276; trial, own binding, build, fable check; NEXT 16 and 7; L-1640, C-0980",
+   "round": "M0-a-06 S15 built on its final source, last runs and check left",
    "lanes": [
     "build/M0-a-06-fix-s15",
     "check/M0-a-06-close-s15",
     "build/M0-a-07-fix-s6",
     "check/M0-a-07-close-s6"
    ],
-   "base": "822fe7276",
+   "base": "822fe7276e3c89adc5c83ecde7674b57c923cce4 (the working line)",
    "ids": "S15: NEXT 16; S6: NEXT 7; L-1640, C-0980 on",
-   "again": "M0-a-06 S15 builds since 03:27Z (docs/validation/removals-2026-12-26/), then M0-a-07 S6 (Q311, Q348). Lands on the working line by itself. hh-create.json, rulings file",
+   "again": "PAUSED @ d5fd37648; resume/hh.md. M0-a-06 S15: left: the second chain (about 130 minutes on four processors), notes, records, check. RULED: the LOAN of M0-a-05's test/insert/step3-5/ownPoint.fuzz.test.ts with E/ownPoint.patch is granted, the closing check judges whether the test's oracle or the source is right; rows L-1265, L-1272, C-0741 become L-1640, L-1641, C-0980. M0-a-07 S6 is ON THE LIST (J922): do not start it.",
    "class": 2,
    "plain": "the kernel: what a removal leaves beside an edge",
-   "launch": "tools/session/seat/hh-create.json"
+   "launch": "tools/session/seat/hh-create.json",
+   "paused": "d5fd37648"
   },
   {
    "letter": "HI",
    "session": "session_01FE9mEwcTaTpfouAXSbmWCH",
    "branch": "wip/child-c03s8",
    "created": "2026-12-26T01:41:37Z",
-   "round": "M0-c-03 S8 (Q301, Q308, Q324, Q347, Q362, N-s11-7): class 2, on J3 @ 1caf2109d; trial, own binding, build, fable check; NEXT 10; L-1680, C-1000",
+   "round": "M0-c-03 S8 joined; its closing check lacks 50 of 65 mutants and the verdict",
    "lanes": [
     "build/M0-c-03-fix-s8",
     "check/M0-c-03-close-s8"
    ],
-   "base": "1caf2109d (integration tree with S15)",
+   "base": "1caf2109d13643d5de8f9ae11b98633d90956a76 (integration tree with S15)",
    "ids": "NEXT 10; L-1680, C-1000 on",
-   "again": "M0-c-03 S8 is built (landed 05:10Z, pinned wip/child-c03s8-build @ 0a67f17ac, base 1caf2109d); its closing check (fable, NEXT 10) runs; the managing seat joins the build",
+   "again": "PAUSED @ ac779e992; resume/hi.md. M0-c-03 S8: mutants from M116 on, then the verdict. RULED: the builder's one read-only `git status` (row L-1680) is told and has no consequence; M108 alive is a missing test unless the seat shows a wrong result.",
    "class": 2,
    "plain": "the first main streets: detours, short ends at the edge, refused streets",
-   "launch": "tools/session/seat/hi-create.json"
+   "launch": "tools/session/seat/hi-create.json",
+   "paused": "ac779e992"
   },
   {
    "letter": "HJ",
@@ -1100,207 +1107,219 @@
    "session": "session_01FE9mExBccsxDawDT1x1Xvw",
    "branch": "wip/child-e03s6",
    "created": "2026-12-26T03:26Z",
-   "round": "M0-e-03 S6 landed (07338001c, joined), closing check runs; S9 (side rivers: folds, courses) in trial, ruled 06:39Z",
+   "round": "M0-e-03 S6 landed (07338001c, joined); its closing check lacks the last 2 700 rivers and the verdict",
    "lanes": [
     "build/M0-e-03-fix-s6",
     "check/M0-e-03-close-s6"
    ],
-   "base": "bd8386643 (wip/wall-joined-3)",
+   "base": "bd8386643b2285f2430ca7e1fd2539eec8fc2104 (wip/wall-joined-3)",
    "ids": "NEXT 8 for S6, 10 for S9; L-1800, C-1060 on",
-   "again": "M0-e-03 S6, six lines, bound and building since 05:31Z (901c1e2d6 on its branch): a body cut into parts is kept only where its last own water ends at another water or at the map's edge (41 of 47); NEXT 8",
+   "again": "PAUSED @ 5d68b361f; resume/hm.md. M0-e-03 S6: about 40 minutes of runs, then the verdict. RULED: S9 is ON THE LIST (J922): bound, not built, its text and prototype stay on the branch; `flowTo` of the plain mouths stays a note.",
    "class": 2,
    "plain": "what is left of the rivers",
-   "launch": "workflows/lane-prompts/session-seats/children/launches/hm.md"
+   "launch": "workflows/lane-prompts/session-seats/children/launches/hm.md",
+   "paused": "5d68b361f"
   },
   {
    "letter": "HN",
    "session": "session_01FE9mEwEYDEbjQkYi2cyUUs",
    "branch": "wip/child-c05s11",
    "created": "2026-12-26T03:26Z",
-   "round": "M0-c-05 S11 landed 06:39Z (572fb75dc, no check yet); S12 in trial (coarse faces, open ends), one check over both",
+   "round": "M0-c-05 S11 landed (572fb75dc, joined with L-1221), unchecked; S12 tried on 425 towns, not bound",
    "lanes": [
     "build/M0-c-05-fix-s11",
     "build/M0-c-05-fix-s12",
     "check/M0-c-05-close-s12"
    ],
-   "base": "bd8386643 (wip/wall-joined-3)",
+   "base": "bd6f6f764ac725f692a22eecea6288acb45c53a8 (wip/chain-base-1)",
    "ids": "NEXT 13; its block goes on from L-1840, C-1080",
-   "again": "S11 (seven lines) builds since 05:06Z, build only; S12's trial beside it (causes-s10.tsv on wip/child-e04s9), then its build on S11's landed tree, then one closing check over both. launches/hn.md, rulings-2026-12-26.md",
+   "again": "PAUSED @ cff3d82a5; resume/hn.md. M0-c-05 S12: left: the count on wip/chain-base-1 (19 of 425 towns), the addendum, the text held against the code; then it binds itself, builds, ONE check over S11 and S12. RULED: both missed bars are accepted: 7 of 883 runs keep a face above twice the top because no road stands on its outline (to M0-c-01 S25 LINE 4), 16 faces outside the last wall that a main road touches (Q389's row). The three made areas that lose a stage are on the list (Q395). locator.test.ts: the code is led through one locator where nothing moves by it, else the test names both.",
    "class": 1,
    "plain": "what is left of the side streets",
-   "launch": "workflows/lane-prompts/session-seats/children/launches/hn.md"
+   "launch": "workflows/lane-prompts/session-seats/children/launches/hn.md",
+   "paused": "cff3d82a5"
   },
   {
    "letter": "HO",
    "session": "session_01FE9mEvBQQnZRbAqve43KPn",
    "branch": "wip/child-c01s21",
    "created": "2026-12-26T03:26Z",
-   "round": "M0-c-01 S21 builds on eb6b5101b (its count byte-equal to the trial, tests being written), then its check; beside it the trial and text of M0-c-01 S25: steep ground (Q401), streets side by side (Q382), every deck usable (Q406)",
+   "round": "M0-c-01 S21 built, not landed; S25 has its counts",
    "lanes": [
     "build/M0-c-01-fix-s21",
     "check/M0-c-01-close-s21"
    ],
-   "base": "eb6b5101b (wip/wall-joined-3)",
+   "base": "eb6b5101b8344358af6841219415a3b21c9278ca (wip/wall-joined-3)",
    "ids": "NEXT 22 for S21, 26 for S25; L-1880, C-1100 on; S25 L-1890, C-1108 on",
-   "again": "launches/ho.md; the bound text is entry M0-c-01 S21 in specs.json on wip/child-c01s21 @ 1cd2dba73 | S25: the order of 06:32Z in launches/rulings-2026-12-26.md",
+   "again": "PAUSED @ 8d8765b3a; resume/ho.md. M0-c-01 S21: left: 20 of 37 parts of the six folders, notes, record, LANDED, check. JUDGED: its red in enceinte/bend.test.ts (river 2, 900 ha, 45 walled) is a lawful move: laid and drawn on the newest tree (wip/kernel-ahead-1) the town is whole, no fault; the second wall is an added part in the north-west with two main gates and shares the first wall's line; S21's notes list it, the new value is the seat's at the join. S25 IS CUT DOWN (J922): LINE 3 (every deck: allthread.ts, one line in slice.ts, counted) and LINE 4 (far banks without a road, with the seven runs of M0-c-05 S12); LINES 1 and 2 and Q415 are on the list. The seat reads S25's text before it is bound. S21 is joined only behind M0-c-02 S20.",
    "class": 1,
    "plain": "the market square on dry ground, a road over every bounding river, gates",
-   "launch": "workflows/lane-prompts/session-seats/children/launches/ho.md"
+   "launch": "workflows/lane-prompts/session-seats/children/launches/ho.md",
+   "paused": "8d8765b3a"
   },
   {
    "letter": "HP",
    "session": "session_01FE9mEvcfwPNJgQpwtN6LuB",
    "branch": "wip/child-c02s20",
    "created": "2026-12-26T03:26Z",
-   "round": "M0-c-02 S20 bound 07:21Z (eight lines), builds on eb6b5101b; then S22, the speed rows 1, 2, 5 with the same map; one check over both",
+   "round": "M0-c-02 S20 half built",
    "lanes": [
     "build/M0-c-02-fix-s20",
     "check/M0-c-02-close-s20"
    ],
-   "base": "eb6b5101b (wip/wall-joined-3), sent 05:13Z; the trial stands on bd8386643",
+   "base": "eb6b5101b8344358af6841219415a3b21c9278ca (wip/wall-joined-3)",
    "ids": "NEXT 21; L-1920, C-1120 on",
-   "again": "launches/hp.md; trial first, same folder; the build waits for the same tree",
+   "again": "PAUSED @ 68e133348; resume/hp.md. M0-c-02 S20: source of seven lines and eight test files stand; left: 46 of 68 mutants, 212 of 342 towns, notes, rows, four folders, one scan hit in touch.test.ts:66, record. RULED: S22 is ON THE LIST (J922), so S20 runs WITH its own closing check (no buildOnly). Its LINE 7 has to stand on the integration tree before M0-c-01 S21.",
    "class": 2,
    "plain": "the wall's own line: weaving over a small river, courses given up",
-   "launch": "workflows/lane-prompts/session-seats/children/launches/hp.md"
+   "launch": "workflows/lane-prompts/session-seats/children/launches/hp.md",
+   "paused": "68e133348"
   },
   {
    "letter": "HQ",
    "session": "session_01FE9mEx5dSjvQGh7geaR8Nz",
    "branch": "wip/child-fault-sheet",
    "created": "2026-12-26T03:26Z",
-   "round": "lays the 300 towns whole on wip/whole-ahead-4 @ 7883faf45 since 07:00Z (S17 and S23 ahead, the block cutter) and compares with its first sheet; the last repeat comes on the last tree",
+   "round": "the fault sheet: 300 whole towns three times over, compared; the last check waits for the last tree",
    "lanes": [
     "docs/whole-towns"
    ],
    "base": "2be3e1e61; its towns on 260b53dd8 (wip/j3-ahead)",
    "ids": "",
-   "again": "launches/hq.md; docs/validation/whole-towns-2026-12-26/brief.md",
+   "again": "PAUSED @ d65576913; resume/hq.md. First the three-way comparison with the rows of wip/run-whole-5 @ f5d7bf0cc (wip/whole-ahead-5). Then THE LAST CHECK (J922), when the seat names the tree: 300 towns S1 to S8 on seeds no round was tuned on. Its seven questions are ruled: 1 yes (M0-c-03 S13); 2 yes, the length, in rows and groups too (M0-b-03 S14); 3 a street or back lane within 200 m serves a part, 13n's rest is no fault; 4 no line (Q402); 5 yes, top and floor together (Q388); 6 no, a cart road may wind (Q401, on the list); 7 wanted (J865). Classes by the finish line.",
    "class": 1,
    "plain": "what is still wrong on 300 whole towns, with fresh eyes",
    "launch": "workflows/lane-prompts/session-seats/children/launches/hq.md",
-   "before": "handed back 05:37Z: 300 whole towns, every one with a map (docs/validation/whole-towns-2026-12-26/, tools/session/towns/); waits for the hash of the tree with S17, S23, S9+S10, S21, S20, S12, S14, S8 and S13 for the repeat of the same 300 towns"
+   "before": "handed back 05:37Z: 300 whole towns, every one with a map (docs/validation/whole-towns-2026-12-26/, tools/session/towns/); waits for the hash of the tree with S17, S23, S9+S10, S21, S20, S12, S14, S8 and S13 for the repeat of the same 300 towns",
+   "paused": "d65576913"
   },
   {
    "letter": "HR",
    "session": "session_01FE9mEwUuuEuCSRMtoJA3Qj",
    "branch": "wip/child-a05s24",
    "created": "2026-12-26T03:26Z",
-   "round": "the text of M0-a-05 S24 on GN's S22",
+   "round": "M0-a-05 S24 half built on 34a921dd7",
    "lanes": [
     "build/M0-a-05-fix-s24",
     "check/M0-a-05-close-s24"
    ],
-   "base": "965c05bcd; its probes on the newest of wip/child-a05s21",
+   "base": "34a921dd7a05410a1746774deccf5edfffc2464d (wip/child-a05s22-build)",
    "ids": "NEXT 28; L-1960, C-1140 on",
-   "again": "M0-a-05 S24, four lines, ready on its branch (48b740b9c); it builds as soon as S22 has landed on the working line (send it that hash); NEXT 28",
+   "again": "PAUSED @ 9435b3834; resume/hr.md. M0-a-05 S24: the four lines' sources and two test files compile, the new tests were not seen green; left: certificate.test.ts, the test of the 79, mutants, lint, scan, notes, records, check. Its two lines for M0-a-06 and the sentence of section 3.4 are laid with it by the seat.",
    "class": 2,
    "plain": "the last lawful lines the kernel refuses",
-   "launch": "workflows/lane-prompts/session-seats/children/launches/hr.md"
+   "launch": "workflows/lane-prompts/session-seats/children/launches/hr.md",
+   "paused": "9435b3834"
   },
   {
    "letter": "HT",
    "session": "session_01FE9mEtneuPTVMrSPULWAt5",
    "branch": "wip/child-b03s14",
    "created": "2026-12-26T05:17Z",
-   "round": "M0-b-03 S14 bound 07:17Z (four lines; forty cities 5.51 to 3.26 %), builds on ec282daf6; land on 10 runs, the long runs beside the check",
+   "round": "M0-b-03 S14 (no block longer than 160 m) half built",
    "lanes": [
     "build/M0-b-03-fix-s14",
     "check/M0-b-03-close-s14"
    ],
-   "base": "ec282daf6 (wip/child-b03s13, S13 as built)",
+   "base": "ec282daf6b7fb3b042a51cb602062e4981f9ab55 (wip/child-b03s13, S13 as built)",
    "ids": "NEXT 18; L-2120, C-1220 on",
-   "again": "launches/ht.md; trial first on wip/whole-ahead @ 5c2905ac4, docs/validation/s8-switch-2026-12-25/s14/; the build stands on S13 when its check has passed | LINE D (parts S8 does not record) and the sentences of doubt 28: orders of 06:32Z and 06:35Z",
+   "again": "PAUSED @ 2be2498ca; resume/ht.md. M0-b-03 S14: sources, pins, 56 mutants and forty towns done; left: the rest of the near tests, the seconds, notes, records, LANDED, check. RULED: the 8 s are read one town at a time on an idle machine; a town above is named, the round does not wait for it; the five lanes of flat 9 and relief-60 4 are explained in the notes. S13's two missing tests (C13, E10) come with it.",
    "class": 1,
    "plain": "the block cutter: no block longer than 160 m, no large piece left whole",
-   "launch": "workflows/lane-prompts/session-seats/children/launches/ht.md"
+   "launch": "workflows/lane-prompts/session-seats/children/launches/ht.md",
+   "paused": "2be2498ca"
   },
   {
    "letter": "HS",
    "session": "session_01FE9mEwUFi1DhE5zqKdteTj",
    "branch": "wip/child-c04s23",
    "created": "2026-12-26T05:19Z",
-   "round": "M0-c-04 S23: five lines in the tree, 42 mutants dead, the three folders at 10 runs since 06:54Z, then notes, records, LANDED; S25 after it with five lines (the second edge tried with the shared stretch held; flat CITY 8; checks-mend.diff; relief-60 17), one check over both",
+   "round": "M0-c-04 S23 landed on its branch (be20ca903, pinned wip/child-c04s23-build), unchecked; S25 bound, not started; one check over both",
    "lanes": [
     "build/M0-c-04-fix-s23",
     "check/M0-c-04-close-s23"
    ],
-   "base": "eb6b5101b (wip/wall-joined-3, with S20)",
+   "base": "eb6b5101b8344358af6841219415a3b21c9278ca (wip/wall-joined-3, with S20)",
    "ids": "NEXT 26; L-2080, C-1200 on",
-   "again": "M0-c-04 S23, five lines, STEP 0 confirmed 05:41Z (40df5876c on its branch), building; ground outside that no road reaches: none over 0.1 ha left; NEXT 25",
+   "again": "PAUSED @ be20ca903; resume/hs.md. M0-c-04 S25 builds on its own branch's tree. RULED on its three points: (1) LINE A takes in the land: the first edge is weighed also where two lines stand on a larger one, and no asking goes past the town's land; (2) base-water-gate-mend.diff (pipeline/base.ts) with bend.test.ts's new values is the seat's seam at S23's join; (3) the floor stays at 0.5 ha: LINE D is checks-mend.diff alone, 0.1 ha is on the list. S23's source equals the one in wip/chain-base-1 to the byte.",
    "class": 1,
    "plain": "two walls that come close become one line; no houses where no road goes",
-   "launch": "workflows/lane-prompts/session-seats/children/launches/hs.md"
+   "launch": "workflows/lane-prompts/session-seats/children/launches/hs.md",
+   "paused": "be20ca903"
   },
   {
    "letter": "HU",
    "session": "session_01FE9mEtRFJJBnJwNrxD4MdJ",
    "branch": "wip/child-a09s23",
    "created": "2026-12-26T05:23Z",
-   "round": "M0-a-09 S23 bound 06:36Z (seven lines, no map moves), builds on a97cd8a53; M0-a-09 S28 and M0-a-08 S9 have their text accepted and wait for the tree with S22, S23 and the cutter switch",
+   "round": "M0-a-09 S23 built in seven lines, not landed; S28 and M0-a-08 S9 accepted, not bound",
    "lanes": [
     "build/M0-a-09-fix-s23",
     "check/M0-a-09-close-s23"
    ],
-   "base": "a97cd8a53 (the working line)",
+   "base": "a97cd8a534986fd7911019a7ebda0d60693e5923 (the working line)",
    "ids": "NEXT 26 for S23, 29 for S28; L-2160, C-1240 on",
-   "again": "launches/hu.md (launch-spec.md); folder docs/validation/spec-a09-s23-2026-12-26/ on its branch",
+   "again": "PAUSED @ 59ff09c6c; resume/hu.md. M0-a-09 S23: 80 of 93 gate parts (about 75 minutes), rows 283 and 284, records, check. RULED: the six figures of kernel-boundary.allow.json are laid by the seat at the landing. S28 with M0-a-08 S9: once S23 has landed they are bound and built on wip/kernel-ahead-1 @ c1afd3380 (S22, S23 as built, the cutter's switch); seam S6 once at 10 000 first.",
    "class": 2,
    "plain": "the last repairs of how the core joins shapes, written first and read by a second reader",
-   "launch": "workflows/lane-prompts/session-seats/children/launches/hu.md"
+   "launch": "workflows/lane-prompts/session-seats/children/launches/hu.md",
+   "paused": "59ff09c6c"
   },
   {
    "letter": "HV",
    "session": "session_01FE9mEsYGCJhRiZJ9o8yPx6",
    "branch": "wip/child-c04s8",
    "created": "2026-12-26T05:33Z",
-   "round": "M0-c-03 S12 bound 06:57Z (237 towns: 152 runs along the edge to 6), builds on 73647546b; M0-c-04 S8 tried on wip/whole-ahead-3",
+   "round": "M0-c-03 S12 built, not landed; M0-c-04 S8 tried, not bound",
    "lanes": [
     "build/M0-c-03-fix-s12",
     "check/M0-c-03-close-s12",
     "build/M0-c-04-fix-s8",
     "check/M0-c-04-close-s8"
    ],
-   "base": "trial on 260b53dd8 with the source of M0-c-04 S17 on top",
+   "base": "73647546b (S12: wip/road-ends-base); S8: bd6f6f764 (wip/chain-base-1)",
    "ids": "S12: NEXT 16, L-2200, C-1260 on; S8: NEXT 28, L-2210, C-1268 on",
-   "again": "launches/hv.md (launch-spec.md); folder docs/validation/last-stage-2026-12-26/ on its branch | since 06:30Z without Q399, Q394 (a), Q403 (a), which went to HE",
+   "again": "PAUSED @ 91463f5b7; resume/hv.md. M0-c-03 S12: left: two near parts, the neighbours' folders, notes, rows, gates, record, check. M0-c-04 S8: LINES 1 to 4 as they stand (LINE 1 with point 3 of review-2.md); LINE 5 goes in only if its mended form holds at the first try, else it is on the list. S31 (speed) is ON THE LIST (J922), so S8 has a check of its own. S12 is joined only with M0-c-04 S17.",
    "class": 1,
    "plain": "main roads that run along the edge of the map, and what is left of the last ring of growth",
-   "launch": "workflows/lane-prompts/session-seats/children/launches/hv.md"
+   "launch": "workflows/lane-prompts/session-seats/children/launches/hv.md",
+   "paused": "91463f5b7"
   },
   {
    "letter": "HW",
    "session": "session_01FE9mEtqvs6aWNtmitdjsBL",
    "branch": "wip/child-c03s13",
    "created": "2026-12-26T05:48Z",
-   "round": "M0-c-03 S13 (the main road at its gate, its bridge and the square: Q397, Q404): trial, text, second reader, then built when the seat sends BOUND",
+   "round": "M0-c-03 S13 tried on 300 towns, not bound",
    "lanes": [
     "build/M0-c-03-fix-s13",
     "check/M0-c-03-close-s13"
    ],
-   "base": "trial on wip/road-ends-base @ 73647546b",
+   "base": "bd6f6f764ac725f692a22eecea6288acb45c53a8 (wip/chain-base-1)",
    "ids": "NEXT 14; L-2240, C-1280 on",
-   "again": "launches/hw.md (launch-spec.md); folder docs/validation/road-ends-2026-12-26/ on its branch",
+   "again": "PAUSED @ e03cc17e6; resume/hw.md. M0-c-03 S13: left: the count on wip/chain-base-1 (147 of 300 base towns, three with the prototype), near tests, the text's figures, the second reader; then the seat reads and binds it. S15 (two roads that part under 30 degrees) is ON THE LIST (J922). Two pictures for the owner lie in its folder (third form, old base).",
    "class": 1,
    "plain": "main roads that zigzag at a gate, bend at a bridge or hook at the market square",
-   "launch": "workflows/lane-prompts/session-seats/children/launches/hw.md"
+   "launch": "workflows/lane-prompts/session-seats/children/launches/hw.md",
+   "paused": "e03cc17e6"
   },
   {
    "letter": "HX",
    "session": "session_01FE9mEvDe6sDvJCBaPUWmrK",
    "branch": "wip/child-e02s7",
    "created": "2026-12-26T05:48Z",
-   "round": "M0-e-02 S7 bound 06:41Z (Q400, three lines), builds on 74d1cbdc4; then S8 on its landed tree: side rivers, one line (Q411); one check over both; the bends' length counted, no line (J920)",
+   "round": "M0-e-02 S7 half built",
    "lanes": [
     "build/M0-e-02-fix-s7",
     "check/M0-e-02-close-s7"
    ],
-   "base": "74d1cbdc4 (wip/wall-joined-3)",
+   "base": "74d1cbdc4ca5b90e1c4cd25bdf758da1ca64fcd8 (wip/wall-joined-3)",
    "ids": "NEXT 9; L-2280, C-1300 on",
-   "again": "launches/hx.md (launch-spec.md); folder docs/validation/river-line-2026-12-26/ on its branch",
+   "again": "PAUSED @ ef189a06e; resume/hx.md. M0-e-02 S7: FIRST the three type errors (`rung`); then 39 of 92 whole towns, near, gates, notes, rows, record. RULED: S8 is ON THE LIST (J922), so S7 runs WITH its own closing check (no buildOnly).",
    "class": 1,
    "plain": "river banks that come to a point, rivers that widen at a step",
-   "launch": "workflows/lane-prompts/session-seats/children/launches/hx.md"
+   "launch": "workflows/lane-prompts/session-seats/children/launches/hx.md",
+   "paused": "ef189a06e"
   }
  ],
  "runs": [
@@ -1549,6 +1568,12 @@
    "session": "session_01FE9mEwMPDP9AMqREhJRKRx",
    "what": "rare towns of the whole new form: about 1 500 new seeds through S6, every tenth to blocks (child FR's trial tree)",
    "state": "done: 1 683 towns, filed (docs/validation/spec-river-towns-2026-12-23/HUNT/), archived"
+  },
+  {
+   "name": "HY",
+   "session": "session_01FE9mEtUN5Kf1uVfAFLsnAX",
+   "what": "the 300 towns S1 to S8 on wip/whole-ahead-5, sheet and table on wip/run-whole-5 (launches/hy.md)",
+   "state": "DONE 2026-12-26 08:08Z: 300 of 300 whole towns with a map, none failed; table and rows at wip/run-whole-5 @ f5d7bf0cc4aa008bcc4a1044c9ca3e304b2b97b8 (docs/validation/whole-towns-2026-12-26/whole-5/); left: the three-way comparison (HQ)"
   }
  ]
 }

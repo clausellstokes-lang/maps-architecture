@@ -1,0 +1,17 @@
+# Launch text of child HE, second job: M0-c-04 S18 (put together at the pause of 2026-12-26 from the seat's orders of 06:27Z, 06:31Z, 07:40Z and 07:43Z)
+
+You are child HE of the Maps programme's managing session. Your binding prompt is `workflows/lane-prompts/session-seats/children/launch-fresh.md`, with these values; where this file or your page (`children/resume/he.md`) differs from it, this file and the page rule.
+
+LETTER = HE · ID = M0-c-04 · TAG = s18, from 18 · NEXT = 30 (further rounds) · CHECKER = fable · ids L-1522 on, C-0921 on, notes from N-240 · BRANCH as the message that started you says
+
+THE BASE is `wip/chain-base-1` @ bd6f6f764ac725f692a22eecea6288acb45c53a8: the integration tree (L-1222) with M0-e-04 S9, M0-c-04 S17 and S23 and M0-c-03 S12 as built. If a landing changes a line there, the seat joins it, not you. Roads of S12 move most towns a little (222 of 237), so digests of named towns are red there until the last batch renews them: read them against a replay on the base.
+
+ONE LEG, THREE LINES, one text, one closing check (fable/high):
+
+* **LINE 1, class 1 by its count (Q399):** the lane of a loose group of houses cuts straight across a suburb for more than 30 m on its way to the road: 352 lanes in 183 of 245 towns (river 70 (-143, 1039), relief-60 45 (181, -933), river 30 (68, 820); `onLane` in growth/clusters.ts). The lane joins the first street or lane it meets, or goes round; none crosses another quarter for more than 30 m unless it lies on that quarter's own street. BAR: at most one lane in fifty, each named; loose groups not fewer by more than 2 %, their land in the same band. ACCEPTED AS TRIED: 131 of 845 lanes before, 0 of 844 after, groups +1.4 %, no gate moves; the rule "either way along the road" is yours. The dead ends under 12 m (431 to 470) are told in the notes with the count on the new base; look for their cause only if the count there still stands more than 5 % above the base.
+* **LINE 2 (Q394 (a)):** the record counts lattice nodes between a row and the enclosure, so `farthestCm` stands above `reachCm` (flat and river CITY 21).
+* **LINE 3 (Q403 (a) and (c)):** a suburb along a road under 20 m wide, the road's own width among them: 5.5 km of road in 77 towns (relief-3000 5 (-820, -64), flat 28 (-438, 1292)). Land outside is at least one plot deep on one side of its road, or it is no land; the hectares stay asked; counted on the FINISHED map, for S5d's top-up can grow a thin end anew. With it (c): the reach along a road is at most the way from its gate to the map's edge, less a margin of 100 m (our own number), measured STRAIGHT from the gate to where the road leaves the map; pins relief-60 52 and river 52.
+
+YOURS: growth/clusters.ts, growth/wallside.ts and their tests; `outsideWall` in growth/mainRoads.ts; `ribbonField` in growth/boundary.ts. Nothing else in shared.ts, mainRoads.ts or boundary.ts without a word of the seat.
+
+HOW: the trial's count (measures 13s and 13r of `tools/session/towns/`, about 100 towns of towns300.txt, S1 to S6), then the text into specs.json on your branch, held against the code by one fresh reader who wrote none of it, then text and count to the seat; it answers BOUND. Child HV drafted the three lines first and had them read: `docs/validation/last-stage-2026-12-26/` on `wip/child-c04s8` (for-M0-c-04-S18.json, trial/for-M0-c-04-S18.patch, review.md points 7 to 10). Never told as history: 30 m and the fiftieth are our own choices.

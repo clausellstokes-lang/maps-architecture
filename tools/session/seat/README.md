@@ -47,3 +47,11 @@ They lie here so that a new container has them. They run from `/home/user/maps-s
 | `rulings.py <transcript> <out.md> <from ISO time> [write]` | the seat's messages to the children since a time, appended word for word to the wave's rulings file |
 | `j911.py`, `wg21.py` | the newest record scripts: a ruling with its queue rows, a join's row and log line |
 | `s15cjoin.py <worktree>`, `mk-hu.py`, `mk-hv.py` | how a finished check with its missing test is laid on the integration tree with its notes renumbered; the launch texts of two children that write a round before they run it |
+| `srcjoin.sh`, `a09s23join.py <worktree>` | a child's sources and tests laid over another tree by three-way for a base or a preview that never lands; the three files and one deleted test in which M0-a-09 S23 meets M0-a-08 S7 |
+| `takeresume.sh <letter>=<branch without wip/> …` | a paused child's page fetched from its branch and filed under children/resume/ |
+| `pause_live.py`, `pause_books.py`, `pause_left.py` | the pause of 2026-12-26: live.json, the ledgers and the hand-off files brought to one state by script (pattern for the next hand-over) |
+| `sweep.sh`, `sweep.mts`, `sweep.py`, `sizes.sh`, `sizesdraw.py`, `bigs.sh`, `one240.mts` | towns of other sizes (8 to 900 ha walled) laid S1 to S6 in one process each, read, and four of them drawn at one scale |
+| `gate7.py`, `groupcheck.sh`, `groupreds.sh` | how a gate's result was written into session-gates.md; install, build, verify, lint, scan and near tests of a joined base in one go; a base's own reds in whole folders |
+| `townq.mts <kind> <seeds> <radius or 0> <out> …`, `gatesplit.mts <seed>` | one town, one JSON line, S1 to S5 or S6 (`HA=<area:walled>` for its size); a river town's water gates: which points of the wall stand between the two banks after S5 and after S6 |
+| `land-m0a05s21.sh`, `land-m0a06s14.sh`, `land-m0c03s6.sh`, `paper.sh` | landing scripts as `landgo.sh` wrote them, kept as patterns; a merge tried on paper |
+| `wg24.py`, `wg26.py`, `owns-c04-notes.txt` | seams of the joins L-1221 and L-1223 (the newest pattern); the seven owned paths of build-M0-c-04-notes |
