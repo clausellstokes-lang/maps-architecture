@@ -296,8 +296,8 @@ describe('C-0185 (4): which identical-row pairs are runs', () => {
     expect(noVersion(state(p))).toBe(spine);
   });
 
-  it('N-19: a split vertex whose run the batch retypes on one side only (a shore row east of it): no run survives whole with identical rows, so (b) clears its flag and lists it', () => {
-    // checks/M0-a-06-notes.md N-19 (mutant S06: rule 3 (b)'s survival test without the after-batch row identity).
+  it('N-19: a split vertex whose run the batch retypes on one side only (a shore row east of it): the run survives with its own row in common, so the flag stands', () => {
+    // checks/M0-a-06-notes.md N-19, re-recorded by round S13 (Q181): what rides along on one side breaks no run.
     const p = framed();
     commit(p, 0, (o) => insertChain(o, [pt(0, 2000), pt(4000, 2000)], [{ role: 'way', entity: 'way:1' }], 'mandatory'));
     commit(p, 0, (o) => insertChain(o, [pt(2000, 2000), pt(2000, 4000)], [{ role: 'way', entity: 'way:2' }], 'mandatory'));
@@ -306,8 +306,8 @@ describe('C-0185 (4): which identical-row pairs are runs', () => {
     const c = commit(p, 0, (o) => retypeEdges(o, { chain: { role: 'way', entity: 'way:1' }, from: pt(2000, 2000), to: pt(4000, 2000) }, [{ role: 'shore', entity: 'water:1' }], []));
     healthy(p);
     expect(vertexAtPoint(p, 2000, 2000)).toBe(v);
-    expect(p.vertices.flags[v] & VERTEX_SPLIT).toBe(0);
-    expect(c.record?.unflagged).toEqual([v]);
+    expect(p.vertices.flags[v] & VERTEX_SPLIT).toBe(VERTEX_SPLIT);
+    expect(c.record?.unflagged).toEqual([]);
     expect(edgeRows(p, [0, 2000], [2000, 2000])).toEqual(['way/way:1']);
     expect(edgeRows(p, [2000, 2000], [4000, 2000])).toEqual(['shore/water:1', 'way/way:1']);
   });

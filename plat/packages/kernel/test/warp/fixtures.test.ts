@@ -10,7 +10,9 @@
 // call site, the slide clamp on both sides of a held vertex, a two-round closure, the region against a wider brush,
 // a rounding tie read through the warp's door, and the placement rule's per-candidate charge. Hardening round S2
 // (C-0487): the charge of a point test (i) refuses (N-s1c-1) and the band's attractCm boundary (N-s1c-2). Hardening
-// round S3: the same boundary on a steep sloped route, an off-axis point 26 cm from P (N-s2c-2).
+// round S3: the same boundary on a steep sloped route, an off-axis point 26 cm from P (N-s2c-2). Hardening round S4: the
+// (b′) step beside a chain that rides along the spine (Q196), the band on a vertical route (N-s3c-1) and the placement
+// bound of a finer vertex that stands still while an end of its route is placed after it (Q263).
 import { describe, expect, it } from 'vitest';
 import { VERTEX_SPLIT, VERTEX_STEINER } from '../../src/arena/index.js';
 import { pointLocate } from '../../src/index/index.js';
@@ -18,6 +20,7 @@ import { insertChain } from '../../src/insert/index.js';
 import type { KernelResult } from '../../src/num/index.js';
 import { clearFiner, removeEdges, setOwner, tx, type Committed } from '../../src/tx/index.js';
 import { openTx } from '../../src/tx/state.js';
+import { routeOf } from '../../src/warp/held.js';
 import { closerThan } from '../../src/warp/validate.js';
 import { heldSet, warp, type MoveReport } from '../../src/warp/index.js';
 import { hotPixelCandidates, onRoutePixel } from '../../src/warp/warp.js';
@@ -339,6 +342,63 @@ describe('§3.10\'s placement bound at the step: a re-seat placed before an end 
   });
 });
 
+describe('§3.10\'s placement bound at the step: a finer vertex an end of whose route is placed after it (Q263)', () => {
+  /**
+   * An L1 way with its foot at (2 000, 2 000) on the L0 shore y = 2 000 and its far end 1 000 cm along `dir`, an L2 lane
+   * ending on it 800 cm from the foot, and another L1 way from the foot the other way. The step drags the foot by `dx` along
+   * the shore and carries a free chain's end by `to` towards that other way: the foot steps aside, so that the other way
+   * clears the chain by minEdge — to (1 993, 2 000) where the chain comes to 20 cm.
+   */
+  const step = (dir: 1 | -1, dx: number, to = -40) => {
+    const p = framed();
+    commit(p, 0, (o) => insertChain(o, [pt(0, 2000), pt(4000, 2000)], [{ role: 'shore', entity: 'water:1' }], 'mandatory'));
+    commit(p, 1, (o) => {
+      must(insertChain(o, [pt(2000, 2000), pt(2000, 2000 + 1000 * dir)], [{ role: 'way', entity: 'way:1' }], 'mandatory'));
+      must(insertChain(o, [pt(2000, 2000), pt(2000, 2000 - 1000 * dir)], [{ role: 'way', entity: 'way:2' }], 'mandatory'));
+      return insertChain(o, [pt(2060, 2000 - 200 * dir), pt(2500, 2000 - 200 * dir)], [{ role: 'way', entity: 'way:3' }], 'mandatory');
+    });
+    commit(p, 2, (o) => insertChain(o, [pt(2000, 2000 + 800 * dir), pt(1500, 2000 + 800 * dir)], [{ role: 'kerb', entity: 'lane:1' }], 'mandatory'));
+    const foot = vertexAtPoint(p, 2000, 2000);
+    const end = vertexAtPoint(p, 2000, 2000 + 800 * dir);
+    const route = routeOf(p, end);
+    const field = pointwise([[2000, 2000, dx, 0], [2060, 2000 - 200 * dir, to, 0]]);
+    const r = report(warpBatch(p, 1, field, box(1950, 1700, 2100, 2300))).report;
+    healthy(p);
+    return { end: at(p, end), foot: at(p, foot), upper: route?.b === foot, lower: route?.a === foot, r };
+  };
+
+  it('the upper end moves: the vertex is re-seated onto its own place on the rounded target, the end steps aside, the step halves', () => {
+    // The foot's rounded target is (2 002, 2 000): the lane's end, placed before it, projects 0.4 cm aside and stays at
+    // (2 000, 1 200). Placed at (1 993, 2 000), the foot takes the way 1.4 cm off it. At ½ the chain stands 40 cm away.
+    const { end, foot, upper, r } = step(-1, 2);
+    expect(upper).toBe(true);
+    expect(r.halvings).toBe(1);
+    expect(r.lastFailure).toBe('placement bound: (2000, 1200) lies beyond the hot pixel of its route');
+    expect(r.moves.map((m) => `${m.kind} ${m.from.x},${m.from.y}->${m.to.x},${m.to.y}`)).toEqual(['slide 2000,2000->2001,2000', 'free 2060,2200->2040,2200']);
+    expect({ end, foot }).toEqual({ end: '2000,1200', foot: '2001,2000' });
+  });
+
+  it('the lower end moves: its rounded target is its own place, so the vertex is not re-seated at all, and the end steps aside', () => {
+    // The foot's target (2 000.3, 2 000) rounds to where it stands: no end of the lane's route moves before the placement.
+    const { end, foot, lower, r } = step(1, 0.3);
+    expect(lower).toBe(true);
+    expect(r.halvings).toBe(1);
+    expect(r.lastFailure).toBe('placement bound: (2000, 2800) lies beyond the hot pixel of its route');
+    expect(r.moves.map((m) => `${m.kind} ${m.from.x},${m.from.y}->${m.to.x},${m.to.y}`)).toEqual(['free 2060,1800->2040,1800']);
+    expect({ end, foot }).toEqual({ end: '2000,2800', foot: '2000,2000' });
+  });
+
+  it('neither end moves in the end: the vertex went to the end\'s rounded target, and the end stepped back to where it stood', () => {
+    // The foot's rounded target is (2 010, 2 000) and the lane's end goes to (2 002, 1 200) with it; the chain at 25 cm lets
+    // the foot stand nowhere right of (2 000, 2 000). Only the lane's end is a mover, 2 cm off the way that has not moved.
+    const { end, foot, r } = step(-1, 10, -35);
+    expect(r.halvings).toBe(1);
+    expect(r.lastFailure).toBe('placement bound: (2002, 1200) lies beyond the hot pixel of its route');
+    expect(r.moves.map((m) => `${m.kind} ${m.from.x},${m.from.y}->${m.to.x},${m.to.y}`)).toEqual(['reseat 2000,1200->2001,1200', 'slide 2000,2000->2005,2000', 'free 2060,2200->2043,2200']);
+    expect({ end, foot }).toEqual({ end: '2001,1200', foot: '2005,2000' });
+  });
+});
+
 /** The kerb fixture in local coordinates offset by (1 000, 1 000): kerb (0, 0)–(1 000, 0), a plot line ending on it at (517, 0), a vertex at (517, 30). */
 function kerbArena() {
   const p = framed();
@@ -559,6 +619,89 @@ describe('§13.1: a warp over a spine carrying a same-level T-junction, then the
     expect(vertexAtPoint(p, 2000, 2000)).toBe(-1);
     healthy(p);
   });
+});
+
+describe('§3.6 (b′) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196)', () => {
+  const lay = (p: ReturnType<typeof framed>, pts: ReturnType<typeof pt>[], entity: string) => commit(p, 1, (o) => insertChain(o, pts, [{ role: 'way', entity }], 'mandatory'));
+  const remove = (p: ReturnType<typeof framed>, entity: string) => commit(p, 1, (o) => removeEdges(o, { role: 'way', entity }));
+  const beside = box(990, 1990, 1010, 2010);
+
+  // The spine way:1 through (1 000, 2 000), way:2 ending on it at the junction (2 000, 2 000), way:3 riding along it from
+  // (1 000, 2 000) to the junction. A drag of 1 cm leaves the junction within the hot pixel of its neighbours' segment, so
+  // only the cleared flag keeps it when the last of the others goes; one of 30 cm leaves it far off.
+  for (const first of ['way:2', 'way:3']) {
+    for (const dy of [1, 30]) {
+      it(`${first} removed first, the spine's vertex beside the junction dragged ${dy} cm: the flag is cleared and listed, and the warped line stays`, () => {
+        const p = framed();
+        lay(p, [pt(0, 2000), pt(1000, 2000), pt(4000, 2000)], 'way:1');
+        lay(p, [pt(2000, 2000), pt(2000, 4000)], 'way:2');
+        lay(p, [pt(1000, 2000), pt(2000, 2000)], 'way:3');
+        const j = vertexAtPoint(p, 2000, 2000);
+        if (first === 'way:2') remove(p, 'way:2'); // before the warp: the junction stands on the spine and its rider alone
+        expect(p.vertices.flags[j] & VERTEX_SPLIT).toBe(VERTEX_SPLIT);
+        expect(edgeRows(p, [1000, 2000], [2000, 2000])).toEqual(['way/way:1', 'way/way:3']);
+        expect(edgeRows(p, [2000, 2000], [4000, 2000])).toEqual(['way/way:1']);
+        const w = warpBatch(p, 1, drag(0, dy), beside);
+        expect(report(w).report.moves.map((m) => `${m.kind} ${m.to.x},${m.to.y}`)).toEqual([`free 1000,${2000 + dy}`]);
+        expect(report(w).report.unflagged).toEqual([j]);
+        expect(w.ok && w.value.record?.unflagged).toEqual([j]);
+        expect(p.vertices.flags[j] & VERTEX_SPLIT).toBe(0);
+        remove(p, 'way:3');
+        if (first === 'way:3') remove(p, 'way:2');
+        expect(vertexAtPoint(p, 2000, 2000)).toBe(j);
+        expect(edgeRows(p, [1000, 2000 + dy], [2000, 2000])).toEqual(['way/way:1']);
+        expect(edgeRows(p, [2000, 2000], [4000, 2000])).toEqual(['way/way:1']);
+        healthy(p);
+      });
+    }
+  }
+
+  it('a rider on each side, no side\'s rows among the other\'s: the spine\'s own row is the run', () => {
+    const p = framed();
+    lay(p, [pt(0, 2000), pt(1000, 2000), pt(4000, 2000)], 'way:1');
+    lay(p, [pt(2000, 2000), pt(2000, 4000)], 'way:2');
+    lay(p, [pt(1000, 2000), pt(2000, 2000)], 'way:3');
+    lay(p, [pt(2000, 2000), pt(4000, 2000)], 'way:5');
+    const j = vertexAtPoint(p, 2000, 2000);
+    expect(p.vertices.flags[j] & VERTEX_SPLIT).toBe(VERTEX_SPLIT);
+    expect(report(warpBatch(p, 1, drag(0, 1), beside)).report.unflagged).toEqual([j]);
+    for (const e of ['way:2', 'way:3', 'way:5']) remove(p, e);
+    expect(vertexAtPoint(p, 2000, 2000)).toBe(j);
+    expect(edgeRows(p, [1000, 2001], [2000, 2000])).toEqual(['way/way:1']);
+    healthy(p);
+  });
+
+  // way:2 runs through (2 000, 2 000); way:1 ends there from the west, and what goes on to the east is no row of way:1's
+  // key: the vertex split way:2 alone, and a move beside it on the other line leaves its flag.
+  const east: [string, { role: 'way' | 'wall'; entity: string }, boolean][] = [
+    ['another way', { role: 'way', entity: 'way:4' }, false],
+    ['the same entity under another role', { role: 'wall', entity: 'way:1' }, false],
+    ['another way, a finer chain riding along both', { role: 'way', entity: 'way:4' }, true],
+  ];
+  for (const [name, key, rider] of east) {
+    it(`two edges with no row of their level in common are no run (${name}): the flag stays, unlisted, for the run the vertex did split`, () => {
+      const p = framed();
+      lay(p, [pt(2000, 0), pt(2000, 4000)], 'way:2');
+      lay(p, [pt(0, 2000), pt(1000, 2000), pt(2000, 2000)], 'way:1');
+      commit(p, 1, (o) => insertChain(o, [pt(2000, 2000), pt(4000, 2000)], [key], 'mandatory'));
+      const kerb = { role: 'kerb', entity: 'lane:5' } as const;
+      if (rider) commit(p, 2, (o) => insertChain(o, [pt(1000, 2000), pt(4000, 2000)], [kerb], 'mandatory'));
+      const j = vertexAtPoint(p, 2000, 2000);
+      expect(edgeRows(p, [1000, 2000], [2000, 2000])).toEqual([...(rider ? ['kerb/lane:5'] : []), 'way/way:1']);
+      expect(edgeRows(p, [2000, 2000], [4000, 2000])).toEqual([...(rider ? ['kerb/lane:5'] : []), `${key.role}/${key.entity}`]);
+      const w = warpBatch(p, 1, drag(0, 30), beside);
+      expect(report(w).report.moves.length).toBe(1);
+      expect(report(w).report.unflagged).toEqual([]);
+      expect(w.ok && w.value.record?.unflagged).toEqual([]);
+      expect(p.vertices.flags[j] & VERTEX_SPLIT).toBe(VERTEX_SPLIT);
+      if (rider) commit(p, 2, (o) => removeEdges(o, kerb));
+      remove(p, 'way:1');
+      commit(p, 1, (o) => removeEdges(o, key));
+      expect(vertexAtPoint(p, 2000, 2000)).toBe(-1);
+      expect(edgeRows(p, [2000, 0], [2000, 4000])).toEqual(['way/way:2']);
+      healthy(p);
+    });
+  }
 });
 
 /** A spine through (1 000, 2 000) and (3 000, 2 000), its north block owned at S4, an L2 lane ending on it at (2 000, 2 000). */
@@ -893,6 +1036,34 @@ describe('the placement rule\'s band reaches attractCm inclusive: a slide seated
     expect(r.report.halvings).toBe(0);
     expect(r.report.moves.map((m) => `${m.kind} ${m.to.x},${m.to.y}`)).toEqual(['slide 52,2000']);
     expect(at(p, foot)).toBe('27,2000');
+    healthy(p);
+  });
+});
+
+describe('the band on a vertical route: only the steep branch gives one, the other divides by nothing (N-s3c-1)', () => {
+  it('the junction clamped to P = (2 000, 26) beside an unlocked foot at (2 000, 27) slides to (2 000, 52)', () => {
+    // Hardening round S4: round S2's case (N-s1c-2) turned a quarter. On a sloped route both branches of `shallow` give the
+    // same points, and on a horizontal one the shallow branch is the one that works; here `along` is 0 in it, so a band
+    // that took it is null and the step would halve. Charged: the nearest (2 000, 26) and the 52 band points, 53.
+    const arena = () => {
+      const p = framed();
+      commit(p, 0, (o) => insertChain(o, [pt(2000, 0), pt(2000, 4000)], [{ role: 'shore', entity: 'water:1' }], 'mandatory'));
+      commit(p, 1, (o) => {
+        must(insertChain(o, [pt(2000, 2000), pt(3000, 2000)], [{ role: 'way', entity: 'way:1' }], 'mandatory'));
+        return insertChain(o, [pt(2000, 27), pt(1000, 27)], [{ role: 'way', entity: 'way:2' }], 'mandatory');
+      });
+      return p;
+    };
+    const down = pointwise([[2000, 2000, 0, -1990]]);
+    const c = charged(arena(), 1, down, clampRegion);
+    expect(c.warnings).toEqual(['W_PLACED 2000,52']);
+    expect(c.counts).toEqual({ 'insert.placementCandidates': 53 });
+    const p = arena();
+    const foot = vertexAtPoint(p, 2000, 27);
+    const r = report(warpBatch(p, 1, down, clampRegion));
+    expect(r.report.halvings).toBe(0);
+    expect(r.report.moves.map((m) => `${m.kind} ${m.to.x},${m.to.y}`)).toEqual(['slide 2000,52']);
+    expect(at(p, foot)).toBe('2000,27');
     healthy(p);
   });
 });

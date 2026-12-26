@@ -30,6 +30,10 @@ const square = (level: Level, entity: string, x: number, y: number, side: number
   level, entity, closed: true, points: [[x, y], [x + side, y], [x + side, y + side], [x, y + side]],
 });
 
+/** The chain with its points in the other order: a ring laid clockwise. */
+const turned = (c: Put): Put => ({ ...c, points: c.points.slice().reverse() });
+const same = (c: Put): Put => c;
+
 const FROM = { rederivesFrom: 0 as StageId };
 
 /** One batch, one chain; false where kept content or an own edge refuses it. */
@@ -80,6 +84,7 @@ describe('Q230: a chain removed under a finer one that shares its edges, past a 
     { name: 'riders at two levels: the L4 side hangs from the record the L3 side brought', puts: [chain(1, 'a', ...A), chain(1, 'a', ...A2), APART, chain(3, 'b', ...A), chain(4, 'b1', ...A2)], level: 1, gone: ['a'], demoted: 2 },
     { name: 'riders at two levels, the L4 one first by position: the coarser side is served first', puts: [chain(1, 'a', ...A), chain(1, 'a', ...A2), APART, chain(4, 'b', ...A), chain(3, 'b1', ...A2)], level: 1, gone: ['a'], demoted: 2 },
     { name: 'one ring in the other, no L3 record before: the inner outline is a hole of the ring round it, not of the face outside', puts: [big(1, 'big'), small(1, 'small'), chain(2, 'm', [300, 300], [600, 300]), big(3, 'b'), small(3, 'b2')], level: 1, gone: ['big', 'small'], demoted: 8 },
+    { name: 'the same, the outer ring and its rider laid clockwise: a ring comes before the outline of its own component, however it was laid', puts: [turned(big(1, 'big')), small(1, 'small'), chain(2, 'm', [300, 300], [600, 300]), turned(big(3, 'b')), small(3, 'b2')], level: 1, gone: ['big', 'small'], demoted: 8 },
     { name: 'no record at L2, an L1 island beside the chain: the own child made on the way lists the island', puts: [small(1, 'c'), chain(1, 'a', ...A), chain(3, 'b', ...A)], level: 1, gone: ['a'], demoted: 1 },
     { name: 'an L4 ring of the entity goes with its L2 ring: the own child at L3 that held the L4 records has an L3 edge now, and stays', puts: [square(2, 'x', 3270, 2525, 230), square(3, 'b', 3270, 2525, 230), square(4, 'x', 1680, 1040, 1280)], level: 2, gone: ['x'], demoted: 4 },
     { name: 'R1: a ring alone under an L3 rider: the sides inside it go to its own child', puts: [small(1, 'a'), small(3, 'b')], level: 1, gone: ['a'], demoted: 4 },
@@ -159,6 +164,7 @@ describe('Q230: nested shapes of a few entities, riders on them, whole entities 
   it(`${SEQUENCES} drawn sequences: every commit sound; batches that demote, one of them eight edges or more`, () => {
     const r = rng(seeded('demotion: nested shapes').seed);
     const int = (a: number, b: number): number => a + Math.floor(r() * (b - a + 1));
+    const winding = rng(seeded('demotion: windings').seed ^ 0x5bd1e995); // a draw of its own: which way round each ring is laid
     let demoting = 0;
     let most = 0;
     for (let s = 0; s < SEQUENCES; s++) {
@@ -170,7 +176,7 @@ describe('Q230: nested shapes of a few entities, riders on them, whole entities 
         const cy = 700 + (spot >> 1) % 2 * 1900 + int(-60, 60);
         for (let depth = int(1, 4), h = int(420, 600); depth > 0 && h >= 120; depth--, h -= int(110, 160)) {
           shapes.push(r() < 0.7
-            ? { points: square(1, '', cx - h, cy - h, 2 * h).points, closed: true }
+            ? { points: (winding() < 0.5 ? turned : same)(square(1, '', cx - h, cy - h, 2 * h)).points, closed: true }
             : { points: [[cx - h, cy - h + int(0, 20)], [cx + h - 40, cy - h + int(30, 60)]], closed: false });
         }
       }

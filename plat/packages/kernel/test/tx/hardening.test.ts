@@ -193,20 +193,20 @@ function replayTo(seed: number, mult: number, mix: Mix, at: number, reattach = f
 }
 
 describe('N-16: the on-run readings of round S2 (C-0223, C-0225), each pinned where it decides', () => {
-  it('X06 — wasOnRun follows an edge through the merges made before it: default × 7919 seed 374, batch 9 (remove way) dissolves (2014, 2806) on way:6', () => {
+  it('X06 — a run a vertex split is followed through the merges made before it leaves: default × 7919 seed 374, batch 9 (remove way) dissolves (2014, 2806) on way:6', () => {
     const { p, kinds } = replayTo(374, 7919, DEFAULT_MIX, 9);
     expect(kinds[9]).toBe('remove way');
     expect(vertexAtPoint(p, 2014, 2806)).toBe(-1);
     expect(edgeRows(p, [0, 3341], [3290, 2468])).toEqual(['way/way:6']);
   });
 
-  it('X09 — the second on-run reading is offered only to a vertex of its pair\'s level: default × 7919 seed 437, batch 12 (clear) clears (561, 1428)\'s split flag', () => {
+  it('X09 — default × 7919 seed 437, batch 12 (clear): (561, 1428) splits way:1, whose run survives, and keeps its split flag', () => {
     const { p, kinds } = replayTo(437, 7919, DEFAULT_MIX, 12);
     expect(kinds[12]).toBe('clear');
     const v = vertexAtPoint(p, 561, 1428);
     expect(v).toBeGreaterThanOrEqual(0);
     expect(p.vertices.level[v]).toBe(2);
-    expect(p.vertices.flags[v] & VERTEX_SPLIT).toBe(0);
+    expect(p.vertices.flags[v] & VERTEX_SPLIT).toBe(VERTEX_SPLIT);
   });
 
   it('X10 — a vertex beyond its neighbours\' segment (a spike tip within the hot pixel of the line, not of the segment) is no run: kept, its flag cleared', () => {
@@ -229,9 +229,9 @@ describe('N-16: the on-run readings of round S2 (C-0223, C-0225), each pinned wh
     expect(c.record?.unflagged).toContain(v[6]);
   });
 
-  it('X11 — the stretch walk passes only vertices the dissolution would remove (identical rows): v, 1 cm off its piece, is no run — kept', () => {
+  it('X11 — a vertex 1 cm off a finer neighbour\'s segment, on the run as its own level reads it: dissolved', () => {
     // a = (1000, 1000), v = (1500, 1000), u = (2500, 1003) (an L2 Steiner vertex where a kerb along u–w ends), w = (3000,
-    // 1000). v stands 1 cm off a–u, on a–w; u's two edges differ (the kerb), so the walk stops at u and v is no run.
+    // 1000). v stands 1 cm off a–u and on a–w, its neighbours in the way's level view; the way has no `shape` row there.
     const S = VERTEX_STEINER | VERTEX_SPLIT;
     const { p, v } = built(
       [...FRAME_V, [1000, 1000, 1], [1500, 1000, 1, VERTEX_SPLIT], [2500, 1003, 2, S], [3000, 1000, 1], [1500, 3000, 1]],
@@ -247,9 +247,8 @@ describe('N-16: the on-run readings of round S2 (C-0223, C-0225), each pinned wh
     expect(allProblems(p)).toEqual([]);
     const c = commit(p, 1, (o) => removeEdges(o, { role: 'way', entity: 'way:t' }), { rederivesFrom: 0 as never });
     expect(allProblems(p)).toEqual([]);
-    expect(vertexAtPoint(p, 1500, 1000)).toBe(v[5]);
-    expect(degreeAt(p, 1500, 1000)).toBe(2);
-    expect(c.record?.unflagged).toContain(v[5]);
+    expect(vertexAtPoint(p, 1500, 1000)).toBe(-1);
+    expect(c.record?.unflagged).not.toContain(v[5]);
   });
 });
 

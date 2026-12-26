@@ -223,8 +223,11 @@ function attempt(t: OpenTx, plans: readonly Plan[], byLevel: readonly Plan[], by
   movers.sort((a, b) => compareVertices(p, a, b));
   const problem = stepProblem(view, movers, held);
   if (problem !== null) return { ok: false, reason: problem };
-  // §3.10's placement bound: every slid and re-seated vertex within the hot pixel of its route as the step leaves it.
-  const bound = placementBoundProblem(view, plans.filter((pl) => pl.kind !== 'free' && view.moving(pl.v)).map((pl) => ({ v: pl.v, route: pl.route as RouteOf })));
+  // §3.10's placement bound: every sliding or re-seated vertex that moves, or an end of whose route moves, within the hot
+  // pixel of its route as the step leaves it. A vertex that stands still is no mover, yet an end of its route placed after
+  // it can have moved the route from under it (Q263).
+  const onRoutes = plans.flatMap((pl) => (pl.kind === 'free' ? [] : [{ v: pl.v, route: pl.route as RouteOf }]));
+  const bound = placementBoundProblem(view, onRoutes.filter(({ v, route }) => view.moving(v) || view.moving(route.a) || view.moving(route.b)));
   if (bound !== null) return { ok: false, reason: bound };
   // A held finer vertex stays within the hot pixel of its run as the step leaves it (§3.6 held (5) keeps the run's ends,
   // so this holds whenever the closure is complete; checked, not assumed — C-0197).
@@ -279,14 +282,17 @@ function projected(view: StepView, pl: Plan, held: ReadonlySet<VertexId>, s: num
   return { x: ax + f.value * ux, y: ay + f.value * uy };
 }
 
-/** Do the two edges at a vertex carry identical rows of their level (one run continuing through it)? */
+/**
+ * Are the two edges at a vertex one run continuing through it: of one level, with a row of that level in common? Whatever
+ * else rides along on either side, begins or ends at the vertex — the reading of §2.2 rule 3 (b) (relevel.ts; Q181, Q196).
+ */
 function sameRun(p: Plat, g: HalfEdgeId, h: HalfEdgeId): boolean {
-  const T = p.halfEdges;
-  if (T.level[g >> 1] !== T.level[h >> 1]) return false;
-  const m = T.level[g >> 1];
+  const m = p.halfEdges.level[g >> 1];
+  if (p.halfEdges.level[h >> 1] !== m) return false;
   const R = p.roles;
-  const text = (e: HalfEdgeId): string => rowsOn(p, 'edge', e).filter((r) => R.level[r] === m).map((r) => `${R.kind[r]}/${R.entity[r]}/${R.ordinal[r]}`).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).join(';');
-  return text(g) === text(h);
+  const rows = (e: HalfEdgeId): string[] => rowsOn(p, 'edge', e).filter((r) => R.level[r] === m).map((r) => `${R.kind[r]}/${R.entity[r]}/${R.ordinal[r]}`);
+  const other = rows(h);
+  return rows(g).some((r) => other.includes(r));
 }
 
 /**
