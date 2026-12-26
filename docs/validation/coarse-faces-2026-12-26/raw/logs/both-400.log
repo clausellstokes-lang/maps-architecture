@@ -1,0 +1,21 @@
+relief60 40 coarse=1 7.843 4014 191 closed  21.02
+flat 60 7.217 5226 38   25.22
+relief60 60 8.813 4025 111 closed  19.89 18.83
+river 80 10.182 7644 49 closed  22.69
+plain 1 7.499 0 0 closed  
+plain 2 3.764 0 0 closed  
+plain 3 6.738 0 0 closed  
+plain 4 3.94 0 0   
+plain 5 4.302 0 0 closed  
+plain 6 7.358 0 0 closed  
+plain 7 7.174 0 0 closed  
+plain 8 6.464 0 0 closed  
+plain 9 6.037 0 0   
+plain 10 4.175 0 0 closed  
+plain 11 3.922 0 0 closed  
+plain 12 5.972 0 0   
+plain 13 6.398 0 0   
+plain 14 3.769 0 0   
+plain 15 6.405 0 0 closed  
+plain 16 9.596 0 0   
+done 400 420 errors 0

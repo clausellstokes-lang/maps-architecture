@@ -1,0 +1,8 @@
+flat 9 area=400
+flat 61 rings=drawn
+flat 63 rings=drawn
+river 47
+relief60 16
+relief60 31 coarse=1
+relief3000 3
+river 1

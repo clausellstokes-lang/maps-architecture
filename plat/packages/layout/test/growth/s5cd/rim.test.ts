@@ -12,7 +12,7 @@ import type { S5dRecord } from '../../../src/growth/capacity.js';
 import { wayLines, type StageBoundary } from '../../../src/growth/index.js';
 import type { S5cRecord } from '../../../src/growth/proposals.js';
 import type { PruneOptions, StageRef } from '../../../src/growth/prune.js';
-import { fixtureGrown, grownRun, GROUND, insideRing, onOwnEndRow, polyLength, provisionalAtDoor, segDist, SMALL, tables, type DoorStreet, type Grown } from './support.js';
+import { fixtureGrown, grownRun, GROUND, insideRing, onOwnEndRow, polyLength, provisionalAtDoor, roleEdges, segDist, SMALL, tables, type DoorStreet, type Grown } from './support.js';
 
 /** The trim's own entry, watched: `seen` reads each call's arguments, then the trim itself runs on them, unchanged. */
 const door = vi.hoisted(() => ({ seen: null as ((stage: unknown, opts: unknown) => void) | null }));
@@ -152,14 +152,18 @@ describe("S5d's rim: a street of several steps keeps the part on its main road (
     expect.soft([g.k.plat(GROUND).vertices.x[v], g.k.plat(GROUND).vertices.y[v]]).toEqual([st.points[0].x, st.points[0].y]);
   });
 
-  it('seed 31: `way:55`, a lane that the trim cuts to 32 cm, stays: for their length secondaries alone are pruned (N-s8c-4)', { timeout: 240_000 }, () => {
-    const bandsCm2 = fixtureGrown(31, SMALL).run.capacity[2].check.landByBand.map((l) => l * 4);
-    const g = grownRun(flatFixture(31, SMALL), { demandOf: (k) => (k === 3 ? { bandsCm2 } : undefined) });
+  // N-s8c-4 pinned here that such a lane stays (`way:55` of seed 31, 32 cm, which that town no longer has); Q310 rules that it goes.
+  it('seed 12: `way:40`, a lane that the trim cuts to 1.16 m, goes: it is shorter than its corridor is wide (Q310)', { timeout: 240_000 }, () => {
+    const bandsCm2 = fixtureGrown(12, SMALL).run.capacity[2].check.landByBand.map((l) => l * 4);
+    const g = grownRun(flatFixture(12, SMALL), { demandOf: (k) => (k === 3 ? { bandsCm2 } : undefined) });
     const d = g.run.capacity[2];
     expect.soft(d.rimPrune?.refused).toEqual({});
-    expect.soft(d.rimPrune?.trimmed.find((q) => q.way === 'way:55')?.cutAt).toEqual({ x: 61_851, y: -7_252 });
-    expect.soft(d.rimPrune?.pruned.map((q) => q.way)).toEqual(['way:54', 'way:46', 'way:37', 'way:29', 'way:26']);
-    const st = d.rim?.streets.find((s) => s.way.id === 'way:55');
-    expect.soft([st?.way.class, st?.ends, st?.provisional, Math.round(polyLength(st?.points ?? []))]).toEqual(['lane', 'dead', false, 32]);
+    const cut = d.rimPrune?.trimmed.find((q) => q.way === 'way:40');
+    expect.soft(cut?.cutAt).toEqual({ x: 72_141, y: 83_160 });
+    expect.soft(d.rimPrune?.pruned.map((q) => [q.way, Math.round(q.lengthCm)])).toEqual([['way:40', 116]]);
+    // the way, its line, its `end` and its T are gone, and nothing names it
+    expect.soft([d.rim?.streets, g.run.state.ways].map((l) => l?.some((s) => ('way' in s ? s.way.id : s.id) === 'way:40'))).toEqual([false, false]);
+    expect.soft(roleEdges(g.plat, 'way').has('way:40')).toBe(false);
+    expect.soft(g.run.state.junctions.filter((j) => j.arms.includes('way:40'))).toEqual([]);
   });
 });

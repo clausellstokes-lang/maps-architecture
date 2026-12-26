@@ -1,0 +1,20 @@
+--- a/plat/packages/layout/src/growth/capacity.ts
++++ b/plat/packages/layout/src/growth/capacity.ts
+@@ -432,6 +432,7 @@
+ export function capacityStep(state: GrowthState, k: number, streams: GrowthStreams, opts: CapacityOptions = {}): KernelResult<S5dRecord> {
+   const r = capacityOf(state, k, streams, opts);
+   if (!r.ok || k !== state.slice.site.land.stagesHa.length) return r;
++  if ((globalThis as any).s12off === true) return r; // TRIAL
+   const cut = closeStreets(state, opts);
+   return cut === null ? r : ok({ ...r.value, cut }, r.warnings);
+ }
+@@ -993,7 +994,9 @@
+         const st = grown.get(d.way.id) as GrownStreet;
+         if (to !== null && lay(o, st, st.parent, st.way.growthStage, [from, to.at], 'T', to.way) !== null) out.laid.push({ way: d.way.id, how: 'join', from, to: to.at, lengthCm: between(from, to.at), ends: 'T', meets: to.way });
+       }
++      const c0 = now?.coarse.length ?? 0; // TRIAL
+       if (out.laid.length > 0 && now !== null) now = read();
++      (globalThis as any).s12join = [c0, now?.coarse.length ?? 0]; // TRIAL
+       const left = new Set<string>();
+       while (now !== null) {
+         const { g, least } = now;

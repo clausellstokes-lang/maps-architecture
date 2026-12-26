@@ -29,7 +29,9 @@
 // where a street leaves its arterial or parent and where it ends on a way, an `X` where it crosses one, an `end` at a
 // dead end (the setback line, a shore, a reservation, a rejected step). A row's kind is read off the arena, where the
 // insertion laid its vertex: a street that stops on another way ends there in a `T`, and an `X` where one of its two ways
-// starts or stops is a `T` (Q276).
+// starts or stops is a `T` (Q276). When the stage's trim and prune are done, `joinStanding` reads every junction of its streets
+// against the arena: the ways that a junction names are those that pass its vertex, and every two ways that meet on a street's
+// vertex are named by one.
 import {
   BinaryHeap,
   compareKeys,
@@ -37,6 +39,7 @@ import {
   createRng,
   dmath,
   err,
+  LATTICE,
   ok,
   outgoing,
   rowKey,
@@ -111,7 +114,10 @@ export interface GrownStreet {
    */
   side?: 1 | -1;
   readonly points: LatticePoint[];
-  /** How it ends: as `legal` ended it; where its walk stops (a rejected step, its segments run out, the queue closed) `dead`, or `T` on a way that stands there. */
+  /**
+   * How it ends: as `legal` ended it; where its walk stops (a rejected step, its segments run out, the queue closed), or its last
+   * step's end is laid inside its line, `dead`, or `T` on a way that stands there.
+   */
   ends: EndKind | 'dead' | null;
   /** The way or junction it ends on (a T, a snap), and how its last step reached it. */
   meets: Id | null;
@@ -139,7 +145,7 @@ export interface S5cRecord {
   /** The work charged (§5.1 (5)) and the laws' limits. */
   readonly work: { 'growth.proposals': number; 'growth.candidates': number };
   readonly limits: { 'growth.proposals': number; 'growth.candidates': number };
-  /** Steps accepted, rejected by `legal` (by why), deflected and biased. */
+  /** Steps accepted, rejected by `legal` (by why; `short` also where the street stands already where the step would end), deflected and biased. */
   readonly steps: { accepted: number; rejected: Record<string, number>; deflected: number; biased: number };
   readonly rungs: GrowthRung[];
   /** Kernel refusals of a step's insert other than F-NUM's precision codes, by code (each step left out). */
@@ -367,6 +373,85 @@ export function joinEnds(kernel: Kernel, key: PlatKey, rec: Pick<S5cRecord, 'str
     set({ ...j, arms: [met, st.way.id].sort(compareKeys), kind: 'T' });
     st.ends = 'T';
     st.meets = met;
+  }
+}
+
+/** How `joinStanding` reads and writes a stage's junctions (the prune's batch: rows and records alike). */
+export interface JunctionBook {
+  /** Every junction standing: the state's, then the record's. */
+  readonly all: () => readonly Junction[];
+  /** Replaces the junction that has the same id, in both lists. */
+  readonly set: (j: Junction) => void;
+  /** Takes a junction out, row and record. */
+  readonly drop: (j: Junction) => void;
+  /** Writes a new junction on the vertex that stands at `at`, an end of `h` (null: the kernel will not write its row). */
+  readonly add: (h: HalfEdgeId, at: LatticePoint, arms: Id[], kind: Junction['kind']) => Junction | null;
+}
+
+/**
+ * The junctions of a stage's streets read against the arena, last in the trim's and the prune's batch (§2.4: a junction names the
+ * ways that meet on its vertex). S5c names the ways that a step met on the points asked for; the insertion lays the line on what
+ * stands near (§3.6), so an arm may not pass its junction's vertex, and a street may stand on a way that it never met. In order:
+ *   (1) an arm that does not pass its junction's vertex is given up. With fewer than two left, each street that starts or ends in
+ *       the junction does so in another one of its own on that vertex, where it has one; a junction that none is left to goes, else
+ *       it is the `end` that they stand on;
+ *   (2) `joinEnds`;
+ *   (3) on every vertex of a street's line, each other way that stands there is named with it by one junction: a new one where there
+ *       is none, a T where one of the two starts or stops there, else an X, whether they cross or touch. A piece that the two share
+ *       has one at each of its ends and none inside.
+ * A street whose line cannot be read stays as it stands, and so does every junction that names it. No line moves.
+ */
+export function joinStanding(kernel: Kernel, key: PlatKey, rec: Pick<S5cRecord, 'streets' | 'junctions'>, book: JunctionBook): void {
+  const p = kernel.plat(key);
+  const rowsAt = (v: VertexId): Id[] => rowsOn(p, 'vertex', v).map((r) => rowKey(p, r).entity);
+  const unread = new Set(rec.streets.filter((st) => streetLine(kernel, key, st.way) === null).map((st) => st.way.id));
+  for (const j of rec.junctions.slice()) {
+    const at = kernel.resolve(j.vertex, key);
+    if (at.view !== 'vertices' || at.vertices.length !== 1 || j.arms.some((a) => unread.has(a))) continue;
+    const here = waysAt(kernel, key, at.vertices[0]);
+    const arms = j.arms.filter((a) => here.includes(a));
+    if (arms.length === j.arms.length) continue;
+    if (arms.length > 1) {
+      book.set({ ...j, arms });
+      continue;
+    }
+    const rows = rowsAt(at.vertices[0]);
+    let left = false;
+    for (const st of rec.streets) {
+      for (const e of ['from', 'to'] as const) {
+        const end = st.way[e];
+        if (end.kind !== 'junction' || end.id !== j.id) continue;
+        const own = book.all().find((x) => x.id !== j.id && rows.includes(x.id) && x.arms.length > 1 && x.arms.includes(st.way.id));
+        if (own === undefined) left = true;
+        else st.way[e] = { kind: 'junction', id: own.id };
+        if (e === 'from') continue;
+        st.ends = own === undefined ? 'dead' : 'T';
+        st.meets = own?.arms.find((a) => a !== st.way.id) ?? null;
+      }
+    }
+    if (left) book.set({ ...j, arms, kind: 'end' });
+    else book.drop(j);
+  }
+  joinEnds(kernel, key, rec, book.set);
+  const standing = new Map(book.all().map((j) => [j.id, j]));
+  for (const st of rec.streets) {
+    const line = streetLine(kernel, key, st.way);
+    if (line === null) continue;
+    const id = st.way.id;
+    line.vertices.forEach((v, i) => {
+      const here = waysAt(kernel, key, v);
+      for (const w of [...new Set(here)].filter((x) => x !== id).sort(compareKeys)) {
+        if (rowsAt(v).some((r) => [id, w].every((a) => standing.get(r)?.arms.includes(a) === true))) continue;
+        const shared = outgoing(p, v).filter((h) => {
+          const ways = rowsOn(p, 'edge', h).map((r) => rowKey(p, r)).filter((r) => r.role === 'way').map((r) => r.entity);
+          return ways.includes(id) && ways.includes(w);
+        });
+        if (shared.length > 1) continue;
+        const stops = [id, w].some((a) => here.indexOf(a) === here.lastIndexOf(a));
+        const j = book.add(line.halfEdges[Math.min(i, line.halfEdges.length - 1)], line.points[i], [id, w].sort(compareKeys), stops ? 'T' : 'X');
+        if (j !== null) standing.set(j.id, j);
+      }
+    });
   }
 }
 
@@ -734,6 +819,31 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
       st.way.to = { kind: 'bearing', bearingCdeg: bearingCdeg(dmath.cos(P.heading), dmath.sin(P.heading)) as Cdeg };
       rec.intermediates['W_END_UNMARKED'] = (rec.intermediates['W_END_UNMARKED'] ?? 0) + 1;
     };
+    /**
+     * A step's own end stands on the last vertex of its street's line, or it is none: the insertion may lay the last point of a
+     * step before the crossing that it lies half a metre behind (§3.6). Its junction goes then, and the street ends as one whose
+     * walk stops: on its own crossing, on another way that stands there, or on an `end`.
+     */
+    const endLaid = (P: Proposal, st: GrownStreet, end: Id): void => {
+      const line = streetLine(kernel, key, st.way);
+      const n = rec.junctions.findIndex((j) => j.id === end);
+      if (line === null || n < 0) return;
+      const p = kernel.plat(key);
+      if (rowsOn(p, 'vertex', line.vertices[line.vertices.length - 1]).some((r) => rowKey(p, r).entity === end)) return;
+      kernel.geom.removeEdges(o, { role: 'junction', entity: end, ordinal: 0 });
+      rec.junctions.splice(n, 1);
+      const m = junctionPts.findIndex((j) => j.id === end);
+      if (m >= 0) junctionPts.splice(m, 1);
+      st.ends = null;
+      st.meets = null;
+      delete st.endVia;
+      deadEnd(P);
+    };
+    /** Does the street's last vertex, as laid, stand within the attraction distance of the point? */
+    const standsAt = (st: GrownStreet, to: XY): boolean => {
+      const at = streetLine(kernel, key, st.way)?.points.at(-1);
+      return at !== undefined && (to.x - at.x) * (to.x - at.x) + (to.y - at.y) * (to.y - at.y) <= LATTICE.attractCm * LATTICE.attractCm;
+    };
     /** One attempt's insert of an accepted step: the knots its points take; the way id it would take. */
     const tryInsert = (P: Proposal, v: Accepted, attempt: number): { res: KernelResult<unknown>; wayId: Id; points: LatticePoint[]; knotOf: Map<number, { kind: Junction['kind']; arms: Id[] }> } => {
       const wayId = P.street?.way.id ?? `way:${String(nextWay)}`;
@@ -825,6 +935,13 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
       let v = legal({ street: P.id, class: P.class, at: P.at, heading: P.heading, stepCm: ds, turn: P.turn, steps: P.steps, ...originOf(P) }, ctx);
       if (v.verdict === 'reject') {
         rec.steps.rejected[v.why] = (rec.steps.rejected[v.why] ?? 0) + 1;
+        deadEnd(P);
+        continue;
+      }
+      // The street stands where the step would end: its last knot was laid on what stops it, or so near that the insertion would
+      // draw the step's end back to it (§3.6). Nothing is left to lay, and the street ends there.
+      if (v.ends !== null && v.crossings.length === 0 && P.street !== null && standsAt(P.street, v.to)) {
+        rec.steps.rejected['short'] = (rec.steps.rejected['short'] ?? 0) + 1;
         deadEnd(P);
         continue;
       }
@@ -933,7 +1050,11 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
         if (v.ends === 'snap') {
           st.way.to = { kind: 'junction', id: v.meets ?? '' };
           snapArm(rec, v.meets ?? '', st.way.id);
-        } else st.way.to = { kind: 'junction', id: jIds.get(lastIdx) ?? '' };
+        } else {
+          const end = jIds.get(lastIdx) ?? '';
+          st.way.to = { kind: 'junction', id: end };
+          endLaid(P, st, end);
+        }
         continue;
       }
       if (P.remainingSegments <= 0) {

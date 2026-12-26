@@ -1422,3 +1422,160 @@ NEAR (seed 887775022): 275 green, 23 red, the same 23 with the same words on the
 | N-s10c-4 | **Two things C-0821 does not say, both of the rule's kind.** (a) Plain 42 moves too (street 1's step 4 from (-43388, -6458): the base's T on `way:69` behind `way:72` at 80 degrees is not taken); it lies outside the 99 towns and the 44 registered runs, so the row's list is whole for the sets it names. (b) A step whose moved end the clearance refuses is rejected whole and does not fall back to its own line: 506 of the 400 000 areas where the base accepts and the tree rejects. A step without a crossing behaves so on the base too. River 8 and 900 ha 4 lose a street by a neighbouring path: the hook is refused and the straight step is parallel to a way. | (a) none; a word in the row if it is touched again. (b) a look in the hardening pass at whether a refused foot should leave the step on its own line. | M4 |
 | N-s10c-5 | **The round's base carries 21 NEAR reds that the head's declared list does not name** (it names Q296's two trims): `capacity.test.ts` 1 (Q293's ramp), `city.test.ts` 3 (flat fixture seeds 1, 2), `draws.test.ts` 3 (Q150, seeds 1, 4, 9), `prune.test.ts` 1 (CITY seed 2), `rim.test.ts` 5, `seeds.test.ts` 3 (Q149, seeds 2, 3, 6), `trim.test.ts` 1 (Q247, integrated seed 2), testkit `intermediates.test.ts` 4. Each is red on the base mirror at seed 887775022 with the same words, so none is the round's; they are pins of single towns that the integration tree's walls and roads have moved. | The session: re-record or route them before the chain's last tree is gated. | the session, now |
 | N-s10c-6 | **`nearSide` is asked from the step's start, also for a bent leg.** The builder's reason that this changes nothing holds for the segment joined (start and crossing lie on one side of its line). One of 400 000 random areas showed an end across the joined way's line seen from the crossing, by at most 1.5 cm; the seat did not run it down (a corner of the joined way beside the foot is the likely reading). | A look with N-s10c-1's pin. | M4 |
+
+## Hardening round S11 (lane `build/M0-c-05-fix-s11`, 2026-12-26): Q387, Q310, Q363, Q372, S10-1 and the notes of S10
+
+Base bd838664. Changed: `growth/legality.ts` (LINES 1, 5), `growth/proposals.ts` (LINES 2, 3, 6), `growth/prune.ts` (LINES 2, 4); the tests
+`joined.test.ts` (new), `crossed`, `edge`, `rim` and `support.ts`. No export of the folder's index or of the barrel. Choices row C-1080.
+
+| line | rows | outcome | what changed | pins (`joined.test.ts` where no file is named) |
+|---|---|---|---|---|
+| 1 | Q387 | **FIXED** | `attempt`, `open`: a foot leaves the step's start, too, at the legal angle to every other way standing there; else the step keeps its own line, and no second foot is tried | 'a moved end' (first two); towns flat 17, river 5; the digests of `crossed.test.ts` |
+| 2 | Q310 (1), Q363, S9-2, N-s9c-1, N-s9c-2 | **FIXED** | `joinStanding` (proposals.ts), last in the prune's batch: arms off their vertex given up, `joinEnds`, every pair on a street's vertex named | 'the junctions name …', 'the users of a junction …'; flat 8, 18, 149, plain 24; `unnamedPairs`, asked by `noStrayArm` of every town that the folder derives |
+| 3 | S10-1, N-s10c-3 | **FIXED** | `endLaid`: an end whose row stands off the last vertex of the line is taken back, and `deadEnd` ends the street | 'a T that the insertion lays before …' |
+| 4 | Q310 (2), N-s8c-4 | **FIXED** | the prune's loop: any dead end shorter than its `width` goes | 'a lane shorter …'; flat 15, 54, river 17; `rim.test.ts` seed 12 |
+| 5 | N-s10c-2 (R1), N-s10c-4 (b) (R2) | **FIXED** | a foot behind a crossing lies strictly across the segment crossed; where the clearance refuses an end moved behind a crossing the step is judged once more on its own line | 'a moved end' (R1, R2, the deflected step) |
+| 6 | N-s9c-3, R10-1 | **FIXED** | `standsAt`: a step that would end within 26 cm of the street's last vertex, and crosses nothing, is not laid; the street ends there | 'a street that stands on …' |
+| 7 (a) | N-s10c-1 | **PINNED** | none | 'of a meeting, its square foot is sought no farther …' (and in `crossed.test.ts`) |
+| 7 (b) | N-s10c-6 | **CLOSED** | the comment at `nearSide`'s call says why; the trial's 400 000 judgements show none | |
+| 7 (c) to (f) | S10-2, tails, whole stages lost, the kernel's 28 to 36 cm | **REPORTED** | N-s11-1 to N-s11-4 below | |
+
+**Restated.** `crossed.test.ts`: three pins that read `parallel` read the step's own line, each with a second way beside that line where the
+refusal is what is pinned (of the four expectations about a way beside one leg, the one beside the first leg stays `parallel`: that leg is the own
+line). Its digests of `legal`: the areas that move are left out by name, 218 in the first family, 155 in the third of which two (8953, 15424) stood in S10's list
+already; the second family is as before. All but four are a foot that leaves the start flat, which the test shows of each; 4115 and 17024 (and the two of S10's list) are an end
+behind a crossing refused. The digests without them are the base's, both codes run in one process over the 60 000 areas. `edge.test.ts`: two T's where two
+ways stand on the vertex of a cut. `rim.test.ts`: seed 31's `way:55` is no way of this base's town (the test was red on the base); seed 12's `way:40`, a lane that
+the trim cuts to 1.16 m, takes its place, and goes.
+
+**THE COUNTS**, S1 to S5 of the 176 runs, base (the trial's store of this base) and tree (run here), with the reader of the trial and with a second one written
+here over the lines and junctions alone (`own.py`), which agree:
+
+| | base: number (runs) | tree |
+|---|---|---|
+| a street whole on another | 35 (32) | **0** |
+| a shared piece, an end of it bare | 11 (10) | **0** |
+| a pair on a vertex that no junction names | 24 (23) | **0** |
+| an arm off its junction's vertex | 1 (1) | **0** |
+| a `to` inside its street's line | 0 | **0** |
+| a dead end shorter than its corridor is wide | 18 (18) | **0** |
+| dead ends under 12 m | 81 (69) | 67 (55) |
+| F-NUM `reject`; `re_propose` | 46; 47 | **15; 15** |
+| `refused`, `batchRefused`, the prune's `refused`, `W_END_UNMARKED` | 0 | **0** |
+| dead ends; streets; T's; X's | 31 013; 35 770; 41 671; 819 | 30 982 (-0.10 %); 35 706; 41 598; 821 |
+| ends beside a way within 5 m; 10 m | 1532; 2089 | 1495 (-2.4 %); 2051 (-1.8 %) |
+| of those, one open ahead within 5 m; 10 m | 69; 293 | 78; 295 |
+| tails shorter than the width (N-s11-2) | 319 (142) | 293 (136) |
+
+Gates and squares keep their 1683 junctions. The 100 000 made areas, base > tree, areas that show it: shared 1351 > 0, unnamed 4659 > 1 (95089, where the
+kernel refuses the prune's whole batch on both sides), arms 411 > 0, `to` 5 > 0; 165 cannot be laid and 3 stages are lost whole on both sides; F-NUM
+`reject` 746 > 666 areas by code. 8949 areas differ, each with a sign of the six rules.
+
+**REFUSALS (J264, N-58)**: over the 176 runs, the item's 44 registered ones among them, 0 before and 0 after; F-NUM's `reject` 46 to 15, in no run more but in
+flat 33 (0 to 1), which LINE 1 draws anew. The 15 left are our own intermediate (N-s11-4). The 50 integrated runs whose lines move commit S6, `report.bugs` empty in
+all (the trial's `census.ts` reads `bugs` off the model, where there are none; read off the report here).
+
+**THE SHIFT.** 92 of the 176 runs differ, 84 are the same to the byte; lines move in 60, the record alone in 32. They are the runs of the round's order, name by name.
+S1, S3 and S4 keep their roots everywhere. None moves without a sign: 67 show a fault of the base, and of the other 25 a run of the tree that writes down each
+rule as it fires has LINE 1's in flat 26, 33, 45, relief-60 1, river 4, 14, 34, LINE 6's in flat 31, 35, 36, 40, 47, 900 ha 5, 6, plain 1, 6, 11, 13, 15,
+relief-60 26, river 28, 38, small 5, and both in river 11, 15. S5's roots, first eight digits, base > tree (the runs that move by LINE 6 alone keep theirs, for the rungs are no part of a root;
+the fixtures have none):
+
+flat CITY: 6 87f3a38d > 7d14192a, 8 8766f974 > 7725431f, 10 ed1039e8 > 50a4a97b, 14 fe72554d > f5a6cb61, 15 2251e81d > 7bda7f4d, 17 151a70c5 >
+1691b2ee, 18 3f9b2479 > 7b596fb1, 24 ba610b59 > ae6f189c, 25 bb1bc2ca > 2829ccde, 26 630fa03e > a1e822ee, 29 7cc0be70 > 9320d878, 30 a74e0f12 >
+272d44d8, 33 9be1cbdf > d2a6dc51, 39 0b565534 > 3e16b146, 41 01f0497c > 6319c6b0, 42 856bb12f > abb9546f, 45 f53eb00a > 266af4d7, 46 381a7338 >
+24af33e8, 51 a54e4b78 > a6e10726, 52 34e37d90 > 70a11fc8, 54 c57921d6 > 375a29a7, 55 07b6393e > 58d76ac2, 57 a506e72f > 2bcba5c3, 59 0250d0c9 >
+80cedc21, 149 02b0cce5 > 92af8cdb.
+
+river CITY: 1 ebd11622 > 3adfe297, 4 a3c2a77d > 8373dd03, 5 e7e8b7c4 > d4afb583, 9 82985287 > 7a2baae8, 10 2d80cba0 > 6cdf27e9, 11 6222cca0 >
+17c92add, 12 9d4e13ab > 3546157c, 14 3bb05490 > e1801c1b, 15 e192a549 > a5931dde, 17 c7dfbec3 > d33dcfcd, 19 c41b4626 > 76d82582, 20 2aefdd13 >
+ff9e9c44, 21 a0653526 > 7b25ff3d, 22 b2526bb6 > acda335e, 24 c6cdc7a5 > cdb21723, 25 bacb7f82 > ba19c21b, 26 31e921d8 > 1a9d281d, 31 a444c231 >
+7df9743d, 32 b2b97439 > b31c3076, 34 f350acf6 > 20b97f74, 36 fc284033 > c2de53ec, 39 be9352f8 > 9c75b4f2.
+
+relief-60 CITY: 1 8f6ddf88 > 283d6546, 2 b7edfb3f > 11614dcb, 3 f0ba26dd > 727f3dfb, 4 817de91f > 1a3d107d, 6 2b0cd754 > e689ddf8, 8 db69d8fb >
+c6442884, 10 74f1ed15 > 68fcad11, 11 025cc173 > 9020aad1, 12 5a28a68a > 60a72f1d, 16 43588a8d > b0fa558f, 18 61c60cfc > 6954287a, 19 d630c5ff >
+ed11b352, 20 f461d559 > 3453a990, 22 360f1fb7 > b39b599b, 23 044a93ce > a52cf5a9, 25 7f925a1f > 67ad2f0d, 30 922b2f1a > 91c65382.
+
+**WHAT LINE 1 COSTS.** A branch whose near miss is not taken may end short of the way that its parent joins. 20 ends of the tree have a way open ahead within 5 m that
+their town did not show before (some in towns drawn anew), the nearest flat 46 `way:219` (0.4 m), relief-60 25 `way:196` (0.6 m), river 15 `way:265` (1.3 m), flat 14 `way:95` and flat 25
+`way:23` (1.6 m), flat 39 `way:178` (4.1 m).
+
+**Where the tree goes beyond the trial (`prototype.patch`).** The users of a junction that loses its arms are asked each for itself. A street of any class goes under its own width though
+the regime's block depth were less. Records and areas are the trial's to the byte (176 of 176, 100 000 of 100 000).
+
+**Mutants.** The lane's mirror (a copy, no link into the tree, each file copied back and compared), `joined`, `crossed`, `edge`, `ends`; `trim` for one. Control 0.
+
+| line | mutant | red in |
+|---|---|---|
+| 1 | the angle asked behind a crossing alone | `joined`, 'leaves the step’s start at the legal angle to a way that stands there, …' |
+| 1 | asked of the square foot alone | `joined`, 'as a near miss too: the walk goes on' |
+| 1 | asked of a meeting alone | `joined`, 'as a near miss too: the walk goes on' |
+| 1 | the step rejected, at a meeting | `joined`, 'leaves the step’s start at the legal angle to a way that stands there, …' |
+| 1 | the step rejected, at a near miss | `joined`, 'as a near miss too: the walk goes on' |
+| 1 | the angle read on the own line | `joined`, 'leaves the step’s start at the legal angle to a way that stands there, …' |
+| 1 | a second foot tried | `joined`, 'as a near miss too: the walk goes on' |
+| 2 | always X | `joined`, 'a corner that the street was laid on is an X, a tip a T, and a way who …' |
+| 2 | always T | `joined`, 'a corner that the street was laid on is an X, a tip a T, and a way who …' |
+| 2 | the first other way alone | `joined`, 'of three ways on one vertex every two are named' |
+| 2 | passed over when joined through a third | `joined`, 'no street lies on another: flat 17 and river 5' |
+| 2 | the inner vertex of a piece named | `joined`, 'a piece that two ways share has a junction at each end and none betwee …' |
+| 2 | a piece's end not named | `joined`, 'a piece that two ways share has a junction at each end and none betwee …' |
+| 2 | a ring has a tip | `joined`, 'a corner that the street was laid on is an X, a tip a T, and a way who …' |
+| 2 | an arm kept | `joined`, 'an arm that does not pass the vertex is given up: the end is the T of …' |
+| 2 | no look for the street's own second junction | `joined`, 'an arm that does not pass the vertex is given up: the end is the T of …' |
+| 2 | the users asked together | `joined`, 'are asked each for itself: one goes to a junction of its own on the ve …' |
+| 2 | an emptied junction stays | `joined`, 'every pair on a vertex is named, no arm stands beside it: flat 8, 18 a …' |
+| 2 | its kind kept | `joined`, 'an arm that does not pass the vertex is given up: the end is the T of …' |
+| 2 | a street not read is touched | `trim`, 'its `from` row on neither end: counted `E_RUNS`, nothing written, stil …' |
+| 2 | no `joinEnds` | `joined`, 'an arm that does not pass the vertex is given up: the end is the T of …' |
+| 2 | the reading before the trim | `edge`, 'a corner of the edge that only the insertion’s move brings under a str …' |
+| 2 | the reading before the prune | `edge`, 'a street cut on its own origin goes, and what had ended on it there en …' |
+| 3 | the call left out | `joined`, 'is none: the street ends on the way that it was to cross, its `to` the …' |
+| 3 | the junction left standing | `joined`, 'is none: the street ends on the way that it was to cross, its `to` the …' |
+| 3 | its row left standing | `joined`, 'is none: the street ends on the way that it was to cross, its `to` the …' |
+| 4 | `<=` | `joined`, 'of 300 cm: 1 left' |
+| 4 | 12 m for the width | `joined`, 'of 300 cm: 1 left' |
+| 4 | the stub taken though a street leaves it | `joined`, 'that another lane leaves stays; where that one goes, both go' |
+| 4 | secondaries alone | `joined`, 'of 200 cm: 0 left' |
+| 5 | R1 not asked | `joined`, 'behind a crossing lies across the way crossed, or the step keeps its o …' |
+| 5 | R2 for every moved end | `joined`, 'that crosses nothing and that the clearance refuses is refused as befo …' |
+| 5 | R2 without the clearance on the own line | `joined`, 'behind a crossing that the clearance refuses is none: the step keeps i …' |
+| 5 | the step rejected whole | `joined`, 'behind a crossing that the clearance refuses is none: the step keeps i …' |
+| 5 | R2 not for a deflected step | `joined`, 'of a deflected step falls back to the deflected step’s own line, and o …' |
+| 6 | not asked | `joined`, '20 cm behind its knot ends there, and the kernel is not asked' |
+| 6 | twice the distance | `joined`, 'whatever stops it, exactly the attraction distance counted: a reservat …' |
+| 6 | read at the knot asked | `joined`, 'is read at the vertex laid, not at the knot asked for' |
+| 6 | 26 cm not counted | `joined`, 'whatever stops it, exactly the attraction distance counted: a reservat …' |
+| 7 (a) | the reach of the whole step | `joined`, 'of a meeting, its square foot is sought no farther than what is left b …' |
+
+40 mutants, 40 red. One more changes nothing that was found: the point of a T taken back left among those that a step may snap to (LINE 3); the five
+of the 100 000 areas that take one back are the same with it.
+
+**Gates.** install 0; lint 0 (`probe-red ok`); build 0; content scan 0 (0 unreviewed). NEAR at full strength (27 files, seed 98783984): 303 green, 22 red: 20 red on the base too,
+and the two testkit reds that this round makes (N-s11-5). One of the 20, `intermediates`' case over the three seeds, counts one wall end and one `reject` less than on the
+base, for plain 6. `joined.test.ts` was widened after that run (two cases, two pins) and is green whole, 27 tests. The scan test of the folder (`locator`) at 1 000 runs:
+exit 0. RELATED@1000 is the managing seat's (the round's addendum (iii)). No timing taken.
+
+**The neighbours**, `packages/layout/test/{growth,districts,pipeline}` and `packages/testkit/test/layout` at 10 runs, seed 779804154: 106 files, 1015 green, 69 red.
+
+| red in | cases | clause |
+|---|---|---|
+| layout `districts`: `integration` 1, `loose-check` 1 | 2 | the base's: `reds-j3e.txt`, the same words |
+| layout `growth/s5ab`: `foot` 1, `growth` 3, `held` 3, `held-coarse` 1, `later-bank` 13, `later-course` 4, `later-roads` 1, `later-towns` 3, `q173` 1, `shared-towns` 3, `towns-named` 1, `towns-relief-60` 2, `towns-river` 1 | 37 | the same |
+| layout `growth/s5cd`: `city` 3, `draws` 3, `ribbon` 1, `rim` 4, `seeds` 3, `trim` 3 | 17 | the same |
+| layout `pipeline/base/run` | 6 | the same |
+| testkit `growth-s5cd/intermediates`: plain 43, plain 20, the three seeds together | 3 | the base's: run there at this seed, red; the third with the difference named above |
+| testkit `districts/collinear-chain`: seeds 1165799859 and 322 | 2 | the base's, on none of the lists: run alone at this seed in the tree and on the base, red in both with the same words (116 and 163 points for 34 and 46; 0 collinear vertices for 2) |
+| testkit `growth-s5cd/intermediates`, plain 6 | 1 | THIS ROUND's, LINE 6: the two F-NUM rungs that it expects are asked no more. Green on the base |
+| testkit `growth-s5cd/drift-grown`, dense_core | 1 | THIS ROUND's, which draws streets of its pool anew: 3 of 195 windows, base 1 of 192 (the order's count). Green on the base |
+
+**Found beside the lines, reported and not built.**
+
+| id | observation | suggested handling |
+|---|---|---|
+| N-s11-1 | S10-2 stays: a line that turns by more than 90 degrees over less than a metre. In the 176 runs one, small 1 `way:12` (106 degrees at (-26616, -19669)), a lane given to the stage by `clusters.ts`; 84 of the 100 000 areas, on base and tree. It is the insertion's (§3.6), and no rule of this item sees the line before it is laid. | class 2; with the kernel's owner. |
+| N-s11-2 | Tails: 293 dead ends in 136 of 176 runs run on past their last junction for less than their own width (base 319 in 142). The trial cut them back and measured plain 21 drawn anew from stage 2 on, its gate road among them, so the order leaves them; `edge.test.ts` pins one of 30 cm. | the managing seat; whether to stop there is our own choice. |
+| N-s11-3 | Three of the 100 000 areas lose the WHOLE stage, on base and tree (36470, 44897, 96864): `batchRefused`, `E_INVARIANT`, 'way:20 lies in 2 parts'. The first step's end is laid 38 to 44 cm from the point asked for, and the next step starts at the point asked, apart from its own street. No town shows it. Lawful input, our own intermediate: MAKE IT SUCCEED (the next step starts where the street's last vertex stands). | the item's next round. |
+| N-s11-4 | The kernel refuses a step of 28 to 36 cm onto the line that stops a street (`E_BELOW_MIN_EDGE`, 'fewer than two distinct points after decimation') and lays one of 40 cm: the 15 `reject`s left, in 12 of 176 runs. The street ends a hand's breadth before the line, a dead end; no town loses anything else. Our own intermediate. | the kernel's owner, or a wider reach than `attractCm` in LINE 6. |
+| N-s11-5 | Two tests of testkit's turn red by this round, both named by the order and the managing seat's to settle: `intermediates.test.ts`, plain 6 (its two F-NUM rungs are gone by LINE 6), and `drift-grown.test.ts`, dense_core: 3 of 195 windows over 90 degrees (1.54 %, the bar 1 %) on its seeds 1 to 4; over seeds 1 to 80, counted here, 15 of 3843 (0.39 %). | the managing seat. |
+| N-s11-6 | `joinEnds` joins an `end` with the way on its vertex without asking that the street itself stands there. No street of S5c's has its `to` elsewhere (LINE 3; 0 in the towns and the areas), so nothing shows it. | none; a word if it is touched again. |

@@ -1,0 +1,20 @@
+flat 44 rings=drawn
+flat 19 area=300
+flat 3 area=400
+flat 47 rings=drawn
+flat 7 area=240
+river 3
+river 13 rings=drawn
+river 22 rings=drawn
+river 29
+river 30 rings=drawn
+river 5 south=1 rings=drawn
+relief60 1 rings=drawn coarse=1
+relief60 19 rings=drawn
+relief60 54 rings=drawn
+relief60 64 rings=drawn
+relief3000 1
+relief3000 12 rings=drawn
+relief3000 16 rings=drawn
+relief3000 4 rings=drawn
+relief60 2 test=1

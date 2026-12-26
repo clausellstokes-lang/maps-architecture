@@ -1,0 +1,300 @@
+river 1
+flat 1
+relief 1
+relief 1 coarse=1
+high 1
+river 2
+flat 2
+relief 2
+river 1 area=30 walled=6
+river 3
+relief 2 coarse=1
+flat 3
+relief 3
+river 4
+high 2
+high 1 coarse=1
+river 5
+flat 4
+relief 4
+relief 3 coarse=1
+river 6
+flat 5
+relief 5
+river 2 area=30 walled=6
+river 7
+high 3
+relief 4 coarse=1
+flat 6
+relief 6
+river 8
+river 9
+flat 7
+relief 7
+relief 5 coarse=1
+high 4
+river 10
+flat 8
+relief 8
+river 3 area=30 walled=6
+river 11
+relief 6 coarse=1
+flat 9
+relief 9
+river 12
+high 5
+high 2 coarse=1
+river 13
+flat 10
+relief 10
+relief 7 coarse=1
+river 14
+flat 11
+relief 11
+river 4 area=30 walled=6
+river 15
+high 6
+relief 8 coarse=1
+flat 12
+relief 12
+river 16
+river 17
+flat 13
+relief 13
+relief 9 coarse=1
+high 7
+river 18
+flat 14
+relief 14
+river 5 area=30 walled=6
+river 19
+relief 10 coarse=1
+flat 15
+relief 15
+river 20
+high 8
+high 3 coarse=1
+river 21
+flat 16
+relief 16
+relief 11 coarse=1
+river 22
+flat 17
+relief 17
+river 6 area=30 walled=6
+river 23
+high 9
+relief 12 coarse=1
+flat 18
+relief 18
+river 24
+river 25
+flat 19
+relief 19
+relief 13 coarse=1
+high 10
+river 26
+flat 20
+relief 20
+river 7 area=30 walled=6
+river 27
+relief 14 coarse=1
+flat 21
+relief 21
+river 28
+high 11
+high 4 coarse=1
+river 29
+flat 22
+relief 22
+relief 15 coarse=1
+river 30
+flat 23
+relief 23
+river 8 area=30 walled=6
+river 31
+high 12
+relief 16 coarse=1
+flat 24
+relief 24
+river 32
+river 33
+flat 25
+relief 25
+relief 17 coarse=1
+high 13
+river 34
+flat 26
+relief 26
+river 9 area=30 walled=6
+river 35
+relief 18 coarse=1
+flat 27
+relief 27
+river 36
+high 14
+high 5 coarse=1
+river 37
+flat 28
+relief 28
+relief 19 coarse=1
+river 38
+flat 29
+relief 29
+river 10 area=30 walled=6
+river 39
+high 15
+relief 20 coarse=1
+flat 30
+relief 30
+river 40
+river 41
+flat 31
+relief 31
+relief 21 coarse=1
+high 16
+river 42
+flat 32
+relief 32
+river 11 area=30 walled=6
+river 43
+relief 22 coarse=1
+flat 33
+relief 33
+river 44
+high 17
+high 6 coarse=1
+river 45
+flat 34
+relief 34
+relief 23 coarse=1
+river 46
+flat 35
+relief 35
+river 12 area=30 walled=6
+river 47
+high 18
+relief 24 coarse=1
+flat 36
+relief 36
+river 48
+river 49
+flat 37
+relief 37
+relief 25 coarse=1
+high 19
+river 50
+flat 38
+relief 38
+river 13 area=30 walled=6
+river 51
+relief 26 coarse=1
+flat 39
+relief 39
+river 52
+high 20
+high 7 coarse=1
+river 53
+flat 40
+relief 40
+relief 27 coarse=1
+river 54
+flat 41
+relief 41
+river 14 area=30 walled=6
+river 55
+high 21
+relief 28 coarse=1
+flat 42
+relief 42
+river 56
+river 57
+flat 43
+relief 43
+relief 29 coarse=1
+high 22
+river 58
+flat 44
+relief 44
+river 15 area=30 walled=6
+river 59
+relief 30 coarse=1
+flat 45
+relief 45
+river 60
+high 23
+high 8 coarse=1
+river 61
+flat 46
+relief 46
+relief 31 coarse=1
+river 62
+flat 47
+relief 47
+river 16 area=30 walled=6
+river 63
+high 24
+relief 32 coarse=1
+flat 48
+relief 48
+river 64
+river 65
+flat 49
+relief 49
+relief 33 coarse=1
+high 25
+river 66
+flat 50
+relief 50
+river 17 area=30 walled=6
+river 67
+relief 34 coarse=1
+flat 51
+relief 51
+river 68
+high 26
+high 9 coarse=1
+river 69
+flat 52
+relief 52
+relief 35 coarse=1
+river 70
+flat 53
+relief 53
+river 18 area=30 walled=6
+river 71
+high 27
+relief 36 coarse=1
+flat 54
+relief 54
+river 72
+river 73
+flat 55
+relief 55
+relief 37 coarse=1
+high 28
+river 74
+flat 56
+relief 56
+river 19 area=30 walled=6
+river 75
+relief 38 coarse=1
+flat 57
+relief 57
+river 76
+high 29
+high 10 coarse=1
+river 77
+flat 58
+relief 58
+relief 39 coarse=1
+river 78
+flat 59
+relief 59
+river 20 area=30 walled=6
+river 79
+high 30
+relief 40 coarse=1
+flat 60
+relief 60
+river 80

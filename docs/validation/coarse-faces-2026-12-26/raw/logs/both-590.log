@@ -1,0 +1,21 @@
+relief60 5 test=1 3.641 1423 28   
+relief60 50 rings=drawn 9.108 2243 93 closed  22.3 21.55
+relief60 51 rings=drawn 10.475 6412 76 closed  24.32
+relief60 52 rings=drawn 4.646 1736 42 closed  
+relief60 53 rings=drawn 9.146 5989 60 closed  23.06
+relief60 55 rings=drawn 7.964 5251 49   
+relief60 56 rings=drawn 6.337 2225 44   23.42 21.9 21.17
+relief60 59 rings=drawn 9.631 2268 74 closed  23.91
+relief60 6 test=1 1.874 810 17 closed  
+relief60 60 rings=drawn 10.525 6458 193 closed  
+relief60 63 rings=drawn 9.804 5588 88   19.49
+relief60 67 rings=drawn 6.18 1425 48 closed  23.98
+relief60 68 rings=drawn 8.315 5258 123 closed  
+relief60 69 rings=drawn 5.751 1357 100 closed  22.25
+relief60 7 rings=drawn 6.891 4680 49 closed  24.85 19.73
+relief60 7 test=1 1.451 688 7 closed  7.7
+relief60 70 rings=drawn 4.691 1771 37   22.42
+relief60 71 rings=drawn 8.48 6009 63 closed  21.67
+relief60 72 rings=drawn 8.125 5698 39   
+relief60 73 rings=drawn 8.496 5530 61 closed  25.12
+done 590 610 errors 0

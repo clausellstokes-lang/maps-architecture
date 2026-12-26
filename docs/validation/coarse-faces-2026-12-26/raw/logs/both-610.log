@@ -1,0 +1,21 @@
+relief60 75 rings=drawn 13.546 7558 78   24.55 23.67
+relief60 76 rings=drawn 9.102 2563 84 closed  24.29
+relief60 77 rings=drawn 9.736 6032 37   20.87
+relief60 78 rings=drawn 5.944 2453 37   
+relief60 8 rings=drawn 9.413 4672 130 closed  19.91
+relief60 8 test=1 1.829 743 7   7
+relief60 80 rings=drawn 8.302 5985 35   21.57
+relief60 88 rings=drawn coarse=1 14.127 7354 96 closed  25.03
+relief60 9 test=1 2.081 837 8   7.8
+river 1 area=240 3.384 2094 52 closed  
+river 1 area=300 3.581 1779 75 closed  22.65
+river 1 area=400 3.921 1915 48 closed  
+river 1 test=1 1.8 698 9   6.01
+river 10 area=400 2.256 967 20   
+river 10 test=1 1.4 433 6   6.81
+river 101 8.721 6237 36   
+river 11 rings=drawn 6.182 2214 74 closed  
+river 11 test=1 1.617 336 6   6.84
+river 12 rings=drawn 9.513 6370 60 closed  25.28
+river 12 test=1 2.128 1011 8   
+done 610 630 errors 0

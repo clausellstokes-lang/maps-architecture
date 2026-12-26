@@ -1,0 +1,221 @@
+{
+ "e2": "S11 rules that a step keeps its own line where the foot of its near miss leaves its start too flat, so more streets stop a few metres short: ends with a way open ahead within 5 m 69 on bd838664, 78 with S11, on S11's own 176 runs (flat 46 `way:219`, 0.4 m). Counted with S11's reader (faults.ts, `open5`; the tip 30 cm or more from a wall, a shore, the square and a stage's edge) on its 176 runs, before the close > after: 78 > 7; on all 883 runs of this trial 340 in 254 towns > 41. WHAT IT CURES OF THE COARSE FACES: NONE. Joined alone, the faces above the bound stay 341 of 341 > 341 on 306 towns: the dead ends inside those faces stopped at the clearance, 64 m at the median from the next line (trial/CAUSES.md).",
+ "n10": "225 ends for 52 on the 135 towns with a coarse face",
+ "bar2": "of the 78 ends of the 176 runs 71 are joined; the 7 left (of 340 in all runs 41) meet the way too flat with one of its arms at the foot, or stand on the town's edge; 298 joins in 234 of 883 runs, 0.9 km; kernel refusals 9 (E_BELOW_MIN_EDGE).",
+ "e3": "Counted by S6's reader after S6, on GX's 425 whole towns, 149 faces inside the last wall lie above the count law's top and floor together (bd838664; 150 on 137 towns with S11, which draws a few towns anew: flat 67 and relief3000 2 `rings=drawn` have none now); GX's list of 212 is these 149 and 63 on 55 towns beyond the 425. S6 cannot cut a face: each becomes a quarter of its own size or more. WHY, read in S5c's trace on twenty of the towns (trial/CAUSES.md): all 150 dead ends in 22 such faces stopped at one clause, the clearance of 83 m (half the 160 m between streets, and half a corridor) to something they would have run beside at under 30 degrees, 103 times another side street; the step is turned once and refused; and no seed stands within 83 m of a setback line (proposals.ts:212, `return Math.max(depth, sepOf(g) * 0.5) + widthCm(g) * 0.5;`, and :597; legality.ts:844, `reject('parallel', deflected, f)`, and :866). A dead end divides nothing. THE TRIAL: 150 > 2 on the 425 towns, 341 > 11 on all 883 runs, by 430 streets (222 of them dead ends led on), 120.95 km, the longest 2003 m; found in the first pass 396, the second 26, the third 8.",
+ "bar3": "of the 425 towns' faces at most 15 left: 2 (relief60 2 test=1 10.32, river 2 area=400 102.72); a face with no way on its outline cannot have a street and is no failing line (river 47, river 2 at 400 ha, relief60 23 and 38, relief60 23 `coarse`: no road, no bridge there), and only such a face may be above twice the top; no street shares a piece with another, no junction names a way that is not there, no dead end under 12 m that the base has not; S5 refuses nothing.",
+ "e4": "The managing session's count (whole-towns/, measure 13n): 620 ha in 150 of 300 towns; ruled: back lanes serve houses, so such land is no fault by itself, but a piece above 2 ha gets one lawful street. The same measure on S1 to S6 of the 300 towns with S11, before > after: 595 ha in 148 towns > 206 ha in 130; PIECES ABOVE 2 HA 76 in 69 towns > 9 in 9. On all 883 runs 259 > 44, by 172 streets of 80.88 km in 146 towns; many pieces lie in a coarse face and are served by LINE 3's street.",
+ "bar4": "every piece above 2 ha by the code's grid served or named; the 300 towns by the exact measure at most 9 left. Named by the trial, all runs: river 2 area=400: 47.4 ha at (220, 100) (no way), 5.8 ha at (-620, -20) (no way); relief60 12: 12.0 ha at (-360, -1080) (parallel); relief60 13: 2.4 ha at (-640, -20) (parallel); river 20: 6.0 ha at (-400, -580) (junction, parallel); relief60 17: 12.8 ha at (-840, -400) (parallel); relief60 13 coarse=1: 2.0 ha at (-160, -840) (parallel); relief60 23: 8.6 ha at (220, 120) (no way); relief60 17 coarse=1: 3.6 ha at (-1000, -260) (parallel); relief60 20 coarse=1: 6.4 ha at (460, -600) (parallel), 2.3 ha at (-340, -640) (parallel); relief60 31: 2.4 ha at (-720, 520) (elsewhere, parallel); relief60 23 coarse=1: 28.5 ha at (360, -620) (no way); river 47: 49.0 ha at (-320, -300) (no way); relief60 36: 4.6 ha at (800, -160) (parallel); relief60 38: 34.9 ha at (120, -820) (no way); relief60 31 coarse=1: 7.2 ha at (740, -60) (junction, parallel); relief60 48: 5.2 ha at (-400, -900) (parallel); relief60 36 coarse=1: 4.1 ha at (800, -160) (parallel); flat 8 area=240: 3.8 ha at (560, 580) (junction, parallel); relief60 13 rings=drawn: 3.0 ha at (-340, -600) (no way); relief60 27 test=1: 2.2 ha at (-40, -300) (parallel); relief60 7 test=1: 2.5 ha at (260, 160) (elsewhere, parallel); river 20 rings=drawn: 6.0 ha at (-400, -580) (junction, parallel); relief60 38 rings=drawn: 11.1 ha at (20, -700) (no way); river 47 rings=drawn: 49.0 ha at (-320, -300) (no way); relief-60 13: 3.0 ha at (-340, -600) (no way); relief-60 38: 11.1 ha at (20, -700) (no way).",
+ "e5": "Dead ends less than 12 m from the nearest fork (the managing session's measure 8c, on bd838664): 1 115 in 260 of 300 towns, 399 of them in 162 towns two that share the fork. S11 cures few: with it the same 300 towns have 1 146 in 264 towns, 262 of them in pairs in 100. In about half of the pairs one of the two STARTS at the fork, a lane that leaves a street a few metres before the edge.",
+ "r5": "the close comes after the last stage, so nothing is drawn after it; on all 883 runs 342 dead ends in 265 towns end or go by this line and by LINE 3's tails, and no way moves but those, the ones led on and the new ones (compared line by line, trial/moves.py).",
+ "bar5": "no two dead ends share a fork less than 12 m before both: 262 > 0 on the 300 towns; all ends under 12 m 1 146 > 922.",
+ "e6": "(a) the coordinating seat's question on the three areas; (b) the trial's count after S6; (e) the item's folder at PLAT_FUZZ_RUNS=10, seed 20261226, on an earlier form of the prototype: 24 red before, 25 after.",
+ "out": "16 of them touch a main road, which the managing session asked to treat like the others: NOT MET, it would need the perimeter's line in the arena before S6 (a ruling, and a line for M0-e-04 or for the order of the two stages). The trial counts 20 on 20 runs above the bound after S6, not moved by the close (relief3000 14 rings=drawn 32.91 ha; relief3000 14 rings=drawn coarse=1 32.91 ha; relief3000 20 rings=drawn 30.27 ha; river 1 test=1 7.67 ha; river 12 test=1 7.5 ha; river 13 test=1 12.2 ha; river 20 test=1 7.32 ha; river 21 test=1 11.25 ha; river 25 test=1 11.4 ha; river 28 test=1 10.65 ha; river 29 test=1 8.9 ha; river 8 test=1 7.46 ha; relief3000 21 rings=drawn 130.1 ha; relief3000 23 rings=drawn 44.22 ha; relief60 36 rings=drawn 28.08 ha; relief-3000 14 32.91 ha; relief-60 36 28.08 ha; relief-3000 20 30.27 ha; relief-3000 21 130.1 ha; relief-3000 23 44.22 ha).",
+ "rows": "on the queue rows Q391 (coarse faces inside the wall that no street divides), Q398 (walled land more than 200 m from any street) and Q310 (docs/M0-FIX-QUEUE.md: grep '^| Q310 '; the first two may not stand in your copy: LINES 3 and 4 are the whole of them), with the ruling on S11 (its rule that a step keeps its own line stands, and the ends that stop short by it are this round's).",
+ "this": "THIS ROUND: M0-c-05 S12, the CLOSE OF S5: one step after the last stage that joins the dead ends which stop just before a way, parts the coarse faces inside the wall, sends a street to walled land far from any, and ends one of two streets that meet just before both end. ITS OWNS: growth/capacity.ts (the close itself), growth/legality.ts (one new function, `joinOf`), growth/proposals.ts (`standingFeatures` taken out of `growthArea`, and what the close reads made visible in the folder) and packages/layout/test/growth/s5cd/. prune.ts and heading.ts need no change. growth/{boundary,mainRoads,clusters,shared,wallside}.ts, test/growth/s5ab/, enceinte/, siting/, backbone/, districts/, pipeline/base.ts, the kernel and testkit are not yours: what is needed there is written as a note. S11 IS THE BASE: this round is bound on the tree on which S11 has landed; every count here is made on S11 as it landed (S1 to S6 of each town), 'before' being that tree and 'after' the trial on it; YOUR TREE IS LATER, wip/chain-base-1 at bd6f6f764ac725f692a22eecea6288acb45c53a8, where the five files are the same to the byte and the walls, main roads and quarters under them are not: the trial's patch applies there as it is and its 25 pins are green; only 19 of GX's 425 towns were laid there before the work was paused: faces above the bound 3 on 3 towns > 0 (none), ends with a way open ahead 1 > 0, far pieces above 2 ha 7 > 0, pairs 14 > 0, length +1.18 %, no S5 refused, 12 towns move. THE SETS: GX's 425 whole towns (its towns.tsv), 135 of them with a coarse face on bd838664; the 300 towns of the fault sheet (whole-towns/tools/session/towns/towns300.txt); S11's 176 runs (45 of them S5 alone, on the item's own fixture); 57 more of GX's one-face list; 883 different runs in all. THE COUNT, before > after, all runs: faces above the bound 341 > 11; ends with a way open ahead within 5 m 340 > 41; far pieces above 2 ha 259 > 44; dead ends under 12 m from a fork 2 748 > 2 271, in pairs 570 > 0; streets on one another, loose arms, a `to` inside its line, lanes shorter than wide: 0 > 0; refusals of S5 0 > 0; dead ends 121 177 > 120 633; streets 142 239 > 142 442; length 19 235.6 > 19 436.3 km (+1.04 %; the bar is +2 % for the whole round). S5's SECONDS: Two rounds, base and prototype in turn, each its own process, nothing else heavy running (07:40 to 07:47Z, before the chain tree was built), on the four towns at the middle of the 838 by S5's time (relief60 52, flat 28, relief60 59, flat 7; about 3.8 s): S5 summed over the four, by the clock, the first run of a process +1.2 % and +2.3 %, the later runs +0.5 % and +1.5 %; in processor time the later runs +1.2 % and +0.4 %. The bar of +5 % holds on these; two rounds are few, and a small town whose faces are parted pays more: its S5 is 0.4 s and the close up to 0.2 s. THE DECLARED SHIFT IS A RULE: a town's S5 record moves if and only if S5's last stage leaves in it (a) an end that LINE 2 leads on, (b) a face above the bound, (c) a piece of far land above 2 ha, or (d) a pair of LINE 5; no way moves but those that the close's record names, and S6 and what follows are drawn on the new faces. Every other town keeps its S5 and all after it to the byte. In the trial 623 of 883 runs move and 260 are the same; none moves without a sign, 2 of them by the record alone, for a near end of 0.3 to 0.4 m that the kernel refuses to lead on. THE LISTS, town by town with the signs, are in trial/towns-that-move.txt: (a) 234 runs, (b) 306, (c) 146, (d) and the tails 265. TWO SIGNS WITHOUT A LINE: a coarse face or a far piece that no street reaches is written into the record, and the record alone moves. THE FILES, in docs/validation/coarse-faces-2026-12-26/: trial/README.md (every bar), trial/CAUSES.md (why S5c leaves the faces), trial/prototype.patch (sources, no test; against wip/chain-base-1), trial/close.test.ts (the pins; it goes to packages/layout/test/growth/s5cd/), trial/both.ts with stats.py, far.py, gxmatch.py and moves.py (the readers), gx/ (GX's lists), whole-towns/ (the fault sheet). A TRIAL IS NO PROOF: read the patch as a proposal. <<ADDENDUM>>",
+ "CH": {
+  "asked": 425,
+  "run": 19,
+  "errors": [],
+  "moved": 12,
+  "closed": 12,
+  "bugs": [],
+  "shared": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "stand": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "to": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "turn": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "touch": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "stubW": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "stub12": [
+   6,
+   0,
+   6,
+   0
+  ],
+  "tailW": [
+   20,
+   16,
+   12,
+   10
+  ],
+  "tail12": [
+   41,
+   34,
+   16,
+   15
+  ],
+  "open5": [
+   1,
+   0,
+   1,
+   0
+  ],
+  "open10": [
+   23,
+   22,
+   12,
+   12
+  ],
+  "falseX": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "noLine": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "beside5": [
+   138,
+   132,
+   18,
+   18
+  ],
+  "beside10": [
+   194,
+   182,
+   18,
+   18
+  ],
+  "dead": [
+   2448,
+   2448,
+   19,
+   19
+  ],
+  "streets": [
+   2835,
+   2839,
+   19,
+   19
+  ],
+  "T": [
+   3339,
+   3347,
+   19,
+   19
+  ],
+  "km": [
+   397.1,
+   401.8,
+   19,
+   19
+  ],
+  "joins": 1,
+  "joinTowns": 1,
+  "cuts": [
+   3,
+   1,
+   {
+    "0": 3
+   },
+   0.89,
+   435.99,
+   3
+  ],
+  "farStreets": [
+   8,
+   {
+    "2": 2,
+    "0": 5,
+    "1": 1
+   },
+   3.81,
+   6
+  ],
+  "joinKm": 0.002,
+  "ended": [
+   7,
+   7
+  ],
+  "stub8c": [
+   58,
+   14,
+   45,
+   0
+  ],
+  "stubTowns": [
+   18,
+   7,
+   17,
+   0
+  ],
+  "coarseBefore": 3,
+  "coarseAfterJoin": 3,
+  "coarseTowns": 3,
+  "coarseS6": [],
+  "twice": [],
+  "left": [],
+  "farLeft": [],
+  "far13n": [
+   54,
+   10,
+   13,
+   12
+  ],
+  "farBig": [
+   7,
+   0,
+   6,
+   0
+  ],
+  "farBigLeft": [],
+  "out": [],
+  "noSign": [],
+  "kernel": {},
+  "s5refused": 0,
+  "msShare": [
+   0.8,
+   3.3,
+   6.1
+  ],
+  "kmTown": [
+   0.0,
+   8.29,
+   9.1
+  ]
+ },
+ "LEFTALL": "relief60 2 test=1: 10.32 ha (parallel 20, small 10); river 2 area=400: 102.84 ha (no way 1); relief60 23: 29.7 ha (no way 1); relief60 23 coarse=1: 53.74 ha (no way 1); river 47: 93.21 ha (no way 1); relief60 38: 58.31 ha (no way 1); relief60 38 rings=drawn: 38.35 ha (no way 1); river 47 rings=drawn: 93.21 ha (no way 1); relief-60 38: 38.35 ha (no way 1); and, in no list of the close, river 31 (both rings) 26.17 ha: under S5's bound of 26.21, over S6's of 26.12",
+ "FARALL": "river 2 area=400: 47.4 ha at (220, 100) (no way), 5.8 ha at (-620, -20) (no way); relief60 12: 12.0 ha at (-360, -1080) (parallel); relief60 13: 2.4 ha at (-640, -20) (parallel); river 20: 6.0 ha at (-400, -580) (junction, parallel); relief60 17: 12.8 ha at (-840, -400) (parallel); relief60 13 coarse=1: 2.0 ha at (-160, -840) (parallel); relief60 23: 8.6 ha at (220, 120) (no way); relief60 17 coarse=1: 3.6 ha at (-1000, -260) (parallel); relief60 20 coarse=1: 6.4 ha at (460, -600) (parallel), 2.3 ha at (-340, -640) (parallel); relief60 31: 2.4 ha at (-720, 520) (elsewhere, parallel); relief60 23 coarse=1: 28.5 ha at (360, -620) (no way); river 47: 49.0 ha at (-320, -300) (no way); relief60 36: 4.6 ha at (800, -160) (parallel); relief60 38: 34.9 ha at (120, -820) (no way); relief60 31 coarse=1: 7.2 ha at (740, -60) (junction, parallel); relief60 48: 5.2 ha at (-400, -900) (parallel); relief60 36 coarse=1: 4.1 ha at (800, -160) (parallel); flat 8 area=240: 3.8 ha at (560, 580) (junction, parallel); relief60 13 rings=drawn: 3.0 ha at (-340, -600) (no way); relief60 27 test=1: 2.2 ha at (-40, -300) (parallel); relief60 7 test=1: 2.5 ha at (260, 160) (elsewhere, parallel); river 20 rings=drawn: 6.0 ha at (-400, -580) (junction, parallel); relief60 38 rings=drawn: 11.1 ha at (20, -700) (no way); river 47 rings=drawn: 49.0 ha at (-320, -300) (no way); relief-60 13: 3.0 ha at (-340, -600) (no way); relief-60 38: 11.1 ha at (20, -700) (no way)",
+ "OUTROAD": "16 of them touch a main road, 4 do not",
+ "TESTS": "RUN ONLY ON AN EARLIER FORM of the prototype (S11's prototype as base; before the 20 m grid, the short tails and the rule for ends on the wall): 254 tests, 24 red before and 25 after, the same words but for ONE new red, locator.test.ts (capacity.ts has a second function that takes a face locator). On the final form and on the chain base: started, stopped by the pause, no result."
+}

@@ -1,0 +1,21 @@
+small 2 1.753 0 0   
+small 3 1.842 0 0 closed  
+small 4 1.111 0 0 closed  
+small 5 1.01 0 0   
+small 6 1.189 0 0 closed  
+small 7 1.581 0 0   
+small 8 1.214 0 0 closed  
+small 9 1.337 0 0   
+small 10 0.883 0 0 closed  
+flat 149 4.635 1800 47 closed  23.22
+flat 1 area=300 2.183 1198 15   
+flat 1 area=400 2.68 1573 72 closed  21.48
+flat 10 area=240 1.425 353 13   25.56 22.98 20.4
+flat 10 area=400 2.064 694 27 closed  23.92 22.29
+flat 101 6.455 4689 27   19.65
+flat 11 area=240 1.14 249 18   24.09
+flat 11 area=300 1.469 488 15 closed  23.98 20.49
+flat 11 area=400 1.764 644 18   
+flat 12 area=300 1.926 956 26 closed  25.91
+flat 12 area=400 2.2 1363 14   
+done 440 460 errors 0

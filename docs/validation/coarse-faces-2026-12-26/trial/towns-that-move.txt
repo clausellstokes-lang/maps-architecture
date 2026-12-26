@@ -1,0 +1,624 @@
+# every run whose S5 record moves, with the signs: a joined ends, b streets across faces, c streets to far land, d ends ended; "left": named in the record alone. ha: largest quarter inside the wall after the close
+flat 1 area=240 | a 0 b 1 c 1 d 0 | km 8.99 > 9.74 | largest quarter 21.69
+flat 10 area=300 | a 0 b 1 c 0 d 0 | km 20.57 > 20.69 | largest quarter 29.35
+flat 12 area=240 | a 0 b 1 c 1 d 0 | km 8.84 > 9.63 | largest quarter 28.94
+flat 15 | a 1 b 1 c 0 d 3 | km 25.83 > 26.48 | largest quarter 21.93
+flat 15 area=240 | a 0 b 2 c 1 d 0 | km 6.21 > 7.53 | largest quarter 23.02
+flat 17 area=300 | a 0 b 1 c 0 d 0 | km 14.70 > 15.09 | largest quarter 25.32
+flat 18 area=240 | a 1 b 2 c 0 d 0 | km 15.27 > 15.38 | largest quarter 32.26
+flat 19 area=300 | a 0 b 1 c 0 d 0 | km 16.94 > 17.06 | largest quarter 23.37
+flat 2 area=400 | a 0 b 1 c 0 d 1 | km 26.45 > 26.54 | largest quarter 27.29
+flat 202 | a 0 b 1 c 0 d 1 | km 31.31 > 31.39 | largest quarter 22.74
+flat 21 | a 0 b 1 c 0 d 1 | km 36.22 > 36.37 | largest quarter 20.42
+flat 23 | a 0 b 2 c 0 d 1 | km 20.85 > 20.95 | largest quarter 21.9
+flat 26 | a 0 b 1 c 0 d 0 | km 26.17 > 26.36 | largest quarter 37.2
+flat 27 | a 0 b 1 c 0 d 0 | km 25.35 > 25.44 | largest quarter 27.42
+flat 3 area=400 | a 0 b 1 c 0 d 1 | km 26.32 > 26.52 | largest quarter 23.98
+flat 30 | a 1 b 1 c 0 d 3 | km 31.61 > 32.17 | largest quarter 20.9
+flat 4 area=300 | a 0 b 1 c 0 d 0 | km 21.41 > 21.74 | largest quarter 35.61
+flat 4 area=400 | a 1 b 1 c 0 d 0 | km 29.62 > 29.65 | largest quarter 25.91
+flat 42 rings=drawn | a 0 b 1 c 0 d 0 | km 32.18 > 32.31 | largest quarter 27.73
+flat 43 rings=drawn | a 0 b 1 c 0 d 1 | km 33.16 > 33.26 | largest quarter 28.78
+flat 44 rings=drawn | a 0 b 1 c 0 d 2 | km 31.74 > 31.85 | largest quarter 26.98
+flat 47 rings=drawn | a 0 b 2 c 0 d 1 | km 34.45 > 34.71 | largest quarter 28.79
+flat 52 rings=drawn | a 0 b 1 c 0 d 1 | km 37.34 > 37.43 | largest quarter 26.33
+flat 6 area=240 | a 0 b 1 c 0 d 0 | km 10.81 > 11.59 | largest quarter 30.62
+flat 6 area=400 | a 0 b 1 c 0 d 2 | km 31.31 > 31.87 | largest quarter 25.31
+flat 61 rings=drawn | a 2 b 1 c 0 d 2 | km 40.44 > 40.45 | largest quarter 27.37
+flat 65 rings=drawn | a 1 b 1 c 0 d 1 | km 25.73 > 25.75 | largest quarter 26.98
+flat 67 rings=drawn | a 2 b 0 c 0 d 0 | km 30.81 > 30.82 | largest quarter 21.02
+flat 7 area=240 | a 0 b 1 c 0 d 0 | km 10.27 > 10.62 | largest quarter 25.1
+flat 71 rings=drawn | a 0 b 1 c 0 d 0 | km 26.47 > 27.17 | largest quarter 26.58
+flat 73 rings=drawn | a 0 b 1 c 0 d 0 | km 23.42 > 23.55 | largest quarter 25.49
+flat 75 rings=drawn | a 0 b 1 c 0 d 0 | km 28.85 > 29.01 | largest quarter 26.19
+flat 79 rings=drawn | a 1 b 1 c 0 d 0 | km 35.37 > 35.43 | largest quarter 27.85
+flat 9 | a 0 b 1 c 0 d 1 | km 28.28 > 28.56 | largest quarter 23.85
+flat 9 area=400 | a 0 b 1 c 0 d 1 | km 23.72 > 23.74 | largest quarter 27.68
+relief3000 1 | a 0 b 1 c 0 d 1 | km 9.21 > 9.30 | largest quarter 22.45
+relief3000 1 rings=drawn | a 0 b 1 c 0 d 0 | km 19.74 > 19.89 | largest quarter 29.46
+relief3000 10 | a 0 b 3 c 0 d 0 | km 9.39 > 9.83 | largest quarter 25.31
+relief3000 10 rings=drawn | a 1 b 1 c 0 d 0 | km 35.04 > 35.22 | largest quarter 27.14
+relief3000 100 rings=drawn coarse=1 | a 2 b 3 c 0 d 0 | km 26.19 > 26.55 | largest quarter 30.66
+relief3000 11 | a 2 b 2 c 0 d 1 | km 9.20 > 9.38 | largest quarter 22.85
+relief3000 11 rings=drawn | a 1 b 1 c 1 d 0 | km 35.70 > 36.31 | largest quarter 21.97
+relief3000 12 rings=drawn | a 0 b 3 c 0 d 0 | km 15.18 > 16.98 | largest quarter 24.8
+relief3000 13 rings=drawn | a 0 b 4 c 1 d 1 | km 14.14 > 15.49 | largest quarter 22.3
+relief3000 14 | a 0 b 1 c 0 d 0 | km 10.34 > 10.41 | largest quarter 21.02
+river 36 | a 0 b 1 c 0 d 0 | km 33.98 > 34.38 | largest quarter 21.08
+relief3000 5 coarse=1 | a 0 b 1 c 0 d 0 | km 8.10 > 8.97 | largest quarter 25.5
+river 37 | a 0 b 0 c 0 d 1 | km 29.55 > 29.55 | largest quarter 27.52
+flat 28 | a 0 b 0 c 0 d 1 | km 21.93 > 21.92 | largest quarter 22.16
+relief60 28 | a 1 b 0 c 1 d 1 | km 12.99 > 13.93 | largest quarter 21.09
+relief60 19 coarse=1 | a 1 b 0 c 0 d 1 | km 17.76 > 17.76 | largest quarter 22.82
+flat 29 | a 1 b 0 c 0 d 1 | km 19.76 > 19.75 | largest quarter 27.73
+relief60 29 | a 0 b 1 c 1 d 0 | km 12.90 > 13.66 | largest quarter 17.51
+relief60 20 coarse=1 | a 0 b 0 c 0 d 0 left: far 6.4 2.3 | km 12.05 > 12.05 | largest quarter 28.32
+relief60 30 | a 0 b 0 c 1 d 0 | km 13.48 > 14.16 | largest quarter 21.27
+river 40 | a 1 b 0 c 0 d 0 | km 29.20 > 29.21 | largest quarter 19.34
+river 41 | a 0 b 1 c 0 d 1 | km 40.98 > 41.01 | largest quarter 25.6
+flat 31 | a 0 b 0 c 0 d 1 | km 37.85 > 37.84 | largest quarter 25.28
+relief60 31 | a 0 b 0 c 0 d 0 left: far 2.4 | km 11.18 > 11.18 | largest quarter 20.24
+relief3000 16 | a 0 b 1 c 0 d 0 | km 7.56 > 7.58 | largest quarter 28.17
+river 42 | a 0 b 1 c 0 d 0 | km 28.42 > 28.50 | largest quarter 21.65
+flat 32 | a 0 b 1 c 0 d 0 | km 18.74 > 18.96 | largest quarter 22.97
+relief60 32 | a 0 b 0 c 1 d 0 | km 16.64 > 16.95 | largest quarter 19.91
+river 43 | a 0 b 0 c 0 d 1 | km 35.43 > 35.42 | largest quarter 25.14
+relief60 22 coarse=1 | a 0 b 0 c 1 d 1 | km 13.04 > 13.68 | largest quarter 23.02
+river 44 | a 2 b 0 c 0 d 1 | km 33.96 > 33.96 | largest quarter 29.34
+river 45 | a 1 b 0 c 0 d 0 | km 22.32 > 22.33 | largest quarter 27.8
+flat 34 | a 1 b 0 c 0 d 1 | km 34.20 > 34.19 | largest quarter 24.82
+relief60 23 coarse=1 | a 0 b 0 c 0 d 0 left: face 53.7 left: far 28.5 | km 8.93 > 8.93 | largest quarter 53.74
+river 46 | a 0 b 1 c 0 d 0 | km 29.30 > 29.61 | largest quarter 23.45
+river 47 | a 0 b 1 c 0 d 0 left: face 93.2 left: far 49.0 | km 26.04 > 26.13 | largest quarter 92.8
+flat 49 rings=drawn | a 1 b 0 c 1 d 1 | km 18.43 > 18.72 | largest quarter 28.33
+flat 5 area=400 | a 1 b 0 c 0 d 0 | km 34.19 > 34.19 | largest quarter 22.84
+flat 50 rings=drawn | a 0 b 0 c 0 d 1 | km 24.54 > 24.53 | largest quarter 38.62
+flat 51 rings=drawn | a 0 b 0 c 0 d 2 | km 30.75 > 30.74 | largest quarter 26.77
+flat 55 rings=drawn | a 0 b 0 c 0 d 1 | km 35.56 > 35.56 | largest quarter 22.88
+flat 57 rings=drawn | a 0 b 0 c 0 d 1 | km 31.29 > 31.29 | largest quarter 22.27
+flat 58 rings=drawn | a 0 b 0 c 0 d 1 | km 35.22 > 35.22 | largest quarter 27.53
+flat 62 rings=drawn | a 1 b 0 c 1 d 0 | km 19.47 > 19.73 | largest quarter 25.19
+flat 63 rings=drawn | a 0 b 0 c 0 d 2 | km 29.15 > 29.14 | largest quarter 29.49
+flat 66 rings=drawn | a 0 b 0 c 0 d 1 | km 23.30 > 23.29 | largest quarter 25.71
+flat 68 rings=drawn | a 0 b 0 c 1 d 1 | km 29.54 > 30.19 | largest quarter 22.71
+flat 7 area=400 | a 1 b 0 c 0 d 0 | km 21.65 > 21.66 | largest quarter 22.06
+flat 76 rings=drawn | a 0 b 0 c 0 d 1 | km 34.75 > 34.74 | largest quarter 27.06
+flat 77 rings=drawn | a 1 b 0 c 0 d 0 | km 26.36 > 26.37 | largest quarter 22.94
+flat 8 area=240 | a 0 b 0 c 1 d 0 left: far 3.8 | km 9.08 > 9.44 | largest quarter 20.41
+flat 8 area=300 | a 0 b 0 c 0 d 1 | km 14.80 > 14.79 | largest quarter 19.91
+flat 8 area=400 | a 0 b 0 c 0 d 1 | km 17.90 > 17.89 | largest quarter 20.7
+flat 80 rings=drawn | a 0 b 0 c 0 d 2 | km 36.31 > 36.29 | largest quarter 27.24
+flat 9 area=240 | a 1 b 0 c 0 d 0 | km 11.39 > 11.39 | largest quarter 25.75
+relief3000 5 rings=drawn | a 2 b 0 c 0 d 0 | km 38.62 > 38.62 | largest quarter 25.31
+relief3000 79 rings=drawn coarse=1 | a 1 b 0 c 0 d 0 | km 36.31 > 36.31 | largest quarter 23.14
+relief60 1 rings=drawn | a 1 b 0 c 1 d 0 | km 22.90 > 23.28 | largest quarter 22.48
+relief60 1 test=1 | a 0 b 1 c 0 d 0 | km 0.42 > 0.71 | largest quarter 5.73
+relief60 10 rings=drawn | a 0 b 0 c 0 d 1 | km 36.28 > 36.28 | largest quarter 22.01
+relief60 11 rings=drawn | a 3 b 0 c 0 d 0 | km 31.05 > 31.06 | largest quarter 28.5
+relief60 13 rings=drawn | a 0 b 0 c 0 d 0 left: far 3.0 | km 22.35 > 22.35 | largest quarter 31.71
+relief60 15 rings=drawn | a 1 b 0 c 1 d 1 | km 23.46 > 23.73 | largest quarter 32.8
+relief60 156 rings=drawn | a 1 b 0 c 1 d 0 | km 25.39 > 26.25 | largest quarter 25.71
+relief60 17 test=1 | a 0 b 0 c 0 d 1 | km 0.38 > 0.37 | largest quarter 5.71
+relief60 196 rings=drawn coarse=1 | a 0 b 0 c 1 d 0 | km 30.85 > 31.42 | largest quarter 23.57
+relief3000 14 rings=drawn | a 0 b 1 c 0 d 1 | km 25.94 > 26.04 | largest quarter 25.9
+relief3000 14 rings=drawn coarse=1 | a 0 b 1 c 0 d 1 | km 25.94 > 26.04 | largest quarter 25.9
+relief3000 15 | a 0 b 1 c 0 d 0 | km 10.15 > 10.20 | largest quarter 31.64
+relief3000 15 rings=drawn | a 0 b 2 c 0 d 0 | km 18.66 > 19.71 | largest quarter 24.39
+relief3000 16 rings=drawn | a 0 b 3 c 1 d 0 | km 19.34 > 20.66 | largest quarter 25.08
+relief3000 17 rings=drawn | a 0 b 4 c 0 d 0 | km 31.67 > 33.42 | largest quarter 22.4
+relief3000 18 rings=drawn | a 0 b 3 c 0 d 1 | km 22.28 > 22.82 | largest quarter 28.42
+relief3000 19 rings=drawn | a 0 b 1 c 0 d 1 | km 27.01 > 27.28 | largest quarter 20.54
+relief3000 2 rings=drawn | a 1 b 0 c 0 d 1 | km 37.52 > 37.52 | largest quarter 27.06
+relief3000 20 rings=drawn | a 0 b 3 c 0 d 0 | km 12.71 > 14.27 | largest quarter 26.71
+relief3000 3 rings=drawn | a 1 b 3 c 1 d 0 | km 30.01 > 32.06 | largest quarter 26.95
+relief3000 4 rings=drawn | a 0 b 3 c 0 d 2 | km 33.66 > 34.76 | largest quarter 24.14
+relief3000 49 rings=drawn coarse=1 | a 1 b 4 c 1 d 0 | km 15.49 > 17.57 | largest quarter 27.93
+relief3000 5 | a 0 b 1 c 0 d 0 | km 8.10 > 8.97 | largest quarter 25.5
+relief3000 6 rings=drawn | a 0 b 1 c 0 d 1 | km 32.52 > 32.60 | largest quarter 26.43
+relief3000 7 | a 0 b 1 c 0 d 0 | km 11.78 > 11.85 | largest quarter 35.64
+relief3000 7 rings=drawn | a 0 b 2 c 1 d 0 | km 15.94 > 17.30 | largest quarter 29.16
+relief3000 8 rings=drawn | a 0 b 1 c 0 d 0 | km 26.35 > 26.66 | largest quarter 25.84
+relief3000 9 | a 0 b 3 c 0 d 0 | km 13.03 > 13.50 | largest quarter 22.18
+relief3000 9 rings=drawn | a 2 b 2 c 0 d 0 | km 28.33 > 28.48 | largest quarter 25.52
+relief60 1 rings=drawn coarse=1 | a 1 b 1 c 1 d 2 | km 24.37 > 25.04 | largest quarter 24.97
+relief60 10 | a 1 b 1 c 1 d 0 | km 12.93 > 13.46 | largest quarter 30.15
+relief60 12 rings=drawn | a 0 b 1 c 2 d 0 | km 21.17 > 22.36 | largest quarter 23.69
+relief60 14 rings=drawn | a 1 b 1 c 0 d 1 | km 34.15 > 34.18 | largest quarter 26.46
+relief60 16 rings=drawn | a 0 b 1 c 1 d 0 | km 17.93 > 18.85 | largest quarter 22.06
+relief60 17 rings=drawn | a 0 b 1 c 0 d 1 | km 31.69 > 32.06 | largest quarter 24.51
+relief60 19 rings=drawn | a 0 b 1 c 0 d 1 | km 27.52 > 27.99 | largest quarter 32.11
+relief60 2 test=1 | a 0 b 0 c 0 d 0 left: face 10.3 | km 0.89 > 0.89 | largest quarter 10.67
+relief60 26 rings=drawn | a 0 b 1 c 0 d 0 | km 26.51 > 26.68 | largest quarter 28.9
+relief60 38 test=1 | a 0 b 1 c 0 d 0 | km 0.70 > 0.96 | largest quarter 5.43
+relief60 4 rings=drawn | a 3 b 1 c 0 d 0 | km 35.24 > 35.36 | largest quarter 23.44
+relief60 43 rings=drawn | a 0 b 1 c 0 d 1 | km 34.05 > 34.10 | largest quarter 31.03
+relief60 46 rings=drawn | a 0 b 1 c 0 d 0 | km 30.87 > 31.22 | largest quarter 25.41
+relief60 5 rings=drawn | a 1 b 1 c 0 d 3 | km 42.30 > 42.49 | largest quarter 25.5
+relief60 54 rings=drawn | a 0 b 1 c 0 d 0 | km 22.87 > 22.94 | largest quarter 26.63
+relief60 57 rings=drawn | a 2 b 1 c 0 d 1 | km 31.38 > 31.43 | largest quarter 22.93
+relief60 58 rings=drawn | a 2 b 1 c 0 d 1 | km 35.84 > 35.86 | largest quarter 32.28
+relief60 6 rings=drawn | a 0 b 1 c 0 d 1 | km 30.96 > 31.28 | largest quarter 23.07
+relief60 61 rings=drawn | a 0 b 2 c 0 d 0 | km 36.90 > 37.03 | largest quarter 22.25
+relief60 62 rings=drawn | a 1 b 3 c 0 d 1 | km 19.80 > 20.44 | largest quarter 29.05
+relief60 64 rings=drawn | a 1 b 1 c 0 d 1 | km 27.28 > 27.61 | largest quarter 22.41
+relief60 65 rings=drawn | a 1 b 1 c 0 d 0 | km 26.85 > 26.95 | largest quarter 25.44
+relief60 66 rings=drawn | a 0 b 1 c 0 d 1 | km 23.06 > 23.33 | largest quarter 25.44
+relief60 74 rings=drawn | a 0 b 1 c 1 d 0 | km 29.14 > 30.33 | largest quarter 24.29
+relief60 79 rings=drawn | a 0 b 1 c 0 d 2 | km 36.07 > 36.18 | largest quarter 23.18
+relief60 9 rings=drawn | a 0 b 1 c 0 d 0 | km 25.87 > 26.90 | largest quarter 25.85
+river 1 | a 0 b 1 c 0 d 2 | km 23.06 > 23.89 | largest quarter 21.74
+river 1 rings=drawn | a 0 b 1 c 0 d 2 | km 23.06 > 23.89 | largest quarter 21.74
+river 10 | a 0 b 1 c 0 d 0 | km 36.89 > 36.96 | largest quarter 21.26
+river 10 area=240 | a 0 b 1 c 0 d 1 | km 14.59 > 14.60 | largest quarter 25.43
+river 10 area=300 | a 2 b 2 c 0 d 0 | km 18.21 > 18.64 | largest quarter 24.71
+river 10 rings=drawn | a 0 b 1 c 0 d 0 | km 36.89 > 36.96 | largest quarter 21.26
+river 13 | a 0 b 1 c 0 d 0 | km 21.81 > 21.97 | largest quarter 24.83
+river 13 rings=drawn | a 0 b 1 c 0 d 0 | km 21.81 > 21.97 | largest quarter 24.83
+river 14 | a 0 b 1 c 0 d 1 | km 34.96 > 35.16 | largest quarter 26.49
+river 14 rings=drawn | a 0 b 1 c 0 d 1 | km 34.96 > 35.16 | largest quarter 26.49
+river 2 area=240 | a 0 b 1 c 0 d 0 | km 13.90 > 14.21 | largest quarter 24.46
+river 2 area=300 | a 0 b 4 c 1 d 0 | km 9.55 > 12.41 | largest quarter 22.26
+river 2 area=400 | a 1 b 0 c 0 d 0 left: face 102.8 left: far 47.4 5.8 | km 15.71 > 15.71 | largest quarter 102.72
+river 22 | a 3 b 1 c 0 d 2 | km 41.98 > 42.09 | largest quarter 26.64
+river 22 rings=drawn | a 3 b 1 c 0 d 2 | km 41.98 > 42.09 | largest quarter 26.64
+river 23 | a 0 b 1 c 1 d 0 | km 22.70 > 23.12 | largest quarter 27.77
+river 23 rings=drawn | a 0 b 1 c 1 d 0 | km 22.70 > 23.12 | largest quarter 27.77
+river 24 | a 1 b 1 c 0 d 1 | km 26.63 > 26.91 | largest quarter 19.64
+river 24 rings=drawn | a 1 b 1 c 0 d 1 | km 26.63 > 26.91 | largest quarter 19.64
+river 27 | a 1 b 1 c 0 d 0 | km 23.42 > 23.68 | largest quarter 30.88
+river 27 rings=drawn | a 1 b 1 c 0 d 0 | km 23.42 > 23.68 | largest quarter 30.88
+river 29 | a 0 b 1 c 0 d 0 | km 17.49 > 17.54 | largest quarter 26.14
+river 29 rings=drawn | a 0 b 1 c 0 d 0 | km 17.49 > 17.54 | largest quarter 26.14
+river 3 | a 0 b 1 c 0 d 0 | km 32.56 > 32.93 | largest quarter 25.65
+river 3 area=240 | a 0 b 1 c 1 d 0 | km 8.07 > 9.29 | largest quarter 22.63
+river 3 area=400 | a 0 b 1 c 0 d 2 | km 25.20 > 25.88 | largest quarter 28.71
+river 3 rings=drawn | a 0 b 1 c 0 d 0 | km 32.56 > 32.93 | largest quarter 25.65
+river 30 | a 0 b 1 c 0 d 2 | km 31.56 > 31.74 | largest quarter 31.57
+river 30 rings=drawn | a 0 b 1 c 0 d 2 | km 31.56 > 31.74 | largest quarter 31.57
+river 4 area=240 | a 0 b 1 c 0 d 1 | km 14.65 > 14.67 | largest quarter 22.86
+river 413 | a 1 b 1 c 0 d 0 | km 26.52 > 26.56 | largest quarter 19.81
+river 5 | a 0 b 1 c 0 d 0 | km 40.18 > 40.38 | largest quarter 33.73
+river 5 area=300 | a 0 b 2 c 0 d 0 | km 20.27 > 20.43 | largest quarter 23.45
+river 5 rings=drawn | a 0 b 1 c 0 d 0 | km 40.18 > 40.38 | largest quarter 33.73
+river 5 south=1 | a 0 b 1 c 1 d 0 | km 36.34 > 36.75 | largest quarter 22.82
+river 5 south=1 rings=drawn | a 0 b 1 c 1 d 0 | km 36.34 > 36.75 | largest quarter 22.82
+river 7 | a 0 b 2 c 0 d 1 | km 22.58 > 23.15 | largest quarter 29.29
+river 7 rings=drawn | a 0 b 2 c 0 d 1 | km 22.58 > 23.15 | largest quarter 29.29
+relief3000 18 | a 0 b 2 c 0 d 0 | km 7.39 > 7.54 | largest quarter 21.57
+flat 36 | a 0 b 1 c 0 d 0 | km 33.13 > 33.35 | largest quarter 20.55
+relief60 36 | a 0 b 0 c 1 d 0 left: far 4.6 | km 13.21 > 13.58 | largest quarter 23.47
+river 49 | a 0 b 1 c 0 d 0 | km 18.47 > 18.72 | largest quarter 25.52
+relief60 25 coarse=1 | a 1 b 0 c 0 d 0 | km 13.38 > 13.38 | largest quarter 18.53
+relief3000 19 | a 1 b 0 c 0 d 0 | km 10.07 > 10.08 | largest quarter 21.48
+river 50 | a 0 b 0 c 0 d 2 | km 24.24 > 24.24 | largest quarter 25.72
+flat 38 | a 1 b 0 c 1 d 0 | km 22.94 > 23.76 | largest quarter 23.11
+relief60 38 | a 0 b 0 c 1 d 0 left: face 58.3 left: far 34.9 | km 7.58 > 7.77 | largest quarter 58.31
+river 51 | a 1 b 0 c 0 d 0 | km 31.72 > 31.72 | largest quarter 24.74
+relief60 26 coarse=1 | a 0 b 0 c 2 d 1 | km 14.55 > 16.34 | largest quarter 24.96
+flat 39 | a 2 b 0 c 0 d 1 | km 21.78 > 21.79 | largest quarter 20.77
+relief3000 20 | a 0 b 2 c 0 d 0 | km 5.93 > 6.15 | largest quarter 26.06
+relief3000 7 coarse=1 | a 0 b 1 c 0 d 0 | km 11.78 > 11.85 | largest quarter 35.64
+flat 40 | a 0 b 0 c 0 d 2 | km 29.06 > 29.04 | largest quarter 26.44
+relief60 40 | a 1 b 1 c 0 d 1 | km 14.56 > 14.73 | largest quarter 22.01
+relief60 27 coarse=1 | a 0 b 0 c 1 d 0 | km 13.38 > 14.28 | largest quarter 22.79
+river 54 | a 1 b 1 c 0 d 0 | km 24.25 > 24.38 | largest quarter 23.88
+flat 41 | a 2 b 0 c 0 d 0 | km 44.09 > 44.10 | largest quarter 26.71
+relief60 41 | a 1 b 0 c 0 d 0 | km 17.26 > 17.26 | largest quarter 22.41
+river 55 | a 0 b 0 c 1 d 0 | km 34.31 > 35.06 | largest quarter 25.43
+relief3000 21 | a 0 b 1 c 0 d 0 | km 7.96 > 8.05 | largest quarter 22.53
+relief60 28 coarse=1 | a 1 b 0 c 1 d 1 | km 12.90 > 13.84 | largest quarter 21.09
+flat 42 | a 0 b 1 c 0 d 0 | km 32.18 > 32.31 | largest quarter 27.73
+river 56 | a 1 b 1 c 0 d 1 | km 28.67 > 28.70 | largest quarter 25.55
+river 57 | a 0 b 0 c 0 d 1 | km 32.00 > 31.99 | largest quarter 33.06
+flat 43 | a 0 b 1 c 0 d 1 | km 33.16 > 33.26 | largest quarter 28.78
+relief60 29 coarse=1 | a 0 b 1 c 1 d 1 | km 12.77 > 13.70 | largest quarter 17.51
+relief3000 22 | a 0 b 3 c 0 d 0 | km 9.97 > 10.60 | largest quarter 25.85
+river 58 | a 0 b 0 c 0 d 2 | km 34.29 > 34.29 | largest quarter 33.14
+flat 44 | a 0 b 1 c 0 d 2 | km 31.74 > 31.85 | largest quarter 26.98
+relief60 44 | a 0 b 1 c 0 d 0 | km 15.28 > 15.39 | largest quarter 23.7
+river 59 | a 1 b 0 c 0 d 0 | km 34.02 > 34.02 | largest quarter 30.32
+relief60 30 coarse=1 | a 0 b 0 c 1 d 0 | km 13.48 > 14.16 | largest quarter 21.27
+flat 45 | a 0 b 0 c 1 d 1 | km 22.64 > 23.26 | largest quarter 26.97
+river 60 | a 0 b 1 c 0 d 1 | km 23.85 > 24.08 | largest quarter 28.38
+relief3000 23 | a 0 b 1 c 0 d 0 | km 8.29 > 8.34 | largest quarter 21.54
+river 61 | a 1 b 0 c 0 d 1 | km 39.10 > 39.09 | largest quarter 25.16
+flat 46 | a 1 b 0 c 0 d 0 | km 26.36 > 26.37 | largest quarter 28.04
+relief60 46 | a 0 b 0 c 1 d 0 | km 11.00 > 11.53 | largest quarter 31.19
+relief60 31 coarse=1 | a 0 b 0 c 1 d 0 left: far 7.2 | km 11.44 > 11.69 | largest quarter 31.95
+river 62 | a 1 b 3 c 0 d 0 | km 19.03 > 19.88 | largest quarter 23.9
+flat 47 | a 0 b 2 c 0 d 1 | km 34.45 > 34.71 | largest quarter 28.79
+relief60 32 coarse=1 | a 1 b 0 c 1 d 0 | km 15.88 > 16.10 | largest quarter 27.38
+relief60 48 | a 0 b 0 c 0 d 0 left: far 5.2 | km 13.87 > 13.87 | largest quarter 21.98
+river 64 | a 3 b 0 c 0 d 2 | km 30.39 > 30.40 | largest quarter 33.39
+flat 49 | a 1 b 0 c 1 d 1 | km 18.43 > 18.72 | largest quarter 28.33
+relief60 49 | a 0 b 0 c 1 d 0 | km 14.11 > 14.31 | largest quarter 22.4
+relief60 33 coarse=1 | a 0 b 0 c 0 d 1 | km 14.79 > 14.78 | largest quarter 20.5
+relief3000 25 | a 0 b 1 c 0 d 0 | km 9.72 > 9.77 | largest quarter 33.38
+flat 50 | a 0 b 0 c 0 d 1 | km 24.54 > 24.53 | largest quarter 38.62
+relief60 50 | a 0 b 0 c 0 d 1 | km 14.45 > 14.44 | largest quarter 21.38
+river 67 | a 1 b 0 c 0 d 0 | km 29.35 > 29.36 | largest quarter 23.11
+flat 51 | a 0 b 0 c 0 d 2 | km 30.75 > 30.74 | largest quarter 26.77
+river 68 | a 1 b 0 c 0 d 0 | km 29.16 > 29.16 | largest quarter 21.65
+relief3000 26 | a 1 b 0 c 0 d 0 | km 7.53 > 7.53 | largest quarter 28.23
+relief3000 9 coarse=1 | a 0 b 3 c 0 d 0 | km 13.03 > 13.50 | largest quarter 22.18
+flat 52 | a 0 b 1 c 0 d 1 | km 37.34 > 37.43 | largest quarter 26.33
+relief60 53 | a 1 b 0 c 1 d 0 | km 12.99 > 13.91 | largest quarter 21.58
+relief3000 27 | a 0 b 2 c 0 d 0 | km 9.48 > 9.63 | largest quarter 29.34
+relief60 36 coarse=1 | a 0 b 0 c 1 d 1 left: far 4.1 | km 13.52 > 13.88 | largest quarter 23.33
+relief60 54 | a 0 b 0 c 2 d 0 | km 11.58 > 12.68 | largest quarter 22.31
+river 72 | a 0 b 2 c 0 d 0 | km 20.93 > 21.81 | largest quarter 23.01
+river 73 | a 1 b 0 c 1 d 0 | km 23.52 > 24.15 | largest quarter 23.16
+flat 55 | a 0 b 0 c 0 d 1 | km 35.56 > 35.56 | largest quarter 22.88
+relief60 2 rings=drawn | a 1 b 0 c 0 d 0 | km 40.07 > 40.07 | largest quarter 27.57
+relief60 20 rings=drawn | a 1 b 0 c 2 d 0 | km 22.72 > 23.60 | largest quarter 26.7
+relief60 20 rings=drawn coarse=1 | a 0 b 0 c 1 d 1 | km 23.71 > 24.03 | largest quarter 29.79
+relief60 21 rings=drawn | a 1 b 0 c 0 d 1 | km 34.15 > 34.15 | largest quarter 23.63
+relief60 22 rings=drawn | a 2 b 0 c 0 d 0 | km 39.28 > 39.29 | largest quarter 30.21
+relief60 23 rings=drawn | a 1 b 1 c 0 d 0 | km 19.15 > 19.43 | largest quarter 22.83
+relief60 242 rings=drawn coarse=1 | a 1 b 0 c 0 d 0 | km 33.71 > 33.72 | largest quarter 24.82
+relief60 25 rings=drawn | a 1 b 0 c 0 d 0 | km 21.78 > 21.78 | largest quarter 22.6
+relief60 27 test=1 | a 0 b 0 c 0 d 0 left: far 2.2 | km 0.61 > 0.61 | largest quarter 8.03
+relief60 3 rings=drawn | a 2 b 0 c 0 d 0 | km 31.46 > 31.46 | largest quarter 23.87
+relief60 30 rings=drawn | a 0 b 0 c 0 d 3 | km 32.86 > 32.84 | largest quarter 26.37
+relief60 47 rings=drawn | a 0 b 0 c 0 d 2 | km 31.76 > 31.75 | largest quarter 29.69
+relief60 48 rings=drawn | a 0 b 0 c 0 d 1 | km 36.98 > 36.98 | largest quarter 24.47
+relief60 49 rings=drawn | a 0 b 0 c 0 d 2 | km 20.31 > 20.30 | largest quarter 24.63
+relief60 50 rings=drawn | a 1 b 0 c 0 d 1 | km 23.50 > 23.49 | largest quarter 28.16
+relief60 51 rings=drawn | a 3 b 0 c 0 d 0 | km 31.58 > 31.58 | largest quarter 24.32
+relief60 52 rings=drawn | a 0 b 0 c 0 d 1 | km 39.59 > 39.59 | largest quarter 22.85
+relief60 53 rings=drawn | a 1 b 0 c 0 d 1 | km 32.15 > 32.15 | largest quarter 25.62
+relief60 59 rings=drawn | a 1 b 0 c 0 d 0 | km 36.80 > 36.80 | largest quarter 32.58
+relief60 6 test=1 | a 0 b 1 c 0 d 0 | km 0.39 > 0.68 | largest quarter 6.59
+relief60 60 rings=drawn | a 1 b 0 c 2 d 3 | km 23.60 > 24.33 | largest quarter 23.3
+relief60 67 rings=drawn | a 0 b 0 c 0 d 1 | km 24.38 > 24.38 | largest quarter 27.88
+relief60 68 rings=drawn | a 1 b 0 c 1 d 0 | km 29.48 > 30.27 | largest quarter 25.11
+relief60 69 rings=drawn | a 1 b 0 c 0 d 2 | km 26.97 > 26.96 | largest quarter 30.65
+relief60 7 rings=drawn | a 0 b 0 c 0 d 2 | km 22.95 > 22.94 | largest quarter 27.73
+relief60 7 test=1 | a 0 b 0 c 0 d 0 left: far 2.5 | km 0.71 > 0.71 | largest quarter 7.7
+relief60 71 rings=drawn | a 0 b 0 c 0 d 1 | km 29.32 > 29.31 | largest quarter 27.67
+relief60 73 rings=drawn | a 1 b 0 c 0 d 0 | km 22.77 > 22.77 | largest quarter 25.12
+relief60 76 rings=drawn | a 2 b 0 c 0 d 1 | km 32.08 > 32.08 | largest quarter 29.93
+relief60 8 rings=drawn | a 0 b 1 c 1 d 0 | km 23.18 > 23.84 | largest quarter 26.27
+relief60 88 rings=drawn coarse=1 | a 0 b 0 c 1 d 0 | km 26.09 > 26.39 | largest quarter 27.55
+river 1 area=240 | a 0 b 0 c 2 d 0 | km 7.53 > 8.40 | largest quarter 19.42
+river 1 area=300 | a 0 b 0 c 3 d 0 | km 10.11 > 11.06 | largest quarter 28.91
+river 1 area=400 | a 0 b 0 c 1 d 3 | km 16.63 > 17.01 | largest quarter 22.1
+river 11 rings=drawn | a 1 b 0 c 0 d 1 | km 31.01 > 31.00 | largest quarter 23.47
+river 12 rings=drawn | a 1 b 0 c 0 d 0 | km 22.74 > 22.74 | largest quarter 25.28
+river 15 rings=drawn | a 1 b 0 c 0 d 0 | km 27.39 > 27.40 | largest quarter 28.3
+river 16 rings=drawn | a 0 b 0 c 2 d 0 | km 19.50 > 20.62 | largest quarter 25.34
+river 17 rings=drawn | a 1 b 0 c 0 d 0 | km 36.01 > 36.02 | largest quarter 28.55
+river 19 rings=drawn | a 0 b 0 c 1 d 0 | km 26.92 > 27.56 | largest quarter 26.29
+river 2 rings=drawn | a 1 b 0 c 0 d 2 | km 38.65 > 38.63 | largest quarter 28.35
+river 20 rings=drawn | a 0 b 0 c 0 d 0 left: far 6.0 | km 22.90 > 22.90 | largest quarter 29.37
+river 202 | a 0 b 0 c 0 d 1 | km 31.10 > 31.09 | largest quarter 23.81
+river 21 rings=drawn | a 1 b 0 c 0 d 2 | km 33.79 > 33.78 | largest quarter 23.91
+river 21 test=1 | a 0 b 0 c 0 d 1 | km 3.95 > 3.94 | largest quarter 5.95
+river 25 rings=drawn | a 0 b 0 c 1 d 0 | km 20.91 > 21.19 | largest quarter 29.82
+river 26 rings=drawn | a 1 b 0 c 0 d 0 | km 26.51 > 26.52 | largest quarter 22.39
+river 28 rings=drawn | a 1 b 0 c 0 d 1 | km 22.43 > 22.43 | largest quarter 24.79
+river 4 area=300 | a 1 b 0 c 0 d 0 | km 19.96 > 19.96 | largest quarter 32.07
+river 4 area=400 | a 3 b 0 c 0 d 0 | km 33.17 > 33.18 | largest quarter 28.9
+river 4 rings=drawn | a 0 b 0 c 0 d 1 | km 34.36 > 34.36 | largest quarter 31.58
+river 4 test=1 | a 0 b 0 c 0 d 1 | km 3.45 > 3.45 | largest quarter 6.37
+river 5 area=400 | a 2 b 0 c 0 d 0 | km 34.58 > 34.59 | largest quarter 28.82
+river 6 area=240 | a 0 b 0 c 2 d 0 | km 7.79 > 8.62 | largest quarter 25.2
+river 6 area=300 | a 0 b 0 c 0 d 1 | km 13.32 > 13.31 | largest quarter 27.59
+river 6 area=400 | a 2 b 0 c 0 d 0 | km 26.03 > 26.04 | largest quarter 19.1
+river 6 rings=drawn | a 1 b 0 c 0 d 1 | km 32.26 > 32.26 | largest quarter 28.53
+river 7 area=300 | a 1 b 0 c 0 d 0 | km 14.57 > 14.57 | largest quarter 19.89
+river 7 area=400 | a 0 b 0 c 0 d 1 | km 17.90 > 17.90 | largest quarter 24.57
+river 9 area=240 | a 0 b 0 c 1 d 0 | km 9.63 > 10.03 | largest quarter 25.56
+flat 15 rings=drawn | a 1 b 1 c 0 d 3 | km 25.83 > 26.48 | largest quarter 21.93
+flat 21 rings=drawn | a 0 b 1 c 0 d 1 | km 36.22 > 36.37 | largest quarter 20.42
+flat 23 rings=drawn | a 0 b 2 c 0 d 1 | km 20.85 > 20.95 | largest quarter 21.9
+flat 26 rings=drawn | a 0 b 1 c 0 d 0 | km 26.17 > 26.36 | largest quarter 37.2
+flat 27 rings=drawn | a 0 b 1 c 0 d 0 | km 25.35 > 25.44 | largest quarter 27.42
+flat 30 rings=drawn | a 1 b 1 c 0 d 3 | km 31.61 > 32.17 | largest quarter 20.9
+flat 32 rings=drawn | a 0 b 1 c 0 d 0 | km 18.74 > 18.96 | largest quarter 22.97
+flat 36 rings=drawn | a 0 b 1 c 0 d 0 | km 33.13 > 33.35 | largest quarter 20.55
+flat 9 rings=drawn | a 0 b 1 c 0 d 1 | km 28.28 > 28.56 | largest quarter 23.85
+relief3000 1 rings=drawn coarse=1 | a 0 b 1 c 0 d 0 | km 19.74 > 19.89 | largest quarter 29.46
+relief3000 10 rings=drawn coarse=1 | a 1 b 1 c 0 d 0 | km 35.04 > 35.22 | largest quarter 27.14
+relief3000 2 rings=drawn coarse=1 | a 1 b 0 c 0 d 1 | km 37.52 > 37.52 | largest quarter 27.06
+relief3000 21 rings=drawn | a 0 b 3 c 0 d 0 | km 9.71 > 11.28 | largest quarter 29.63
+relief3000 22 rings=drawn | a 0 b 1 c 0 d 0 | km 37.42 > 37.54 | largest quarter 24.51
+relief3000 23 rings=drawn | a 0 b 4 c 1 d 0 | km 11.38 > 13.01 | largest quarter 22.17
+river 8 | a 0 b 1 c 0 d 1 | km 24.60 > 24.98 | largest quarter 28.31
+river 8 area=240 | a 0 b 1 c 0 d 0 | km 7.86 > 8.35 | largest quarter 26.32
+river 8 area=400 | a 0 b 1 c 0 d 0 | km 18.63 > 19.06 | largest quarter 23.55
+river 8 rings=drawn | a 0 b 1 c 0 d 1 | km 24.60 > 24.98 | largest quarter 28.31
+river 9 | a 0 b 1 c 0 d 0 | km 26.59 > 26.70 | largest quarter 27.82
+river 9 rings=drawn | a 0 b 1 c 0 d 0 | km 26.59 > 26.70 | largest quarter 27.82
+flat 1 | a 0 b 0 c 1 d 1 | km 22.51 > 23.25 | largest quarter 20.84
+relief60 1 | a 0 b 0 c 0 d 0 | km 14.17 > 14.17 | largest quarter 29.46
+relief60 1 coarse=1 | a 0 b 0 c 1 d 0 | km 13.42 > 13.90 | largest quarter 26.59
+river 2 | a 1 b 0 c 0 d 2 | km 38.65 > 38.63 | largest quarter 28.35
+flat 2 | a 1 b 0 c 0 d 2 | km 37.85 > 37.84 | largest quarter 29.31
+relief60 2 | a 1 b 0 c 1 d 2 | km 18.44 > 19.08 | largest quarter 19.68
+relief60 2 coarse=1 | a 1 b 0 c 1 d 2 | km 18.44 > 19.08 | largest quarter 19.68
+flat 3 | a 0 b 0 c 0 d 0 | km 33.91 > 33.91 | largest quarter 23
+river 4 | a 0 b 0 c 0 d 1 | km 34.36 > 34.36 | largest quarter 31.58
+relief3000 1 coarse=1 | a 0 b 1 c 0 d 1 | km 9.21 > 9.30 | largest quarter 22.45
+flat 4 | a 0 b 0 c 0 d 1 | km 34.12 > 34.12 | largest quarter 37.07
+relief60 3 coarse=1 | a 0 b 0 c 1 d 0 | km 12.13 > 12.43 | largest quarter 23.55
+river 6 | a 1 b 0 c 0 d 1 | km 32.26 > 32.26 | largest quarter 28.53
+relief60 5 | a 1 b 0 c 2 d 0 | km 11.25 > 12.06 | largest quarter 19.79
+flat 6 | a 2 b 0 c 0 d 0 | km 34.92 > 34.93 | largest quarter 21.56
+relief60 6 | a 0 b 0 c 1 d 1 | km 12.92 > 13.47 | largest quarter 18.63
+flat 7 | a 1 b 0 c 0 d 1 | km 24.88 > 24.88 | largest quarter 22.64
+relief60 7 | a 0 b 0 c 2 d 0 | km 12.09 > 13.45 | largest quarter 19.9
+relief60 5 coarse=1 | a 1 b 0 c 2 d 0 | km 11.25 > 12.06 | largest quarter 19.79
+river 11 | a 1 b 0 c 0 d 1 | km 31.01 > 31.00 | largest quarter 23.47
+relief60 6 coarse=1 | a 0 b 0 c 1 d 1 | km 12.92 > 13.47 | largest quarter 18.63
+river 12 | a 1 b 0 c 0 d 0 | km 22.74 > 22.74 | largest quarter 25.28
+flat 10 | a 0 b 0 c 0 d 1 | km 36.53 > 36.52 | largest quarter 21.14
+relief60 7 coarse=1 | a 0 b 0 c 2 d 0 | km 12.09 > 13.45 | largest quarter 19.9
+flat 11 | a 0 b 0 c 0 d 1 | km 31.81 > 31.80 | largest quarter 33.75
+relief60 11 | a 0 b 0 c 1 d 0 | km 14.09 > 14.31 | largest quarter 21.67
+river 15 | a 1 b 0 c 0 d 0 | km 27.39 > 27.40 | largest quarter 28.3
+flat 12 | a 1 b 0 c 0 d 0 | km 20.11 > 20.11 | largest quarter 24.75
+relief60 12 | a 0 b 0 c 0 d 0 left: far 12.0 | km 13.24 > 13.24 | largest quarter 21.79
+river 16 | a 0 b 0 c 2 d 0 | km 19.50 > 20.62 | largest quarter 25.34
+river 17 | a 1 b 0 c 0 d 0 | km 36.01 > 36.02 | largest quarter 28.55
+flat 13 | a 0 b 0 c 1 d 0 | km 21.51 > 22.18 | largest quarter 29.78
+relief60 13 | a 0 b 0 c 0 d 0 left: far 2.4 | km 12.28 > 12.28 | largest quarter 24.67
+flat 14 | a 1 b 0 c 0 d 1 | km 34.10 > 34.09 | largest quarter 25.27
+river 19 | a 0 b 0 c 1 d 0 | km 26.92 > 27.56 | largest quarter 26.29
+relief60 10 coarse=1 | a 1 b 1 c 1 d 0 | km 12.93 > 13.46 | largest quarter 30.15
+river 20 | a 0 b 0 c 0 d 0 left: far 6.0 | km 22.90 > 22.90 | largest quarter 29.37
+river 21 | a 1 b 0 c 0 d 2 | km 33.79 > 33.78 | largest quarter 23.91
+flat 16 | a 0 b 0 c 1 d 1 | km 20.04 > 20.30 | largest quarter 25.76
+relief60 17 | a 0 b 0 c 1 d 0 left: far 12.8 | km 13.35 > 13.52 | largest quarter 22.27
+flat 18 | a 2 b 0 c 0 d 2 | km 26.67 > 26.66 | largest quarter 27.64
+relief60 18 | a 0 b 0 c 1 d 0 | km 12.49 > 13.11 | largest quarter 21.71
+river 25 | a 0 b 0 c 1 d 0 | km 20.91 > 21.19 | largest quarter 29.82
+flat 19 | a 0 b 0 c 0 d 1 | km 28.25 > 28.24 | largest quarter 27.74
+relief60 19 | a 1 b 0 c 0 d 1 | km 17.76 > 17.76 | largest quarter 22.82
+relief60 13 coarse=1 | a 0 b 0 c 0 d 1 left: far 2.0 | km 15.10 > 15.08 | largest quarter 19.94
+river 26 | a 1 b 0 c 0 d 0 | km 26.51 > 26.52 | largest quarter 22.39
+relief60 20 | a 0 b 0 c 2 d 0 | km 12.22 > 13.17 | largest quarter 27.31
+river 28 | a 1 b 0 c 0 d 1 | km 22.43 > 22.43 | largest quarter 24.79
+flat 22 | a 1 b 0 c 0 d 1 | km 41.25 > 41.25 | largest quarter 25.38
+relief60 22 | a 0 b 0 c 1 d 1 | km 13.04 > 13.68 | largest quarter 23.02
+relief60 15 coarse=1 | a 1 b 0 c 2 d 0 | km 11.31 > 12.19 | largest quarter 20.66
+relief60 23 | a 0 b 0 c 0 d 0 left: face 29.7 left: far 8.6 | km 12.01 > 12.01 | largest quarter 29.7
+river 31 | a 0 b 1 c 0 d 2 | km 35.53 > 35.64 | largest quarter 28.35
+relief60 16 coarse=1 | a 1 b 0 c 0 d 0 | km 11.03 > 11.03 | largest quarter 24.93
+river 32 | a 0 b 0 c 0 d 1 | km 20.49 > 20.49 | largest quarter 27.5
+flat 25 | a 1 b 0 c 1 d 2 | km 22.65 > 22.70 | largest quarter 19.34
+relief60 25 | a 1 b 0 c 0 d 0 | km 14.39 > 14.39 | largest quarter 18.6
+relief60 17 coarse=1 | a 0 b 0 c 1 d 0 left: far 3.6 | km 14.80 > 15.52 | largest quarter 20.9
+relief60 26 | a 0 b 0 c 2 d 0 | km 14.70 > 16.48 | largest quarter 24.98
+relief60 18 coarse=1 | a 0 b 0 c 1 d 0 | km 12.28 > 12.92 | largest quarter 21.71
+relief60 27 | a 0 b 0 c 1 d 0 | km 13.38 > 14.28 | largest quarter 22.79
+relief3000 28 | a 0 b 2 c 0 d 0 | km 8.87 > 9.15 | largest quarter 24.44
+river 74 | a 0 b 0 c 1 d 0 | km 31.04 > 31.33 | largest quarter 23.2
+relief60 56 | a 0 b 1 c 1 d 0 | km 10.78 > 11.70 | largest quarter 21.15
+river 75 | a 0 b 0 c 1 d 0 | km 30.90 > 31.52 | largest quarter 27.23
+relief60 38 coarse=1 | a 0 b 0 c 1 d 0 | km 12.80 > 13.13 | largest quarter 21.5
+flat 57 | a 0 b 0 c 0 d 1 | km 31.29 > 31.29 | largest quarter 22.27
+relief60 57 | a 0 b 0 c 1 d 0 | km 11.55 > 12.33 | largest quarter 23.79
+relief3000 29 | a 0 b 2 c 0 d 0 | km 9.12 > 9.26 | largest quarter 18.58
+relief3000 10 coarse=1 | a 0 b 3 c 0 d 0 | km 9.39 > 9.83 | largest quarter 25.31
+river 77 | a 0 b 0 c 0 d 1 | km 28.64 > 28.63 | largest quarter 27.81
+flat 58 | a 0 b 0 c 0 d 1 | km 35.22 > 35.22 | largest quarter 27.53
+relief60 58 | a 0 b 0 c 0 d 1 | km 15.76 > 15.76 | largest quarter 17.86
+relief60 39 coarse=1 | a 0 b 0 c 0 d 1 | km 15.47 > 15.47 | largest quarter 27.31
+river 78 | a 0 b 0 c 0 d 2 | km 36.20 > 36.19 | largest quarter 24.91
+relief60 59 | a 1 b 0 c 0 d 0 | km 13.18 > 13.18 | largest quarter 20.79
+river 79 | a 1 b 0 c 0 d 0 | km 37.23 > 37.23 | largest quarter 30.95
+relief3000 30 | a 0 b 1 c 0 d 1 | km 10.32 > 10.40 | largest quarter 27.22
+relief60 40 coarse=1 | a 1 b 1 c 0 d 1 | km 14.56 > 14.73 | largest quarter 22.01
+relief60 60 | a 0 b 1 c 0 d 0 | km 13.75 > 14.63 | largest quarter 22.67
+river 80 | a 1 b 0 c 0 d 0 | km 35.73 > 35.73 | largest quarter 26.71
+plain 1 | a 0 b 0 c 1 d 0 | km 23.30 > 23.62 | largest quarter -
+plain 2 | a 1 b 0 c 0 d 0 | km 38.03 > 38.03 | largest quarter -
+plain 3 | a 1 b 0 c 0 d 1 | km 33.94 > 33.94 | largest quarter -
+plain 5 | a 2 b 0 c 0 d 0 | km 38.26 > 38.27 | largest quarter -
+plain 6 | a 0 b 1 c 0 d 2 | km 32.35 > 32.92 | largest quarter -
+plain 7 | a 0 b 2 c 0 d 0 | km 24.77 > 25.13 | largest quarter -
+plain 8 | a 1 b 0 c 1 d 0 | km 25.77 > 26.31 | largest quarter -
+plain 10 | a 1 b 1 c 0 d 1 | km 34.26 > 34.30 | largest quarter -
+plain 11 | a 2 b 0 c 0 d 0 | km 34.32 > 34.33 | largest quarter -
+plain 15 | a 2 b 0 c 0 d 0 | km 26.94 > 26.94 | largest quarter -
+plain 18 | a 0 b 0 c 0 d 1 | km 26.62 > 26.61 | largest quarter -
+plain 19 | a 0 b 0 c 0 d 1 | km 28.99 > 28.99 | largest quarter -
+plain 20 | a 1 b 0 c 0 d 0 | km 24.75 > 24.75 | largest quarter -
+plain 22 | a 0 b 0 c 0 d 1 | km 38.40 > 38.40 | largest quarter -
+plain 23 | a 0 b 0 c 1 d 0 | km 17.68 > 18.01 | largest quarter -
+plain 24 | a 0 b 1 c 0 d 0 | km 27.66 > 28.03 | largest quarter -
+plain 43 | a 0 b 0 c 0 d 1 | km 34.88 > 34.88 | largest quarter -
+ha900 1 | a 0 b 0 c 1 d 0 | km 23.13 > 23.75 | largest quarter -
+ha900 2 | a 1 b 0 c 0 d 1 | km 38.71 > 38.71 | largest quarter -
+ha900 4 | a 2 b 0 c 0 d 0 | km 34.26 > 34.27 | largest quarter -
+ha900 7 | a 0 b 1 c 0 d 1 | km 21.58 > 21.74 | largest quarter -
+ha900 9 | a 1 b 0 c 0 d 0 | km 26.06 > 26.06 | largest quarter -
+ha900 10 | a 0 b 0 c 0 d 1 | km 35.18 > 35.17 | largest quarter -
+small 3 | a 0 b 0 c 1 d 0 | km 6.30 > 6.67 | largest quarter -
+small 4 | a 0 b 0 c 0 d 1 | km 6.72 > 6.72 | largest quarter -
+small 6 | a 0 b 1 c 0 d 0 | km 5.12 > 5.62 | largest quarter -
+small 8 | a 0 b 1 c 0 d 0 | km 7.36 > 7.74 | largest quarter -
+small 10 | a 0 b 0 c 0 d 1 | km 7.16 > 7.16 | largest quarter -
+flat 149 | a 1 b 0 c 0 d 0 | km 35.78 > 35.79 | largest quarter 27.67
+flat 1 area=400 | a 0 b 0 c 2 d 0 | km 21.16 > 22.11 | largest quarter 21.48
+flat 10 area=400 | a 1 b 0 c 0 d 1 | km 31.66 > 31.66 | largest quarter 32.7
+flat 11 area=300 | a 0 b 0 c 0 d 1 | km 21.25 > 21.24 | largest quarter 23.98
+flat 12 area=300 | a 1 b 0 c 0 d 0 | km 16.69 > 16.70 | largest quarter 25.91
+flat 13 area=240 | a 0 b 0 c 2 d 0 | km 10.12 > 10.79 | largest quarter 22.67
+flat 13 area=300 | a 1 b 0 c 0 d 0 | km 17.24 > 17.24 | largest quarter 26.82
+flat 13 area=400 | a 1 b 0 c 0 d 1 | km 18.54 > 18.54 | largest quarter 31.77
+flat 14 area=400 | a 1 b 0 c 0 d 1 | km 31.51 > 31.50 | largest quarter 25.4
+flat 15 area=400 | a 0 b 0 c 0 d 1 | km 23.59 > 23.58 | largest quarter 23.83
+flat 16 area=240 | a 0 b 0 c 0 d 1 | km 10.42 > 10.42 | largest quarter 21.95
+flat 16 area=300 | a 0 b 0 c 1 d 0 | km 12.69 > 13.35 | largest quarter 30.2
+flat 16 area=400 | a 0 b 0 c 1 d 0 | km 19.42 > 19.76 | largest quarter 25.06
+flat 17 area=400 | a 1 b 0 c 0 d 3 | km 32.36 > 32.35 | largest quarter 21.45
+flat 18 area=300 | a 1 b 0 c 0 d 0 | km 20.93 > 20.93 | largest quarter 30.03
+flat 19 area=240 | a 0 b 0 c 1 d 0 | km 11.11 > 11.73 | largest quarter 31.89
+flat 19 area=400 | a 0 b 0 c 1 d 0 | km 20.59 > 20.95 | largest quarter 21.42
+flat 3 area=240 | a 0 b 0 c 1 d 0 | km 10.11 > 10.54 | largest quarter 24.51
+flat 3 area=300 | a 1 b 0 c 0 d 1 | km 18.94 > 18.94 | largest quarter 29.08
+flat 303 | a 2 b 0 c 0 d 1 | km 22.48 > 22.47 | largest quarter 18.78
+flat 4 area=240 | a 0 b 0 c 0 d 1 | km 15.98 > 15.98 | largest quarter 37.3
+flat 41 rings=drawn | a 2 b 0 c 0 d 0 | km 44.09 > 44.10 | largest quarter 26.71
+flat 45 rings=drawn | a 0 b 0 c 1 d 1 | km 22.64 > 23.26 | largest quarter 26.97
+flat 46 rings=drawn | a 1 b 0 c 0 d 0 | km 26.36 > 26.37 | largest quarter 28.04
+relief3000 24 rings=drawn | a 1 b 1 c 1 d 1 | km 23.26 > 24.24 | largest quarter 27.37
+relief3000 25 rings=drawn | a 0 b 3 c 0 d 0 | km 14.97 > 15.75 | largest quarter 28.84
+relief3000 26 rings=drawn | a 0 b 1 c 0 d 0 | km 22.17 > 22.24 | largest quarter 30.43
+relief3000 27 rings=drawn | a 1 b 1 c 0 d 0 | km 20.49 > 20.83 | largest quarter 24.44
+relief3000 28 rings=drawn | a 2 b 2 c 0 d 0 | km 13.86 > 14.29 | largest quarter 29.65
+relief3000 29 rings=drawn | a 0 b 4 c 1 d 0 | km 15.61 > 17.28 | largest quarter 29.55
+relief3000 3 rings=drawn coarse=1 | a 1 b 3 c 1 d 0 | km 30.01 > 32.06 | largest quarter 26.95
+relief3000 30 rings=drawn | a 1 b 3 c 0 d 1 | km 29.27 > 31.59 | largest quarter 28.61
+relief3000 4 rings=drawn coarse=1 | a 0 b 3 c 0 d 2 | km 33.66 > 34.76 | largest quarter 24.14
+relief3000 6 rings=drawn coarse=1 | a 0 b 1 c 0 d 1 | km 32.52 > 32.60 | largest quarter 26.43
+relief3000 7 rings=drawn coarse=1 | a 0 b 2 c 1 d 0 | km 15.94 > 17.30 | largest quarter 29.16
+relief3000 8 rings=drawn coarse=1 | a 0 b 1 c 0 d 0 | km 26.35 > 26.66 | largest quarter 25.84
+relief3000 9 rings=drawn coarse=1 | a 2 b 2 c 0 d 0 | km 28.33 > 28.48 | largest quarter 25.52
+relief60 13 rings=drawn coarse=1 | a 1 b 1 c 0 d 1 | km 20.21 > 20.70 | largest quarter 27.04
+relief60 14 rings=drawn coarse=1 | a 1 b 1 c 0 d 1 | km 34.15 > 34.18 | largest quarter 26.46
+relief60 16 rings=drawn coarse=1 | a 0 b 1 c 1 d 0 | km 18.53 > 19.44 | largest quarter 22.06
+relief60 19 rings=drawn coarse=1 | a 0 b 1 c 0 d 1 | km 27.52 > 27.99 | largest quarter 32.11
+relief60 23 rings=drawn coarse=1 | a 1 b 1 c 1 d 0 | km 20.55 > 21.39 | largest quarter 23.63
+relief60 26 rings=drawn coarse=1 | a 0 b 1 c 0 d 0 | km 26.51 > 26.68 | largest quarter 28.9
+relief60 3 rings=drawn coarse=1 | a 1 b 1 c 0 d 0 | km 34.37 > 34.48 | largest quarter 29.3
+relief60 31 rings=drawn coarse=1 | a 0 b 1 c 1 d 0 | km 35.29 > 36.23 | largest quarter 33.76
+relief60 34 rings=drawn coarse=1 | a 1 b 1 c 0 d 1 | km 32.28 > 32.30 | largest quarter 31.65
+relief60 36 rings=drawn | a 2 b 0 c 0 d 0 | km 32.70 > 32.71 | largest quarter 31.26
+relief60 38 rings=drawn | a 0 b 0 c 0 d 0 left: face 38.4 left: far 11.1 | km 22.21 > 22.21 | largest quarter 38.35
+relief60 39 rings=drawn | a 0 b 1 c 0 d 0 | km 20.38 > 20.81 | largest quarter 23.03
+relief60 39 rings=drawn coarse=1 | a 0 b 1 c 0 d 0 | km 20.38 > 20.81 | largest quarter 23.03
+relief60 4 rings=drawn coarse=1 | a 3 b 1 c 0 d 0 | km 35.24 > 35.36 | largest quarter 23.44
+relief60 5 rings=drawn coarse=1 | a 1 b 1 c 0 d 3 | km 42.30 > 42.49 | largest quarter 25.5
+relief60 6 rings=drawn coarse=1 | a 0 b 1 c 0 d 0 | km 30.62 > 30.94 | largest quarter 23.07
+river 31 rings=drawn | a 0 b 1 c 0 d 2 | km 35.53 > 35.64 | largest quarter 28.35
+river 36 rings=drawn | a 0 b 1 c 0 d 0 | km 33.98 > 34.38 | largest quarter 21.08
+river 41 rings=drawn | a 0 b 1 c 0 d 1 | km 40.98 > 41.01 | largest quarter 25.6
+river 42 rings=drawn | a 0 b 1 c 0 d 0 | km 28.42 > 28.50 | largest quarter 21.65
+river 46 rings=drawn | a 0 b 1 c 0 d 0 | km 29.30 > 29.61 | largest quarter 23.45
+river 47 rings=drawn | a 0 b 1 c 0 d 0 left: face 93.2 left: far 49.0 | km 26.04 > 26.13 | largest quarter 92.8
+river 49 rings=drawn | a 0 b 1 c 0 d 0 | km 18.47 > 18.72 | largest quarter 25.52
+river 54 rings=drawn | a 1 b 1 c 0 d 0 | km 24.25 > 24.38 | largest quarter 23.88
+river 56 rings=drawn | a 1 b 1 c 0 d 1 | km 28.67 > 28.70 | largest quarter 25.55
+river 60 rings=drawn | a 0 b 1 c 0 d 1 | km 23.85 > 24.08 | largest quarter 28.38
+river 62 rings=drawn | a 1 b 3 c 0 d 0 | km 19.03 > 19.88 | largest quarter 23.9
+river 72 rings=drawn | a 0 b 2 c 0 d 0 | km 20.93 > 21.81 | largest quarter 23.01
+relief 1 | a 1 b 0 c 1 d 0 | km 22.90 > 23.28 | largest quarter 22.48
+relief 1 coarse=1 | a 1 b 1 c 1 d 2 | km 24.37 > 25.04 | largest quarter 24.97
+high 1 | a 0 b 1 c 0 d 0 | km 19.74 > 19.89 | largest quarter 29.46
+relief 2 | a 1 b 0 c 0 d 0 | km 40.07 > 40.07 | largest quarter 27.57
+relief 2 coarse=1 | a 1 b 0 c 0 d 0 | km 40.07 > 40.07 | largest quarter 27.57
+relief 3 | a 2 b 0 c 0 d 0 | km 31.46 > 31.46 | largest quarter 23.87
+high 2 | a 1 b 0 c 0 d 1 | km 37.52 > 37.52 | largest quarter 27.06
+high 1 coarse=1 | a 0 b 1 c 0 d 0 | km 19.74 > 19.89 | largest quarter 29.46
+relief 4 | a 3 b 1 c 0 d 0 | km 35.24 > 35.36 | largest quarter 23.44
+relief 3 coarse=1 | a 1 b 1 c 0 d 0 | km 34.37 > 34.48 | largest quarter 29.3
+relief 5 | a 1 b 1 c 0 d 3 | km 42.30 > 42.49 | largest quarter 25.5
+high 3 | a 1 b 3 c 1 d 0 | km 30.01 > 32.06 | largest quarter 26.95
+relief 4 coarse=1 | a 3 b 1 c 0 d 0 | km 35.24 > 35.36 | largest quarter 23.44
+relief 6 | a 0 b 1 c 0 d 1 | km 30.96 > 31.28 | largest quarter 23.07
+relief 7 | a 0 b 0 c 0 d 2 | km 22.95 > 22.94 | largest quarter 27.73
+relief 5 coarse=1 | a 1 b 1 c 0 d 3 | km 42.30 > 42.49 | largest quarter 25.5
+high 4 | a 0 b 3 c 0 d 2 | km 33.66 > 34.76 | largest quarter 24.14
+relief 8 | a 0 b 1 c 1 d 0 | km 23.18 > 23.84 | largest quarter 26.27
+relief 6 coarse=1 | a 0 b 1 c 0 d 0 | km 30.62 > 30.94 | largest quarter 23.07
+relief 9 | a 0 b 1 c 0 d 0 | km 25.87 > 26.90 | largest quarter 25.85
+high 5 | a 2 b 0 c 0 d 0 | km 38.62 > 38.62 | largest quarter 25.31
+high 2 coarse=1 | a 1 b 0 c 0 d 1 | km 37.52 > 37.52 | largest quarter 27.06
+relief 10 | a 0 b 0 c 0 d 1 | km 36.28 > 36.28 | largest quarter 22.01
+relief 7 coarse=1 | a 0 b 0 c 0 d 2 | km 22.95 > 22.94 | largest quarter 27.73
+relief 11 | a 3 b 0 c 0 d 0 | km 31.05 > 31.06 | largest quarter 28.5
+high 6 | a 0 b 1 c 0 d 1 | km 32.52 > 32.60 | largest quarter 26.43
+relief 12 | a 0 b 1 c 2 d 0 | km 21.17 > 22.36 | largest quarter 23.69
+relief 13 | a 0 b 0 c 0 d 0 left: far 3.0 | km 22.35 > 22.35 | largest quarter 31.71
+relief 9 coarse=1 | a 0 b 0 c 0 d 1 | km 25.76 > 25.75 | largest quarter 31.86
+high 7 | a 0 b 2 c 1 d 0 | km 15.94 > 17.30 | largest quarter 29.16
+relief 14 | a 1 b 1 c 0 d 1 | km 34.15 > 34.18 | largest quarter 26.46
+relief 10 coarse=1 | a 0 b 0 c 0 d 1 | km 36.28 > 36.28 | largest quarter 22.01
+relief 15 | a 1 b 0 c 1 d 1 | km 23.46 > 23.73 | largest quarter 32.8
+high 8 | a 0 b 1 c 0 d 0 | km 26.35 > 26.66 | largest quarter 25.84
+high 3 coarse=1 | a 1 b 3 c 1 d 0 | km 30.01 > 32.06 | largest quarter 26.95
+relief 16 | a 0 b 1 c 1 d 0 | km 17.93 > 18.85 | largest quarter 22.06
+relief 11 coarse=1 | a 0 b 0 c 0 d 1 | km 30.99 > 30.98 | largest quarter 29.44
+relief 17 | a 0 b 1 c 0 d 1 | km 31.69 > 32.06 | largest quarter 24.51
+high 9 | a 2 b 2 c 0 d 0 | km 28.33 > 28.48 | largest quarter 25.52
+relief 12 coarse=1 | a 0 b 0 c 1 d 1 | km 23.45 > 23.73 | largest quarter 26.49
+relief 19 | a 0 b 1 c 0 d 1 | km 27.52 > 27.99 | largest quarter 32.11
+relief 13 coarse=1 | a 1 b 1 c 0 d 1 | km 20.21 > 20.70 | largest quarter 27.04
+high 10 | a 1 b 1 c 0 d 0 | km 35.04 > 35.22 | largest quarter 27.14
+relief 20 | a 1 b 0 c 2 d 0 | km 22.72 > 23.60 | largest quarter 26.7
+relief 14 coarse=1 | a 1 b 1 c 0 d 1 | km 34.15 > 34.18 | largest quarter 26.46
+relief 21 | a 1 b 0 c 0 d 1 | km 34.15 > 34.15 | largest quarter 23.63
+high 11 | a 1 b 1 c 1 d 0 | km 35.70 > 36.31 | largest quarter 21.97
+high 4 coarse=1 | a 0 b 3 c 0 d 2 | km 33.66 > 34.76 | largest quarter 24.14
+relief 22 | a 2 b 0 c 0 d 0 | km 39.28 > 39.29 | largest quarter 30.21
+relief 15 coarse=1 | a 0 b 0 c 4 d 1 | km 25.32 > 26.60 | largest quarter 24.11
+relief 23 | a 1 b 1 c 0 d 0 | km 19.15 > 19.43 | largest quarter 22.83
+high 12 | a 0 b 3 c 0 d 0 | km 15.18 > 16.98 | largest quarter 24.8
+relief 16 coarse=1 | a 0 b 1 c 1 d 0 | km 18.53 > 19.44 | largest quarter 22.06
+relief 25 | a 1 b 0 c 0 d 0 | km 21.78 > 21.78 | largest quarter 22.6
+relief 17 coarse=1 | a 1 b 0 c 1 d 0 | km 30.94 > 31.30 | largest quarter 26.38
+high 13 | a 0 b 4 c 1 d 1 | km 14.14 > 15.49 | largest quarter 22.3
+relief 26 | a 0 b 1 c 0 d 0 | km 26.51 > 26.68 | largest quarter 28.9
+high 14 | a 0 b 1 c 0 d 1 | km 25.94 > 26.04 | largest quarter 25.9
+high 5 coarse=1 | a 2 b 0 c 0 d 0 | km 38.62 > 38.62 | largest quarter 25.31
+relief 19 coarse=1 | a 0 b 1 c 0 d 1 | km 27.52 > 27.99 | largest quarter 32.11
+high 15 | a 0 b 2 c 0 d 0 | km 18.66 > 19.71 | largest quarter 24.39
+relief 20 coarse=1 | a 0 b 0 c 1 d 1 | km 23.71 > 24.03 | largest quarter 29.79
+relief 30 | a 0 b 0 c 0 d 3 | km 32.86 > 32.84 | largest quarter 26.37
+relief 31 | a 0 b 0 c 0 d 1 | km 38.24 > 38.23 | largest quarter 25.51
+relief 21 coarse=1 | a 1 b 0 c 0 d 1 | km 34.15 > 34.15 | largest quarter 23.63
+high 16 | a 0 b 3 c 1 d 0 | km 19.34 > 20.66 | largest quarter 25.08
+relief 32 | a 0 b 0 c 0 d 1 | km 19.64 > 19.63 | largest quarter 21.35
+relief 22 coarse=1 | a 2 b 0 c 0 d 0 | km 39.28 > 39.29 | largest quarter 30.21
+relief 33 | a 1 b 0 c 0 d 0 | km 27.51 > 27.51 | largest quarter 24.75
+high 17 | a 0 b 4 c 0 d 0 | km 31.67 > 33.42 | largest quarter 22.4
+high 6 coarse=1 | a 0 b 1 c 0 d 1 | km 32.52 > 32.60 | largest quarter 26.43
+relief 23 coarse=1 | a 1 b 1 c 1 d 0 | km 20.55 > 21.39 | largest quarter 23.63
+high 18 | a 0 b 3 c 0 d 1 | km 22.28 > 22.82 | largest quarter 28.42
+relief 36 | a 2 b 0 c 0 d 0 | km 32.70 > 32.71 | largest quarter 31.26
+relief 25 coarse=1 | a 2 b 0 c 0 d 1 | km 22.98 > 22.98 | largest quarter 26.72
+high 19 | a 0 b 1 c 0 d 1 | km 27.01 > 27.28 | largest quarter 20.54
+relief 38 | a 0 b 0 c 0 d 0 left: face 38.4 left: far 11.1 | km 22.21 > 22.21 | largest quarter 38.35
+relief 26 coarse=1 | a 0 b 1 c 0 d 0 | km 26.51 > 26.68 | largest quarter 28.9
+relief 39 | a 0 b 1 c 0 d 0 | km 20.38 > 20.81 | largest quarter 23.03
+high 20 | a 0 b 3 c 0 d 0 | km 12.71 > 14.27 | largest quarter 26.71
+high 7 coarse=1 | a 0 b 2 c 1 d 0 | km 15.94 > 17.30 | largest quarter 29.16
+relief 40 | a 1 b 0 c 0 d 0 | km 28.02 > 28.02 | largest quarter 27.09
+high 21 | a 0 b 3 c 0 d 0 | km 9.71 > 11.28 | largest quarter 29.63
+relief 43 | a 0 b 1 c 0 d 1 | km 34.05 > 34.10 | largest quarter 31.03
+high 22 | a 0 b 1 c 0 d 0 | km 37.42 > 37.54 | largest quarter 24.51
+relief 30 coarse=1 | a 0 b 0 c 0 d 3 | km 32.86 > 32.84 | largest quarter 26.37
+high 23 | a 0 b 4 c 1 d 0 | km 11.38 > 13.01 | largest quarter 22.17
+high 8 coarse=1 | a 0 b 1 c 0 d 0 | km 26.35 > 26.66 | largest quarter 25.84
+relief 46 | a 0 b 1 c 0 d 0 | km 30.87 > 31.22 | largest quarter 25.41
+relief 31 coarse=1 | a 0 b 1 c 1 d 0 | km 35.29 > 36.23 | largest quarter 33.76
+relief 47 | a 0 b 0 c 0 d 2 | km 31.76 > 31.75 | largest quarter 29.69
+high 24 | a 1 b 1 c 1 d 1 | km 23.26 > 24.24 | largest quarter 27.37
+relief 32 coarse=1 | a 0 b 0 c 0 d 1 | km 19.64 > 19.63 | largest quarter 21.35
+relief 48 | a 0 b 0 c 0 d 1 | km 36.98 > 36.98 | largest quarter 24.47
+relief 49 | a 0 b 0 c 0 d 2 | km 20.31 > 20.30 | largest quarter 24.63
+high 25 | a 0 b 3 c 0 d 0 | km 14.97 > 15.75 | largest quarter 28.84
+relief 50 | a 1 b 0 c 0 d 1 | km 23.50 > 23.49 | largest quarter 28.16
+relief 34 coarse=1 | a 1 b 1 c 0 d 1 | km 32.28 > 32.30 | largest quarter 31.65
+relief 51 | a 3 b 0 c 0 d 0 | km 31.58 > 31.58 | largest quarter 24.32
+high 26 | a 0 b 1 c 0 d 0 | km 22.17 > 22.24 | largest quarter 30.43
+high 9 coarse=1 | a 2 b 2 c 0 d 0 | km 28.33 > 28.48 | largest quarter 25.52
+relief 52 | a 0 b 0 c 0 d 1 | km 39.59 > 39.59 | largest quarter 22.85
+relief 53 | a 1 b 0 c 0 d 1 | km 32.15 > 32.15 | largest quarter 25.62
+high 27 | a 1 b 1 c 0 d 0 | km 20.49 > 20.83 | largest quarter 24.44
+relief 36 coarse=1 | a 0 b 0 c 0 d 1 | km 32.47 > 32.46 | largest quarter 29.79
+relief 54 | a 0 b 1 c 0 d 0 | km 22.87 > 22.94 | largest quarter 26.63
+high 28 | a 2 b 2 c 0 d 0 | km 13.86 > 14.29 | largest quarter 29.65
+relief 38 coarse=1 | a 0 b 0 c 1 d 0 | km 24.46 > 24.71 | largest quarter 22.58
+relief 57 | a 2 b 1 c 0 d 1 | km 31.38 > 31.43 | largest quarter 22.93
+high 29 | a 0 b 4 c 1 d 0 | km 15.61 > 17.28 | largest quarter 29.55
+high 10 coarse=1 | a 1 b 1 c 0 d 0 | km 35.04 > 35.22 | largest quarter 27.14
+relief 58 | a 2 b 1 c 0 d 1 | km 35.84 > 35.86 | largest quarter 32.28
+relief 39 coarse=1 | a 0 b 1 c 0 d 0 | km 20.38 > 20.81 | largest quarter 23.03
+relief 59 | a 1 b 0 c 0 d 0 | km 36.80 > 36.80 | largest quarter 32.58
+high 30 | a 1 b 3 c 0 d 1 | km 29.27 > 31.59 | largest quarter 28.61
+relief 40 coarse=1 | a 1 b 0 c 0 d 0 | km 28.02 > 28.02 | largest quarter 27.09
+relief 60 | a 1 b 0 c 2 d 3 | km 23.60 > 24.33 | largest quarter 23.3

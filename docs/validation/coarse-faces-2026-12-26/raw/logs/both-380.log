@@ -1,0 +1,21 @@
+flat 56 5.044 1880 42   22.12
+relief60 56 9.808 3954 134 closed  
+river 19 area=30 walled=6 0.315 132 1   
+river 75 7.214 4763 85 closed  
+relief60 38 coarse=1 10.288 4311 89 closed  
+flat 57 4.003 1517 39 closed  
+relief60 57 9.268 6213 69 closed  23.79
+river 76 5.488 1973 46   26.49 25.45
+relief3000 29 15.79 9306 147 closed  
+relief3000 10 coarse=1 16.981 12402 209 closed  
+river 77 6.797 4789 53 closed  21.6
+flat 58 3.95 1569 66 closed  23.8
+relief60 58 6.38 3132 89 closed  
+relief60 39 coarse=1 8.239 3164 51 closed  23.39
+river 78 4.702 1902 47 closed  
+flat 59 4.304 1964 29   
+relief60 59 10.261 4143 99 closed  
+river 20 area=30 walled=6 0.244 85 3   
+river 79 4.683 1694 46 closed  24.04 21.42 20.89 20.22
+relief3000 30 21.783 13424 138 closed  24.12
+done 380 400 errors 0

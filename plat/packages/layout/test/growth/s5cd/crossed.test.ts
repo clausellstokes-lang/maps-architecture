@@ -157,15 +157,19 @@ describe('the square foot of a meeting behind a crossing', () => {
 describe('the clearance is asked of the path as it is laid', () => {
   // The leg to the crossing runs at 0 degrees, the leg from it at 14.7, the straight line from start to foot at 9.8.
   const bent = [across('way:3', 1_000), tip(2_900, 500)];
-  const near = (f: Feature): unknown => read([...bent, f], { step: { steps: 0 }, rules: { clearanceCm: () => 300 } });
+  const near = (...f: Feature[]): unknown => read([...bent, ...f], { step: { steps: 0 }, rules: { clearanceCm: () => 300 } });
   const joined = ['T nearMiss', [2_900, 500], cdeg(500, 1_900), 'way:3 1000,0'];
   const beside = (x: number, y: number, deg: number): Feature => line([x, y], [Math.round(x + 400 * Math.cos(deg * DEG)), Math.round(y + 400 * Math.sin(deg * DEG))], 'way:6');
 
-  it('a way beside the one leg or the other refuses the step, though it runs across the straight line between their ends', () => {
+  it('a way beside the one leg or the other refuses that end, though it runs across the straight line between their ends: the step keeps its own line', () => {
+    // the first leg lies on the step's own line, so what stands beside it refuses that line too
     expect.soft(near(beside(300, -100, -25))).toBe('parallel');
-    expect.soft(near(beside(1_700, 350, 42))).toBe('parallel');
+    expect.soft(near(beside(1_700, 350, 42))).toEqual(straight('way:3 1000,0'));
     expect.soft(near(beside(300, -100, -35))).toEqual(joined);
     expect.soft(near(beside(1_700, 350, 46))).toEqual(joined);
+    // a second way beside the own line behind the crossing: no line is left
+    expect.soft(near(beside(1_700, 350, 42), beside(1_700, -200, 0))).toBe('parallel');
+    expect.soft(near(beside(1_700, -200, 0))).toEqual(joined);
   });
 
   it('so does one beside the crossing alone, where the bent path leaves the box of its two ends', () => {
@@ -177,7 +181,11 @@ describe('the clearance is asked of the path as it is laid', () => {
     const b = line([Math.round(foot.x - 9_000 * Math.sin(t)), Math.round(foot.y + 9_000 * Math.cos(t))], [Math.round(foot.x + 9_000 * Math.sin(t)), Math.round(foot.y - 9_000 * Math.cos(t))], 'way:9');
     const at = (extra: Feature[]): unknown => read([w, b, ...extra], { step: s, rules: { clearanceCm: () => 300 } });
     expect.soft(at([])).toEqual(['T nearMiss', [Math.round(foot.x), Math.round(foot.y)], -1_000, 'way:3 1000,1000']);
-    expect.soft(at([line([700, 1_280], [980, 1_280], 'way:6')])).toBe('parallel');
+    // way:6 lies beside the bent path alone, way:7 beside the step's own line, which goes on north-east
+    const [six, seven] = [line([700, 1_280], [980, 1_280], 'way:6'), line([1_500, 1_700], [1_700, 1_900], 'way:7')];
+    expect.soft(at([six])).toEqual([null, [1_980, 1_980], 4_500, 'way:3 1000,1000']);
+    expect.soft(at([seven])).toEqual(['T nearMiss', [Math.round(foot.x), Math.round(foot.y)], -1_000, 'way:3 1000,1000']);
+    expect.soft(at([six, seven])).toBe('parallel');
   });
 
   it('each leg is asked on its own what the way that the street left lies between', () => {
@@ -202,7 +210,11 @@ describe('the clearance is asked of the path as it is laid', () => {
     const joinedAt = ['T nearMiss', [2_271, 919], 5_000, 'way:3 1500,0'];
     expect.soft(read([...bent2, line(...seg(...off(400, 100), 95, 80, 80), 'way:0')], later)).toEqual(joinedAt);
     expect.soft(read([...bent2, line(...seg(...off(400, 100), 95, 80, 80), 'way:0'), beside2], later)).toEqual(joinedAt);
-    expect.soft(read([...bent2, beside2], later)).toBe('parallel');
+    // without way:0 between the two, that end is refused: the step keeps its own line, or none where a way stands beside that too
+    const along = line([2_000, -200], [2_800, -200], 'way:7');
+    expect.soft(read([...bent2, beside2], later)).toEqual(straight('way:3 1500,0'));
+    expect.soft(read([...bent2, along], later)).toEqual(joinedAt);
+    expect.soft(read([...bent2, beside2, along], later)).toBe('parallel');
   });
 });
 
@@ -263,7 +275,8 @@ it('property: behind a crossing no end lies before it, no leg turns by more than
 });
 
 describe('a step that crosses nothing, or that crosses and whose end nothing moves, is judged as before the round', () => {
-  // Verdicts of the code before the round (483935329b), field by field, headings to the last bit, over areas drawn here.
+  // Verdicts of the code before round S10 (483935329b), field by field, headings to the last bit, over areas drawn here, but for those
+  // that round S11 moves (its base: bd838664): a foot that leaves the step's start flat, an end behind a crossing refused.
   type Next = () => number;
   const draws = (seed: number): Next => {
     let a = seed >>> 0;
@@ -275,8 +288,8 @@ describe('a step that crosses nothing, or that crosses and whose end nothing mov
     };
   };
   const RIBBON = growthRules(tables, 'ribbon', 'CITY').legality;
-  /** One area and the verdict on its step: ways of the classes given, and now and then another line, a junction, a way left. */
-  const drawn = (n: number, ways: readonly Cls[], change: Partial<LegalityRules>): ReturnType<typeof legal> => {
+  /** One area and its step: ways of the classes given, and now and then another line, a junction, a way left. */
+  const drawn = (n: number, ways: readonly Cls[], change: Partial<LegalityRules>): [StepCandidate, LegalityContext] => {
     const u = draws(n * 7_919 + 13);
     const int = (a: number, b: number): number => a + Math.floor(u() * (b - a + 1));
     const pick = <T>(l: readonly T[]): T => l[int(0, l.length - 1)];
@@ -294,10 +307,10 @@ describe('a step that crosses nothing, or that crosses and whose end nothing mov
     if (left) index.add({ a: P(-9_000, int(-4_000, 4_000)), b: P(0, 0), kind: 'way', way: 'way:0', cls: 'primary' });
     const junctions = u() < 0.5 ? [{ id: 'junction:5', at: P(int(-4_000, 4_000), int(-4_000, 4_000)) }] : [];
     const rules = { ...pick([walled, RIBBON]), ...(u() < 0.6 ? { bias: false } : {}), ...(u() < 0.6 ? { clearanceCm: () => 300 } : {}), ...change };
-    return legal(
+    return [
       { street: 1, class: pick(['secondary', 'lane'] as const), at: P(0, 0), heading: (u() - 0.5) * 6.28, stepCm: int(1_500, 4_000), turn: (u() - 0.5) * 0.15, steps: int(0, 3), ...(left ? { origin: { way: 'way:0', side: pick([1, -1] as const) } } : {}) },
       { index, junctions, rules },
-    );
+    ];
   };
   /** FNV-1a over the verdicts as text, twice (two offsets), in hex; and how many were accepted, crossed something, ended in a T. */
   const digest = (count: number, ways: readonly Cls[], change: Partial<LegalityRules> = {}, but: readonly number[] = []): unknown[] => {
@@ -306,7 +319,7 @@ describe('a step that crosses nothing, or that crosses and whose end nothing mov
     const said = [0, 0, 0];
     for (let n = 0; n < count; n += 1) {
       if (but.includes(n)) continue;
-      const v = drawn(n, ways, change);
+      const v = legal(...drawn(n, ways, change));
       if (v.verdict === 'accept') {
         said[0] += 1;
         if (v.crossings.length > 0) said[1] += 1;
@@ -331,8 +344,49 @@ describe('a step that crosses nothing, or that crosses and whose end nothing mov
     17_223, 17_395, 17_445, 17_449, 17_483, 17_864, 17_901, 18_262, 18_309, 18_560, 18_608, 18_792, 18_793, 18_859, 19_301, 19_816, 19_854, 19_863,
   ];
 
+  /** The areas of the first and of the third family that round S11 moves by a foot that leaves the step's start flat. */
+  const FLAT = [
+    9, 52, 236, 438, 521, 534, 589, 755, 819, 912, 1_100, 1_303, 1_764, 1_810, 2_007, 2_028, 2_033, 2_338, 2_363, 2_368, 2_524, 2_557, 2_740, 2_806,
+    3_083, 3_093, 3_452, 3_485, 3_511, 3_717, 3_926, 3_970, 4_008, 4_010, 4_097, 4_110, 4_147, 4_300, 4_354, 4_396, 4_408, 4_496, 4_570, 4_867, 4_896,
+    4_921, 4_935, 5_072, 5_117, 5_120, 5_313, 5_441, 5_505, 5_590, 5_603, 5_620, 5_739, 5_764, 5_788, 5_827, 5_927, 6_012, 6_027, 6_095, 6_115, 6_119,
+    6_151, 6_220, 6_340, 6_363, 6_432, 6_551, 6_670, 6_680, 6_686, 6_772, 6_803, 6_905, 7_096, 7_193, 7_434, 7_444, 7_476, 7_556, 7_609, 7_713, 7_764,
+    7_844, 7_847, 7_866, 8_112, 8_174, 8_379, 8_394, 8_646, 8_760, 8_795, 8_874, 8_878, 8_969, 9_076, 9_107, 9_112, 9_166, 9_446, 9_458, 9_483, 9_522,
+    9_634, 9_671, 9_714, 9_834, 9_887, 9_902, 9_913, 9_959, 10_129, 10_259, 10_270, 10_417, 10_571, 10_626, 10_705, 11_075, 11_097, 11_148, 11_201,
+    11_242, 11_337, 11_386, 11_470, 11_512, 11_602, 11_845, 11_894, 11_897, 12_021, 12_034, 12_189, 12_276, 12_286, 12_442, 12_641, 12_758, 13_167,
+    13_235, 13_504, 13_518, 13_761, 13_815, 13_915, 13_958, 13_980, 13_999, 14_028, 14_047, 14_055, 14_098, 14_224, 14_664, 14_971, 15_111, 15_207,
+    15_290, 15_305, 15_306, 15_574, 15_627, 15_812, 15_813, 15_991, 16_132, 16_136, 16_257, 16_262, 16_535, 16_577, 16_622, 16_640, 16_649, 16_677,
+    16_693, 16_728, 16_756, 16_928, 16_948, 16_981, 17_002, 17_050, 17_364, 17_499, 17_503, 17_655, 17_677, 17_839, 17_854, 17_874, 18_313, 18_329,
+    18_332, 18_353, 18_409, 18_484, 18_531, 18_618, 18_647, 18_719, 18_750, 18_816, 18_860, 18_991, 19_123, 19_174, 19_184, 19_313, 19_642, 19_774,
+    19_913,
+  ];
+  const FLAT_CROSSED = [
+    9, 236, 589, 755, 819, 912, 1_100, 1_303, 1_764, 2_028, 2_363, 2_368, 2_557, 3_083, 3_452, 3_485, 3_717, 3_926, 4_008, 4_010, 4_097, 4_110, 4_147,
+    4_300, 4_354, 4_408, 4_496, 4_867, 4_921, 4_935, 5_072, 5_117, 5_313, 5_441, 5_505, 5_590, 5_620, 5_739, 5_764, 5_788, 5_827, 6_012, 6_095, 6_115,
+    6_119, 6_151, 6_220, 6_340, 6_363, 6_432, 6_551, 6_680, 6_772, 6_905, 7_096, 7_444, 7_476, 7_556, 7_713, 7_844, 7_847, 7_866, 8_112, 8_174, 8_379,
+    8_760, 8_795, 8_969, 9_076, 9_112, 9_166, 9_458, 9_522, 9_634, 9_834, 9_887, 9_902, 9_913, 9_959, 10_129, 10_259, 10_270, 10_417, 10_626, 10_705,
+    11_097, 11_148, 11_201, 11_337, 11_386, 11_512, 11_602, 11_845, 12_021, 12_034, 12_189, 12_276, 12_641, 12_758, 13_167, 13_518, 13_815, 13_915,
+    13_958, 13_980, 13_999, 14_047, 14_055, 14_098, 14_664, 15_111, 15_191, 15_290, 15_305, 15_306, 15_574, 15_627, 15_813, 16_262, 16_535, 16_577,
+    16_622, 16_640, 16_649, 16_677, 16_728, 16_756, 16_948, 16_981, 17_050, 17_364, 17_499, 17_503, 17_655, 17_677, 17_854, 18_313, 18_329, 18_332,
+    18_409, 18_484, 18_531, 18_647, 18_719, 18_816, 18_860, 18_991, 19_174, 19_184, 19_313, 19_642,
+  ];
+  /** Those of the third family where the clearance refuses an end moved behind a crossing. */
+  const REFUSED = [4_115, 17_024];
+  /** The least angle (degrees) to way:0, which ends on the step's start, of a line from there to a square foot on another way, or to the foot of the step's end. */
+  const flattest = (n: number, ways: readonly Cls[]): number => {
+    const [c, { index }] = drawn(n, ways, {});
+    const left = index.features.filter((f) => f.way === 'way:0');
+    const e = { x: c.stepCm * Math.cos(c.heading), y: c.stepCm * Math.sin(c.heading) };
+    const feet = index.features.filter((f) => f.kind === 'way' && f.way !== 'way:0').flatMap((f) => [c.at, e].map((q) => {
+      const w = { x: f.b.x - f.a.x, y: f.b.y - f.a.y };
+      const t = Math.max(0, Math.min(1, ((q.x - f.a.x) * w.x + (q.y - f.a.y) * w.y) / (w.x * w.x + w.y * w.y)));
+      return { x: f.a.x + t * w.x, y: f.a.y + t * w.y };
+    }));
+    return Math.min(90, ...left.flatMap((f) => feet.map((q) => lineAngleDeg(q, { x: f.b.x - f.a.x, y: f.b.y - f.a.y }))));
+  };
+
   it('ways that the step may not cross (the crossing matrix: every one of them ranks above it)', () => {
-    expect(digest(20_000, ['through', 'primary'])).toEqual(['faa5c33c', '383fd16', 13_699, 0, 3_974]);
+    expect(digest(20_000, ['through', 'primary'], {}, FLAT)).toEqual(['bf196146', '23a685e4', 13_496, 0, 3_771]);
+    for (const n of FLAT) expect(flattest(n, ['through', 'primary']), String(n)).toBeLessThan(30);
   });
 
   it('ways that it crosses, with no reach for a near miss and no turn for a square foot', () => {
@@ -340,7 +394,16 @@ describe('a step that crosses nothing, or that crosses and whose end nothing mov
   });
 
   it('under the shipped rules, but for the areas where a foot was or is taken behind a crossing', () => {
-    expect(digest(20_000, ['secondary', 'lane', 'primary'], {}, MOVED)).toEqual(['bcc3c614', '180eb5e2', 13_592, 935, 2_942]);
+    const ways = ['secondary', 'lane', 'primary'] as const;
+    expect(digest(20_000, ways, {}, [...MOVED, ...FLAT_CROSSED, ...REFUSED])).toEqual(['90b2c5d4', '3fba73be', 13_451, 935, 2_801]);
+    for (const n of FLAT_CROSSED) expect(flattest(n, ways), String(n)).toBeLessThan(30);
+    // without a clearance the end of these stands off the step's line behind the crossing, with it on that line
+    const off = (n: number, change: Partial<LegalityRules>): unknown => {
+      const [c, x] = drawn(n, ways, change);
+      const v = legal(c, x);
+      return v.verdict === 'accept' && [v.crossings.length, Math.abs(Math.cos(c.heading) * v.to.y - Math.sin(c.heading) * v.to.x) > 2];
+    };
+    expect(REFUSED.map((n) => [off(n, { clearanceCm: () => 1 }), off(n, {})])).toEqual([[[1, true], [1, false]], [[1, true], [1, false]]]);
   });
 });
 

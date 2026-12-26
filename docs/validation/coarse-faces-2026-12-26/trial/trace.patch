@@ -1,0 +1,32 @@
+--- a/plat/packages/layout/src/growth/proposals.ts
++++ b/plat/packages/layout/src/growth/proposals.ts
+@@ -576,8 +576,9 @@
+         if (at === null) break;
+         const q = lat(at.at);
+         if (!inRegion(q)) continue;
+-        if (clearOf.some((f) => footOn(q, f.a, f.b).d2 < D * D)) continue;
+-        if (junctions.some((j) => (j.at.x - q.x) * (j.at.x - q.x) + (j.at.y - q.y) * (j.at.y - q.y) < S * S * 0.25)) continue;
++        const no = (w: string): void => { (globalThis as any).s12log?.push({ k, noseed: [q.x, q.y], way: l.way, why: w }); };
++        if (clearOf.some((f) => footOn(q, f.a, f.b).d2 < D * D)) { no('band'); continue; }
++        if (junctions.some((j) => (j.at.x - q.x) * (j.at.x - q.x) + (j.at.y - q.y) * (j.at.y - q.y) < S * S * 0.25)) { no('junction'); continue; }
+         if (seeds.some((x) => (x.at.x - q.x) * (x.at.x - q.x) + (x.at.y - q.y) * (x.at.y - q.y) < S * S * 0.0625)) continue;
+         seeds.push({ at: q, way: l.way, along: at.dir, side: n % 2 === 0 ? 1 : -1 });
+       }
+@@ -921,6 +922,7 @@
+       let v = legal({ street: P.id, class: P.class, at: P.at, heading: P.heading, stepCm: ds, turn: P.turn, steps: P.steps, ...originOf(P) }, ctx);
+       if (v.verdict === 'reject') {
+         rec.steps.rejected[v.why] = (rec.steps.rejected[v.why] ?? 0) + 1;
++        (globalThis as any).s12log?.push({ k: area.k, tip: [P.at.x, P.at.y], why: v.why, heading: P.heading, way: P.street?.way.id ?? null, origin: P.origin.way, ds, against: (globalThis as any).s12against });
+         deadEnd(P);
+         continue;
+       }
+--- a/plat/packages/layout/src/growth/legality.ts
++++ b/plat/packages/layout/src/growth/legality.ts
+@@ -850,6 +850,7 @@
+ export function legal(proposal: StepCandidate, context: LegalityContext): Verdict {
+   if (!(proposal.stepCm > 0 && Number.isFinite(proposal.stepCm))) return { verdict: 'reject', why: 'degenerate', deflected: false };
+   const first = attempt(proposal, proposal.heading, context, false);
++  (globalThis as any).s12against = first.against;
+   if (first.v.verdict === 'accept' || first.against === null || proposal.steps === 0) return first.v;
+   const h2 = deflectFrom(first.against, proposal.at, proposal.heading, context.rules.legalAngle);
+   if (h2 === null) return first.v;

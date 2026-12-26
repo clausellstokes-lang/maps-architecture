@@ -1,0 +1,129 @@
+flat 1 area=240
+flat 10 area=300
+flat 12 area=240
+flat 15
+flat 15 area=240
+flat 15 rings=drawn
+flat 17 area=300
+flat 18 area=240
+flat 19 area=300
+flat 2 area=400
+flat 202
+flat 21
+flat 21 rings=drawn
+flat 23
+flat 23 rings=drawn
+flat 26
+flat 26 rings=drawn
+flat 27
+flat 27 rings=drawn
+flat 3 area=400
+flat 30
+flat 30 rings=drawn
+flat 32 rings=drawn
+flat 36 rings=drawn
+flat 4 area=300
+flat 4 area=400
+flat 42 rings=drawn
+flat 43 rings=drawn
+flat 44 rings=drawn
+flat 47 rings=drawn
+flat 52 rings=drawn
+flat 6 area=240
+flat 6 area=400
+flat 61 rings=drawn
+flat 65 rings=drawn
+flat 67 rings=drawn
+flat 7 area=240
+flat 71 rings=drawn
+flat 73 rings=drawn
+flat 75 rings=drawn
+flat 79 rings=drawn
+flat 9
+flat 9 area=400
+flat 9 rings=drawn
+relief3000 1
+relief3000 1 rings=drawn
+relief3000 1 rings=drawn coarse=1
+relief3000 10
+relief3000 10 rings=drawn
+relief3000 10 rings=drawn coarse=1
+relief3000 100 rings=drawn coarse=1
+relief3000 11
+relief3000 11 rings=drawn
+relief3000 12 rings=drawn
+relief3000 13 rings=drawn
+relief3000 14
+relief3000 14 rings=drawn
+relief3000 14 rings=drawn coarse=1
+relief3000 15
+relief3000 15 rings=drawn
+relief3000 16 rings=drawn
+relief3000 17 rings=drawn
+relief3000 18 rings=drawn
+relief3000 19 rings=drawn
+relief3000 2 rings=drawn
+relief3000 2 rings=drawn coarse=1
+relief3000 20 rings=drawn
+relief3000 21 rings=drawn
+relief3000 22 rings=drawn
+relief3000 23 rings=drawn
+relief3000 24 rings=drawn
+relief3000 25 rings=drawn
+relief3000 26 rings=drawn
+relief3000 27 rings=drawn
+relief3000 28 rings=drawn
+relief3000 29 rings=drawn
+relief3000 3 rings=drawn
+relief3000 3 rings=drawn coarse=1
+relief3000 30 rings=drawn
+relief3000 4 rings=drawn
+relief3000 4 rings=drawn coarse=1
+relief3000 49 rings=drawn coarse=1
+relief3000 5
+relief3000 6 rings=drawn
+relief3000 6 rings=drawn coarse=1
+relief3000 7
+relief3000 7 rings=drawn
+relief3000 7 rings=drawn coarse=1
+relief3000 8 rings=drawn
+relief3000 8 rings=drawn coarse=1
+relief3000 9
+relief3000 9 rings=drawn
+relief3000 9 rings=drawn coarse=1
+relief60 1 rings=drawn coarse=1
+relief60 10
+relief60 12 rings=drawn
+relief60 13 rings=drawn coarse=1
+relief60 14 rings=drawn
+relief60 14 rings=drawn coarse=1
+relief60 16 rings=drawn
+relief60 16 rings=drawn coarse=1
+relief60 17 rings=drawn
+relief60 19 rings=drawn
+relief60 19 rings=drawn coarse=1
+relief60 23 rings=drawn coarse=1
+relief60 26 rings=drawn coarse=1
+relief60 3 rings=drawn coarse=1
+relief60 31 rings=drawn coarse=1
+relief60 34 rings=drawn coarse=1
+relief60 36 rings=drawn
+relief60 38 rings=drawn
+relief60 39 rings=drawn
+relief60 39 rings=drawn coarse=1
+relief60 4 rings=drawn coarse=1
+relief60 5 rings=drawn coarse=1
+relief60 6 rings=drawn coarse=1
+relief60 8 rings=drawn coarse=1
+river 31 rings=drawn
+river 36 rings=drawn
+river 41 rings=drawn
+river 42 rings=drawn
+river 46 rings=drawn
+river 47 rings=drawn
+river 49 rings=drawn
+river 54 rings=drawn
+river 56 rings=drawn
+river 60 rings=drawn
+river 62 rings=drawn
+river 72 rings=drawn

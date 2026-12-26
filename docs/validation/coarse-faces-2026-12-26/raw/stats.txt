@@ -1,0 +1,255 @@
+== gx425
+   asked 425
+   run 425
+   errors []
+   moved 285
+   closed 285
+   bugs []
+   shared (0, 0, 0, 0)
+   arm (0, 0, 0, 0)
+   stand (0, 0, 0, 0)
+   to (0, 0, 0, 0)
+   turn (0, 0, 0, 0)
+   touch (0, 0, 0, 0)
+   stubW (0, 0, 0, 0)
+   stub12 (113, 24, 93, 24)
+   tailW (551, 466, 254, 238)
+   tail12 (1115, 964, 319, 311)
+   open5 (156, 16, 119, 16)
+   open10 (539, 399, 241, 202)
+   falseX (0, 0, 0, 0)
+   noLine (0, 0, 0, 0)
+   beside5 (2902, 2646, 363, 359)
+   beside10 (3927, 3568, 368, 366)
+   dead (55327, 55046, 425, 425)
+   streets (64804, 64865, 425, 425)
+   T (76968, 77339, 425, 425)
+   km (8869.6, 8950.6, 425, 425)
+   joins 139
+   joinTowns 109
+   cuts (180, 102, Counter({0: 166, 1: 11, 2: 3}), 48.36, 1354.78, 135)
+   farStreets (74, Counter({0: 45, 1: 16, 2: 13}), 33.27, 61)
+   joinKm 0.407
+   ended (174, 132)
+   stub8c (1253, 282, 1011, 0)
+   stubTowns (333, 111, 325, 0)
+   coarseBefore 150
+   coarseAfterJoin 150
+   coarseTowns 137
+   coarseS6 [('relief60 2 test=1', [10.32]), ('river 2 area=400', [102.72])]
+   twice [('river 2 area=400', 102.72)]
+   left [('relief60 2 test=1', [('-14987,-9117', 10.32, {'parallel': 20, 'small': 10})]), ('river 2 area=400', [('-73978,-36865', 102.84, {'no way': 1})])]
+   farLeft [('flat 8 area=240', [(3.8, 560, 580, {'far': 3, 'junction': 15, 'parallel': 45})]), ('relief60 13 rings=drawn', [(3.0, -340, -600, {'far': 3, 'no way': 1})]), ('relief60 27 test=1', [(2.2, -40, -300, {'far': 3, 'parallel': 20})]), ('relief60 7 test=1', [(2.5, 260, 160, {'elsewhere': 3, 'far': 3, 'parallel': 27})]), ('river 2 area=400', [(47.4, 220, 100, {'far': 3, 'no way': 1}), (5.8, -620, -20, {'far': 3, 'no way': 1})]), ('river 20', [(6.0, -400, -580, {'far': 3, 'junction': 30, 'parallel': 45})]), ('river 20 rings=drawn', [(6.0, -400, -580, {'far': 3, 'junction': 30, 'parallel': 45})])]
+   far13n (755, 265, 210, 186)
+   farBig (115, 16, 98, 16)
+   farBigLeft [('flat 24', [(3.1, 638, -141)]), ('flat 55 rings=drawn', [(2.1, 257, 622)]), ('flat 74 rings=drawn', [(2.1, -299, 676)]), ('flat 8 area=240', [(3.9, 608, 653)]), ('flat 9', [(2.0, -380, -559)]), ('relief60 13 rings=drawn', [(2.9, -398, -470)]), ('relief60 27 test=1', [(2.2, -102, -230)]), ('relief60 29 rings=drawn', [(2.0, 530, 416)]), ('relief60 3', [(2.1, -251, -857)]), ('relief60 7 test=1', [(2.4, 159, 228)]), ('river 1 area=240', [(2.2, -683, -604)]), ('river 2 area=400', [(54.0, 360, 370)]), ('river 20', [(6.2, -365, -410)]), ('river 20 rings=drawn', [(6.2, -365, -410)]), ('river 29', [(2.2, -717, 266)]), ('river 29 rings=drawn', [(2.2, -717, 266)])]
+   out [('relief3000 14 rings=drawn', [[32.91, [837, 1235]]]), ('relief3000 14 rings=drawn coarse=1', [[32.91, [837, 1235]]]), ('relief3000 20 rings=drawn', [[30.27, [-1388, 324]]]), ('river 1 test=1', [[7.67, [-7, -100]]]), ('river 12 test=1', [[7.5, [40, -209]]]), ('river 13 test=1', [[12.2, [41, 86]]]), ('river 20 test=1', [[7.32, [-168, -73]]]), ('river 21 test=1', [[11.25, [-94, -100]]]), ('river 25 test=1', [[11.4, [-113, 52]]]), ('river 28 test=1', [[10.65, [132, 46]]]), ('river 29 test=1', [[8.9, [42, 142]]]), ('river 8 test=1', [[7.46, [193, -4]]])]
+   noSign ['flat 3', 'relief60 1']
+   kernel Counter({'E_BELOW_MIN_EDGE': 4})
+   s5refused 0
+   msShare [0.8, 1.8, 4.9]
+   kmTown [0.0, 3.67, 75.2]
+== coarse135
+   asked 135
+   run 135
+   errors []
+   moved 135
+   closed 135
+   bugs []
+   shared (0, 0, 0, 0)
+   arm (0, 0, 0, 0)
+   stand (0, 0, 0, 0)
+   to (0, 0, 0, 0)
+   turn (0, 0, 0, 0)
+   touch (0, 0, 0, 0)
+   stubW (0, 0, 0, 0)
+   stub12 (46, 11, 36, 11)
+   tailW (200, 168, 89, 82)
+   tail12 (415, 358, 115, 112)
+   open5 (55, 6, 37, 6)
+   open10 (204, 155, 89, 78)
+   falseX (0, 0, 0, 0)
+   noLine (0, 0, 0, 0)
+   beside5 (1106, 1014, 131, 131)
+   beside10 (1504, 1373, 132, 132)
+   dead (20620, 20485, 135, 135)
+   streets (24545, 24605, 135, 135)
+   T (29480, 29714, 135, 135)
+   km (3313.7, 3369.5, 135, 135)
+   joins 49
+   joinTowns 35
+   cuts (176, 101, Counter({0: 164, 1: 9, 2: 3}), 47.23, 1354.78, 131)
+   farStreets (21, Counter({0: 17, 1: 3, 2: 1}), 8.91, 20)
+   joinKm 0.14
+   ended (75, 56)
+   stub8c (464, 106, 371, 0)
+   stubTowns (118, 43, 115, 0)
+   coarseBefore 146
+   coarseAfterJoin 146
+   coarseTowns 133
+   coarseS6 [('relief60 2 test=1', [10.32]), ('river 2 area=400', [102.72])]
+   twice [('river 2 area=400', 102.72)]
+   left [('relief60 2 test=1', [('-14987,-9117', 10.32, {'parallel': 20, 'small': 10})]), ('river 2 area=400', [('-73978,-36865', 102.84, {'no way': 1})])]
+   farLeft [('river 2 area=400', [(47.4, 220, 100, {'far': 3, 'no way': 1}), (5.8, -620, -20, {'far': 3, 'no way': 1})])]
+   far13n (431, 119, 72, 58)
+   farBig (50, 4, 47, 4)
+   farBigLeft [('flat 9', [(2.0, -380, -559)]), ('river 2 area=400', [(54.0, 360, 370)]), ('river 29', [(2.2, -717, 266)]), ('river 29 rings=drawn', [(2.2, -717, 266)])]
+   out [('relief3000 14 rings=drawn', [[32.91, [837, 1235]]]), ('relief3000 14 rings=drawn coarse=1', [[32.91, [837, 1235]]]), ('relief3000 20 rings=drawn', [[30.27, [-1388, 324]]])]
+   noSign []
+   kernel Counter({'E_BELOW_MIN_EDGE': 1})
+   s5refused 0
+   msShare [1.0, 2.7, 8.5]
+   kmTown [1.01, 6.87, 37.0]
+== t300
+   asked 300
+   run 300
+   errors []
+   moved 227
+   closed 227
+   bugs []
+   shared (0, 0, 0, 0)
+   arm (0, 0, 0, 0)
+   stand (0, 0, 0, 0)
+   to (0, 0, 0, 0)
+   turn (0, 0, 0, 0)
+   touch (0, 0, 0, 0)
+   stubW (0, 0, 0, 0)
+   stub12 (104, 21, 83, 21)
+   tailW (525, 440, 223, 206)
+   tail12 (1056, 917, 265, 259)
+   open5 (147, 22, 108, 20)
+   open10 (522, 397, 223, 193)
+   falseX (0, 0, 0, 0)
+   noLine (0, 0, 0, 0)
+   beside5 (2526, 2295, 278, 276)
+   beside10 (3451, 3122, 278, 277)
+   dead (49560, 49316, 295, 295)
+   streets (58467, 58510, 295, 295)
+   T (69457, 69767, 295, 295)
+   km (7982.2, 8048.6, 295, 295)
+   joins 125
+   joinTowns 96
+   cuts (155, 75, Counter({0: 145, 1: 7, 2: 3}), 46.66, 2003.17, 109)
+   farStreets (48, Counter({0: 29, 1: 14, 2: 5}), 20.34, 41)
+   joinKm 0.374
+   ended (151, 114)
+   stub8c (1146, 262, 922, 0)
+   stubTowns (264, 100, 256, 0)
+   coarseBefore 123
+   coarseAfterJoin 123
+   coarseTowns 110
+   coarseS6 [('river 31', [26.17]), ('river 47', [92.8]), ('relief 38', [38.35])]
+   twice [('river 47', 92.8), ('relief 38', 38.35)]
+   left [('river 47', [('-30318,-56784', 93.21, {'no way': 1})]), ('relief 38', [('-20211,-67191', 38.35, {'no way': 1})])]
+   farLeft [('relief 13', [(3.0, -340, -600, {'far': 3, 'no way': 1})]), ('river 20', [(6.0, -400, -580, {'far': 3, 'junction': 30, 'parallel': 45})]), ('river 47', [(49.0, -320, -300, {'far': 3, 'no way': 1})]), ('relief 38', [(11.1, 20, -700, {'far': 3, 'no way': 1})])]
+   far13n (595, 206, 148, 130)
+   farBig (76, 9, 69, 9)
+   farBigLeft [('flat 9', [(2.0, -380, -559)]), ('relief 13', [(2.9, -398, -470)]), ('river 20', [(6.2, -365, -410)]), ('river 29', [(2.2, -717, 266)]), ('flat 24', [(3.1, 638, -141)]), ('relief 29', [(2.0, 530, 416)]), ('river 47', [(49.7, -249, 271)]), ('relief 38', [(11.5, -179, -354)]), ('flat 55', [(2.1, 257, 622)])]
+   out [('high 14', [(32.91, [837, 1235])]), ('relief 36', [(28.08, [-1415, 468])]), ('high 20', [(30.27, [-1388, 324])]), ('high 21', [(130.1, [1010, -1006])]), ('high 23', [(44.22, [1446, 1])])]
+   noSign ['flat 3']
+   kernel Counter({'E_BELOW_MIN_EDGE': 5})
+   s5refused 0
+   msShare [0.8, 1.6, 4.7]
+   kmTown [0.01, 3.27, 16.2]
+== s11
+   asked 176
+   run 176
+   errors []
+   moved 134
+   closed 134
+   bugs []
+   shared (0, 0, 0, 0)
+   arm (0, 0, 0, 0)
+   stand (0, 0, 0, 0)
+   to (0, 0, 0, 0)
+   turn (1, 1, 1, 1)
+   touch (0, 0, 0, 0)
+   stubW (0, 0, 0, 0)
+   stub12 (67, 13, 55, 13)
+   tailW (293, 243, 136, 126)
+   tail12 (603, 516, 163, 159)
+   open5 (78, 7, 60, 6)
+   open10 (295, 224, 134, 117)
+   falseX (0, 0, 0, 0)
+   noLine (0, 0, 0, 0)
+   beside5 (1495, 1357, 174, 172)
+   beside10 (2051, 1852, 175, 174)
+   dead (30982, 30821, 176, 176)
+   streets (35706, 35698, 176, 176)
+   T (41598, 41732, 176, 176)
+   km (4871.3, 4896.2, 176, 176)
+   joins 71
+   joinTowns 55
+   cuts (54, 31, Counter({0: 53, 2: 1}), 14.25, 1031.65, 50)
+   farStreets (25, Counter({0: 12, 1: 9, 2: 4}), 11.08, 22)
+   joinKm 0.219
+   ended (94, 72)
+   stub8c (662, 166, 520, 0)
+   stubTowns (163, 65, 157, 0)
+   coarseBefore 45
+   coarseAfterJoin 45
+   coarseTowns 43
+   coarseS6 [('river 31', [26.17])]
+   twice []
+   left []
+   farLeft [('river 20', [(6.0, -400, -580, {'far': 3, 'junction': 30, 'parallel': 45})]), ('relief 13', [(3.0, -340, -600, {'far': 3, 'no way': 1})])]
+   far13n (185, 80, 69, 63)
+   farBig (34, 7, 31, 7)
+   farBigLeft [('flat 9', [(2.0, -380, -559)]), ('flat 24', [(3.1, 638, -141)]), ('flat 55', [(2.1, 257, 622)]), ('river 20', [(6.2, -365, -410)]), ('river 29', [(2.2, -717, 266)]), ('relief 13', [(2.9, -398, -470)]), ('relief 29', [(2.0, 530, 416)])]
+   out []
+   noSign ['flat 3']
+   kernel Counter({'E_BELOW_MIN_EDGE': 2})
+   s5refused 0
+   msShare [0.8, 1.6, 4.0]
+   kmTown [0.01, 2.37, 9.6]
+== all
+   asked 883
+   run 883
+   errors []
+   moved 623
+   closed 623
+   bugs []
+   shared (0, 0, 0, 0)
+   arm (0, 0, 0, 0)
+   stand (0, 0, 0, 0)
+   to (0, 0, 0, 0)
+   turn (3, 3, 3, 3)
+   touch (0, 0, 0, 0)
+   stubW (0, 0, 0, 0)
+   stub12 (219, 50, 179, 50)
+   tailW (1244, 1068, 565, 536)
+   tail12 (2511, 2206, 702, 692)
+   open5 (340, 41, 254, 38)
+   open10 (1172, 873, 531, 446)
+   falseX (0, 0, 0, 0)
+   noLine (0, 0, 0, 0)
+   beside5 (6241, 5720, 790, 785)
+   beside10 (8454, 7726, 798, 796)
+   dead (121177, 120633, 878, 878)
+   streets (142239, 142442, 878, 878)
+   T (169401, 170296, 878, 878)
+   km (19235.6, 19436.3, 878, 878)
+   joins 298
+   joinTowns 234
+   cuts (430, 222, Counter({0: 396, 1: 26, 2: 8}), 120.95, 2003.17, 306)
+   farStreets (172, Counter({0: 88, 1: 46, 2: 38}), 80.88, 146)
+   joinKm 0.9
+   ended (342, 265)
+   stub8c (2748, 570, 2271, 0)
+   stubTowns (720, 224, 706, 0)
+   coarseBefore 341
+   coarseAfterJoin 341
+   coarseTowns 306
+   coarseS6 [('relief60 2 test=1', [10.32]), ('river 2 area=400', [102.72]), ('relief60 23', [29.7]), ('river 31', [26.17]), ('relief60 23 coarse=1', [53.74]), ('river 47', [92.8]), ('relief60 38', [58.31]), ('relief60 38 rings=drawn', [38.35]), ('river 31 rings=drawn', [26.17]), ('river 47 rings=drawn', [92.8]), ('relief 38', [38.35])]
+   twice [('river 2 area=400', 102.72), ('relief60 23 coarse=1', 53.74), ('river 47', 92.8), ('relief60 38', 58.31), ('relief60 38 rings=drawn', 38.35), ('river 47 rings=drawn', 92.8), ('relief 38', 38.35)]
+   left [('relief60 2 test=1', [('-14987,-9117', 10.32, {'parallel': 20, 'small': 10})]), ('river 2 area=400', [('-73978,-36865', 102.84, {'no way': 1})]), ('relief60 23', [('22377,-19997', 29.7, {'no way': 1})]), ('relief60 23 coarse=1', [('13733,-60069', 53.74, {'no way': 1})]), ('river 47', [('-30318,-56784', 93.21, {'no way': 1})]), ('relief60 38', [('-21069,-75027', 58.31, {'no way': 1})]), ('relief60 38 rings=drawn', [('-20211,-67191', 38.35, {'no way': 1})]), ('river 47 rings=drawn', [('-30318,-56784', 93.21, {'no way': 1})]), ('relief 38', [('-20211,-67191', 38.35, {'no way': 1})])]
+   farLeft [('river 2 area=400', [(47.4, 220, 100, {'far': 3, 'no way': 1}), (5.8, -620, -20, {'far': 3, 'no way': 1})]), ('relief60 12', [(12.0, -360, -1080, {'far': 3, 'parallel': 30})]), ('relief60 13', [(2.4, -640, -20, {'far': 3, 'parallel': 15})]), ('river 20', [(6.0, -400, -580, {'far': 3, 'junction': 30, 'parallel': 45})]), ('relief60 17', [(12.8, -840, -400, {'far': 3, 'parallel': 56})]), ('relief60 13 coarse=1', [(2.0, -160, -840, {'far': 3, 'parallel': 30})]), ('relief60 23', [(8.6, 220, 120, {'far': 3, 'no way': 1})]), ('relief60 17 coarse=1', [(3.6, -1000, -260, {'far': 3, 'parallel': 61})]), ('relief60 20 coarse=1', [(6.4, 460, -600, {'far': 3, 'parallel': 30}), (2.3, -340, -640, {'far': 
+   far13n (1983, 789, 459, 412)
+   farBig (259, 44, 220, 40)
+   farBigLeft [('flat 9', [(2.0, -380, -559)]), ('river 2 area=400', [(54.0, 360, 370)]), ('river 29', [(2.2, -717, 266)]), ('river 29 rings=drawn', [(2.2, -717, 266)]), ('relief60 3', [(2.1, -251, -857)]), ('relief60 12', [(12.2, -425, -891)]), ('relief60 13', [(2.5, -625, 177)]), ('river 20', [(6.2, -365, -410)]), ('relief60 17', [(2.1, 880, -90), (13.0, -918, -149)]), ('relief60 13 coarse=1', [(2.3, -174, -680)]), ('relief60 23', [(9.0, 189, 297)]), ('relief60 16 coarse=1', [(2.1, 677, -478)]), ('flat 24', [(3.1, 638, -141)]), ('relief60 17 coarse=1', [(3.6, -1103, -135)]), ('relief60 20 coarse=1', [(6.4, 588, -452), (2.5, -398, -521)]), ('relief60 31', [(2.4, -518, 608)]), ('relief60 23 coarse=1', [(2
+   out [('relief3000 14 rings=drawn', [[32.91, [837, 1235]]]), ('relief3000 14 rings=drawn coarse=1', [[32.91, [837, 1235]]]), ('relief3000 20 rings=drawn', [[30.27, [-1388, 324]]]), ('river 1 test=1', [[7.67, [-7, -100]]]), ('river 12 test=1', [[7.5, [40, -209]]]), ('river 13 test=1', [[12.2, [41, 86]]]), ('river 20 test=1', [[7.32, [-168, -73]]]), ('river 21 test=1', [[11.25, [-94, -100]]]), ('river 25 test=1', [[11.4, [-113, 52]]]), ('river 28 test=1', [[10.65, [132, 46]]]), ('river 29 test=1', [[8.9, [42, 142]]]), ('river 8 test=1', [[7.46, [193, -4]]]), ('relief3000 21 rings=drawn', [[130.1, [1010, -1006]]]), ('relief3000 23 rings=drawn', [[44.22, [1446, 1]]]), ('relief60 36 rings=drawn', [[28
+   noSign ['relief60 1', 'flat 3']
+   kernel Counter({'E_BELOW_MIN_EDGE': 9})
+   s5refused 0
+   msShare [0.8, 1.7, 4.8]
+   kmTown [0.01, 4.84, 75.2]

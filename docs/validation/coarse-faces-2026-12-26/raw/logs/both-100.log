@@ -1,0 +1,21 @@
+river 14 rings=drawn 8.008 3091 170 closed  
+river 2 area=240 2.619 571 69 closed  20.66 20.5
+river 2 area=300 2.548 466 165 closed  22.26 21.73 21.51
+river 2 area=400 2.934 714 79 closed  102.72 21.46
+river 22 6.462 2698 136 closed  20.66
+river 22 rings=drawn 5.423 2016 127 closed  20.66
+river 23 9.593 4457 136 closed  22.55 19.75
+river 23 rings=drawn 9.54 4319 118 closed  22.55 19.75
+river 24 7.927 5080 78 closed  
+river 24 rings=drawn 7.846 5058 85 closed  
+river 27 7.03 4982 78 closed  
+river 27 rings=drawn 7.443 5192 90 closed  
+river 29 7.595 5082 61 closed  21
+river 29 rings=drawn 7.312 4854 74 closed  21
+river 3 9.505 6967 96 closed  22.46 19.5
+river 3 area=240 1.547 1039 33 closed  19.98
+river 3 area=400 3.135 2304 49 closed  20.77
+river 3 rings=drawn 9.185 6289 90 closed  22.46 19.5
+river 30 8.25 6072 79 closed  24.02 22.51
+river 30 rings=drawn 10.46 8181 79 closed  24.02 22.51
+done 100 120 errors 0

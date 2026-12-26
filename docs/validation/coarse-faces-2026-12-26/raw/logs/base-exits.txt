@@ -1,0 +1,6 @@
+part 0 25 exit 0
+part 25 50 exit 0
+part 50 75 exit 0
+part 75 100 exit 0
+part 100 125 exit 124
+part 125 150 exit 0

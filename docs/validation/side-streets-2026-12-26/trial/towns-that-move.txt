@@ -1,0 +1,94 @@
+84 equal, 92 differ; LINES 60 ; without a sign []
+equal though a sign shows: ['flat-1*', 'flat-3*', 'flat-5*', 'flat-7*', 'flat-11*', 'flat-13*', 'flat-21*', 'flat-22*', 'flat-34*', 'flat-43*', 'flat-48*', 'flat-60*', 'plain-3*', 'plain-4*', 'plain-8*', 'plain-17*', 'relief-5*', 'relief-27*', 'river-2*', 'river-7*', 'river-27*', 'river-35*', 'river-40*', 'small-1*']
+flat-6 LINES ways 267 junctions 532 km 34.92 > ways 267 junctions 532 km 34.92 first way:109 base {'shared': 1} rejects 0 0 seen {'flat': 2} left {}
+flat-8 record ways 249 junctions 498 km 26.20 > ways 249 junctions 499 km 26.20 first  base {'stand': 1} rejects 1 0 seen {'edge': 1, 'stand': 1} left {}
+flat-10 LINES ways 284 junctions 564 km 36.52 > ways 284 junctions 564 km 36.53 first way:207 base {'shared': 1} rejects 0 0 seen {'flat': 3} left {}
+flat-14 LINES ways 291 junctions 577 km 32.95 > ways 292 junctions 581 km 34.10 first way:1 base {'stand': 1} rejects 0 0 seen {'flat': 3, 'stand': 1} left {}
+flat-15 LINES ways 230 junctions 455 km 25.83 > ways 229 junctions 453 km 25.83 first way:246 base {'stubW': 1} rejects 2 0 seen {'edge': 2} left {}
+flat-17 LINES ways 249 junctions 495 km 35.13 > ways 249 junctions 494 km 35.42 first way:69 base {'shared': 1, 'stand': 1} rejects 0 0 seen {'flat': 2, 'stand': 1} left {}
+flat-18 record ways 218 junctions 430 km 26.67 > ways 218 junctions 431 km 26.67 first  base {'shared': 1} rejects 0 0 seen {'flat': 3, 'stand': 1} left {}
+flat-24 LINES ways 229 junctions 457 km 26.32 > ways 231 junctions 464 km 26.57 first way:83 base {'stand': 1} rejects 0 0 seen {'flat': 1, 'stand': 1} left {}
+flat-25 LINES ways 182 junctions 358 km 22.68 > ways 182 junctions 359 km 22.65 first way:10 base {'stand': 1} rejects 1 0 seen {'flat': 2, 'stand': 1, 'edge': 1} left {}
+flat-26 LINES ways 203 junctions 402 km 26.14 > ways 204 junctions 404 km 26.17 first way:8 base {} rejects 0 0 seen {'flat': 1} left {}
+flat-29 record ways 164 junctions 325 km 19.76 > ways 164 junctions 326 km 19.76 first  base {'stand': 1} rejects 0 0 seen {'stand': 1} left {}
+flat-30 record ways 246 junctions 491 km 31.61 > ways 246 junctions 492 km 31.61 first  base {'stand': 1} rejects 0 0 seen {'stand': 1} left {}
+flat-31 record ways 276 junctions 548 km 37.85 > ways 276 junctions 548 km 37.85 first  base {} rejects 1 0 seen {'edge': 1} left {}
+flat-33 LINES ways 205 junctions 412 km 27.53 > ways 185 junctions 366 km 24.56 first way:7 base {} rejects 0 1 seen {'flat': 1} left {}
+flat-35 record ways 245 junctions 492 km 33.28 > ways 245 junctions 492 km 33.28 first  base {} rejects 1 0 seen {'edge': 1} left {}
+flat-36 record ways 264 junctions 524 km 33.13 > ways 264 junctions 524 km 33.13 first  base {} rejects 1 0 seen {'edge': 1} left {}
+flat-39 LINES ways 166 junctions 334 km 21.45 > ways 166 junctions 333 km 21.78 first way:67 base {'shared': 1} rejects 1 0 seen {'edge': 1, 'flat': 1} left {}
+flat-40 record ways 235 junctions 467 km 29.06 > ways 235 junctions 467 km 29.06 first  base {} rejects 1 0 seen {'edge': 1} left {}
+flat-41 LINES ways 320 junctions 635 km 44.10 > ways 318 junctions 631 km 44.09 first way:311 base {'shared': 1, 'stubW': 1} rejects 0 0 seen {'flat': 2} left {}
+flat-42 LINES ways 263 junctions 522 km 32.18 > ways 262 junctions 520 km 32.18 first way:279 base {'stubW': 1} rejects 0 0 seen {'flat': 1} left {}
+flat-45 LINES ways 187 junctions 369 km 22.65 > ways 186 junctions 367 km 22.64 first way:176 base {} rejects 0 0 seen {'flat': 1} left {}
+flat-46 LINES ways 206 junctions 409 km 26.73 > ways 201 junctions 399 km 26.36 first way:102 base {'shared': 1, 'stubW': 1} rejects 0 0 seen {'flat': 1} left {}
+flat-47 record ways 270 junctions 534 km 34.45 > ways 270 junctions 534 km 34.45 first  base {} rejects 1 0 seen {'edge': 1} left {}
+flat-51 LINES ways 215 junctions 431 km 31.69 > ways 215 junctions 434 km 30.75 first way:120 base {'shared': 1} rejects 0 0 seen {'stand': 2, 'flat': 1} left {}
+flat-52 LINES ways 309 junctions 617 km 38.71 > ways 303 junctions 604 km 37.34 first way:146 base {'shared': 1} rejects 0 0 seen {'flat': 1} left {}
+flat-54 LINES ways 198 junctions 391 km 24.27 > ways 197 junctions 389 km 24.27 first way:225 base {'stubW': 1} rejects 0 0 seen {} left {}
+flat-55 LINES ways 274 junctions 544 km 35.59 > ways 273 junctions 542 km 35.56 first way:56 base {'shared': 1} rejects 1 0 seen {'edge': 1, 'flat': 4} left {}
+flat-57 LINES ways 246 junctions 494 km 31.27 > ways 247 junctions 497 km 31.29 first way:140 base {'stand': 1} rejects 1 0 seen {'stand': 1, 'bend': 1, 'flat': 1, 'edge': 1} left {}
+flat-59 record ways 263 junctions 528 km 37.29 > ways 263 junctions 529 km 37.29 first  base {'stand': 1} rejects 0 0 seen {'stand': 1, 'flat': 1} left {}
+flat-149 LINES ways 275 junctions 549 km 35.78 > ways 274 junctions 547 km 35.78 first way:299 base {'arm': 1, 'stand': 1, 'stubW': 1} rejects 0 0 seen {'arm': 1, 'stand': 1} left {}
+ha900-2 LINES ways 301 junctions 601 km 38.68 > ways 302 junctions 603 km 38.71 first way:129 base {'shared': 1} rejects 0 0 seen {'flat': 3} left {}
+ha900-3 record ways 257 junctions 521 km 33.36 > ways 257 junctions 522 km 33.36 first  base {'shared': 1} rejects 1 1 seen {'flat': 1, 'stand': 1} left {}
+ha900-4 LINES ways 263 junctions 526 km 33.95 > ways 267 junctions 536 km 34.26 first way:116 base {'shared': 1} rejects 0 0 seen {'flat': 2} left {}
+ha900-5 record ways 325 junctions 648 km 39.14 > ways 325 junctions 648 km 39.14 first  base {} rejects 1 0 seen {'edge': 1} left {}
+ha900-6 record ways 215 junctions 431 km 28.90 > ways 215 junctions 431 km 28.90 first  base {} rejects 2 0 seen {'edge': 2} left {}
+ha900-7 LINES ways 167 junctions 333 km 21.57 > ways 167 junctions 333 km 21.58 first way:128 base {'shared': 1} rejects 0 0 seen {'flat': 1} left {}
+ha900-10 record ways 265 junctions 532 km 35.18 > ways 265 junctions 533 km 35.18 first  base {'stand': 1} rejects 0 0 seen {'stand': 1} left {}
+plain-1 record ways 199 junctions 394 km 23.30 > ways 199 junctions 394 km 23.30 first  base {} rejects 1 0 seen {'edge': 1} left {}
+plain-5 LINES ways 325 junctions 646 km 38.26 > ways 326 junctions 649 km 38.26 first way:159 base {'shared': 1, 'stubW': 1} rejects 0 0 seen {'flat': 2} left {}
+plain-6 record ways 264 junctions 527 km 32.35 > ways 264 junctions 527 km 32.35 first  base {} rejects 1 0 seen {'edge': 1} left {}
+plain-11 record ways 287 junctions 574 km 34.32 > ways 287 junctions 574 km 34.32 first  base {} rejects 1 0 seen {'edge': 1} left {}
+plain-12 LINES ways 176 junctions 346 km 22.91 > ways 175 junctions 344 km 22.91 first way:188 base {'stubW': 1} rejects 0 0 seen {} left {}
+plain-13 record ways 186 junctions 370 km 21.91 > ways 186 junctions 370 km 21.91 first  base {} rejects 1 0 seen {'edge': 1} left {}
+plain-14 LINES ways 291 junctions 579 km 35.37 > ways 290 junctions 577 km 35.36 first way:330 base {'shared': 1} rejects 1 0 seen {'edge': 1, 'flat': 1} left {}
+plain-15 record ways 223 junctions 444 km 26.94 > ways 223 junctions 444 km 26.94 first  base {} rejects 1 0 seen {'edge': 1} left {}
+plain-20 LINES ways 193 junctions 384 km 25.32 > ways 192 junctions 382 km 24.75 first way:103 base {'shared': 2} rejects 0 0 seen {'flat': 3, 'stand': 1} left {}
+plain-23 LINES ways 168 junctions 333 km 17.68 > ways 168 junctions 333 km 17.68 first way:65 base {'shared': 1} rejects 0 0 seen {'flat': 1} left {}
+plain-24 LINES ways 213 junctions 426 km 27.68 > ways 212 junctions 425 km 27.66 first way:232 base {'shared': 2} rejects 0 0 seen {'flat': 2, 'stand': 1} left {}
+plain-43 LINES ways 271 junctions 541 km 34.89 > ways 270 junctions 539 km 34.88 first way:299 base {'stubW': 1} rejects 0 0 seen {} left {}
+relief-1 LINES ways 193 junctions 386 km 21.84 > ways 195 junctions 390 km 22.90 first way:3 base {} rejects 0 0 seen {'flat': 2} left {}
+relief-2 LINES ways 290 junctions 588 km 40.16 > ways 289 junctions 583 km 40.07 first way:157 base {'shared': 2} rejects 0 0 seen {'flat': 2} left {}
+relief-3 LINES ways 246 junctions 492 km 30.56 > ways 248 junctions 497 km 31.46 first way:95 base {'shared': 2, 'stubW': 1} rejects 0 0 seen {'flat': 1, 'stand': 1} left {}
+relief-4 LINES ways 287 junctions 569 km 35.33 > ways 283 junctions 561 km 35.24 first way:140 base {'shared': 1} rejects 0 0 seen {'flat': 1} left {}
+relief-6 LINES ways 240 junctions 479 km 30.96 > ways 239 junctions 477 km 30.96 first way:280 base {'stubW': 1} rejects 0 0 seen {'flat': 1} left {}
+relief-8 LINES ways 221 junctions 443 km 23.86 > ways 212 junctions 422 km 23.18 first way:7 base {'shared': 1} rejects 1 0 seen {'edge': 2, 'flat': 1} left {}
+relief-10 LINES ways 282 junctions 565 km 36.29 > ways 281 junctions 563 km 36.28 first way:319 base {'shared': 1} rejects 0 0 seen {'flat': 2} left {}
+relief-11 record ways 264 junctions 526 km 31.05 > ways 264 junctions 527 km 31.05 first  base {'stand': 1} rejects 0 0 seen {'stand': 1} left {}
+relief-12 LINES ways 183 junctions 365 km 21.17 > ways 182 junctions 363 km 21.17 first way:207 base {'stubW': 1} rejects 0 0 seen {} left {}
+relief-16 LINES ways 175 junctions 350 km 17.00 > ways 177 junctions 356 km 17.93 first way:1 base {'shared': 1, 'stand': 1, 'stubW': 1} rejects 0 0 seen {'flat': 3, 'stand': 1} left {}
+relief-18 record ways 215 junctions 426 km 26.88 > ways 215 junctions 427 km 26.88 first  base {'stand': 1} rejects 0 0 seen {'stand': 1} left {}
+relief-19 LINES ways 232 junctions 462 km 27.52 > ways 231 junctions 460 km 27.52 first way:253 base {'stubW': 1} rejects 0 0 seen {} left {}
+relief-20 record ways 185 junctions 369 km 22.72 > ways 185 junctions 370 km 22.72 first  base {'shared': 1} rejects 0 0 seen {'flat': 1, 'stand': 1} left {}
+relief-22 LINES ways 285 junctions 570 km 39.28 > ways 284 junctions 568 km 39.28 first way:280 base {'stubW': 1} rejects 0 0 seen {} left {}
+relief-23 LINES ways 169 junctions 337 km 19.67 > ways 167 junctions 334 km 19.15 first way:68 base {'shared': 1, 'stand': 1} rejects 0 0 seen {'flat': 1, 'stand': 1} left {}
+relief-25 LINES ways 178 junctions 353 km 21.46 > ways 178 junctions 354 km 21.78 first way:142 base {'shared': 1} rejects 0 0 seen {'flat': 2} left {}
+relief-26 record ways 214 junctions 430 km 26.51 > ways 214 junctions 430 km 26.51 first  base {} rejects 1 0 seen {'edge': 1} left {}
+relief-30 record ways 262 junctions 526 km 32.86 > ways 262 junctions 528 km 32.86 first  base {'shared': 1, 'stand': 1} rejects 1 0 seen {'edge': 1, 'stand': 2} left {}
+river-1 LINES ways 207 junctions 407 km 23.06 > ways 207 junctions 407 km 23.06 first way:185 base {'shared': 1} rejects 0 0 seen {'flat': 1} left {}
+river-4 LINES ways 260 junctions 520 km 34.34 > ways 261 junctions 522 km 34.36 first way:133 base {} rejects 0 0 seen {'flat': 1} left {}
+river-5 LINES ways 316 junctions 630 km 40.21 > ways 313 junctions 624 km 40.18 first way:95 base {'shared': 2, 'stubW': 1} rejects 0 0 seen {'flat': 2} left {}
+river-9 LINES ways 218 junctions 437 km 26.60 > ways 217 junctions 435 km 26.59 first way:242 base {'stubW': 1} rejects 2 0 seen {'edge': 2} left {}
+river-10 LINES ways 290 junctions 575 km 36.92 > ways 289 junctions 575 km 36.89 first way:96 base {'shared': 3} rejects 0 0 seen {'flat': 1, 'stand': 2} left {}
+river-11 LINES ways 263 junctions 523 km 31.02 > ways 262 junctions 521 km 31.01 first way:1 base {} rejects 1 0 seen {'edge': 1, 'flat': 1, 'bend': 1} left {}
+river-12 LINES ways 179 junctions 360 km 22.75 > ways 178 junctions 358 km 22.74 first way:206 base {'shared': 1} rejects 2 2 seen {'flat': 1} left {}
+river-14 LINES ways 294 junctions 579 km 34.93 > ways 297 junctions 587 km 34.96 first way:1 base {} rejects 0 0 seen {'flat': 2} left {}
+river-15 LINES ways 230 junctions 457 km 27.37 > ways 231 junctions 459 km 27.39 first way:215 base {} rejects 1 0 seen {'edge': 1, 'flat': 2} left {}
+river-17 LINES ways 258 junctions 516 km 36.01 > ways 257 junctions 514 km 36.01 first way:264 base {'stubW': 1} rejects 0 0 seen {} left {}
+river-19 record ways 238 junctions 473 km 26.92 > ways 238 junctions 474 km 26.92 first  base {'stand': 1} rejects 0 0 seen {'stand': 1, 'flat': 1} left {}
+river-20 record ways 195 junctions 386 km 22.90 > ways 195 junctions 387 km 22.90 first  base {'stand': 1} rejects 0 0 seen {'stand': 1} left {}
+river-21 LINES ways 249 junctions 498 km 35.46 > ways 242 junctions 483 km 33.79 first way:7 base {'shared': 2, 'stand': 2} rejects 0 0 seen {'flat': 1, 'stand': 1} left {}
+river-22 record ways 320 junctions 634 km 41.98 > ways 320 junctions 635 km 41.98 first  base {'stand': 1} rejects 0 0 seen {'stand': 1} left {}
+river-24 LINES ways 203 junctions 404 km 26.60 > ways 203 junctions 404 km 26.63 first way:137 base {'shared': 1} rejects 1 0 seen {'edge': 1, 'flat': 2, 'bend': 1} left {}
+river-25 LINES ways 167 junctions 331 km 20.93 > ways 166 junctions 330 km 20.91 first way:76 base {'shared': 1} rejects 0 0 seen {'stand': 1, 'flat': 1} left {}
+river-26 LINES ways 210 junctions 420 km 26.56 > ways 208 junctions 416 km 26.51 first way:28 base {'shared': 1} rejects 0 0 seen {'flat': 2} left {}
+river-28 record ways 179 junctions 354 km 22.43 > ways 179 junctions 354 km 22.43 first  base {} rejects 1 0 seen {'edge': 1} left {}
+river-31 LINES ways 259 junctions 516 km 35.95 > ways 256 junctions 510 km 35.53 first way:1 base {'shared': 1} rejects 0 0 seen {'flat': 2} left {}
+river-32 record ways 175 junctions 346 km 20.49 > ways 175 junctions 347 km 20.49 first  base {'stand': 1} rejects 0 0 seen {'stand': 1} left {}
+river-34 LINES ways 254 junctions 510 km 32.98 > ways 255 junctions 512 km 33.00 first way:214 base {} rejects 1 1 seen {'flat': 1} left {}
+river-36 LINES ways 265 junctions 527 km 34.00 > ways 264 junctions 526 km 33.98 first way:1 base {'stand': 1} rejects 0 0 seen {'stand': 1, 'flat': 1} left {}
+river-38 record ways 189 junctions 374 km 23.35 > ways 189 junctions 374 km 23.35 first  base {} rejects 1 0 seen {'edge': 1} left {}
+river-39 record ways 170 junctions 339 km 21.49 > ways 170 junctions 340 km 21.49 first  base {'stand': 1} rejects 0 0 seen {'stand': 1} left {}
+small-5 record ways 101 junctions 197 km 9.43 > ways 101 junctions 197 km 9.43 first  base {} rejects 1 0 seen {'edge': 1} left {}

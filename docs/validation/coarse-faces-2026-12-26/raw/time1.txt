@@ -1,0 +1,16 @@
+lb 2.04 relief60 52 first 4247 5908 later 3811 4673
+lf 1.82 relief60 52 first 4523 6241 later 3853 4575
+lb 1.66 flat 28 first 4199 5563 later 3901 4522
+lf 1.47 flat 28 first 4449 6038 later 3962 4656
+lb 1.40 relief60 59 first 4712 6367 later 3840 4503
+lf 1.30 relief60 59 first 4500 6148 later 3929 4737
+lb 1.23 flat 7 first 4431 6151 later 3924 4410
+lf 1.17 flat 7 first 4334 5825 later 3810 4360
+lb 1.03 relief60 52 first 3951 5276 later 3788 4544
+lf 1.02 relief60 52 first 4216 5826 later 3745 4192
+lb 1.15 flat 28 first 4062 5295 later 3790 4369
+lf 1.11 flat 28 first 3983 5228 later 3811 4323
+lb 1.14 relief60 59 first 4140 5506 later 3720 4275
+lf 1.21 relief60 59 first 4361 5853 later 3777 4417
+lb 1.18 flat 7 first 4147 5478 later 3783 4405
+lf 1.19 flat 7 first 4123 5457 later 3980 4724

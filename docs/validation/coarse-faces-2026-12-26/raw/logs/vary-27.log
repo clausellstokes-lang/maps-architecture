@@ -1,0 +1,28 @@
+flat 67 rings=drawn 3.95 0//12ms  0//9ms  0//11ms  0//8ms  0//7ms  0//7ms  0//9ms  0//12ms  0//7ms  0//7ms  0//8ms  0//7ms  2//25ms  2//15ms  2//37ms
+flat 7 area=240 2.245 1//21ms  1//28ms  1//30ms  1//26ms  1//26ms  1//25ms  1//38ms  1//26ms  1//19ms  1//33ms  1//14ms  1//19ms  0//3ms  0//3ms  1//18ms
+flat 71 rings=drawn 6.435 1//32ms  1//31ms  1//32ms  1//31ms  1//32ms  1//32ms  1//37ms  1//37ms  1//39ms  1//47ms  1//31ms  1//35ms  0//12ms  1//11ms  1//36ms
+flat 73 rings=drawn 5.467 0/26.37/16ms  1//32ms  1//33ms  1//33ms  1//32ms  1//31ms  1//37ms  1//35ms  1//34ms  1//38ms  0/26.37/23ms  1//33ms  0//9ms  2//9ms  1//34ms
+flat 75 rings=drawn 6.222 1//59ms  1//42ms  1//42ms  1//36ms  1//42ms  1//38ms  1//36ms  1//37ms  1//43ms  1//51ms  1//42ms  1//30ms  0//9ms  5//16ms  1//38ms
+flat 79 rings=drawn 3.704 1//28ms  1//30ms  1//33ms  1//33ms  1//35ms  1//32ms  1//37ms  1//37ms  1//33ms  1//39ms  1//25ms  1//29ms  1//11ms  4//15ms  2//43ms
+flat 9 5.99 1//29ms  1//30ms  1//32ms  1//39ms  1//33ms  1//34ms  1//40ms  1//38ms  1//32ms  1//40ms  1//26ms  1//32ms  0//9ms  0//8ms  1//33ms
+flat 9 area=400 2.007 1//17ms  1//17ms  1//24ms  1//32ms  1//27ms  1//23ms  1//24ms  1//33ms  1//23ms  1//27ms  1//16ms  1//18ms  0//5ms  0//13ms  1//42ms
+relief3000 1 17.603 1//50ms  1//42ms  1//45ms  1//45ms  1//41ms  1//43ms  1//46ms  1//45ms  1//41ms  1//47ms  1//31ms  1//38ms  0//7ms  0//7ms  1//41ms
+relief3000 1 rings=drawn 15.548 1//50ms  1//51ms  1//90ms  1//76ms  1//63ms  1//94ms  1//80ms  1//104ms  1//62ms  1//88ms  1//39ms  1//63ms  0//14ms  2//15ms  1//71ms
+relief3000 10 14.533 2/31.75/69ms  2/31.75/67ms  2/31.71/79ms  2/31.71/78ms  3//104ms  3//111ms  2/31.71/97ms  3//142ms  3//95ms  3//122ms  3//65ms  3//85ms  0//7ms  0//7ms  3//104ms
+relief3000 10 rings=drawn 8.193 0/41.04/24ms  0/41.04/41ms  0/41.04/34ms  0/41.04/35ms  1//78ms  1//70ms  1//49ms  1//47ms  1//73ms  1//111ms  1//37ms  1//57ms  1//11ms  2//19ms  2//95ms
+relief3000 100 rings=drawn coarse=1 16.756 2/32.06/75ms  3//105ms  3//177ms  2//89ms  3//113ms  2//84ms  3//147ms  3//130ms  3//108ms  3//156ms  3//86ms  3//99ms  2//13ms  7//15ms  5//153ms
+relief3000 11 14.056 1/30.81/36ms  2//48ms  2//61ms  2//57ms  2//65ms  2//58ms  2//69ms  2//69ms  2//56ms  2//89ms  2//49ms  2//47ms  2//9ms  3//9ms  4//77ms
+relief3000 11 rings=drawn 9.405 0/28.35/26ms  1//39ms  1//42ms  1//41ms  1//41ms  1//42ms  1//45ms  1//46ms  1//42ms  1//53ms  1//40ms  1//38ms  1//13ms  4//14ms  2//57ms
+relief3000 12 rings=drawn 10.741 1/40.93/40ms  1/40.93/40ms  1/40.93/46ms  1/40.93/45ms  3//91ms  3//88ms  1/40.93/53ms  2//84ms  3//91ms  1/40.93/67ms  1/40.93/36ms  1/40.93/43ms  0//7ms  1//8ms  3//92ms
+relief3000 13 rings=drawn 15.726 3/30.2/76ms  4//113ms  4//131ms  3//111ms  4//129ms  3//109ms  4//232ms  4//183ms  5//148ms  5//207ms  4//83ms  4//110ms  0//8ms  0//9ms  4//126ms
+relief3000 14 18.389 0/31.47/24ms  0/31.47/22ms  0/31.47/47ms  0/31.47/33ms  1//62ms  1//58ms  1//41ms  1//41ms  1//60ms  1//79ms  1//36ms  1//47ms  0//7ms  0//7ms  1//59ms
+relief3000 14 rings=drawn 8.004 1/31.68/39ms  1//39ms  1//44ms  1//50ms  1//43ms  1//44ms  1//46ms  1//47ms  1//45ms  1//60ms  2//57ms  1//37ms  0//9ms  0//9ms  1//46ms
+relief3000 14 rings=drawn coarse=1 7.497 1/31.68/36ms  1//37ms  1//42ms  1//42ms  1//42ms  1//41ms  1//46ms  1//48ms  1//44ms  1//52ms  2//48ms  1//36ms  0//10ms  0//9ms  1//93ms
+relief3000 15 18.147 1//36ms  1//50ms  1//48ms  1//49ms  1//47ms  1//41ms  1//45ms  1//46ms  1//43ms  1//53ms  1//30ms  1//36ms  0//7ms  0//7ms  1//43ms
+relief3000 15 rings=drawn 13.318 1/26.35/45ms  1/26.35/45ms  1/26.35/64ms  1/26.35/61ms  2//81ms  2//69ms  2//76ms  2//68ms  2//69ms  2//96ms  1/26.35/36ms  2//60ms  0//10ms  2//10ms  2//72ms
+relief3000 16 rings=drawn 15.818 2/30.56/64ms  2/30.56/71ms  2/30.56/81ms  2/30.56/84ms  3//99ms  3//102ms  2/30.56/98ms  3//127ms  3//97ms  3//132ms  3//70ms  3//85ms  0//8ms  0//8ms  3//101ms
+relief3000 17 rings=drawn 14.877 4//112ms  4//128ms  4//144ms  4//147ms  4//149ms  4//144ms  4//199ms  4//189ms  4//148ms  3//180ms  4//104ms  4//133ms  0//11ms  2//12ms  4//149ms
+relief3000 18 rings=drawn 8.105 2/37.8/48ms  3//67ms  3//79ms  3//88ms  3//85ms  3//80ms  3//99ms  3//98ms  3//82ms  3//163ms  3//64ms  3//76ms  0//8ms  2//9ms  3//82ms
+relief3000 19 rings=drawn 19.762 1//60ms  1//59ms  1//61ms  1//62ms  1//62ms  1//62ms  1//73ms  1//72ms  1//62ms  1//74ms  1//57ms  1//55ms  0//11ms  4//13ms  1//64ms
+relief3000 2 rings=drawn 7.276 0//13ms  0//10ms  0//10ms  0//10ms  0//10ms  0//11ms  0//10ms  0//9ms  0//10ms  0//10ms  0//11ms  0//10ms  1//11ms  7//17ms  1//32ms
+done 27 54

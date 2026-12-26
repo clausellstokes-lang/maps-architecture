@@ -1,0 +1,21 @@
+flat 69 rings=drawn 5.635 2039 51   
+flat 7 area=300 2.741 1809 24   20.19 19.66
+flat 7 area=400 2.689 1829 32 closed  
+flat 70 rings=drawn 4.4 1509 36   
+flat 72 rings=drawn 6.055 4346 58   24.4 23.9
+flat 74 rings=drawn 6.656 4779 27   
+flat 76 rings=drawn 4.037 1771 57 closed  26.71
+flat 77 rings=drawn 6.275 4593 52 closed  
+flat 78 rings=drawn 4.003 1743 33   
+flat 8 area=240 1.388 781 30 closed  20.41
+flat 8 area=300 1.766 1036 17 closed  19.91 19.71
+flat 8 area=400 2.236 1565 15 closed  
+flat 80 rings=drawn 6.571 5037 43 closed  
+flat 9 area=240 1.386 782 19 closed  
+flat 9 area=300 1.478 923 12   24.69
+relief3000 5 rings=drawn 9.452 2946 87 closed  25.31 21.54
+relief3000 79 rings=drawn coarse=1 7.317 1887 75 closed  21.03
+relief60 1 rings=drawn 17.292 8202 196 closed  22.18
+relief60 1 test=1 2.004 807 18 closed  
+relief60 10 rings=drawn 5.776 1791 45 closed  
+done 510 530 errors 0

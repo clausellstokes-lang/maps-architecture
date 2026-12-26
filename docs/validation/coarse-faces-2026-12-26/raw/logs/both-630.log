@@ -1,0 +1,21 @@
+river 13 test=1 4.11 1757 14   
+river 14 test=1 1.73 438 6   7.89 6.84
+river 15 rings=drawn 9.092 5990 52 closed  23.64 20.97
+river 15 test=1 1.842 857 6   
+river 16 rings=drawn 7.991 4179 151 closed  
+river 16 test=1 1.812 580 7   4.54
+river 17 rings=drawn 8.404 5839 53 closed  24.61 23.58 22.49
+river 17 test=1 2.798 1412 7   
+river 18 rings=drawn 5.035 1646 35   
+river 18 test=1 1.581 309 14   8.71
+river 19 rings=drawn 7.984 5503 103 closed  22.58
+river 19 test=1 1.725 813 6   
+river 2 rings=drawn 4.873 1701 55 closed  21.85
+river 2 test=1 2.055 311 12   
+river 20 rings=drawn 9.69 6445 55 closed  
+river 20 test=1 2.146 1012 11   
+river 202 5.265 1975 44 closed  23.61 20.6
+river 21 rings=drawn 8.538 5826 70 closed  
+river 21 test=1 1.512 775 13 closed  
+river 22 test=1 1.389 344 6   8.8
+done 630 650 errors 0
