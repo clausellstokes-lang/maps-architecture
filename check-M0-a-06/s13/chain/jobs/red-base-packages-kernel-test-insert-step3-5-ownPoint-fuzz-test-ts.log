@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s13/mb
+
+stdout | test/insert/step3-5/ownPoint.fuzz.test.ts > B-FUZZ insertChain: the kind own-point (round S21, LINE 4) > own points on another chain's run, then the chains taken away in random order: every own point keeps its row while it is due one, no row stands idle, the arena valid
+B-FUZZ insertChain own-point: a chain gone 213, a stretch up to a point 133, a stretch 196, across, again 108, across 365, along, again 159, along 536, base, again 3, base 1168, bent, again 86, bent 347, clearFiner 147, crosses at a point, again 58, crosses at a point 229, ends at a point, again 110, ends at a point 312, rekey 356, rider, again 60, rider 228, the base gone 718, the end chain gone 259, warp 305; refused: insert E_DEGENERATE 12, insert E_KEPT 637, remove: a vertex of a coarser level (N-s11-5) 3, remove: clearance (Q237) 1, stretch: a vertex of a coarser level (N-s11-5) 1, stretch: no stretch 243
+
+ ✓ |kernel| test/insert/step3-5/ownPoint.fuzz.test.ts (1 test) 11378ms
+   ✓ B-FUZZ insertChain: the kind own-point (round S21, LINE 4) (1)
+     ✓ own points on another chain's run, then the chains taken away in random order: every own point keeps its row while it is due one, no row stands idle, the arena valid 11376ms
+stdout | test/insert/step3-5/ownPoint.fuzz.test.ts > B-FUZZ insertChain: the kind own-point (round S21, LINE 4) > own points on another chain's run, then the chains taken away in random order: every own point keeps its row while it is due one, no row stands idle, the arena valid
+B-FUZZ insertChain own-point: a chain gone 213, a stretch up to a point 133, a stretch 196, across, again 108, across 365, along, again 159, along 536, base, again 3, base 1168, bent, again 86, bent 347, clearFiner 147, crosses at a point, again 58, crosses at a point 229, ends at a point, again 110, ends at a point 312, rekey 356, rider, again 60, rider 228, the base gone 718, the end chain gone 259, warp 305; refused: insert E_DEGENERATE 12, insert E_KEPT 637, remove: a vertex of a coarser level (N-s11-5) 3, remove: clearance (Q237) 1, stretch: a vertex of a coarser level (N-s11-5) 1, stretch: no stretch 243
+
+ ✓ |kernel-tiny| test/insert/step3-5/ownPoint.fuzz.test.ts (1 test) 11161ms
+   ✓ B-FUZZ insertChain: the kind own-point (round S21, LINE 4) (1)
+     ✓ own points on another chain's run, then the chains taken away in random order: every own point keeps its row while it is due one, no row stands idle, the arena valid 11159ms
+
+ Test Files  2 passed (2)
+      Tests  2 passed (2)
+   Start at  20:59:24
+   Duration  25.43s (tests 90%, transform 9%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s13/chain/jobs/red-base-packages-kernel-test-insert-step3-5-ownPoint-fuzz-test-ts.json

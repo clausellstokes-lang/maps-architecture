@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-13/s4/mirror/plat
+
+ ✓ |kernel| test/warp/bfuzz.test.ts (4 tests) 51049ms
+   ✓ B-FUZZ: random fields over random arrangements (warp) (4)
+     ✓ 10000 cases: every committed step valid, held vertices unmoved, ≤ 8 halvings, a no-op writes nothing 51010ms
+ ✓ |kernel| test/warp/simplify-oracle.test.ts (9 tests) 4009ms
+   ✓ simplify equals its plain form on families of chains (3)
+     ✓ walks of up to 40 points, open and closed, with obstacles and pins 770ms
+     ✓ walks on a few lattice points: repeated points, folds, touches, and ties of area at every step 612ms
+   ✓ simplify equals its plain form, case by case (6)
+     ✓ a ring of 2 000 vertices among 5 000 obstacle vertices, with under a hundredth of the exact tests 2548ms
+ ✓ |kernel| test/warp/fixtures.test.ts (59 tests) 538ms
+ ✓ |kernel| test/warp/simplify.test.ts (12 tests) 672ms
+   ✓ simplify: B-FUZZ (random chains — every output a simple sub-sequence keeping ends and pins) (1)
+     ✓ random walks, closed and open, with random obstacles 650ms
+ ✓ |kernel| test/warp/validate.test.ts (15 tests) 149ms
+ ✓ |kernel| test/warp/smooth.test.ts (5 tests) 76ms
+
+ Test Files  6 passed (6)
+      Tests  104 passed (104)
+   Start at  23:09:47
+   Duration  59.71s (tests 96%, transform 2%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-13/s4/mut/L3f-near.json

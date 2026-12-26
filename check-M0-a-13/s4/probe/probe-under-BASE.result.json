@@ -1,0 +1,14 @@
+{
+ "rc": 1,
+ "tests": 12,
+ "failed": [
+  "P1 \u2014 LINE 1 (Q196): the review's probe S2, rebuilt S2 T-first dy=1: j unflagged and listed; after the removals j stands and the spine keeps its warped route",
+  "P1 \u2014 LINE 1 (Q196): the review's probe S2, rebuilt S2 T-first dy=30: j unflagged and listed; after the removals j stands and the spine keeps its warped route",
+  "P1 \u2014 LINE 1 (Q196): the review's probe S2, rebuilt S2 rider-first dy=1: j unflagged and listed; after the removals j stands and the spine keeps its warped route",
+  "P1 \u2014 LINE 1 (Q196): the review's probe S2, rebuilt S2 rider-first dy=30: j unflagged and listed; after the removals j stands and the spine keeps its warped route",
+  "P1 \u2014 LINE 1 (Q196): the review's probe S2, rebuilt (b') through a finer vertex of the run: the mover's walk passes an L2 foot on the spine and reaches the junction beside a rider",
+  "P3 \u2014 LINE 3 (Q263): the committed step leaves the finer vertex within the bound, whichever end moved the moving end is route.b: one halving, the vertex within the bound after the commit",
+  "P3 \u2014 LINE 3 (Q263): the committed step leaves the finer vertex within the bound, whichever end moved the moving end is route.a: one halving, the vertex within the bound after the commit"
+ ],
+ "what": "no mutation"
+}

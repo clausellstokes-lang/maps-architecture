@@ -1,0 +1,12 @@
+/home/user/maps-architecture/plat/packages/testkit/test/constructive/halvings.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/constructive/indexes.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/constructive/numeric.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/constructive/profiles.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/constructive/replay.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/crosshost/answers.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/crosshost/blocked.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/crosshost/browser-stub.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/crosshost/carried.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/crosshost/digest.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/crosshost/fixture.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/crosshost/kat-anchor.test.ts

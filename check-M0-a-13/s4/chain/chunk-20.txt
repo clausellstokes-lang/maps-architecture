@@ -1,0 +1,12 @@
+/home/user/maps-architecture/plat/packages/layout/test/infill/planner/corner.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/planner/determinism.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/planner/ends.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/planner/faceset.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/planner/fillet.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/planner/frame.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/planner/holed.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/planner/sides.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/planner/start.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/planner/tau.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/pipeline/base/door.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/pipeline/base/guard.test.ts

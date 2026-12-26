@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |site| test/water/hardening-s4.test.ts (6 tests) 14563ms
+   ✓ Q114: a bank outfall the snap moves across a hydro cell edge takes the cell holding its moved point (2)
+     ✓ seed 1 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 395ms
+     ✓ seed 2 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 380ms
+   ✓ Q122 (S1): a ring the clean leaves under SLIVER_AREA_CM2 is dropped before the proofs — relief-3000 seed 184 commits (2)
+     ✓ relief-3000 (default configuration) seed 184: the river's fast ring refused `a pocket inside a pocket`, the kernel's ring commits — S1 no longer refuses the lawful river 13445ms
+ ✓ |site| test/water/hardening-s5.test.ts (4 tests) 10ms
+ ✓ |site| test/water/outfalls-rows.test.ts (8 tests) 6824ms
+   ✓ a body's cells by rows give the outfalls the reading of every side gives: hand-built water (5)
+     ✓ rings drawn on the half-cell lattice, crossing themselves or not 1555ms
+   ✓ the river fixtures' outfalls (3)
+     ✓ seed 2, rolling: the same list, no centre read against every side 966ms
+     ✓ seed 5, hilly: the same list, no centre read against every side 3240ms
+ ✓ |site| test/water/outfalls.test.ts (7 tests) 13ms
+ ✓ |site| test/water/references-row.test.ts (9 tests) 1323ms
+   ✓ Q31: S1 evaluates and reports its declared stage-end row references-resolve (9)
+     ✓ the honest twin: one evaluation reported, passing (the line reads pass with count 1); the row finds zero problems over the committed references 403ms
+ ✓ |site| test/water/rings.test.ts (12 tests) 18ms
+ ✓ |site| test/water/slow-rings.test.ts (19 tests) 1880ms
+   ✓ Q20 class A: the lawful SMALL_RIVER river commits on the seeds S1 refused (N-56 (1)) (7)
+     ✓ seed 2651453823: S1 commits the river on the kernel's proved ring, every hard row green, its shore clear 383ms
+ ✓ |site| test/water/stage.test.ts (10 tests) 2309ms
+   ✓ §4.1's S1 row under a hand-built StageContext (C-0123) (10)
+     ✓ the outer ring is the first L0 chain, committed alone: every L0 face has a boundary before any water exists 305ms
+     ✓ deterministic: two runs on fresh arenas give the same arena, water, sites, land and outfalls 1085ms
+ ✓ |tables| test/cell/cell.test.ts (75 tests) 37ms
+ ✓ |tables| test/data/census.test.ts (5 tests) 13ms
+ ✓ |tables| test/data/golden.test.ts (14 tests) 9ms
+ ✓ |tables| test/data/tables.test.ts (34 tests) 57ms
+
+ Test Files  12 passed (12)
+      Tests  203 passed (203)
+   Start at  22:21:21
+   Duration  37.60s (tests 75%, transform 14%, import 10%, setup 1%)
+
+  Transform  |tables| transforming modules took 2.10s · 62% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-13-fix-s4/chain/rel/part-26.json

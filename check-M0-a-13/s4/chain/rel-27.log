@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |tables| test/loader/bands.test.ts (15 tests) 29ms
+ ✓ |tables| test/loader/loader.test.ts (44 tests) 35ms
+ ✓ |tables| test/loader/ladder.test.ts (24 tests) 58ms
+ ✓ |tables| test/scaffold/smoke.test.ts (3 tests) 10ms
+ ✓ |tables| test/data/golden.test.ts (14 tests) 9ms
+ ✓ |tables| test/data/tables.test.ts (34 tests) 58ms
+ ✓ |tables| test/workLimits/law.test.ts (13 tests) 85ms
+ ✓ |tables| test/workLimits/report.test.ts (5 tests) 259ms
+ ✓ |tables| test/workLimits/table.test.ts (40 tests) 196ms
+ ✓ |testkit| test/constructive/coverage.test.ts (9 tests) 32ms
+ ✓ |testkit| test/constructive/deferred.test.ts (60 tests) 75ms
+ ✓ |testkit| test/constructive/cases.test.ts (327 tests) 3825ms
+   ✓ every M0 case's generator, 1000 draws (139)
+     ✓ limit/cap-rebuild-threshold yields lattice input snap accepts, its witness holding 313ms
+
+ Test Files  12 passed (12)
+      Tests  588 passed (588)
+   Start at  00:34:33
+   Duration  11.10s (transform 62%, tests 19%, import 17%, setup 2%)
+
+  Transform  |tables| transforming modules took 5.35s · 61% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+  Transform  |testkit| transforming modules took 9.60s · 62% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-13/s4/chain/rel-27.json

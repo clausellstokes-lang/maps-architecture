@@ -1,0 +1,55 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/field.test.ts (8 tests) 352ms
+ ✓ |layout| test/siting/fixture.test.ts (11 tests) 497ms
+   ✓ the land law (§4.2 S3 (4)) (4)
+     ✓ takes stage 1's land: 7 gates at the fixture's 137.5 ha, and the slice draws that many 408ms
+ ✓ |layout| test/siting/fwall.test.ts (10 tests) 1686ms
+   ✓ F-WALL's gate rungs (C-0085) (10)
+     ✓ a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to the rim (N-c1c-3) 464ms
+     ✓ a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 602ms
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1339ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (10)
+     ✓ seed 1: N gates, each on the level set at its route's first point at T = t₁, none shared 339ms
+ ✓ |layout| test/siting/geom.test.ts (4 tests) 271ms
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 8615ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 666ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: an edge is held against under a twentieth of the sides of the rings its box meets 7493ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 4053ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ covers the frame: every node inside it, about one per s² · √3 ÷ 2 of its area; the rim on its edge 335ms
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 1764ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 1246ms
+ ✓ |layout| test/siting/levelset.test.ts (18 tests) 1831ms
+   ✓ the stage-1 level set (C-0017) (18)
+     ✓ seed 1: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 586ms
+     ✓ seed 7: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 398ms
+     ✓ seed 20251005: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 408ms
+ ✓ |layout| test/siting/picks.test.ts (11 tests) 660ms
+   ✓ nested picks (§4.2 S3 (4)) (7)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 318ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 2206ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 1359ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 353ms
+ ✓ |layout| test/siting/rings.test.ts (7 tests) 5649ms
+   ✓ the walls drawn by the town's key (4)
+     ✓ is the town's own whatever its size and its frame, and the run's as the bare fixture's 5293ms
+ ✓ |layout| test/siting/rounded.test.ts (23 tests) 4827ms
+   ✓ landShare: the weight of the chosen land over the weight of the ground (4)
+     ✓ the same nodes in another order of indices give the same shares, bit for bit 484ms
+   ✓ the land is the nearest any level gives (4)
+     ✓ over 200 drawn connected choices, with water, held nodes and land asked beside what was chosen 1071ms
+     ✓ at the jump, where a part cut off joins again whole, the smaller miss is taken: less land or more 1944ms
+   ✓ the shapes, flat ground, a reach of 150 m (9)
+     ✓ the flat fixture's stage 1: the same land, and the points on the roads gone 853ms
+
+ Test Files  12 passed (12)
+      Tests  150 passed (150)
+   Start at  22:18:41
+   Duration  43.75s (tests 76%, import 15%, transform 9%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-13-fix-s4/chain/rel/part-22.json

@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s13/m0/plat
+
+ ✓ |model| test/digest/canonical.test.ts (2 tests) 4ms
+ ✓ |model| test/digest/leaf.test.ts (18 tests) 29ms
+ ✓ |model| test/digest/model.test.ts (64 tests) 968ms
+ ✓ |model| test/digest/records.test.ts (9 tests) 7859ms
+   ✓ the synthetic schema-shaped CITY workload (C-0015) (2)
+     ✓ runs: both trees built, finalised and recomputed, equal 3361ms
+   ✓ the bars' harness and record shape (timing phase only) (1)
+     ✓ emits its record, stamped contended here, with the oracle run alongside 2108ms
+   ✓ naming records and the persisted roots (2)
+     ✓ the persisted roots of syntheticCity(1) are the golden's: the model root and layers, the records root and nodes (N-c1-3) 2202ms
+ ✓ |model| test/match/assign.test.ts (17 tests) 345ms
+ ✓ |model| test/match/carry.test.ts (4 tests) 256ms
+ ✓ |model| test/identity/address.test.ts (9 tests) 115ms
+ ✓ |model| test/identity/city.test.ts (3 tests) 3131ms
+   ✓ §6.1 distinctness: lineage hashes distinct over a synthetic city of more than 10⁵ entities (3)
+     ✓ mints more than 10⁵ entities with 0 lineage-hash collisions in the census 1791ms
+     ✓ holds a pair differing in each lane alone, so the census guards every lane of the encoder 1308ms
+ ✓ |model| test/identity/lineage.test.ts (12 tests) 59ms
+ ✓ |model| test/identity/mint.test.ts (25 tests) 487ms
+   ✓ §6.3: collisions resolved identically under any input order, by the batch’s lineage hashes (1)
+     ✓ equals the oracle and is unmoved by any permutation of the records, the live set and the tombstones 459ms
+ ✓ |site| test/water/slow-rings.test.ts (19 tests) 1931ms
+   ✓ Q20 class A: the lawful SMALL_RIVER river commits on the seeds S1 refused (N-56 (1)) (7)
+     ✓ seed 2651453823: S1 commits the river on the kernel's proved ring, every hard row green, its shore clear 383ms
+ ✓ |site| test/water/stage.test.ts (10 tests) 2615ms
+   ✓ §4.1's S1 row under a hand-built StageContext (C-0123) (10)
+     ✓ the outer ring is the first L0 chain, committed alone: every L0 face has a boundary before any water exists 427ms
+     ✓ deterministic: two runs on fresh arenas give the same arena, water, sites, land and outfalls 1160ms
+
+ Test Files  12 passed (12)
+      Tests  192 passed (192)
+   Start at  20:26:52
+   Duration  27.04s (tests 70%, transform 16%, import 13%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s13/chain/jobs/r38.json

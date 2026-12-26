@@ -1,0 +1,51 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s13/mb
+
+stdout | test/arr/bands/dryrun.test.ts > kerb(F) is a dry-run on the real arena: no scratch arrangement, one savepoint, nothing left behind (C-0417; KI-12) > B-FUZZ’s networks (a fixed sample of bfuzz.test.ts’s chords, seed 20261019): every read, refused or not
+dry-run census: 200 reads on 100 networks, 180 laid parts (one savepoint each), 0 arenas built
+
+ ❯ |kernel| test/arr/bands/dryrun.test.ts (10 tests | 1 failed) 2123ms
+   ✓ kerb(F) is a dry-run on the real arena: no scratch arrangement, one savepoint, nothing left behind (C-0417; KI-12) (4)
+     ✓ the fusion fixture’s faces (CITY seeds 3/33/44, vertexcontact-faces.json) 366ms
+     ✓ the dead-end fixture’s faces (deadend-faces.json) 133ms
+     ✓ B-FUZZ’s networks (a fixed sample of bfuzz.test.ts’s chords, seed 20261019): every read, refused or not 1220ms
+     ✓ the overlay must be open: a shell transaction is a programming error (openTx), never a read on a bare arena 3ms
+   ✓ the dry-run labels against the parts as the arena holds them, never the clipped input ring (C-0417; B-ME) (3)
+     ✓ draw 532 (seed 20261011): the corner face an attracted run end leaves outside the held part is kerb at S8 and a block at S9 29ms
+     ✓ draw 275 (seed 20261011): the face between a strip’s input edge and its held edge is kerb at S8 and a block at S9 84ms
+     ✓ draw 71 (seed 20261011): bandUnion’s L3 read keeps the corner face its band’s held cycle leaves out 13ms
+   ❯ the held cycle runs along the part’s row edges, never the chords between its placed vertices (C-0417; B-ME2) (3)
+     ✓ draw 1682 (seed 20261011): face 0’s small corner ring is kerb at S8 and a block at S9 34ms
+     ✓ draw 3213 (seed 20261011): face 0’s kerb is the ring beside the held edges and a block at S9 131ms
+     × draws 389 and 1109 (seed 20261011): a face the held parts cover reads EMPTY and corridorUnion commits it whole to the band (S8 ≡ S9) 107ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/dryrun.test.ts > the held cycle runs along the part’s row edges, never the chords between its placed vertices (C-0417; B-ME2) > draws 389 and 1109 (seed 20261011): a face the held parts cover reads EMPTY and corridorUnion commits it whole to the band (S8 ≡ S9)
+AssertionError: expected [ 2 ] to deeply equal [ 1, 2 ]
+
+- Expected
++ Received
+
+  [
+-   1,
+    2,
+  ]
+
+ ❯ test/arr/bands/dryrun.test.ts:314:44
+    312|     expect(d1109.kerbs.get(1)).toEqual([]);
+    313|     expect(d1109.blocksIn.has(1)).toBe(false);
+    314|     expect([...d1109.cu.wholeBand].sort()).toEqual([1, 2]);
+       |                                            ^
+    315|     expect(d1109.cu.blocks.length).toBe(1);
+    316|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  20:54:51
+   Duration  3.79s (tests 58%, transform 35%, import 6%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s13/chain/jobs/red-base-packages-kernel-test-arr-bands-dryrun-test-ts.json

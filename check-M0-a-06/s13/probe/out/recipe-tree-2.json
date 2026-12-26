@@ -1,0 +1,18 @@
+{
+ "drawnT": {
+  "equal": 1600
+ },
+ "drawnX": {
+  "equal": 1599,
+  "removal E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#.#)": 1
+ },
+ "everyT": {
+  "equal": 3894
+ },
+ "everyX": {
+  "equal": 3822
+ },
+ "first": [
+  "drawn X 1835450333: removal E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#.#)"
+ ]
+}

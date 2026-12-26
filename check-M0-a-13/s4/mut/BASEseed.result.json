@@ -1,0 +1,9 @@
+{
+ "rc": 1,
+ "tests": 4,
+ "failed": [
+  "B-FUZZ: random fields over random arrangements (warp) 1000 cases: every committed step valid, held vertices unmoved, \u2264 8 halvings, a no-op writes nothing",
+  "B-FUZZ: random fields over random arrangements (warp) a found case: a finer vertex that stands still while the lower end of its route steps aside halves once more (Q263)"
+ ],
+ "what": "no mutation"
+}

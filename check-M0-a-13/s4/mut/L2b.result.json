@@ -1,0 +1,17 @@
+{
+ "rc": 1,
+ "tests": 63,
+ "failed": [
+  "\u00a73.6: a slide keeps attractCm from every held vertex on its fixed route control: the same drag with way:2 unlocked (its foot outside the region) lands 25 cm from the foot",
+  "\u00a73.10's placement bound at the step: a re-seat placed before an end of its own route that is placed elsewhere the re-seat reads the sliding end at its rounded target, the end steps aside, the bound fails and the step halves once",
+  "\u00a73.10's placement bound at the step: a finer vertex an end of whose route is placed after it (Q263) the upper end moves: the vertex is re-seated onto its own place on the rounded target, the end steps aside, the step halves",
+  "\u00a73.10's placement bound at the step: a finer vertex an end of whose route is placed after it (Q263) the lower end moves: its rounded target is its own place, so the vertex is not re-seated at all, and the end steps aside",
+  "\u00a73.10's placement bound at the step: a finer vertex an end of whose route is placed after it (Q263) neither end moves in the end: the vertex went to the end's rounded target, and the end stepped back to where it stood",
+  "\u00a73.6 order within a step: a rounded target on a tie, read through the warp's door (y, then x) a re-seat whose target is x.5 rounds to the lower x, and the re-seat placed before it reads that point",
+  "the placement rule's work: every candidate charged to insert.placementCandidates (N-r10c-1) the slide beside an unlocked foot (W_PLACED): its nearest point and the band points nearer 2 090 than 2 075",
+  "the placement rule's work: every candidate charged to insert.placementCandidates (N-r10c-1) a point test (i) refuses is charged before it is tested: the shore's end in the band of a slide clamped beside it (N-s1c-1)",
+  "the placement rule's band reaches attractCm inclusive: a slide seated on the one point exactly 26 cm from P (N-s1c-2) the junction clamped to P = (26, 2 000) beside an unlocked foot at (27, 2 000) slides to (52, 2 000), 26 cm from P",
+  "the band on a vertical route: only the steep branch gives one, the other divides by nothing (N-s3c-1) the junction clamped to P = (2 000, 26) beside an unlocked foot at (2 000, 27) slides to (2 000, 52)"
+ ],
+ "what": "the test inverted"
+}

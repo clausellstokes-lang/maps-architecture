@@ -1,0 +1,12 @@
+/home/user/maps-architecture/plat/packages/site/test/hydro/river.test.ts
+/home/user/maps-architecture/plat/packages/site/test/hydro/strategy.test.ts
+/home/user/maps-architecture/plat/packages/site/test/hydro/surface.test.ts
+/home/user/maps-architecture/plat/packages/site/test/scaffold/smoke.test.ts
+/home/user/maps-architecture/plat/packages/site/test/terrain/primitives.test.ts
+/home/user/maps-architecture/plat/packages/site/test/terrain/range.test.ts
+/home/user/maps-architecture/plat/packages/site/test/terrain/raster.test.ts
+/home/user/maps-architecture/plat/packages/site/test/terrain/relief-bar.test.ts
+/home/user/maps-architecture/plat/packages/site/test/terrain/resources.test.ts
+/home/user/maps-architecture/plat/packages/site/test/terrain/sampler.test.ts
+/home/user/maps-architecture/plat/packages/site/test/terrain/strategy.test.ts
+/home/user/maps-architecture/plat/packages/site/test/water/crossings.test.ts

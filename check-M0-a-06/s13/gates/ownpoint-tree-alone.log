@@ -1,0 +1,56 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s13/mu3
+
+ ❯ |kernel| test/insert/step3-5/ownPoint.fuzz.test.ts (1 test | 1 failed) 11417ms
+   ❯ B-FUZZ insertChain: the kind own-point (round S21, LINE 4) (1)
+     × own points on another chain's run, then the chains taken away in random order: every own point keeps its row while it is due one, no row stands idle, the arena valid 11415ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/ownPoint.fuzz.test.ts > B-FUZZ insertChain: the kind own-point (round S21, LINE 4) > own points on another chain's run, then the chains taken away in random order: every own point keeps its row while it is due one, no row stands idle, the arena valid
+Error: Property failed after 755 tests
+{ seed: 7702513, path: "754", endOnFailure: true }
+Counterexample: [1296934921]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/ownPoint.fuzz.test.ts:108:8
+    106|     const refused = new Map<string, number>();
+    107|     const add = (m: Map<string, number>, k: string): void => void m.se…
+    108|     fc.assert(
+       |        ^
+    109|       fc.property(fc.integer({ min: 1, max: 0x7fffffff }), (seed) => {
+    110|         const rnd = generator(seed);
+
+Caused by: AssertionError: {"op":"rekey","what":"rekey","entity":"own:0","to":"own:2"}: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "a missing shape row: own:2 at (1461, 2000) L1",
++ ]
+
+ ❯ test/insert/step3-5/ownPoint.fuzz.test.ts:140:42
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/insert/step3-5/ownPoint.fuzz.test.ts:108:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  19:18:23
+   Duration  12.96s (tests 90%, transform 8%, import 2%)
+

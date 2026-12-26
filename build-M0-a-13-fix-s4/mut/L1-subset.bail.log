@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-13-fix-s4/plat
+
+ ❯ |kernel| test/warp/fixtures.test.ts (59 tests | 1 failed) 450ms
+   ❯ §3.6 (b′) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196) (8)
+     × a rider on each side, no side's rows among the other's: the spine's own row is the run 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/warp/fixtures.test.ts > §3.6 (b′) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196) > a rider on each side, no side's rows among the other's: the spine's own row is the run
+AssertionError: expected [] to deeply equal [ 7 ]
+
+- Expected
++ Received
+
+- [
+-   7,
+- ]
++ []
+
+ ❯ test/warp/fixtures.test.ts:667:74
+    665|     const j = vertexAtPoint(p, 2000, 2000);
+    666|     expect(p.vertices.flags[j] & VERTEX_SPLIT).toBe(VERTEX_SPLIT);
+    667|     expect(report(warpBatch(p, 1, drag(0, 1), beside)).report.unflagge…
+       |                                                                          ^
+    668|     for (const e of ['way:2', 'way:3', 'way:5']) remove(p, e);
+    669|     expect(vertexAtPoint(p, 2000, 2000)).toBe(j);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (6)
+      Tests  1 failed | 35 passed (59)
+   Start at  21:21:58
+   Duration  2.11s (transform 65%, tests 23%, import 10%, setup 2%)
+

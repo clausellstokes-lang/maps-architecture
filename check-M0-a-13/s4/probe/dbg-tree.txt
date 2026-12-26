@@ -1,0 +1,2 @@
+DBG two chains (way:1 turns north): W ["way/way:1"] N ["way/way:1","way/way:2"] S ["way/way:2"]; flagged true; moves free 1000,2000->1000,2030; unflagged [2000,2000]; after the removals V STAYS
+DBG three chains (way:3 rides way:1 and turns north): W ["way/way:1","way/way:3"] N ["way/way:2","way/way:3"] S ["way/way:2"]; flagged true; moves free 1000,2000->1000,2030; unflagged [2000,2000]; after the removals V STAYS

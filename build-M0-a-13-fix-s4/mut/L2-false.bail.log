@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-13-fix-s4/plat
+
+ ❯ |kernel| test/warp/fixtures.test.ts (59 tests | 1 failed) 145ms
+   ❯ §3.6: a slide keeps attractCm from every held vertex on its fixed route (3)
+     × control: the same drag with way:2 unlocked (its foot outside the region) lands 25 cm from the foot 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/warp/fixtures.test.ts > §3.6: a slide keeps attractCm from every held vertex on its fixed route > control: the same drag with way:2 unlocked (its foot outside the region) lands 25 cm from the foot
+AssertionError: expected [ 'slide 2045,2000' ] to deeply equal [ 'slide 2075,2000' ]
+
+- Expected
++ Received
+
+  [
+-   "slide 2075,2000",
++   "slide 2045,2000",
+  ]
+
+ ❯ test/warp/fixtures.test.ts:176:72
+    174|     // The foot (outside the region) stays but is not held: the placem…
+    175|     // minEdge from it.
+    176|     expect(r.report.moves.map((m) => `${m.kind} ${m.to.x},${m.to.y}`))…
+       |                                                                        ^
+    177|     healthy(p);
+    178|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (6)
+      Tests  1 failed | 8 passed (59)
+   Start at  21:22:26
+   Duration  1.67s (transform 76%, import 12%, tests 10%, setup 2%)
+

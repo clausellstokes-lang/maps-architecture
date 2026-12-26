@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-13/s4/mirror/plat
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 3 skipped (4)
+   Start at  23:02:35
+   Duration  53.51s (tests 97%, transform 2%)
+

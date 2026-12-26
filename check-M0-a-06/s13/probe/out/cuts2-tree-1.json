@@ -1,0 +1,19 @@
+{
+ "sequences": 4000,
+ "skipped": 0,
+ "cuts": 5735,
+ "cutRefused": 0,
+ "removals": 15522,
+ "removalRefused": 0,
+ "invalid": 0,
+ "throws": 0,
+ "equal": 3996,
+ "left": 4,
+ "refusals": [],
+ "leftSeqs": [
+  "800:0",
+  "2815:0",
+  "2835:1",
+  "3895:0"
+ ]
+}

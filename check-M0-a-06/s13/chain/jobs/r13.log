@@ -1,0 +1,59 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s13/m0/plat
+
+stdout | test/tx/write-door.test.ts > the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts > every store into a column is the door's or an allowlisted one, and no allowlist entry is stale
+write-door guard: 587 files, 169 column stores; allowlisted by function: 
+packages/kernel/src/index/spatial.ts:204 [bulk] (attachIndex) p.indexHome.vertex.fill(-1)
+packages/kernel/src/index/spatial.ts:205 [bulk] (attachIndex) p.indexHome.edge.fill(-1)
+packages/kernel/src/index/spatial.ts:206 [bulk] (attachIndex) col.fill(-1)
+packages/layout/src/pipeline/runner.ts:379 [store] (run > batch) p.faces[lv.level].stage[f] = rank
+
+ ✓ |kernel| test/tx/write-door.test.ts (3 tests) 7331ms
+   ✓ the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts (2)
+     ✓ every store into a column is the door's or an allowlisted one, and no allowlist entry is stale 6734ms
+   ✓ the guard's mutants: a planted probe read through the same compiler host (1)
+     ✓ names every form — dotted, compound, ++, chained index, alias, destructured alias, for-of alias, bulk, subarray view, a column passed to a storing helper, replacement, and a store under a non-kernel package — and never a door call or a count 590ms
+ ✓ |kernel| test/tx/shape.test.ts (30 tests) 728ms
+ ✓ |kernel| test/warp/bfuzz.test.ts (3 tests) 7675ms
+   ✓ B-FUZZ: random fields over random arrangements (warp) (3)
+     ✓ 1000 cases: every committed step valid, held vertices unmoved, ≤ 8 halvings, a no-op writes nothing 7637ms
+ ✓ |kernel| test/warp/fixtures.test.ts (47 tests) 523ms
+ ✓ |kernel| test/warp/simplify-oracle.test.ts (9 tests) 4126ms
+   ✓ simplify equals its plain form on families of chains (3)
+     ✓ walks of up to 40 points, open and closed, with obstacles and pins 859ms
+     ✓ walks on a few lattice points: repeated points, folds, touches, and ties of area at every step 775ms
+   ✓ simplify equals its plain form, case by case (6)
+     ✓ a ring of 2 000 vertices among 5 000 obstacle vertices, with under a hundredth of the exact tests 2359ms
+ ✓ |kernel| test/warp/simplify.test.ts (12 tests) 176ms
+ ✓ |kernel| test/warp/smooth.test.ts (5 tests) 132ms
+ ✓ |kernel| test/warp/validate.test.ts (15 tests) 180ms
+stdout | test/tx/write-door.test.ts > the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts > every store into a column is the door's or an allowlisted one, and no allowlist entry is stale
+write-door guard: 587 files, 169 column stores; allowlisted by function: 
+packages/kernel/src/index/spatial.ts:204 [bulk] (attachIndex) p.indexHome.vertex.fill(-1)
+packages/kernel/src/index/spatial.ts:205 [bulk] (attachIndex) p.indexHome.edge.fill(-1)
+packages/kernel/src/index/spatial.ts:206 [bulk] (attachIndex) col.fill(-1)
+packages/layout/src/pipeline/runner.ts:379 [store] (run > batch) p.faces[lv.level].stage[f] = rank
+
+ ✓ |kernel-tiny| test/tx/write-door.test.ts (3 tests) 7292ms
+   ✓ the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts (2)
+     ✓ every store into a column is the door's or an allowlisted one, and no allowlist entry is stale 6770ms
+   ✓ the guard's mutants: a planted probe read through the same compiler host (1)
+     ✓ names every form — dotted, compound, ++, chained index, alias, destructured alias, for-of alias, bulk, subarray view, a column passed to a storing helper, replacement, and a store under a non-kernel package — and never a door call or a count 515ms
+ ✓ |kernel-tiny| test/tx/shape.test.ts (30 tests) 521ms
+ ✓ |testkit| test/constructive/cases.test.ts (327 tests) 4088ms
+ ✓ |testkit| test/constructive/coverage.test.ts (9 tests) 25ms
+ ✓ |testkit| test/constructive/deferred.test.ts (60 tests) 72ms
+ ✓ |testkit| test/constructive/halvings.test.ts (3 tests) 428ms
+   ✓ limit/cap-move-halvings: p beyond attractCm, every halving failing (N-2) (3)
+     ✓ is green on the kernel: a no-op after exactly 8 halvings, on seeds 0 … 39 399ms
+
+ Test Files  14 passed (14)
+      Tests  556 passed (556)
+   Start at  19:37:07
+   Duration  50.80s (tests 68%, transform 19%, import 12%, setup 1%)
+
+  Transform  |testkit| transforming modules took 4.47s · 37% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s13/chain/jobs/r13.json

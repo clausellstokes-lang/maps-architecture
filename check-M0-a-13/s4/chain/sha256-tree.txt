@@ -1,0 +1,3 @@
+2b7187303baf1e5952c4348b3abfd19edece5367f72042a3cf59111ddfe78d37  packages/kernel/src/warp/warp.ts
+dab6329f90ecbf88f09487b1d85f567da95be5ac483063211e3efe4c67b4547f  packages/kernel/test/warp/fixtures.test.ts
+96786252e611c0ca0629051789f506b070e9bbc874c4da09742678972f202bca  packages/kernel/test/warp/bfuzz.test.ts

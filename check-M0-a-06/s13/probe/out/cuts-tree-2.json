@@ -1,0 +1,12 @@
+{
+ "sequences": 4000,
+ "skipped": 0,
+ "cuts": 5846,
+ "cutRefused": {},
+ "removals": 15558,
+ "removalRefused": {},
+ "invalid": 0,
+ "equal": 3997,
+ "left": 3,
+ "first": []
+}

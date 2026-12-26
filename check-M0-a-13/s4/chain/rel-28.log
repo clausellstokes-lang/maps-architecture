@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/constructive/numeric.test.ts (17 tests) 381ms
+ ✓ |testkit| test/constructive/halvings.test.ts (3 tests) 561ms
+   ✓ limit/cap-move-halvings: p beyond attractCm, every halving failing (N-2) (3)
+     ✓ is green on the kernel: a no-op after exactly 8 halvings, on seeds 0 … 39 512ms
+ ✓ |testkit| test/constructive/indexes.test.ts (13 tests) 1330ms
+   ✓ index/slot-reuse-stage reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 498ms
+   ✓ index/slot-reuse-districts reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 557ms
+ ✓ |testkit| test/constructive/profiles.test.ts (15 tests) 828ms
+   ✓ remove/split-rejoin-profile composed with the kernel (integration-g7 B-1) (2)
+     ✓ split then re-joined, the original profile bit for bit on 200 draws 609ms
+ ✓ |testkit| test/constructive/replay.test.ts (140 tests) 2262ms
+   ✓ the fixtures insertion could erase survive their insertion prefix on M0-a-04 / 05's insertChain (6)
+     ✓ move/warp-kerb-near-vertex: the named geometry stands at the fixture’s step 351ms
+ ✓ |testkit| test/crosshost/answers.test.ts (3 tests) 1770ms
+   ✓ the runner checks the thread a Node leg's answer names (3)
+     ✓ a leg that never answers is killed at the time limit and failed with "no answer within <ms> ms" 1518ms
+ ✓ |testkit| test/crosshost/blocked.test.ts (5 tests) 864ms
+   ✓ a browser absent from the cache is blocked by the no-download rule, never faked (5)
+     ✓ plans each browser leg blocked, naming the absent executable inside the empty cache 341ms
+     ✓ a run with the empty cache: the browser runs blocked with no cells, the Node legs ran, the folder still empty, verdict incomplete 518ms
+ ✓ |testkit| test/crosshost/digest.test.ts (5 tests) 8ms
+ ✓ |testkit| test/crosshost/browser-stub.test.ts (4 tests) 696ms
+   ✓ the browser leg's time limit bounds the page's answer (row 5) (3)
+     ✓ an answer that never comes fails the run at timeoutMs, workers off and on, and the page is closed 618ms
+ ✓ |testkit| test/crosshost/fixture.test.ts (3 tests) 15ms
+ ✓ |testkit| test/crosshost/carried.test.ts (2 tests) 1278ms
+   ✓ carried cross-architecture clauses (2)
+     ✓ M0-d-02's lanes: the same lane counts and H128s on every Node leg, workers off and on, equal to the arm64-written vectors 475ms
+     ✓ M0-a-10's regularFit doubles and M0-a-12's circumcentres: bit-identical on every leg that runs here, the others blocked with their reason 801ms
+ ✓ |testkit| test/crosshost/kat-anchor.test.ts (8 tests) 2992ms
+   ✓ the known-answer stages digest computed values, not the expected columns (8)
+     ✓ xoshiro.kat: each of its vector files altered alone, every line of it, leaves the digest unchanged 310ms
+     ✓ dmath.kat: each of its vector files altered alone, every line of it, leaves the digest unchanged 1200ms
+     ✓ on every Node leg here, workers off and on: the altered inputs give the clean cells, which differ from the altered expected digests 1043ms
+
+ Test Files  12 passed (12)
+      Tests  218 passed (218)
+   Start at  00:34:45
+   Duration  13.39s (tests 41%, transform 37%, import 21%, setup 1%)
+
+  Transform  |testkit| transforming modules took 11.67s · 37% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-13/s4/chain/rel-28.json

@@ -1,0 +1,186 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-13-fix-s4/plat
+
+ ❯ |kernel| test/warp/fixtures.test.ts (55 tests | 8 failed) 378ms
+   ❯ §3.6: a slide keeps attractCm from every held vertex on its fixed route (3)
+     × control: the same drag with way:2 unlocked (its foot outside the region) lands 25 cm from the foot 12ms
+   ❯ §3.10's placement bound at the step: a re-seat placed before an end of its own route that is placed elsewhere (1)
+     × the re-seat reads the sliding end at its rounded target, the end steps aside, the bound fails and the step halves once 8ms
+   ❯ §3.10's placement bound at the step: a finer vertex that stands still while an end of its route is placed after it (Q263) (2)
+     × the upper end moves: the vertex is re-seated onto its own place on the rounded target, the end steps aside, the step halves 10ms
+     × the lower end moves: its rounded target is its own place, so the vertex is not re-seated at all, and the end steps aside 7ms
+   ❯ §3.6 order within a step: a rounded target on a tie, read through the warp's door (y, then x) (1)
+     × a re-seat whose target is x.5 rounds to the lower x, and the re-seat placed before it reads that point 3ms
+   ❯ the placement rule's work: every candidate charged to insert.placementCandidates (N-r10c-1) (4)
+     × the slide beside an unlocked foot (W_PLACED): its nearest point and the band points nearer 2 090 than 2 075 4ms
+     × a point test (i) refuses is charged before it is tested: the shore's end in the band of a slide clamped beside it (N-s1c-1) 1ms
+   ❯ the placement rule's band reaches attractCm inclusive: a slide seated on the one point exactly 26 cm from P (N-s1c-2) (1)
+     × the junction clamped to P = (26, 2 000) beside an unlocked foot at (27, 2 000) slides to (52, 2 000), 26 cm from P 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/warp/fixtures.test.ts > §3.6: a slide keeps attractCm from every held vertex on its fixed route > control: the same drag with way:2 unlocked (its foot outside the region) lands 25 cm from the foot
+AssertionError: expected [ 'slide 2045,2000' ] to deeply equal [ 'slide 2075,2000' ]
+
+- Expected
++ Received
+
+  [
+-   "slide 2075,2000",
++   "slide 2045,2000",
+  ]
+
+ ❯ test/warp/fixtures.test.ts:176:72
+    174|     // The foot (outside the region) stays but is not held: the placem…
+    175|     // minEdge from it.
+    176|     expect(r.report.moves.map((m) => `${m.kind} ${m.to.x},${m.to.y}`))…
+       |                                                                        ^
+    177|     healthy(p);
+    178|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |kernel| test/warp/fixtures.test.ts > §3.10's placement bound at the step: a re-seat placed before an end of its own route that is placed elsewhere > the re-seat reads the sliding end at its rounded target, the end steps aside, the bound fails and the step halves once
+AssertionError: expected 'placement: no lattice point within at…' to match /^placement bound: \(2045, 1496\) lies…/
+
+- Expected:
+/^placement bound: \(2045, 1496\) lies beyond the hot pixel of its route/
+
++ Received:
+"placement: no lattice point within attractCm of the slide of (2000, 2000) qualifies"
+
+ ❯ test/warp/fixtures.test.ts:339:34
+    337|     const r = report(warpBatch(p, 1, pointwise([[2000, 2000, 90, 0]]),…
+    338|     expect(r.report.halvings).toBe(1);
+    339|     expect(r.report.lastFailure).toMatch(/^placement bound: \(2045, 14…
+       |                                  ^
+    340|     expect(r.report.moves.map((m) => `${m.kind} ${m.from.x},${m.from.y…
+    341|     healthy(p);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |kernel| test/warp/fixtures.test.ts > §3.10's placement bound at the step: a finer vertex that stands still while an end of its route is placed after it (Q263) > the upper end moves: the vertex is re-seated onto its own place on the rounded target, the end steps aside, the step halves
+AssertionError: expected 'placement: no lattice point within at…' to be 'placement bound: (2000, 1200) lies be…' // Object.is equality
+
+Expected: "placement bound: (2000, 1200) lies beyond the hot pixel of its route"
+Received: "placement: no lattice point within attractCm of the slide of (2000, 2000) qualifies"
+
+ ❯ test/warp/fixtures.test.ts:376:27
+    374|     expect(upper).toBe(true);
+    375|     expect(r.halvings).toBe(1);
+    376|     expect(r.lastFailure).toBe('placement bound: (2000, 1200) lies bey…
+       |                           ^
+    377|     expect(r.moves.map((m) => `${m.kind} ${m.from.x},${m.from.y}->${m.…
+    378|     expect({ end, foot }).toEqual({ end: '2000,1200', foot: '2001,2000…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |kernel| test/warp/fixtures.test.ts > §3.10's placement bound at the step: a finer vertex that stands still while an end of its route is placed after it (Q263) > the lower end moves: its rounded target is its own place, so the vertex is not re-seated at all, and the end steps aside
+AssertionError: expected 'placement: no lattice point within at…' to be 'placement bound: (2000, 2800) lies be…' // Object.is equality
+
+Expected: "placement bound: (2000, 2800) lies beyond the hot pixel of its route"
+Received: "placement: no lattice point within attractCm of the slide of (2000, 2000) qualifies"
+
+ ❯ test/warp/fixtures.test.ts:386:27
+    384|     expect(lower).toBe(true);
+    385|     expect(r.halvings).toBe(1);
+    386|     expect(r.lastFailure).toBe('placement bound: (2000, 2800) lies bey…
+       |                           ^
+    387|     expect(r.moves.map((m) => `${m.kind} ${m.from.x},${m.from.y}->${m.…
+    388|     expect({ end, foot }).toEqual({ end: '2000,2800', foot: '2000,2000…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |kernel| test/warp/fixtures.test.ts > §3.6 order within a step: a rounded target on a tie, read through the warp's door (y, then x) > a re-seat whose target is x.5 rounds to the lower x, and the re-seat placed before it reads that point
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/warp/fixtures.test.ts:897:31
+    895|     });
+    896|     const r = report(warpBatch(p, 2, pointwise([[1500, 1000, 0.6, 0], …
+    897|     expect(r.report.halvings).toBe(0);
+       |                               ^
+    898|     expect(r.report.moves.map((m) => `${m.kind} ${m.from.x},${m.from.y…
+    899|     expect(r.report.warnings.map((w) => `${w.code} ${w.at?.x},${w.at?.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |kernel| test/warp/fixtures.test.ts > the placement rule's work: every candidate charged to insert.placementCandidates (N-r10c-1) > the slide beside an unlocked foot (W_PLACED): its nearest point and the band points nearer 2 090 than 2 075
+AssertionError: expected [] to deeply equal [ 'W_PLACED 2075,2000' ]
+
+- Expected
++ Received
+
+- [
+-   "W_PLACED 2075,2000",
+- ]
++ []
+
+ ❯ test/warp/fixtures.test.ts:959:24
+    957|     });
+    958|     const c = charged(p, 1, pointwise([[2000, 2000, 90, 0]]), box(1900…
+    959|     expect(c.warnings).toEqual(['W_PLACED 2075,2000']);
+       |                        ^
+    960|     expect(c.counts).toEqual({ 'insert.placementCandidates': SLIDE_CAN…
+    961|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |kernel| test/warp/fixtures.test.ts > the placement rule's work: every candidate charged to insert.placementCandidates (N-r10c-1) > a point test (i) refuses is charged before it is tested: the shore's end in the band of a slide clamped beside it (N-s1c-1)
+AssertionError: expected undefined to be 52 // Object.is equality
+
+- Expected:
+52
+
++ Received:
+undefined
+
+ ❯ test/warp/fixtures.test.ts:971:84
+    969|     // after (i) would give 53.
+    970|     expect(onRoutePixel(0, 2000, 4000, 2000, 0, 2000)).toBe(false);
+    971|     expect(hotPixelCandidates(0, 2000, 4000, 2000, 26, 2000, P(26, 200…
+       |                                                                                    ^
+    972|     const c = charged(clampedSlideArena(40), 1, clampDrag, clampRegion…
+    973|     expect(c.warnings).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |kernel| test/warp/fixtures.test.ts > the placement rule's band reaches attractCm inclusive: a slide seated on the one point exactly 26 cm from P (N-s1c-2) > the junction clamped to P = (26, 2 000) beside an unlocked foot at (27, 2 000) slides to (52, 2 000), 26 cm from P
+AssertionError: expected [] to deeply equal [ { x: +0, y: 2000 }, …(1) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "x": 0,
+-     "y": 2000,
+-   },
+-   {
+-     "x": 52,
+-     "y": 2000,
+-   },
+- ]
++ []
+
+ ❯ test/warp/fixtures.test.ts:991:28
+    989|     // Charged: the nearest (26, 2 000) and the 52 band points, 53; no…
+    990|     const band = hotPixelCandidates(0, 2000, 4000, 2000, 26, 2000, P(2…
+    991|     expect(band.slice(-2)).toEqual([{ x: 0, y: 2000 }, { x: 52, y: 200…
+       |                            ^
+    992|     const c = charged(clampedSlideArena(27), 1, clampDrag, clampRegion…
+    993|     expect(c.warnings).toEqual(['W_PLACED 52,2000']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 47 passed (55)
+   Start at  21:17:33
+   Duration  1.79s (transform 65%, tests 23%, import 10%, setup 2%)
+

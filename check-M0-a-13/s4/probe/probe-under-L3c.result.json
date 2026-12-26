@@ -1,0 +1,8 @@
+{
+ "rc": 1,
+ "tests": 12,
+ "failed": [
+  "P3 \u2014 LINE 3 (Q263): the committed step leaves the finer vertex within the bound, whichever end moved the moving end is route.b: one halving, the vertex within the bound after the commit"
+ ],
+ "what": "route.b left out"
+}

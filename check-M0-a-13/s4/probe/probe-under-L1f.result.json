@@ -1,0 +1,8 @@
+{
+ "rc": 1,
+ "tests": 12,
+ "failed": [
+  "P1b \u2014 what a row in common is: the key's third part and the one-level test (own mutants L1f, L1i) L1f's case: the spine goes on under the same role and entity with ANOTHER ORDINAL \u2014 no row in common, the flag stays"
+ ],
+ "what": "row key without its ordinal"
+}

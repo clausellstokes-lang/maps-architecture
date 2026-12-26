@@ -1,0 +1,12 @@
+/home/user/maps-architecture/plat/packages/layout/test/districts/walls.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/enceinte/bend.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/enceinte/chord.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/enceinte/commit.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/enceinte/corridor.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/enceinte/frame.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/enceinte/fwall.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/enceinte/gatefloor.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/enceinte/pull.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/enceinte/q173sites.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/enceinte/s3seeds.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/enceinte/s5seeds.test.ts

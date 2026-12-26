@@ -1,0 +1,60 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/runner/deferred.test.ts (9 tests) 4324ms
+   ✓ the report's deferred counts equal M0-k-02's tags (C-0038) (5)
+     ✓ the counts report and its summary carry the same deferred counts 301ms
+   ✓ the summary names each ladder fixture whole and reports the oracle draw guard (the hardening round S1: N-12, N-13) (2)
+     ✓ §13.1's ≥ 10⁵ unattracted draws are reported per oracle primitive (met at this size, projected to 10⁶), never asserted 3508ms
+ ✓ |testkit| test/runner/judges.test.ts (31 tests) 16476ms
+   ✓ splitFace: the children tile the PARENT (C-0240 (1); §13.1 integer area2 equality) (6)
+     ✓ the fuzz primitive: a child shrunk behind the split is invalid on every split, for the tiling 402ms
+   ✓ the whole-arena sweep after every writer (§13.1 "checked after every operation") (3)
+     ✓ corridorUnion: a write behind the commit (an edge pulled across the frame) is caught by the sweep 1674ms
+   ✓ a writer's typed result: a refusal must keep the arena, a mandatory chain is never refused for precision (6)
+     ✓ insertChain: a refusal returned after the batch committed (a refused batch that writes) is caught 315ms
+     ✓ corridorUnion: a refusal returned after the batch committed (a refused batch that writes) is caught 2872ms
+   ✓ the sampled determinism harnesses (M0-d-08, one input in 97) (2)
+     ✓ a renumbering divergence is caught on every sampled input 1527ms
+     ✓ a permutation divergence is caught on every sampled input 1382ms
+   ✓ the services' judges catch a planted wrong value (6)
+     ✓ offsetFace (offsetFace planted) 3485ms
+     ✓ kerb (kerb planted) 1398ms
+     ✓ query (query planted) 319ms
+     ✓ encodeArena (encodeArena planted) 412ms
+     ✓ tileRings (tileRings planted) 368ms
+ ✓ |testkit| test/runner/ladders.test.ts (9 tests) 596ms
+   ✓ the kernel ladders’ coverage table (§13.1; C-0085, C-0109) (7)
+     ✓ names the two kernel ladders and nothing of the stage ladders 580ms
+ ✓ |testkit| test/runner/planted.test.ts (15 tests) 32358ms
+   ✓ a planted throw, a planted hang and a planted self-intersecting output are caught and counted (11)
+     ✓ a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep 459ms
+     ✓ remove ∘ insert is counted judged per level, every level shown, 0 included (N-1) 496ms
+     ✓ each service's judge catches its planted wrong output (a value the service never returns) 442ms
+     ✓ negative controls: nothing planted, nothing counted 359ms
+   ✓ an edge under minEdge: lawful in a second try’s result, told by a replay, and in no other (M0-a-08’s hardening round S6) (3)
+     ✓ the inputs whose overlay is refused — offsetFace 634, buffer 815 — give a valid result 23688ms
+     ✓ the exact pass’s result planted where the overlay commits is held to minEdge 1808ms
+     ✓ a short edge planted in a committed offsetFace’s result is caught 4111ms
+ ✓ |testkit| test/runner/primitives.test.ts (31 tests) 12690ms
+   ✓ B-FUZZ over every kernel primitive (§13.1) (31)
+     ✓ insertChain: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 520ms
+     ✓ corridorUnion: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 2398ms
+     ✓ offsetFace: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 2505ms
+     ✓ kerb: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1129ms
+     ✓ encodeArena: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 328ms
+     ✓ buffer: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1257ms
+     ✓ insertChain: the sampled renumbering and permutation harnesses ran (M0-d-08), and remove ∘ insert is judged 1626ms
+     ✓ the work quantiles per counter (C-0091): n, p50 ≤ p99 ≤ p999 ≤ max, the unit count, the unit of M0.md §2.2 375ms
+     ✓ a run is a function of (family, index): twice the same report, and [first, first + n) a slice of a longer run 494ms
+ ✓ |testkit| test/scaffold/smoke.test.ts (3 tests) 14ms
+ ✓ |testkit| test/scanner/scanner.test.ts (76 tests) 10276ms
+   ✓ a deny-list at the committed size (N-36: one load per run, every class a digest-keyed set) (1)
+     ✓ a synthetic list at the committed counts loads and the planted hits are found on it 9930ms
+
+ Test Files  7 passed (7)
+      Tests  174 passed (174)
+   Start at  22:34:53
+   Duration  88.04s (tests 88%, transform 7%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-13-fix-s4/chain/rel/part-37.json

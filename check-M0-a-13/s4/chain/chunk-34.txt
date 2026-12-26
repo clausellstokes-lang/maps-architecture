@@ -1,0 +1,12 @@
+/home/user/maps-architecture/plat/packages/testkit/test/ladders/rungs-growth.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/ladders/rungs-river.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/ladders/rungs-route.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/ladders/rungs-s8.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/ladders/table.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/layout/districts/collinear-chain.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/layout/districts/renumber.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/layout/growth-s5cd/bar-1.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/layout/growth-s5cd/bar-2.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/layout/growth-s5cd/bar-3.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/layout/growth-s5cd/bar-4.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/layout/growth-s5cd/bar-row.test.ts

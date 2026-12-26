@@ -1,0 +1,63 @@
+{
+ "sequences": 3000,
+ "removals": 19243,
+ "refused": 8,
+ "invalid": 0,
+ "throws": 0,
+ "max": 1.2107216111947618,
+ "over071": 33,
+ "over142": 0,
+ "hist": {
+  "0": 8046,
+  "<=0.71": 11156,
+  "<=1.42": 33
+ },
+ "refusals": [
+  "seq 142 removing A: E_INVARIANT clearance: the vertex (1511, 2117) stands within minEdge of the edge (1891, 1830)–(1403, 2235) (§3.10)",
+  "seq 179 removing x:2: E_INVARIANT clearance: the vertex (2021, 180) stands within minEdge of the edge (2023, 63)–(1905, 3433) (§3.10)",
+  "seq 427 removing along: E_INVARIANT clearance: the vertex (2693, 2020) stands within minEdge of the edge (2604, 1967)–(2974, 2243) (§3.10)",
+  "seq 1536 removing along: E_INVARIANT clearance: the vertex (1094, 1033) stands within minEdge of the edge (1041, 1012)–(1291, 1158) (§3.10)",
+  "seq 1919 removing A: E_INVARIANT clearance: the vertex (779, 3313) stands within minEdge of the edge (842, 3267)–(492, 3389) (§3.10)",
+  "seq 2111 removing A: E_INVARIANT clearance: the vertex (864, 1589) stands within minEdge of the edge (833, 1576)–(1232, 2141) (§3.10)",
+  "seq 2377 removing along: E_INVARIANT clearance: the vertex (2118, 3824) stands within minEdge of the edge (2339, 1695)–(2121, 3863) (§3.10)",
+  "seq 2870 removing A: E_INVARIANT clearance: the vertex (2307, 1545) stands within minEdge of the edge (2353, 1551)–(1676, 1798) (§3.10)"
+ ],
+ "moves": [
+  "seq 4 removing x:4: A at 2497,1596 moved 1.211",
+  "seq 31 removing x:2: A at 2213,1552 moved 0.737",
+  "seq 115 removing x:0: A at 2603,1272 moved 0.743",
+  "seq 189 removing along: A at 2941,1890 moved 0.851",
+  "seq 218 removing x:0: A at 2196,2514 moved 0.791",
+  "seq 222 removing x:1: along at 2180,2450 moved 0.840",
+  "seq 423 removing along: A at 3095,1973 moved 0.754",
+  "seq 474 removing x:1: A at 2038,1456 moved 0.854",
+  "seq 500 removing x:2: A at 3442,2248 moved 0.718",
+  "seq 600 removing along: A at 2623,761 moved 0.957",
+  "seq 633 removing along: A at 2555,2692 moved 0.788",
+  "seq 662 removing x:0: A at 1576,1822 moved 0.775",
+  "seq 1058 removing x:2: A at 1847,2776 moved 0.773",
+  "seq 1120 removing bent: A at 2952,1790 moved 1.020",
+  "seq 1269 removing x:1: A at 1959,1252 moved 0.770",
+  "seq 1552 removing x:1: A at 1521,1553 moved 0.771",
+  "seq 1670 removing bent: along at 2134,2994 moved 1.052",
+  "seq 1729 removing along: A at 1827,1406 moved 0.751",
+  "seq 1733 removing bent: A at 1386,736 moved 0.772",
+  "seq 1772 removing bent: A at 1350,1803 moved 0.841",
+  "seq 1825 removing along: A at 1935,2811 moved 0.754",
+  "seq 1879 removing x:1: A at 1935,1593 moved 0.816",
+  "seq 1927 removing x:4: A at 1656,1491 moved 0.908",
+  "seq 2035 removing along: A at 2743,1944 moved 0.713",
+  "seq 2055 removing bent: along at 1140,1659 moved 0.710",
+  "seq 2101 removing bent: A at 2626,2461 moved 0.828",
+  "seq 2190 removing along: A at 485,1895 moved 0.761",
+  "seq 2205 removing along: A at 796,1608 moved 0.719",
+  "seq 2262 removing bent: A at 2161,794 moved 0.772",
+  "seq 2656 removing bent: A at 2245,2748 moved 0.821",
+  "seq 2732 removing x:1: A at 1227,1321 moved 0.810",
+  "seq 2971 removing x:4: A at 2532,1668 moved 0.862",
+  "seq 2989 removing along: A at 3216,1428 moved 0.816"
+ ],
+ "ends": {
+  "splits left 0": 3000
+ }
+}

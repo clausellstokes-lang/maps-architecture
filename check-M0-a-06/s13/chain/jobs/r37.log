@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s13/m0/plat
+
+ ✓ |site| test/terrain/resources.test.ts (17 tests) 389ms
+ ✓ |site| test/terrain/sampler.test.ts (7 tests) 138ms
+ ✓ |site| test/terrain/strategy.test.ts (13 tests) 1510ms
+   ✓ baseTerrain.terrain(bp, ctx, k) (§4.12) (8)
+     ✓ two runs of one blueprint and seed are byte-identical; another seed gives another terrain 918ms
+ ✓ |site| test/water/crossings.test.ts (12 tests) 73ms
+ ✓ |site| test/water/exit-bar.test.ts (2 tests) 72053ms
+   ✓ the exit bar: S1's L0 batch on 100 river seeds (§4.2 S1 (5), (8), (9); §16 M0 (e)) (2)
+     ✓ 100 seeds on the CITY rung (100 ha frame): every commit holds every hard invariant, every deck_end resolves, sites ≥ 40 m apart, every deck within ±10° of the averaged flow's normal 15987ms
+     ✓ three full CITY frames, among them a ring the fast path refuses (the kernel's buffer takes it): the same checks 56064ms
+ ✓ |site| test/water/faces.test.ts (8 tests) 375ms
+ ✓ |site| test/water/hardening-s4.test.ts (6 tests) 14013ms
+   ✓ Q114: a bank outfall the snap moves across a hydro cell edge takes the cell holding its moved point (2)
+     ✓ seed 1 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 341ms
+     ✓ seed 2 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 369ms
+   ✓ Q122 (S1): a ring the clean leaves under SLIVER_AREA_CM2 is dropped before the proofs — relief-3000 seed 184 commits (2)
+     ✓ relief-3000 (default configuration) seed 184: the river's fast ring refused `a pocket inside a pocket`, the kernel's ring commits — S1 no longer refuses the lawful river 12899ms
+ ✓ |site| test/water/hardening-s5.test.ts (4 tests) 5ms
+ ✓ |site| test/water/outfalls-rows.test.ts (8 tests) 6481ms
+   ✓ a body's cells by rows give the outfalls the reading of every side gives: hand-built water (5)
+     ✓ rings drawn on the half-cell lattice, crossing themselves or not 1232ms
+   ✓ the river fixtures' outfalls (3)
+     ✓ seed 2, rolling: the same list, no centre read against every side 984ms
+     ✓ seed 5, hilly: the same list, no centre read against every side 3142ms
+ ✓ |site| test/water/outfalls.test.ts (7 tests) 14ms
+ ✓ |site| test/water/references-row.test.ts (9 tests) 1345ms
+   ✓ Q31: S1 evaluates and reports its declared stage-end row references-resolve (9)
+     ✓ the honest twin: one evaluation reported, passing (the line reads pass with count 1); the row finds zero problems over the committed references 352ms
+ ✓ |site| test/water/rings.test.ts (12 tests) 18ms
+
+ Test Files  12 passed (12)
+      Tests  105 passed (105)
+   Start at  20:26:29
+   Duration  104.54s (tests 93%, import 4%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s13/chain/jobs/r37.json

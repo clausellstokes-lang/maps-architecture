@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s13/m0/plat
+
+ ✓ |kernel| test/facade/stubs.test.ts (12 tests) 1298ms
+   ✓ the stub table equals M0.md §4b's kernel entries (the exit bar) (6)
+     ✓ every notBuilt('…') the kernel's sources throw is a refused row's site with its milestone, and every site throws it 1245ms
+ ✓ |kernel| test/facade/stamps.test.ts (24 tests) 186ms
+ ✓ |kernel| test/faces/bent.test.ts (8 tests) 184ms
+stdout | test/faces/bfuzz.test.ts > B-FUZZ (§13.1): every partitioner on PLAT_FUZZ_RUNS random concave and holed faces > 0 crashes, 0 hangs, 0 invalid outputs; splitFace never bends a cut into a pinch
+B-FUZZ faces: 1000 built of 1000; commits [["absorb",1000],["band",63],["claim",965],["hole",561],["merge",888],["pin",1000],["radial",134],["split",421],["thin",507],["thin cut",332],["tip",507],["tip cut",251]]
+
+stdout | test/faces/bfuzz.test.ts > B-FUZZ (§13.1): every partitioner on PLAT_FUZZ_RUNS random concave and holed faces > with isolated vertex-role points inside the face (integration g8 B-1): 0 crashes, every point left isolated
+B-FUZZ faces, isolated points: 1000 built of 1000, 737 holding a point inside the face; commits [["absorb",1000],["band",46],["claim",965],["hole",509],["merge",888],["pin",1000],["radial",78],["split",276]]
+
+ ✓ |kernel| test/faces/bfuzz.test.ts (2 tests) 30939ms
+   ✓ B-FUZZ (§13.1): every partitioner on PLAT_FUZZ_RUNS random concave and holed faces (2)
+     ✓ 0 crashes, 0 hangs, 0 invalid outputs; splitFace never bends a cut into a pinch 16472ms
+     ✓ with isolated vertex-role points inside the face (integration g8 B-1): 0 crashes, every point left isolated 14465ms
+ ✓ |kernel| test/faces/claim.test.ts (11 tests) 140ms
+ ✓ |kernel| test/faces/fan.test.ts (14 tests) 241ms
+ ✓ |kernel| test/faces/hole.test.ts (8 tests) 179ms
+ ✓ |kernel| test/faces/isolated.test.ts (17 tests) 243ms
+ ✓ |kernel| test/faces/limits.test.ts (11 tests) 159ms
+stdout | test/faces/loadSubdivision.fuzz.test.ts > random planned faces > a record read off the doors' result is proved, loaded, and leaves the same arena: 0 refusals
+loadSubdivision on random planned faces: {"drawn":922,"loaded":600,"holes":341,"slits":41,"coarse":356,"level1":311,"spurs":298,"inner":478,"finer":226,"rows":471,"two":94,"marked":18}
+
+stdout | test/faces/loadSubdivision.fuzz.test.ts > random planned faces > a lawful record with one or two of its numbers changed is refused, writing nothing, or leaves a valid arena: 0 throws, 0 silent faults
+changed records: {"refused":4275,"loaded":645}, refused by [["shape",2903],["outline",793],["bend",198],["twice",148],["area",84],["sign",61],["meet",55],["far",11],["nesting",7],["open",5],["rotation",5],["clearance",4],["attract",1]]
+
+ ✓ |kernel| test/faces/loadSubdivision.fuzz.test.ts (3 tests) 42205ms
+   ✓ random planned faces (3)
+     ✓ a record read off the doors' result is proved, loaded, and leaves the same arena: 0 refusals 7709ms
+     ✓ a lawful record with one or two of its numbers changed is refused, writing nothing, or leaves a valid arena: 0 throws, 0 silent faults 5584ms
+     ✓ 10³ loads one after another into one arena: the whole-arena checks after them, the listener's digests as recomputed 28910ms
+ ✓ |kernel| test/faces/loadSubdivision.test.ts (22 tests) 637ms
+ ✓ |kernel| test/faces/merge.test.ts (23 tests) 273ms
+
+ Test Files  12 passed (12)
+      Tests  155 passed (155)
+   Start at  19:30:25
+   Duration  83.69s (tests 93%, transform 3%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s13/chain/jobs/r04.json

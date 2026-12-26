@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-13/s4/mirror/plat
+
+stdout | test/warp/zz-probe-s4.test.ts > P1c — a bent chain riding one arm of the run the vertex split (the reading's reach; recorded, not judged here) > way:1 comes from the west, bends at j and rides way:2 north: what the step does with j's flag, and what way:1's removal leaves
+P1c: flagged before true; listed in unflagged true; after way:1's removal j STAYS on way:2; way:2 whole edge rows ["way/way:2"]
+
+ ✓ |kernel| test/warp/zz-probe-s4.test.ts (12 tests) 173ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  22:57:18
+   Duration  1.66s (transform 75%, tests 12%, import 11%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-13/s4/mut/control.json

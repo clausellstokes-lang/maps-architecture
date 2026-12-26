@@ -1,0 +1,54 @@
+26 jobs, 26 to run
+20:52:44 start red-tree-bench-test-site-summary-test-ts
+20:53:02 start red-base-bench-test-site-summary-test-ts
+20:53:20 start red-tree-packages-kernel-test-arr-bands-closing-test-ts
+20:53:35 done red-tree-packages-kernel-test-arr-bands-closing-test-ts 1
+20:53:38 start red-base-packages-kernel-test-arr-bands-closing-test-ts
+20:53:53 done red-base-packages-kernel-test-arr-bands-closing-test-ts 1
+20:53:56 start red-tree-packages-kernel-test-arr-bands-derived-test-ts
+20:54:11 done red-tree-bench-test-site-summary-test-ts 1
+20:54:14 start red-base-packages-kernel-test-arr-bands-derived-test-ts
+20:54:29 done red-base-bench-test-site-summary-test-ts 1
+20:54:32 start red-tree-packages-kernel-test-arr-bands-dryrun-test-ts
+20:54:47 done red-tree-packages-kernel-test-arr-bands-dryrun-test-ts 1
+20:54:50 start red-base-packages-kernel-test-arr-bands-dryrun-test-ts
+20:55:05 done red-base-packages-kernel-test-arr-bands-dryrun-test-ts 1
+20:55:08 start red-tree-packages-kernel-test-arr-bands-hardening-s15-test-ts
+20:55:23 done red-tree-packages-kernel-test-arr-bands-hardening-s15-test-ts 1
+20:55:26 start red-base-packages-kernel-test-arr-bands-hardening-s15-test-ts
+20:55:41 done red-base-packages-kernel-test-arr-bands-hardening-s15-test-ts 1
+20:55:44 start red-tree-packages-kernel-test-arr-bands-hardening-test-ts
+20:55:59 done red-tree-packages-kernel-test-arr-bands-hardening-test-ts 1
+20:56:02 start red-base-packages-kernel-test-arr-bands-hardening-test-ts
+20:56:17 done red-base-packages-kernel-test-arr-bands-hardening-test-ts 1
+20:56:20 start red-tree-packages-kernel-test-arr-bands-ladder-test-ts
+20:56:35 done red-tree-packages-kernel-test-arr-bands-ladder-test-ts 1
+20:56:38 start red-base-packages-kernel-test-arr-bands-ladder-test-ts
+20:56:53 done red-tree-packages-kernel-test-arr-bands-derived-test-ts 1
+20:56:53 done red-base-packages-kernel-test-arr-bands-ladder-test-ts 1
+20:56:57 start red-tree-packages-kernel-test-arr-bands-ladderfuzz-test-ts
+20:57:12 done red-base-packages-kernel-test-arr-bands-derived-test-ts 1
+20:57:15 start red-base-packages-kernel-test-arr-bands-ladderfuzz-test-ts
+20:57:33 start red-tree-packages-kernel-test-arr-bands-restage-test-ts
+20:57:48 done red-tree-packages-kernel-test-arr-bands-ladderfuzz-test-ts 1
+20:57:48 done red-tree-packages-kernel-test-arr-bands-restage-test-ts 1
+20:57:51 start red-base-packages-kernel-test-arr-bands-restage-test-ts
+20:58:06 done red-base-packages-kernel-test-arr-bands-ladderfuzz-test-ts 1
+20:58:06 done red-base-packages-kernel-test-arr-bands-restage-test-ts 1
+20:58:06 start red-tree-packages-kernel-test-arr-bands-vertexcontact-test-ts
+20:58:21 done red-tree-packages-kernel-test-arr-bands-vertexcontact-test-ts 1
+20:58:21 start red-base-packages-kernel-test-arr-bands-vertexcontact-test-ts
+20:58:36 done red-base-packages-kernel-test-arr-bands-vertexcontact-test-ts 1
+20:58:36 start red-tree-packages-kernel-test-arr-booleans-buffers-buffer-test-ts
+20:58:51 done red-tree-packages-kernel-test-arr-booleans-buffers-buffer-test-ts 1
+20:58:51 start red-base-packages-kernel-test-arr-booleans-buffers-buffer-test-ts
+20:59:06 done red-base-packages-kernel-test-arr-booleans-buffers-buffer-test-ts 1
+20:59:06 start red-tree-packages-kernel-test-insert-step3-5-ownPoint-fuzz-test-ts
+20:59:24 start red-base-packages-kernel-test-insert-step3-5-ownPoint-fuzz-test-ts
+20:59:39 done red-tree-packages-kernel-test-insert-step3-5-ownPoint-fuzz-test-ts 1
+20:59:42 start red-tree-packages-layout-test-growth-s5cd-trim-test-ts
+20:59:57 done red-base-packages-kernel-test-insert-step3-5-ownPoint-fuzz-test-ts 0
+21:00:00 start red-base-packages-layout-test-growth-s5cd-trim-test-ts
+21:02:30 done red-tree-packages-layout-test-growth-s5cd-trim-test-ts 1
+21:02:40 done red-base-packages-layout-test-growth-s5cd-trim-test-ts 1
+pool done

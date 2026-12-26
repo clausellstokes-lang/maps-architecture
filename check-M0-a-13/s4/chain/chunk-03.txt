@@ -1,0 +1,12 @@
+/home/user/maps-architecture/plat/bench/test/determinism/runner.test.ts
+/home/user/maps-architecture/plat/bench/test/determinism/spike.test.ts
+/home/user/maps-architecture/plat/bench/test/determinism/stages.test.ts
+/home/user/maps-architecture/plat/bench/test/fusion-ng/entry.test.ts
+/home/user/maps-architecture/plat/bench/test/fusion-ng/gate.test.ts
+/home/user/maps-architecture/plat/bench/test/fusion-ng/phase-a.test.ts
+/home/user/maps-architecture/plat/bench/test/fusion-ng/phase-b.test.ts
+/home/user/maps-architecture/plat/bench/test/fusion-ng/planted.test.ts
+/home/user/maps-architecture/plat/bench/test/fusion-ng/tables.test.ts
+/home/user/maps-architecture/plat/bench/test/fusion-ng/verdicts.test.ts
+/home/user/maps-architecture/plat/bench/test/fusion/derive.test.ts
+/home/user/maps-architecture/plat/bench/test/fusion/drift.test.ts

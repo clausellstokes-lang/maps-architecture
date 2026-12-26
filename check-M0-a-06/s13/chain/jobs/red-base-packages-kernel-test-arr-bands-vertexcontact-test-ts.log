@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s13/mb
+
+ ❯ |kernel| test/arr/bands/vertexcontact.test.ts (17 tests | 1 failed) 3208ms
+   ✓ J318: kerb(F) subtracts every spine incident to F, through a route vertex of it as on a route edge (7)
+     ✓ a face touching a wide way at one vertex, two narrow lanes leaving it: the corner clipped on the wide band’s edge; corridorUnion commits that kerb 152ms
+     ✓ the mirror: a vertex-only contact whose band stops 66 cm short of kerb(F) (lanes 400 cm) is left out — nothing changes 53ms
+     ✓ the mirror: a vertex-only contact whose band stops 23 cm short of kerb(F) (lanes 370 cm) is left out — nothing changes 39ms
+     ✓ a square end ON F’s spine — a T-junction — takes no cap (round S15’s start-cap rule): its corner no longer reaches F; the census still reads the square cap’s reach (a superset of the band) 25ms
+     ✓ bandUnion’s per-side parts read the chain’s edge faces only (C-0380): a face touching the chain at a vertex holds no part of it 16ms
+     ✓ a way through a vertex of F that declares no half-width adds nothing (the census keys a spine by its declaration) 4ms
+     ✓ the vertex census reads the route (§2.2 rule 3): a finer chain leaving a finer vertex on F’s boundary adds nothing 25ms
+   ✓ J318 on the fusion fixture (CITY seeds 3, 33, 44 of M0-c-06’s smoke; class B): a block never overlaps a corridor (3)
+     ✓ fusion 3 block:3wge6h37j1r7q: F touches way:3 at (-970, -76050) only — inside its band before, kerb(F) and S9's block clear of every way's band after 130ms
+     ✓ fusion 33 block:58dw3agfevyfv: F touches way:11 at (83013, -23567) only — inside its band before, kerb(F) and S9's block clear of every way's band after 111ms
+     ✓ fusion 44 block:c6dsjshfeg8cc: F touches way:8 at (2503, 2829) only — inside its band before, kerb(F) and S9's block clear of every way's band after 174ms
+   ✓ J264 (C-0381): where the one overlay finds no route, kerb(F) is read in two steps — the edge spines’ kerb less the vertex-only spines’ parts (3)
+     ✓ B-FUZZ seed 1012 network 1855 (three chords converging on the frame corner, a square profile band up to 595 cm through F’s vertex): the one overlay refuses; the staged read commits, clear of the vertex-only band, within the edge spines’ kerb 1517ms
+     ✓ B-FUZZ seed 20261011 network 2182 (chords 0.29° apart from the frame corner, bands of 26 and 37 cm, thinner than the attraction): the one overlay refuses; the staged region is an attracted case (§3.7) — within an overlay’s move of the vertex-only band — and commits 689ms
+     ✓ the staged read’s post-condition (clearOf): a vertex deeper into a band than an overlay’s move (√2 · attractCm + the chords) is refused; the half-width read along a profile and at an end 1ms
+   ❯ C-0380 (2): the census’s two promises — a refused edge spines’ kerb stays refused; the reach test reads a profile band’s wider end (4)
+     ✓ B-FUZZ seed 20261011 draw 1000 face 1 (pre-S9: the edge spines’ kerb refused 'no route'): read now, kerb(F) clear of the vertex-only band, corridorUnion commits 58ms
+     ✓ B-FUZZ seed 20261011 draw 4776 face 0 (pre-S9: the edge spines’ kerb refused 'no route'): read now, kerb(F) clear of the vertex-only band, corridorUnion commits 15ms
+     × B-FUZZ seed 20261011 draw 1525 face 1: the edge spines’ kerb refuses, so kerb(F) refuses with it (never ok([])) and corridorUnion refuses, nothing written (never F all band) 177ms
+     ✓ a profile band (14 → 479 cm) passing through F’s vertex and reaching kerb(F) only by its wider end is subtracted — kerb(F) and corridorUnion’s block clear of it (round S15: B-FUZZ seed 1012 draw 4102’s band reached F by its wider END, a junction end that takes no cap now) 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/vertexcontact.test.ts > C-0380 (2): the census’s two promises — a refused edge spines’ kerb stays refused; the reach test reads a profile band’s wider end > B-FUZZ seed 20261011 draw 1525 face 1: the edge spines’ kerb refuses, so kerb(F) refuses with it (never ok([])) and corridorUnion refuses, nothing written (never F all band)
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/arr/bands/vertexcontact.test.ts:665:21
+    663|     // the edge spines' kerb refuses (a run the insertion could not la…
+    664|     const base = readIn(p, 1, (o) => readKerb(o, face, ws, undefined, …
+    665|     expect(base.ok).toBe(false);
+       |                     ^
+    666|     const detail = base.ok ? '' : base.detail;
+    667|     expect(detail).toBe(UNLAID_DEEP);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  20:58:21
+   Duration  4.76s (tests 70%, transform 26%, import 4%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s13/chain/jobs/red-base-packages-kernel-test-arr-bands-vertexcontact-test-ts.json

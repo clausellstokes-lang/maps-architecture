@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/planner/ends.test.ts (22 tests) 196ms
+ ✓ |layout| test/infill/planner/faceset.test.ts (8 tests) 356ms
+ ✓ |layout| test/infill/planner/fillet.test.ts (9 tests) 361ms
+ ✓ |layout| test/infill/planner/frame.test.ts (7 tests) 17ms
+ ✓ |layout| test/infill/planner/holed.test.ts (8 tests) 117ms
+ ✓ |layout| test/infill/planner/sides.test.ts (15 tests) 72ms
+ ✓ |layout| test/infill/planner/start.test.ts (30 tests) 338ms
+ ✓ |layout| test/infill/planner/tau.test.ts (15 tests) 180ms
+ ✓ |layout| test/pipeline/base/door.test.ts (2 tests) 7452ms
+   ✓ the base's `onBatch` sees the runner's batch door as it sees the façade (Q39; M0-x-02 notes 31, 33) (2)
+     ✓ a batch through the door and one through the façade are listed once each, in order, with equal fields; a refused batch and one that wrote nothing read committed false by either way 5348ms
+     ✓ a declared batch (an ops list) reads the form declared through the door as through the façade 2102ms
+ ✓ |layout| test/pipeline/base/guard.test.ts (2 tests) 5328ms
+   ✓ the base S6 refuses a run whose land S6 cannot claim (C-0264 (9)) (1)
+     ✓ flat fixture under the pre-fix claimable rule: one bug S6 E_INVARIANT naming land:0, W_LAND_UNCLAIMED once, no districts, S8 idle 3050ms
+   ✓ the base S6's soft check: land under S5's last boundary that S6 left unclaimed is counted (x-04 note 8; C-0443 (4)) (1)
+     ✓ flat fixture, the western half of the town left to land:0: S6 commits its districts, W_LAND_UNCLAIMED counts the L1 faces left under the boundary 2274ms
+ ✓ |layout| test/pipeline/base/handed.test.ts (1 test) 4610ms
+   ✓ S4 and every later stage read the slice S3's commit hands back (1)
+     ✓ the model holds the commit's slice, not the one the commit was given 4608ms
+ ✓ |layout| test/pipeline/base/order.test.ts (2 tests) 14ms
+
+ Test Files  12 passed (12)
+      Tests  121 passed (121)
+   Start at  22:12:30
+   Duration  28.72s (tests 70%, import 15%, transform 14%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-13-fix-s4/chain/rel/part-20.json

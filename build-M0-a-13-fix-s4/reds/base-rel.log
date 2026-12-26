@@ -1,0 +1,144 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-13-fix-s4/base/plat
+
+stderr | test/site/summary.test.ts > the summary is anchored to what it was derived on (hardening round S3, Q36) > the derivation's sources: recorded and reported, never failed on (C-0453: a strict digest is red at every stage landing)
+summaries/M0-e-06.json: the derivation's sources moved since the run (350 → 360 files); the canary judges the summary, the session's Q36 procedure decides a re-run
+
+ ❯ |bench| test/site/summary.test.ts (13 tests | 1 failed) 77360ms
+   ✓ the committed summary is the full CITY run (note 1) (4)
+     ✓ CITY, seeds 1 … DEFAULT_SEEDS, both fixtures × both configurations: every group holds every seed 2ms
+     ✓ each stage accounts for every derivation, and each work counter's quantiles span the derivations that reached its stage 1ms
+     ✓ it is this code's fold (the Q36-class re-run on the round's receipts): the bed observed on fitting rivers, the shared wet sides counted, the corpus downgrades by cause 2ms
+     ✓ its verdicts are its groups' folded (fail if any group fails, else pass if any observed), and pass only when every bar passed 0ms
+   ✓ the refusal census names its seeds (hardening round S3, Q122) and each text with its seeds (S4, note 25) (1)
+     ✓ every refusal class of every group: stage × code → the sorted seeds, their count the stage's refused count, the message once, every distinct text with its seeds 2ms
+   ✓ the per-stage work blocks (hardening round S3, Q118) (3)
+     ✓ STAGE_WORK is M0-f-03b's STAGE_CHARGES for every stage the spike runs 1ms
+     ✓ every stage that ran in a group has a block of n > 0 for every counter it charges, in the reader's form with the table's unit 7ms
+     ✓ read in M0-f-03b's reader form, one stage per group, the blocks leave no e-06 row unbounded (the reader's one-loop change, REPORTED) 28ms
+   ❯ the summary is anchored to what it was derived on (hardening round S3, Q36) (5)
+     ✓ the anchor names the tree, the harness's and the derivation's sources, and the canary 1ms
+     ✓ the harness (bench/src/site) is byte for byte the code the summary was derived and folded with: a changed harness re-runs the summary 2ms
+     ✓ hardening round S4 (Q137): a citation renumber in a copy of the harness keeps its digest; an edit of its code moves it 16ms
+     × the canary CITY record re-derived on this tree is the run's: a stage change that moves it makes the summary stale (re-run, Q36) 77275ms
+     ✓ the derivation's sources: recorded and reported, never failed on (C-0453: a strict digest is red at every stage landing) 22ms
+ ❯ |layout| test/growth/s5cd/trim.test.ts (42 tests | 2 failed) 161213ms
+   ✓ the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) (6)
+     ✓ a real trim beside it (the end 10 m beyond the boundary): cut at the exit, a new `end` row there, the old one dropped 45ms
+     ✓ a trim of 30 cm (the exit beyond attractCm of the end): cut at the exit, a new `end` row 12ms
+     ✓ the exit 0.4 cm short of the end (on the lattice, the end itself): no stretch removed, no refusal, the street final with its own `end` row 6ms
+     ✓ the exit 2 cm short of the end (way:65's case: within attractCm, the cut lands on the end vertex): no stretch removed, no refusal, the street final with its own `end` row 5ms
+     ✓ the exit 26 cm short of the end (attractCm, inclusive): no stretch removed, no refusal, the street final with its own `end` row 5ms
+     ✓ a real trim after it in the same batch takes the next junction id: the untrimmed street burns none (B-1, M8) 7ms
+   ✓ the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) (6)
+     ✓ its `to` names no row: `E_DEGENERATE` counted, the street left provisional, nothing written 16ms
+     ✓ its `to` is a bearing (an end the kernel would not mark): `E_DEGENERATE` counted, the street left provisional, nothing written 8ms
+     ✓ its end row holds a second arm: `E_DEGENERATE` counted, the street left provisional, nothing written 7ms
+     ✓ its end row is of another kind (a T): `E_DEGENERATE` counted, the street left provisional, nothing written 7ms
+     ✓ its end row is another street's: `E_DEGENERATE` counted, the street left provisional, nothing written 13ms
+     ✓ a street whose step ends within the snap reach of a dead end does not snap to it: the `end` row keeps its one arm 12ms
+   ✓ the trim asks what else stands on the part it removes, just beyond the boundary (Q243) (15)
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond 16ms
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond, the street running south (the trim reads its run in reverse) 14ms
+     ✓ an arterial across the provisional end, 45 degrees, 35 cm beyond 15ms
+     ✓ an arterial across the provisional end, 42 degrees, 27 cm beyond 10ms
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond, on the end vertex itself: nothing to trim 8ms
+     ✓ an arterial across the provisional end, control: 45 degrees, 6 m beyond: the cut stays at the exit 10ms
+     ✓ an arterial across the provisional end, control: 90 degrees, 60 cm beyond, the street ending on it: the cut stays at the exit 10ms
+     ✓ two provisional ends that cross, 45 degrees, 28 cm beyond, the straight one first: both end on the vertex they share 9ms
+     ✓ two provisional ends that cross, 45 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share 7ms
+     ✓ two provisional ends that cross, 35 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share 7ms
+     ✓ by hand: a way that ends on its end vertex, 30 cm beyond the boundary: nothing to trim 4ms
+     ✓ by hand: control: an arterial across the part that stays, 40 cm inside: the cut stays at the exit 4ms
+     ✓ by hand: control: a way that ends on the street 10 cm inside the boundary: the cut lands on its vertex 6ms
+     ✓ by hand: a way that ends on the street within reach of the street's own T, the exit 10 cm beyond that T 5ms
+     ✓ control, by hand: a lane's own junction on the street 10 cm inside the boundary: the cut lands on it, the street stays, the junction stands on both ways 5ms
+   ✓ the trim reads a street from the vertex its `from` junction stands on (Q247) (12)
+     ✓ north, the first point 19 cm from a bend of the main road, which takes it: cut at the boundary, the part on the main road kept 5ms
+     ✓ north, an oblique main road with no bend near: the T stands on the lattice point beside, 1 cm off: cut at the boundary, the part on the main road kept 7ms
+     ✓ south, the same as the first: cut at the boundary, the part on the main road kept 4ms
+     ✓ north, the first point on the bend itself: cut at the boundary, the part on the main road kept 5ms
+     ✓ south, the first point on the bend itself: cut at the boundary, the part on the main road kept 5ms
+     ✓ goes whole, with its T and its end row: 9 m inside, 50 m outside: the inner part is shorter than a block 4ms
+     ✓ goes whole, with its T and its end row: the exit 20 cm beyond its own T, on which the cut lands: nothing of it is inside 4ms
+     ✓ goes whole, with its T and its end row: the same, its first point on the bend itself 4ms
+     ✓ goes whole, with its T and its end row: the same, a lane 4ms
+     ✓ goes whole, with its T and its end row: the same, a lane whose first point the bend took 4ms
+     ✓ a street that comes back beside its own T: the end nearer to the recorded point is the wrong one 4ms
+     ✓ its `from` row on neither end: counted `E_RUNS`, nothing written, still provisional 3ms
+   ❯ the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) (2)
+     × the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand 69219ms
+     × the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand 83585ms
+   ✓ the trim on a town whose street it read from the wrong end (Q247) (1)
+     ✓ flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more 8078ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) > the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+AssertionError: expected [ 14, 11 ] to deeply equal [ 13, 11 ]
+
+- Expected
++ Received
+
+  [
+-   13,
++   14,
+    11,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:504:55
+    502|       ]);
+    503|       const pr3 = s5.prune[2];
+    504|       expect([pr3.trimmed.length, pr3.pruned.length]).toEqual([c.trims…
+       |                                                       ^
+    505|       expect(pr3.trimmed.some((x) => x.way === c.way)).toBe(false);
+    506|       const g3 = s5.growth[2];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) > the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+AssertionError: expected [ 8, 6 ] to deeply equal [ 9, 9 ]
+
+- Expected
++ Received
+
+  [
+-   9,
+-   9,
++   8,
++   6,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:504:55
+    502|       ]);
+    503|       const pr3 = s5.prune[2];
+    504|       expect([pr3.trimmed.length, pr3.pruned.length]).toEqual([c.trims…
+       |                                                       ^
+    505|       expect(pr3.trimmed.some((x) => x.way === c.way)).toBe(false);
+    506|       const g3 = s5.growth[2];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |bench| test/site/summary.test.ts > the summary is anchored to what it was derived on (hardening round S3, Q36) > the canary CITY record re-derived on this tree is the run's: a stage change that moves it makes the summary stale (re-run, Q36)
+AssertionError: relief-60 coarse seed 46 moved: re-run the summary (Q36): expected '50a5ae297bb98afdfa25dae0e100cc4d23bb5…' to be 'eb2046ddce3ce2c1d605e075f6b0228c8d28d…' // Object.is equality
+
+Expected: "eb2046ddce3ce2c1d605e075f6b0228c8d28d3a4d3d5fd743ac9bd6db6b0e2b0"
+Received: "50a5ae297bb98afdfa25dae0e100cc4d23bb54dd39beb3bb0d5d5486be0fecd4"
+
+ ❯ test/site/summary.test.ts:258:119
+    256|     const r = runSpikeTask({ fixture: c.fixture, config: c.config as '…
+    257|     expect(Object.values(r.record.stages).every((o) => o === 'ok'), JS…
+    258|     expect(recordDigest(r.record), `${c.fixture} ${c.config} seed ${St…
+       |                                                                                                                       ^
+    259|   });
+    260|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 52 passed (55)
+   Start at  22:38:17
+   Duration  247.10s (tests 97%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-13-fix-s4/reds/base-rel.json

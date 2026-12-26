@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-13-fix-s4/plat
+
+ ❯ |kernel| test/warp/fixtures.test.ts (59 tests | 1 failed) 247ms
+   ❯ §3.10's placement bound at the step: a finer vertex an end of whose route is placed after it (Q263) (3)
+     × the lower end moves: its rounded target is its own place, so the vertex is not re-seated at all, and the end steps aside 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/warp/fixtures.test.ts > §3.10's placement bound at the step: a finer vertex an end of whose route is placed after it (Q263) > the lower end moves: its rounded target is its own place, so the vertex is not re-seated at all, and the end steps aside
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/warp/fixtures.test.ts:385:24
+    383|     const { end, foot, lower, r } = step(1, 0.3);
+    384|     expect(lower).toBe(true);
+    385|     expect(r.halvings).toBe(1);
+       |                        ^
+    386|     expect(r.lastFailure).toBe('placement bound: (2000, 2800) lies bey…
+    387|     expect(r.moves.map((m) => `${m.kind} ${m.from.x},${m.from.y}->${m.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (6)
+      Tests  1 failed | 21 passed (59)
+   Start at  21:22:43
+   Duration  1.80s (transform 72%, tests 15%, import 10%, setup 2%)
+

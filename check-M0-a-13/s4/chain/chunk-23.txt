@@ -1,0 +1,12 @@
+/home/user/maps-architecture/plat/packages/layout/test/siting/rings.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/siting/rounded.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/siting/selection.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/siting/threshold.test.ts
+/home/user/maps-architecture/plat/packages/model/test/digest/canonical.test.ts
+/home/user/maps-architecture/plat/packages/model/test/digest/leaf.test.ts
+/home/user/maps-architecture/plat/packages/model/test/digest/model.test.ts
+/home/user/maps-architecture/plat/packages/model/test/digest/records.test.ts
+/home/user/maps-architecture/plat/packages/model/test/identity/address.test.ts
+/home/user/maps-architecture/plat/packages/model/test/identity/city.test.ts
+/home/user/maps-architecture/plat/packages/model/test/identity/lineage.test.ts
+/home/user/maps-architecture/plat/packages/model/test/identity/mint.test.ts

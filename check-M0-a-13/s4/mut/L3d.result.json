@@ -1,0 +1,8 @@
+{
+ "rc": 1,
+ "tests": 63,
+ "failed": [
+  "\u00a73.10's placement bound at the step: a finer vertex an end of whose route is placed after it (Q263) neither end moves in the end: the vertex went to the end's rounded target, and the end stepped back to where it stood"
+ ],
+ "what": "moving(v) left out"
+}

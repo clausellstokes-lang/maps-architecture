@@ -1,0 +1,12 @@
+{
+ "rc": 1,
+ "tests": 63,
+ "failed": [
+  "\u00a73.6 (b\u2032) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196) way:2 removed first, the spine's vertex beside the junction dragged 1 cm: the flag is cleared and listed, and the warped line stays",
+  "\u00a73.6 (b\u2032) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196) way:2 removed first, the spine's vertex beside the junction dragged 30 cm: the flag is cleared and listed, and the warped line stays",
+  "\u00a73.6 (b\u2032) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196) way:3 removed first, the spine's vertex beside the junction dragged 1 cm: the flag is cleared and listed, and the warped line stays",
+  "\u00a73.6 (b\u2032) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196) way:3 removed first, the spine's vertex beside the junction dragged 30 cm: the flag is cleared and listed, and the warped line stays",
+  "\u00a73.6 (b\u2032) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196) a rider on each side, no side's rows among the other's: the spine's own row is the run"
+ ],
+ "what": "h's rows a subset of g's"
+}

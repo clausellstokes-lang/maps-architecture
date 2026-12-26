@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s13/m0/plat
+
+ ✓ |model| test/match/source.test.ts (3 tests) 123ms
+ ✓ |model| test/match/split.test.ts (6 tests) 12ms
+stdout | test/match/synthetic.test.ts > §6.3's synthetic anchor sets (reported here; gating in the timing phase) > the outcomes: a related re-derivation hands on all but the churned share; an unrelated town hands on next to nothing; 0 duplicate ids
+[M0-d-05b] district: {"survive":0,"succeed":433,"tombstone":17,"fresh":17}
+[M0-d-05b] city: {"survive":0,"succeed":28494,"tombstone":1506,"fresh":1506}
+[M0-d-05b] city-unrelated: {"survive":0,"succeed":136,"tombstone":29864,"fresh":29864}
+[M0-d-05b] metropolis: {"survive":0,"succeed":75958,"tombstone":4042,"fresh":4042}
+
+stdout | test/match/synthetic.test.ts > §6.3's synthetic anchor sets (reported here; gating in the timing phase) > runs each set through the harness and reports per-entity time in the record shape (CONTENDED; nothing asserted on a time)
+[M0-d-05b contended] district: point 2.807 µs × 450 (budget 2), overlap 0.000 µs × 0 (budget 20); per kind: building 2.807
+[M0-d-05b contended] city: point 3.613 µs × 29000 (budget 2), overlap 31.991 µs × 1000 (budget 20); per kind: water 7.972, enceinte 10.244, junction 3.908, block 3.647, cell 3.660, building 3.559
+[M0-d-05b contended] city-unrelated: point 2.768 µs × 29000 (budget 2), overlap 5.239 µs × 1000 (budget 20); per kind: water 3.516, enceinte 5.703, junction 2.796, block 2.972, cell 2.447, building 2.692
+[M0-d-05b contended] metropolis: point 4.696 µs × 80000 (budget 2), overlap 0.000 µs × 0 (budget 20); per kind: block 4.696
+
+ ✓ |model| test/match/synthetic.test.ts (7 tests) 3605ms
+   ✓ §6.3's synthetic anchor sets (reported here; gating in the timing phase) (7)
+     ✓ the outcomes: a related re-derivation hands on all but the churned share; an unrelated town hands on next to nothing; 0 duplicate ids 1046ms
+     ✓ runs each set through the harness and reports per-entity time in the record shape (CONTENDED; nothing asserted on a time) 1954ms
+     ✓ the classes add up to the whole call on a real set under an irregular clock 365ms
+ ✓ |model| test/match/way.test.ts (10 tests) 60ms
+ ✓ |model| test/records/records.test.ts (5 tests) 6ms
+ ✓ |model| test/scaffold/smoke.test.ts (3 tests) 9ms
+ ✓ |model| test/schema/schema.test.ts (5 tests) 12ms
+ ✓ |model| test/stage/stage.test.ts (16 tests) 73ms
+ ✓ |tables| test/cell/cell.test.ts (75 tests) 55ms
+ ✓ |tables| test/data/census.test.ts (5 tests) 10ms
+ ✓ |tables| test/data/golden.test.ts (14 tests) 8ms
+ ✓ |tables| test/data/tables.test.ts (34 tests) 42ms
+
+ Test Files  12 passed (12)
+      Tests  183 passed (183)
+   Start at  20:27:25
+   Duration  12.72s (tests 35%, transform 35%, import 26%, setup 3%)
+
+  Transform  |model| transforming modules took 2.15s · 26% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s13/chain/jobs/r39.json

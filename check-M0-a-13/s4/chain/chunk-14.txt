@@ -1,0 +1,12 @@
+/home/user/maps-architecture/plat/packages/layout/test/enceinte/sides.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/enceinte/simplify.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/enceinte/strips.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/enceinte/trace.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/enceinte/water.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/enceinte/ways.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/fields/blur.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/fields/city.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/fields/cuts.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/fields/edt.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/fields/pass1.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/fields/relief.test.ts

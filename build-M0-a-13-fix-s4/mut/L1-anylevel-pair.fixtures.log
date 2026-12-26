@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-13-fix-s4/plat
+
+ ❯ |kernel| test/warp/fixtures.test.ts (59 tests | 3 failed) 717ms
+   ❯ §3.6 (b′) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196) (8)
+     × two edges with no row of their level in common are no run (another way): the flag stays, unlisted, for the run the vertex did split 23ms
+     × two edges with no row of their level in common are no run (the same entity under another role): the flag stays, unlisted, for the run the vertex did split 14ms
+     × two edges with no row of their level in common are no run (another way, a finer chain riding along both): the flag stays, unlisted, for the run the vertex did split 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/warp/fixtures.test.ts > §3.6 (b′) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196) > two edges with no row of their level in common are no run (another way): the flag stays, unlisted, for the run the vertex did split
+ FAIL  |kernel| test/warp/fixtures.test.ts > §3.6 (b′) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196) > two edges with no row of their level in common are no run (the same entity under another role): the flag stays, unlisted, for the run the vertex did split
+ FAIL  |kernel| test/warp/fixtures.test.ts > §3.6 (b′) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196) > two edges with no row of their level in common are no run (another way, a finer chain riding along both): the flag stays, unlisted, for the run the vertex did split
+AssertionError: expected [ 8 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   8,
++ ]
+
+ ❯ test/warp/fixtures.test.ts:694:42
+    692|       const w = warpBatch(p, 1, drag(0, 30), beside);
+    693|       expect(report(w).report.moves.length).toBe(1);
+    694|       expect(report(w).report.unflagged).toEqual([]);
+       |                                          ^
+    695|       expect(w.ok && w.value.record?.unflagged).toEqual([]);
+    696|       expect(p.vertices.flags[j] & VERTEX_SPLIT).toBe(VERTEX_SPLIT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 56 passed (59)
+   Start at  21:21:24
+   Duration  2.55s (transform 59%, tests 30%, import 10%, setup 1%)
+

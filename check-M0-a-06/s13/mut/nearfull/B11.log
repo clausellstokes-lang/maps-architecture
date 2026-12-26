@@ -1,0 +1,229 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s13/mu1
+
+stdout | test/tx/oracle.test.ts > the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact > PLAT_FUZZ_RUNS batches (10000) with the frame observer on
+oracle: 10000 batches, 7970 committed, 2030 refused, 0 thrown, 3251 partitions rebuilt, 78 s; marks {"batch":20000,"op":47414,"dry-run":3202} compared {"batch":14565,"op":29602,"dry-run":3202}; ops [["absorbSliver",1982],["claimSubFace",2182],["connectHole",310],["kerb",3672],["kerb refused",26],["mergeFaces",360],["pinVertices",570],["radialSplit",1248],["reown",2186],["ring",2916],["ringBand",456],["splitFace",1372],["warp moved",2226]]; undone [["compact faces[1].holes",4],["compact faces[2].holes",20],["grow faces[1]",128],["grow faces[2]",80],["grow pairs",285],["grow role rows",479],["grow vertices",186],["rehash handles.slots",56],["rehash roles.head",195],["replace faces[1].holesStart",128],["replace faces[1].kind",128],["replace faces[1].nextOfOwner",128],["replace faces[1].owner",128],["replace faces[1].parent",128],["replace faces[1].stage",128],["replace faces[2].holesStart",80],["replace faces[2].kind",80],["replace faces[2].nextOfOwner",80],["replace faces[2].owner",80],["replace faces[2].parent",80],["replace faces[2].stage",80],["replace handles.hash",56],["replace handles.start",56],["replace indexHome.edge",285],["replace indexHome.face[1]",128],["replace indexHome.face[2]",80],["replace indexHome.vertex",186],["replace roles.edgeFirst",285],["replace roles.entity",479],["replace roles.head.first",195],["replace roles.head.k1",195],["replace roles.level",479],["replace roles.nextInSet",479],["replace roles.nextSameKey",479],["replace roles.ordinal",479],["replace roles.vertexFirst",186]]
+
+ ✓ |kernel| test/tx/oracle.test.ts (1 test) 77908ms
+   ✓ the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact (1)
+     ✓ PLAT_FUZZ_RUNS batches (10000) with the frame observer on 77905ms
+stdout | test/tx/restore.test.ts > N-47 property: 2500 random insertions at every level, each removed by a later batch, restore the arena > the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before
+N-47 property: {"cases":2500,"inserted":1727,"refusedInsert":773,"refusedRemove":0,"exact":1709,"rotated":18,"sharedEnd":0,"foldedBase":0,"ownChildren":750,"coarserBatch":277,"threeSegments":565,"byLevel":[152,229,340,506,500],"baseLevels":[624,660,742,943,0]}
+
+stdout | test/tx/restore.test.ts > B-1 zigzag property: 2000 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena > the records per level, the encoded chunk refs, the level digests and the content print as before the insert
+B-1 zigzag property: {"cases":2000,"inserted":1916,"refusedInsert":84,"refusedRemove":0,"threePlus":1701,"exact":1916,"rotated":0,"sharedEnd":0,"foldedBase":0,"coarserBatch":429,"lifo":312,"byLevel":[86,191,368,640,631]}
+
+stdout | test/tx/restore.test.ts > B-1 targeted property: 20 chains whose crossings lie only on the piece they split, removed, restore the arena > every kept case restores the records per level, the encoded chunk refs, the level digests and the content print
+B-1 targeted property: {"HARD":20,"INNER":2,"candidates":170192,"nearEnd":20,"inner":2,"realised":18,"refused":1,"sharedEnd":0,"foldedBase":0,"exact":22,"coarserBatch":8}
+
+ ✓ |kernel| test/tx/restore.test.ts (23 tests) 32080ms
+   ✓ N-47 property: 2500 random insertions at every level, each removed by a later batch, restore the arena (1)
+     ✓ the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before 13751ms
+   ✓ B-1 zigzag property: 2000 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena (1)
+     ✓ the records per level, the encoded chunk refs, the level digests and the content print as before the insert 16635ms
+   ✓ B-1 targeted property: 20 chains whose crossings lie only on the piece they split, removed, restore the arena (1)
+     ✓ every kept case restores the records per level, the encoded chunk refs, the level digests and the content print 1135ms
+stdout | test/tx/cost.test.ts > S9 line 5 (d): an op frame's undo log does not grow with the arena (the size pin) > the corner block's kerb read and its bent splitFace at k = 2, 4, 8, 12: no replacement, the column and index entries within ±10 % of k = 2
+size pin:
+k 2: read {"undos":1,"column":750,"replacement":0,"index":58} split {"undos":1,"column":146,"replacement":0,"index":12}
+k 4: read {"undos":1,"column":750,"replacement":0,"index":58} split {"undos":1,"column":146,"replacement":0,"index":12}
+k 8: read {"undos":1,"column":750,"replacement":0,"index":58} split {"undos":1,"column":146,"replacement":0,"index":12}
+k 12: read {"undos":1,"column":750,"replacement":0,"index":58} split {"undos":1,"column":146,"replacement":0,"index":12}
+
+stdout | test/tx/cost.test.ts > §13.2 batch cost: work and counts within a constant × touched faces on the fuzz runs > every committed record of 24 fuzz runs: work and each count ≤ 160 × max(1, touched faces); the undo log (S9 bar (6)) ≤ 160
+bar (6): 249 commits, the worst undo-log entries per touched face 124.0 (≤ 160)
+
+stdout | test/tx/cost.test.ts > §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants > default: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 190 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2)
+bar (6), default: 4016 commits, the worst undo-log entries per touched face 182.0 (≤ 190)
+
+stdout | test/tx/cost.test.ts > §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants > along: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 190 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2)
+bar (6), along: 4195 commits, the worst undo-log entries per touched face 182.0 (≤ 190)
+
+stdout | test/tx/cost.test.ts > §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants > heavy: seeds 1 – 270, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 190 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2)
+bar (6), heavy: 3536 commits, the worst undo-log entries per touched face 183.0 (≤ 190)
+
+ ✓ |kernel| test/tx/cost.test.ts (6 tests) 14086ms
+   ✓ §13.2 batch cost: a count that grows with the arena fails (1)
+     ✓ a lane across the corner block, then its removal: the same work and counts at k = 2, 4, 8, 12 592ms
+   ✓ S9 line 5 (d): an op frame's undo log does not grow with the arena (the size pin) (1)
+     ✓ the corner block's kerb read and its bent splitFace at k = 2, 4, 8, 12: no replacement, the column and index entries within ±10 % of k = 2 309ms
+   ✓ §13.2 batch cost: work and counts within a constant × touched faces on the fuzz runs (1)
+     ✓ every committed record of 24 fuzz runs: work and each count ≤ 160 × max(1, touched faces); the undo log (S9 bar (6)) ≤ 160 520ms
+   ✓ §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants (3)
+     ✓ default: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 190 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2) 5027ms
+     ✓ along: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 190 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2) 4680ms
+     ✓ heavy: seeds 1 – 270, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 190 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2) 2951ms
+ ✓ |kernel| test/tx/runs.test.ts (46 tests) 11635ms
+   ✓ LINE 1 (Q181): the flag stands while the run survives, whatever rides along on either side (14)
+     ✓ a lane at each of the 17 own points of the register's pass4 chain, removed, then that chain: as before each 5640ms
+   ✓ LINE 2 (Q228): the rows say what split a run (14)
+     ✓ six arrangements of three and four junctions, every removal order: A alone 1026ms
+     ✓ 200 drawn arrangements of three to six junctions, a drawn order: A alone 1738ms
+     ✓ 200 drawn arrangements whose roads end on A, cross it, or cross it at a point of their own: A alone 1875ms
+ ✓ |kernel| test/tx/demotion.test.ts (22 tests) 8670ms
+   ✓ Q230: the charge of a large removal grows with its sides, no faster (4)
+     ✓ each side in a record of its own, 120 squares: committed at 1802 1055ms
+     ✓ closed squares in one face, 120 squares: committed at 5410 926ms
+   ✓ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     ✓ 100 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 6074ms
+stdout | test/tx/write-door.test.ts > the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts > every store into a column is the door's or an allowlisted one, and no allowlist entry is stale
+write-door guard: 587 files, 169 column stores; allowlisted by function: 
+packages/kernel/src/index/spatial.ts:204 [bulk] (attachIndex) p.indexHome.vertex.fill(-1)
+packages/kernel/src/index/spatial.ts:205 [bulk] (attachIndex) p.indexHome.edge.fill(-1)
+packages/kernel/src/index/spatial.ts:206 [bulk] (attachIndex) col.fill(-1)
+packages/layout/src/pipeline/runner.ts:379 [store] (run > batch) p.faces[lv.level].stage[f] = rank
+
+ ✓ |kernel| test/tx/write-door.test.ts (3 tests) 6232ms
+   ✓ the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts (2)
+     ✓ every store into a column is the door's or an allowlisted one, and no allowlist entry is stale 5653ms
+   ✓ the guard's mutants: a planted probe read through the same compiler host (1)
+     ✓ names every form — dotted, compound, ++, chained index, alias, destructured alias, for-of alias, bulk, subarray view, a column passed to a storing helper, replacement, and a store under a non-kernel package — and never a door call or a count 573ms
+ ✓ |kernel| test/tx/cuts.test.ts (31 tests) 3493ms
+   ✓ S11 line 6: a stretch cut at a vertex finer than its chain (21)
+     ✓ property: chains of L1 to L3 along one line, any stretch between two vertices of a chain rekeyed: no writer throws 2258ms
+   ✓ S11 line 8: a part whose chain order turns round keeps what every edge reads (7)
+     ✓ property: open chains and rings cut anywhere, step and linear, one or two knots a vertex: no sample inside a kept edge changes 881ms
+ ✓ |kernel| test/tx/joins.test.ts (16 tests) 3408ms
+   ✓ S11 line 10: a rekey onto an entity that shares edges with the chain moved (8)
+     ✓ property: joins end to end, across a shared stretch and closing a ring, step and linear: every sample inside every edge as before 1346ms
+     ✓ property: random rekeys, whole or by a stretch, onto standing entities of one level: no writer throws 1867ms
+ ✓ |kernel| test/tx/savepoint.test.ts (47 tests) 2594ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 1931ms
+stdout | test/tx/records.test.ts > S10 line 4 (Q78): between two ops of a batch each level's live records own disjoint rings
+S10 line 4: ops 940, refused 200, between two ops 19
+
+ ✓ |kernel| test/tx/records.test.ts (101 tests) 2072ms
+ ✓ |kernel| test/tx/fuzz.test.ts (60 tests) 1950ms
+ ✓ |kernel| test/tx/readable.test.ts (21 tests) 1038ms
+ ✓ |kernel| test/tx/order.test.ts (14 tests) 621ms
+ ✓ |kernel| test/tx/hardening.test.ts (15 tests) 608ms
+ ✓ |kernel| test/tx/chains.test.ts (4 tests) 552ms
+   ✓ T-tx-new-1: runsOfPairs ≡ edgeRuns ≡ the transaction's walk (C-0146 (5)) (4)
+     ✓ property: any pair subset of a pool arena (repeats and listing order aside) gives one answer from the three 496ms
+ ✓ |kernel| test/tx/shape.test.ts (30 tests) 461ms
+ ✓ |kernel| test/tx/removals.test.ts (32 tests) 337ms
+ ✓ |kernel| test/tx/forms.test.ts (39 tests) 379ms
+ ✓ |kernel| test/tx/dryrun.test.ts (13 tests) 349ms
+ ✓ |kernel| test/tx/fixtures.test.ts (5 tests) 278ms
+ ✓ |kernel| test/tx/door.test.ts (10 tests) 244ms
+ ✓ |kernel| test/tx/clauses.test.ts (16 tests) 175ms
+ ✓ |kernel| test/tx/profiles.test.ts (16 tests) 104ms
+ ✓ |kernel| test/tx/expect.test.ts (9 tests) 94ms
+ ✓ |kernel| test/tx/refused.test.ts (10 tests) 91ms
+ ✓ |kernel| test/tx/record.test.ts (3 tests) 85ms
+ ✓ |kernel| test/tx/source.test.ts (12 tests) 10ms
+stdout | test/tx/oracle.test.ts > the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact > PLAT_FUZZ_RUNS batches (10000) with the frame observer on — tiny tables
+oracle (tiny): 10000 batches, 7924 committed, 2076 refused, 0 thrown, 3231 partitions rebuilt, 64 s; marks {"batch":20000,"op":47534,"dry-run":3232} compared {"batch":14580,"op":30192,"dry-run":3232}; ops [["absorbSliver",1890],["claimSubFace",2142],["connectHole",334],["kerb",3814],["kerb refused",22],["mergeFaces",328],["pinVertices",488],["radialSplit",1258],["reown",2402],["ring",2948],["ringBand",434],["splitFace",1192],["warp moved",2288]]; undone [["compact faces[1].holes",4299],["compact faces[2].holes",2083],["compact faces[3].holes",64],["grow faces[1]",17723],["grow faces[1].holes",2437],["grow faces[2]",17889],["grow faces[2].holes",1011],["grow faces[3]",188],["grow faces[3].holes",61],["grow pairs",105113],["grow role rows",132889],["grow vertices",74391],["rehash faces[1].ownerHead",3811],["rehash faces[2].ownerHead",989],["rehash faces[3].ownerHead",33],["rehash handles.slots",12347],["rehash roles.head",12923],["replace faces[1].holesStart",17723],["replace faces[1].kind",17723],["replace faces[1].nextOfOwner",17723],["replace faces[1].owner",17723],["replace faces[1].ownerHead.head",3811],["replace faces[1].parent",17723],["replace faces[1].stage",17723],["replace faces[2].holesStart",17889],["replace faces[2].kind",17889],["replace faces[2].nextOfOwner",17889],["replace faces[2].owner",17889],["replace faces[2].ownerHead.head",989],["replace faces[2].parent",17889],["replace faces[2].stage",17889],["replace faces[3].holesStart",188],["replace faces[3].kind",188],["replace faces[3].nextOfOwner",188],["replace faces[3].owner",188],["replace faces[3].ownerHead.head",33],["replace faces[3].parent",188],["replace faces[3].stage",188],["replace handles.hash",9225],["replace handles.start",9225],["replace handles.units",9485],["replace indexHome.edge",105113],["replace indexHome.face[1]",17723],["replace indexHome.face[2]",17889],["replace indexHome.face[3]",188],["replace indexHome.vertex",74391],["replace roles.edgeFirst",105113],["replace roles.entity",132889],["replace roles.head.first",12923],["replace roles.head.k1",12923],["replace roles.level",132889],["replace roles.nextInSet",132889],["replace roles.nextSameKey",132889],["replace roles.ordinal",132889],["replace roles.vertexFirst",74391]]
+
+ ✓ |kernel-tiny| test/tx/oracle.test.ts (1 test) 64372ms
+   ✓ the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact (1)
+     ✓ PLAT_FUZZ_RUNS batches (10000) with the frame observer on — tiny tables 64370ms
+stdout | test/tx/restore.test.ts > N-47 property: 2500 random insertions at every level, each removed by a later batch, restore the arena > the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before
+N-47 property: {"cases":2500,"inserted":1727,"refusedInsert":773,"refusedRemove":0,"exact":1709,"rotated":18,"sharedEnd":0,"foldedBase":0,"ownChildren":750,"coarserBatch":277,"threeSegments":565,"byLevel":[152,229,340,506,500],"baseLevels":[624,660,742,943,0]}
+
+stdout | test/tx/restore.test.ts > B-1 zigzag property: 2000 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena > the records per level, the encoded chunk refs, the level digests and the content print as before the insert
+B-1 zigzag property: {"cases":2000,"inserted":1916,"refusedInsert":84,"refusedRemove":0,"threePlus":1701,"exact":1916,"rotated":0,"sharedEnd":0,"foldedBase":0,"coarserBatch":429,"lifo":312,"byLevel":[86,191,368,640,631]}
+
+stdout | test/tx/restore.test.ts > B-1 targeted property: 20 chains whose crossings lie only on the piece they split, removed, restore the arena > every kept case restores the records per level, the encoded chunk refs, the level digests and the content print
+B-1 targeted property: {"HARD":20,"INNER":2,"candidates":170192,"nearEnd":20,"inner":2,"realised":18,"refused":1,"sharedEnd":0,"foldedBase":0,"exact":22,"coarserBatch":8}
+
+ ✓ |kernel-tiny| test/tx/restore.test.ts (23 tests) 29169ms
+   ✓ N-47 property: 2500 random insertions at every level, each removed by a later batch, restore the arena (1)
+     ✓ the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before 11134ms
+   ✓ B-1 zigzag property: 2000 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena (1)
+     ✓ the records per level, the encoded chunk refs, the level digests and the content print as before the insert 16893ms
+   ✓ B-1 targeted property: 20 chains whose crossings lie only on the piece they split, removed, restore the arena (1)
+     ✓ every kept case restores the records per level, the encoded chunk refs, the level digests and the content print 608ms
+stdout | test/tx/cost.test.ts > §13.2 batch cost: work and counts within a constant × touched faces on the fuzz runs > every committed record of 24 fuzz runs: work and each count ≤ 160 × max(1, touched faces); the undo log (S9 bar (6)) ≤ 280 — REPORTED: 160 is exceeded in the tiny-tables mode (worst 169), N-s9-2
+bar (6): 249 commits, the worst undo-log entries per touched face 186.0 (≤ 280)
+
+stdout | test/tx/cost.test.ts > §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants > default: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 280 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2)
+bar (6), default: 4016 commits, the worst undo-log entries per touched face 234.0 (≤ 280)
+
+stdout | test/tx/cost.test.ts > §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants > along: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 280 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2)
+bar (6), along: 4195 commits, the worst undo-log entries per touched face 264.0 (≤ 280)
+
+stdout | test/tx/cost.test.ts > §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants > heavy: seeds 1 – 270, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 280 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2)
+bar (6), heavy: 3536 commits, the worst undo-log entries per touched face 269.0 (≤ 280)
+
+ ✓ |kernel-tiny| test/tx/cost.test.ts (6 tests | 1 skipped) 12418ms
+   ✓ §13.2 batch cost: a count that grows with the arena fails (1)
+     ✓ a lane across the corner block, then its removal: the same work and counts at k = 2, 4, 8, 12 507ms
+   ✓ §13.2 batch cost: work and counts within a constant × touched faces on the fuzz runs (1)
+     ✓ every committed record of 24 fuzz runs: work and each count ≤ 160 × max(1, touched faces); the undo log (S9 bar (6)) ≤ 280 — REPORTED: 160 is exceeded in the tiny-tables mode (worst 169), N-s9-2 508ms
+   ✓ §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants (3)
+     ✓ default: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 280 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2) 4395ms
+     ✓ along: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 280 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2) 4107ms
+     ✓ heavy: seeds 1 – 270, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 280 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2) 2896ms
+ ✓ |kernel-tiny| test/tx/runs.test.ts (46 tests) 10420ms
+   ✓ LINE 1 (Q181): the flag stands while the run survives, whatever rides along on either side (14)
+     ✓ a lane at each of the 17 own points of the register's pass4 chain, removed, then that chain: as before each 5292ms
+   ✓ LINE 2 (Q228): the rows say what split a run (14)
+     ✓ six arrangements of three and four junctions, every removal order: A alone 816ms
+     ✓ 200 drawn arrangements of three to six junctions, a drawn order: A alone 1327ms
+     ✓ 200 drawn arrangements whose roads end on A, cross it, or cross it at a point of their own: A alone 1645ms
+ ✓ |kernel-tiny| test/tx/demotion.test.ts (22 tests) 8983ms
+   ✓ Q230: the charge of a large removal grows with its sides, no faster (4)
+     ✓ each side in a record of its own, 120 squares: committed at 1802 1161ms
+     ✓ closed squares in one face, 120 squares: committed at 5410 984ms
+   ✓ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     ✓ 100 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 6112ms
+stdout | test/tx/write-door.test.ts > the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts > every store into a column is the door's or an allowlisted one, and no allowlist entry is stale
+write-door guard: 587 files, 169 column stores; allowlisted by function: 
+packages/kernel/src/index/spatial.ts:204 [bulk] (attachIndex) p.indexHome.vertex.fill(-1)
+packages/kernel/src/index/spatial.ts:205 [bulk] (attachIndex) p.indexHome.edge.fill(-1)
+packages/kernel/src/index/spatial.ts:206 [bulk] (attachIndex) col.fill(-1)
+packages/layout/src/pipeline/runner.ts:379 [store] (run > batch) p.faces[lv.level].stage[f] = rank
+
+ ✓ |kernel-tiny| test/tx/write-door.test.ts (3 tests) 7297ms
+   ✓ the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts (2)
+     ✓ every store into a column is the door's or an allowlisted one, and no allowlist entry is stale 6673ms
+   ✓ the guard's mutants: a planted probe read through the same compiler host (1)
+     ✓ names every form — dotted, compound, ++, chained index, alias, destructured alias, for-of alias, bulk, subarray view, a column passed to a storing helper, replacement, and a store under a non-kernel package — and never a door call or a count 620ms
+ ✓ |kernel-tiny| test/tx/cuts.test.ts (31 tests) 4871ms
+   ✓ S11 line 6: a stretch cut at a vertex finer than its chain (21)
+     ✓ property: chains of L1 to L3 along one line, any stretch between two vertices of a chain rekeyed: no writer throws 3158ms
+   ✓ S11 line 8: a part whose chain order turns round keeps what every edge reads (7)
+     ✓ property: open chains and rings cut anywhere, step and linear, one or two knots a vertex: no sample inside a kept edge changes 1201ms
+ ✓ |kernel-tiny| test/tx/joins.test.ts (16 tests) 3745ms
+   ✓ S11 line 10: a rekey onto an entity that shares edges with the chain moved (8)
+     ✓ property: joins end to end, across a shared stretch and closing a ring, step and linear: every sample inside every edge as before 1583ms
+     ✓ property: random rekeys, whole or by a stretch, onto standing entities of one level: no writer throws 1955ms
+ ✓ |kernel-tiny| test/tx/savepoint.test.ts (47 tests) 2987ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 2252ms
+ ✓ |kernel-tiny| test/tx/fuzz.test.ts (60 tests) 2697ms
+stdout | test/tx/records.test.ts > S10 line 4 (Q78): between two ops of a batch each level's live records own disjoint rings
+S10 line 4: ops 940, refused 200, between two ops 19
+
+ ✓ |kernel-tiny| test/tx/records.test.ts (101 tests) 2208ms
+ ✓ |kernel-tiny| test/tx/readable.test.ts (21 tests) 1624ms
+ ✓ |kernel-tiny| test/tx/order.test.ts (14 tests) 1238ms
+   ✓ §13.1: a declared batch's result identical under any permutation of its ops (attraction included) (9)
+     ✓ crowded fixture 2: 12 chains, 6 permutations — one committed arena, one record 362ms
+ ✓ |kernel-tiny| test/tx/hardening.test.ts (15 tests) 724ms
+   ✓ S7: a batch on an arena whose index was rebuilt (every record in a partition, as after a load, §3.9) commits as on the incremental index (3)
+     ✓ regression 51 × 15 485 863 (default mix), 20 batches 364ms
+ ✓ |kernel-tiny| test/tx/shape.test.ts (30 tests) 676ms
+ ✓ |kernel-tiny| test/tx/chains.test.ts (4 tests) 764ms
+   ✓ T-tx-new-1: runsOfPairs ≡ edgeRuns ≡ the transaction's walk (C-0146 (5)) (4)
+     ✓ property: any pair subset of a pool arena (repeats and listing order aside) gives one answer from the three 686ms
+ ✓ |kernel-tiny| test/tx/forms.test.ts (39 tests) 335ms
+ ✓ |kernel-tiny| test/tx/removals.test.ts (32 tests) 396ms
+ ✓ |kernel-tiny| test/tx/dryrun.test.ts (13 tests) 301ms
+ ✓ |kernel-tiny| test/tx/fixtures.test.ts (5 tests) 233ms
+ ✓ |kernel-tiny| test/tx/door.test.ts (10 tests) 117ms
+ ✓ |kernel-tiny| test/tx/clauses.test.ts (16 tests) 160ms
+ ✓ |kernel-tiny| test/tx/profiles.test.ts (16 tests) 147ms
+ ✓ |kernel-tiny| test/tx/record.test.ts (3 tests) 82ms
+ ✓ |kernel-tiny| test/tx/expect.test.ts (9 tests) 100ms
+ ✓ |kernel-tiny| test/tx/refused.test.ts (10 tests) 99ms
+ ✓ |kernel-tiny| test/tx/source.test.ts (12 tests) 15ms
+
+ Test Files  54 passed (54)
+      Tests  1209 passed | 1 skipped (1210)
+   Start at  19:16:34
+   Duration  352.65s (tests 94%, import 3%, transform 2%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s13/mut/nearfull/B11.json

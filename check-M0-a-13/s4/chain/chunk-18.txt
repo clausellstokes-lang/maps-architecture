@@ -1,0 +1,12 @@
+/home/user/maps-architecture/plat/packages/layout/test/infill/bands/shipped.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/batchDoor.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/cells.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/continuation.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/deep.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/fwork.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/holedStars.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/holes.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/ladder.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/live-subset.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/mint.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/needle.test.ts

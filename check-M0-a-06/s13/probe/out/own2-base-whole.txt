@@ -1,0 +1,4 @@
+after the invisible chain: v L1 SPLIT rows [] deg 3
+after the kerb: v L1 SPLIT rows [shape/own:0/L1] deg 3
+rekey ok: v L1 rows [] deg 3 | problems []
+own:2 removed ok: v L1 rows [] deg 2 | on the lane 0 30 1461 4000 | alone 0 4000 | hard [] | equal to the lane alone: false

@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-13-fix-s4/plat
+
+ ❯ |kernel| test/warp/fixtures.test.ts (59 tests | 2 failed) 647ms
+   ❯ §3.10's placement bound at the step: a finer vertex an end of whose route is placed after it (Q263) (3)
+     × the upper end moves: the vertex is re-seated onto its own place on the rounded target, the end steps aside, the step halves 23ms
+     × the lower end moves: its rounded target is its own place, so the vertex is not re-seated at all, and the end steps aside 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/warp/fixtures.test.ts > §3.10's placement bound at the step: a finer vertex an end of whose route is placed after it (Q263) > the upper end moves: the vertex is re-seated onto its own place on the rounded target, the end steps aside, the step halves
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/warp/fixtures.test.ts:375:24
+    373|     const { end, foot, upper, r } = step(-1, 2);
+    374|     expect(upper).toBe(true);
+    375|     expect(r.halvings).toBe(1);
+       |                        ^
+    376|     expect(r.lastFailure).toBe('placement bound: (2000, 1200) lies bey…
+    377|     expect(r.moves.map((m) => `${m.kind} ${m.from.x},${m.from.y}->${m.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/warp/fixtures.test.ts > §3.10's placement bound at the step: a finer vertex an end of whose route is placed after it (Q263) > the lower end moves: its rounded target is its own place, so the vertex is not re-seated at all, and the end steps aside
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/warp/fixtures.test.ts:385:24
+    383|     const { end, foot, lower, r } = step(1, 0.3);
+    384|     expect(lower).toBe(true);
+    385|     expect(r.halvings).toBe(1);
+       |                        ^
+    386|     expect(r.lastFailure).toBe('placement bound: (2000, 2800) lies bey…
+    387|     expect(r.moves.map((m) => `${m.kind} ${m.from.x},${m.from.y}->${m.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 57 passed (59)
+   Start at  21:22:28
+   Duration  2.16s (transform 57%, tests 32%, import 9%, setup 2%)
+

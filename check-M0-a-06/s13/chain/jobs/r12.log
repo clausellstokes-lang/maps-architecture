@@ -1,0 +1,99 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s13/m0/plat
+
+stdout | test/tx/oracle.test.ts > the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact > PLAT_FUZZ_RUNS batches (1000) with the frame observer on
+oracle: 1000 batches, 813 committed, 187 refused, 0 thrown, 339 partitions rebuilt, 11 s; marks {"batch":2000,"op":4916,"dry-run":328} compared {"batch":1453,"op":2978,"dry-run":328}; ops [["absorbSliver",184],["claimSubFace",240],["connectHole",42],["kerb",422],["mergeFaces",64],["pinVertices",74],["radialSplit",140],["reown",200],["ring",312],["ringBand",42],["splitFace",200],["warp moved",252]]; undone [["grow faces[1]",12],["grow faces[2]",2],["grow pairs",62],["grow role rows",64],["grow vertices",48],["rehash handles.slots",4],["rehash roles.head",4],["replace faces[1].holesStart",12],["replace faces[1].kind",12],["replace faces[1].nextOfOwner",12],["replace faces[1].owner",12],["replace faces[1].parent",12],["replace faces[1].stage",12],["replace faces[2].holesStart",2],["replace faces[2].kind",2],["replace faces[2].nextOfOwner",2],["replace faces[2].owner",2],["replace faces[2].parent",2],["replace faces[2].stage",2],["replace handles.hash",4],["replace handles.start",4],["replace indexHome.edge",62],["replace indexHome.face[1]",12],["replace indexHome.face[2]",2],["replace indexHome.vertex",48],["replace roles.edgeFirst",62],["replace roles.entity",64],["replace roles.head.first",4],["replace roles.head.k1",4],["replace roles.level",64],["replace roles.nextInSet",64],["replace roles.nextSameKey",64],["replace roles.ordinal",64],["replace roles.vertexFirst",48]]
+
+ ✓ |kernel| test/tx/oracle.test.ts (1 test) 10732ms
+   ✓ the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact (1)
+     ✓ PLAT_FUZZ_RUNS batches (1000) with the frame observer on 10730ms
+stdout | test/tx/restore.test.ts > N-47 property: 250 random insertions at every level, each removed by a later batch, restore the arena > the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before
+N-47 property: {"cases":250,"inserted":178,"refusedInsert":72,"refusedRemove":0,"exact":175,"rotated":3,"sharedEnd":0,"foldedBase":0,"ownChildren":65,"coarserBatch":27,"threeSegments":53,"byLevel":[10,27,36,48,57],"baseLevels":[73,70,69,112,0]}
+
+stdout | test/tx/restore.test.ts > B-1 zigzag property: 200 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena > the records per level, the encoded chunk refs, the level digests and the content print as before the insert
+B-1 zigzag property: {"cases":200,"inserted":191,"refusedInsert":9,"refusedRemove":0,"threePlus":166,"exact":191,"rotated":0,"sharedEnd":0,"foldedBase":0,"coarserBatch":52,"lifo":21,"byLevel":[7,18,31,70,65]}
+
+stdout | test/tx/restore.test.ts > B-1 targeted property: 12 chains whose crossings lie only on the piece they split, removed, restore the arena > every kept case restores the records per level, the encoded chunk refs, the level digests and the content print
+B-1 targeted property: {"HARD":12,"INNER":2,"candidates":170192,"nearEnd":12,"inner":2,"realised":12,"refused":0,"sharedEnd":0,"foldedBase":0,"exact":14,"coarserBatch":6}
+
+ ✓ |kernel| test/tx/restore.test.ts (23 tests) 4279ms
+   ✓ N-47 property: 250 random insertions at every level, each removed by a later batch, restore the arena (1)
+     ✓ the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before 1423ms
+   ✓ B-1 zigzag property: 200 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena (1)
+     ✓ the records per level, the encoded chunk refs, the level digests and the content print as before the insert 1918ms
+   ✓ B-1 targeted property: 12 chains whose crossings lie only on the piece they split, removed, restore the arena (1)
+     ✓ every kept case restores the records per level, the encoded chunk refs, the level digests and the content print 429ms
+ ✓ |kernel| test/tx/runs.test.ts (46 tests) 7610ms
+   ✓ LINE 1 (Q181): the flag stands while the run survives, whatever rides along on either side (14)
+     ✓ a lane at each of the 17 own points of the register's pass4 chain, removed, then that chain: as before each 5128ms
+   ✓ LINE 2 (Q228): the rows say what split a run (14)
+     ✓ six arrangements of three and four junctions, every removal order: A alone 800ms
+     ✓ 40 drawn arrangements whose roads end on A, cross it, or cross it at a point of their own: A alone 321ms
+ ✓ |kernel| test/tx/joins.test.ts (16 tests) 3787ms
+   ✓ S11 line 10: a rekey onto an entity that shares edges with the chain moved (8)
+     ✓ property: joins end to end, across a shared stretch and closing a ring, step and linear: every sample inside every edge as before 1685ms
+     ✓ property: random rekeys, whole or by a stretch, onto standing entities of one level: no writer throws 1885ms
+stdout | test/tx/records.test.ts > S10 line 4 (Q78): between two ops of a batch each level's live records own disjoint rings
+S10 line 4: ops 940, refused 200, between two ops 19
+
+ ✓ |kernel| test/tx/records.test.ts (101 tests) 2342ms
+ ✓ |kernel| test/tx/savepoint.test.ts (47 tests) 2197ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 1644ms
+ ✓ |kernel| test/tx/readable.test.ts (21 tests) 1025ms
+ ✓ |kernel| test/tx/order.test.ts (14 tests) 707ms
+ ✓ |kernel| test/tx/removals.test.ts (32 tests) 326ms
+ ✓ |kernel| test/tx/profiles.test.ts (16 tests) 126ms
+ ✓ |kernel| test/tx/refused.test.ts (10 tests) 91ms
+ ✓ |kernel| test/tx/record.test.ts (3 tests) 104ms
+stdout | test/tx/oracle.test.ts > the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact > PLAT_FUZZ_RUNS batches (1000) with the frame observer on — tiny tables
+oracle (tiny): 1000 batches, 792 committed, 208 refused, 0 thrown, 344 partitions rebuilt, 8 s; marks {"batch":2000,"op":4738,"dry-run":284} compared {"batch":1445,"op":2958,"dry-run":284}; ops [["absorbSliver",146],["claimSubFace",184],["connectHole",42],["kerb",308],["kerb refused",6],["mergeFaces",36],["pinVertices",34],["radialSplit",142],["reown",230],["ring",306],["ringBand",48],["splitFace",132],["warp moved",278]]; undone [["compact faces[1].holes",442],["compact faces[2].holes",146],["compact faces[3].holes",4],["grow faces[1]",2113],["grow faces[1].holes",250],["grow faces[2]",1428],["grow faces[2].holes",67],["grow faces[3]",19],["grow faces[3].holes",4],["grow pairs",10997],["grow role rows",13333],["grow vertices",7921],["rehash faces[1].ownerHead",388],["rehash faces[2].ownerHead",78],["rehash faces[3].ownerHead",1],["rehash handles.slots",1225],["rehash roles.head",1294],["replace faces[1].holesStart",2113],["replace faces[1].kind",2113],["replace faces[1].nextOfOwner",2113],["replace faces[1].owner",2113],["replace faces[1].ownerHead.head",388],["replace faces[1].parent",2113],["replace faces[1].stage",2113],["replace faces[2].holesStart",1428],["replace faces[2].kind",1428],["replace faces[2].nextOfOwner",1428],["replace faces[2].owner",1428],["replace faces[2].ownerHead.head",78],["replace faces[2].parent",1428],["replace faces[2].stage",1428],["replace faces[3].holesStart",19],["replace faces[3].kind",19],["replace faces[3].nextOfOwner",19],["replace faces[3].owner",19],["replace faces[3].ownerHead.head",1],["replace faces[3].parent",19],["replace faces[3].stage",19],["replace handles.hash",913],["replace handles.start",913],["replace handles.units",986],["replace indexHome.edge",10997],["replace indexHome.face[1]",2113],["replace indexHome.face[2]",1428],["replace indexHome.face[3]",19],["replace indexHome.vertex",7921],["replace roles.edgeFirst",10997],["replace roles.entity",13333],["replace roles.head.first",1294],["replace roles.head.k1",1294],["replace roles.level",13333],["replace roles.nextInSet",13333],["replace roles.nextSameKey",13333],["replace roles.ordinal",13333],["replace roles.vertexFirst",7921]]
+
+ ✓ |kernel-tiny| test/tx/oracle.test.ts (1 test) 7846ms
+   ✓ the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact (1)
+     ✓ PLAT_FUZZ_RUNS batches (1000) with the frame observer on — tiny tables 7844ms
+stdout | test/tx/restore.test.ts > N-47 property: 250 random insertions at every level, each removed by a later batch, restore the arena > the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before
+N-47 property: {"cases":250,"inserted":178,"refusedInsert":72,"refusedRemove":0,"exact":175,"rotated":3,"sharedEnd":0,"foldedBase":0,"ownChildren":65,"coarserBatch":27,"threeSegments":53,"byLevel":[10,27,36,48,57],"baseLevels":[73,70,69,112,0]}
+
+stdout | test/tx/restore.test.ts > B-1 zigzag property: 200 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena > the records per level, the encoded chunk refs, the level digests and the content print as before the insert
+B-1 zigzag property: {"cases":200,"inserted":191,"refusedInsert":9,"refusedRemove":0,"threePlus":166,"exact":191,"rotated":0,"sharedEnd":0,"foldedBase":0,"coarserBatch":52,"lifo":21,"byLevel":[7,18,31,70,65]}
+
+stdout | test/tx/restore.test.ts > B-1 targeted property: 12 chains whose crossings lie only on the piece they split, removed, restore the arena > every kept case restores the records per level, the encoded chunk refs, the level digests and the content print
+B-1 targeted property: {"HARD":12,"INNER":2,"candidates":170192,"nearEnd":12,"inner":2,"realised":12,"refused":0,"sharedEnd":0,"foldedBase":0,"exact":14,"coarserBatch":6}
+
+ ✓ |kernel-tiny| test/tx/restore.test.ts (23 tests) 4742ms
+   ✓ N-47 property: 250 random insertions at every level, each removed by a later batch, restore the arena (1)
+     ✓ the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before 1598ms
+   ✓ B-1 zigzag property: 200 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena (1)
+     ✓ the records per level, the encoded chunk refs, the level digests and the content print as before the insert 1966ms
+   ✓ B-1 targeted property: 12 chains whose crossings lie only on the piece they split, removed, restore the arena (1)
+     ✓ every kept case restores the records per level, the encoded chunk refs, the level digests and the content print 587ms
+ ✓ |kernel-tiny| test/tx/runs.test.ts (46 tests) 8124ms
+   ✓ LINE 1 (Q181): the flag stands while the run survives, whatever rides along on either side (14)
+     ✓ a lane at each of the 17 own points of the register's pass4 chain, removed, then that chain: as before each 5441ms
+   ✓ LINE 2 (Q228): the rows say what split a run (14)
+     ✓ six arrangements of three and four junctions, every removal order: A alone 886ms
+ ✓ |kernel-tiny| test/tx/joins.test.ts (16 tests) 3695ms
+   ✓ S11 line 10: a rekey onto an entity that shares edges with the chain moved (8)
+     ✓ property: joins end to end, across a shared stretch and closing a ring, step and linear: every sample inside every edge as before 1637ms
+     ✓ property: random rekeys, whole or by a stretch, onto standing entities of one level: no writer throws 1824ms
+ ✓ |kernel-tiny| test/tx/savepoint.test.ts (47 tests) 2620ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 1938ms
+stdout | test/tx/records.test.ts > S10 line 4 (Q78): between two ops of a batch each level's live records own disjoint rings
+S10 line 4: ops 940, refused 200, between two ops 19
+
+ ✓ |kernel-tiny| test/tx/records.test.ts (101 tests) 2446ms
+ ✓ |kernel-tiny| test/tx/readable.test.ts (21 tests) 1194ms
+ ✓ |kernel-tiny| test/tx/order.test.ts (14 tests) 1047ms
+ ✓ |kernel-tiny| test/tx/removals.test.ts (32 tests) 478ms
+ ✓ |kernel-tiny| test/tx/profiles.test.ts (16 tests) 184ms
+ ✓ |kernel-tiny| test/tx/record.test.ts (3 tests) 153ms
+ ✓ |kernel-tiny| test/tx/refused.test.ts (10 tests) 101ms
+
+ Test Files  24 passed (24)
+      Tests  660 passed (660)
+   Start at  19:36:21
+   Duration  80.04s (tests 86%, transform 7%, import 6%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s13/chain/jobs/r12.json

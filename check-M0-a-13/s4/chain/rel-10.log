@@ -1,0 +1,83 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/tx/savepoint.test.ts (47 tests) 2424ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 1718ms
+ ✓ |kernel| test/tx/shape.test.ts (30 tests) 572ms
+ ✓ |kernel| test/tx/runs.test.ts (46 tests) 7870ms
+   ✓ LINE 1 (Q181): the flag stands while the run survives, whatever rides along on either side (14)
+     ✓ a lane at each of the 17 own points of the register's pass4 chain, removed, then that chain: as before each 5096ms
+   ✓ LINE 2 (Q228): the rows say what split a run (14)
+     ✓ six arrangements of three and four junctions, every removal order: A alone 838ms
+     ✓ 40 drawn arrangements of three to six junctions, a drawn order: A alone 300ms
+     ✓ 40 drawn arrangements whose roads end on A, cross it, or cross it at a point of their own: A alone 465ms
+stdout | test/tx/write-door.test.ts > the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts > every store into a column is the door's or an allowlisted one, and no allowlist entry is stale
+write-door guard: 587 files, 169 column stores; allowlisted by function: 
+packages/kernel/src/index/spatial.ts:204 [bulk] (attachIndex) p.indexHome.vertex.fill(-1)
+packages/kernel/src/index/spatial.ts:205 [bulk] (attachIndex) p.indexHome.edge.fill(-1)
+packages/kernel/src/index/spatial.ts:206 [bulk] (attachIndex) col.fill(-1)
+packages/layout/src/pipeline/runner.ts:379 [store] (run > batch) p.faces[lv.level].stage[f] = rank
+
+ ✓ |kernel| test/tx/write-door.test.ts (3 tests) 7960ms
+   ✓ the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts (2)
+     ✓ every store into a column is the door's or an allowlisted one, and no allowlist entry is stale 7315ms
+   ✓ the guard's mutants: a planted probe read through the same compiler host (1)
+     ✓ names every form — dotted, compound, ++, chained index, alias, destructured alias, for-of alias, bulk, subarray view, a column passed to a storing helper, replacement, and a store under a non-kernel package — and never a door call or a count 622ms
+ ✓ |kernel| test/warp/fixtures.test.ts (59 tests) 698ms
+ ✓ |kernel| test/warp/bfuzz.test.ts (4 tests) 8016ms
+   ✓ B-FUZZ: random fields over random arrangements (warp) (4)
+     ✓ 1000 cases: every committed step valid, held vertices unmoved, ≤ 8 halvings, a no-op writes nothing 7941ms
+ ✓ |kernel| test/warp/simplify.test.ts (12 tests) 177ms
+ ✓ |kernel| test/warp/smooth.test.ts (5 tests) 88ms
+ ✓ |kernel| test/warp/validate.test.ts (15 tests) 157ms
+ ✓ |kernel| test/warp/simplify-oracle.test.ts (9 tests) 4385ms
+   ✓ simplify equals its plain form on families of chains (3)
+     ✓ walks of up to 40 points, open and closed, with obstacles and pins 998ms
+     ✓ walks on a few lattice points: repeated points, folds, touches, and ties of area at every step 868ms
+   ✓ simplify equals its plain form, case by case (6)
+     ✓ a ring of 2 000 vertices among 5 000 obstacle vertices, with under a hundredth of the exact tests 2383ms
+ ✓ |kernel-tiny| test/tx/savepoint.test.ts (47 tests) 3032ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 2096ms
+ ✓ |kernel-tiny| test/tx/shape.test.ts (30 tests) 610ms
+ ✓ |kernel-tiny| test/tx/runs.test.ts (46 tests) 8231ms
+   ✓ LINE 1 (Q181): the flag stands while the run survives, whatever rides along on either side (14)
+     ✓ a lane at each of the 17 own points of the register's pass4 chain, removed, then that chain: as before each 5108ms
+   ✓ LINE 2 (Q228): the rows say what split a run (14)
+     ✓ six arrangements of three and four junctions, every removal order: A alone 907ms
+     ✓ 40 drawn arrangements of three to six junctions, a drawn order: A alone 395ms
+     ✓ 40 drawn arrangements whose roads end on A, cross it, or cross it at a point of their own: A alone 398ms
+   ✓ LINE 2, the guard: a stranger near the line behind a split that drifted off it (3)
+     ✓ a stranger one level finer is never read: the L2 digest is the one without it, or the clearance row refuses the removal 368ms
+stdout | test/tx/write-door.test.ts > the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts > every store into a column is the door's or an allowlisted one, and no allowlist entry is stale
+write-door guard: 587 files, 169 column stores; allowlisted by function: 
+packages/kernel/src/index/spatial.ts:204 [bulk] (attachIndex) p.indexHome.vertex.fill(-1)
+packages/kernel/src/index/spatial.ts:205 [bulk] (attachIndex) p.indexHome.edge.fill(-1)
+packages/kernel/src/index/spatial.ts:206 [bulk] (attachIndex) col.fill(-1)
+packages/layout/src/pipeline/runner.ts:379 [store] (run > batch) p.faces[lv.level].stage[f] = rank
+
+ ✓ |kernel-tiny| test/tx/write-door.test.ts (3 tests) 7379ms
+   ✓ the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts (2)
+     ✓ every store into a column is the door's or an allowlisted one, and no allowlist entry is stale 6862ms
+   ✓ the guard's mutants: a planted probe read through the same compiler host (1)
+     ✓ names every form — dotted, compound, ++, chained index, alias, destructured alias, for-of alias, bulk, subarray view, a column passed to a storing helper, replacement, and a store under a non-kernel package — and never a door call or a count 512ms
+ ✓ |layout| test/backbone/classify.test.ts (6 tests) 11ms
+ ✓ |layout| test/backbone/backbone.test.ts (34 tests) 25246ms
+   ✓ S4 on the CITY flat fixture (§4.3; §16 M0 (c)) (33)
+     ✓ seed 1: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 4693ms
+     ✓ seed 1: §13.2 — no two spines run closer than their class separation for more than one step length 1256ms
+     ✓ seed 2: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 3906ms
+     ✓ seed 2: §13.2 — no two spines run closer than their class separation for more than one step length 1206ms
+     ✓ seed 3: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 3612ms
+     ✓ seed 3: §13.2 — no two spines run closer than their class separation for more than one step length 1230ms
+     ✓ seed 5: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 3404ms
+     ✓ seed 5: §13.2 — no two spines run closer than their class separation for more than one step length 1825ms
+     ✓ is deterministic: a second run of a seed commits the same spines and records 3779ms
+
+ Test Files  16 passed (16)
+      Tests  396 passed (396)
+   Start at  23:38:20
+   Duration  59.55s (tests 83%, transform 11%, import 5%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-13/s4/chain/rel-10.json

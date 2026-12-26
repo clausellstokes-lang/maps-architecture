@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s13/m0/plat
+
+ ✓ |kernel| test/io/format.test.ts (4 tests) 63ms
+ ✓ |kernel| test/num/api-surface.test.ts (4 tests) 21ms
+ ✓ |kernel| test/io/corrupt.test.ts (16 tests) 246ms
+ ✓ |kernel| test/io/digests.test.ts (2 tests) 1023ms
+   ✓ the loaded arena's per-level route digests (§3.9, M0-d-04) (2)
+     ✓ equal the original's on every level, recomputed and maintained, over random arenas 974ms
+ ✓ |kernel| test/io/outer-ring.test.ts (3 tests) 112ms
+ ✓ |kernel| test/io/roundtrip.test.ts (13 tests) 7169ms
+   ✓ the arena block round trip (§13.1, §3.9) (10)
+     ✓ loads the chunks in any order: partitions are taken level by level, key by key (§3.9 *Load*) 1501ms
+     ✓ a loaded arena takes further batches as the original does: same arena after each, and round-trips again 944ms
+     ✓ a load gives each face record its key's half-edge as `outer` (and each hole entry its ring key's), and each vertex as `out` its first outgoing half-edge counter-clockwise from +x (C-0207 (5); checks/M0-a-15-notes.md note 2) 336ms
+     ✓ random batch arenas (default mix): save → load → save byte-identical, equal, every hard invariant 2554ms
+     ✓ random batch arenas (along mix): save → load → save byte-identical, equal, every hard invariant 1777ms
+ ✓ |kernel| test/medial/axis.test.ts (27 tests) 69979ms
+   ✓ medialAxis — a holed face is a graph with h cycles (5)
+     ✓ h = 1 … 4 holes, rotated and placed anywhere, holes in either orientation: connected, exactly h independent cycles 2792ms
+     ✓ M0-a-11's §13.1 holed polygons at seeds 1, 2 and 3 (1 000 each; holes 50 cm and more from the other rings, corners ≥ 6°): resolved, connected, exactly h cycles 53495ms
+     ✓ every face whose rings keep 8 – 60 cm from each other (holes and a slot of one ring), rotated anywhere: resolved, connected, exactly h cycles 3316ms
+   ✓ medialAxis — narrow passages (the pieces near another ring refined, C-0176 (1)) (4)
+     ✓ below the bound the construction cannot resolve the passage (C-0176 (4)): a hole 2 – 4 cm from the outer ring (pieces stuck at the 8 cm floor), or 5 – 7 cm from it all round (the refinement's bound reached), is answered, unresolved, every node inside and no arc meeting a ring 574ms
+   ✓ medialAxis — §3.11 and the refusals (7)
+     ✓ never throws on random lattice ring sets (self-crossing, repeated, touching): every node inside by the even–odd rule, no arc meeting a ring 8959ms
+ ✓ |kernel| test/num/equivalence.test.ts (25 tests) 2904ms
+   ✓ N-3: the crossing-number sites ≡ exact.ts's reading for each (open / closed / strict; even–odd / non-zero; lattice / doubled) (4)
+     ✓ on 3 000 small random ring sets against every lattice and doubled query of their box 1476ms
+     ✓ on the fuzz arenas: every level's face rings, alone and as one ring set, against vertices, doubled vertices and edge midpoints 504ms
+   ✓ N-4: every spelt constant holds its one home's value; every div is divScaled (3)
+     ✓ each site's constant equals its home's, or the site imports the name 350ms
+ ✓ |kernel| test/num/exact.test.ts (30 tests) 563ms
+ ✓ |kernel| test/scaffold/smoke.test.ts (2 tests) 12ms
+ ✓ |kernel| test/skeleton/contract.test.ts (18 tests) 36ms
+ ✓ |kernel| test/skeleton/downgrade.test.ts (4 tests) 54ms
+
+ Test Files  12 passed (12)
+      Tests  148 passed (148)
+   Start at  19:34:39
+   Duration  93.35s (tests 90%, import 7%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s13/chain/jobs/r09.json

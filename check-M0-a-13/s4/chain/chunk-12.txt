@@ -1,0 +1,12 @@
+/home/user/maps-architecture/plat/packages/layout/test/districts/collinear.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/districts/grow.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/districts/integration.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/districts/land.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/districts/law.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/districts/perimeter.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/districts/q133.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/districts/q217.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/districts/quarters.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/districts/seeds.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/districts/stage.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/districts/typing.test.ts

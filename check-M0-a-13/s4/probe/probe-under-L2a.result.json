@@ -1,0 +1,8 @@
+{
+ "rc": 1,
+ "tests": 12,
+ "failed": [
+  "P2 \u2014 LINE 2 (N-s3c-1): the band on the vertical shore by brute force 52 points, nearest P first, ties y then x, the last two (2000, 0) and (2000, 52); 53 charged with the nearest"
+ ],
+ "what": "shallow always true (N-s3c-1's survivor)"
+}

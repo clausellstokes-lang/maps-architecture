@@ -1,0 +1,12 @@
+/home/user/maps-architecture/plat/bench/test/plan-first/town-fusion-river.test.ts
+/home/user/maps-architecture/plat/bench/test/plan-first/town-fusion.test.ts
+/home/user/maps-architecture/plat/bench/test/plan-first/town-integrated-river.test.ts
+/home/user/maps-architecture/plat/bench/test/plan-first/town-integrated.test.ts
+/home/user/maps-architecture/plat/bench/test/profile/analysers.test.ts
+/home/user/maps-architecture/plat/bench/test/profile/entry.test.ts
+/home/user/maps-architecture/plat/bench/test/scaffold/smoke.test.ts
+/home/user/maps-architecture/plat/bench/test/scan/scan.test.ts
+/home/user/maps-architecture/plat/bench/test/site/compose.test.ts
+/home/user/maps-architecture/plat/bench/test/site/entry.test.ts
+/home/user/maps-architecture/plat/bench/test/site/fold.test.ts
+/home/user/maps-architecture/plat/bench/test/site/hand.test.ts

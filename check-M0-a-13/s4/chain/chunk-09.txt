@@ -1,0 +1,12 @@
+/home/user/maps-architecture/plat/packages/kernel/test/hash/types.test.ts
+/home/user/maps-architecture/plat/packages/kernel/test/insert/step3-5/insertChain.test.ts
+/home/user/maps-architecture/plat/packages/kernel/test/insert/step3-5/ownPoint.fuzz.test.ts
+/home/user/maps-architecture/plat/packages/kernel/test/invariants/fixtures.test.ts
+/home/user/maps-architecture/plat/packages/kernel/test/invariants/fuzz.test.ts
+/home/user/maps-architecture/plat/packages/kernel/test/num/api-surface.test.ts
+/home/user/maps-architecture/plat/packages/kernel/test/num/exact.test.ts
+/home/user/maps-architecture/plat/packages/kernel/test/scaffold/smoke.test.ts
+/home/user/maps-architecture/plat/packages/kernel/test/tx/dryrun.test.ts
+/home/user/maps-architecture/plat/packages/kernel/test/tx/forms.test.ts
+/home/user/maps-architecture/plat/packages/kernel/test/tx/oracle.test.ts
+/home/user/maps-architecture/plat/packages/kernel/test/tx/refused.test.ts

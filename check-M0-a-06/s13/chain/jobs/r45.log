@@ -1,0 +1,140 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s13/m0/plat
+
+profile: --seed is required; usage: corepack pnpm bench -- profile --seed N [--run fusion|integrated] [--stage S8] [--mode plain|cpu|count] [--cuts] [--window N] [--out DIR] [--tag T] [--interval µs] [--top N] [--frame-ha N --walled-ha N] [--no-cut-count] [--load-max L] [--load-wait S] [--fns a,b] [--joint A>B] [--exclude F]
+ ✓ |bench| test/profile/entry.test.ts (15 tests) 10ms
+ ✓ |bench| test/scaffold/smoke.test.ts (3 tests) 16ms
+scan: 2873 files (whole text 25, sources 1506, JSON strings 125, bytes only 1217); normalisationVersion 1
+scan: 120 hits (token 8, 3-gram 50, colour 0, file 0, list 62); 120 allowed, 0 unreviewed
+scan: report /tmp/plat-k06-scan-out-Hd9IrY/scan-report.json (19400 bytes)
+ ✓ |bench| test/scan/scan.test.ts (9 tests) 18865ms
+   ✓ the entry resolves plat/ from its own place (N-23: a scratch copy scans itself) (3)
+     ✓ on this tree, the real run stops naming denylist.json (exit 2) while the list is absent; with the list present it runs (exit 0 or 1, never 2) 7157ms
+     ✓ on this tree with a deny-list present (a synthetic one beside it), the real run scans plat/ and exits 0 or 1, never 2 (K6-6) 11614ms
+ ✓ |bench| test/site/compose.test.ts (12 tests) 87855ms
+   ✓ the spike only watches: the derivation equals runBase's through S6 (3)
+     ✓ relief-60, seed 1: the stage roots S1 – S6, the S6 records and the report's bugs equal runBase's (which goes on to S8) 39512ms
+     ✓ S6 composed by the harness with the switch off is the base's S6: the same roots, districts and fields digest 13363ms
+   ✓ R12-5's coarsening switch (C-0080): one step coarser hydrology and fields, nothing upstream changed (1)
+     ✓ relief-60, seed 1: hydrology 25 → 32 m, fields 32 → 48 m, the heights before the carve identical, the switch reported 12555ms
+   ✓ the receipts on a derivation, each with its negative control (relief-60, seed 1, the test size) (5)
+     ✓ D8: every hydrology cell and every land cell has a direction and drains off the grid; one undefined land cell is counted 2645ms
+     ✓ containment, sampled inside the perimeter; a perimeter widened to the frame reaches the hinterland and is caught 324ms
+     ✓ the corpus takes every L1 face a district owns and every L0 face a water body owns; the fields' receipts hold and see the switch 2356ms
+   ✓ hardening round S3: a refused stage's record carries the runner's code and detail (Q122) (1)
+     ✓ a refusal planted at S5's end (relief-60 default seed 1, test size, which otherwise commits whole): the record names S5 with the runner's code and its detail text, and the class carries it once 15375ms
+   ✓ hardening round S3: the record's per-stage work rows (Q118) (1)
+     ✓ relief-60 default seed 1 (test size): every façade batch in kernelBatches with its overlay's counts; route.nodes at S3 and S4 from the slice's and S4's reports over the lattice 1634ms
+site: 2 derivations (relief-60 × default × seeds 1–2, test) on 1 worker(s)
+site: 1 / 2
+site: 2 / 2
+site: summary ../../../../../../../../tmp/site-spike-OfGbrY/summary.json
+site: relief-60 (default): 2 runs, S6 ok 2; refused none
+site: relief-60 (default): d8 pass, bedMonotone pass, carve pass, noClamp pass, reliefAsNamed pass, waterGates pass, spans unobserved, containment pass, countLaw fail, gateWards pass, fieldBands pass, weightZero pass, corpus fail
+site: relief-60 (default) times: S1 + S4 + S6 p50 3137.3 ms over 2 runs; informative (never judged unless authoritative)
+site: FAIL — spans unobserved, countLaw fail, corpus fail; report /tmp/site-spike-OfGbrY/a/site-spike.json; times /tmp/site-spike-OfGbrY/a/site-spike-timing.json
+site: 4 derivations (relief-60, relief-3000 × default, coarse × seeds 1–1, test) on 1 worker(s)
+site: 1 / 4
+site: 2 / 4
+site: 3 / 4
+site: 4 / 4
+site: relief-60 (default): 1 runs, S6 ok 1; refused none
+site: relief-60 (default): d8 pass, bedMonotone pass, carve pass, noClamp pass, reliefAsNamed pass, waterGates unobserved, spans unobserved, containment pass, countLaw pass, gateWards pass, fieldBands pass, weightZero pass, corpus pass
+site: relief-60 (coarse): 1 runs, S6 ok 1; refused none
+site: relief-60 (coarse): d8 pass, bedMonotone pass, carve pass, noClamp pass, reliefAsNamed pass, waterGates unobserved, spans unobserved, containment pass, countLaw pass, gateWards pass, fieldBands pass, weightZero pass, corpus pass
+site: relief-3000 (default): 1 runs, S6 ok 1; refused none
+site: relief-3000 (default): d8 pass, bedMonotone pass, carve pass, noClamp pass, reliefAsNamed pass, waterGates unobserved, spans unobserved, containment pass, countLaw pass, gateWards pass, fieldBands pass, weightZero pass, corpus fail
+site: relief-3000 (coarse): 1 runs, S6 ok 1; refused none
+site: relief-3000 (coarse): d8 pass, bedMonotone pass, carve pass, noClamp pass, reliefAsNamed pass, waterGates unobserved, spans unobserved, containment pass, countLaw pass, gateWards pass, fieldBands pass, weightZero pass, corpus fail
+site: relief-60 (default) times: S1 + S4 + S6 p50 1162.6 ms over 1 runs; informative (never judged unless authoritative)
+site: relief-60 (coarse) times: S1 + S4 + S6 p50 761.5 ms over 1 runs; informative (never judged unless authoritative)
+site: relief-3000 (default) times: S1 + S4 + S6 p50 2834.4 ms over 1 runs; informative (never judged unless authoritative)
+site: relief-3000 (coarse) times: S1 + S4 + S6 p50 986.2 ms over 1 runs; informative (never judged unless authoritative)
+site: FAIL — waterGates unobserved, spans unobserved, corpus fail; report /tmp/site-spike-OfGbrY/a-both-fixtures-both-configurations-test-size-seed-1/site-spike.json; times /tmp/site-spike-OfGbrY/a-both-fixtures-both-configurations-test-size-seed-1/site-spike-timing.json
+site: 2 derivations (relief-60 × coarse × seeds 1–2, city) on 1 worker(s)
+site: 1 / 2
+site: 2 / 2
+site: relief-60 (coarse): 2 runs, S6 ok 2; refused none
+site: relief-60 (coarse): d8 pass, bedMonotone pass, carve pass, noClamp pass, reliefAsNamed pass, waterGates pass, spans pass, containment pass, countLaw pass, gateWards fail, fieldBands pass, weightZero pass, corpus fail
+site: relief-60 (coarse) times: S1 + S4 + S6 p50 21105.3 ms over 2 runs; informative (never judged unless authoritative)
+site: FAIL — gateWards fail, corpus fail; report /tmp/site-spike-OfGbrY/a-CITY-relief-60-coarse-seeds-1-2/site-spike.json; times /tmp/site-spike-OfGbrY/a-CITY-relief-60-coarse-seeds-1-2/site-spike-timing.json
+site: unknown argument "--nope"; usage: corepack pnpm bench -- site [--seeds N] [--first S] [--fixture relief-60|relief-3000|both] [--config default|coarse|both] [--size city|test] [--workers W] [--timing [--idle-ms N] [--every-ms N]] [--summary]
+site: --seeds takes a whole number 1 … 1000; usage: corepack pnpm bench -- site [--seeds N] [--first S] [--fixture relief-60|relief-3000|both] [--config default|coarse|both] [--size city|test] [--workers W] [--timing [--idle-ms N] [--every-ms N]] [--summary]
+site: --fixture takes relief-60, relief-3000 or both; usage: corepack pnpm bench -- site [--seeds N] [--first S] [--fixture relief-60|relief-3000|both] [--config default|coarse|both] [--size city|test] [--workers W] [--timing [--idle-ms N] [--every-ms N]] [--summary]
+site: --idle-ms and --every-ms go with --timing; usage: corepack pnpm bench -- site [--seeds N] [--first S] [--fixture relief-60|relief-3000|both] [--config default|coarse|both] [--size city|test] [--workers W] [--timing [--idle-ms N] [--every-ms N]] [--summary]
+ ✓ |bench| test/site/entry.test.ts (5 tests) 661049ms
+   ✓ bench -- site: the report, reproduced byte for byte (seeded) (5)
+     ✓ in-process on one thread and by the dispatcher across two worker threads: the same seeds give the same report file 117487ms
+     ✓ one thread and two worker threads give the same report file: both fixtures × both configurations, test size, seed 1 109104ms
+     ✓ one thread and two worker threads give the same report file: CITY, relief-60 coarse, seeds 1 – 2 433812ms
+     ✓ the pool puts each result back at its task's place: seven tasks on three workers, finishing in reverse order 637ms
+ ✓ |bench| test/site/fold.test.ts (56 tests) 102ms
+ ✓ |bench| test/site/hand.test.ts (4 tests) 107ms
+ ✓ |bench| test/site/spike.test.ts (10 tests) 154605ms
+   ✓ a route through a crossing site lays the span and the Bridge becomes built; a site no route uses stays a site (C-0076; §4.2 S1 (5)) (2)
+     ✓ 60 m relief, river from the north, seed 3: one bridge built with its span through its two deck_end vertices, every other site clear 15433ms
+   ✓ the river fixture's trace crosses the river only at water gates; every gate_end vertex lies on a shore and resolves; the strips end at the banks (C-0087) (3)
+     ✓ relief-60, seed 2: two water gates, the wall over the water only on their edges, each end on the river's shore, N unchanged 50161ms
+     ✓ the receipt is not blind: a commit naming no water gate leaves the wall over water ungated; a gate whose banks name another gate does not resolve 848ms
+   ✓ the water-gate receipt's own readings: the strip count counts, and the 2 cm tolerance holds on both sides (C-0087; C-0271 (6)) (2)
+     ✓ the strip receipt is not blind: with the town's land face read as the water, it counts every strip vertex inside that face past the tolerance, as the arena reads them 497ms
+   ✓ every enceinte's wall over water is read against its own water gates (N-54 (4); C-0087) (2)
+     ✓ relief-60 CITY seed 9: stage 2's water gates are read as stage 2's — each wall edge over the river that is its gate's chord between the gate's two bank pins reads gated; read with stage 1's records only, every one reads ungated 60686ms
+     ✓ a stage-2 bare chord still reads ungated: a chord whose gate S5 does not hold, a gate of another enceinte, a chord not between its gate's two bank pins 11580ms
+   ✓ containment never counts an S1 land face as held (§4.5; C-0265) (1)
+     ✓ a refusal planted at S5's end (relief-60, seed 1, test size; S6 not reached): over the arena S4 left, a perimeter at the frame meets land:<n> faces, each counted against the bar 15248ms
+stderr | test/site/summary.test.ts > the summary is anchored to what it was derived on (hardening round S3, Q36) > the derivation's sources: recorded and reported, never failed on (C-0453: a strict digest is red at every stage landing)
+summaries/M0-e-06.json: the derivation's sources moved since the run (350 → 360 files); the canary judges the summary, the session's Q36 procedure decides a re-run
+
+ ❯ |bench| test/site/summary.test.ts (13 tests | 1 failed) 78149ms
+   ✓ the committed summary is the full CITY run (note 1) (4)
+     ✓ CITY, seeds 1 … DEFAULT_SEEDS, both fixtures × both configurations: every group holds every seed 3ms
+     ✓ each stage accounts for every derivation, and each work counter's quantiles span the derivations that reached its stage 1ms
+     ✓ it is this code's fold (the Q36-class re-run on the round's receipts): the bed observed on fitting rivers, the shared wet sides counted, the corpus downgrades by cause 3ms
+     ✓ its verdicts are its groups' folded (fail if any group fails, else pass if any observed), and pass only when every bar passed 1ms
+   ✓ the refusal census names its seeds (hardening round S3, Q122) and each text with its seeds (S4, note 25) (1)
+     ✓ every refusal class of every group: stage × code → the sorted seeds, their count the stage's refused count, the message once, every distinct text with its seeds 2ms
+   ✓ the per-stage work blocks (hardening round S3, Q118) (3)
+     ✓ STAGE_WORK is M0-f-03b's STAGE_CHARGES for every stage the spike runs 1ms
+     ✓ every stage that ran in a group has a block of n > 0 for every counter it charges, in the reader's form with the table's unit 12ms
+     ✓ read in M0-f-03b's reader form, one stage per group, the blocks leave no e-06 row unbounded (the reader's one-loop change, REPORTED) 48ms
+   ❯ the summary is anchored to what it was derived on (hardening round S3, Q36) (5)
+     ✓ the anchor names the tree, the harness's and the derivation's sources, and the canary 1ms
+     ✓ the harness (bench/src/site) is byte for byte the code the summary was derived and folded with: a changed harness re-runs the summary 2ms
+     ✓ hardening round S4 (Q137): a citation renumber in a copy of the harness keeps its digest; an edit of its code moves it 24ms
+     × the canary CITY record re-derived on this tree is the run's: a stage change that moves it makes the summary stale (re-run, Q36) 78032ms
+     ✓ the derivation's sources: recorded and reported, never failed on (C-0453: a strict digest is red at every stage landing) 18ms
+ ✓ |bench| test/site/timing.test.ts (2 tests) 27659ms
+   ✓ timeSpike: one stamped batch, its figure the gate's p50, R12-4's rows and the hydrology row beside it (2)
+     ✓ relief-60 at the test size, seed 1, built readings: a stamped result, re-queued (never judged), every stage timed 14900ms
+     ✓ the coarse configuration times its own grid: the hydrology row at the coarser cell 12757ms
+ ✓ |bench| test/skeleton/corpus.test.ts (4 tests) 201ms
+ ✓ |bench| test/skeleton/medial.test.ts (2 tests) 1115ms
+   ✓ the sampled medial axis over the committed corpus (C-0176): never split by the pruning, one cycle per hole (2)
+     ✓ every one of the 2 000 footprints: resolved, connected, exactly h independent cycles for its h holes, every node inside 1108ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/site/summary.test.ts > the summary is anchored to what it was derived on (hardening round S3, Q36) > the canary CITY record re-derived on this tree is the run's: a stage change that moves it makes the summary stale (re-run, Q36)
+AssertionError: relief-60 coarse seed 46 moved: re-run the summary (Q36): expected '50a5ae297bb98afdfa25dae0e100cc4d23bb5…' to be 'eb2046ddce3ce2c1d605e075f6b0228c8d28d…' // Object.is equality
+
+Expected: "eb2046ddce3ce2c1d605e075f6b0228c8d28d3a4d3d5fd743ac9bd6db6b0e2b0"
+Received: "50a5ae297bb98afdfa25dae0e100cc4d23bb54dd39beb3bb0d5d5486be0fecd4"
+
+ ❯ test/site/summary.test.ts:258:119
+    256|     const r = runSpikeTask({ fixture: c.fixture, config: c.config as '…
+    257|     expect(Object.values(r.record.stages).every((o) => o === 'ok'), JS…
+    258|     expect(recordDigest(r.record), `${c.fixture} ${c.config} seed ${St…
+       |                                                                                                                       ^
+    259|   });
+    260|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  1 failed | 134 passed (135)
+   Start at  20:35:12
+   Duration  1043.93s (tests 99%, import 1%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s13/chain/jobs/r45.json

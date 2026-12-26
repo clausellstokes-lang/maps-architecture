@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-13-fix-s4/plat
+
+
+ Test Files  1 passed (1)
+      Tests  55 passed (55)
+   Start at  21:18:05
+   Duration  2.05s (transform 61%, tests 28%, import 9%, setup 2%)
+

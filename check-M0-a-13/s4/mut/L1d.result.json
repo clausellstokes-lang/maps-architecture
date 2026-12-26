@@ -1,0 +1,8 @@
+{
+ "rc": 1,
+ "tests": 63,
+ "failed": [
+  "\u00a73.6 (b\u2032) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196) two edges with no row of their level in common are no run (the same entity under another role): the flag stays, unlisted, for the run the vertex did split"
+ ],
+ "what": "row key without its kind"
+}

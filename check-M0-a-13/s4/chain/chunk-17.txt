@@ -1,0 +1,12 @@
+/home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/growth.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/heading.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/legality.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/locator.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/prune.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/rim.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/seeds.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/standing.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/trim.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/bands/blockDepthRange.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/bands/granularityBands.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/bands/properties.test.ts

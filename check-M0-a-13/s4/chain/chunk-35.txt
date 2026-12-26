@@ -1,0 +1,12 @@
+/home/user/maps-architecture/plat/packages/testkit/test/layout/growth-s5cd/derivation-unit.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/layout/growth-s5cd/drift-grown.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/layout/growth-s5cd/drift.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/layout/growth-s5cd/intermediates.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/layout/infill-fabric/abandon.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/layout/infill-fabric/commit-clause.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/layout/infill-fabric/derivation-unit.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/layout/infill-fabric/facecase.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/layout/infill-fabric/relocate.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/layout/infill-fabric/squared.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/oracles/adapters.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/oracles/agreement.test.ts

@@ -1,0 +1,12 @@
+/home/user/maps-architecture/plat/packages/testkit/test/fuzz/shapes.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/kernel/arr-bands/agreement-corridor.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/kernel/arr-bands/agreement-tilerings.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/kernel/arr-bands/attracted-input.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/kernel/arr-bands/guard.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/kernel/arr-bands/harness.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/kernel/arr-bands/representation.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/kernel/arr-booleans-buffers/agreement-booleans.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/kernel/arr-booleans-buffers/agreement-buffer.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/kernel/arr-booleans-buffers/agreement-faces.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/kernel/arr-booleans-buffers/exact.test.ts
+/home/user/maps-architecture/plat/packages/testkit/test/kernel/arr-booleans-buffers/guard.test.ts

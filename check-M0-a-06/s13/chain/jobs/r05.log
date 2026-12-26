@@ -1,0 +1,52 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s13/m0/plat
+
+ ✓ |kernel| test/faces/shared.test.ts (6 tests) 1372ms
+   ✓ src/faces: the shared predicates (kernel-plan.md §1.6) (6)
+     ✓ insideRing equals the folder's own ring test on random star faces, off the rings and at their vertices' heights 1217ms
+stdout | test/faces/net.test.ts > LINE 1: the net holds what the arena holds > on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit
+net: 98 readings, 217 faces, 67 with a hole, 45 on a coarser star; 11 hold 14 vertices on no ring
+
+stdout | test/faces/net.test.ts > LINE 1: cuts taken back leave the net a fresh one > PLAT_FUZZ_RUNS random sequences of cuts, all undone, field for field; the arena untouched
+net: 1080 sequences, 1388 cuts made and undone, at most 6 deep
+
+ ✓ |kernel| test/faces/net.test.ts (8 tests) 3715ms
+   ✓ LINE 1: the net holds what the arena holds (2)
+     ✓ on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit 1758ms
+   ✓ LINE 1: cuts taken back leave the net a fresh one (1)
+     ✓ PLAT_FUZZ_RUNS random sequences of cuts, all undone, field for field; the arena untouched 1630ms
+stdout | test/faces/netLand.test.ts > LINE 2: the net and the insertion speak of the same cuts > PLAT_FUZZ_RUNS cuts on fuzz faces: the same refusal, or the same vertices and rings
+netLand: [["E_HOLE_CONTACT",1],["E_KEPT",1],["E_NOT_TWO_CROSSINGS",959],["built",98],["cuts",1176],["join",45],["keeper",170],["kept",112],["ok",215],["same",1176]]
+
+ ✓ |kernel| test/faces/netLand.test.ts (46 tests) 2479ms
+   ✓ LINE 2: the net and the insertion speak of the same cuts (1)
+     ✓ PLAT_FUZZ_RUNS cuts on fuzz faces: the same refusal, or the same vertices and rings 1801ms
+   ✓ (b) on an edge it is placed by the placement rule (4)
+     ✓ on a coarser edge already split, it is placed on the run's own route 321ms
+stdout | test/faces/netRecord.test.ts > LINE 3: the record of a net's cuts, loaded, is the same cuts made one by one > on PLAT_FUZZ_RUNS / 10 fuzz faces cut 1 to 20 times
+netRecord: {"records":110,"cuts":811,"joins":62,"splits":814,"twice":55,"shared":64,"uncut":14,"rows":501,"coarse":41,"wanted":60,"most":17,"marked":19}
+
+ ✓ |kernel| test/faces/netRecord.test.ts (13 tests) 4506ms
+   ✓ LINE 3: the record of a net's cuts, loaded, is the same cuts made one by one (1)
+     ✓ on PLAT_FUZZ_RUNS / 10 fuzz faces cut 1 to 20 times 4342ms
+ ✓ |kernel| test/faces/proveSubdivision.test.ts (48 tests) 573ms
+ ✓ |kernel| test/faces/split.test.ts (33 tests) 426ms
+ ✓ |kernel| test/gate/layers.test.ts (5 tests) 138ms
+ ✓ |kernel| test/gate/parts.test.ts (5 tests) 244ms
+ ✓ |kernel| test/gate/roles.test.ts (4 tests) 57ms
+ ✓ |kernel| test/geom/bfuzz.test.ts (11 tests) 1708ms
+   ✓ B-FUZZ: the geometry services (§13.1) (11)
+     ✓ lir: positive finite extents strictly inside the ring (even–odd), or `collinear` / `empty` 394ms
+     ✓ sampleBoundary: every vertex sampled, consecutive samples at most a step apart 658ms
+ ✓ |kernel| test/geom/boundary.test.ts (17 tests) 314ms
+ ✓ |kernel| test/geom/curves.test.ts (7 tests) 192ms
+
+ Test Files  12 passed (12)
+      Tests  203 passed (203)
+   Start at  19:30:43
+   Duration  22.25s (tests 76%, transform 12%, import 10%, setup 2%)
+
+    Isolate  12 workers spawned · ~112ms startup each (spawn + environment, per file)
+             at least ~1.23s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s13/chain/jobs/r05.json

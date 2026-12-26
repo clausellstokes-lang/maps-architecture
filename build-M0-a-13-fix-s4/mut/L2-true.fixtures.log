@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-13-fix-s4/plat
+
+ ❯ |kernel| test/warp/fixtures.test.ts (59 tests | 1 failed) 621ms
+   ❯ the band on a vertical route: only the steep branch gives one, the other divides by nothing (N-s3c-1) (1)
+     × the junction clamped to P = (2 000, 26) beside an unlocked foot at (2 000, 27) slides to (2 000, 52) 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/warp/fixtures.test.ts > the band on a vertical route: only the steep branch gives one, the other divides by nothing (N-s3c-1) > the junction clamped to P = (2 000, 26) beside an unlocked foot at (2 000, 27) slides to (2 000, 52)
+AssertionError: expected [] to deeply equal [ 'W_PLACED 2000,52' ]
+
+- Expected
++ Received
+
+- [
+-   "W_PLACED 2000,52",
+- ]
++ []
+
+ ❯ test/warp/fixtures.test.ts:1059:24
+    1057|     const down = pointwise([[2000, 2000, 0, -1990]]);
+    1058|     const c = charged(arena(), 1, down, clampRegion);
+    1059|     expect(c.warnings).toEqual(['W_PLACED 2000,52']);
+       |                        ^
+    1060|     expect(c.counts).toEqual({ 'insert.placementCandidates': 53 });
+    1061|     const p = arena();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 58 passed (59)
+   Start at  21:22:01
+   Duration  2.10s (transform 56%, tests 32%, import 10%, setup 2%)
+

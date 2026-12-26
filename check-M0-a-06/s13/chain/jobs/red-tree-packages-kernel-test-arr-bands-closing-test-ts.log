@@ -1,0 +1,93 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s13/m0/plat
+
+ ❯ |kernel| test/arr/bands/closing.test.ts (8 tests | 2 failed) 1807ms
+   ❯ an along-run closing’s run vertex is a vertex kerb(F) holds after the commit (C-0421; B-CLOSE, N-57 (2)) — round S16: the faithful read leaves these four with no closing (4)
+     ✓ seed 20261011 draw 1263: face 1 read faithfully, no closing (before: folded, its run vertex (1538, 3986) 260 cm inside way:1’s band); the read after the commit the same region 698ms
+     ✓ seed 1012 draw 3369: face 1 read faithfully, no closing (before: along to (2251, 3991)); the read after the commit within N-43’s bound of it 135ms
+     × fast-check’s shrunk counterexample of seed 20261011: face 1 read faithfully, no closing (before: along to (2546, 3998)); every read after the commit the read before it 281ms
+     ✓ fast-check’s shrunk counterexample of seed 1012: face 1 read faithfully, no closing (before: folded onto (3693, 3985)); every read after the commit the read before it 81ms
+   ❯ C-0421’s mechanism on round S15’s outline planted (bandCore’s `pieces` seam): an along closing only to a run vertex kerb(F) holds after the op, else pinned first or folded (3)
+     ✓ seed 20261011 draw 1263, round S15’s face 1 outline: its end at (4000, 3931) is folded onto (2362, 3977), never closed along to (1538, 3986); B-FUZZ’s judge holds 429ms
+     ✓ seed 1012 draw 3369, round S15’s face 1 outline: its end at (2693, 3986) never closed along to (2251, 3991), which kerb(F) no longer holds after the op — pinned first, then folded; B-FUZZ’s judge holds 103ms
+     × seed 20261011 draw 1109 (B-FUZZ’s family under round S16): face 0’s end at (15, 887) closed along to (0, 1631), a vertex kerb(F) holds after the op; B-FUZZ’s judge holds 44ms
+   ✓ a split never cuts a block of its face: one the insertion laid between two of them is left out (C-0422; B-SPLIT, N-52 (2)) (1)
+     ✓ seed 1012 draw 7964: face 1 keeps one block, no split between two blocks 29ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/closing.test.ts > an along-run closing’s run vertex is a vertex kerb(F) holds after the commit (C-0421; B-CLOSE, N-57 (2)) — round S16: the faithful read leaves these four with no closing > fast-check’s shrunk counterexample of seed 20261011: face 1 read faithfully, no closing (before: along to (2546, 3998)); every read after the commit the read before it
+AssertionError: expected [ [ +0, [] ], [ 1, …(1) ], …(2) ] to deeply equal [ [ +0, [] ], [ 1, …(1) ], …(2) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      [],
+    ],
+    [
+      1,
+      [
+-       "35,0 4000,0 4000,3933 3948,3934 3898,3936 3796,3938 3746,3940 3644,3942 3593,3944 3543,3945 3492,3946 3441,3948 3391,3949 3340,3950 3289,3952 3239,3953 3188,3955 3137,3956 3087,3957 3036,3959 2985,3960 2935,3961 2884,3963 2782,3965 2732,3967 2630,3969 2580,3971 2543,3938 2515,3894 2487,3851 2460,3807 2404,3719 2376,3676 2292,3544 2264,3501 2237,3457 2181,3369 2153,3326 2069,3194 2042,3151 1958,3019 1930,2976 1846,2844 1819,2801 1707,2625 1679,2582 1623,2494 1596,2450 1568,2407 1484,2275 1456,2232 1428,2188 1401,2144 1373,2100 1345,2057 1261,1925 1233,1882 1205,1838 1178,1794 1150,1750 1122,1707 1038,1575 1010,1532 983,1488 927,1400 899,1357 787,1181 760,1138 676,1006 648,963 564,831 537,788 453,656 425,613 369,525 342,481 314,438 230,306 202,263 146,175 119,131 91,88",
++       "35,0 4000,0 4000,3933 3948,3934 3898,3936 3796,3938 3746,3940 3644,3942 3593,3944 3543,3945 3492,3946 3441,3948 3391,3949 3340,3950 3289,3952 3239,3953 3188,3955 3137,3956 3087,3957 3036,3959 2985,3960 2935,3961 2884,3963 2782,3965 2580,3971 2543,3938 2515,3894 2487,3851 2460,3807 2404,3719 2376,3676 2292,3544 2264,3501 2237,3457 2181,3369 2153,3326 2069,3194 2042,3151 1958,3019 1930,2976 1846,2844 1819,2801 1707,2625 1679,2582 1623,2494 1596,2450 1568,2407 1484,2275 1456,2232 1428,2188 1401,2144 1373,2100 1345,2057 1261,1925 1233,1882 1205,1838 1178,1794 1150,1750 1122,1707 1038,1575 1010,1532 983,1488 927,1400 899,1357 787,1181 760,1138 676,1006 648,963 564,831 537,788 453,656 425,613 369,525 342,481 314,438 230,306 202,263 146,175 119,131 91,88",
+      ],
+    ],
+    [
+      2,
+      [
+
+ ❯ test/arr/bands/closing.test.ts:134:26
+    132|     ]);
+    133|     faithfulNoClosing(r);
+    134|     expect([...r.after]).toEqual([...r.before]);
+       |                          ^
+    135|     expect(r.cu.blocks.length).toBe(2);
+    136|     expect(r.cu.wholeBand).toEqual([0, 3]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/arr/bands/closing.test.ts > C-0421’s mechanism on round S15’s outline planted (bandCore’s `pieces` seam): an along closing only to a run vertex kerb(F) holds after the op, else pinned first or folded > seed 20261011 draw 1109 (B-FUZZ’s family under round S16): face 0’s end at (15, 887) closed along to (0, 1631), a vertex kerb(F) holds after the op; B-FUZZ’s judge holds
+AssertionError: expected [] to match object [ { kind: 'along', face: +0, …(5) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "contact": {
+-       "x": 15,
+-       "y": 887,
+-     },
+-     "end": 0,
+-     "face": 0,
+-     "kind": "along",
+-     "piece": 0,
+-     "pin": {
+-       "x": 0,
+-       "y": 1631,
+-     },
+-     "tip": {
+-       "x": 41,
+-       "y": 887,
+-     },
+-   },
+- ]
++ []
+
+ ❯ test/arr/bands/closing.test.ts:225:22
+    223|     };
+    224|     const closings = bandClosings(p);
+    225|     expect(closings).toMatchObject([{ kind: 'along', face: 0, piece: 0…
+       |                      ^
+    226|     expect(closingsBeyond(closings, kerbOf)).toEqual([]);
+    227|     expect(normals(kerbOf(0) ?? []).join(' ')).toContain('0,1631');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  20:53:21
+   Duration  3.23s (tests 58%, transform 35%, import 6%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s13/chain/jobs/red-tree-packages-kernel-test-arr-bands-closing-test-ts.json

@@ -1,0 +1,33 @@
+{
+ "pairs": 2994,
+ "bothOk": 2961,
+ "differ": 21,
+ "twinRefused": {
+  "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#.#)": 12
+ },
+ "bareRefused": {},
+ "invalid": 0,
+ "first": [
+  "arrangement 394591365 (seq 1/36) after removing x:2 of [x:2 A x:1 x:0]",
+  "arrangement 600048277 (seq 1/139) after removing x:4 of [x:2 x:0 x:3 x:1 x:4 A]",
+  "arrangement 446875364 (seq 1/164) after removing x:0 of [x:4 x:2 x:0 A x:1]",
+  "arrangement 216410899 (seq 1/283) after removing x:3 of [x:2 x:1 x:3 A]",
+  "arrangement 1666060090 (seq 1/364) after removing x:0 of [x:3 x:4 x:2 x:0]",
+  "arrangement 1272020162 (seq 1/553) after removing x:5 of [x:0 x:1 x:4 x:5]",
+  "arrangement 490878556 (seq 1/678) after removing x:3 of [x:0 x:3 x:2]",
+  "arrangement 1282477720 (seq 1/749) after removing x:3 of [x:1 x:3 x:0 x:2 A]",
+  "arrangement 539554177 (seq 1/1071) after removing x:2 of [x:0 x:2 x:1 x:3]",
+  "arrangement 1468008169 (seq 1/1134) after removing x:3 of [x:0 x:1 x:3 x:2 A]",
+  "arrangement 1861493520 (seq 1/1188) after removing x:2 of [x:1 x:0 x:3 x:2 A]",
+  "arrangement 1290007268 (seq 1/1394) after removing x:2 of [x:3 x:5 x:4 x:0 x:2 x:1 A]",
+  "arrangement 1182666678 (seq 1/1469) after removing x:5 of [x:0 x:4 x:2 x:3 x:1 x:5 A]",
+  "arrangement 2042991793 (seq 1/1483) after removing x:2 of [x:0 x:1 x:3 x:2 x:4 A]",
+  "arrangement 258545808 (seq 1/2119) after removing x:1 of [x:0 x:1 x:3]",
+  "arrangement 347148449 (seq 1/2244) after removing x:2 of [x:0 x:1 x:2 A]",
+  "arrangement 1663069995 (seq 1/2270) after removing x:5 of [x:2 x:4 x:5 x:1 A]",
+  "arrangement 637611904 (seq 1/2477) after removing x:2 of [x:3 x:1 x:2]",
+  "arrangement 1999175680 (seq 1/2559) after removing x:3 of [x:5 x:2 x:4 x:1 x:3]",
+  "arrangement 13476431 (seq 1/2714) after removing x:5 of [x:4 x:1 x:5 x:0]",
+  "arrangement 1623864030 (seq 1/2985) after removing x:5 of [x:1 x:5 x:3 x:0]"
+ ]
+}

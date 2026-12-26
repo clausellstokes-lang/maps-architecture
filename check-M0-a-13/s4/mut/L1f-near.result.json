@@ -1,0 +1,6 @@
+{
+ "rc": 0,
+ "tests": 104,
+ "failed": [],
+ "what": "row key without its ordinal"
+}

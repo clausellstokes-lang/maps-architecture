@@ -1,0 +1,17 @@
+{
+ "sequences": 3000,
+ "removals": 21134,
+ "refused": {
+  "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#.#)": 13
+ },
+ "invalid": 0,
+ "max": 1.1946501012875304,
+ "over071": 128,
+ "over142": 0,
+ "worst": [],
+ "hist": {
+  "0": 8518,
+  "<=0.71": 12475,
+  "<=1.42": 128
+ }
+}

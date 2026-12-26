@@ -1,0 +1,106 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-13/s4/mirror2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 531217289 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=531217289 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/warp/zz-probe-s4.test.ts (12 tests | 7 failed) 259ms
+   ❯ P1 — LINE 1 (Q196): the review's probe S2, rebuilt (6)
+     × S2 T-first dy=1: j unflagged and listed; after the removals j stands and the spine keeps its warped route 103ms
+     × S2 T-first dy=30: j unflagged and listed; after the removals j stands and the spine keeps its warped route 29ms
+     × S2 rider-first dy=1: j unflagged and listed; after the removals j stands and the spine keeps its warped route 10ms
+     × S2 rider-first dy=30: j unflagged and listed; after the removals j stands and the spine keeps its warped route 8ms
+     × (b') through a finer vertex of the run: the mover's walk passes an L2 foot on the spine and reaches the junction beside a rider 8ms
+   ❯ P3 — LINE 3 (Q263): the committed step leaves the finer vertex within the bound, whichever end moved (2)
+     × the moving end is route.b: one halving, the vertex within the bound after the commit 26ms
+     × the moving end is route.a: one halving, the vertex within the bound after the commit 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/warp/zz-probe-s4.test.ts > P1 — LINE 1 (Q196): the review's probe S2, rebuilt > S2 T-first dy=1: j unflagged and listed; after the removals j stands and the spine keeps its warped route
+ FAIL  |kernel| test/warp/zz-probe-s4.test.ts > P1 — LINE 1 (Q196): the review's probe S2, rebuilt > S2 T-first dy=30: j unflagged and listed; after the removals j stands and the spine keeps its warped route
+ FAIL  |kernel| test/warp/zz-probe-s4.test.ts > P1 — LINE 1 (Q196): the review's probe S2, rebuilt > S2 rider-first dy=1: j unflagged and listed; after the removals j stands and the spine keeps its warped route
+ FAIL  |kernel| test/warp/zz-probe-s4.test.ts > P1 — LINE 1 (Q196): the review's probe S2, rebuilt > S2 rider-first dy=30: j unflagged and listed; after the removals j stands and the spine keeps its warped route
+AssertionError: expected [] to deeply equal [ 7 ]
+
+- Expected
++ Received
+
+- [
+-   7,
+- ]
++ []
+
+ ❯ test/warp/zz-probe-s4.test.ts:36:29
+     34|         expect(r.halvings).toBe(0);
+     35|         expect(r.moves.map((m) => `${m.from.x},${m.from.y}->${m.to.x},…
+     36|         expect(r.unflagged).toEqual([j]);
+       |                             ^
+     37|         expect(w.ok && w.value.record?.unflagged).toEqual([j]);
+     38|         expect(flagged(p, j)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |kernel| test/warp/zz-probe-s4.test.ts > P1 — LINE 1 (Q196): the review's probe S2, rebuilt > (b') through a finer vertex of the run: the mover's walk passes an L2 foot on the spine and reaches the junction beside a rider
+AssertionError: expected [] to deeply equal [ 7 ]
+
+- Expected
++ Received
+
+- [
+-   7,
+- ]
++ []
+
+ ❯ test/warp/zz-probe-s4.test.ts:73:25
+     71|     expect(p.vertices.level[foot]).toBe(2);
+     72|     const r = report(warpBatch(p, 1, drag(0, 30), beside)).report;
+     73|     expect(r.unflagged).toEqual([j]);
+       |                         ^
+     74|     expect(r.moves.map((m) => m.kind).sort()).toEqual(['free', 'reseat…
+     75|     healthy(p);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |kernel| test/warp/zz-probe-s4.test.ts > P3 — LINE 3 (Q263): the committed step leaves the finer vertex within the bound, whichever end moved > the moving end is route.b: one halving, the vertex within the bound after the commit
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/warp/zz-probe-s4.test.ts:183:26
+    181|     expect(s.movingEnd).toBe('b');
+    182|     expect(s.r.applied).toBe(true);
+    183|     expect(s.r.halvings).toBe(1);
+       |                          ^
+    184|     expect(s.r.lastFailure).toMatch(/^placement bound/);
+    185|     expect(s.bound).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |kernel| test/warp/zz-probe-s4.test.ts > P3 — LINE 3 (Q263): the committed step leaves the finer vertex within the bound, whichever end moved > the moving end is route.a: one halving, the vertex within the bound after the commit
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/warp/zz-probe-s4.test.ts:192:26
+    190|     expect(s.movingEnd).toBe('a');
+    191|     expect(s.r.applied).toBe(true);
+    192|     expect(s.r.halvings).toBe(1);
+       |                          ^
+    193|     expect(s.r.lastFailure).toMatch(/^placement bound/);
+    194|     expect(s.bound).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 5 passed (12)
+   Start at  23:23:19
+   Duration  1.97s (transform 71%, tests 15%, import 12%, setup 2%)
+

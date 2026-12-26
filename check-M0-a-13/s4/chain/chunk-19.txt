@@ -1,0 +1,12 @@
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/partSeeds.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/portals.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/registry.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/seamPortalsRow.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/seedless.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/seeds.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/sharedVertex.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/splitSeeds.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/stage.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/strips.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/fabric/width.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/infill/plan/town.test.ts

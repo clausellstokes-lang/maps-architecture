@@ -1,0 +1,8 @@
+{
+ "rc": 1,
+ "tests": 63,
+ "failed": [
+  "\u00a73.6 (b\u2032) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196) a rider on each side, no side's rows among the other's: the spine's own row is the run"
+ ],
+ "what": "some -> every (g's rows a subset of h's)"
+}

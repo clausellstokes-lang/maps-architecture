@@ -1,0 +1,60 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/field.test.ts (8 tests) 359ms
+ ✓ |layout| test/siting/fixture.test.ts (11 tests) 527ms
+   ✓ the land law (§4.2 S3 (4)) (4)
+     ✓ takes stage 1's land: 7 gates at the fixture's 137.5 ha, and the slice draws that many 436ms
+ ✓ |layout| test/siting/fwall.test.ts (10 tests) 2153ms
+   ✓ F-WALL's gate rungs (C-0085) (10)
+     ✓ a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 362ms
+     ✓ a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to the rim (N-c1c-3) 577ms
+     ✓ a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 793ms
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1527ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (10)
+     ✓ seed 1: N gates, each on the level set at its route's first point at T = t₁, none shared 361ms
+ ✓ |layout| test/siting/geom.test.ts (4 tests) 315ms
+ ✓ |layout| test/siting/clear.test.ts (20 tests) 15455ms
+   ✓ the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496) (5)
+     ✓ Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza 4229ms
+     ✓ every slice of the item's small sites keeps its plaza inside and clear: no boundary point, no gate, inside the reservation 787ms
+   ✓ the clearing on the registered family's slices (C-0496's declared +1 node; round S5's pins of the s4 check's F1 / F2) (3)
+     ✓ the bridge × frame family's index 39 (runBase(SMALL_RIVER, 1220771869)): T's selection at t₁ plus exactly one node, the plaza kept clear 4878ms
+     ✓ the bridge × frame family's index 72 (runBase(SMALL_RIVER, 2973157694)): T's selection at t₁ plus exactly one node, the plaza kept clear 5122ms
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 8569ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 822ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: an edge is held against under a twentieth of the sides of the rings its box meets 7199ms
+ ✓ |layout| test/siting/levelset.test.ts (18 tests) 1847ms
+   ✓ the stage-1 level set (C-0017) (18)
+     ✓ seed 1: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 634ms
+     ✓ seed 7: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 402ms
+     ✓ seed 20251005: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 374ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 3764ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ covers the frame: every node inside it, about one per s² · √3 ÷ 2 of its area; the rim on its edge 310ms
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 1776ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 1024ms
+ ✓ |layout| test/siting/picks.test.ts (11 tests) 784ms
+   ✓ nested picks (§4.2 S3 (4)) (7)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 379ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 2330ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 1483ms
+ ✓ |layout| test/siting/decks.test.ts (8 tests) 62329ms
+   ✓ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (7)
+     ✓ the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 7732ms
+     ✓ the small river frame at seed 27 (M0-c-03 N-c1c-3) 12334ms
+     ✓ the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 19330ms
+     ✓ the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) 4621ms
+     ✓ the small river frame at seed 765046355 (Q52 D) 6707ms
+     ✓ the small river frame at seed 914597522 (Q52 D) 5175ms
+     ✓ the small river frame at seed 3484178840 (Q52 D) 6352ms
+
+ Test Files  12 passed (12)
+      Tests  148 passed (148)
+   Start at  00:30:38
+   Duration  65.20s (tests 87%, transform 7%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-13/s4/chain/rel-22.json

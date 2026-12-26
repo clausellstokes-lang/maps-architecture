@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-13-fix-s4/plat
+
+ ❯ |kernel| test/warp/bfuzz.test.ts (4 tests | 1 failed | 1 skipped) 172ms
+   ❯ B-FUZZ: random fields over random arrangements (warp) (4)
+     × a found case: a finer vertex that stands still while the lower end of its route steps aside halves once more (Q263) 36ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/warp/bfuzz.test.ts > B-FUZZ: random fields over random arrangements (warp) > a found case: a finer vertex that stands still while the lower end of its route steps aside halves once more (Q263)
+AssertionError: expected 'placement bound: (1720, 1744) lies be…' to be null
+
+- Expected:
+null
+
++ Received:
+"placement bound: (1720, 1744) lies beyond the hot pixel of its route"
+
+ ❯ oneCase test/warp/bfuzz.test.ts:168:71
+    166|     const route = routeOf(p, v);
+    167|     if (route === null || !(movedSet.has(v) || movedSet.has(route.a) |…
+    168|     expect(placementBoundProblem(new StepView(p, G), [{ v, route }])).…
+       |                                                                       ^
+    169|   }
+    170|   expect(allProblems(p)).toEqual([]);
+ ❯ test/warp/bfuzz.test.ts:236:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 1 skipped (4)
+   Start at  21:17:52
+   Duration  1.76s (transform 74%, import 12%, tests 11%, setup 3%)
+

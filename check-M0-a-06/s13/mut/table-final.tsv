@@ -1,0 +1,34 @@
+A1	LINE 1: the level rule left out of dissolve
+A2	LINE 1: the level rule left out of restoreSplit
+A3	LINE 1: the head's comparison (identical rows of the level before the batch, the stripped rows left out, and identical after it)
+A3b	LINE 1: identical rows after the batch (no rider on one side allowed), nothing read before
+A4	LINE 1: no row test at all
+A5	LINE 1: the row in common read before the batch (the stripped rows left out, the added ones not yet there)
+A5b	LINE 1: the row in common read before the batch, the stripped rows counted
+A6	LINE 1: pairs of the lowest incident level only
+A7	LINE 1: two levels allowed in a pair before the batch (one level after it)
+A7b	LINE 1: two levels allowed in a pair after the batch (one level before it)
+A7c	LINE 1: two levels allowed in a pair, before the batch and after it
+A8	LINE 1: a row in common of any level
+B1	LINE 2: the geometric test alone (the rows never asked)
+B2	LINE 2: the bound dropped, before the batch and at the merge
+B3	LINE 2: the bound at the merge alone
+B4	LINE 2: the bound before the batch alone
+B5	LINE 2: the shape row ignored
+B6	LINE 2: another entity's shape row accepted as the run's own (any shape row at the vertex says no split)
+B10	LINE 2: the entity on two edges or more (not exactly two)
+B7	LINE 2: the guard dropped
+B8	LINE 2: the guard reading every level
+B9	LINE 2: the guard's exemption for a stranger joined to an end of the restored edge put back
+B11	LINE 2: the bound at three hot pixels
+B11b	LINE 2: the bound at one hot pixel
+B14	LINE 2: the guard's candidates gathered round the vertex's two edges alone (the stretch not walked)
+B15	LINE 2: the guard's box not grown by minEdge
+B16	LINE 2: dissolution and split restoration in two passes (as on the base)
+B17	LINE 2: the two neighbours read on the whole arena, not in the level view
+B19	LINE 2: the guard's candidates read at the run's level before the batch, not the one it is left at
+B20	LINE 2: the rows of the pair and round the vertex read at every level (not in the level view)
+C1	LINE 3: the tie rule taken out of `smaller`
+B21	LINE 2: an entity in common on the two edges, not a row of it (role and ordinal not read)
+B22	LINE 2: split restoration without the bound and the guard (the run alone asked)
+A7d	LINE 1: two levels allowed in a pair after the batch AND a row of any level in common

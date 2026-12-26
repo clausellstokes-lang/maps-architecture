@@ -1,0 +1,58 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/oracles/adapters.test.ts (41 tests) 219ms
+stdout | test/oracles/agreement.test.ts > the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter > booleans: union, intersection, difference, xor under both fill rules
+oracles/booleans: seed 20261225 — 10000 of 10000 cases compared and agree; refusals {} (cap 10; replay with PLAT_FUZZ_SEED=20261225); face counts equal on 9982; worst |Δ| ÷ perimeter 0.0810 cm
+
+stdout | test/oracles/agreement.test.ts > the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter > buffers: round, square and miter joins; round, square and flat ends; uniform and per-point half-widths
+oracles/buffers: seed 20261225 — 10000 of 10000 cases compared and agree; refusals {} (cap 10; replay with PLAT_FUZZ_SEED=20261225); face counts equal on 10000; worst |Δ| ÷ perimeter 0.1846 cm
+
+ ✓ |testkit| test/oracles/agreement.test.ts (2 tests) 82244ms
+   ✓ the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter (2)
+     ✓ booleans: union, intersection, difference, xor under both fill rules 45791ms
+     ✓ buffers: round, square and miter joins; round, square and flat ends; uniform and per-point half-widths 36439ms
+ ✓ |testkit| test/oracles/budget-arm.test.ts (2 tests) 47ms
+ ✓ |testkit| test/oracles/budget.test.ts (10 tests) 2651ms
+   ✓ polygon-clipping runs under a step budget (KI-6) (7)
+     ✓ the register’s oracleHang case H-offsetFace-6101: its buffer call answers under another turn and agrees with Clipper2 753ms
+     ✓ the register’s oracleHang case end to end: the harness’s oracleOffset on its face terminates and both oracles agree 990ms
+     ✓ agreement-buffer’s case at PLAT_FUZZ_SEED=1595 (1 000 runs): answered under the 270° turn and agrees with Clipper2 839ms
+ ✓ |testkit| test/layout/growth-s5cd/drift.test.ts (7 tests) 843ms
+ ✓ |testkit| test/layout/growth-s5cd/intermediates.test.ts (5 tests) 38900ms
+   ✓ S5c absorbs its own intermediates on the registered plain seeds (census R-36) (5)
+     ✓ plain seed 9: the stage succeeds; the unmarked end is an intermediate, never a refusal 11525ms
+     ✓ plain seed 17: the stage succeeds; the unmarked end is an intermediate, never a refusal 9314ms
+     ✓ plain seed 20: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 9211ms
+     ✓ plain seed 23: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 8845ms
+ ✓ |testkit| test/layout/infill-fabric/abandon.test.ts (5 tests) 3523ms
+   ✓ an end row that cannot be written is a touched refusal: the ladder goes on on the live face (notes N-16) (2)
+     ✓ F-CUT holed #330, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 486ms
+     ✓ F-CUT holed #464, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 2789ms
+ ✓ |testkit| test/layout/infill-fabric/commit-clause.test.ts (5 tests) 3438ms
+   ✓ T34-1’s commit clause on the M0 (b) face set (5)
+     ✓ curved: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 1080ms
+     ✓ round-joined: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 772ms
+     ✓ triangular: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 831ms
+     ✓ C-shaped: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 430ms
+     ✓ holed: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 321ms
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 5137ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 2786ms
+   ✓ blocks and lanes keyed by the cell (§6.3) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a lineage whose unit is one of the district’s cells 956ms
+     ✓ a district’s lanes and blocks do not depend on a district after it in lineage order 1391ms
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 182ms
+ ✓ |testkit| test/layout/infill-fabric/relocate.test.ts (3 tests) 14586ms
+   ✓ S8 after a refusal that re-walked the face (C-0243) (3)
+     ✓ F-CUT holed #330 (seed 1): the rung after the 'floor' refusal cuts the live face 483ms
+     ✓ F-CUT holed #464 (seed 1): the rung after the 'floor' refusal cuts the live face 1861ms
+     ✓ holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold 12240ms
+ ✓ |testkit| test/layout/infill-fabric/squared.test.ts (7 tests) 389ms
+
+ Test Files  12 passed (12)
+      Tests  95 passed (95)
+   Start at  22:30:30
+   Duration  164.14s (tests 94%, transform 3%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-13-fix-s4/chain/rel/part-35.json

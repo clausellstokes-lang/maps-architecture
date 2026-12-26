@@ -1,0 +1,49 @@
+{
+ "sequences": 4000,
+ "skipped": 0,
+ "cuts": 5770,
+ "cutRefused": {
+  "E_INVARIANT an L# batch wrote the L# index (delete of route edge # (L#)) outside its promotions and demotions": 54,
+  "E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions": 24
+ },
+ "removals": 15330,
+ "removalRefused": {
+  "E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions": 114,
+  "E_INVARIANT an L# batch wrote the L# index (delete of route edge # (L#)) outside its promotions and demotions": 16
+ },
+ "invalid": 0,
+ "equal": 1489,
+ "left": 2511,
+ "first": [
+  "seq 1/20 removal c1: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions",
+  "seq 1/24 removal c1: E_INVARIANT an L# batch wrote the L# index (delete of route edge # (L#)) outside its promotions and demotions",
+  "seq 1/44 removal c0: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions",
+  "seq 1/58 cut c1 L2: E_INVARIANT an L# batch wrote the L# index (delete of route edge # (L#)) outside its promotions and demotions",
+  "seq 1/58 removal c1: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions",
+  "seq 1/70 removal c2: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions",
+  "seq 1/86 removal c1: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions",
+  "seq 1/91 removal c0: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions",
+  "seq 1/103 removal c0: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions",
+  "seq 1/106 cut c0 L2: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions",
+  "seq 1/106 removal c0: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions",
+  "seq 1/145 removal c0: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions",
+  "seq 1/179 cut c1 L3: E_INVARIANT an L# batch wrote the L# index (delete of route edge # (L#)) outside its promotions and demotions",
+  "seq 1/206 cut c3 L2: E_INVARIANT an L# batch wrote the L# index (delete of route edge # (L#)) outside its promotions and demotions",
+  "seq 1/211 removal c3: E_INVARIANT an L# batch wrote the L# index (delete of route edge # (L#)) outside its promotions and demotions",
+  "seq 1/211 removal c0: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions",
+  "seq 1/252 removal c0: E_INVARIANT an L# batch wrote the L# index (delete of route edge # (L#)) outside its promotions and demotions",
+  "seq 1/252 removal c1: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions",
+  "seq 1/368 removal c1: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions",
+  "seq 1/370 removal c1: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions",
+  "seq 1/372 cut c3 L3: E_INVARIANT an L# batch wrote the L# index (delete of route edge # (L#)) outside its promotions and demotions",
+  "seq 1/372 cut c1 L2: E_INVARIANT an L# batch wrote the L# index (delete of route edge # (L#)) outside its promotions and demotions",
+  "seq 1/392 cut c1 L3: E_INVARIANT an L# batch wrote the L# index (delete of route edge # (L#)) outside its promotions and demotions",
+  "seq 1/395 removal c1: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions",
+  "seq 1/433 removal c0: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions",
+  "seq 1/437 cut c1 L2: E_INVARIANT an L# batch wrote the L# index (delete of route edge # (L#)) outside its promotions and demotions",
+  "seq 1/437 removal c1: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions",
+  "seq 1/442 removal c0: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions",
+  "seq 1/466 cut c0 L2: E_INVARIANT an L# batch wrote the L# index (delete of route edge # (L#)) outside its promotions and demotions",
+  "seq 1/471 removal c0: E_INVARIANT an L# batch wrote the L# index (delete of vertex # (L#)) outside its promotions and demotions"
+ ]
+}

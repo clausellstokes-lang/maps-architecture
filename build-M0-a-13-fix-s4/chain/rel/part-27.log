@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |tables| test/loader/bands.test.ts (15 tests) 24ms
+ ✓ |tables| test/loader/ladder.test.ts (24 tests) 32ms
+ ✓ |tables| test/loader/loader.test.ts (44 tests) 32ms
+ ✓ |tables| test/scaffold/smoke.test.ts (3 tests) 9ms
+ ✓ |tables| test/workLimits/law.test.ts (13 tests) 66ms
+ ✓ |tables| test/workLimits/report.test.ts (5 tests) 228ms
+ ✓ |tables| test/workLimits/table.test.ts (40 tests) 142ms
+ ✓ |testkit| test/constructive/cases.test.ts (327 tests) 3671ms
+   ✓ every M0 case's generator, 1000 draws (139)
+     ✓ limit/cap-rebuild-threshold yields lattice input snap accepts, its witness holding 343ms
+ ✓ |testkit| test/constructive/coverage.test.ts (9 tests) 20ms
+ ✓ |testkit| test/constructive/deferred.test.ts (60 tests) 61ms
+ ✓ |testkit| test/constructive/halvings.test.ts (3 tests) 397ms
+   ✓ limit/cap-move-halvings: p beyond attractCm, every halving failing (N-2) (3)
+     ✓ is green on the kernel: a no-op after exactly 8 halvings, on seeds 0 … 39 357ms
+ ✓ |testkit| test/constructive/indexes.test.ts (13 tests) 1090ms
+   ✓ index/slot-reuse-stage reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 352ms
+   ✓ index/slot-reuse-districts reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 518ms
+
+ Test Files  12 passed (12)
+      Tests  556 passed (556)
+   Start at  22:22:02
+   Duration  17.76s (transform 37%, tests 35%, import 26%, setup 2%)
+
+  Transform  |tables| transforming modules took 2.21s · 48% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+  Transform  |testkit| transforming modules took 3.90s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-13-fix-s4/chain/rel/part-27.json

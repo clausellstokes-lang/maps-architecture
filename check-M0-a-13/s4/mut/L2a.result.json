@@ -1,0 +1,8 @@
+{
+ "rc": 1,
+ "tests": 63,
+ "failed": [
+  "the band on a vertical route: only the steep branch gives one, the other divides by nothing (N-s3c-1) the junction clamped to P = (2 000, 26) beside an unlocked foot at (2 000, 27) slides to (2 000, 52)"
+ ],
+ "what": "shallow always true (N-s3c-1's survivor)"
+}

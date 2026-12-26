@@ -1,0 +1,12 @@
+/home/user/maps-architecture/plat/packages/layout/test/pipeline/base/handed.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/pipeline/base/order.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/pipeline/base/run.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/pipeline/base/table.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/pipeline/base/view.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/pipeline/base/watermask.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/pipeline/core/order.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/pipeline/core/registry.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/pipeline/core/rows-base.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/pipeline/core/rows.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/pipeline/core/runner.test.ts
+/home/user/maps-architecture/plat/packages/layout/test/scaffold/smoke.test.ts

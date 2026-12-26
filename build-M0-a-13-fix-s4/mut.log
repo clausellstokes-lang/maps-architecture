@@ -1,0 +1,51 @@
+L1-identical | bail 1 Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | fixtures Tests 5 ⎯⎯⎯⎯⎯⎯⎯ | found Tests  3 passed | 1 skipped (4)
+     x a rider on each side, no side's rows among the other's: the spine's own row is the run
+     x way:2 removed first, the spine's vertex beside the junction dragged 1 cm: the flag is cleared and listed, and the warped line stays
+     x way:2 removed first, the spine's vertex beside the junction dragged 30 cm: the flag is cleared and listed, and the warped line stays
+     x way:3 removed first, the spine's vertex beside the junction dragged 1 cm: the flag is cleared and listed, and the warped line stays
+     x way:3 removed first, the spine's vertex beside the junction dragged 30 cm: the flag is cleared and listed, and the warped line stays
+L1-anylevel-pair | bail 1 Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | fixtures Tests 3 ⎯⎯⎯⎯⎯⎯⎯ | found Tests  3 passed | 1 skipped (4)
+     x two edges with no row of their level in common are no run (another way): the flag stays, unlisted, for the run the vertex did split
+     x two edges with no row of their level in common are no run (another way, a finer chain riding along both): the flag stays, unlisted, for the run the vertex did split
+     x two edges with no row of their level in common are no run (the same entity under another role): the flag stays, unlisted, for the run the vertex did split
+L1-entity | bail 1 Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | fixtures Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | found Tests  3 passed | 1 skipped (4)
+     x two edges with no row of their level in common are no run (the same entity under another role): the flag stays, unlisted, for the run the vertex did split
+L1-rows-any-level | bail 1 Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | fixtures Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | found Tests  3 passed | 1 skipped (4)
+     x two edges with no row of their level in common are no run (another way, a finer chain riding along both): the flag stays, unlisted, for the run the vertex did split
+L1-subset | bail 1 Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | fixtures Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | found Tests  3 passed | 1 skipped (4)
+     x a rider on each side, no side's rows among the other's: the spine's own row is the run
+L2-true | bail 1 Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | fixtures Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | found Tests  3 passed | 1 skipped (4)
+     x the junction clamped to P = (2 000, 26) beside an unlocked foot at (2 000, 27) slides to (2 000, 52)
+L2-inverted | bail 1 Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | fixtures Tests 10 ⎯⎯⎯⎯⎯⎯⎯ | found Tests  3 passed | 1 skipped (4)
+     x a point test (i) refuses is charged before it is tested: the shore's end in the band of a slide clamped beside it (N-s1c-1)
+     x a re-seat whose target is x.5 rounds to the lower x, and the re-seat placed before it reads that point
+     x control: the same drag with way:2 unlocked (its foot outside the region) lands 25 cm from the foot
+     x neither end moves in the end: the vertex went to the end's rounded target, and the end stepped back to where it stood
+     x the junction clamped to P = (2 000, 26) beside an unlocked foot at (2 000, 27) slides to (2 000, 52)
+     x the junction clamped to P = (26, 2 000) beside an unlocked foot at (27, 2 000) slides to (52, 2 000), 26 cm from P
+     x the lower end moves: its rounded target is its own place, so the vertex is not re-seated at all, and the end steps aside
+     x the re-seat reads the sliding end at its rounded target, the end steps aside, the bound fails and the step halves once
+     x the slide beside an unlocked foot (W_PLACED): its nearest point and the band points nearer 2 090 than 2 075
+     x the upper end moves: the vertex is re-seated onto its own place on the rounded target, the end steps aside, the step halves
+L2-false | bail 1 Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | fixtures Tests 9 ⎯⎯⎯⎯⎯⎯⎯ | found Tests  3 passed | 1 skipped (4)
+     x a point test (i) refuses is charged before it is tested: the shore's end in the band of a slide clamped beside it (N-s1c-1)
+     x a re-seat whose target is x.5 rounds to the lower x, and the re-seat placed before it reads that point
+     x control: the same drag with way:2 unlocked (its foot outside the region) lands 25 cm from the foot
+     x neither end moves in the end: the vertex went to the end's rounded target, and the end stepped back to where it stood
+     x the junction clamped to P = (26, 2 000) beside an unlocked foot at (27, 2 000) slides to (52, 2 000), 26 cm from P
+     x the lower end moves: its rounded target is its own place, so the vertex is not re-seated at all, and the end steps aside
+     x the re-seat reads the sliding end at its rounded target, the end steps aside, the bound fails and the step halves once
+     x the slide beside an unlocked foot (W_PLACED): its nearest point and the band points nearer 2 090 than 2 075
+     x the upper end moves: the vertex is re-seated onto its own place on the rounded target, the end steps aside, the step halves
+L3-mover-only | bail 1 Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | fixtures Tests 2 ⎯⎯⎯⎯⎯⎯⎯ | found Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     x the lower end moves: its rounded target is its own place, so the vertex is not re-seated at all, and the end steps aside
+     x the upper end moves: the vertex is re-seated onto its own place on the rounded target, the end steps aside, the step halves
+     x a found case: a finer vertex that stands still while the lower end of its route steps aside halves once more (Q263)
+L3-no-a | bail 1 Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | fixtures Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | found Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     x the lower end moves: its rounded target is its own place, so the vertex is not re-seated at all, and the end steps aside
+     x a found case: a finer vertex that stands still while the lower end of its route steps aside halves once more (Q263)
+L3-no-b | bail 1 Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | fixtures Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | found Tests  3 passed | 1 skipped (4)
+     x the upper end moves: the vertex is re-seated onto its own place on the rounded target, the end steps aside, the step halves
+L3-no-v | bail 1 Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | fixtures Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | found Tests  3 passed | 1 skipped (4)
+     x neither end moves in the end: the vertex went to the end's rounded target, and the end stepped back to where it stood
+tree (0, 'Tests  104 passed (104)', [])

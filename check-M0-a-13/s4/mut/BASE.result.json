@@ -1,0 +1,15 @@
+{
+ "rc": 1,
+ "tests": 63,
+ "failed": [
+  "B-FUZZ: random fields over random arrangements (warp) a found case: a finer vertex that stands still while the lower end of its route steps aside halves once more (Q263)",
+  "\u00a73.10's placement bound at the step: a finer vertex an end of whose route is placed after it (Q263) the upper end moves: the vertex is re-seated onto its own place on the rounded target, the end steps aside, the step halves",
+  "\u00a73.10's placement bound at the step: a finer vertex an end of whose route is placed after it (Q263) the lower end moves: its rounded target is its own place, so the vertex is not re-seated at all, and the end steps aside",
+  "\u00a73.6 (b\u2032) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196) way:2 removed first, the spine's vertex beside the junction dragged 1 cm: the flag is cleared and listed, and the warped line stays",
+  "\u00a73.6 (b\u2032) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196) way:2 removed first, the spine's vertex beside the junction dragged 30 cm: the flag is cleared and listed, and the warped line stays",
+  "\u00a73.6 (b\u2032) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196) way:3 removed first, the spine's vertex beside the junction dragged 1 cm: the flag is cleared and listed, and the warped line stays",
+  "\u00a73.6 (b\u2032) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196) way:3 removed first, the spine's vertex beside the junction dragged 30 cm: the flag is cleared and listed, and the warped line stays",
+  "\u00a73.6 (b\u2032) beside a chain that rides along the spine: a run is a row in common, not a row set (Q196) a rider on each side, no side's rows among the other's: the spine's own row is the run"
+ ],
+ "what": "no mutation"
+}

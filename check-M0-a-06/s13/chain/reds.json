@@ -1,0 +1,47 @@
+{
+ "packages/kernel/test/arr/bands/closing.test.ts": [
+  "C-0421\u2019s mechanism on round S15\u2019s outline planted (bandCore\u2019s `pieces` seam): an along closing only to a run vertex kerb(F) holds after the op, else pinned first or folded seed 20261011 draw 1109 (B-FUZZ\u2019s family under round S16): face 0\u2019s end at (15, 887) closed along to (0, 1631), a vertex kerb(F) holds after the op; B-FUZZ\u2019s judge holds",
+  "an along-run closing\u2019s run vertex is a vertex kerb(F) holds after the commit (C-0421; B-CLOSE, N-57 (2)) \u2014 round S16: the faithful read leaves these four with no closing fast-check\u2019s shrunk counterexample of seed 20261011: face 1 read faithfully, no closing (before: along to (2546, 3998)); every read after the commit the read before it"
+ ],
+ "packages/kernel/test/arr/bands/derived.test.ts": [
+  "line 9: derived.test.ts \u2014 the exact kerb on the test\u2019s own S8-style cuts, judged by the definition oracle, the construction relation and the key Q191's fixed case: straight lanes at seed 279049297, 100 networks"
+ ],
+ "packages/kernel/test/arr/bands/dryrun.test.ts": [
+  "the held cycle runs along the part\u2019s row edges, never the chords between its placed vertices (C-0417; B-ME2) draws 389 and 1109 (seed 20261011): a face the held parts cover reads EMPTY and corridorUnion commits it whole to the band (S8 \u2261 S9)"
+ ],
+ "packages/kernel/test/arr/bands/hardening-s15.test.ts": [
+  "B-NEST (the S14 closing check\u2019s blocker): the nesting oracle reads each ring\u2019s depth parity \u2014 a kerb island inside a hole of kerb(F) is well nested the widened B-FUZZ family\u2019s network 561 (NEAR #1 of the S14 check; three overlapping ring ways): kerb(F) of the frame face is the frame, one hole round the bands\u2019 union and a 1 436 cm\u00b2 island inside it \u2014 corridorUnion commits it so"
+ ],
+ "packages/kernel/test/arr/bands/hardening.test.ts": [
+  "Q58 / Q59 (the census\u2019s MAKE-IT-SUCCEED classes; C-0349 (4), J348 (4)): replayed under round S13\u2019s engine Q58\u2019s partner: seed 20261011 draw 1524 (0-based; 1525 1-based) refuses UNLAID_DEEP, insertChain\u2019s by cause (a run with no route), nothing written"
+ ],
+ "packages/kernel/test/arr/bands/ladder.test.ts": [
+  "LINE 4 (i): the second rung is the construction's operation, on the arena the first found every operation the round's B-FUZZ run sent to the second rung",
+  "LINE 4 (iii): the read ladder the lay on every face of line 8's fixtures and of the corpus it serves; the construction's read on the faces of the run whose lay refused",
+  "LINE 4 (iv), (v): the switch is one arena's; absent, one run (v) absent: one run an operation, refused ones included, no exact read and no lay \u2014 the fixtures, the corpus, the run's refused networks"
+ ],
+ "packages/kernel/test/arr/bands/ladderfuzz.test.ts": [
+  "LINE 6 (A): the B-FUZZ bands population on the ladder main ladder at seed 20261112: 1000 networks",
+  "LINE 6 (A): the B-FUZZ bands population on the ladder the thin bar has teeth: a second-rung commit moved 30 cm is not thin against the read of any mixed face that has a block, and unmoved it is (the first mixed network of the run)"
+ ],
+ "packages/kernel/test/arr/bands/restage.test.ts": [
+  "the restaged read: a lawful read the census refused succeeds within the bound (C-0420; J264, N-58) N1 (round S11 NEAR, random seed): face 2\u2019s tip stands on way:1\u2019s band edge, not 84 cm inside its round end",
+  "the restaged read: a lawful read the census refused succeeds within the bound (C-0420; J264, N-58) N2 (round S11 NEAR, random seed): face 0\u2019s kerb leaves way:2\u2019s end cap whole, not its sliver kept 492 cm into it"
+ ],
+ "packages/kernel/test/arr/bands/vertexcontact.test.ts": [
+  "C-0380 (2): the census\u2019s two promises \u2014 a refused edge spines\u2019 kerb stays refused; the reach test reads a profile band\u2019s wider end B-FUZZ seed 20261011 draw 1525 face 1: the edge spines\u2019 kerb refuses, so kerb(F) refuses with it (never ok([])) and corridorUnion refuses, nothing written (never F all band)"
+ ],
+ "packages/kernel/test/arr/booleans-buffers/buffer.test.ts": [
+  "a property over random chains: valid output covering every chain point, inside the half-width Q211: the chain the scratch overlay finds no route on gives one ring that holds every clause"
+ ],
+ "packages/kernel/test/insert/step3-5/ownPoint.fuzz.test.ts": [
+  "B-FUZZ insertChain: the kind own-point (round S21, LINE 4) own points on another chain's run, then the chains taken away in random order: every own point keeps its row while it is due one, no row stands idle, the arena valid"
+ ],
+ "packages/layout/test/growth/s5cd/trim.test.ts": [
+  "the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand",
+  "the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand"
+ ],
+ "bench/test/site/summary.test.ts": [
+  "the summary is anchored to what it was derived on (hardening round S3, Q36) the canary CITY record re-derived on this tree is the run's: a stage change that moves it makes the summary stale (re-run, Q36)"
+ ]
+}

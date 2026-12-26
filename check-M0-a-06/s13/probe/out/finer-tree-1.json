@@ -1,0 +1,11 @@
+{
+ "pairs": 2994,
+ "bothOk": 2982,
+ "differ": 0,
+ "twinRefused": {
+  "E_INVARIANT clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#.#)": 12
+ },
+ "bareRefused": {},
+ "invalid": 0,
+ "first": []
+}

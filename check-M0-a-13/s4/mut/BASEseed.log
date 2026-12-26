@@ -1,0 +1,78 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-13/s4/mirror/plat
+
+ ❯ |kernel| test/warp/bfuzz.test.ts (4 tests | 2 failed) 11794ms
+   ❯ B-FUZZ: random fields over random arrangements (warp) (4)
+     × 1000 cases: every committed step valid, held vertices unmoved, ≤ 8 halvings, a no-op writes nothing 11751ms
+     ✓ a found case: a free chain dragged over an unmoved edge into the next face halves (each path crosses no unmoved edge) 13ms
+     ✓ a found case: a hole carried over an edge whose end slides halves (each mover keeps its side of every moved ring) 16ms
+     × a found case: a finer vertex that stands still while the lower end of its route steps aside halves once more (Q263) 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/warp/bfuzz.test.ts > B-FUZZ: random fields over random arrangements (warp) > 1000 cases: every committed step valid, held vertices unmoved, ≤ 8 halvings, a no-op writes nothing
+Error: Property failed after 525 tests
+{ seed: 1797976715, path: "524:31:62:61:65:62:62:62:63:62:73:73:73:73:73:73:73:73", endOnFailure: true }
+Counterexample: [440908076,8,1,"swirl",325831075,1,870,985,0,0,0,"none","none",[0,0,0,0]]
+Shrunk 17 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/warp/bfuzz.test.ts:186:8
+    184|     tally.crossingsHeld = 0;
+    185|     tally.faceLocks = 0;
+    186|     fc.assert(
+       |        ^
+    187|       fc.property(
+    188|         fc.integer({ min: 1, max: 0x3fffffff }),
+
+Caused by: AssertionError: expected 'placement bound: (1720, 1744) lies be…' to be null
+
+- Expected:
+null
+
++ Received:
+"placement bound: (1720, 1744) lies beyond the hot pixel of its route"
+
+ ❯ oneCase test/warp/bfuzz.test.ts:168:71
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/warp/bfuzz.test.ts:186:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/warp/bfuzz.test.ts > B-FUZZ: random fields over random arrangements (warp) > a found case: a finer vertex that stands still while the lower end of its route steps aside halves once more (Q263)
+AssertionError: expected 'placement bound: (1720, 1744) lies be…' to be null
+
+- Expected:
+null
+
++ Received:
+"placement bound: (1720, 1744) lies beyond the hot pixel of its route"
+
+ ❯ oneCase test/warp/bfuzz.test.ts:168:71
+    166|     const route = routeOf(p, v);
+    167|     if (route === null || !(movedSet.has(v) || movedSet.has(route.a) |…
+    168|     expect(placementBoundProblem(new StepView(p, G), [{ v, route }])).…
+       |                                                                       ^
+    169|   }
+    170|   expect(allProblems(p)).toEqual([]);
+ ❯ test/warp/bfuzz.test.ts:236:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  22:54:31
+   Duration  13.21s (tests 90%, transform 8%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-13/s4/mut/BASEseed.json

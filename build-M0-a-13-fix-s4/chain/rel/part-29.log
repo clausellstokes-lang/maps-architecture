@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/crosshost/planted.test.ts (2 tests) 497ms
+ ✓ |testkit| test/crosshost/production.test.ts (5 tests) 3056ms
+   ✓ the cross-host bundler's production option (hardening round S2) (5)
+     ✓ (a) every Node leg run here observes its build through the runner's bundles option, workers off and on 454ms
+     ✓ (b) the default call is byte-identical to the before image (no option, {}, { production: false }) 1307ms
+     ✓ (c) the production call is the before image plus the define PLAT_DEBUG_BUILD=false and nothing else 715ms
+ ✓ |testkit| test/crosshost/report.test.ts (11 tests) 7ms
+ ✓ |testkit| test/crosshost/stages.test.ts (15 tests) 321ms
+ ✓ |testkit| test/crosshost/timing.test.ts (1 test) 1183ms
+   ✓ the timing mode (1)
+     ✓ returns one figure per stage per seed on each leg with workers on, and changes no digest 1181ms
+ ✓ |testkit| test/crosshost/workers.test.ts (1 test) 568ms
+   ✓ workers on runs the stages off the main thread, observed from inside a stage (1)
+     ✓ every ran run's cells say 'main' with workers off and 'not main' with workers on 567ms
+ ✓ |testkit| test/determinism/dilation.test.ts (11 tests) 1764ms
+   ✓ the bar: time dilation × 10 and × 0.1 on the kernel fixtures gives byte-identical digests (§16 M0 (d)) (1)
+     ✓ every batch of every fixture: identical outcome digests, and the kernel read no clock 1647ms
+ ✓ |testkit| test/determinism/issue.test.ts (6 tests) 986ms
+   ✓ the bar: the callback form's issue order — run twice and on renumbered arenas, identical (§13.2) (2)
+     ✓ every M0-a-06 batch fixture (callback batches among declared ones), under three renumbering seeds 460ms
+     ✓ the crowded fixtures and M0-a-07's partitioners 311ms
+ ✓ |testkit| test/determinism/permute-control.test.ts (4 tests) 1328ms
+   ✓ permutationCompare reports a declared batch whose result follows the order its ops were issued in (4)
+     ✓ the true kernel (canonical order): the crowded declared batches are identical under every permutation 814ms
+ ✓ |testkit| test/determinism/permute.test.ts (10 tests) 8987ms
+   ✓ the bar: op permutation on every declared-form fixture of M0-a-06 and M0-a-07 gives identical results (6)
+     ✓ M0-a-06's batch fixtures (sequences.json): every declared batch, reversed and in 8 random orders 487ms
+     ✓ crowded ends (attraction, the order-sensitive rule): six declared batches of 6 – 16 chains, 24 orders each 1221ms
+     ✓ M0-a-07's inline declared fixture (claim.test: pinVertices + splitFace) and its other ops declared: connectHole, absorbSliver (hardening round S1, N-6) 412ms
+     ✓ the constructive set in the declared form: each case's run of same-level insertions one declared batch, reversed and in 8 random orders (hardening round S1, N-7) 6353ms
+ ✓ |testkit| test/determinism/print.test.ts (6 tests) 299ms
+ ✓ |testkit| test/determinism/renumber.test.ts (20 tests) 10038ms
+   ✓ the bar: renumbering + next op gives identical output on every constructive arena (§13.1, §16 M0 (a)) (5)
+     ✓ every M0 constructive case that builds an arena, two draws each: fresh, again, reversed and renumbered slots before every batch 6313ms
+     ✓ a case's later steps run whole under renumbering: removals, inserts after a rebuild, a query or an S9 step, district rebuilds (hardening round S1, N-4) 868ms
+     ✓ geom/cut-through-vertex reaches its own refusal (the face found off the cut, N-5), and no constructive batch throws in the harness 691ms
+     ✓ the constructive arenas commit: most next ops write, and none differs from its renumbered run 696ms
+     ✓ with the stored starts re-drawn too (past the clause, C-0199 (2)): the arena after every batch is identical 529ms
+
+ Test Files  12 passed (12)
+      Tests  92 passed (92)
+   Start at  22:22:54
+   Duration  41.99s (tests 71%, import 15%, transform 13%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-13-fix-s4/chain/rel/part-29.json

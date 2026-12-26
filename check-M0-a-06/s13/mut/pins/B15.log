@@ -1,0 +1,309 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s13/mu2
+
+ ❯ |kernel| test/tx/runs.test.ts (46 tests | 4 failed) 8029ms
+   ✓ LINE 1 (Q181): the flag stands while the run survives, whatever rides along on either side (14)
+     ✓ Q1: a stretch of C cut off at its own point: the flag stands, as inserted without it; C's rest gone, A alone 164ms
+     ✓ Q2: C cut there by a rekey: as the two chains inserted; both gone, A alone 65ms
+     ✓ Q3: a crossing, a rider on one side of it; the crossing road gone, then the rider: A alone 54ms
+     ✓ Q3: a T-junction, a rider on one side of it; the crossing road gone, then the rider: A alone 39ms
+     ✓ Q4: the run renamed whole under a rider: the row in common is read after the batch 35ms
+     ✓ Q5: two riders meeting at the junction, the run under them removed: no row in common, so the flag goes and is listed 62ms
+     ✓ Q7: beside the `shape` rows: a stretch cut off takes its end's row and leaves the flag; laid again, C goes whole 34ms
+     ✓ Q8: a stretch of A cut off at C's own point: flag and row stay; A's rest gone, C alone 17ms
+     ✓ Q9: the run left at two levels is no run: the flag goes and is listed 11ms
+     ✓ two edges of two levels before the batch are no run, though it leaves them at one: the flag goes and is listed 15ms
+     ✓ K3: a finer chain crossing a coarser one is as inserted alone once the coarser one goes 34ms
+     ✓ two chains of one entity joined end to end by a rekey: a run renamed, its join leaves in that batch 29ms
+     ✓ a lane at the end of a chain that rides one side, laid and removed: as before it 31ms
+     ✓ a lane at each of the 17 own points of the register's pass4 chain, removed, then that chain: as before each 5300ms
+   ✓ LINE 1 (N-s11-5): a batch takes no vertex out of a level coarser than its own (2)
+     ✓ a finer chain rekeyed at its own point, which a coarser chain over it had promoted: the L2 batch commits, the vertex stays at L1, and the L1 batches after it take it out 28ms
+     ✓ a stretch of an L3 chain cut off between two such points, then its rest 21ms
+   ✓ LINE 2 (Q228): the rows say what split a run (14)
+     ✓ six arrangements of three and four junctions, every removal order: A alone 808ms
+     ✓ 40 drawn arrangements of three to six junctions, a drawn order: A alone 293ms
+     ✓ 40 drawn arrangements whose roads end on A, cross it, or cross it at a point of their own: A alone 339ms
+     ✓ S4: a chain's own collinear point where another crosses it stays when the other goes, in either order of laying and under a rider 24ms
+     ✓ a chain's own point 1 cm off its neighbours' segment, where a road ends on it: the crossing chain gone, its row says it is no split: flag and row go, as inserted without it 13ms
+     ✓ such a point laid where a second chain of its entity ends, so without a row: the entity on three edges says nothing, and the point stays when both others go 10ms
+     ✓ a bend of 1 cm a chain was attracted to stays when the chains it was bent onto go, in both orders 28ms
+     ✓ a bend of -1 cm a chain was attracted to stays when the chains it was bent onto go, in both orders 26ms
+     ✓ a bend of 5 cm a chain was attracted to stays when the chains it was bent onto go, in both orders 17ms
+     ✓ a bend of -5 cm a chain was attracted to stays when the chains it was bent onto go, in both orders 19ms
+     ✓ a bend of 14 cm a chain was attracted to stays when the chains it was bent onto go, in both orders 21ms
+     ✓ a bend of -14 cm a chain was attracted to stays when the chains it was bent onto go, in both orders 26ms
+     ✓ a bend of 25 cm a chain was attracted to stays when the chains it was bent onto go, in both orders 21ms
+     ✓ a bend of -25 cm a chain was attracted to stays when the chains it was bent onto go, in both orders 19ms
+   ✓ LINE 2, the bound: a bend no writer marked stays where it is (5)
+     ✓ J: a corner made by a rekey that joins two chains 18ms
+     ✓ R: a corner cut there and joined again 17ms
+     ✓ S: a corner left when the entity's second chain goes 14ms
+     ✓ W3: a bend a warp made in a finer chain 10ms
+     ✓ I: J with the joined chain closed round a stranger 12ms
+   ✓ LINE 2, the bound at the merge (1)
+     ✓ by hand: a split between two others, 1.3 cm off their segment and 2.5 cm off the line their own leaving gives: it stays 11ms
+   ✓ LINE 2, the guard: a stranger near the line behind a split that drifted off it (3)
+     ✓ a stranger of A's level, station 12: every removal commits, and the split stays, flag and all 16ms
+     ✓ a stranger of A's level, station 13: every removal commits, and the split stays, flag and all 18ms
+     ✓ a stranger one level finer is never read: the L2 digest is the one without it, or the clearance row refuses the removal 241ms
+   ❯ LINE 2, the guard, by hand (2)
+     × a stranger joined to an end of the restored edge is a stranger too: the split stays 9ms
+     × a stranger beside the far end of the stretch, past a split that leaves first: the second stays 3ms
+   ❯ LINES 1 and 2 are read in the run's level view: a coarse level is the same whether or not a finer one is there (5)
+     ✓ an L3 chain over the neighbour of a split, A removed: the L2 digest is the one without it 20ms
+     × by hand: a split 1 cm off its line, a stranger of its level 24.2 cm from the line, an L3 chain at the split: it stays at L2 with the L3 chain as without it 3ms
+     ✓ by hand: such a split where the run's own entity has a kerb of L3 ending: read at L2, the run passes it on two edges, and it leaves L2 with the kerb as without it 13ms
+     ✓ by hand: three splits off one line, an L3 chain at the first by position: the vertices that leave a level are judged in one order, whether they are freed or go finer 9ms
+     × by hand: the run the batch itself takes down a level: the guard reads the vertices of the level it is left at 2ms
+ ✓ |kernel| test/tx/demotion.test.ts (22 tests) 5045ms
+   ✓ Q230: the charge of a large removal grows with its sides, no faster (4)
+     ✓ each side in a record of its own, 120 squares: committed at 1802 1046ms
+     ✓ closed squares in one face, 120 squares: committed at 5410 834ms
+   ✓ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     ✓ 40 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 2538ms
+stdout | test/tx/restore.test.ts > N-47 property: 250 random insertions at every level, each removed by a later batch, restore the arena > the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before
+N-47 property: {"cases":250,"inserted":178,"refusedInsert":72,"refusedRemove":0,"exact":175,"rotated":3,"sharedEnd":0,"foldedBase":0,"ownChildren":65,"coarserBatch":27,"threeSegments":53,"byLevel":[10,27,36,48,57],"baseLevels":[73,70,69,112,0]}
+
+stdout | test/tx/restore.test.ts > B-1 zigzag property: 200 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena > the records per level, the encoded chunk refs, the level digests and the content print as before the insert
+B-1 zigzag property: {"cases":200,"inserted":191,"refusedInsert":9,"refusedRemove":0,"threePlus":166,"exact":191,"rotated":0,"sharedEnd":0,"foldedBase":0,"coarserBatch":52,"lifo":21,"byLevel":[7,18,31,70,65]}
+
+stdout | test/tx/restore.test.ts > B-1 targeted property: 12 chains whose crossings lie only on the piece they split, removed, restore the arena > every kept case restores the records per level, the encoded chunk refs, the level digests and the content print
+B-1 targeted property: {"HARD":12,"INNER":2,"candidates":170192,"nearEnd":12,"inner":2,"realised":12,"refused":0,"sharedEnd":0,"foldedBase":0,"exact":14,"coarserBatch":6}
+
+ ✓ |kernel| test/tx/restore.test.ts (23 tests) 4415ms
+   ✓ N-47 property: 250 random insertions at every level, each removed by a later batch, restore the arena (1)
+     ✓ the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before 1586ms
+   ✓ B-1 zigzag property: 200 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena (1)
+     ✓ the records per level, the encoded chunk refs, the level digests and the content print as before the insert 1781ms
+   ✓ B-1 targeted property: 12 chains whose crossings lie only on the piece they split, removed, restore the arena (1)
+     ✓ every kept case restores the records per level, the encoded chunk refs, the level digests and the content print 517ms
+ ✓ |kernel| test/tx/joins.test.ts (16 tests) 3925ms
+   ✓ S11 line 10: a rekey onto an entity that shares edges with the chain moved (8)
+     ✓ property: joins end to end, across a shared stretch and closing a ring, step and linear: every sample inside every edge as before 1707ms
+     ✓ property: random rekeys, whole or by a stretch, onto standing entities of one level: no writer throws 1994ms
+ ✓ |kernel| test/tx/hardening.test.ts (15 tests) 678ms
+ ✓ |kernel| test/tx/shape.test.ts (30 tests) 556ms
+ ✓ |kernel| test/tx/removals.test.ts (32 tests) 356ms
+ ❯ |kernel-tiny| test/tx/runs.test.ts (46 tests | 4 failed) 7623ms
+   ✓ LINE 1 (Q181): the flag stands while the run survives, whatever rides along on either side (14)
+     ✓ Q1: a stretch of C cut off at its own point: the flag stands, as inserted without it; C's rest gone, A alone 121ms
+     ✓ Q2: C cut there by a rekey: as the two chains inserted; both gone, A alone 45ms
+     ✓ Q3: a crossing, a rider on one side of it; the crossing road gone, then the rider: A alone 61ms
+     ✓ Q3: a T-junction, a rider on one side of it; the crossing road gone, then the rider: A alone 37ms
+     ✓ Q4: the run renamed whole under a rider: the row in common is read after the batch 35ms
+     ✓ Q5: two riders meeting at the junction, the run under them removed: no row in common, so the flag goes and is listed 28ms
+     ✓ Q7: beside the `shape` rows: a stretch cut off takes its end's row and leaves the flag; laid again, C goes whole 23ms
+     ✓ Q8: a stretch of A cut off at C's own point: flag and row stay; A's rest gone, C alone 20ms
+     ✓ Q9: the run left at two levels is no run: the flag goes and is listed 14ms
+     ✓ two edges of two levels before the batch are no run, though it leaves them at one: the flag goes and is listed 16ms
+     ✓ K3: a finer chain crossing a coarser one is as inserted alone once the coarser one goes 14ms
+     ✓ two chains of one entity joined end to end by a rekey: a run renamed, its join leaves in that batch 21ms
+     ✓ a lane at the end of a chain that rides one side, laid and removed: as before it 44ms
+     ✓ a lane at each of the 17 own points of the register's pass4 chain, removed, then that chain: as before each 4903ms
+   ✓ LINE 1 (N-s11-5): a batch takes no vertex out of a level coarser than its own (2)
+     ✓ a finer chain rekeyed at its own point, which a coarser chain over it had promoted: the L2 batch commits, the vertex stays at L1, and the L1 batches after it take it out 42ms
+     ✓ a stretch of an L3 chain cut off between two such points, then its rest 35ms
+   ✓ LINE 2 (Q228): the rows say what split a run (14)
+     ✓ six arrangements of three and four junctions, every removal order: A alone 849ms
+     ✓ 40 drawn arrangements of three to six junctions, a drawn order: A alone 276ms
+     ✓ 40 drawn arrangements whose roads end on A, cross it, or cross it at a point of their own: A alone 376ms
+     ✓ S4: a chain's own collinear point where another crosses it stays when the other goes, in either order of laying and under a rider 25ms
+     ✓ a chain's own point 1 cm off its neighbours' segment, where a road ends on it: the crossing chain gone, its row says it is no split: flag and row go, as inserted without it 11ms
+     ✓ such a point laid where a second chain of its entity ends, so without a row: the entity on three edges says nothing, and the point stays when both others go 11ms
+     ✓ a bend of 1 cm a chain was attracted to stays when the chains it was bent onto go, in both orders 24ms
+     ✓ a bend of -1 cm a chain was attracted to stays when the chains it was bent onto go, in both orders 20ms
+     ✓ a bend of 5 cm a chain was attracted to stays when the chains it was bent onto go, in both orders 38ms
+     ✓ a bend of -5 cm a chain was attracted to stays when the chains it was bent onto go, in both orders 18ms
+     ✓ a bend of 14 cm a chain was attracted to stays when the chains it was bent onto go, in both orders 22ms
+     ✓ a bend of -14 cm a chain was attracted to stays when the chains it was bent onto go, in both orders 21ms
+     ✓ a bend of 25 cm a chain was attracted to stays when the chains it was bent onto go, in both orders 33ms
+     ✓ a bend of -25 cm a chain was attracted to stays when the chains it was bent onto go, in both orders 25ms
+   ✓ LINE 2, the bound: a bend no writer marked stays where it is (5)
+     ✓ J: a corner made by a rekey that joins two chains 9ms
+     ✓ R: a corner cut there and joined again 11ms
+     ✓ S: a corner left when the entity's second chain goes 9ms
+     ✓ W3: a bend a warp made in a finer chain 15ms
+     ✓ I: J with the joined chain closed round a stranger 19ms
+   ✓ LINE 2, the bound at the merge (1)
+     ✓ by hand: a split between two others, 1.3 cm off their segment and 2.5 cm off the line their own leaving gives: it stays 13ms
+   ✓ LINE 2, the guard: a stranger near the line behind a split that drifted off it (3)
+     ✓ a stranger of A's level, station 12: every removal commits, and the split stays, flag and all 22ms
+     ✓ a stranger of A's level, station 13: every removal commits, and the split stays, flag and all 17ms
+     ✓ a stranger one level finer is never read: the L2 digest is the one without it, or the clearance row refuses the removal 230ms
+   ❯ LINE 2, the guard, by hand (2)
+     × a stranger joined to an end of the restored edge is a stranger too: the split stays 11ms
+     × a stranger beside the far end of the stretch, past a split that leaves first: the second stays 3ms
+   ❯ LINES 1 and 2 are read in the run's level view: a coarse level is the same whether or not a finer one is there (5)
+     ✓ an L3 chain over the neighbour of a split, A removed: the L2 digest is the one without it 21ms
+     × by hand: a split 1 cm off its line, a stranger of its level 24.2 cm from the line, an L3 chain at the split: it stays at L2 with the L3 chain as without it 3ms
+     ✓ by hand: such a split where the run's own entity has a kerb of L3 ending: read at L2, the run passes it on two edges, and it leaves L2 with the kerb as without it 5ms
+     ✓ by hand: three splits off one line, an L3 chain at the first by position: the vertices that leave a level are judged in one order, whether they are freed or go finer 9ms
+     × by hand: the run the batch itself takes down a level: the guard reads the vertices of the level it is left at 3ms
+ ✓ |kernel-tiny| test/tx/demotion.test.ts (22 tests) 4649ms
+   ✓ Q230: the charge of a large removal grows with its sides, no faster (4)
+     ✓ each side in a record of its own, 120 squares: committed at 1802 1059ms
+     ✓ closed squares in one face, 120 squares: committed at 5410 866ms
+   ✓ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     ✓ 40 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 2123ms
+stdout | test/tx/restore.test.ts > N-47 property: 250 random insertions at every level, each removed by a later batch, restore the arena > the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before
+N-47 property: {"cases":250,"inserted":178,"refusedInsert":72,"refusedRemove":0,"exact":175,"rotated":3,"sharedEnd":0,"foldedBase":0,"ownChildren":65,"coarserBatch":27,"threeSegments":53,"byLevel":[10,27,36,48,57],"baseLevels":[73,70,69,112,0]}
+
+stdout | test/tx/restore.test.ts > B-1 zigzag property: 200 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena > the records per level, the encoded chunk refs, the level digests and the content print as before the insert
+B-1 zigzag property: {"cases":200,"inserted":191,"refusedInsert":9,"refusedRemove":0,"threePlus":166,"exact":191,"rotated":0,"sharedEnd":0,"foldedBase":0,"coarserBatch":52,"lifo":21,"byLevel":[7,18,31,70,65]}
+
+stdout | test/tx/restore.test.ts > B-1 targeted property: 12 chains whose crossings lie only on the piece they split, removed, restore the arena > every kept case restores the records per level, the encoded chunk refs, the level digests and the content print
+B-1 targeted property: {"HARD":12,"INNER":2,"candidates":170192,"nearEnd":12,"inner":2,"realised":12,"refused":0,"sharedEnd":0,"foldedBase":0,"exact":14,"coarserBatch":6}
+
+ ✓ |kernel-tiny| test/tx/restore.test.ts (23 tests) 3900ms
+   ✓ N-47 property: 250 random insertions at every level, each removed by a later batch, restore the arena (1)
+     ✓ the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before 1276ms
+   ✓ B-1 zigzag property: 200 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena (1)
+     ✓ the records per level, the encoded chunk refs, the level digests and the content print as before the insert 1781ms
+   ✓ B-1 targeted property: 12 chains whose crossings lie only on the piece they split, removed, restore the arena (1)
+     ✓ every kept case restores the records per level, the encoded chunk refs, the level digests and the content print 484ms
+ ✓ |kernel-tiny| test/tx/joins.test.ts (16 tests) 3797ms
+   ✓ S11 line 10: a rekey onto an entity that shares edges with the chain moved (8)
+     ✓ property: joins end to end, across a shared stretch and closing a ring, step and linear: every sample inside every edge as before 1580ms
+     ✓ property: random rekeys, whole or by a stretch, onto standing entities of one level: no writer throws 1976ms
+ ✓ |kernel-tiny| test/tx/hardening.test.ts (15 tests) 636ms
+   ✓ S7: a batch on an arena whose index was rebuilt (every record in a partition, as after a load, §3.9) commits as on the incremental index (3)
+     ✓ regression 51 × 15 485 863 (default mix), 20 batches 307ms
+ ✓ |kernel-tiny| test/tx/shape.test.ts (30 tests) 664ms
+ ✓ |kernel-tiny| test/tx/removals.test.ts (32 tests) 342ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/tx/runs.test.ts > LINE 2, the guard, by hand > a stranger joined to an end of the restored edge is a stranger too: the split stays
+AssertionError: expected [] to deeply equal [ -1 ]
+
+- Expected
++ Received
+
+- [
+-   -1,
+- ]
++ []
+
+ ❯ test/tx/runs.test.ts:528:25
+    526|     );
+    527|     drop(p, 'x');
+    528|     expect(splitsOf(p)).toEqual([vertexAtPoint(p, 2000, 2000)]);
+       |                         ^
+    529|   });
+    530|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |kernel| test/tx/runs.test.ts > LINE 2, the guard, by hand > a stranger beside the far end of the stretch, past a split that leaves first: the second stays
+Error: support: the batch was refused: E_INVARIANT clearance: the edge (200, 1996)–(3800, 2000) stands within minEdge of the vertex (1000, 1972) (§3.10)
+ ❯ commit test/tx/support.ts:84:20
+     82| export function commit<T>(p: Plat, level: Level, fn: (o: Overlay) => K…
+     83|   const r = tx(p, spec(level, over), fn, env);
+     84|   if (!r.ok) throw new Error(`support: the batch was refused: ${r.code…
+       |                    ^
+     85|   return r.value as Committed<T>;
+     86| }
+ ❯ drop test/tx/runs.test.ts:48:13
+ ❯ test/tx/runs.test.ts:537:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |kernel| test/tx/runs.test.ts > LINES 1 and 2 are read in the run's level view: a coarse level is the same whether or not a finer one is there > by hand: a split 1 cm off its line, a stranger of its level 24.2 cm from the line, an L3 chain at the split: it stays at L2 with the L3 chain as without it
+Error: support: the batch was refused: E_INVARIANT clearance: the edge (200, 2000)–(3800, 1998) stands within minEdge of the vertex (1700, 1975) (§3.10)
+ ❯ commit test/tx/support.ts:84:20
+     82| export function commit<T>(p: Plat, level: Level, fn: (o: Overlay) => K…
+     83|   const r = tx(p, spec(level, over), fn, env);
+     84|   if (!r.ok) throw new Error(`support: the batch was refused: ${r.code…
+       |                    ^
+     85|   return r.value as Committed<T>;
+     86| }
+ ❯ drop test/tx/runs.test.ts:48:13
+ ❯ test/tx/runs.test.ts:565:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |kernel| test/tx/runs.test.ts > LINES 1 and 2 are read in the run's level view: a coarse level is the same whether or not a finer one is there > by hand: the run the batch itself takes down a level: the guard reads the vertices of the level it is left at
+Error: support: the batch was refused: E_INVARIANT clearance: the edge (200, 2000)–(3800, 1998) stands within minEdge of the vertex (1700, 1975) (§3.10)
+ ❯ commit test/tx/support.ts:84:20
+     82| export function commit<T>(p: Plat, level: Level, fn: (o: Overlay) => K…
+     83|   const r = tx(p, spec(level, over), fn, env);
+     84|   if (!r.ok) throw new Error(`support: the batch was refused: ${r.code…
+       |                    ^
+     85|   return r.value as Committed<T>;
+     86| }
+ ❯ drop test/tx/runs.test.ts:48:13
+ ❯ test/tx/runs.test.ts:604:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |kernel-tiny| test/tx/runs.test.ts > LINE 2, the guard, by hand > a stranger joined to an end of the restored edge is a stranger too: the split stays
+AssertionError: expected [] to deeply equal [ -1 ]
+
+- Expected
++ Received
+
+- [
+-   -1,
+- ]
++ []
+
+ ❯ test/tx/runs.test.ts:528:25
+    526|     );
+    527|     drop(p, 'x');
+    528|     expect(splitsOf(p)).toEqual([vertexAtPoint(p, 2000, 2000)]);
+       |                         ^
+    529|   });
+    530|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |kernel-tiny| test/tx/runs.test.ts > LINE 2, the guard, by hand > a stranger beside the far end of the stretch, past a split that leaves first: the second stays
+Error: support: the batch was refused: E_INVARIANT clearance: the edge (200, 1996)–(3800, 2000) stands within minEdge of the vertex (1000, 1972) (§3.10)
+ ❯ commit test/tx/support.ts:84:20
+     82| export function commit<T>(p: Plat, level: Level, fn: (o: Overlay) => K…
+     83|   const r = tx(p, spec(level, over), fn, env);
+     84|   if (!r.ok) throw new Error(`support: the batch was refused: ${r.code…
+       |                    ^
+     85|   return r.value as Committed<T>;
+     86| }
+ ❯ drop test/tx/runs.test.ts:48:13
+ ❯ test/tx/runs.test.ts:537:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |kernel-tiny| test/tx/runs.test.ts > LINES 1 and 2 are read in the run's level view: a coarse level is the same whether or not a finer one is there > by hand: a split 1 cm off its line, a stranger of its level 24.2 cm from the line, an L3 chain at the split: it stays at L2 with the L3 chain as without it
+Error: support: the batch was refused: E_INVARIANT clearance: the edge (200, 2000)–(3800, 1998) stands within minEdge of the vertex (1700, 1975) (§3.10)
+ ❯ commit test/tx/support.ts:84:20
+     82| export function commit<T>(p: Plat, level: Level, fn: (o: Overlay) => K…
+     83|   const r = tx(p, spec(level, over), fn, env);
+     84|   if (!r.ok) throw new Error(`support: the batch was refused: ${r.code…
+       |                    ^
+     85|   return r.value as Committed<T>;
+     86| }
+ ❯ drop test/tx/runs.test.ts:48:13
+ ❯ test/tx/runs.test.ts:565:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |kernel-tiny| test/tx/runs.test.ts > LINES 1 and 2 are read in the run's level view: a coarse level is the same whether or not a finer one is there > by hand: the run the batch itself takes down a level: the guard reads the vertices of the level it is left at
+Error: support: the batch was refused: E_INVARIANT clearance: the edge (200, 2000)–(3800, 1998) stands within minEdge of the vertex (1700, 1975) (§3.10)
+ ❯ commit test/tx/support.ts:84:20
+     82| export function commit<T>(p: Plat, level: Level, fn: (o: Overlay) => K…
+     83|   const r = tx(p, spec(level, over), fn, env);
+     84|   if (!r.ok) throw new Error(`support: the batch was refused: ${r.code…
+       |                    ^
+     85|   return r.value as Committed<T>;
+     86| }
+ ❯ drop test/tx/runs.test.ts:48:13
+ ❯ test/tx/runs.test.ts:604:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed | 12 passed (14)
+      Tests  8 failed | 360 passed (368)
+   Start at  18:59:47
+   Duration  53.63s (tests 86%, transform 8%, import 5%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s13/mut/pins/B15.json

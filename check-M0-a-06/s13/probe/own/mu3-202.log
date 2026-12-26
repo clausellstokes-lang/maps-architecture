@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s13/mu3
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:22:09
+   Duration  15.86s (tests 89%, transform 8%, import 2%)
+

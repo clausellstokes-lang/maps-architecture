@@ -1,0 +1,81 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s13/m0/plat
+
+ ❯ |kernel| test/arr/bands/ladder.test.ts (9 tests | 3 failed) 3977ms
+   ❯ LINE 4 (i): the second rung is the construction's operation, on the arena the first found (2)
+     × every operation the round's B-FUZZ run sent to the second rung 331ms
+     ✓ a planted first-rung refusal: draw 1109 of seed 20261011, and draw 72, whose construction closes an end along the run and reads its face again 569ms
+   ✓ LINE 4 (ii), (vi): the work-limit exit; the closings (3)
+     ✓ (ii) dropSpurs past the limit on rung 1: E_WORK_LIMIT, the batch doomed as on the base, rung 2 never entered 198ms
+     ✓ (ii) an insertion past the batch's limit on rung 1 takes no second rung either: the refusal is the base's, typed 15ms
+     ✓ (vi) a first rung refused after its closings, a second refused at its entry: bandClosings holds none 44ms
+   ❯ LINE 4 (iii): the read ladder (2)
+     × the lay on every face of line 8's fixtures and of the corpus it serves; the construction's read on the faces of the run whose lay refused 747ms
+     ✓ a lay planted past its view's work limit falls to the construction; so does one planted to refuse; the batch is untouched 9ms
+   ❯ LINE 4 (iv), (v): the switch is one arena's; absent, one run (2)
+     ✓ (iv) two arenas in one process: the one switched is laddered, the other served the construction; null serves it again 162ms
+     × (v) absent: one run an operation, refused ones included, no exact read and no lay — the fixtures, the corpus, the run's refused networks 1892ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/ladder.test.ts > LINE 4 (i): the second rung is the construction's operation, on the arena the first found > every operation the round's B-FUZZ run sent to the second rung
+AssertionError: main 222 bandUnion: expected [ 'the second rung did not run', …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "the second rung did not run",
++   "the second rung's result is not the construction's operation: ok {\"band\":[\"0,671 11,1341 0,2013\",\"33,0 11,1341 0,671\"],\"strips\":[\"0,671 11,1341 0,2013\",\"33,0 11,1341 0,671\"],\"wedges\":[],\"blocks\":[\"0,0 33,0 0,671\"],\"whole\":[\"33,0 3966,0 4000,3387 4000,4000 0,4000 0,2013 11,1341\",\"3966,0 4000,0 4000,3387\"],\"wholeBand\":[]} [{\"code\":\"W_PLACED\",\"count\":3,\"at\":{\"x\": / ok {\"band\":[\"33,0 11,1341 0,671\"],\"strips\":[\"33,0 11,1341 0,671\"],\"wedges\":[],\"blocks\":[\"0,0 33,0 0,671\",\"0,671 11,1341 0,2013\"],\"whole\":[\"33,0 3966,0 4000,3387 4000,4000 0,4000 0,2013 11,1341\",\"3966,0 4000,0 4000,3387\"],\"wholeBand\":[]} [{\"code\":\"W_ACUTE_CORNER\",\"count\":4,\"at\":{\"x\":33,\"y\":0}}]",
++   "the arena after the second rung is not the copy's",
++ ]
+
+ ❯ test/arr/bands/ladder.test.ts:75:68
+     73|     for (const c of ops) {
+     74|       const s = secondRungProblems(built(c), c.op as OpName);
+     75|       expect(s.problems, `${c.family} ${String(c.index)} ${c.op}`).toE…
+       |                                                                    ^
+     76|       expect(s.rung).not.toBe(1);
+     77|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |kernel| test/arr/bands/ladder.test.ts > LINE 4 (iii): the read ladder > the lay on every face of line 8's fixtures and of the corpus it serves; the construction's read on the faces of the run whose lay refused
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/arr/bands/ladder.test.ts:181:95
+    179|     for (const c of reads) {
+    180|       const n = built(c)();
+    181|       expect(one(n.p, c.face as FaceId, widthsOf(n.table), `${c.family…
+       |                                                                                               ^
+    182|     }
+    183|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |kernel| test/arr/bands/ladder.test.ts > LINE 4 (iv), (v): the switch is one arena's; absent, one run > (v) absent: one run an operation, refused ones included, no exact read and no lay — the fixtures, the corpus, the run's refused networks
+AssertionError: expected 3 to be greater than or equal to 4
+ ❯ test/arr/bands/ladder.test.ts:260:30
+    258|     for (const c of RUNGS.refused) net(built(c)(), `${c.family} ${Stri…
+    259|     // each of the run's refused networks refuses an operation unswitc…
+    260|     expect(refused - before).toBeGreaterThanOrEqual(new Set(RUNGS.refu…
+       |                              ^
+    261|     expect(operations).toBeGreaterThan(NETS);
+    262|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 6 passed (9)
+   Start at  20:56:21
+   Duration  5.84s (tests 70%, transform 25%, import 4%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s13/chain/jobs/red-tree-packages-kernel-test-arr-bands-ladder-test-ts.json

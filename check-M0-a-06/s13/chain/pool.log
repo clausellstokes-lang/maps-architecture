@@ -1,0 +1,182 @@
+90 jobs, 90 to run
+18:50:28 start near-1
+18:51:47 done near-1 0
+18:51:47 start near-2
+18:55:24 done near-2 0
+18:55:24 start near-3
+18:56:43 done near-3 0
+18:56:43 start scans-tree
+19:00:31 start scans-base
+19:00:49 start p-recipe-tree-1
+19:02:29 done p-recipe-tree-1 0
+19:05:18 done scans-tree 1
+19:08:32 done scans-base 1
+19:08:32 start p-cuts-tree-1
+19:09:11 done p-cuts-tree-1 0
+19:09:11 start p-moved-tree-1
+19:09:58 done p-moved-tree-1 0
+19:09:58 start p-finer-tree-1
+19:10:53 done p-finer-tree-1 0
+19:10:53 start p-recipe-tree-2
+19:12:05 done p-recipe-tree-2 0
+19:12:05 start p-cuts-tree-2
+19:12:52 done p-cuts-tree-2 0
+19:12:52 start p-moved-tree-2
+19:13:39 done p-moved-tree-2 0
+19:13:39 start p-finer-tree-2
+19:14:34 done p-finer-tree-2 0
+19:14:34 start p-recipe-base-1
+19:15:54 done p-recipe-base-1 0
+19:15:54 start p-cuts-base-1
+19:16:41 done p-cuts-base-1 0
+19:16:41 start p-moved-base-1
+19:17:37 done p-moved-base-1 0
+19:17:37 start p-finer-base-1
+19:18:32 done p-finer-base-1 0
+19:18:32 start p-census-tree-0
+19:18:47 done p-census-tree-0 0
+19:18:47 start p-census-base-0
+19:19:02 done p-census-base-0 0
+19:19:02 start p-census-tree-1
+19:19:17 done p-census-tree-1 0
+19:19:17 start p-census-base-1
+19:19:32 done p-census-base-1 0
+19:19:32 start p-census-tree-2
+19:19:47 done p-census-tree-2 0
+19:19:47 start p-census-base-2
+19:20:02 done p-census-base-2 0
+19:20:02 start p-census-tree-3
+19:20:25 done p-census-tree-3 0
+19:20:25 start p-census-base-3
+19:20:56 done p-census-base-3 0
+19:20:56 start p-census-tree-4
+19:21:19 done p-census-tree-4 0
+19:21:19 start p-census-base-4
+19:21:42 done p-census-base-4 0
+19:21:42 start p-census-tree-5
+19:22:05 done p-census-tree-5 0
+19:22:05 start p-census-base-5
+19:22:28 done p-census-base-5 0
+19:22:28 start r00
+19:24:12 done r00 1
+19:24:12 start r01
+19:28:13 done r01 1
+19:28:13 start r02
+19:29:35 start r03
+19:29:50 done r02 1
+19:30:07 done r03 1
+19:30:07 start town-base-integrated-1
+19:30:25 start r04
+19:30:43 start r05
+19:31:08 done r05 0
+19:31:11 start r06
+19:31:36 done town-base-integrated-1 0
+19:31:39 start r07
+19:31:54 done r04 0
+19:31:57 start town-tree-integrated-4
+19:33:37 done town-tree-integrated-4 0
+19:33:45 done r06 0
+19:33:48 start r08
+19:34:38 start r09
+19:34:53 done r08 0
+19:34:56 start r10
+19:35:41 done r07 1
+19:35:44 start r11
+19:35:59 done r10 0
+19:36:02 start town-base-integrated-4
+19:36:17 done r09 0
+19:36:20 start r12
+19:36:55 done r11 0
+19:37:06 start r13
+19:37:46 done town-base-integrated-4 0
+19:37:46 done r12 0
+19:37:49 start r14
+19:38:04 done r13 0
+19:38:07 start r15
+19:38:25 start town-tree-fusion-1
+19:38:40 done r14 0
+19:38:52 start r16
+19:39:07 done r15 0
+19:39:10 start r17
+19:39:55 done town-tree-fusion-1 0
+19:40:06 start r18
+19:41:01 done r17 0
+19:41:04 start r19
+19:46:39 done r16 0
+19:46:42 start town-base-fusion-1
+19:48:12 done town-base-fusion-1 0
+19:48:15 start r20
+19:48:30 done r18 0
+19:48:33 start r21
+19:50:48 done r19 0
+19:50:51 start r22
+19:51:41 done r22 0
+19:51:44 start r23
+19:53:49 done r20 0
+19:53:52 start town-tree-fusion-4
+19:54:12 done r21 0
+19:54:23 start r24
+19:54:38 done r23 0
+19:54:41 start r25
+19:55:21 done town-tree-fusion-4 0
+19:55:32 start r26
+19:55:57 done r24 0
+19:56:08 start r27
+19:58:03 done r27 0
+19:58:06 start town-base-fusion-4
+19:59:31 done town-base-fusion-4 0
+19:59:35 start r28
+20:02:15 done r25 0
+20:02:18 start r29
+20:06:13 done r26 0
+20:06:16 start r30
+20:11:16 done r30 1
+20:11:19 start r31
+20:12:34 done r31 0
+20:12:37 start town-tree-relief-60-1
+20:15:12 done town-tree-relief-60-1 0
+20:15:15 start r32
+20:16:25 done r32 0
+20:16:28 start r33
+20:17:03 done r33 0
+20:17:06 start r34
+20:23:56 done r29 0
+20:23:59 start r35
+20:24:14 done r34 0
+20:24:17 start town-base-relief-60-1
+20:24:47 done r35 0
+20:24:50 start r36
+20:26:25 done r36 0
+20:26:28 start r37
+20:26:48 done town-base-relief-60-1 0
+20:26:51 start r38
+20:27:21 done r38 0
+20:27:24 start r39
+20:27:39 done r39 0
+20:27:42 start town-tree-relief-60-2
+20:28:17 done r37 0
+20:28:20 start r40
+20:28:35 done town-tree-relief-60-2 0
+20:28:38 start r41
+20:28:53 done r40 0
+20:28:56 start r42
+20:29:41 done r28 0
+20:29:44 start r43
+20:31:44 done r41 0
+20:31:47 start town-base-relief-60-2
+20:32:42 done town-base-relief-60-2 0
+20:32:46 start r44
+20:35:01 done r42 0
+20:35:12 start r45
+20:36:47 done r43 0
+20:36:50 start r46
+20:37:25 done r46 0
+20:37:28 start r47
+20:38:03 done r47 0
+20:38:06 start town-tree-relief-60-3
+20:39:16 done town-tree-relief-60-3 0
+20:39:19 start town-base-relief-60-3
+20:40:24 done town-base-relief-60-3 0
+20:51:39 done r44 0
+20:52:39 done r45 1
+pool done

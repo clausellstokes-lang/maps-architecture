@@ -1,0 +1,57 @@
+{
+ "A8": [
+  "ok",
+  "ok",
+  "ok",
+  "before the rekey: L1 split",
+  "ok",
+  "after W rekeyed to W2 east of it: L1",
+  "ok",
+  "X gone: L1",
+  "ok",
+  "ok",
+  "W and W2 gone: L2",
+  "equal to k alone: false",
+  "problems: 0"
+ ],
+ "B11 1 cm": [
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "joined: L2 split",
+  "ok",
+  "A gone: gone",
+  "problems: 0"
+ ],
+ "B11 1.5 cm": [
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "joined: L2 split",
+  "ok",
+  "A gone: L2",
+  "problems: 0"
+ ],
+ "B11 2 cm": [
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "joined: L2 split",
+  "ok",
+  "A gone: L2",
+  "problems: 0"
+ ],
+ "B11 2.5 cm": [
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "joined: L2 split",
+  "ok",
+  "A gone: L2",
+  "problems: 0"
+ ]
+}

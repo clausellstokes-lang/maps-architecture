@@ -1,0 +1,6 @@
+
+> plat-workspace@0.0.0 landed /home/user/maps-architecture/plat
+> node tools/landed/landed.mjs -- check-M0-a-06-s13 --lane check/M0-a-06-close-s13 --wave flow-7 --owns plat/docs/build/checks/M0-a-06-s13.md
+
+landed note: 1806 changed path(s) since flow-7 claimed by no owns of check-M0-a-06-s13 (another seat's — or yours outside your owns, which fails your check): plat/README.md, plat/THIRD-PARTY-NOTICES.txt, plat/bench/manifest.json, plat/bench/src/baselines-check/index.ts, plat/bench/src/bentcut-ng/cells.ts, plat/bench/src/bentcut-ng/flatten.ts, plat/bench/src/bentcut-ng/frame.ts, plat/bench/src/bentcut-ng/index.ts, plat/bench/src/bentcut-ng/ngruns.ts, plat/bench/src/bentcut-ng/pool.ts, plat/bench/src/bentcut-ng/report.ts, plat/bench/src/bentcut-ng/tbars.ts, …
+landed check-M0-a-06-s13 (lane check/M0-a-06-close-s13, against flow-7): 1 created, 0 changed, 0 unchanged, 0 deleted; appends: CLEAN-ROOM.md L-1261 → plat/docs/build/landed/check-M0-a-06-s13.json

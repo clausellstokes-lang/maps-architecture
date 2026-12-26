@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |site| test/hydro/surface.test.ts (7 tests) 595ms
+   ✓ the river's surface (§4.2 S1 (3); C-0175 (1)) (7)
+     ✓ outlets are the open border; walls are never admitted; levels within the cap of the height; parents lead down to an outlet 561ms
+ ✓ |site| test/scaffold/smoke.test.ts (3 tests) 9ms
+ ✓ |site| test/terrain/primitives.test.ts (11 tests) 149ms
+ ✓ |site| test/terrain/range.test.ts (8 tests) 1900ms
+   ✓ the one door (the checker's source facts) (2)
+     ✓ no source of @plat/site writes an Int32Array's cells but range.ts (a type-checked scan) 1814ms
+ ✓ |site| test/terrain/raster.test.ts (10 tests) 265ms
+ ✓ |site| test/terrain/relief-bar.test.ts (3 tests) 566ms
+ ✓ |site| test/terrain/resources.test.ts (17 tests) 357ms
+ ✓ |site| test/terrain/sampler.test.ts (7 tests) 143ms
+ ✓ |site| test/terrain/strategy.test.ts (13 tests) 1428ms
+   ✓ baseTerrain.terrain(bp, ctx, k) (§4.12) (8)
+     ✓ two runs of one blueprint and seed are byte-identical; another seed gives another terrain 799ms
+   ✓ S1 (1)'s heightfield mechanism (§4.2 S1 (1)) (5)
+     ✓ adds the fine octave inside the frame (the built extent at S1) only: the margin is the coarse grid's bilinear refinement 313ms
+ ✓ |site| test/water/crossings.test.ts (12 tests) 92ms
+ ✓ |site| test/water/exit-bar.test.ts (2 tests) 73206ms
+   ✓ the exit bar: S1's L0 batch on 100 river seeds (§4.2 S1 (5), (8), (9); §16 M0 (e)) (2)
+     ✓ 100 seeds on the CITY rung (100 ha frame): every commit holds every hard invariant, every deck_end resolves, sites ≥ 40 m apart, every deck within ±10° of the averaged flow's normal 16067ms
+     ✓ three full CITY frames, among them a ring the fast path refuses (the kernel's buffer takes it): the same checks 57136ms
+ ✓ |site| test/water/faces.test.ts (8 tests) 381ms
+
+ Test Files  12 passed (12)
+      Tests  101 passed (101)
+   Start at  22:20:23
+   Duration  87.06s (tests 92%, import 4%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-13-fix-s4/chain/rel/part-25.json
