@@ -420,7 +420,7 @@ describe('a road that has come to the map edge leaves the map there (c-03 S7, LI
 
   /** A course on a made lattice (frame 1 000 m square, step 25 m): its points, the indices of its rim nodes, and what `toEdge` leaves of it. */
   const cutOf = (points: LatticePoint[], rims: (i: number) => boolean, keep = WAY_SPAN_NODES): number => {
-    const lattice = { points, rim: Uint8Array.from(points, (_p, i) => (rims(i) ? 1 : 0)), frame: { minX: 0, minY: 0, maxX: 100_000, maxY: 100_000 }, spacingCm: STEP } as unknown as Lattice;
+    const lattice = { points, rim: Uint8Array.from(points, (_p, i) => (rims(i) ? 1 : 0)), frame: { minX: 0, minY: 0, maxX: 100_000, maxY: 100_000 }, spacingCm: STEP, costs: { water: { faces: [] } } } as unknown as Lattice;
     const nodes = points.map((_p, i) => i);
     const left = toEdge(nodes, lattice, keep);
     expect(left).toEqual(nodes.slice(0, left.length));
@@ -497,9 +497,9 @@ describe('a road that has come to the map edge leaves the map there (c-03 S7, LI
     expect(span.after - span.before).toBeGreaterThan(1);
     const made: S3Slice = { ...s, routes: s.routes.map((q) => (q.ordinal === g.ordinal ? { ...q, nodes: [...nodes.slice(0, at), ...own.nodes] } : q)) };
     const course = [...nodes.slice(g.routeIndex + 1, at), ...own.nodes];
-    // The cut alone would stand over the water.
+    // `toEdge` itself passes the wet node on the bridge (c-03 S8).
     const cut = toEdge(course, s.lattice, WAY_SPAN_NODES);
-    expect(points[cut[cut.length - 1]].x).toBeLessThan(X1);
+    expect(points[cut[cut.length - 1]].x).toBeGreaterThan(X1);
     const r = routesFromSlice(made, c.value, rg);
     const id = `gate:${String(g.ordinal)}/out`;
     expect(r.unserved).toEqual([]);

@@ -17,9 +17,15 @@
 //   where §3.6's insertion would lay it through its own vertex (c-03 S6) — is cut there as at a point visited twice
 //   (`withoutCrossings`, c-03 S5: the loop goes, unless it holds a pin or a held point or the new join meets what it may
 //   not); where that cannot be, the fold is not taken, the merge not made and its pair reported kept apart — so every
-//   route part that comes in as a simple path leaves as one, and no loop that is cut held a pin or a held point.
-import type { LatticePoint } from '@plat/kernel';
-import { d2, footOn, segD2, TOUCH_CM } from '../enceinte/plane.js';
+//   route part that comes in as a simple path leaves as one, and no loop that is cut held a pin or a held point;
+// * where a street comes in with a loop that holds a pin or a held point, the other points of the loop go and the street runs
+//   through those that stay (c-03 S8), a point where another street comes to it never (`withoutCrossings`' `free`);
+// * two routes know a common point only where both hold the same point, and what is laid off the lattice — a road's last stretch to
+//   the map's edge, the two pieces at a gate, the joins of a fold — was read against no other route: where two routes meet, or pass
+//   within `attractCm`, `joinMeetings` gives both the one point before the graph is built (c-03 S8; §3.4: inside an arena every
+//   crossing is a junction), so that it is a node like any other.
+import { LATTICE, type LatticePoint } from '@plat/kernel';
+import { crossParams, d2, footOn, segD2, TOUCH_CM } from '../enceinte/plane.js';
 import { distToSegment, segmentsMeet } from '../siting/geom.js';
 import type { ArterialGraph, Chain, GraphEdge, GraphNode, JunctionKeptApart, JunctionMerge, RoutePoint, S4Route } from './types.js';
 
@@ -215,28 +221,55 @@ function samePoint(p: LatticePoint, q: LatticePoint): boolean {
 }
 
 const TOUCH2 = TOUCH_CM * TOUCH_CM;
+const MIN2 = LATTICE.minEdgeCm * LATTICE.minEdgeCm;
+
+/** The nearest of `vertices` whose distance squared from p is at most `reach2` (ties the lower, then the leftmost), or null. */
+function nearestOf(vertices: readonly LatticePoint[], p: LatticePoint, reach2: number): LatticePoint | null {
+  let best: LatticePoint | null = null;
+  for (const v of vertices) if (d2(v, p) <= reach2 && (best === null || (d2(v, p) - d2(best, p) || lowerLeft(v, best)) < 0)) best = v;
+  return best;
+}
+
+/** A point of a course as laid: its index in the course and the vertex it becomes. */
+interface Laid {
+  readonly i: number;
+  readonly at: LatticePoint;
+}
 
 /**
- * The points of a course that the insertion keeps (§3.6 step 1), by index: a point within `attractCm` of the last one kept
- * is that point — or takes its place where it is pinned to the insertion (`fixed`; the course's two ends always are) and
- * the one before it is not.
+ * A course as §3.6's insertion lays it. Step 1 drops a point nearer than `minEdge` to the last one kept — or that one, where
+ * the point is pinned to the insertion (`fixed`; the course's two ends always are) and that one is not. Step 2 lands each on
+ * the nearest vertex: of `onto`, a chain of the same way laid before it, within √2 · `attractCm`, else of its own within
+ * `attractCm`; where that is the vertex before it, the two are one. The last point stays beside its own vertices: which of
+ * the two moves hangs on what stands there already.
  */
-function laidPoints(course: readonly LatticePoint[], fixed: (i: number) => boolean = () => false): number[] {
+function laidCourse(course: readonly LatticePoint[], fixed: (i: number) => boolean = () => false, onto: readonly LatticePoint[] = []): Laid[] {
   const pinned = (i: number): boolean => i === 0 || i === course.length - 1 || fixed(i);
-  const laid: number[] = [];
+  const kept: number[] = [];
   course.forEach((p, i) => {
-    while (laid.length > 0 && d2(course[laid[laid.length - 1]], p) <= TOUCH2) {
-      if (!pinned(i) || pinned(laid[laid.length - 1])) return;
-      laid.pop();
+    while (kept.length > 0 && d2(course[kept[kept.length - 1]], p) < MIN2) {
+      if (!pinned(i) || pinned(kept[kept.length - 1])) return;
+      kept.pop();
     }
-    laid.push(i);
+    kept.push(i);
   });
+  const laid: Laid[] = [];
+  for (const i of kept) {
+    const p = course[i];
+    const v = nearestOf(onto, p, 2 * TOUCH2) ?? (i === course.length - 1 ? null : nearestOf(laid.map((o) => o.at), p, TOUCH2));
+    if (v === null || laid.length === 0 || !samePoint(v, laid[laid.length - 1].at)) laid.push({ i, at: v ?? p });
+  }
   return laid;
+}
+
+/** Do the boxes of the segments ab and cd stand more than `attractCm` apart? */
+function boxesApart(a: LatticePoint, b: LatticePoint, c: LatticePoint, d: LatticePoint): boolean {
+  return Math.max(a.x, b.x) + TOUCH_CM < Math.min(c.x, d.x) || Math.max(c.x, d.x) + TOUCH_CM < Math.min(a.x, b.x) || Math.max(a.y, b.y) + TOUCH_CM < Math.min(c.y, d.y) || Math.max(c.y, d.y) + TOUCH_CM < Math.min(a.y, b.y);
 }
 
 /** Do the segments ab and cd come within `attractCm` of each other — off `s`, where they leave it together (else null)? */
 function passNear(a: LatticePoint, b: LatticePoint, c: LatticePoint, d: LatticePoint, s: LatticePoint | null): boolean {
-  if (Math.max(a.x, b.x) + TOUCH_CM < Math.min(c.x, d.x) || Math.max(c.x, d.x) + TOUCH_CM < Math.min(a.x, b.x) || Math.max(a.y, b.y) + TOUCH_CM < Math.min(c.y, d.y) || Math.max(c.y, d.y) + TOUCH_CM < Math.min(a.y, b.y)) return false;
+  if (boxesApart(a, b, c, d)) return false;
   if (s === null) return segD2(a, b, c, d) <= TOUCH2;
   const u = samePoint(a, s) ? b : a;
   const v = samePoint(c, s) ? d : c;
@@ -247,56 +280,51 @@ function passNear(a: LatticePoint, b: LatticePoint, c: LatticePoint, d: LatticeP
  * Where a course meets itself (c-03 S5): its segments i < j (from points i and j) that come within `attractCm` of each
  * other — the first j that meets an earlier one and the last such i, so the loop between them holds no other — or null.
  * Neighbours meet only where they run back over each other from the point between them. The course is read as §3.6's
- * insertion lays it (`laidPoints`). A pair for which `skip` holds is passed over. A point for which `joint` holds is one
+ * insertion lays it (`laidCourse`). A pair for which `skip` holds is passed over. A point for which `joint` holds is one
  * where another street will end: the course is laid as two chains there, and the later one lands on the earlier one's
  * points within √2 · `attractCm` — so a point of the course that near it, but the next one, meets it.
  */
 export function crossingOf(course: readonly LatticePoint[], skip: (i: number, j: number) => boolean = () => false, fixed?: (i: number) => boolean, joint: (i: number) => boolean = () => false): readonly [number, number] | null {
-  const laid = laidPoints(course, fixed);
+  const laid = laidCourse(course, fixed);
   for (let n = 1; n + 1 < laid.length; n += 1) {
-    const c = course[laid[n]];
-    const d = course[laid[n + 1]];
+    const [c, d] = [laid[n].at, laid[n + 1].at];
     for (let m = n - 1; m >= 0; m -= 1) {
-      const a = course[laid[m]];
-      const b = course[laid[m + 1]];
+      const [a, b] = [laid[m].at, laid[m + 1].at];
       const s = m === n - 1 ? b : m === 0 && n + 2 === laid.length && samePoint(a, d) ? a : null;
-      if (passNear(a, b, c, d, s) && !skip(laid[m + 1] - 1, laid[n + 1] - 1)) return [laid[m + 1] - 1, laid[n + 1] - 1];
+      if (passNear(a, b, c, d, s) && !skip(laid[m + 1].i - 1, laid[n + 1].i - 1)) return [laid[m + 1].i - 1, laid[n + 1].i - 1];
     }
   }
   for (let n = 2; n < laid.length; n += 1) {
-    for (let m = n - 2; m >= 0; m -= 1) if ((joint(laid[m]) || joint(laid[n])) && d2(course[laid[m]], course[laid[n]]) <= 2 * TOUCH2) return [laid[m + 1] - 1, laid[n] - 1];
+    for (let m = n - 2; m >= 0; m -= 1) if ((joint(laid[m].i) || joint(laid[n].i)) && d2(laid[m].at, laid[n].at) <= 2 * TOUCH2) return [laid[m + 1].i - 1, laid[n].i - 1];
   }
   return null;
 }
 
 /**
- * Do two courses meet anywhere but at an end they share (c-03 S6)? Each is read as the insertion lays it (`laidPoints`), a
- * segment of the one against a segment of the other as `crossingOf` reads two of one course. Two courses of ONE street
- * (`street`) meet too where a point of the one stands within √2 · `attractCm` of a point of the other, unless both are
- * laid into the end they share: §3.6's insertion lands the later one's points on the street's own vertices that near.
+ * Do two courses meet anywhere but at an end they share (c-03 S6)? Each is read as the insertion lays it (`laidCourse`), a
+ * segment of the one against a segment of the other as `crossingOf` reads two of one course. Two chains of ONE way
+ * (`street`) are read with the later one laid on the vertices of the earlier, either one first; they meet too where it lies
+ * on more of them than the ends they share.
  */
 export function coursesMeet(p: readonly LatticePoint[], q: readonly LatticePoint[], street = false): boolean {
-  const lp = laidPoints(p);
-  const lq = laidPoints(q);
   const ends = [p[0], p[p.length - 1]].filter((e) => samePoint(e, q[0]) || samePoint(e, q[q.length - 1]));
-  for (let m = 0; m + 1 < lp.length; m += 1) {
-    const [a, b] = [p[lp[m]], p[lp[m + 1]]];
-    for (let n = 0; n + 1 < lq.length; n += 1) {
-      const [c, d] = [q[lq[n]], q[lq[n + 1]]];
-      const joint = ends.find((e) => (samePoint(a, e) || samePoint(b, e)) && (samePoint(c, e) || samePoint(d, e))) ?? null;
-      if (passNear(a, b, c, d, joint)) return true;
+  const meet = (x: readonly Laid[], y: readonly Laid[]): boolean => {
+    for (let m = 0; m + 1 < x.length; m += 1) {
+      const [a, b] = [x[m].at, x[m + 1].at];
+      for (let n = 0; n + 1 < y.length; n += 1) {
+        const [c, d] = [y[n].at, y[n + 1].at];
+        const joint = ends.find((e) => (samePoint(a, e) || samePoint(b, e)) && (samePoint(c, e) || samePoint(d, e))) ?? null;
+        if (passNear(a, b, c, d, joint)) return true;
+      }
     }
-  }
-  if (!street) return false;
-  // The points that the insertion lays into the shared end `e`, counted from it: 0 for a course that does not end there.
-  const into = (x: readonly LatticePoint[], l: readonly number[], e: LatticePoint): readonly [number, number] => {
-    let [k, h] = [0, l.length];
-    if (samePoint(x[0], e)) while (k < l.length && d2(x[l[k]], e) <= 2 * TOUCH2) k += 1;
-    if (samePoint(x[x.length - 1], e)) while (h > 0 && d2(x[l[h - 1]], e) <= 2 * TOUCH2) h -= 1;
-    return [k, h];
+    return false;
   };
-  const at = ends.map((e) => [into(p, lp, e), into(q, lq, e)] as const);
-  return lp.some((m, i) => lq.some((n, j) => d2(p[m], q[n]) <= 2 * TOUCH2 && !at.some(([[k, h], [k2, h2]]) => (i < k || i >= h) && (j < k2 || j >= h2))));
+  if (!street) return meet(laidCourse(p), laidCourse(q));
+  return ([[p, q], [q, p]] as const).some(([first, later]) => {
+    const was = laidCourse(first);
+    const on = laidCourse(later, undefined, was.map((o) => o.at));
+    return on.filter((v) => was.some((o) => samePoint(o.at, v.at))).length > ends.length || meet(was, on);
+  });
 }
 
 /**
@@ -307,9 +335,12 @@ export function coursesMeet(p: readonly LatticePoint[], q: readonly LatticePoint
  * stays (c-03 S6: `withoutSpurs` reads the whole part). `joints` are the points where the change ends a chain of the
  * street — the junction a merge moves it to, the two ends of the stretch a fold lays it along: a point of the street
  * within √2 · `attractCm` of one meets it (`crossingOf`). A course with none is returned as it is; the points kept are
- * the ones given.
+ * the ones given. Where the loop holds a pin or a held point (c-03 S8), its other points go and the street runs through those
+ * that stay, in their order, if every new join is `clear`; where the loop is one such point alone, and the street turns back at
+ * it over the point before it or the point after it, that neighbour goes (`turnedOver`). `free` says which points may go in
+ * these two ways (no other street comes to them; default none), so without it such a loop stays as it did: null.
  */
-export function withoutCrossings(points: readonly RoutePoint[], clear: (a: RoutePoint, b: RoutePoint) => boolean, given: readonly RoutePoint[] = [], joints: ReadonlySet<RoutePoint> = new Set()): readonly RoutePoint[] | null {
+export function withoutCrossings(points: readonly RoutePoint[], clear: (a: RoutePoint, b: RoutePoint) => boolean, given: readonly RoutePoint[] = [], joints: ReadonlySet<RoutePoint> = new Set(), free: (p: RoutePoint) => boolean = () => false): readonly RoutePoint[] | null {
   const next = new Map(given.map((p, i) => [p, given[i + 1]]));
   let out = points;
   for (;;) {
@@ -318,9 +349,38 @@ export function withoutCrossings(points: readonly RoutePoint[], clear: (a: Route
     const at = crossingOf(now.map((p) => p.at), (i, j) => own(i) && own(j), (i) => isKept(now[i]), (i) => joints.has(now[i]));
     if (at === null) return out;
     const [i, j] = at;
-    if (out.slice(i + 1, j + 1).some(isKept) || !clear(out[i], out[j + 1])) return null;
-    out = [...out.slice(0, i + 1), ...out.slice(j + 1)];
+    const loop = out.slice(i + 1, j + 1);
+    if (!loop.some(isKept) && clear(out[i], out[j + 1])) {
+      out = [...out.slice(0, i + 1), ...out.slice(j + 1)];
+      continue;
+    }
+    // The loop holds a point no cut may take (c-03 S8): the others of it go and the street runs through those that stay.
+    const stay = loop.filter((p) => isKept(p) || !free(p));
+    const through = [out[i], ...stay, out[j + 1]];
+    if (stay.length < loop.length && loop.some(isKept) && through.every((p, m) => m === 0 || clear(through[m - 1], p))) {
+      out = [...out.slice(0, i), ...through, ...out.slice(j + 2)];
+      continue;
+    }
+    const b = loop.length === 1 && isKept(loop[0]) ? turnedOver(out, j, clear, free) : -1;
+    if (b === -1) return null;
+    out = out.filter((_p, m) => m !== b);
   }
+}
+
+/**
+ * The neighbour of a course's point `j` that goes where the course turns back at `j` over it (c-03 S8): the one before `j` where
+ * the segment from `j` on passes it within `attractCm`, else the one after `j` where the segment into `j` does. Never an end of the
+ * course, a pinned or a held point, or one that is not `free`; and the join past it is `clear`. −1 where neither may go.
+ */
+function turnedOver(points: readonly RoutePoint[], j: number, clear: (a: RoutePoint, b: RoutePoint) => boolean, free: (p: RoutePoint) => boolean): number {
+  for (const [b, far] of [
+    [j - 1, j + 1],
+    [j + 1, j - 1],
+  ] as const) {
+    if (b < 1 || b + 1 >= points.length || isKept(points[b]) || !free(points[b])) continue;
+    if (footOn(points[b].at, points[j].at, points[far].at).d2 <= TOUCH2 && clear(points[b - 1], points[b + 1])) return b;
+  }
+  return -1;
 }
 
 /**
@@ -434,6 +494,111 @@ export function arterialGraph(routes: readonly S4Route[], mergeCm: number, avoid
     const { nodes, edges } = union(rewritten);
     return { nodes, edges, chains: chainsOf(nodes, edges), routes: rewritten, merges: plan.merges, keptApart: plan.keptApart };
   }
+}
+
+/** A point of one route put into another: its place and its pin (a hold stays with the street that has it). */
+function pointOf(p: RoutePoint): RoutePoint {
+  return { at: p.at, ...(p.pin === undefined ? {} : { pin: p.pin }), ...(p.pinId === undefined ? {} : { pinId: p.pinId }), ...(p.pinOrdinal === undefined ? {} : { pinOrdinal: p.pinOrdinal }) };
+}
+
+function holds(r: S4Route, at: LatticePoint): boolean {
+  return r.points.some((x) => samePoint(x.at, at));
+}
+
+/** The routes with one more point laid, and the place that gave way to it, if one did. */
+interface Joined {
+  readonly routes: readonly S4Route[];
+  readonly gone: LatticePoint | null;
+}
+
+/**
+ * The routes with `p` on the segment of route `k` from its point `i` (c-03 S8): in the place of an end of the segment within
+ * `attractCm` of it (the nearer; as near, the first) — in EVERY route that holds a point at that end's place, for it is one node of
+ * them all —, else between the two in route `k` alone. Null where one of those points is pinned, or held and `p` is no pin, where a
+ * route that would take `p` has a point at that place already (no street comes to a place twice), and where `p` stands at a place
+ * that gave way before (`gone`).
+ */
+function withPoint(routes: readonly S4Route[], k: number, i: number, p: RoutePoint, gone: ReadonlySet<string>): Joined | null {
+  if (gone.has(pointKey(p.at)) || holds(routes[k], p.at)) return null;
+  const [u, v] = [routes[k].points[i], routes[k].points[i + 1]];
+  const [a, b] = [d2(u.at, p.at), d2(v.at, p.at)];
+  if (Math.min(a, b) > TOUCH2) {
+    const on = (r: S4Route): S4Route => ({ ...r, points: [...r.points.slice(0, i + 1), pointOf(p), ...r.points.slice(i + 1)], spans: r.spans.map((s) => (s.at > i ? { ...s, at: s.at + 1 } : s)) });
+    return { routes: routes.map((r, m) => (m === k ? on(r) : r)), gone: null };
+  }
+  const was = (a <= b ? u : v).at;
+  const stays = (x: RoutePoint): boolean => samePoint(x.at, was) && (x.pin !== undefined || (x.held === true && p.pin === undefined));
+  if (routes.some((r) => holds(r, was) && (holds(r, p.at) || r.points.some(stays)))) return null;
+  return { routes: routes.map((r) => (holds(r, was) ? { ...r, points: r.points.map((x) => (samePoint(x.at, was) ? pointOf(p) : x)) } : r)), gone: was };
+}
+
+/**
+ * The routes with one more common point of the routes `k` and `h`, where a segment of the one meets a segment of the other
+ * (c-03 S8): segments that come within `attractCm` of each other, where §3.6's insertion would lay the one through the other, and
+ * that share no end — or share one and run on over each other from it. The point is the end of either that lies nearest the
+ * other's segment, within `attractCm` (as near: the lower, then the leftmost; where it may not be laid, the next), else where the two
+ * cross, in whole cm. A deck's span is passed over. A place that gives way is added to `gone`. Null where no two segments ask for a
+ * point that can be laid.
+ */
+function meetingOf(routes: readonly S4Route[], k: number, h: number, gone: Set<string>): readonly S4Route[] | null {
+  const laid = (o: Joined): readonly S4Route[] => {
+    if (o.gone !== null) gone.add(pointKey(o.gone));
+    return o.routes;
+  };
+  const [p, q] = [routes[k], routes[h]];
+  const isSpan = (r: S4Route, i: number): boolean => r.spans.some((s) => s.at === i);
+  for (let i = 0; i + 1 < p.points.length; i += 1) {
+    const [a, b] = [p.points[i], p.points[i + 1]];
+    for (let j = 0; j + 1 < q.points.length; j += 1) {
+      const [c, d] = [q.points[j], q.points[j + 1]];
+      if (boxesApart(a.at, b.at, c.at, d.at) || isSpan(p, i) || isSpan(q, j) || segD2(a.at, b.at, c.at, d.at) > TOUCH2) continue;
+      const isEnd = (x: RoutePoint, of: readonly RoutePoint[]): boolean => of.some((o) => samePoint(o.at, x.at));
+      const ends = [
+        ...[a, b].filter((x) => !isEnd(x, [c, d])).map((x) => ({ x, k: h, i: j, d2: footOn(x.at, c.at, d.at).d2 })),
+        ...[c, d].filter((x) => !isEnd(x, [a, b])).map((x) => ({ x, k, i, d2: footOn(x.at, a.at, b.at).d2 })),
+      ]
+        .filter((e) => e.d2 <= TOUCH2)
+        .sort((e, f) => e.d2 - f.d2 || lowerLeft(e.x.at, f.x.at));
+      for (const e of ends) {
+        const one = withPoint(routes, e.k, e.i, e.x, gone);
+        if (one !== null) return laid(one);
+      }
+      const x = ends.length > 0 || isEnd(a, [c, d]) || isEnd(b, [c, d]) ? null : crossParams(a.at, b.at, c.at, d.at);
+      if (x === null) continue;
+      const at: RoutePoint = { at: { x: Math.round(a.at.x + x.t * (b.at.x - a.at.x)), y: Math.round(a.at.y + x.t * (b.at.y - a.at.y)) } as LatticePoint };
+      const one = withPoint(routes, k, i, at, gone);
+      if (one === null) continue;
+      // The rounding may bring the crossing within `attractCm` of an end; where that end is a point of `h` too, `h` has it now.
+      const both = one.gone !== null && holds(q, one.gone) ? one : withPoint(one.routes, h, j, at, gone);
+      if (both === null) continue;
+      laid(one);
+      return laid(both);
+    }
+  }
+  return null;
+}
+
+/**
+ * The routes with a common point wherever two of them meet (c-03 S8; §3.4: inside an arena every crossing is a junction): the
+ * stretches laid off the lattice, to the frame and to a gate, and the joins of a fold are read against every other route, so that
+ * the graph has a node there like any other. The pairs are read again until a whole reading lays nothing; a place that gave way
+ * never comes back, so that ends. A route that meets no other so is returned as it is.
+ */
+export function joinMeetings(routes: readonly S4Route[]): readonly S4Route[] {
+  let out: readonly S4Route[] = routes;
+  const gone = new Set<string>();
+  for (let again = true; again; ) {
+    again = false;
+    for (let i = 0; i < out.length; i += 1) {
+      for (let j = i + 1; j < out.length; j += 1) {
+        for (let m = meetingOf(out, i, j, gone); m !== null; m = meetingOf(out, i, j, gone)) {
+          out = m;
+          again = true;
+        }
+      }
+    }
+  }
+  return out;
 }
 
 /** One fold of a parallel run (C-0236 (16)): the route, the earlier route it now follows, the points replaced. */
