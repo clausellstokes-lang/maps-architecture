@@ -95,11 +95,11 @@ describe('the prune and trim on the CITY town (frame 900 ha)', () => {
           if (st === undefined) continue;
           expect(st.provisional).toBe(false);
           expect(st.way.provisional).toBe(false);
-          const outline = gs.boundary!.set.outline;
-          let d = Infinity;
-          for (let i = 0; i < outline.length; i += 1) d = Math.min(d, segDist(t.cutAt, outline[i], outline[(i + 1) % outline.length]));
-          expect(d).toBeLessThan(2);
-          for (const q of st.points.slice(0, -1)) expect(insideRing(outline, q)).toBe(true);
+          // The boundary is the outline and the ring of each cluster that stands by itself: the street is cut at one of them and keeps inside it.
+          const rings = [gs.boundary!.set.outline, ...(gs.boundary!.loose ?? [])];
+          const off = rings.map((r) => r.reduce((d, q, i) => Math.min(d, segDist(t.cutAt, q, r[(i + 1) % r.length])), Infinity));
+          expect(Math.min(...off)).toBeLessThan(2);
+          for (const q of st.points.slice(0, -1)) expect(rings.some((r) => insideRing(r, q))).toBe(true);
           const line = wayLines(state.kernel, [t.way], GROUND)[0];
           const pts = line.runs.flatMap((r) => r.points);
           expect(pts.some((q) => q.x === t.cutAt.x && q.y === t.cutAt.y)).toBe(true);

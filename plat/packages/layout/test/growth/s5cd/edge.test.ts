@@ -261,13 +261,13 @@ describe('the wall’s setback line', () => {
 describe('the towns whose streets went out into the fields (Q345)', () => {
   // each had one knot less than a centimetre inside the last stage's edge, (66 067, -39 826) and (-154 927, -19 833), from which
   // 86 km and 285 m of streets went on outside
-  it.each([86, 31])('flat CITY, seed %i: no street of the last stage stands more than 5 m outside its edge and the last wall', { timeout: 240_000 }, (seed) => {
+  it.each([86, 31])('flat CITY, seed %i: no street of the last stage stands more than 5 m outside its edge, its clusters and the last wall, but on a lane given with them', { timeout: 240_000 }, (seed) => {
     const { model } = throughS5(FLAT_BLUEPRINT, seed);
     const state = model.data.get('s5.growth' as never) as GrowthState;
     const last = state.stages[state.stages.length - 1];
     const wall = state.stages.flatMap((s) => (s.wall === null ? [] : [s.wall])).at(-1);
-    const rings = [last.boundary?.set.outline ?? [], ...(wall === undefined ? [] : [wall])];
-    const sides = rings.flatMap((r) => segs(r, true));
+    const rings = [last.boundary?.set.outline ?? [], ...(last.boundary?.loose ?? []), ...(wall === undefined ? [] : [wall])];
+    const sides = [...rings.flatMap((r) => segs(r, true)), ...(last.boundary?.lanes ?? []).flatMap((l) => segs(l.line, false))];
     const grown = state.ways.filter((w) => w.growthStage === last.k && (w.class === 'secondary' || w.class === 'lane')).map((w) => w.id);
     const pts = wayLines(state.kernel, grown, state.key).flatMap((l) => l.runs.flatMap((r) => r.points));
     expect(pts.filter((q) => !rings.some((r) => insideRing(r, q)) && sides.every(([a, b]) => segDist(q, a, b) > 500)).map((q) => [q.x, q.y])).toEqual([]);

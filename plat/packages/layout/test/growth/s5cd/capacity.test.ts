@@ -54,12 +54,13 @@ describe('the plain fixture takes no top-up (the stand-in demand, C-0016)', () =
         expect(d.check.short).toBe(false);
         expect(d.rungs).toEqual([]);
         expect(d.check.shortfallCm2).toBeLessThanOrEqual(0.05 * d.check.demandCm2);
-        // The stand-in: the stage's quota at its measured built share, spread as its built land is.
-        const q = g.site.land.stagesHa[d.k - 1] * 1e8;
+        // The stand-in: the stage's quota, less the land of the clusters that stand by themselves, at its measured built share, spread as its built land is.
+        const q = g.site.land.stagesHa[d.k - 1] * 1e8 - (g.run.state.stages[d.k - 1].boundary!.looseCm2 ?? 0);
         expect(d.check.demandCm2).toBeCloseTo((q * d.check.builtCm2) / d.check.landCm2, -2);
-        // The stage's land is the land S5a gave it (its cells), within one cell.
+        // The stage's land is the land S5a gave it (its cells), within one cell, and the pockets its suburbs close in between them.
         const gs = g.run.state.stages[d.k - 1];
-        expect(Math.abs(d.check.landCm2 - gs.boundary!.addedCm2)).toBeLessThanOrEqual(g.slice.lattice.cellAreaCm2 * 2);
+        const cell = g.slice.lattice.cellAreaCm2;
+        expect(Math.abs(d.check.landCm2 - gs.boundary!.addedCm2 - gs.boundary!.set.filled * cell)).toBeLessThanOrEqual(cell * 2);
       }
     });
   }
@@ -99,7 +100,9 @@ describe('the plain fixture takes no top-up (the stand-in demand, C-0016)', () =
       expect(stageReach(state, k)).toBeGreaterThan(stageReach(state, k - 1));
     }
     // Stage 3 has no wall: its faces run on to the frame, and their centroids with them, so nothing is said of it.
-    const built = g.run.capacity[1].check.faces.filter((f) => f.builtCm2 > 0);
+    // Stage 2's wall stands on a course of its own, which cuts the corners of the edge: what lies beyond it, some 0.1 ha a
+    // corner, belongs to the faces of the open land, that run on to the frame too. A face of the stage has most of itself in it.
+    const built = g.run.capacity[1].check.faces.filter((f) => f.builtCm2 > 0 && f.landCm2 > 0.5 * f.areaCm2);
     expect(built.length).toBeGreaterThan(2);
     for (const f of built) expect(f.value).toBeGreaterThan(0);
     expect(() => stageReach(state, 0)).toThrow(RangeError);
@@ -183,7 +186,10 @@ describe('the top-up (F-BUDGET-STAGE)', () => {
     expect(d.boundary).not.toBeNull();
     const nb = d.boundary!;
     expect(nb.landCm2).toBeGreaterThan(oldB.landCm2);
-    expect(Math.abs(nb.landCm2 - oldB.landCm2 - d.extraCm2)).toBeLessThanOrEqual(state.slice.lattice.cellAreaCm2 * 2);
+    // Its first land was what the stage is asked for less its clusters; the wider edge is asked for the clusters that have fallen to a road since, too.
+    const first = oldB.askedCm2 - (oldB.looseCm2 ?? 0);
+    expect(oldB.capped).toBe(false);
+    expect(Math.abs(nb.landCm2 - first - d.extraCm2)).toBeLessThanOrEqual(state.slice.lattice.cellAreaCm2 * 2);
     // The extra land: the shortfall at the stage's measured built share (§5.2: "at the stage's measured plot density").
     expect(d.extraCm2).toBeCloseTo((d.check.shortfallCm2 * d.check.landCm2) / d.check.builtCm2, -1);
     for (let i = 0; i < oldB.set.selected.length; i += 1) if (oldB.set.selected[i] === 1) expect(nb.set.selected[i]).toBe(1);
