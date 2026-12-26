@@ -20,7 +20,7 @@ A row is made anew only when its raw file or the measures (`geom.py`, `measures.
 
 **How to read the table.** A cell is towns with the fault / towns measured. A town with nothing to measure (no river, one wall) is not in the denominator. A town without a map counts under 1 and nowhere else.
 A field that a line lacks makes the town "not measured", which a line under the table tells; it is never a zero. A measure that breaks on a town is told in capitals and counts nowhere.
-Measures 3c, 5a, 5c and 9b leave the small frame out of the towns and the total: a town of 6 ha has them by its size. Its own column shows it. 10h, 11g and 11l are lawful outcomes and stand as figures under the table, as do the failures and the rows that do not hold in each run's own report (measure 1).
+Measures 3c, 5a, 5c, 9b and 13q leave the small frame out of the towns and the total: a town of 6 ha has them by its size. Its own column shows it. 10h, 11g, 11l, 13b and 13u are lawful outcomes and stand as figures under the table, as do the failures and the rows that do not hold in each run's own report (measure 1).
 Total is the sum, or the greatest or the least where a sum says nothing. Places are metres from the market, east and north; (0, 0) stands for a hit that has no place of its own (a count, an area).
 
 **Fields.** `town.mts` here writes more than the one in `../seat/`; its lines carry `"sheet":2`. A line without that mark was laid by an older one. To find them: `grep -L '"sheet":2' <raw folder>/*.jsonl` (a town that threw has no mark either and need not be laid again).
@@ -30,7 +30,7 @@ Added: `plaza`, `bridges`, `gatesAll`, `asked1`, `rivers`, `riverLimitM`, `stage
 
 1, no map: a stage refused, the run threw, or the process died; the stage, the code and the text stand under the table. 12, the seconds of each stage, have no threshold; they are of a machine under load.
 
-"Made" is the small made town of `test_measures.py`, where no real town of the run has the fault (or none is free of it). Every measure is proved there, both ways. Of the real towns named, those with the fault were looked at on a picture but for 2a, 2b, 4a, 4b, 5b, 8d (road ends only), 10a, 10c, 10g and 11h, which were read by their figures (2a, 4a and 4b agree with the towns the queue names in Q380 and Q377); the towns without it are ones the sheet reads as sound, of which river 13, river 20, river 9 and flat 20 were looked at.
+"Made" is the small made town of `test_measures.py`, where no real town of the run has the fault (or none is free of it). Every measure is proved there, both ways. Of the real towns named, those with the fault were looked at on a picture but for 2a, 2b, 4a, 4b, 5b, 8d (road ends only), 10a, 10c, 10g, 11h, 13j and 13u, which were read by their figures (2a, 4a and 4b agree with the towns the queue names in Q380 and Q377); the towns without it are ones the sheet reads as sound, of which river 13, river 20, river 9 and flat 20 were looked at.
 
 | no | name | what it counts | threshold | queue | a town that has it | a town that has not |
 |---|---|---|---|---|---|---|
@@ -99,6 +99,28 @@ Added: `plaza`, `bridges`, `gatesAll`, `asked1`, `rivers`, `riverLimitM`, `stage
 | 11j | land in blocks too large, rows along the wall | The same among the rows along the wall (the blocks of 11c). | over 5 % | Q314 | flat 40 | flat 1 |
 | 11k | land in blocks too large, loose groups | The same among the blocks of the loose groups. | over 5 % | Q342 | relief-3000 21 | flat 1 |
 | 11l | block land left uncut | Land of the blocks for which no cut was found: courts, which the law allows, and faces the cutter gave up. The stage's own record calls it residue. | none | Q250, Q305 | relief-60 24 (a court of 2.4 ha at (366, 25)) | made |
+| 13a | main road zigzags at a gate | Main gates with two or more bends of over 45 degrees, or one of over 75, on their main roads within 100 m of the gate, both sides of the wall taken together. A bend is read over arms of 10 m; the one at the gate itself counts. | two bends over 45 degrees or one over 75, within 100 m | Q285, Q288 | relief-60c 3 (235, 263), relief-60 37 | made |
+| 13b | main road bends away from gates | The same bends more than 200 m from every gate, 30 m from every bridge and 30 m from the square: the rate to hold 13a against. | none | Q288 | river 64 (-626, -471) | flat 28 |
+| 13c | main road bends at a bridge | Bridges whose main road bends by more than 45 degrees within 30 m of either end of the deck (which the road's class lets no approach do). | a bend over 45 degrees within 30 m | - | relief-60 42 (-386, 10), river 42 (-344, 260) | made |
+| 13d | main road hooks at the square | Ends of main roads at the market square where the road turns by more than 60 degrees in its last 20 m: the last piece runs beside the square's edge to its corner. | over 60 degrees within 20 m | - | river 4 (all five), flat 3 (-12, -42) | relief-3000 18 |
+| 13e | main road on the wall's line beside its gate | Pieces of over 25 m in which a main road keeps within 8 m of a wall's line, 20 to 100 m from a gate of it (beyond 100 m 7g reads). | within 8 m for over 25 m | Q344, Q359 | relief-60 47 (1001, 351), relief-3000 28 (-947, -87) | flat 28 |
+| 13f | main roads part at a narrow angle | Forks of main roads where two of them leave nearer than 30 degrees to each other, read over 20 m (the design's least crossing angle). | under 30 degrees | Q301, Q382 | flat 16 (-465, -239), relief-60c 23 | flat 28 |
+| 13g | main road dead straight | Pieces of main road of 500 m, one after the other, that keep within 3 m of the straight line between their ends. | 500 m within 3 m of one line | Q285, Q288 | river 26 (-642, 24), flat 1 | relief-3000 18 |
+| 13h | gate whose road runs to the next gate | Main gates whose way inward by main roads passes within 30 m of another gate of the same wall: the road comes in at one and runs along inside to the next. | within 30 m of it | Q299, Q330 | relief-3000 25 (401, 168), relief-3000 3 (81, -417) | flat 28 |
+| 13i | gate's road winds inside its wall | Main gates whose way by main roads to the square (from a later wall: to the nearest gate of the older one by road) is over twice the straight line to the nearest such place, and over 150 m longer. | over twice the straight way | Q285, Q361 | relief-3000 28, flat 3 (-568, 470) | flat 28 |
+| 13j | long wall without a gate | Stretches of a wall between two gates that follow each other, of more than 1 200 m; what lies within 100 m of water is not counted (own limit). | over 1 200 m, the river front aside | Q300, Q370 | relief-3000 18 | flat 28 |
+| 13k | houses outside against a shared wall | Metres of the older wall that serve the later one too and have houses close outside (within 45 m, no water between), where that comes to more than 300 m a town: the later wall leaves them out. | over 300 m | Q341 | flat 8 (-105, 400), river 62 | made |
+| 13l | river widens at a step | Places where a river is over 1.6 times as wide 60 m on, with 60 m of steady width on either side (the bank to the bank over against it, read each 15 m, the map's edge aside). | over 1.6 times within 60 m | Q281, Q294 | relief-60 17 (-1582, 57), river 39 | river 26 |
+| 13m | river drawn in steps of 45 degrees | The share of the banks, read each 40 m, that runs within 3 degrees of the grid's eight directions, where it is over a third; chance gives 13 per cent. | over a third of its banks | Q123 | relief-60 13, 25, 42 | river 26 |
+| 13n | walled land far from a street | Dry land inside the last wall more than 200 m from every main road, side street and the square. The back lanes of S8, which the pictures draw as gaps alone, do not count as streets (own limit). | over 200 m from any, pieces over 1 000 m2 | - | relief-60c 31 (726, 347) | made |
+| 13o | walled land without a street | Pieces of land inside the last wall, parted by water, that no street joined to the main roads touches. | any over 1 000 m2 | Q377 | relief-60 13 (-383, -404) | river 62 |
+| 13p | suburb that stands off the wall | Broad parts of town outside (over 5 ha, what is wider than 50 m) with more than 80 m of open land to the last wall and to every broad part that does reach it; water between does not count. | over 5 ha, over 80 m of open land | - | relief-3000 22 (-1157, -897) | river 59 (its far suburb lies over the river) |
+| 13q | town cut off along the map's edge | Metres of the town's outline that keep within 60 m of the map's edge. | within 60 m for over 40 m | - | relief-60 52 (-190, 2478) | flat 1 |
+| 13r | suburb too thin for houses | Metres of main road that run through town outside the wall which is under 20 m wide, the road's own 8 to 12 m among them. | under 20 m wide along 40 m of main road | - | flat 28 (-438, 1292), relief-60 43 | relief-60 17 |
+| 13s | hamlet's lane cuts across a suburb | Lanes of the loose groups that run for more than 30 m through other quarters on their way to the road. | over 30 m | Q342 | river 70 (-143, 1039), relief-60 45 | relief-60 17 |
+| 13t | block too thin | Blocks of over 60 m2 that are nowhere 12 m thick (no circle of 12 m fits in). | under 12 m, over 60 m2 | Q291 | flat 2 | made |
+| 13u | blocks in the core larger than in the suburbs | The middle block inside the first wall over the middle block outside the last one, rows along the wall and loose groups aside. | over 1.5 times, middle block | Q250 | relief-60 17 | made |
+| 13v | river's bank bends to a point | Places where a river's bank turns by more than 90 degrees, read each 5 m over arms of 30 m, 60 m or more inside the map's edge: a corner in place of a bend. Places within 100 m of each other are one. | over 90 degrees over arms of 30 m | Q281 | river 1 (-906, -710), relief-60 17 (-1389, 332) | river 26 |
 
 ## What to keep in mind
 
@@ -119,3 +141,19 @@ Added: `plaza`, `bridges`, `gatesAll`, `asked1`, `rivers`, `riverLimitM`, `stage
 - **11j, 11k** read few blocks a town, so one large block makes a high share; `blocks.py` tells the share of all towns together.
 - **11e**: a line does not say how wide the cutter's lanes are; 6 m is taken.
 - Not measured: the place of a gate that was asked and is not there (3e has a number only); the place of a block without land where no bare piece between the streets answers to it (11h).
+- **13a to 13v** are kinds that readers of sixty drawn towns named and no older measure counts. All limits in 13 are own ones but these: 13c and 13d stand on the least radius of a main road, 13f on the least crossing angle of 30 degrees (docs/ARCHITECTURE.md section 4.3).
+- **13a, 13b**: a bend is read over 10 m each way, so a corner rounded over 30 m is none. 13b is the same reading far from gates, to hold the rate against. The metres of a road that two gates share count twice in the rate, its bends once.
+- **13e** begins 20 m from the gate, because a road that goes through a wall at a flat angle is near it there by nature; a road that touches the wall for less than 25 m is not told (relief-60 37, 20 m).
+- **13h, 13i, 13j** read main roads alone. On the 3 000 m hills nearly every town has them. 13i leaves out a gate without any main road to the square: that is 3a.
+- **13l** needs 60 m of steady width on both sides of the step; a notch or a lump of the bank is not seen.
+- **13n**: the design asks side streets inside the walls to keep 160 m apart at city size and names no greatest distance (docs/ARCHITECTURE.md section 4.4: 120, 160, 200 m). Where no street lies within 200 m, another would fit and keep that distance. The limit is an own one.
+- **13o** counts a street as joined when any main road hangs on it, also one cut off from the square (that is 8b).
+- **13p** asks open land to the next broad part, so a chain of broad parts that reaches the wall hides a mass that stands off (relief-3000 23, its east side), and so does a mass that reaches the wall at one end alone (relief-3000 3, relief-3000 28).
+- **13r** takes the whole width, road and both sides. A strip that is thin on one side alone (river 54 at (-1120, 1637)) is not seen.
+- **13u** and 11: a quarter's kind and wealth set its block size, so a coarse core is lawful.
+
+## Beside the sheet
+
+- `pieces-no-cut.py`: lists the blocks over 5 000 m2 that no cut was found for (paths of the raw folder and the output stand in the file).
+- `trace-s5c.mjs`: listens to the growth of streets in memory and changes no file: `TRACE=<out.json> node ... --import tsx --import <this file> fr/town.mts ...`. It writes every seed and every judged step with its place and verdict.
+- `trace-parts.py`: joins such traces with the parts of measure 9g and tells for each whether a step was ever tried there (paths and towns stand in the file).

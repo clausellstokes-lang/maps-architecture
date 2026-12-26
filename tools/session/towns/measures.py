@@ -5,7 +5,7 @@ A hit is (amount, x, y, text): metres from the market. A measure gives
   NA('no river')         the town has nothing to measure; it is left out of the denominator
   LACK('field')          the raw line lacks a field; the town is told as not measured, never as a zero
 """
-import math
+import heapq, math
 from collections import defaultdict
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely import buffer, distance, points, prepare, shortest_line, union_all
@@ -1025,6 +1025,430 @@ def empty(t):
     at = [c for c in cells_of(t) if town.contains(c.representative_point()) and all(tree.geometries[i].intersection(c).area < 0.05 for i in tree.query(c))]
     at = sorted(at, key=lambda c: -c.area)[:len(none)]
     return [(1, *mid(c), f'{c.area:.0f} m2 between the streets, all under their width') for c in at] + [(1, 0, 0, f'told as {how}; no place found') for how in none[len(at):]]
+
+
+# ---- 13 the kinds three readers of sixty towns named, that no measure above counts
+
+BEND, REACH = 45, 10
+
+
+def bends(line, pts, least=BEND):
+    """The bends of a road over `least` degrees, read at its points over arms of 10 m: [(metres along, point, degrees)]. Points within 10 m of each other are one bend."""
+    out, s, far = [], 0, line.length
+    for i in range(1, len(pts) - 1):
+        s += dist(pts[i - 1], pts[i])
+        k = abs(turn(at_(line, max(0, s - REACH)), pts[i], pts[i], at_(line, min(far, s + REACH))))
+        if k > least:
+            if out and s - out[-1][-1][0] <= REACH:
+                out[-1].append((s, pts[i], k))
+            else:
+                out.append([(s, pts[i], k)])
+    return [max(g, key=lambda h: h[2]) for g in out]
+
+
+def at_(line, s):
+    p = line.interpolate(s)
+    return p.x, p.y
+
+
+def ways_out(t, g):
+    """The main roads that leave a point, each as its points from there on; a road that passes through gives two."""
+    out = []
+    for w in t.mains:
+        for i, p in enumerate(w.pts):
+            if p == g:
+                out += [q for q in (w.pts[i:], w.pts[i::-1]) if len(q) > 1]
+    return out
+
+
+def gate_bends(t, g):
+    """The bends within 100 m of road of a gate, on either side of it and at the gate itself: ({point: degrees}, metres of road read)."""
+    found, metres, heads = {}, 0, []
+    for pts in ways_out(t, g):
+        ln = LineString(pts)
+        metres += min(100, ln.length)
+        found.update({p: k for s, p, k in bends(ln, pts) if s <= 100})
+        heads.append(at_(ln, min(REACH, ln.length)))
+    if len(heads) == 2:
+        k = abs(turn(heads[0], g, g, heads[1]))
+        if k > BEND and not any(dist(p, g) <= REACH for p in found):
+            found[g] = k
+    return found, metres
+
+
+@measure('13a', 'main road zigzags at a gate', 'two bends over 45 degrees or one over 75, within 100 m', 'Q285, Q288', 'gates', figure='bends a km of road within 100 m of a gate, middle town')
+def zigzag(t):
+    """Main gates with two or more bends of over 45 degrees, or one of over 75, on their main roads within 100 m of the gate, both sides of the wall taken together. A bend is read over arms of 10 m; the one at the gate itself counts."""
+    out, n, metres, seen = [], 0, 0, set()
+    for w in walled(t):
+        for g in w.gates:
+            b, m = gate_bends(t, g)
+            n, metres = n + len([p for p in b if p not in seen]), metres + m
+            seen |= set(b)
+            if len(b) > 1 or max(b.values(), default=0) > 75:
+                out.append((1, *g, f'wall {w.no}: {len(b)} bends, {sum(b.values()):.0f} degrees in all, the sharpest {max(b.values()):.0f}'))
+    t.figure = n / metres * 1000 if metres else None
+    return out
+
+
+@measure('13b', 'main road bends away from gates', 'none', 'Q288', 'bends', tell=True, figure='bends a km of road, middle town')
+def far_bends(t):
+    """The same bends more than 200 m from every gate, 30 m from every bridge and 30 m from the square: the rate to hold 13a against."""
+    near = unary_union([Point(g).buffer(200) for w in walled(t) for g in w.gates] + [d.buffer(30) for d in t.decks or []] + [has(t.plaza, 'plaza').buffer(30)])
+    prepare(near)
+    out = [(1, *p, f'{w.id}: {k:.0f} degrees') for w in t.mains for _, p, k in bends(w.line, w.pts) if not near.intersects(Point(p))]
+    km = sum(w.line.difference(near).length for w in t.mains) / 1000
+    t.figure = len(out) / km if km > 1 else None
+    return out
+
+
+@measure('13c', 'main road bends at a bridge', 'a bend over 45 degrees within 30 m', '-', 'bridges')
+def bridge_bends(t):
+    """Bridges whose main road bends by more than 45 degrees within 30 m of either end of the deck (which the road's class lets no approach do)."""
+    out, n = [], 0
+    for d in has(t.decks, 'bridges'):
+        for w in t.mains:
+            if w.line.distance(d) < 0.5 and w.line.intersection(d.buffer(0.5)).length > 0.6 * d.length:
+                n += 1
+                a, b = sorted(w.line.project(Point(p)) for p in (d.coords[0], d.coords[-1]))
+                ks = [k for s, _, k in bends(w.line, w.pts) if a - 30 <= s <= b + 30]
+                if ks:
+                    out.append((1, *mid(d), f'{w.id}: {len(ks)} bends, the sharpest {max(ks):.0f} degrees, at a deck of {d.length:.0f} m'))
+                break
+    if not n:
+        raise NA('no main road over a bridge')
+    return out
+
+
+@measure('13d', 'main road hooks at the square', 'over 60 degrees within 20 m', '-', 'ends')
+def hook(t):
+    """Ends of main roads at the market square where the road turns by more than 60 degrees in its last 20 m: the last piece runs beside the square's edge to its corner."""
+    out, sq = [], has(t.plaza, 'plaza').exterior
+    for w in t.mains:
+        for pts in (w.pts, w.pts[::-1]):
+            if sq.distance(Point(pts[0])) < 0.02:
+                ln, s, best = LineString(pts), 0, 0
+                for p, q in zip(pts, pts[1:-1]):
+                    s += dist(p, q)
+                    if s > 20:
+                        break
+                    if s >= 2:
+                        best = max(best, abs(turn(pts[0], q, q, at_(ln, min(ln.length, s + 15)))))
+                if best > 60:
+                    out.append((1, *pts[0], f'{w.id}: {best:.0f} degrees'))
+    return out
+
+
+@measure('13e', "main road on the wall's line beside its gate", 'within 8 m for over 25 m', 'Q344, Q359', 'places')
+def rides(t):
+    """Pieces of over 25 m in which a main road keeps within 8 m of a wall's line, 20 to 100 m from a gate of it (beyond 100 m 7g reads)."""
+    out = []
+    for w in walled(t):
+        if not w.doors:
+            continue
+        band = w.line.buffer(8).intersection(unary_union([Point(g).buffer(100) for g in w.doors])).difference(unary_union([Point(g).buffer(20) for g in w.doors]))
+        for m in t.mains:
+            x = lines(m.line.intersection(band)) if m.line.intersects(band) else []
+            out += [(1, *mid(p), f'{m.id}: {p.length:.0f} m on wall {w.no}') for p in (lines(linemerge(x)) if len(x) > 1 else x) if p.length > 25]
+    return out
+
+
+@measure('13f', 'main roads part at a narrow angle', 'under 30 degrees', 'Q301, Q382', 'forks')
+def narrow_fork(t):
+    """Forks of main roads where two of them leave nearer than 30 degrees to each other, read over 20 m (the design's least crossing angle)."""
+    out, arms = [], defaultdict(dict)
+    for w in t.mains:
+        for i, p in enumerate(w.pts):
+            for j in (i - 1, i + 1):
+                if 0 <= j < len(w.pts):
+                    arms[p].setdefault(w.pts[j], (w, 1 if j > i else -1))
+    for p, a in arms.items():
+        if len(a) < 3:
+            continue
+        ends = []
+        for w, way in a.values():
+            s = w.line.project(Point(p)) + 20 * way
+            if 0 <= s <= w.line.length:
+                q = at_(w.line, s)
+                ends.append(math.degrees(math.atan2(q[1] - p[1], q[0] - p[0])))
+        ends.sort()
+        gaps = [(b - c) % 360 for b, c in zip(ends[1:] + ends[:1], ends)] if len(ends) > 1 else []
+        if gaps and min(gaps) < 30:
+            out.append((1, *p, f'{min(gaps):.0f} degrees'))
+    return out
+
+
+@measure('13g', 'main road dead straight', '500 m within 3 m of one line', 'Q285, Q288', 'pieces')
+def ruled(t):
+    """Pieces of main road of 500 m, one after the other, that keep within 3 m of the straight line between their ends."""
+    out = []
+    for w in t.mains:
+        s = 0
+        while s + 500 <= w.line.length:
+            ch = LineString([at_(w.line, s), at_(w.line, s + 500)])
+            if all(ch.distance(w.line.interpolate(s + x)) < 3 for x in range(25, 500, 25)):
+                out.append((1, *at_(w.line, s + 250), f'{w.id} (stage {w.stage})'))
+                s += 500
+            else:
+                s += 50
+    return out
+
+
+def inward(t, w):
+    """The shortest way by main roads from the gates of a wall to the next older wall's gates (the first wall: to the square), all inside the wall: (metres by point, the point before)."""
+    grown, old = w.area.buffer(0.05), t.walls[w.no - 2] if w.no > 1 else None
+    prepare(grown)
+    links = defaultdict(dict)
+    for m in t.mains:
+        if m.line.intersects(grown):
+            for a, b in zip(m.pts, m.pts[1:]):
+                if grown.contains(LineString([a, b])):
+                    links[a][b] = links[b][a] = dist(a, b)
+    core = old.area.buffer(-0.05) if old else None
+    if core is not None:
+        prepare(core)
+    sq = has(t.plaza, 'plaza').exterior
+    todo = [(0, p, None) for p in (old.gates if old else [p for p in links if sq.distance(Point(p)) < 0.05])]
+    heapq.heapify(todo)
+    far, before = {}, {}
+    while todo:
+        d, p, b = heapq.heappop(todo)
+        if p not in far:
+            far[p], before[p] = d, b
+            for q, l in links[p].items():
+                if q not in far and (core is None or not core.contains(Point((p[0] + q[0]) / 2, (p[1] + q[1]) / 2))):
+                    heapq.heappush(todo, (d + l, q, p))
+    return far, before
+
+
+@measure('13h', 'gate whose road runs to the next gate', 'within 30 m of it', 'Q299, Q330', 'gates')
+def through_next(t):
+    """Main gates whose way inward by main roads passes within 30 m of another gate of the same wall: the road comes in at one and runs along inside to the next."""
+    out = []
+    for w in walled(t):
+        far, before = inward(t, w)
+        both = t.walls[w.no - 2].gates if w.no > 1 else []
+        for g in w.gates:
+            p, hit = before.get(g), None
+            while p is not None and hit is None:
+                hit = next((q for q in w.gates if q != g and q not in both and dist(p, q) < 30), None)
+                p, on = before[p], far[g] - far[p]
+            if hit:
+                out.append((1, *g, f'wall {w.no}: past the gate at ({hit[0]:.0f}, {hit[1]:.0f}), {on:.0f} m on'))
+    return out
+
+
+@measure('13i', "gate's road winds inside its wall", 'over twice the straight way', 'Q285, Q361', 'gates', figure='length over the straight way, middle gate')
+def winds(t):
+    """Main gates whose way by main roads to the square (from a later wall: to the nearest gate of the older one by road) is over twice the straight line to the nearest such place, and over 150 m longer."""
+    out, rs = [], []
+    for w in walled(t):
+        far, _ = inward(t, w)
+        ends = [Point(g) for g in t.walls[w.no - 2].gates] if w.no > 1 else [t.plaza]
+        for g in w.gates:
+            if far.get(g):
+                s = min(e.distance(Point(g)) for e in ends)
+                rs.append(far[g] / max(s, 1))
+                if far[g] > 2 * s and far[g] - s > 150:
+                    out.append((1, *g, f'wall {w.no}: {far[g]:.0f} m for {s:.0f} m'))
+    t.figure = sorted(rs)[len(rs) // 2] if rs else None
+    return out
+
+
+@measure('13j', 'long wall without a gate', 'over 1 200 m, the river front aside', 'Q300, Q370', 'stretches', figure='longest stretch, middle town, m')
+def no_gate(t):
+    """Stretches of a wall between two gates that follow each other, of more than 1 200 m; what lies within 100 m of water is not counted (own limit)."""
+    out, most = [], 0
+    for w in walled(t):
+        s = sorted(w.line.project(Point(g)) for g in w.doors)
+        for a, b in zip(s, s[1:] + [x + w.line.length for x in s[:1]]):
+            dry = 10 * sum(1 for k in range(int((b - a) // 10)) if t.water.is_empty or t.water.distance(Point(at(w.line, a + 10 * k))) > 100) if b - a > 600 else b - a
+            most = max(most, dry)
+            if dry > 1200:
+                out.append((1, *at(w.line, (a + b) / 2), f'wall {w.no}: {dry:.0f} m, {len(s)} gates in {w.line.length:.0f} m of wall'))
+    t.figure = most
+    return out
+
+
+@measure('13k', 'houses outside against a shared wall', 'over 300 m', 'Q341', 'm')
+def bare_older(t):
+    """Metres of the older wall that serve the later one too and have houses close outside (within 45 m, no water between), where that comes to more than 300 m a town: the later wall leaves them out."""
+    walled(t, 2)
+    town, out = has(t.town, 'disRings'), []
+    for old, w in zip(t.walls, t.walls[1:]):
+        shared = [p for k in range(int(old.line.length // 10)) for p in [old.line.interpolate(k * 10)] if w.line.distance(p) < 2]
+        beyond_ = town.intersection(old.line.buffer(80)).difference(w.area.buffer(1)) if shared else None
+        near = [p for p in shared if any(q.distance(p) < 45 and shortest_line(p, q).intersection(t.water).length < 1 for q in areas(beyond_))]
+        if len(near) > 30:
+            p = near[len(near) // 2]
+            out.append((10 * len(near), p.x, p.y, f'{10 * len(near)} m of {10 * len(shared)} m shared'))
+    return out
+
+
+@measure('13l', 'river widens at a step', 'over 1.6 times within 60 m', 'Q281, Q294', 'places')
+def widens(t):
+    """Places where a river is over 1.6 times as wide 60 m on, with 60 m of steady width on either side (the bank to the bank over against it, read each 15 m, the map's edge aside)."""
+    wet(t)
+    out = []
+    for f in t.faces:
+        ring = LineString(f.exterior.coords)
+        prepare(f)
+        ws = []
+        for k in range(int(ring.length // 15)):
+            a, b = at(ring, 15 * k), at(ring, 15 * k + 1)
+            if t.edge(a) < 80:
+                ws.append(None)
+                continue
+            ux, uy = b[0] - a[0], b[1] - a[1]
+            s = 1 if f.contains(Point(a[0] - uy * .5, a[1] + ux * .5)) else -1
+            q, h, best = (a[0] - uy * .5 * s, a[1] + ux * .5 * s), math.atan2(ux * s, -uy * s), None
+            for g in range(-40, 41, 10):
+                e = h + math.radians(g)
+                c = next((x for x in lines(LineString([q, (q[0] + 400 * math.cos(e), q[1] + 400 * math.sin(e))]).intersection(f)) if x.distance(Point(q)) < 0.01), None)
+                if c is not None and (best is None or c.length < best):
+                    best = c.length
+            ws.append(best and (best, a))
+        last = -99
+        for i in range(len(ws) - 4):
+            a, b = [w[0] for w in ws[max(0, i - 4):i + 1] if w], [w[0] for w in ws[i + 4:i + 9] if w]
+            if len(a) > 3 and len(b) > 3:
+                lo, hi = sorted((a, b), key=max)
+                if min(hi) > 1.6 * max(lo) and i - last > 8 and ws[i] and not any(dist(ws[i][1], h[1:3]) < 150 for h in out):
+                    out.append((1, *ws[i][1], f'from {max(lo):.0f} to {min(hi):.0f} m'))
+                    last = i
+    return out
+
+
+@measure('13m', 'river drawn in steps of 45 degrees', 'over a third of its banks', 'Q123', '% of the banks', 'max', figure='share of the banks, middle town, %')
+def stepped(t):
+    """The share of the banks, read each 40 m, that runs within 3 degrees of the grid's eight directions, where it is over a third; chance gives 13 per cent."""
+    wet(t)
+    n = on = 0
+    for f in t.faces:
+        ring = LineString(f.exterior.coords)
+        p = [at(ring, 40 * k) for k in range(int(ring.length // 40))]
+        for a, b in zip(p, p[1:]):
+            if min(t.edge(a), t.edge(b)) >= 20:
+                k = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) % 45
+                n, on = n + 1, on + (min(k, 45 - k) < 3)
+    if n < 20:
+        raise NA('under 800 m of bank on the map')
+    t.figure = 100 * on / n
+    return [(t.figure, 0, 0, f'{t.figure:.0f} % of {n * 40} m of bank')] if t.figure > 100 / 3 else []
+
+
+@measure('13n', 'walled land far from a street', 'over 200 m from any, pieces over 1 000 m2', '-', 'ha')
+def far_land(t):
+    """Dry land inside the last wall more than 200 m from every main road, side street and the square. The back lanes of S8, which the pictures draw as gaps alone, do not count as streets (own limit)."""
+    left = walled(t)[-1].area.difference(t.water).difference(unary_union([w.line.buffer(200, quad_segs=4) for w in t.ways] + [t.plaza.buffer(200)]))
+    return [(p.area / HA, *mid(p), f'{p.area / HA:.2f} ha') for p in areas(left) if p.area > 1000]
+
+
+@measure('13o', 'walled land without a street', 'any over 1 000 m2', 'Q377', 'ha')
+def walled_off(t):
+    """Pieces of land inside the last wall, parted by water, that no street joined to the main roads touches."""
+    net = joined(t.links, [p for w in t.mains for p in w.pts])
+    ls = unary_union([w.line for w in t.ways if w.pts[0] in net])
+    return [(p.area / HA, *mid(p), f'{p.area / HA:.2f} ha, the next street is {p.distance(ls):.0f} m away') for p in areas(walled(t)[-1].area.difference(t.water)) if p.area > 1000 and p.distance(ls) > 0]
+
+
+def outside_land(t):
+    return has(t.town, 'disRings').difference(walled(t)[-1].area).buffer(0.05)
+
+
+@measure('13p', 'suburb that stands off the wall', 'over 5 ha, over 80 m of open land', '-', 'ha')
+def stands_off(t):
+    """Broad parts of town outside (over 5 ha, what is wider than 50 m) with more than 80 m of open land to the last wall and to every broad part that does reach it; water between does not count."""
+    dry = lambda a, b: (lambda l: l.length - l.intersection(t.water).length)(shortest_line(a, b))
+    rest, grown, off = [p for p in areas(outside_land(t).buffer(-25).buffer(25)) if p.area > HA], [walled(t)[-1].area], {}
+    while grown:
+        g = grown.pop()
+        for p in rest:
+            off[id(p)] = min(off.get(id(p), 1e9), dry(p, g))
+        grown += [p for p in rest if off[id(p)] <= 80]
+        rest = [p for p in rest if off[id(p)] > 80]
+    return [(p.area / HA, *mid(p), f'{p.area / HA:.0f} ha, {off[id(p)]:.0f} m off') for p in rest if p.area > 5 * HA]
+
+
+@measure('13q', "town cut off along the map's edge", 'within 60 m for over 40 m', '-', 'm', small=False)
+def sawn(t):
+    """Metres of the town's outline that keep within 60 m of the map's edge."""
+    has(t.quarters, 'disRings')
+    out = []
+    for p in areas(unary_union([q for _, q in t.quarters]).buffer(0.05)):
+        c = list(p.exterior.coords)
+        run = [LineString([a, b]) for a, b in zip(c, c[1:]) if max(t.edge(a), t.edge(b)) < 60]
+        out += [(g.length, *mid(g), f'{g.length:.0f} m, {min(t.edge(q) for q in g.coords):.0f} m from the edge') for g in (lines(linemerge(run)) if len(run) > 1 else run) if g.length > 40]
+    return out
+
+
+@measure('13r', 'suburb too thin for houses', 'under 20 m wide along 40 m of main road', '-', 'm')
+def thin(t):
+    """Metres of main road that run through town outside the wall which is under 20 m wide, the road's own 8 to 12 m among them."""
+    o, m = outside_land(t), unary_union([w.line for w in t.mains])
+    out = []
+    for p in areas(o.difference(o.buffer(-10).buffer(10.5))):
+        l = p.intersection(m).length
+        if p.area > 150 and l > 40:
+            out.append((l, *mid(p), f'{l:.0f} m, {p.area / l:.0f} m wide on the way'))
+    return out
+
+
+@measure('13s', "hamlet's lane cuts across a suburb", 'over 30 m', 'Q342', 'lanes')
+def lane_across(t):
+    """Lanes of the loose groups that run for more than 30 m through other quarters on their way to the road."""
+    if not t.loose:
+        raise NA('no loose group')
+    own = unary_union(t.loose)
+    rest, out = has(t.town, 'disRings').difference(own.buffer(2)), []
+    prepare(rest)
+    for w in t.sides:
+        if own.distance(Point(w.pts[0])) < 3 or own.distance(Point(w.pts[-1])) < 3:
+            x = w.line.intersection(rest)
+            if x.length > 30:
+                out.append((1, *mid(max(lines(x), key=lambda l: l.length)), f'{w.id}: {x.length:.0f} of {w.line.length:.0f} m'))
+    return out
+
+
+@measure('13t', 'block too thin', 'under 12 m, over 60 m2', 'Q291', 'blocks', need='S8', figure='share of the blocks, %')
+def thin_block(t):
+    """Blocks of over 60 m2 that are nowhere 12 m thick (no circle of 12 m fits in)."""
+    bs = [g for g, _, _, _ in blocks(t) if g.area > 60]
+    out = [(1, *mid(g), f'{g.area:.0f} m2') for g in bs if g.buffer(-6).is_empty]
+    t.figure = 100 * len(out) / len(bs) if bs else None
+    return out
+
+
+@measure('13u', 'blocks in the core larger than in the suburbs', 'over 1.5 times, middle block', 'Q250', 'times', 'max', need='S8', tell=True, figure='middle town')
+def grain(t):
+    """The middle block inside the first wall over the middle block outside the last one, rows along the wall and loose groups aside."""
+    a, b = walled(t)[0].area, t.walls[-1].area
+    bs = [(g.area, g.representative_point()) for g, _, where, _ in blocks(t) if where == 'town' and g.area > 60]
+    inner, outer = sorted(x for x, c in bs if a.contains(c)), sorted(x for x, c in bs if not b.contains(c))
+    if not inner or not outer:
+        raise NA('no block inside or outside')
+    t.figure = inner[len(inner) // 2] / outer[len(outer) // 2]
+    return [(t.figure, 0, 0, f'{inner[len(inner) // 2]:.0f} m2 inside, {outer[len(outer) // 2]:.0f} outside')] if t.figure > 1.5 else []
+
+
+@measure('13v', "river's bank bends to a point", 'over 90 degrees over arms of 30 m', 'Q281', 'places')
+def pointed(t):
+    """Places where a river's bank turns by more than 90 degrees, read each 5 m over arms of 30 m, 60 m or more inside the map's edge: a corner in place of a bend. Places within 100 m of each other are one."""
+    if wet(t).intersection(box(*t.box)).area < 1:
+        raise NA('no water on the map')
+    found, out = [], []
+    for f in t.faces:
+        ring = LineString(f.exterior.coords)
+        for k in range(int(ring.length // 5)):
+            p = at(ring, 5 * k)
+            if t.edge(p) >= 60:
+                b = abs(turn(at(ring, 5 * k - 30), p, p, at(ring, 5 * k + 30)))
+                if b > 90:
+                    found.append((b, p))
+    for b, p in sorted(found, reverse=True):
+        if all(dist(p, h[1:3]) > 100 for h in out):
+            out.append((1, *p, f'{b:.0f} degrees'))
+    return out
 
 
 for _m in MEASURES:

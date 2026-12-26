@@ -201,6 +201,26 @@ CASES = {
     '10e': ({}, lambda d: d['disRings'].pop(1), 1),
     '10h': ({}, lambda d: d['disRings'].pop(12), 1),
     '10f': ({}, lambda d: quarter(d, 20, sq(1450, 0, 30, 40), sq(1500, 0, 30, 40)), 1, lambda d: quarter(d, 20, sq(1450, 0, 30, 40), sq(1480, 0, 30, 40))),
+    '13a': ({}, lambda d: (into(d, 0, (530, 30), 2), into(d, 0, (555, 0), 3)), 1, lambda d: into(d, 0, (550, 20), 2)),
+    '13b': ({}, lambda d: (into(d, 0, (1300, 60), 3), into(d, 0, (1320, 0), 4)), 2, lambda d: into(d, 0, (1300, 20), 3)),
+    '13c': ({}, lambda d: into(d, 0, (1990, -40), 3), 1, lambda d: into(d, 0, (1900, -20), 3)),
+    '13d': ({}, lambda d: into(d, 0, (30, 8), 0), 1, lambda d: into(d, 0, (38, 1), 0)),
+    '13e': ({}, lambda d: beside_wall(d, 5), 1, lambda d: beside_wall(d, 40)),
+    '13f': ({}, lambda d: (into(d, 0, (1200, 0), 3), add_way(d, 'primary', [(1200, 0), (2500, 500)])), 1, lambda d: (into(d, 0, (1200, 0), 3), add_way(d, 'primary', [(1200, 0), (2000, 800)]))),
+    '13g': ({}, lambda d: [bow(d, i) for i in (1, 2, 3)], None, lambda d: [bow(d, i) for i in range(4)]),
+    '13h': ({}, lambda d: next_gate(d, False), 1, lambda d: next_gate(d, True)),
+    '13i': ({}, lambda d: (into(d, 1, (380, 250), 1), into(d, 1, (-380, 280), 2)), 1, lambda d: into(d, 1, (60, 300), 1)),
+    '13j': ({}, lambda d: None, 4, lambda d: d['walls'][1]['main'].extend(cm([p for i, p in enumerate(W2) if i % 7 == 3]))),
+    '13k': ({}, lambda d: (shared(d), quarter(d, 20, sq(-600, -400, 105, 800))), 1, lambda d: (shared(d), clear_west(d))),
+    '13l': ({}, lambda d: d['water'].__setitem__(0, cm([(2000, -2500), (2030, -2500), (2030, 0), (2080, 10), (2080, 2500), (2000, 2500)])), 1),
+    '13v': ({}, lambda d: d['water'].__setitem__(0, cm([(1000, -2500), (1030, -2500), (1230, 0), (1030, 2500), (1000, 2500), (1190, 60), (1100, 0), (1190, -60)])), 1),
+    '13m': ({}, lambda d: None, 1, lambda d: d['water'].__setitem__(0, cm([(1000, -2500), (1030, -2500), (2500, 2300), (2500, 2400)]))),
+    '13n': ({}, lambda d: None, 4, lambda d: [add_way(d, 'lane', [(r * math.cos(math.radians(a)), r * math.sin(math.radians(a))) for r in (150, 800)]) for a in range(15, 360, 15) if a % 90]),
+    '13o': ({}, lambda d: d['water'].append(cm([(-1000, 400), (-1000, 380), (-200, 850), (-200, 1000), (-220, 1000), (-220, 870)])), 1),
+    '13p': ({}, lambda d: quarter(d, 20, sq(-1500, -1500, 400, 400)), 1, lambda d: quarter(d, 20, sq(-1500, -1500, 100, 100))),
+    '13q': ({}, lambda d: quarter(d, 20, sq(-300, 2300, 600, 180)), 1, lambda d: quarter(d, 20, sq(-300, 2200, 600, 180))),
+    '13r': ({}, lambda d: quarter(d, 20, sq(1400, -7, 100, 14)), 1, lambda d: quarter(d, 20, sq(1400, -30, 100, 60))),
+    '13s': ({}, lambda d: hamlet(d, 1000), 1, lambda d: hamlet(d, 1600)),
 }
 BLOCKS = {
     '11a': (lambda d: blocks(d, ('stop', sq(102, 53, 150, 23))), 1),
@@ -215,7 +235,57 @@ BLOCKS = {
     '11k': (lambda d: blocks(d, FULL, ('stop', sq(-1500, -1500, 100, 90)), rings=[sq(-1505, -1505, 120, 110)]), 1, lambda d: blocks(d, FULL, ('stop', sq(-1500, -1500, 60, 90)), rings=[sq(-1505, -1505, 120, 110)])),
     '11l': (lambda d: blocks(d, FULL, ('court', sq(105, 53, 50, 30)), ('unresolved', sq(205, 53, 50, 30))), 2),
     '11h': (lambda d: blocks(d, FULL, ('empty', [])), 1),
+    '13t': (lambda d: blocks(d, FULL, ('stop', sq(105, 90, 100, 10))), 1),
+    '13u': (lambda d: blocks(d, ('stop', sq(105, 53, 90, 50)), ('stop', sq(1000, 50, 50, 40))), 1, lambda d: blocks(d, ('stop', sq(105, 53, 50, 40)), ('stop', sq(1000, 50, 50, 40)))),
 }
+
+
+def two_ways(d, more=True):
+    """The east road is two ways that meet at the inner gate with a bend of 60 degrees; with `more`, another bend 40 m out."""
+    p = d['net'][0]['pts']
+    k = p.index(cm([(G1, 0)])[0])
+    d['net'][0]['pts'] = p[:k + 1]
+    add_way(d, 'primary', [(G1, 0), (G1 + 20, 35)] + ([(G1 + 100, 35)] if more else [(G1 + 190, 325)]) + [(1300, 400), (2500, 400)])
+
+
+def bow(d, i):
+    """Main road i in long bows, so that no 500 m of it lie on one line."""
+    x, y = AX[i]
+    d['net'][i]['pts'] = cm([(x * r - y * o, y * r + x * o) for r in range(30, 2501, 50) for o in (30 * math.sin(math.radians(r)),)])
+
+
+def beside_wall(d, off):
+    """A main road that leaves the outer wall's south gate and runs `off` metres inside the wall's side."""
+    a, b = (0, -G2), next(p for p in W2 if p[0] > 0 and p[1] < 0 and abs(p[0]) < 200)
+    n = math.dist(a, b)
+    ux, uy = (b[0] - a[0]) / n, (b[1] - a[1]) / n
+    add_way(d, 'primary', [a, (a[0] + ux * 15 - uy * off, a[1] + uy * 15 + ux * off), (a[0] + ux * 85 - uy * off, a[1] + uy * 85 + ux * off), (a[0] + ux * 100, a[1] + 200)])
+
+
+def next_gate(d, through):
+    """A second east gate of the outer wall whose road leads in to the first one, or on to the square's road."""
+    g = W2[0]
+    d['walls'][1]['main'].append(cm([g])[0])
+    into(d, 0, (700, 0), 2)
+    add_way(d, 'primary', [(1200, 300), g, (860, 60), (700, 0) if through else (G2, 0)])
+
+
+def clear_west(d):
+    """No quarter west of the inner wall."""
+    west = Polygon(sq(-2500, -2500, 2500, 5000))
+    for q in d['disRings'][:]:
+        g = Polygon([(x / 100, y / 100) for x, y in q['faces'][0][0]])
+        if g.intersection(west).area > 1 and g.difference(Polygon(W1).buffer(1)).area > 1:
+            d['disRings'].remove(q)
+
+
+def hamlet(d, x):
+    """A loose group north of the east road with a lane to it that leaves the road at x: through the east suburb, or beyond it."""
+    g = sq(x - 40, 600, 80, 60)
+    quarter(d, 20, g)
+    d['loose'][2]['rings'] = [cm(g)]
+    into(d, 0, (x, 0), 3)
+    add_way(d, 'lane', [(x, 0), (x, 600)])
 
 
 def cut_off(d):
@@ -269,11 +339,34 @@ EXTRA = [
     ('8b', 'a cut-off part with a main road of its own is told', cut_off, 1, (2, 2)),
     ('8c', 'a short way at the end of a longer one is no short dead end', lambda d: dead_end_of_two(d, 40), 0, None),
     ('8c', 'a dead end of two ways of 3 and 8 m is one end', lambda d: dead_end_of_two(d, 3), 1, None),
+    ('13a', 'the bend at the gate itself and one beside it, on two ways that end there', lambda d: two_ways(d), 1, None),
+    ('13a', 'the bend at the gate alone is no zigzag', lambda d: two_ways(d, False), 0, None),
+    ('13a', 'one right angle is enough', lambda d: d['net'][0]['pts'].__setitem__(slice(3, None), cm([(550, 0), (550, 400), (2500, 1200)])), 1, None),
+    ('13a', 'a soft curve of many small turns is no bend', lambda d: [into(d, 0, (510 + 10 * k, 0.8 * k * k), 2 + k) for k in range(8)], 0, None),
+    ('13d', 'a hook whose bend lies 18 m from the corner is told', lambda d: into(d, 0, (38, 18), 0), 1, None),
+    ('13k', 'a second row of quarters close to the shared wall is told', lambda d: far_bank(d, False), 1, None),
+    ('13k', 'the same houses over a river do not stand against it', lambda d: far_bank(d, True), 0, None),
+    ('13p', 'a suburb over the river does not stand off', lambda d: (d['water'].append(cm(sq(-2400, -1240, 4800, 300))), quarter(d, 20, sq(-900, -1650, 400, 400))), 0, None),
     ('9e', 'a suburb over the river from the town is no island', lambda d: (d['water'].append(cm(sq(-1300, 1410, 2600, 100))), quarter(d, 20, sq(0, 1520, 100, 100))), 0, None),
     ('9e', 'a piece on the same river far off is one', lambda d: (d['water'].append(cm(sq(-2400, 1410, 4800, 100))), quarter(d, 20, sq(-2300, 1520, 100, 100))), 1, None),
     ('10e', 'land outside the wall that is left open is no fault', lambda d: d['disRings'].pop(12), 0, None),
     ('10e', 'pieces that S6 reports as owned by none', lambda d: d['s6rep'].update(unowned=2), 1, (2, 2)),
 ]
+
+
+def west_arc(a, b, half=60):
+    """The land west of the inner wall between two distances from the market."""
+    on = lambda r, by: [(r * math.cos(math.radians(k)), r * math.sin(math.radians(k))) for k in range(180 - half, 181 + half, 5)[::by]]
+    return on(a, 1) + on(b, -1)
+
+
+def far_bank(d, river):
+    """Houses 25 to 60 m outside the shared wall, with a river between or without."""
+    shared(d)
+    clear_west(d)
+    quarter(d, len(d['disRings']), west_arc(525, 560))
+    if river:
+        d['water'].append(cm(west_arc(506, 524, 80)))
 
 
 def shared_strip(d):

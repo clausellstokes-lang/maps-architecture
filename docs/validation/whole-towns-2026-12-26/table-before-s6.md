@@ -59,9 +59,32 @@
 | 11b | block too large | over 7 000 m2 | Q286, Q305 | not measured: these towns are laid to S6 | - | - | - | - | - | - | - | - | - | - |
 | 11c | block too large, row along the wall | over 7 000 m2 | Q314 | not measured: these towns are laid to S6 | - | - | - | - | - | - | - | - | - | - |
 | 11d | block too large, loose group | over 7 000 m2 | Q342 | not measured: these towns are laid to S6 | - | - | - | - | - | - | - | - | - | - |
+| 11i | land in blocks too large | over 5 % of these blocks' land | Q250, Q305 | not measured: these towns are laid to S6 | - | - | - | - | - | - | - | - | - | - |
+| 11j | land in blocks too large, rows along the wall | over 5 % of these blocks' land | Q314 | not measured: these towns are laid to S6 | - | - | - | - | - | - | - | - | - | - |
+| 11k | land in blocks too large, loose groups | over 5 % of these blocks' land | Q342 | not measured: these towns are laid to S6 | - | - | - | - | - | - | - | - | - | - |
 | 11e | block without a street | over 2 m from any street edge | - | not measured: these towns are laid to S6 | - | - | - | - | - | - | - | - | - | - |
 | 11f | sliver of a block | under 60 m2 | Q291 | not measured: these towns are laid to S6 | - | - | - | - | - | - | - | - | - | - |
 | 11h | block recorded with no land | any | Q286 | not measured: these towns are laid to S6 | - | - | - | - | - | - | - | - | - | - |
+| 13a | main road zigzags at a gate | two bends over 45 degrees or one over 75, within 100 m | Q285, Q288 | 299 / 300 | 1 525 gates | relief-3000-15 (12) | flat-1, flat-2, flat-3 | 60 / 60 | 80 / 80 | 60 / 60 | 40 / 40 | 30 / 30 | 10 / 10 | 19 / 20 |
+| 13c | main road bends at a bridge | a bend over 45 degrees within 30 m | - | 44 / 65 | 45 bridges | river-18 (2) | river-11, river-12, river-13 | - | 15 / 25 | 16 / 23 | 12 / 16 | - | - | 1 / 1 |
+| 13d | main road hooks at the square | over 60 degrees within 20 m | - | 213 / 300 | 355 ends | river-4 (5) | flat-1, flat-2, flat-3 | 47 / 60 | 57 / 80 | 44 / 60 | 30 / 40 | 18 / 30 | 6 / 10 | 11 / 20 |
+| 13e | main road on the wall's line beside its gate | within 8 m for over 25 m | Q344, Q359 | 38 / 300 | 89 places | relief-3000-1 (5) | flat-52, relief-60-1, relief-60-22 | 1 / 60 | 0 / 80 | 3 / 60 | 1 / 40 | 25 / 30 | 7 / 10 | 1 / 20 |
+| 13f | main roads part at a narrow angle | under 30 degrees | Q301, Q382 | 20 / 300 | 23 forks | river-11 (2) | flat-1, flat-16, flat-31 | 4 / 60 | 2 / 80 | 3 / 60 | 3 / 40 | 6 / 30 | 2 / 10 | 0 / 20 |
+| 13g | main road dead straight | 500 m within 3 m of one line | Q285, Q288 | 191 / 300 | 357 pieces | flat-1 (5) | flat-1, flat-3, flat-6 | 41 / 60 | 63 / 80 | 45 / 60 | 31 / 40 | 9 / 30 | 2 / 10 | 0 / 20 |
+| 13h | gate whose road runs to the next gate | within 30 m of it | Q299, Q330 | 23 / 300 | 26 gates | relief-3000-14 (2) | relief-3000-1, relief-3000-2, relief-3000-3 | 0 / 60 | 0 / 80 | 0 / 60 | 0 / 40 | 16 / 30 | 7 / 10 | 0 / 20 |
+| 13i | gate's road winds inside its wall | over twice the straight way | Q285, Q361 | 74 / 300 | 383 gates | relief-3000-15 (13) | flat-3, flat-9, flat-12 | 7 / 60 | 8 / 80 | 11 / 60 | 8 / 40 | 30 / 30 | 10 / 10 | 0 / 20 |
+| 13j | long wall without a gate | over 1 200 m, the river front aside | Q300, Q370 | 62 / 300 | 86 stretches | relief-3000-3 (3) | flat-3, flat-21, flat-24 | 3 / 60 | 5 / 80 | 11 / 60 | 9 / 40 | 26 / 30 | 8 / 10 | 0 / 20 |
+| 13k | houses outside against a shared wall | over 300 m | Q341 | 13 / 202 | 8 400 m | river-62 (1 030) | flat-8, river-23, river-62 | 1 / 40 | 2 / 52 | 5 / 40 | 5 / 30 | 0 / 21 | 0 / 6 | 0 / 13 |
+| 13l | river widens at a step | over 1.6 times within 60 m | Q281, Q294 | 21 / 240 | 21 places | river-1 (1) | river-1, river-11, river-18 | - | 10 / 80 | 5 / 60 | 3 / 40 | 1 / 30 | 2 / 10 | 0 / 20 |
+| 13m | river drawn in steps of 45 degrees | over a third of its banks | Q123 | 9 / 142 | most 58.6 % of the banks | relief-60-13 (58.6) | relief-60-13, relief-60-25, relief-60-42 | - | 0 / 53 | 4 / 45 | 1 / 30 | 4 / 10 | 0 / 2 | 0 / 2 |
+| 13n | walled land far from a street | over 200 m from any, pieces over 1 000 m2 | - | 149 / 300 | 618 ha | river-47 (49.7) | flat-1, flat-3, flat-8 | 31 / 60 | 37 / 80 | 33 / 60 | 25 / 40 | 19 / 30 | 4 / 10 | 0 / 20 |
+| 13o | walled land without a street | any over 1 000 m2 | Q377 | 3 / 300 | 15.5 ha | relief-60-13 (8.78) | relief-60-13, relief-60c-20, river-6-30x6 | 0 / 60 | 0 / 80 | 1 / 60 | 1 / 40 | 0 / 30 | 0 / 10 | 1 / 20 |
+| 13p | suburb that stands off the wall | over 5 ha, over 80 m of open land | - | 2 / 300 | 224 ha | relief-3000-22 (164) | relief-3000-18, relief-3000-22 | 0 / 60 | 0 / 80 | 0 / 60 | 0 / 40 | 2 / 30 | 0 / 10 | 0 / 20 |
+| 13q | town cut off along the map's edge | within 60 m for over 40 m | - | 2 / 280 | 343 m | relief-60-52 (204) | river-52, relief-60-52 | 0 / 60 | 1 / 80 | 1 / 60 | 0 / 40 | 0 / 30 | 0 / 10 | 20 / 20 |
+| 13r | suburb too thin for houses | under 20 m wide along 40 m of main road | - | 78 / 300 | 5 571 m | relief-3000-5 (248) | flat-9, flat-11, flat-12 | 14 / 60 | 20 / 80 | 16 / 60 | 14 / 40 | 11 / 30 | 2 / 10 | 1 / 20 |
+| 13s | hamlet's lane cuts across a suburb | over 30 m | Q342 | 183 / 245 | 353 lanes | relief-60c-38 (5) | flat-1, flat-2, flat-3 | 48 / 60 | 57 / 80 | 46 / 59 | 31 / 40 | 1 / 6 | - | - |
+| 13t | block too thin | under 12 m, over 60 m2 | Q291 | not measured: these towns are laid to S6 | - | - | - | - | - | - | - | - | - | - |
+| 13v | river's bank bends to a point | over 90 degrees over arms of 30 m | Q281 | 66 / 172 | 108 places | relief-60c-12 (6) | river-1, river-8, river-12 | - | 19 / 57 | 25 / 51 | 15 / 35 | 5 / 12 | 2 / 4 | 0 / 13 |
 | 12 | seconds in S1 | none | - | 300 measured | 320 s, middle 1.0 | relief-60-44 (6.1) | - | 0.2 | 1.0 | 1.4 | 1.3 | 1.6 | 1.1 | 0.2 |
 | 12 | seconds in S3 | none | - | 300 measured | 655 s, middle 1.9 | relief-3000-14 (6.7) | - | 1.4 | 1.9 | 2.1 | 2.1 | 4.1 | 4.0 | 0.3 |
 | 12 | seconds in S4 | none | - | 300 measured | 187 s, middle 0.6 | relief-3000-14 (2.0) | - | 0.6 | 0.6 | 0.6 | 0.6 | 0.9 | 1.1 | 0.0 |
@@ -89,3 +112,9 @@ Beside the table:
 - 10b: largest quarter over the band, middle town: 1.44.
 - 10c: smallest quarter over the least, middle town: 1.11.
 - 10h, no fault: land left open outside the wall: 40.1 ha in 287 of 300 towns, most in relief-60-15 (0.62).
+- 13a: bends a km of road within 100 m of a gate, middle town: 6.88.
+- 13b, no fault: main road bends away from gates: 212 bends in 103 of 300 towns, most in river-64 (19); bends a km of road, middle town: 0.
+- 13i: length over the straight way, middle gate: 1.10.
+- 13j: longest stretch, middle town, m: 1 000.
+- 13m: share of the banks, middle town, %: 12.4.
+- 13q: the small frame (river 30x6) stands in its own column alone; it has this by its size.
