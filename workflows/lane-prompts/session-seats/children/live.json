@@ -880,7 +880,7 @@
    "session": "session_01FE9mEwfh3cGEy9BCizq1kV",
    "branch": "wip/child-e04s9",
    "created": "2026-12-26T03:20Z",
-   "round": "M0-e-04 S9 (quarters outside) and S10 (quarters inside: the floor's merge gets its bound), one closing check over both, on bd8386643",
+   "round": "M0-e-04 S9 builds (34 mutants dead, long runs); S10 ruled 06:50Z with the scrap exception, builds after S9; one check over both",
    "lanes": [
     "build/M0-e-04-fix-s9",
     "build/M0-e-04-fix-s10",
@@ -1082,7 +1082,7 @@
    "session": "session_01FE9mEweb4Q7ZpeAJxKDm2t",
    "branch": "wip/child-named-towns-2",
    "created": "2026-12-26T03:26Z",
-   "round": "batch session/named-towns-2 (courses, decks, edges, picks) on bd8386643",
+   "round": "named towns 2 handed back 06:42Z, PASS (385ba869b), joined with L-1221; writes tools/session/named-towns/README.md, then done",
    "lanes": [
     "session/named-towns-2"
    ],
@@ -1098,7 +1098,7 @@
    "session": "session_01FE9mExBccsxDawDT1x1Xvw",
    "branch": "wip/child-e03s6",
    "created": "2026-12-26T03:26Z",
-   "round": "M0-e-03 S6 landed 06:22Z (07338001c), closing check runs; behind it S9, two lines on side rivers (Q408)",
+   "round": "M0-e-03 S6 landed (07338001c, joined), closing check runs; S9 (side rivers: folds, courses) in trial, ruled 06:39Z",
    "lanes": [
     "build/M0-e-03-fix-s6",
     "check/M0-e-03-close-s6"
@@ -1115,7 +1115,7 @@
    "session": "session_01FE9mEwEYDEbjQkYi2cyUUs",
    "branch": "wip/child-c05s11",
    "created": "2026-12-26T03:26Z",
-   "round": "M0-c-05 S11 (side streets) and S12 (faces no street divides, Q391), one closing check over both, on bd8386643",
+   "round": "M0-c-05 S11 landed 06:39Z (572fb75dc, no check yet); S12 in trial (coarse faces, open ends), one check over both",
    "lanes": [
     "build/M0-c-05-fix-s11",
     "build/M0-c-05-fix-s12",
@@ -1288,13 +1288,13 @@
    "session": "session_01FE9mEvDe6sDvJCBaPUWmrK",
    "branch": "wip/child-e02s7",
    "created": "2026-12-26T05:48Z",
-   "round": "M0-e-02 S7 (the river's line: Q400): trial, text, second reader, then built when the seat sends BOUND",
+   "round": "M0-e-02 S7 bound 06:41Z (Q400, three lines), builds on 74d1cbdc4; beside it the trials of S8: side rivers (Q411), the bends' length by the width (Q413, count first, bound after I have read it); one check over both legs",
    "lanes": [
     "build/M0-e-02-fix-s7",
     "check/M0-e-02-close-s7"
    ],
-   "base": "trial on wip/road-ends-base @ 73647546b with the patch of M0-e-03 S6",
-   "ids": "NEXT 8; L-2280, C-1300 on",
+   "base": "74d1cbdc4 (wip/wall-joined-3)",
+   "ids": "NEXT 9; L-2280, C-1300 on",
    "again": "launches/hx.md (launch-spec.md); folder docs/validation/river-line-2026-12-26/ on its branch",
    "class": 1,
    "plain": "river banks that come to a point, rivers that widen at a step",

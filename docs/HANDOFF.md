@@ -10,15 +10,15 @@
 |---|---|---|---|
 | GP | session_01FE9mEupstSaMprqQKWx4hV | `wip/child-b03s13` | M0-s-02 S2 PASS (30a9fa043); M0-b-03 S13 (the block cutter's switch) builds, next 17 |
 | GN | session_01FE9mEugQPch9fpHJGDnKXU | `wip/child-a05s21` | M0-a-05 S21 LANDED (the 136th); builds M0-a-05 S22 (entry 240, five lines) on wip/child-a05s21-leg1 @ 247536de2; fable; NEXT 27; ids L-1243, C-0712 on |
-| GX | session_01FE9mEwfh3cGEy9BCizq1kV | `wip/child-e04s9` | M0-e-04 S9 (quarters outside) and S10 (quarters inside: the floor's merge gets its bound), one closing check over both, on bd8386643 |
+| GX | session_01FE9mEwfh3cGEy9BCizq1kV | `wip/child-e04s9` | M0-e-04 S9 builds (34 mutants dead, long runs); S10 ruled 06:50Z with the scrap exception, builds after S9; one check over both |
 | HD | session_01FE9mEuJaV6yPFQBKgALYAv | `wip/child-c02s18` | M0-c-02 S18 (Q365: a wall crosses a river by the short way; with Q333, Q334, Q337): trial, text, build, closing check, next 19 |
 | HE | session_01FE9mEwpXMNsvKC6xBwG2ff | `wip/child-c04s18` | M0-c-04 S20 PASS (pinned wip/child-c04s20-done); now M0-c-04 S18: LINE 1 (lanes of loose groups, Q399) in trial on 7e56dc1b9; LINES 2 and 3 (Q394 (a), Q403 (a)) are the second leg on the tree with S17 and S23; one check over both |
 | HG | session_01FE9mEuwz25npvW3HMtyd6T | `wip/child-c04s17` | M0-c-04 S17 (Q369 with Q361, Q300): roads side by side become one, every gate finds a way; trial on wip/s17-trial-base, then waits for the build's base; NEXT 24; L-1600, C-0960, notes from N-220 |
 | HH | session_01FE9mEskMTowCdM8EnHJjPK | `wip/child-a06s15` | M0-a-06 S15 (Q303, Q373), then M0-a-07 S6 (Q311, Q348): class 2, on my branch at 822fe7276; trial, own binding, build, fable check; NEXT 16 and 7; L-1640, C-0980 |
 | HI | session_01FE9mEwcTaTpfouAXSbmWCH | `wip/child-c03s8` | M0-c-03 S8 (Q301, Q308, Q324, Q347, Q362, N-s11-7): class 2, on J3 @ 1caf2109d; trial, own binding, build, fable check; NEXT 10; L-1680, C-1000 |
-| HL | session_01FE9mEweb4Q7ZpeAJxKDm2t | `wip/child-named-towns-2` | batch session/named-towns-2 (courses, decks, edges, picks) on bd8386643 |
-| HM | session_01FE9mExBccsxDawDT1x1Xvw | `wip/child-e03s6` | M0-e-03 S6 landed 06:22Z (07338001c), closing check runs; behind it S9, two lines on side rivers (Q408) |
-| HN | session_01FE9mEwEYDEbjQkYi2cyUUs | `wip/child-c05s11` | M0-c-05 S11 (side streets) and S12 (faces no street divides, Q391), one closing check over both, on bd8386643 |
+| HL | session_01FE9mEweb4Q7ZpeAJxKDm2t | `wip/child-named-towns-2` | named towns 2 handed back 06:42Z, PASS (385ba869b), joined with L-1221; writes tools/session/named-towns/README.md, then done |
+| HM | session_01FE9mExBccsxDawDT1x1Xvw | `wip/child-e03s6` | M0-e-03 S6 landed (07338001c, joined), closing check runs; S9 (side rivers: folds, courses) in trial, ruled 06:39Z |
+| HN | session_01FE9mEwEYDEbjQkYi2cyUUs | `wip/child-c05s11` | M0-c-05 S11 landed 06:39Z (572fb75dc, no check yet); S12 in trial (coarse faces, open ends), one check over both |
 | HO | session_01FE9mEvBQQnZRbAqve43KPn | `wip/child-c01s21` | M0-c-01 S21 builds on eb6b5101b (its count byte-equal to the trial, tests being written), then its check; beside it the trial and text of M0-c-01 S25: steep ground (Q401), streets side by side (Q382), every deck usable (Q406) |
 | HP | session_01FE9mEvcfwPNJgQpwtN6LuB | `wip/child-c02s20` | M0-c-02 S20 (the wall's own line), trial on wip/j3-ahead, then waits for the build's base |
 | HQ | session_01FE9mEx5dSjvQGh7geaR8Nz | `wip/child-fault-sheet` | the fault sheet and the lookers, 300 towns on wip/j3-ahead |
@@ -28,7 +28,7 @@
 | HU | session_01FE9mEtRFJJBnJwNrxD4MdJ | `wip/child-a09s23` | M0-a-09 S23 bound 06:36Z (seven lines, no map moves), builds on a97cd8a53; M0-a-09 S28 and M0-a-08 S9 have their text accepted and wait for the tree with S22, S23 and the cutter switch |
 | HV | session_01FE9mEsYGCJhRiZJ9o8yPx6 | `wip/child-c04s8` | first M0-c-03 S12 (main roads along the map's edge, the half in backbone/stage.ts; built now on 73647546b; NEXT 16), then M0-c-04 S8 (the half in growth/mainRoads.ts, Q302, Q375, Q381, Q384, Q394, Q399, Q402, Q403, Q135), built when the seat sends BOUND with the tree that holds S17, S23 and S12 |
 | HW | session_01FE9mEtqvs6aWNtmitdjsBL | `wip/child-c03s13` | M0-c-03 S13 (the main road at its gate, its bridge and the square: Q397, Q404): trial, text, second reader, then built when the seat sends BOUND |
-| HX | session_01FE9mEvDe6sDvJCBaPUWmrK | `wip/child-e02s7` | M0-e-02 S7 (the river's line: Q400): trial, text, second reader, then built when the seat sends BOUND |
+| HX | session_01FE9mEvDe6sDvJCBaPUWmrK | `wip/child-e02s7` | M0-e-02 S7 bound 06:41Z (Q400, three lines), builds on 74d1cbdc4; beside it the trials of S8: side rivers (Q411), the bends' length by the width (Q413, count first, bound after I have read it); one check over both legs |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 
