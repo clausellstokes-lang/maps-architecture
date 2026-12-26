@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1354820159 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1354820159 draws the same cases (Q96, C-0057)
+ ❯ |bench| test/plan-first/ladder-integrated.test.ts (13 tests | 1 failed | 12 skipped) 9232ms
+   ❯ integrated: the plan is the arena ladder's town (13)
+     × seed 1 9231ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/ladder-integrated.test.ts > integrated: the plan is the arena ladder's town > seed 1
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "integrated 1, S8's output.infill.live.0: {\"id\":\"way:4v92p24mcn8r6\",\"lineage\":[684368646,1302615569]} | undefined",
++   "integrated 1, S8's output.infill.live.1: {\"id\":\"junction:bbb4vxxsv6cw7\",\"lineage\":[1941123975,3047988207]} | undefined",
++   "integrated 1, S8's output.infill.live.2: {\"id\":\"junction:ch87bf82k6403\",\"lineage\":[87232515,3365989242]} | undefined",
++   "integrated 1, S8's output.infill.live.3: {\"id\":\"portal:814zh1y1bhsvk\",\"lineage\":[2193155955,2157179151]} | undefined",
++   "integrated 1, S8's output.infill.live.4: {\"id\":\"way:4m5agw6pk0060\",\"lineage\":[2905604288,1242910945]} | undefined",
++ ]
+
+ ❯ test/plan-first/sameTowns.ts:15:46
+     13|   it.each(SEEDS)('seed %i', { timeout: 1_800_000 }, (seed) => {
+     14|     const districts = met.districts;
+     15|     expect(sameTown(kind, seed, river, met)).toEqual([]);
+       |                                              ^
+     16|     expect(met.districts).toBeGreaterThan(districts);
+     17|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  12:12:24
+   Duration  13.99s (tests 67%, transform 28%, import 5%)
+
+  Transform  |bench| transforming modules took 3.91s · 28% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

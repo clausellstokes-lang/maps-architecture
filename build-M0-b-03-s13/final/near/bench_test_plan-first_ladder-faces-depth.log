@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/ladder-faces-depth.test.ts > stress faces, the depth of the recursion limited: the plan is the arena ladder's > none of it empty
+plan-first, the ladder, 500 faces a kind, cut.recursionDepth 2: {"districts":3000,"refused":0,"blocks":7254,"lanes":4861,"slits":68,"portals":0,"crossings":0,"courts":75,"stopped":1403,"holed":500,"spines":539,"tries":9003,"live":24830,"why":{"E_NOT_TWO_CROSSINGS":4,"angle":20,"contact":59,"floor":1,"holes":2,"kerb-arrival":2176,"landing":68,"needle":72,"slit":34,"width":1434}}
+
+ ✓ |bench| test/plan-first/ladder-faces-depth.test.ts (7 tests) 103277ms
+   ✓ stress faces, the depth of the recursion limited: the plan is the arena ladder's (7)
+     ✓ curved 19342ms
+     ✓ round-joined 13919ms
+     ✓ triangular 9331ms
+     ✓ C-shaped 38331ms
+     ✓ holed 12550ms
+     ✓ concave 9793ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  00:21:13
+   Duration  108.30s (tests 95%, transform 4%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/bench_test_plan-first_ladder-faces-depth.json

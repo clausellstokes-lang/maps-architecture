@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/holedStars.test.ts (3 tests) 730ms
+   ✓ a holed face whose plan is refused E_NOT_TWO_CROSSINGS ends its ladder (queue row Q92 (a)) (2)
+     ✓ the shipped cells: ‘flatten’ and ‘far run’ are both met on faces with a hole; each such face ends cut, slit or, within rung (d)’s bound, a court; none stands unresolved, no district is refused 468ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:36:01
+   Duration  5.18s (transform 72%, tests 15%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.58s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_infill_fabric_holedStars.json

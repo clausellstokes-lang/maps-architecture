@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/town-fusion.test.ts > fusion: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first fusion: {"districts":94,"replayed":94,"faces":1525,"lines":2491,"farLines":218,"ends":4982,"junctionEnds":4321,"levelZeroEnds":0,"levelZeroWays":0,"seams":0,"twoSeamLines":0,"portals":0,"runs":2491,"runPortals":0,"bounding":0,"seamAt":0,"seamByFarSide":0,"junctionRows":3657,"cuts":1340,"refusedBoth":2,"takenOut":1,"lanes":1337,"slits":0,"lanePortals":0,"crossroads":0,"sequences":1504,"sequenceCuts":8813,"sequenceArms":1594}; stopped []
+
+ ✓ |bench| test/plan-first/town-fusion.test.ts (13 tests) 149029ms
+   ✓ fusion: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 13263ms
+     ✓ seed 2 12341ms
+     ✓ seed 3 11708ms
+     ✓ seed 4 11506ms
+     ✓ seed 5 11868ms
+     ✓ seed 6 13023ms
+     ✓ seed 7 13969ms
+     ✓ seed 8 11454ms
+     ✓ seed 9 13648ms
+     ✓ seed 10 12595ms
+     ✓ seed 11 12406ms
+     ✓ seed 12 11239ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  13:22:22
+   Duration  152.28s (tests 98%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/near/f006.json

@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/fields/cuts.test.ts (15 tests) 1088ms
+   ✓ a quarter’s place in the order of its town’s quarters (M0-b-03, hardening round S13, line 5; J866) (6)
+     ✓ the record: every district with its mean and its land in cells, as the districts are handed in, one without a face left out; on the prosperity bands alone 872ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  00:35:23
+   Duration  6.15s (transform 69%, tests 18%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.10s · 69% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_fields_cuts.json

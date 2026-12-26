@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/digest/levelDigest.test.ts (94 tests) 3458ms
+   ✓ the update on slots: many operations in one batch, slots freed and taken again (C-0569) (16)
+     ✓ 200 lanes cut by splitFace: in one batch, and in 200 batches, the digests are the recomputed ones and each other's 809ms
+ ✓ |kernel| test/dmath/properties.test.ts (7 tests) 12ms
+ ✓ |kernel| test/dmath/readers.test.ts (6 tests) 12ms
+ ✓ |kernel| test/facade/facade.test.ts (55 tests) 1657ms
+   ✓ the keyed and levelled doors forward their level and arguments (L0 … L4, non-default arguments) (8)
+     ✓ offsetFace forwards non-uniform per-edge distances and insetRing its dCm (values that change the answer) 308ms
+ ✓ |kernel| test/arr/booleans-buffers/onepass.test.ts (21 tests) 3239ms
+   ✓ the region is what the operands’ own winding numbers say, and its rings are valid (1)
+     ✓ over random operands, every operation and both fill rules 1774ms
+   ✓ the operands’ order: rings permuted or started elsewhere give the same bytes (1)
+     ✓ over random operands at every size 530ms
+   ✓ one operand, two, five; one reader, several (2)
+     ✓ several readers in one call get what one call each gives, at k = 1, 2 and 5, under both rules 439ms
+ ✓ |kernel| test/arr/booleans-buffers/second-try.test.ts (11 tests) 2526ms
+   ✓ the overlay first: a region it gives is its own, and the engine is never called (2)
+     ✓ booleans, buffer, offsetFace and insetRing on inputs the overlay commits 395ms
+   ✓ Q222: S6’s overlay at relief-60 seed 183 (1)
+     ✓ the overlay refuses for want of a route; booleans commits, its ring 50 m from the boundary at every vertex 1870ms
+
+ Test Files  6 passed (6)
+      Tests  194 passed (194)
+   Start at  07:43:18
+   Duration  15.28s (tests 75%, transform 14%, import 9%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/others10/chunk-013.json

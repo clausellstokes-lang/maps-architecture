@@ -1,0 +1,24 @@
+court curved 5 c width
+court curved 47 c kerb-arrival
+court curved 146 c width
+court curved 179 c kerb-arrival
+court triangular 19 c kerb-arrival
+court triangular 61 c kerb-arrival
+court triangular 185 c kerb-arrival
+court C-shaped 39 c width
+court C-shaped 65 c width
+court C-shaped 97 c width
+court C-shaped 102 c width
+court C-shaped 111 c width
+court C-shaped 135 c width
+court C-shaped 192 c width
+abandon 185 a0:end-rows a1:cut max 3
+abandon 194 a0:end-rows a1:cut max 3
+abandon 203 a0:end-rows a1:slit max 3
+abandon 207 a0:end-rows a1:slit max 3
+abandon 749 pre0:kerb-arrival a0:end-rows a1:slit max 3
+abandon 956 a0:end-rows a1:cut max 3
+abandon 1243 a0:end-rows a1:cut max 3
+abandon 1305 a0:end-rows a1:width a2:cut max 3
+abandon 1331 a0:end-rows a1:needle a2:slit max 5
+abandon 1361 a0:end-rows a1:cut max 3

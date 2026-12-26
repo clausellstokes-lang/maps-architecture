@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/ladders/rungs-river.test.ts (9 tests) 4748ms
+   ✓ F-RIVER on S1’s RiverStrategy (5)
+     ✓ river/sink — a 3 m sink on the valley’s axis: carved deeper (rung 1, tier 2), within carveMaxCm, delivered full 422ms
+     ✓ work/hydro — hydro.cells floor 1: the hydrology one step coarser (R12-5’s cell), work_cut with the count 385ms
+   ✓ F-WALL’s trace rungs on the registered EnceinteStrategy (3)
+     ✓ wall/reoffset — a 60 m notch whose walls the pull brings together: the re-offset rung holds 1727ms
+     ✓ wall/union-simplify — a bent slot whose walls the smoothing carries over each other, a gate on its wall: the re-offset loses the gate, the union-simplify holds 1668ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  00:40:56
+   Duration  9.06s (tests 53%, transform 39%, import 7%)
+
+  Transform  |testkit| transforming modules took 3.47s · 39% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_testkit_test_ladders_rungs-river.json

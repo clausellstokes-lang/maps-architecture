@@ -1,0 +1,5 @@
+bundle.test: built the production bundle in 872 ms (17301413 bytes); its --list ran in 437 ms
+script.test: the live table's other named processes (listed, not judged): the real detector: process: MainThread (pid 26022) at ≥ 10 % CPU; process: MainThread (pid 26146) at ≥ 10 % CPU; process: esbuild (esbuild, pid 26155); the second table: process: MainThread (pid 26022) at ≥ 10 % CPU; process: MainThread (pid 26146) at ≥ 10 % CPU; process: esbuild (esbuild, pid 26155)
+wiring.test: the gate table's Chromium bundle (production option): {"build":"production","from":"the Chromium worker's bundle (M0-d-06's buildCrossHostBundles with { production: true }, C-0466), scanned","debugFlagLeft":false,"keepNames":0}, 1930054 bytes
+tiers.test: the real tier:pr manifest inside the bundle: 10 built job(s), 63 unit(s) a run
+JSON report written to /home/user/maps-scratch/waves/build-M0-s-02-s2/others/c07.json

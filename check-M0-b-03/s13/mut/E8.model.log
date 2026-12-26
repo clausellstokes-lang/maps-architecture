@@ -1,0 +1,115 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1143180358 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1143180358 draws the same cases (Q96, C-0057)
+ ❯ |model| test/digest/leaf.test.ts (19 tests | 2 failed) 47ms
+   ❯ schema-order coverage (6)
+     × the leaves of the shaped records are the snapshot's (a changed order or encoding moves a leaf of its kind) 14ms
+     × FieldBands with the order of the quarters: the leaf reads it, each of its fields, and is the same after JSON; without one the record still has a leaf (M0-b-03 S13) 2ms
+ ❯ |model| test/schema/schema.test.ts (5 tests | 2 failed) 40ms
+   ❯ schemaOrder (§6.2 "attributes in schema order") (5)
+     × each kind's order is the design's field list in its order, less the header, the digest-excluded and the staged fields 16ms
+     × is stable: the committed snapshot holds every kind's order 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |model| test/digest/leaf.test.ts > schema-order coverage > the leaves of the shaped records are the snapshot's (a changed order or encoding moves a leaf of its kind)
+AssertionError: expected { …(16) } to deeply equal { …(16) }
+
+- Expected
++ Received
+
+@@ -2,11 +2,11 @@
+    "allocation": "4c85815cb4dbdec9b6831caa0b570e75",
+    "block": "0165ea907691b844171ebdde14e4f0c3",
+    "bridge": "bc2689b642d4ff5ce0737904258d9485",
+    "district": "7101ee51c94ef35c22afcff91bac1f9a",
+    "enceinte": "2e7f8594b9225836e53874a38768e902",
+-   "fieldBands": "c42ddebce9deef6d44f8c9ed8393020e",
++   "fieldBands": "bd44817dffc93be5b06b7d7faa1d0a71",
+    "frontage": "a8c17f830930b964cbdc3bb267cd9d6a",
+    "gate": "c9f6a1131a8e99530110d6e8c999cc8d",
+    "junction": "b925b54c3ff6c2491d65daf079e6c684",
+    "plot": "bb57552a1055d3a9d51911eedccbb63c",
+    "plot (full)": "1c3608dfb023f3e24a5f7ee86fa47afe",
+
+ ❯ test/digest/leaf.test.ts:94:17
+     92|     for (const kind of M0_KINDS) now[kind] = hex(digestLeaf(shaped(kin…
+     93|     now['plot (full)'] = hex(digestLeaf(plotEntry('plot:1', 'block:1',…
+     94|     expect(now).toEqual(snap);
+       |                 ^
+     95|   });
+     96|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |model| test/digest/leaf.test.ts > schema-order coverage > FieldBands with the order of the quarters: the leaf reads it, each of its fields, and is the same after JSON; without one the record still has a leaf (M0-b-03 S13)
+AssertionError: expected 1 to be 7 // Object.is equality
+
+- Expected
++ Received
+
+- 7
++ 1
+
+ ❯ test/digest/leaf.test.ts:104:62
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |model| test/schema/schema.test.ts > schemaOrder (§6.2 "attributes in schema order") > each kind's order is the design's field list in its order, less the header, the digest-excluded and the staged fields
+AssertionError: fieldBands: expected [ 'field', 'cuts', 'hysteresis', …(4) ] to deeply equal [ 'field', 'cuts', 'hysteresis', …(5) ]
+
+- Expected
++ Received
+
+@@ -4,7 +4,6 @@
+    "hysteresis",
+    "bands",
+    "middle",
+    "source",
+    "epoch",
+-   "order",
+  ]
+
+ ❯ test/schema/schema.test.ts:107:39
+    105|       for (const f of excluded) expect(fields, `${record}.${f} exclude…
+    106|       const expected = fields.filter((f) => !HEADER.has(f) && !staged.…
+    107|       expect(schemaOrder(kind), kind).toEqual(expected);
+       |                                       ^
+    108|       expect(new Set(schemaOrder(kind)).size, `${kind}: no field twice…
+    109|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |model| test/schema/schema.test.ts > schemaOrder (§6.2 "attributes in schema order") > is stable: the committed snapshot holds every kind's order
+AssertionError: fieldBands: expected [ 'field', 'cuts', 'hysteresis', …(4) ] to deeply equal [ 'field', 'cuts', 'hysteresis', …(5) ]
+
+- Expected
++ Received
+
+@@ -4,7 +4,6 @@
+    "hysteresis",
+    "bands",
+    "middle",
+    "source",
+    "epoch",
+-   "order",
+  ]
+
+ ❯ test/schema/schema.test.ts:141:66
+    139|     const snap = JSON.parse(readFileSync(new URL('./schema-order.json'…
+    140|     expect(Object.keys(snap.order)).toEqual([...M0_KINDS]);
+    141|     for (const kind of M0_KINDS) expect(schemaOrder(kind), kind).toEqu…
+       |                                                                  ^
+    142|   });
+    143|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 20 passed (24)
+   Start at  04:57:33
+   Duration  3.21s (transform 67%, import 27%, tests 3%, setup 3%)
+

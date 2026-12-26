@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/backbone/backbone.test.ts (34 tests) 30589ms
+   ✓ S4 on the CITY flat fixture (§4.3; §16 M0 (c)) (33)
+     ✓ seed 1: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 5652ms
+     ✓ seed 1: §13.2 — no two spines run closer than their class separation for more than one step length 1429ms
+     ✓ seed 2: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 4781ms
+     ✓ seed 2: §13.2 — no two spines run closer than their class separation for more than one step length 1543ms
+     ✓ seed 3: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 5171ms
+     ✓ seed 3: §13.2 — no two spines run closer than their class separation for more than one step length 1406ms
+     ✓ seed 5: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 4361ms
+     ✓ seed 5: §13.2 — no two spines run closer than their class separation for more than one step length 1409ms
+     ✓ is deterministic: a second run of a seed commits the same spines and records 4304ms
+ ✓ |layout| test/backbone/classify.test.ts (6 tests) 11ms
+ ✓ |layout| test/backbone/commit.test.ts (13 tests) 2024ms
+   ✓ commitRoutes' validation and fallback (C-0236 (12)) (3)
+     ✓ counts only the shares between ways: a street laid along the plaza's side next to its attach point is no braid (smallSite 5; c-03 S3) 1783ms
+ ✓ |layout| test/backbone/frame.test.ts (6 tests) 6375ms
+   ✓ S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) (6)
+     ✓ 3535584350: gate:0/out's site given up with no other site in the band — re-solved round it, served dry to the frame 1071ms
+     ✓ 1192931101: no deck beyond the frame in the graph; the ladder never fires and every part is laid with no span 2855ms
+     ✓ 3207739920: gate:1/out's site given up, the band's other site unusable, no path — unserved by rule, and S4's report lists it 550ms
+     ✓ 3418200249: gate:0/out spans bridge:1 on the deck's wet edges only — 11 points, the span after the third 685ms
+     ✓ 22: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*) 713ms
+     ✓ 3418200249: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*) 497ms
+ ✓ |layout| test/backbone/graph.test.ts (18 tests) 84ms
+ ✓ |layout| test/backbone/junctions.test.ts (5 tests) 12ms
+
+ Test Files  6 passed (6)
+      Tests  82 passed (82)
+   Start at  07:46:16
+   Duration  46.86s (tests 85%, transform 8%, import 7%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/others10/chunk-020.json

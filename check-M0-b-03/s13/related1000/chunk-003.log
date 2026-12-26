@@ -1,0 +1,97 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/ladder-fusion-river.test.ts > fusion, with a river: the plan is the arena ladder's town > none of it empty
+plan-first, the ladder, fusion river: {"districts":227,"refused":0,"blocks":1217,"lanes":1068,"slits":0,"portals":0,"crossings":0,"courts":11,"stopped":0,"holed":0,"spines":78,"tries":1784,"live":4641,"why":{"E_NOT_TWO_CROSSINGS":1,"contact":26,"kerb-arrival":274,"landing":59,"needle":5,"width":315}}
+
+ ✓ |bench| test/plan-first/ladder-fusion-river.test.ts (13 tests) 359992ms
+   ✓ fusion, with a river: the plan is the arena ladder's town (13)
+     ✓ seed 1 34843ms
+     ✓ seed 2 47672ms
+     ✓ seed 3 42153ms
+     ✓ seed 4 33101ms
+     ✓ seed 5 25703ms
+     ✓ seed 6 31478ms
+     ✓ seed 7 30771ms
+     ✓ seed 8 23722ms
+     ✓ seed 9 9087ms
+     ✓ seed 10 31786ms
+     ✓ seed 11 32816ms
+     ✓ seed 12 16853ms
+stdout | test/plan-first/ladder-faces.test.ts > stress faces: the plan is the arena ladder's > none of it empty
+plan-first, the ladder, 50 faces a kind: {"districts":300,"refused":0,"blocks":2320,"lanes":2222,"slits":21,"portals":0,"crossings":0,"courts":15,"stopped":0,"holed":50,"spines":181,"tries":3352,"live":9270,"why":{"E_NOT_TWO_CROSSINGS":3,"angle":5,"contact":27,"floor":3,"holes":1,"kerb-arrival":212,"landing":22,"needle":12,"slit":1,"width":814}}
+
+ ✓ |bench| test/plan-first/ladder-faces.test.ts (7 tests) 28374ms
+   ✓ stress faces: the plan is the arena ladder's (7)
+     ✓ curved 5886ms
+     ✓ round-joined 6245ms
+     ✓ triangular 1779ms
+     ✓ C-shaped 5856ms
+     ✓ holed 4063ms
+     ✓ concave 4538ms
+stdout | test/plan-first/judge.test.ts > each judgement on a stress face is its original to the bit > curved
+plan-first, the judge, curved: 1667 faces, {"split":2210,"crossing":310,"suspected":902,"width":527,"contact":226,"angle":61}
+
+stdout | test/plan-first/judge.test.ts > each judgement on a stress face is its original to the bit > round-joined
+plan-first, the judge, round-joined: 1667 faces, {"split":1807,"width":920,"suspected":1120,"contact":479,"angle":56,"crossing":72}
+
+stdout | test/plan-first/judge.test.ts > each judgement on a stress face is its original to the bit > triangular
+plan-first, the judge, triangular: 1667 faces, {"split":1745,"crossing":649,"suspected":1214,"width":675,"contact":197,"angle":68}
+
+stdout | test/plan-first/judge.test.ts > each judgement on a stress face is its original to the bit > C-shaped
+plan-first, the judge, C-shaped: 1667 faces, {"crossing":2055,"suspected":2084,"width":264,"split":728,"contact":225,"angle":62}
+
+stdout | test/plan-first/judge.test.ts > each judgement on a stress face is its original to the bit > holed
+plan-first, the judge, holed: 1667 faces, {"split":362,"width":124,"suspected":1922,"slit":599,"crossing":1957,"contact":99,"holes":180,"angle":13}
+
+stdout | test/plan-first/judge.test.ts > each judgement on a stress face is its original to the bit > concave
+plan-first, the judge, concave: 1667 faces, {"split":2031,"suspected":1133,"width":605,"angle":132,"crossing":528,"contact":38}
+
+ ✓ |bench| test/plan-first/judge.test.ts (6 tests) 19463ms
+   ✓ each judgement on a stress face is its original to the bit (6)
+     ✓ curved 1328ms
+     ✓ round-joined 759ms
+     ✓ triangular 466ms
+     ✓ C-shaped 15932ms
+     ✓ holed 542ms
+     ✓ concave 432ms
+stdout | test/plan-first/ladder-faces-calls.test.ts > stress faces, the kernel calls limited: the plan is the arena ladder's > none of it empty
+plan-first, the ladder, 50 faces a kind, cut.kernelCalls 6: {"districts":300,"refused":0,"blocks":980,"lanes":724,"slits":12,"portals":0,"crossings":0,"courts":8,"stopped":83,"holed":50,"spines":32,"tries":1276,"live":3450,"why":{"angle":1,"contact":11,"floor":2,"holes":1,"kerb-arrival":126,"landing":11,"needle":4,"none":99,"slit":1,"width":292,"work_cut":83}}
+
+ ✓ |bench| test/plan-first/ladder-faces-calls.test.ts (7 tests) 12487ms
+   ✓ stress faces, the kernel calls limited: the plan is the arena ladder's (7)
+     ✓ curved 2896ms
+     ✓ round-joined 2165ms
+     ✓ triangular 992ms
+     ✓ C-shaped 3556ms
+     ✓ holed 1595ms
+     ✓ concave 1273ms
+stdout | test/plan-first/ladder-faces-candidates.test.ts > stress faces, the candidates limited: the plan is the arena ladder's > none of it empty
+plan-first, the ladder, 50 faces a kind, cut.candidates 9: {"districts":300,"refused":0,"blocks":1027,"lanes":780,"slits":13,"portals":0,"crossings":0,"courts":6,"stopped":90,"holed":50,"spines":40,"tries":1301,"live":3665,"why":{"angle":1,"contact":10,"floor":1,"holes":1,"kerb-arrival":114,"landing":10,"needle":5,"none":93,"slit":1,"width":270,"work_cut":88}}
+
+ ✓ |bench| test/plan-first/ladder-faces-candidates.test.ts (7 tests) 13016ms
+   ✓ stress faces, the candidates limited: the plan is the arena ladder's (7)
+     ✓ curved 3012ms
+     ✓ round-joined 2266ms
+     ✓ triangular 993ms
+     ✓ C-shaped 3811ms
+     ✓ holed 1552ms
+     ✓ concave 1376ms
+stdout | test/plan-first/ladder-faces-depth.test.ts > stress faces, the depth of the recursion limited: the plan is the arena ladder's > none of it empty
+plan-first, the ladder, 50 faces a kind, cut.recursionDepth 2: {"districts":300,"refused":0,"blocks":708,"lanes":474,"slits":8,"portals":0,"crossings":0,"courts":5,"stopped":130,"holed":50,"spines":58,"tries":819,"live":2428,"why":{"angle":3,"contact":8,"holes":1,"kerb-arrival":163,"landing":14,"needle":6,"width":132}}
+
+ ✓ |bench| test/plan-first/ladder-faces-depth.test.ts (7 tests) 9964ms
+   ✓ stress faces, the depth of the recursion limited: the plan is the arena ladder's (7)
+     ✓ curved 2303ms
+     ✓ round-joined 1585ms
+     ✓ triangular 896ms
+     ✓ C-shaped 3118ms
+     ✓ holed 1095ms
+     ✓ concave 961ms
+
+ Test Files  6 passed (6)
+      Tests  47 passed (47)
+   Start at  06:48:13
+   Duration  453.59s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/related1000/chunk-003.json

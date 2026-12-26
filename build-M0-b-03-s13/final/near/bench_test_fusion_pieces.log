@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/fusion/pieces.test.ts (2 tests) 1039ms
+   ✓ a block with a list of its land is compared piece by piece (LINE 6) (2)
+     ✓ a block split by a back lane: each half with its own edge 504ms
+     ✓ a block with a further part: the block with its own edge, the part with its own 531ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:32:54
+   Duration  7.31s (transform 72%, tests 15%, import 12%, setup 1%)
+
+  Transform  |bench| transforming modules took 5.16s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/bench_test_fusion_pieces.json

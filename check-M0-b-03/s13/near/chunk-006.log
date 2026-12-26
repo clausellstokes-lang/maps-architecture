@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/written-integrated-river.test.ts > integrated, with a river: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, integrated river: {"districts":96,"lanes":1646,"groups":5,"late":65,"pieces":1845,"moved":1,"seeds":1,"since":0,"minted":6862,"seams":443,"portals":270,"warned":83}
+
+ ✓ |bench| test/plan-first/written-integrated-river.test.ts (13 tests) 976931ms
+   ✓ integrated, with a river: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 78242ms
+     ✓ seed 2 108523ms
+     ✓ seed 3 121869ms
+     ✓ seed 4 96410ms
+     ✓ seed 5 86578ms
+     ✓ seed 6 94454ms
+     ✓ seed 7 84623ms
+     ✓ seed 8 62216ms
+     ✓ seed 9 22515ms
+     ✓ seed 10 84722ms
+     ✓ seed 11 82598ms
+     ✓ seed 12 54172ms
+stdout | test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, integrated: {"districts":96,"lanes":1646,"groups":5,"late":70,"pieces":1794,"moved":2,"seeds":0,"since":0,"minted":6796,"seams":503,"portals":272,"warned":83}
+
+ ✓ |bench| test/plan-first/written-integrated.test.ts (13 tests) 174599ms
+   ✓ integrated: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 15714ms
+     ✓ seed 2 12631ms
+     ✓ seed 3 14687ms
+     ✓ seed 4 13657ms
+     ✓ seed 5 14799ms
+     ✓ seed 6 13262ms
+     ✓ seed 7 17770ms
+     ✓ seed 8 15405ms
+     ✓ seed 9 12891ms
+     ✓ seed 10 14572ms
+     ✓ seed 11 14434ms
+     ✓ seed 12 14771ms
+ ✓ |layout| test/fields/blur.test.ts (6 tests) 121ms
+ ✓ |layout| test/fields/city.test.ts (1 test) 16778ms
+   ✓ pass 1 on the flat CITY fixture through S3, S4 and S6 (1)
+     ✓ the bar holds on all three fields; the sources are the plaza, markets, main streets, gates and the wall; two runs one digest 16776ms
+ ✓ |layout| test/fields/cuts.test.ts (15 tests) 811ms
+   ✓ a quarter’s place in the order of its town’s quarters (M0-b-03, hardening round S13, line 5; J866) (6)
+     ✓ the record: every district with its mean and its land in cells, as the districts are handed in, one without a face left out; on the prosperity bands alone 632ms
+ ✓ |layout| test/fields/edt.test.ts (4 tests) 1407ms
+   ✓ distanceTransform: exact (Felzenszwalb–Huttenlocher) (4)
+     ✓ equals the brute-force squared distance on 300 random grids and masks, its nearest index a source at that distance 1152ms
+
+ Test Files  6 passed (6)
+      Tests  52 passed (52)
+   Start at  06:19:25
+   Duration  1182.75s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/near/chunk-006.json

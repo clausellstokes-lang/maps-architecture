@@ -1,0 +1,56 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s12/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2022469752 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2022469752 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/write.test.ts (8 tests | 1 failed) 5412ms
+   ❯ S8's output made of the plan is the arena ladder's (line 1) (6)
+     ✓ two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2353ms
+     ✓ two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1797ms
+     ✓ the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1157ms
+     ✓ a plan without a lane writes nothing: no batch, and its records all the same 5ms
+     × the batch is the one `partition` asks for, through the runner's door where the context has one: of a district its own, of several the stage's, the limits summed 93ms
+     · a seam the plan was not handed is not passed over
+   ↓ the layout's own two tests beside the kernel's proof (line 2) (2)
+     · every face is answered for: one left out, one named twice, a block the plan does not have
+     · the lane a refusal belongs to: by the row set of the edge named; for a piece of a standing edge, and for the commit's row, the lane that ends on a point named
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > S8's output made of the plan is the arena ladder's (line 1) > the batch is the one `partition` asks for, through the runner's door where the context has one: of a district its own, of several the stage's, the limits summed
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -25,8 +25,8 @@
+        "layer": "ground",
+        "part": 0,
+      },
+      "level": 1,
+      "onFail": "reject",
+-     "workLimit": 291136,
++     "workLimit": 145568,
+    },
+  ]
+
+ ❯ test/infill/plan/write.test.ts:106:19
+    104|     expect(LOAD(items, to).ok).toBe(false);
+    105|     const spec = { key: GROUND, level: 1, counter: 'cut.kernelCalls', …
+    106|     expect(asked).toEqual([
+       |                   ^
+    107|       { ...spec, batch: want[1].batch, workLimit: want[1].workLimit },
+    108|       { ...spec, batch: { kind: 'stage', stage: want[0].stage }, workL…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (5)
+      Tests  1 failed | 4 passed (8)
+   Start at  10:26:47
+   Duration  8.74s (tests 63%, transform 31%, import 6%)
+
+  Transform  |layout| transforming modules took 2.63s · 31% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/mut/L1-10.json

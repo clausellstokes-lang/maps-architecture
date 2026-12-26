@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/edge/ep01-s5c.test.ts (6 tests) 53017ms
+   ✓ EP-01 at S5c (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5c/zero-length 13092ms
+     ✓ EP-01/S5c/zero-area 10679ms
+     ✓ EP-01/S5c/self-touching 10036ms
+     ✓ EP-01/S5c/collinear 9704ms
+     ✓ EP-01/S5c/coincident 9499ms
+ ✓ |testkit| test/edge/ep01-s5b.test.ts (6 tests) 71230ms
+   ✓ EP-01 at S5b (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5b/zero-length 23947ms
+     ✓ EP-01/S5b/zero-area 9870ms
+     ✓ EP-01/S5b/self-touching 18490ms
+     ✓ EP-01/S5b/collinear 9250ms
+     ✓ EP-01/S5b/coincident 9666ms
+ ✓ |testkit| test/edge/handling.test.ts (8 tests) 127ms
+ ✓ |testkit| test/edge/hardening.test.ts (12 tests) 235ms
+ ✓ |testkit| test/edge/kinds.test.ts (3 tests) 354ms
+ ✓ |testkit| test/edge/rows.test.ts (9 tests) 30043ms
+   ✓ §4.13's M0 rows beside EP-01 (B-EDGE, PLAT_EDGE_SEEDS = 10) (9)
+     ✓ EP-04/S5b 7799ms
+     ✓ EP-04/S5c 6908ms
+     ✓ EP-05/S5d 6622ms
+     ✓ EP-06/S6/single-face 336ms
+     ✓ EP-06/S6/degenerate-face 1063ms
+     ✓ EP-20/M0 7088ms
+ ✓ |testkit| test/edge/s8kind.test.ts (3 tests) 1618ms
+   ✓ S8's kind reaches the faces S8 cuts (3)
+     ✓ every kind stands in the west district's faces (scale 1); the kindless state carries none 416ms
+     ✓ every kind stands in the west district's faces (scale 3); the kindless state carries none 1139ms
+ ✓ |testkit| test/edge/ep01-s6-s8.test.ts (11 tests) 54422ms
+   ✓ EP-01 at S6 and S8 (B-EDGE, PLAT_EDGE_SEEDS = 10) (11)
+     ✓ EP-01/S6/zero-length 8777ms
+     ✓ EP-01/S6/zero-area 16360ms
+     ✓ EP-01/S6/self-touching 10538ms
+     ✓ EP-01/S6/collinear 7933ms
+     ✓ EP-01/S6/coincident 9689ms
+     ✓ EP-01/S8/zero-length 332ms
+     ✓ EP-01/S8/zero-area 317ms
+ ✓ |testkit| test/edge/seeds.test.ts (4 tests) 62ms
+ ✓ |testkit| test/fuzz/contacts.test.ts (9 tests) 70ms
+ ✓ |testkit| test/edge/ep01-s5d.test.ts (6 tests) 113723ms
+   ✓ EP-01 at S5d (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5d/zero-length 25973ms
+     ✓ EP-01/S5d/zero-area 21535ms
+     ✓ EP-01/S5d/self-touching 21028ms
+     ✓ EP-01/S5d/collinear 22342ms
+     ✓ EP-01/S5d/coincident 22839ms
+ ✓ |testkit| test/edge/standing.test.ts (10 tests) 9153ms
+   ✓ the states the 1 000-seed run found missing their homes now reach them (B3) (4)
+     ✓ EP-05/S5d at seed 3370761151 (no face whose reserves cover its land) 2392ms
+     ✓ EP-01/S5b/zero-area at seed 4289703501 (no main road at stage 2) 2099ms
+     ✓ EP-04/S5b at seed 2606651115 (no stage k ≥ 2 with N_k ≤ c) 1573ms
+     ✓ cell/bridge×frame at seed 430280188 (no crossing site beyond the frame) 3075ms
+
+ Test Files  12 passed (12)
+      Tests  87 passed (87)
+   Start at  02:42:29
+   Duration  123.06s (tests 94%, transform 4%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/others/c.26.json

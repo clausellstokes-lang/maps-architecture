@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/corridor.test.ts (32 tests) 29434ms
+   ✓ the corridor clause up to the fidelity bound (N-56 (3) Q22; C-0311) (8)
+     ✓ a cap attracted onto a trace vertex 15 cm inside the corridor: the strips commit, each side's face holding that vertex typed wall_strip 489ms
+   ✓ the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) (7)
+     ✓ seed 3443032966: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 1256ms
+     ✓ seed 3027099408: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 799ms
+     ✓ seed 1318978557: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 852ms
+     ✓ seed 3198053629: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 861ms
+     ✓ seed 957349493: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1621ms
+     ✓ seed 2306189499: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1579ms
+     ✓ seed 4102748823: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1752ms
+   ✓ a strips chain below the insertion's floor is not laid (census R-31; Q52 F) (1)
+     ✓ seed 1933152649: S3 commits (refused E_DEGENERATE `empty` before the round — the insertion of a ~15 cm inner chain), both strips typed 4087ms
+   ✓ RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) (4)
+     ✓ seed 1842059696 (stage 1, the arterial bending along the wall 10 – 47 m from its gate): no corridor point of a stop in a strip face, both sides of every enceinte typed 1551ms
+     ✓ seed 2537277803 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed 1488ms
+     ✓ seed 889845538 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed 1409ms
+     ✓ seed 1671642301 (stage 2's inner strip at the stand-in corridor's far end): no corridor point of a stop in a strip face, both sides of every enceinte typed 1502ms
+   ✓ every piece of the strip zone typed (N-28; N-22 (a); C-0311 (4)) (8)
+     ✓ seed 2704069009 (N-28 (146 cm)): no untyped face in the strip zone outside the stops' corridors 1172ms
+     ✓ seed 1793505783 (N-28 (200 cm)): no untyped face in the strip zone outside the stops' corridors 1073ms
+     ✓ seed 3435165676 (N-28 (110 cm)): no untyped face in the strip zone outside the stops' corridors 959ms
+     ✓ seed 671252167 (N-28 (163 cm)): no untyped face in the strip zone outside the stops' corridors 939ms
+     ✓ seed 3568440702 (N-28 (102 cm)): no untyped face in the strip zone outside the stops' corridors 881ms
+     ✓ seed 3709170404 (N-28 (167 cm)): no untyped face in the strip zone outside the stops' corridors 1063ms
+     ✓ seed 1149953023 (N-22 (a): a stage-1 outer face holding a vertex 50.3 cm in): no untyped face in the strip zone outside the stops' corridors 976ms
+     ✓ seed 3436289613 (N-22 (a): a face holding a vertex 50.0 cm in): no untyped face in the strip zone outside the stops' corridors 874ms
+   ✓ a face holding a vertex inside a corridor between the attraction distance and the slack is typed (N-22 (a)) (1)
+     ✓ seed 3980833922: that face is wall_strip:2-outer 734ms
+ ✓ |layout| test/enceinte/frame.test.ts (6 tests) 2742ms
+   ✓ the strips at the frame: a corridor cap on the border, and the frame refusal (2)
+     ✓ a frame-arc gate whose corridor's flat cap lies on the map border: every setback vertex inside the frame 964ms
+     ✓ given the frame, a setback vertex beyond it refuses the strips (E_INVARIANT), nothing written 1195ms
+   ✓ EP-20 seed 496296019 (wall × frame; N-54 (1) Q6) (1)
+     ✓ the seed's trace, stops and frame: the strips laid, every setback vertex inside the frame (it was 125 cm beyond) 569ms
+ ✓ |layout| test/enceinte/fwall.test.ts (12 tests) 23996ms
+   ✓ F-WALL's trace rungs (C-0085) (8)
+     ✓ a 60 m notch (narrower than twice the band) whose walls the pull brings together self-touches; the re-offset rung repairs it 2242ms
+     ✓ with a gate on the wall of a second, 70 m notch the re-offset would close over, the re-offset loses the gate and the union-simplify rung repairs the trace 2419ms
+     ✓ a trace crossing the core that neither rung repairs is refused, E_SELF_INTERSECT, nothing committed 4997ms
+     ✓ a boundary as given that touches itself (a slot 20 cm wide, a gate on its wall) is the later rungs' class: refused, the message naming notBuilt('M1') verbatim (RL2; C-0474) 6641ms
+   ✓ the pull's own crossings undone (Q122, Q88 / Q46; C-0474) (4)
+     ✓ property: on a simple ring, any pull along the normals untangles to a line no two sides of which touch (fast-check) 1313ms
+     ✓ property: the smoothing kept simple leaves a simple line simple, its pins exact (fast-check) 6187ms

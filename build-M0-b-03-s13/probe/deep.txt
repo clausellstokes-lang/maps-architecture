@@ -1,0 +1,8 @@
+holed 1 top 1 max 3
+holed 6 top 1 max 3
+holed 34 top 1 max 2
+holed 37 top 1 max 3
+holed 47 top 1 max 3
+holed 84 top 1 max 2
+holed 92 top 1 max 3
+holed 105 top 1 max 3

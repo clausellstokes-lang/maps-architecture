@@ -1,0 +1,59 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s12/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1579367150 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1579367150 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/write.test.ts (8 tests | 1 failed) 2643ms
+   ❯ S8's output made of the plan is the arena ladder's (line 1) (6)
+     × two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2615ms
+     · two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+     · the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+     · a plan without a lane writes nothing: no batch, and its records all the same
+     · the batch is the one `partition` asks for, through the runner's door where the context has one: of a district its own, of several the stage's, the limits summed
+     · a seam the plan was not handed is not passed over
+   ↓ the layout's own two tests beside the kernel's proof (line 2) (2)
+     · every face is answered for: one left out, one named twice, a block the plan does not have
+     · the lane a refusal belongs to: by the row set of the edge named; for a piece of a standing edge, and for the commit's row, the lane that ends on a point named
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > S8's output made of the plan is the arena ladder's (line 1) > two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+AssertionError: expected { …(4) } to strictly equal { …(4) }
+
+- Expected
++ Received
+
+@@ -38440,11 +38440,11 @@
+          },
+          "width": 343.65722350638254,
+        },
+      ],
+    },
+-   "root": "1799117921,2219853870,2092335676,1658583141",
++   "root": "2969073697,779701703,1424739668,2484612762",
+    "told": {
+      "W_CUT_SLID": 111,
+      "W_DEEP_SPINE_REFUSED": 73,
+    },
+    "widths": [
+
+ ❯ test/infill/plan/write.test.ts:66:41
+     64|     const tables = { interior: drawing(treatment) };
+     65|     const [a, b] = [s8(make(), false, tables), s8(make(), true, tables…
+     66|     expect({ ...b, out: plain(b.out) }).toStrictEqual(a);
+       |                                         ^
+     67|     // Something of each was there.
+     68|     const { infill, lanes, blocks } = b.out;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (5)
+      Tests  1 failed (8)
+   Start at  10:26:25
+   Duration  6.08s (transform 47%, tests 45%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.76s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/mut/L1-8.json

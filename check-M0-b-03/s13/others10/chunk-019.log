@@ -1,0 +1,71 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/tx/forms.test.ts (39 tests) 382ms
+stdout | test/tx/oracle.test.ts > the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact > PLAT_FUZZ_RUNS batches (10) with the frame observer on
+oracle: 10 batches, 10 committed, 0 refused, 0 thrown, 3 partitions rebuilt, 0 s; marks {"batch":20,"op":40,"dry-run":4} compared {"batch":15,"op":20,"dry-run":4}; ops [["claimSubFace",4],["kerb",4],["splitFace",8]]; undone []
+
+ ✓ |kernel| test/tx/oracle.test.ts (1 test) 229ms
+ ✓ |kernel| test/tx/refused.test.ts (10 tests) 91ms
+ ✓ |kernel| test/tx/savepoint.test.ts (47 tests) 2608ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 1934ms
+ ✓ |kernel| test/tx/shape.test.ts (30 tests) 615ms
+stdout | test/tx/write-door.test.ts > the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts > every store into a column is the door's or an allowlisted one, and no allowlist entry is stale
+write-door guard: 595 files, 169 column stores; allowlisted by function: 
+packages/kernel/src/index/spatial.ts:204 [bulk] (attachIndex) p.indexHome.vertex.fill(-1)
+packages/kernel/src/index/spatial.ts:205 [bulk] (attachIndex) p.indexHome.edge.fill(-1)
+packages/kernel/src/index/spatial.ts:206 [bulk] (attachIndex) col.fill(-1)
+packages/layout/src/pipeline/runner.ts:379 [store] (run > batch) p.faces[lv.level].stage[f] = rank
+
+ ✓ |kernel| test/tx/write-door.test.ts (3 tests) 7154ms
+   ✓ the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts (2)
+     ✓ every store into a column is the door's or an allowlisted one, and no allowlist entry is stale 6561ms
+   ✓ the guard's mutants: a planted probe read through the same compiler host (1)
+     ✓ names every form — dotted, compound, ++, chained index, alias, destructured alias, for-of alias, bulk, subarray view, a column passed to a storing helper, replacement, and a store under a non-kernel package — and never a door call or a count 589ms
+ ✓ |kernel-tiny| test/tx/forms.test.ts (39 tests) 363ms
+stdout | test/tx/oracle.test.ts > the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact > PLAT_FUZZ_RUNS batches (10) with the frame observer on — tiny tables
+oracle (tiny): 10 batches, 8 committed, 2 refused, 0 thrown, 2 partitions rebuilt, 0 s; marks {"batch":20,"op":32,"dry-run":0} compared {"batch":15,"op":26,"dry-run":0}; ops [["reown",2],["ring",4],["warp moved",4]]; undone [["compact faces[1].holes",4],["grow faces[1]",8],["grow faces[1].holes",4],["grow faces[2]",4],["grow pairs",28],["grow role rows",44],["grow vertices",24],["rehash faces[1].ownerHead",2],["rehash handles.slots",13],["rehash roles.head",13],["replace faces[1].holesStart",8],["replace faces[1].kind",8],["replace faces[1].nextOfOwner",8],["replace faces[1].owner",8],["replace faces[1].ownerHead.head",2],["replace faces[1].parent",8],["replace faces[1].stage",8],["replace faces[2].holesStart",4],["replace faces[2].kind",4],["replace faces[2].nextOfOwner",4],["replace faces[2].owner",4],["replace faces[2].parent",4],["replace faces[2].stage",4],["replace handles.hash",6],["replace handles.start",6],["replace handles.units",11],["replace indexHome.edge",28],["replace indexHome.face[1]",8],["replace indexHome.face[2]",4],["replace indexHome.vertex",24],["replace roles.edgeFirst",28],["replace roles.entity",44],["replace roles.head.first",13],["replace roles.head.k1",13],["replace roles.level",44],["replace roles.nextInSet",44],["replace roles.nextSameKey",44],["replace roles.ordinal",44],["replace roles.vertexFirst",24]]
+
+ ❯ |kernel-tiny| test/tx/oracle.test.ts (1 test | 1 failed) 176ms
+   ❯ the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact (1)
+     × PLAT_FUZZ_RUNS batches (10) with the frame observer on — tiny tables 174ms
+ ✓ |kernel-tiny| test/tx/refused.test.ts (10 tests) 119ms
+ ✓ |kernel-tiny| test/tx/savepoint.test.ts (47 tests) 2624ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 1882ms
+ ✓ |kernel-tiny| test/tx/shape.test.ts (30 tests) 572ms
+stdout | test/tx/write-door.test.ts > the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts > every store into a column is the door's or an allowlisted one, and no allowlist entry is stale
+write-door guard: 595 files, 169 column stores; allowlisted by function: 
+packages/kernel/src/index/spatial.ts:204 [bulk] (attachIndex) p.indexHome.vertex.fill(-1)
+packages/kernel/src/index/spatial.ts:205 [bulk] (attachIndex) p.indexHome.edge.fill(-1)
+packages/kernel/src/index/spatial.ts:206 [bulk] (attachIndex) col.fill(-1)
+packages/layout/src/pipeline/runner.ts:379 [store] (run > batch) p.faces[lv.level].stage[f] = rank
+
+ ✓ |kernel-tiny| test/tx/write-door.test.ts (3 tests) 7335ms
+   ✓ the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts (2)
+     ✓ every store into a column is the door's or an allowlisted one, and no allowlist entry is stale 6750ms
+   ✓ the guard's mutants: a planted probe read through the same compiler host (1)
+     ✓ names every form — dotted, compound, ++, chained index, alias, destructured alias, for-of alias, bulk, subarray view, a column passed to a storing helper, replacement, and a store under a non-kernel package — and never a door call or a count 580ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel-tiny| test/tx/oracle.test.ts > the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact > PLAT_FUZZ_RUNS batches (10) with the frame observer on — tiny tables
+AssertionError: marks compared for dry-run frames: expected 0 to be greater than 0
+ ❯ test/tx/oracle.test.ts:402:91
+    400|     if (throws.length > 0) console.log(`oracle: throws (informative; a…
+    401|     expect(st.failures.slice(0, 10)).toEqual([]);
+    402|     for (const k of FRAME_KINDS) expect(st.compared[k], `marks compare…
+       |                                                                                           ^
+    403|     if (TINY_TABLES) for (const k of TINY_UNDONE) expect(st.undone.get…
+    404|   }, 3_600_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  1 failed | 259 passed (260)
+   Start at  07:45:42
+   Duration  33.08s (tests 71%, transform 15%, import 12%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/others10/chunk-019.json

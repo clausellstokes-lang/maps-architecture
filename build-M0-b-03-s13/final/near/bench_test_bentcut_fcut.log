@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/bentcut/fcut.test.ts (12 tests) 6882ms
+   ✓ the F-CUT counters (2)
+     ✓ reproduce run to run (seeded): the same faces give the same records and the same fold 729ms
+     ✓ the bounded run’s depth-0 ladder is the whole run’s: the same rungs, kernel calls, outcome and faces left 1296ms
+   ✓ the substitution residue per district (soft ≤ 5 %, reported) (2)
+     ✓ on whole districts of the faces: each share is residue / built, flagged above 5 % 4094ms
+   ✓ F-CUT on the PR tier’s sample (2)
+     ✓ the ladder ends in ≤ 6 kernel calls and the face count never decreases (60 concave and holed faces) 388ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  00:34:58
+   Duration  13.71s (tests 51%, transform 42%, import 7%)
+
+  Transform  |bench| transforming modules took 5.63s · 42% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/bench_test_bentcut_fcut.json

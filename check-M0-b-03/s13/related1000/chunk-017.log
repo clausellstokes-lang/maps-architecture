@@ -1,0 +1,53 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |model| test/records/records.test.ts (5 tests) 7ms
+ ✓ |model| test/schema/schema.test.ts (5 tests) 13ms
+ ✓ |testkit| test/edge/repins.test.ts (29 tests) 33706ms
+   ✓ every refused-safe cell, re-pinned on a named seed of the committed tree (B4, Q14) (18)
+     ✓ every named seed of every rare pin refuses with the pin's code on its first state, the arena put back (c2-1) 1841ms
+     ✓ EP-01/S1/self-touching at seed 2893352673: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 304ms
+     ✓ EP-01/S3/zero-length at seed 2376620364: refused-safe E_DEGENERATE, the arena bit-identical to the stage's start 506ms
+     ✓ EP-01/S3/zero-area at seed 642402145: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 393ms
+     ✓ EP-01/S3/self-touching at seed 2065051154: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 361ms
+     ✓ EP-01/S3/collinear at seed 2401321442: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 379ms
+     ✓ EP-01/S5a/zero-length at seed 1924675773: refused-safe E_DEGENERATE, the arena bit-identical to the stage's start 951ms
+     ✓ EP-01/S5a/zero-area at seed 2829448911: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1229ms
+     ✓ EP-01/S5a/self-touching at seed 3380957245: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 917ms
+     ✓ EP-01/S5a/collinear at seed 716606205: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1100ms
+     ✓ EP-01/S5b/zero-length at seed 3504584308: refused-safe E_DEGENERATE, the arena bit-identical to the stage's start 2074ms
+     ✓ EP-01/S5b/self-touching at seed 1745954339: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1814ms
+     ✓ EP-01/S6/zero-area at seed 3899199413: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1775ms
+   ✓ the outcomes the round names, re-pinned to the committed stages (N-56 (6), J267, Q22) (6)
+     ✓ EP-01/S6/self-touching at 2191303060 is absorbed (M0-e-04 s2: the collinear ring N-56 (2) read as a refusal) 1198ms
+     ✓ EP-01/S6/self-touching at 4101706098, 2461000155 and 3009257304 and EP-01/S6/coincident at 2708765650 and 14238338 — the seeds once pinned refused-safe — are absorbed on their first state (M0-e-04 S4's buffer rung C-0458; Q140, J691: both cells 1 000 of 1 000 on the landed tree) 7362ms
+     ✓ EP-01/S5a/coincident at the five seeds once pinned refused-safe is absorbed on its first state (M0-a-05 S9's declared shift, RQ3, item 130 (e); Q106) 4112ms
+     ✓ EP-01/S5a/coincident at Q22's seeds 3443032966 and 2300104848 is absorbed on its first state (M0-c-02 s3) 1258ms
+   ✓ bridge × frame where S4 builds a span (the hardening round S1, note 5) (3)
+     ✓ cell/bridge×frame at 22: a span built, both deck ends inside the frame, a site beyond it never spanned 535ms
+     ✓ cell/bridge×frame at 3418200249: a span built, both deck ends inside the frame, a site beyond it never spanned 513ms
+     ✓ cell/bridge×frame at 2148998138: a span built, both deck ends inside the frame, a site beyond it never spanned 2582ms
+   ✓ J264's census on the named lawful-input refusals (C-0342 (2), (3)) (2)
+     ✓ Q37's three seeds 957349493, 2306189499 and 4102748823: EP-01/S5a/coincident commits on its first state (M0-c-02 s5) 1975ms
+ ✓ |testkit| test/ladders/chain-bugs.test.ts (1 test) 4015ms
+   ✓ a chain fixture’s run carries its chain’s bugs (hardening round S2, notes row 2) (1)
+     ✓ wall/redraw’s run leaves bugs 1 beside its rung leaf; stageLadderCoverage over that row alone reports bugs 1, not covered 4013ms
+ ✓ |testkit| test/ladders/chain.test.ts (7 tests) 39571ms
+   ✓ the replaced adapters reproduce the registered ones (no option) (2)
+     ✓ the small flat town (60 ha walled, seed 1) through S8: S3, S4, S5, S6 with the fields, S8 replaced — the same digests and report 11253ms
+     ✓ the small river town (seed 2) through S4: S3 and S4 replaced over S1’s river and crossing sites — the same digests and report 17833ms
+   ✓ the cut and the overrides (3)
+     ✓ cut after S3: every base stage stays in the order, S4 – S8 write nothing, their stage-end digests S3’s 1382ms
+     ✓ S8’s district filter keeps the named district alone 4616ms
+   ✓ the quarters of a chain through S8 (M0-b-03, hardening round S13, line 5; J866) (1)
+     ✓ the chain’s own S6 step records the order of the town’s quarters, and S8 is handed each at its place in it, with the bands of that place and not of its mean 4478ms
+ ✓ |testkit| test/ladders/coverage.test.ts (17 tests) 141520ms
+   ✓ the combined report (C-0109) (5)
+     ✓ every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered 141138ms
+
+ Test Files  6 passed (6)
+      Tests  64 passed (64)
+   Start at  07:04:09
+   Duration  229.05s (tests 96%, transform 3%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/related1000/chunk-017.json

@@ -1,0 +1,14 @@
+relief-3000 26 block block:aym6t75cymd7h how unresolved seeds 1 land  s9 ok true face m2 65427.5
+  recorded 208 pts 62775 m2 recorded:0 exact:0 exactClosed:0 served:64 s9:64
+  exact 208 pts 62775 m2 recorded:0 exact:0 exactClosed:0 served:64 s9:64
+  exactClosed 208 pts 62775 m2 recorded:0 exact:0 exactClosed:0 served:64 s9:64
+  served 214 pts 62781.1 m2 recorded:64 exact:64 exactClosed:64 served:0 s9:1
+  s9 287 pts 62781.1 m2 recorded:64 exact:64 exactClosed:64 served:1 s9:0
+  TIP exact beyond s9 (cm, x, y) 5 -58167 8849 | s9 beyond exact 800 -59879 -8189 | district district:0x810g14d7hdt | l1 face corners 266
+relief-3000 26 block block:93qwn9ck373ks how stop seeds 1 land  s9 ok true face m2 89.6
+  recorded 4 pts 3.9 m2 recorded:0 exact:0 exactClosed:0 served:9 s9:9
+  exact 4 pts 3.9 m2 recorded:0 exact:0 exactClosed:0 served:9 s9:9
+  exactClosed 4 pts 3.9 m2 recorded:0 exact:0 exactClosed:0 served:9 s9:9
+  served 3 pts 3.5 m2 recorded:9 exact:9 exactClosed:9 served:0 s9:0
+  s9 3 pts 3.5 m2 recorded:9 exact:9 exactClosed:9 served:0 s9:0
+  TIP exact beyond s9 (cm, x, y) 9 62865 -10835 | s9 beyond exact 1 62859 -10845 | district district:4n5jpr9q6301t | l1 face corners 6

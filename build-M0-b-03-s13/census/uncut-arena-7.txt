@@ -1,0 +1,12 @@
+relief-3000 7 arena block:8xwckqgvrn3b8 area 19121 depth 6 {"antenna:none":1,"a:crossing":3,"b:crossing":1,"c:crossing":530,"c:landing":60,"unresolved:ladder":1}
+  l1 rings 131pts 20306m2
+  outline m by role {"way":449,"district_bound+way":41,"district_bound+wall":270,"setback":835} covered {"district_bound+wall under way:7 w1067":8,"district_bound+wall under way:10 w800":8}
+relief-3000 7 arena block:5w6psp3kz4f7g area 34084 depth 0 {"pre:crossing":1,"antenna:none":1,"a:crossing":2,"a:width":1,"b:crossing":1,"c:crossing":307,"unresolved:ladder":1}
+  l1 rings 147pts 36875m2
+  outline m by role {"setback":668,"way":549,"district_bound+wall":508,"district_bound+setback":268,"district_bound+way":224} covered {"setback under way:15 w800":10}
+relief-3000 7 arena block:f36sw1zht9jve area 47560 depth 1 {"pre:kerb-arrival":1,"a:E_NOT_TWO_CROSSINGS":3,"b:kerb-arrival":1,"c:E_NOT_TWO_CROSSINGS":397,"c:squared-E_NOT_TWO_CROSSINGS":1,"unresolved:ladder":1}
+  l1 rings 94pts 50556m2; 124pts 0m2
+  outline m by role {"way":640,"district_bound+wall":510,"district_bound+way":44,"setback":1086} covered {"district_bound+wall under way:16 w1000":7,"district_bound+wall under way:4 w1133":19}
+relief-3000 7 arena block:5jnmstz8jbkfq area 72481 depth 1 {"pre:landing":1,"antenna:none":1,"a:crossing":3,"b:crossing":1,"c:crossing":437,"unresolved:ladder":1}
+  l1 rings 182pts 74161m2
+  outline m by role {"way":121,"district_bound+setback":475,"district_bound+wall":521,"district_bound+way":303,"setback":988} covered {"district_bound+wall under way:11 w1000":20,"setback under way:1jcbazyhr9p6t w307.62809078302394":4}

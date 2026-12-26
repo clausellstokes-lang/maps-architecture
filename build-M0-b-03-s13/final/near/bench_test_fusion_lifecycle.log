@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/fusion/lifecycle.test.ts (2 tests) 595ms
+   ✓ the generated lifecycle is the model's in every harness (§2.8) (2)
+     ✓ no source under bench/src spells an object with existence: 'generated' 588ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:32:44
+   Duration  1.43s (tests 49%, import 39%, transform 9%, setup 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/bench_test_fusion_lifecycle.json

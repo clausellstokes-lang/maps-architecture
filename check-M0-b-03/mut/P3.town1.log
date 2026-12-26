@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2032380544 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2032380544 draws the same cases (Q96, C-0057)
+ ❯ |bench| test/plan-first/written-integrated.test.ts (13 tests | 1 failed | 12 skipped) 7827ms
+   ❯ integrated: a plan loaded is the plan written by the arena's doors (13)
+     × seed 4 7825ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 4
+AssertionError: expected [ true, false, true, true, true, …(3) ] to deeply equal [ true, true, true, true, true, …(3) ]
+
+- Expected
++ Received
+
+  [
+    true,
+-   true,
+-   true,
++   false,
+    true,
+    true,
+    true,
++   false,
+    true,
+    true,
+  ]
+
+ ❯ test/plan-first/writtenTowns.ts:27:40
+     25|     // At each district's turn.
+     26|     const [a, b] = [LOADER, CHAINS].map((write) => derived(kind, seed,…
+     27|     expect(a.results.map((r) => r.ok)).toEqual(a.results.map(() => tru…
+       |                                        ^
+     28|     expect(differences(a.out, b.out)).toEqual([]);
+     29|     expect(a.root).toBe(b.root);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  12:19:55
+   Duration  12.65s (tests 63%, transform 32%, import 5%)
+
+  Transform  |bench| transforming modules took 3.96s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

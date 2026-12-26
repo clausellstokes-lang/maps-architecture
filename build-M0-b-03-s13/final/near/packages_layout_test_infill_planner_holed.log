@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/planner/holed.test.ts (8 tests) 146ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  00:37:35
+   Duration  2.82s (transform 81%, import 12%, tests 5%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.15s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_infill_planner_holed.json

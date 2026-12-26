@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s12/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1748686388 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1748686388 draws the same cases (Q96, C-0057)
+ ✓ |bench| test/plan-first/written-fusion.test.ts > fusion: a plan loaded is the plan written by the arena's doors > seed 87 95140ms
+stdout | test/plan-first/written-fusion.test.ts > fusion: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, fusion: {"districts":33,"lanes":1344,"groups":5,"late":22,"pieces":1377,"moved":7,"seeds":3,"since":0}
+
+ ✓ |bench| test/plan-first/written-fusion.test.ts > fusion: a plan loaded is the plan written by the arena's doors > none of it empty 6ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  11:16:51
+   Duration  100.17s (tests 95%, transform 4%, import 1%)
+

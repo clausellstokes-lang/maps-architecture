@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |model| test/digest/canonical.test.ts (2 tests) 6ms
+ ✓ |model| test/digest/leaf.test.ts (19 tests) 40ms
+ ✓ |model| test/digest/model.test.ts (64 tests) 1074ms
+ ✓ |model| test/digest/records.test.ts (9 tests) 11255ms
+   ✓ the synthetic schema-shaped CITY workload (C-0015) (2)
+     ✓ runs: both trees built, finalised and recomputed, equal 4483ms
+   ✓ the bars' harness and record shape (timing phase only) (1)
+     ✓ emits its record, stamped contended here, with the oracle run alongside 3261ms
+   ✓ naming records and the persisted roots (2)
+     ✓ the persisted roots of syntheticCity(1) are the golden's: the model root and layers, the records root and nodes (N-c1-3) 3142ms
+ ✓ |model| test/records/records.test.ts (5 tests) 9ms
+ ✓ |model| test/schema/schema.test.ts (5 tests) 15ms
+
+ Test Files  6 passed (6)
+      Tests  104 passed (104)
+   Start at  06:40:50
+   Duration  18.13s (tests 72%, transform 16%, import 11%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/near/chunk-016.json

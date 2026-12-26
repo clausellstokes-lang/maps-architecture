@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1640208011 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1640208011 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/planner/fillet.test.ts (10 tests | 2 failed) 421ms
+   ❯ T38-1: fillets on lane and street cuts only (2)
+     × a way cut rounds some kept corners on the face set and keeps the rest sharp by the draw 28ms
+   ❯ the width of the corner rule: cut.arc.frontageFactor times w_min, once (M0-b-03, hardening round S13, line 2; J857) (1)
+     × the chance to stay sharp and the least chord both take 1.75 w_min, read from the table; with a factor of 1 they are w_min's 34ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/planner/fillet.test.ts > T38-1: fillets on lane and street cuts only > a way cut rounds some kept corners on the face set and keeps the rest sharp by the draw
+AssertionError: expected 418.54707237294195 to be greater than or equal to 699.999999999
+ ❯ checkArc test/infill/planner/support.ts:89:49
+     87|   // Chords no shorter than w_min or the lattice minimum edge.
+     88|   for (let i = 0; i + 1 < arcPts.length; i += 1) {
+     89|     expect(norm(sub(arcPts[i + 1], arcPts[i]))).toBeGreaterThanOrEqual…
+       |                                                 ^
+     90|   }
+     91| }
+ ❯ test/infill/planner/fillet.test.ts:61:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/planner/fillet.test.ts > the width of the corner rule: cut.arc.frontageFactor times w_min, once (M0-b-03, hardening round S13, line 2; J857) > the chance to stay sharp and the least chord both take 1.75 w_min, read from the table; with a factor of 1 they are w_min's
+AssertionError: expected 400 to be 700 // Object.is equality
+
+- Expected
++ Received
+
+- 700
++ 400
+
+ ❯ test/infill/planner/fillet.test.ts:96:54
+     94|       expect([sharp.length > 3, round.length > 10], String(width)).toE…
+     95|       for (const { s, l, fl } of met) expect(fl.pSharp).toBeCloseTo(s …
+     96|       for (const { fl } of sharp) expect(fl.chordCm).toBe(width);
+       |                                                      ^
+     97|       for (const { fl } of round) for (let i = 0; i + 1 < fl.arc.lengt…
+     98|       expect(round.some(({ fl }) => fl.arc.some((q, i) => i > 0 && nor…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  04:45:55
+   Duration  4.33s (transform 76%, import 13%, tests 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.11s · 76% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,12 @@
+packages/kernel/test/arr/bands/shadow.test.ts
+packages/kernel/test/arr/booleans-buffers/booleans.test.ts
+packages/kernel/test/arr/booleans-buffers/buffer.test.ts
+packages/kernel/test/arr/booleans-buffers/growth.test.ts
+packages/kernel/test/arr/booleans-buffers/inset-bisection.test.ts
+packages/kernel/test/arr/booleans-buffers/offset-inset.test.ts
+packages/kernel/test/arr/booleans-buffers/onepass.test.ts
+packages/kernel/test/arr/booleans-buffers/second-try.test.ts
+packages/kernel/test/digest/levelDigest.test.ts
+packages/kernel/test/dmath/properties.test.ts
+packages/kernel/test/dmath/readers.test.ts
+packages/kernel/test/facade/facade.test.ts

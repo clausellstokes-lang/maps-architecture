@@ -1,0 +1,43 @@
+[
+  [ 'lo a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 1 blocks 2', 7 ],   [ 'lo a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 10 blocks 3', 5 ],
+  [ 'lo a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 0 blocks 2', 3 ],   [ 'lo a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 2 blocks 2', 7 ],
+  [ 'lo a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 11 blocks 3', 1 ],  [ 'lo a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 14 blocks 4', 1 ],
+  [ 'lo a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 3 blocks 3', 2 ],   [ 'lo a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 3 blocks 2', 2 ],
+  [ 'lo a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 9 blocks 3', 3 ],   [ 'lo a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 18 blocks 3', 1 ],
+  [ 'lo a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 9 blocks 4', 1 ],   [ 'lo a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 6 blocks 3', 1 ],
+  [ 'lo a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 16 blocks 3', 1 ],  [ 'lo a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 17 blocks 3', 1 ],
+  [ 'lo a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 15 blocks 3', 1 ],  [ 'lo a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 4 blocks 2', 1 ],
+  [ 'lo a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 5 blocks 3', 1 ],   [ 'lo a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 22 blocks 3', 1 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 6 blocks 3', 7 ],   [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 1 blocks 2', 58 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 0 blocks 2', 36 ],  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 5 blocks 3', 13 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 2 blocks 2', 31 ],  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 10 blocks 3', 15 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 3 blocks 3', 11 ],  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 3 blocks 2', 25 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 13 blocks 4', 7 ],  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 18 blocks 4', 5 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 6 blocks 4', 2 ],   [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 4 blocks 3', 21 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 9 blocks 3', 15 ],  [ 'hi a0r a1r a2s | 9 blocks 1', 16 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 4 blocks 2', 12 ],  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 15 blocks 3', 6 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 13 blocks 3', 5 ],  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 21 blocks 3', 2 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 12 blocks 3', 10 ], [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 8 blocks 4', 7 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 22 blocks 4', 3 ],  [ 'hi a0r a1r a2s | 26 blocks 4', 1 ],
+  [ 'hi a0r a1s | 8 blocks 1', 2 ],                               [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 16 blocks 3', 5 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 26 blocks 4', 1 ],  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 11 blocks 3', 8 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 7 blocks 3', 4 ],   [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 19 blocks 4', 1 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 6 blocks 2', 2 ],   [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 17 blocks 3', 2 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 20 blocks 4', 1 ],  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 16 blocks 4', 2 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 14 blocks 3', 1 ],  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 22 blocks 3', 1 ],
+  [ 'hi a0r a1r a2s | 14 blocks 4', 1 ],                          [ 'hi a0r a1r a2s | 18 blocks 5', 1 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 18 blocks 3', 2 ],  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 5 blocks 2', 1 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 7 blocks 4', 2 ],   [ 'hi a0r a1r a2s | 13 blocks 2', 1 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 8 blocks 3', 2 ],   [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 12 blocks 4', 1 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 15 blocks 4', 1 ],  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 25 blocks 4', 2 ],
+  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 31 blocks 4', 2 ],  [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 9 blocks 4', 1 ],
+  [ 'hi a0r a1r a2s | 25 blocks 4', 1 ],                          [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 19 blocks 3', 2 ],
+  [ 'hi a0r a1r a2s | 17 blocks 4', 1 ],                          [ 'hi a0r a1r a2r b0r c0r0 c0r1 c0r2 c0c3 | 10 blocks 4', 1 ]
+]
+[{"face":"face:242h2km49qfs4","attempt":0,"rung":"a","outcome":"refused","why":"holes","key":"S8/cut.t@face:242h2km49qfs4","turnCdeg":0},{"face":"face:242h2km49qfs4","attempt":1,"rung":"a","outcome":"refused","why":"holes","key":"S8/cut.t@face:242h2km49qfs4/a=1","turnCdeg":3600},{"face":"face:242h2km49qfs4","attempt":2,"rung":"a","outcome":"refused","why":"holes","key":"S8/cut.t@face:242h2km49qfs4/a=2","turnCdeg":7200},{"face":"face:242h2km49qfs4","attempt":0,"rung":"b","outcome":"refused","why":"holes"},{"face":"face:242h2km49qfs4","attempt":0,"rung":"c","outcome":"refused","why":"kerb-arrival","slide":0},{"face":"face:242h2km49qfs4","attempt":0,"rung":"c","outcome":"refused","why":"kerb-arrival","slide":1},{"face":"face:242h2km49qfs4","attempt":0,"rung":"c","outcome":"refused","why":"kerb-arrival","slide":2},{"face":"face:242h2km49qfs4","rung":"c","attempt":0,"outcome":"cut","slide":3},{"face":"face:f33kkem8emrp7","rung":"deep","attempt":0,"outcome":"refused","why":"crossing"}]
+[{"face":"face:242h2km49qfs4","lineage":[144424740,571089565],"key":"S8/cut.stop@face:242h2km49qfs4","uniforms":[0.7148839831352234,0.6805749535560608,0.3247140049934387,0.4606785774230957],"g":0.0904257595539093,"tauCm":5107.452823690936,"minorCm":11200,"eLoCm":4841.947852760736,"eHiCm":8737.960122699387,"outcome":"cut"},{"face":"face:b35egsm13b46r","lineage":[37064920,2979385549],"key":"S8/cut.stop@face:b35egsm13b46r","uniforms":[0.3503648638725281,0.1566143035888672,0.36823487281799316,0.5958461165428162],"g":0.2644699215888977,"tauCm":5660.144752189393,"minorCm":5443.962840787736,"eLoCm":4841.947852760736,"eHiCm":8737.960122699387,"outcome":"block"},{"face":"face:f33kkem8emrp7","lineage":[283796167,4052644725],"key":"S8/cut.stop@face:f33kkem8emrp7","uniforms":[0.8085748553276062,0.9592393636703491,0.21333861351013184,0.6997503042221069],"g":0.34045156836509705,"tauCm":5919.819550029367,"minorCm":5255.996511927701,"eLoCm":4841.947852760736,"eHiCm":8737.960122699387,"outcome":"block"}] { W_CUT_SLID: 3, W_DEEP_SPINE_REFUSED: 1 } [ [ 0, 'cut', 2 ], [ 1, 'block', 1 ], [ 1, 'block', 1 ] ]
+area/bound 1.1569224276297714 0.6501848594791614
+nopads [{"key":"S8/cut.t@face:242h2km49qfs4","turnCdeg":0,"face":"face:242h2km49qfs4","rung":"a","attempt":0,"outcome":"cut"},{"key":"S8/cut.t@face:b35egsm13b46r","turnCdeg":0,"face":"face:b35egsm13b46r","rung":"a","attempt":0,"outcome":"cut"},{"face":"face:16wvt0zh89rkj","rung":"deep","attempt":0,"outcome":"refused","why":"width"},{"key":"S8/cut.t@face:dejgp69qb07zr","turnCdeg":0,"face":"face:dejgp69qb07zr","rung":"a","attempt":0,"outcome":"cut"}]
+straight [{"face":"face:242h2km49qfs4","attempt":0,"rung":"a","outcome":"refused","why":"holes","key":"S8/cut.t@face:242h2km49qfs4","turnCdeg":0},{"face":"face:242h2km49qfs4","attempt":1,"rung":"a","outcome":"refused","why":"holes","key":"S8/cut.t@face:242h2km49qfs4/a=1","turnCdeg":3600},{"face":"face:242h2km49qfs4","attempt":2,"rung":"a","outcome":"refused","why":"holes","key":"S8/cut.t@face:242h2km49qfs4/a=2","turnCdeg":7200},{"face":"face:242h2km49qfs4","attempt":0,"rung":"b","outcome":"refused","why":"holes"},{"face":"face:242h2km49qfs4","rung":"c","attempt":0,"outcome":"cut"},{"face":"face:f33kkem8emrp7","rung":"deep","attempt":0,"outcome":"refused","why":"crossing"}]
+hex a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,deep0 13
+above 106 1.1594574972296543 7

@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/sharedVertex.test.ts (25 tests) 18462ms
+   ✓ the gap a spine’s end slides by reads the portals of every seam chain through its end vertices (N-57 (1)(a)) (10)
+     ✓ S8 on the bend (seed 7): every lane end near V stands the gap from the portal 44 cm past it, through V, and one that slid no more than that (Q108), and the row holds 3955ms
+     ✓ S8 on the bend with the portal 990 cm past V, nearly the whole gap (seed 7): the reach at V keeps its floor — no lane is laid at V — and the row holds 2407ms
+     ✓ S8 on the bend (seed 13): every lane end near V stands the gap from the portal 44 cm past it, through V, and one that slid no more than that (Q108), and the row holds 2405ms
+     ✓ S8 on the bend with the portal 990 cm past V, nearly the whole gap (seed 13): the reach at V keeps its floor — no lane is laid at V — and the row holds 2057ms
+   ✓ the antenna split keeps the portal gap at its tip (N-57 (1)(a); the smoke’s seeds 20, 39, 44, 23 (i)) (3)
+     ✓ S8 commits and its row holds (before this round: refused, a gap of 44 cm): the tip is refused, no lane starts there 1224ms
+     ✓ with no portal near the tip the antenna split starts at the tip and names the earlier stage’s junction there 1201ms
+   ✓ an end on the junction of an interior way and a boundary arterial reads the arterial (N-57 (1)(b); seed 23 (ii)) (5)
+     ✓ S8 on it commits and its row holds 959ms
+   ✓ the gap readings sized by both lanes, and the insertion read reached (N-23 (c), (d); queue row L25) (3)
+     ✓ with the planner’s and the ladder’s portal readings switched off (a test seam), only the insertion read keeps the gap: the tip’s lane is taken out again, S8 commits and its row holds (K12, K22) 1276ms
+   ✓ a lane end on a vertex two seam chains of the district share goes under the planned spine’s seam (N-23 (b), K21) (1)
+     ✓ the antenna’s lane ends on V and its portal is in way:b’s seam (the planned spine first), not way:a’s; the row holds 2723ms
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  11:23:07
+   Duration  22.86s (tests 81%, transform 16%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/near/f037.json

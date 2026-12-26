@@ -1,0 +1,46 @@
+clean 0 ['Tests  216 passed (216)']
+L1a prosperous, rich at 49, 67.5 KILLED 1
+     test/data/tables.test.ts > the cells of version 2 (C-0780) > granularity.json: version 2 and the four rows' plot depths
+L1b poor lower end 12 KILLED 1
+     test/data/tables.test.ts > the cells of version 2 (C-0780) > granularity.json: version 2 and the four rows' plot depths
+L1c version 1 KILLED 4
+     test/data/golden.test.ts > golden hash of every data file > granularity.json: at its pinned version its bytes are the pinned bytes
+     test/data/tables.test.ts > granularity.json and faces.json (§4.7) > holds the four rows (frontage and depth bands, join maximum, vacancy share) at any version, and their default values at it
+     test/data/tables.test.ts > the cells of version 2 (C-0780) > granularity.json: version 2 and the four rows' plot depths
+     test/data/tables.test.ts > the hand-over law over the shipped tables (C-0416) > holds every shipped table to it: a handed-over table equals its version-1 copy at its golden version and keeps
+L1d one provenance architecture KILLED 2
+     test/data/tables.test.ts > the cells of version 2 (C-0780) > granularity.json: version 2 and the four rows' plot depths
+     test/data/tables.test.ts > the hand-over law over the shipped tables (C-0416) > holds every shipped table to it: a handed-over table equals its version-1 copy at its golden version and keeps
+L2a poor court +0.01, back lane -0.01 KILLED 1
+     test/data/tables.test.ts > the cells of version 2 (C-0780) > interior.json: version 2 and the four rows' shares, rich's through alley left at 0 and 'own'
+L2b modest sums to 1.001 KILLED 2
+     test/data/tables.test.ts > cut.json and interior.json (§4.6) > holds the deep-interior shares (each row summing to one), the reach weights and the hidden-share targets at any version, and th
+     test/data/tables.test.ts > the cells of version 2 (C-0780) > interior.json: version 2 and the four rows' shares, rich's through alley left at 0 and 'own'
+L2c rich through alley re-signed KILLED 1
+     test/data/tables.test.ts > the cells of version 2 (C-0780) > interior.json: version 2 and the four rows' shares, rich's through alley left at 0 and 'own'
+L3a the list ignored KILLED 4
+     test/data/tables.test.ts > a run item's hand-over keeps the tests green and the invariants bite > M0-c-07a: the fitted deep-interior shares: past the golden version, the invariants hold, the
+     test/data/tables.test.ts > a run item's hand-over keeps the tests green and the invariants bite > a hand-over that moves a cell outside its hand-over is refused past the golden version, re-s
+     test/data/tables.test.ts > a run item's hand-over keeps the tests green and the invariants bite > a run item that changes or loses one of the item's own cells, or adds another cell to a band
+     test/data/tables.test.ts > the hand-over law over the shipped tables (C-0416) > holds every shipped table to it: a handed-over table equals its version-1 copy at its golden version and keeps
+L3b the list as any cell of the row KILLED 1
+     test/data/tables.test.ts > a run item's hand-over keeps the tests green and the invariants bite > a run item that changes or loses one of the item's own cells, or adds another cell to a band
+L3c one value turned in the table KILLED 2
+     test/data/tables.test.ts > the cells of version 2 (C-0780) > interior.json: a refused back lane may fall to an alley in the squalid, poor, modest and comfortable bands alone
+     test/data/tables.test.ts > the hand-over law over the shipped tables (C-0416) > holds every shipped table to it: a handed-over table equals its version-1 copy at its golden version and keeps
+L3d one value turned in the list KILLED 1
+     test/data/tables.test.ts > the hand-over law over the shipped tables (C-0416) > holds every shipped table to it: a handed-over table equals its version-1 copy at its golden version and keeps
+L3e one value turned in both KILLED 1
+     test/data/tables.test.ts > the cells of version 2 (C-0780) > interior.json: a refused back lane may fall to an alley in the squalid, poor, modest and comfortable bands alone
+L3f the loss not asked KILLED 1
+     test/data/tables.test.ts > a run item's hand-over keeps the tests green and the invariants bite > a run item that changes or loses one of the item's own cells, or adds another cell to a band
+L3g the content not asked KILLED 1
+     test/data/tables.test.ts > a run item's hand-over keeps the tests green and the invariants bite > a run item that changes or loses one of the item's own cells, or adds another cell to a band
+L4a flag false KILLED 1
+     test/data/tables.test.ts > the cells of version 2 (C-0780) > cut.json: version 2, the corner rule's width factor and the smallest kept bend with its MFCG preset
+L4b value 1.7 KILLED 1
+     test/data/tables.test.ts > the cells of version 2 (C-0780) > cut.json: version 2, the corner rule's width factor and the smallest kept bend with its MFCG preset
+L4c unit m KILLED 1
+     test/data/tables.test.ts > the cells of version 2 (C-0780) > cut.json: version 2, the corner rule's width factor and the smallest kept bend with its MFCG preset
+L5 0.7 with the new provenance KILLED 1
+     test/data/tables.test.ts > the cells of version 2 (C-0780) > cut.json: version 2, the corner rule's width factor and the smallest kept bend with its MFCG preset

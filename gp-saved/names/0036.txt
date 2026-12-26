@@ -1,0 +1,12 @@
+bench/test/timing-phase/tiers.test.ts
+bench/test/timing-phase/wiring.test.ts
+bench/test/worklimits/entry.test.ts
+bench/test/worklimits/fit.test.ts
+bench/test/worklimits/live.test.ts
+bench/test/worklimits/stagework.test.ts
+packages/kernel/test/arr/bands/derived.test.ts
+packages/kernel/test/arr/bands/exactread.test.ts
+packages/kernel/test/arr/bands/ladder.test.ts
+packages/kernel/test/arr/bands/ladderfuzz.test.ts
+packages/kernel/test/arr/bands/lay.test.ts
+packages/kernel/test/arr/bands/observer.test.ts

@@ -1,0 +1,199 @@
+1510: MFCG flatten 0 far 1
+1523: ship flatten 0 far 1; MFCG flatten 0 far 1
+1526: ship flatten 0 far 1; MFCG flatten 0 far 1
+1538: ship flatten 0 far 1; MFCG flatten 0 far 1
+1540: MFCG flatten 0 far 1
+1558: MFCG flatten 0 far 1
+1560: MFCG flatten 1 far 0
+1567: ship flatten 0 far 1; MFCG flatten 1 far 1
+1571: MFCG flatten 0 far 1
+1578: ship flatten 0 far 1; MFCG flatten 0 far 1
+1587: MFCG flatten 0 far 1
+1591: MFCG flatten 0 far 1
+1596: ship flatten 0 far 1; MFCG flatten 0 far 1
+1604: MFCG flatten 1 far 0
+1631: MFCG flatten 0 far 1
+1642: MFCG flatten 1 far 0
+1643: MFCG flatten 1 far 0
+1652: MFCG flatten 1 far 0
+1656: ship flatten 0 far 1; MFCG flatten 0 far 1
+1663: ship flatten 0 far 1; MFCG flatten 0 far 1
+1666: MFCG flatten 1 far 0
+1667: MFCG flatten 1 far 0
+1669: ship flatten 0 far 1
+1677: ship flatten 0 far 1; MFCG flatten 0 far 1
+1688: MFCG flatten 1 far 0
+1692: ship flatten 0 far 1; MFCG flatten 0 far 1
+1701: MFCG flatten 0 far 1
+1705: ship flatten 0 far 1
+1709: MFCG flatten 1 far 0
+1711: MFCG flatten 0 far 2
+1721: MFCG flatten 1 far 0
+1739: MFCG flatten 0 far 1
+1772: ship calls 7 left 7
+1774: ship flatten 0 far 1; MFCG flatten 0 far 1
+1775: ship flatten 0 far 1; MFCG flatten 0 far 1
+1795: ship flatten 0 far 1; MFCG flatten 0 far 1
+1797: MFCG flatten 1 far 0
+1799: ship flatten 0 far 1; MFCG flatten 0 far 1
+1814: ship flatten 0 far 1; MFCG flatten 1 far 1
+1816: MFCG flatten 0 far 1
+1819: MFCG flatten 0 far 1
+1825: ship flatten 0 far 2; MFCG flatten 0 far 2
+1829: MFCG flatten 0 far 1
+1834: MFCG flatten 1 far 0
+1836: ship flatten 0 far 1; MFCG flatten 0 far 1
+1844: ship flatten 0 far 1; MFCG flatten 0 far 1
+1888: ship flatten 0 far 1; MFCG flatten 0 far 1
+1889: MFCG flatten 0 far 2
+1904: ship flatten 0 far 1; MFCG flatten 0 far 1
+1915: MFCG flatten 1 far 0
+1924: MFCG flatten 0 far 2
+1934: MFCG flatten 0 far 1
+1936: MFCG calls 8 left 8
+1944: MFCG flatten 1 far 0
+1945: ship flatten 0 far 1; MFCG flatten 0 far 1
+1949: ship flatten 0 far 2; MFCG flatten 0 far 2
+1957: ship flatten 0 far 1; MFCG flatten 0 far 1
+1959: ship flatten 0 far 1; MFCG flatten 0 far 1
+1963: MFCG flatten 0 far 1
+1968: MFCG flatten 1 far 0
+1971: MFCG flatten 1 far 0
+1997: ship flatten 0 far 1
+2019: ship flatten 0 far 1; MFCG flatten 0 far 1
+2031: MFCG flatten 1 far 0
+2040: ship flatten 0 far 1; MFCG flatten 0 far 1
+2041: ship flatten 0 far 1; MFCG flatten 0 far 1
+2043: ship flatten 0 far 1; MFCG flatten 1 far 1
+2045: ship flatten 0 far 1
+2067: MFCG flatten 0 far 1
+2073: MFCG flatten 0 far 1
+2075: ship flatten 0 far 1
+2085: MFCG flatten 1 far 0
+2086: MFCG flatten 1 far 0
+2091: ship flatten 0 far 1; MFCG flatten 0 far 1
+2097: MFCG flatten 1 far 0
+2099: ship flatten 0 far 1; MFCG flatten 0 far 1
+2100: MFCG flatten 0 far 1
+2101: MFCG flatten 0 far 1
+2113: ship flatten 0 far 1; MFCG flatten 0 far 1
+2116: ship flatten 0 far 1; MFCG flatten 0 far 1
+2121: MFCG flatten 1 far 0
+2126: MFCG flatten 0 far 1
+2133: ship flatten 0 far 1; MFCG flatten 0 far 1
+2138: ship flatten 0 far 1; MFCG flatten 0 far 1
+2140: ship flatten 0 far 1; MFCG flatten 0 far 1
+2148: MFCG flatten 0 far 2
+2152: MFCG flatten 1 far 0
+2161: ship flatten 0 far 1
+2162: MFCG flatten 0 far 1
+2169: ship flatten 0 far 1; MFCG flatten 0 far 1
+2208: MFCG flatten 1 far 0
+2216: ship flatten 0 far 1; MFCG flatten 0 far 1
+2218: ship flatten 0 far 1; MFCG flatten 0 far 1
+2234: MFCG flatten 0 far 1
+2240: MFCG flatten 0 far 1
+2245: MFCG flatten 1 far 1
+2254: ship flatten 0 far 1; MFCG flatten 0 far 1
+2255: ship flatten 0 far 1; MFCG flatten 0 far 1
+2256: ship flatten 0 far 1; MFCG flatten 0 far 1
+2267: MFCG flatten 1 far 0
+2268: MFCG flatten 1 far 0
+2279: MFCG flatten 1 far 0
+2280: ship flatten 1 far 0
+2301: MFCG flatten 0 far 2
+2314: ship flatten 0 far 1
+2316: MFCG flatten 0 far 1
+2323: MFCG flatten 0 far 1
+2327: MFCG flatten 1 far 0
+2328: ship flatten 0 far 1; MFCG flatten 0 far 1
+2334: MFCG flatten 1 far 0
+2344: MFCG flatten 1 far 0
+2346: MFCG flatten 1 far 1
+2348: MFCG flatten 0 far 1
+2349: MFCG flatten 0 far 1
+2358: ship flatten 0 far 1; MFCG flatten 0 far 1
+2359: ship flatten 0 far 1
+2361: MFCG flatten 0 far 1
+2367: ship flatten 0 far 1; MFCG flatten 0 far 1
+2369: ship flatten 1 far 0
+2397: MFCG flatten 1 far 0
+2398: MFCG flatten 1 far 0
+2399: ship flatten 0 far 1
+2409: MFCG flatten 1 far 0
+2420: MFCG flatten 1 far 0
+2425: MFCG flatten 1 far 0
+2426: ship flatten 0 far 1; MFCG flatten 0 far 1
+2431: MFCG flatten 1 far 0
+2434: MFCG flatten 0 far 2
+2437: MFCG flatten 1 far 0
+2444: MFCG flatten 0 far 1
+2445: ship flatten 0 far 1; MFCG flatten 0 far 1
+2474: MFCG flatten 1 far 0
+2476: MFCG flatten 0 far 1
+2480: ship flatten 0 far 1; MFCG flatten 0 far 1
+2510: ship flatten 0 far 1; MFCG flatten 0 far 2
+2515: MFCG flatten 1 far 0
+2527: ship flatten 0 far 1; MFCG flatten 0 far 1
+2535: ship flatten 0 far 1; MFCG flatten 0 far 1
+2549: ship flatten 0 far 1
+2559: MFCG flatten 1 far 0
+2561: ship flatten 0 far 1
+2566: ship flatten 1 far 0
+2574: ship flatten 0 far 1; MFCG flatten 0 far 1
+2575: ship flatten 0 far 1; MFCG flatten 0 far 1
+2592: MFCG flatten 1 far 0
+2595: ship flatten 0 far 1; MFCG flatten 0 far 1
+2603: ship flatten 0 far 1; MFCG flatten 1 far 1
+2610: MFCG flatten 0 far 1
+2649: ship flatten 0 far 1
+2650: ship flatten 0 far 1; MFCG flatten 0 far 1
+2651: MFCG flatten 0 far 1
+2653: ship flatten 0 far 1
+2656: ship flatten 0 far 1; MFCG flatten 1 far 1
+2679: MFCG flatten 0 far 1
+2680: ship flatten 0 far 1; MFCG flatten 0 far 1
+2697: ship flatten 0 far 1; MFCG flatten 0 far 1
+2699: MFCG flatten 0 far 1
+2703: ship flatten 0 far 1; MFCG flatten 0 far 1
+2709: MFCG flatten 0 far 1
+2725: ship flatten 0 far 1; MFCG flatten 0 far 1
+2728: ship flatten 0 far 1
+2737: MFCG flatten 0 far 1
+2745: MFCG flatten 1 far 0
+2747: MFCG flatten 0 far 1
+2761: MFCG flatten 1 far 0
+2767: MFCG flatten 1 far 0
+2768: ship flatten 0 far 1; MFCG flatten 0 far 1
+2773: MFCG flatten 0 far 1
+2775: ship flatten 0 far 1; MFCG flatten 0 far 1
+2782: ship flatten 0 far 1; MFCG flatten 0 far 1
+2793: MFCG flatten 2 far 0
+2798: MFCG flatten 1 far 1
+2815: MFCG flatten 1 far 0
+2822: MFCG flatten 0 far 1
+2839: MFCG flatten 1 far 0
+2840: MFCG flatten 0 far 1
+2843: MFCG flatten 0 far 1
+2853: MFCG flatten 1 far 0
+2865: MFCG flatten 0 far 1
+2869: ship flatten 0 far 1; MFCG flatten 0 far 1
+2878: ship flatten 0 far 1; MFCG flatten 0 far 1
+2886: MFCG flatten 1 far 0
+2887: MFCG flatten 1 far 0
+2889: MFCG flatten 1 far 0
+2901: MFCG flatten 0 far 1
+2911: MFCG flatten 0 far 1
+2913: ship flatten 0 far 1; MFCG flatten 0 far 1
+2936: MFCG flatten 1 far 0
+2939: MFCG flatten 0 far 1
+2943: ship flatten 0 far 1; MFCG flatten 0 far 1
+2955: MFCG flatten 1 far 0
+2960: ship flatten 0 far 1; MFCG flatten 0 far 1
+2962: MFCG flatten 1 far 0
+2971: ship flatten 0 far 1
+2972: ship flatten 1 far 0
+2985: MFCG flatten 1 far 1
+2986: ship flatten 0 far 1; MFCG flatten 0 far 1
+2994: ship flatten 0 far 1; MFCG flatten 0 far 2
+2998: ship flatten 0 far 1; MFCG flatten 0 far 1

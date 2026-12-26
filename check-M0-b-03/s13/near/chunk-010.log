@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/seamPortalsRow.test.ts (16 tests) 3356ms
+   ✓ runS8 evaluates the seam-portal row at its end (standalone, a context with a report sink) (4)
+     ✓ a planted breach (drop): the row is evaluated once and fails, and S8 is refused E_INVARIANT naming the row 842ms
+     ✓ a planted breach (repoint): the row is evaluated once and fails, and S8 is refused E_INVARIANT naming the row 662ms
+     ✓ a context with no sink still evaluates the row: the breach is refused all the same 621ms
+   ✓ through the runner: the report line of seam-portals counts its evaluation; a breach is a refused stage (2)
+     ✓ the planted breach: the line fails with its evaluation counted, one bug entry for S8, no output written, and nothing of S8 stays in the arena 667ms
+ ✓ |layout| test/infill/fabric/seedless.test.ts (2 tests) 529ms
+   ✓ a split block’s seedless part, named and counted (notes N-25; the KI of C-0344 corrected by C-0426) (2)
+     ✓ an ordinary split (the two-district fixture’s back lanes and through alleys): every part holds a seed 510ms
+ ✓ |layout| test/infill/fabric/seeds.test.ts (8 tests) 4175ms
+   ✓ a block’s seed is the pole of its L1 face’s kerb, split or not (N-57 (3)) (8)
+     ✓ two districts, seed 7: every seed S8 records is the pole of its part of the exact road edge on the finished map, the split blocks’ among them 449ms
+     ✓ property (two districts, seed 7): every recorded seed lies strictly inside one ring of kerb(its L1 face), the split blocks’ two among them: the registered fabric 757ms
+     ✓ property (two districts, seed 7): every recorded seed lies strictly inside one ring of kerb(its L1 face), the split blocks’ two among them: the ladder on the arena 1042ms
+     ✓ property (two districts, seed 11): every recorded seed lies strictly inside one ring of kerb(its L1 face), the split blocks’ two among them: the registered fabric 575ms
+     ✓ property (two districts, seed 11): every recorded seed lies strictly inside one ring of kerb(its L1 face), the split blocks’ two among them: the ladder on the arena 960ms
+ ✓ |layout| test/infill/fabric/sharedVertex.test.ts (25 tests) 2626ms
+   ✓ the gap a spine’s end slides by reads the portals of every seam chain through its end vertices (N-57 (1)(a)) (10)
+     ✓ S8 on the bend (seed 6): every lane end near V stands the gap from the portal 44 cm past it, through V, and one that slid no more than that (Q108), and the row holds 334ms
+   ✓ the gap readings sized by both lanes, and the insertion read reached (N-23 (c), (d); queue row L25) (3)
+     ✓ with the planner’s and the ladder’s portal readings switched off (a test seam), only the insertion read keeps the gap: the tip’s lane is taken out again, S8 commits and its row holds (K12, K22) 918ms
+ ✓ |layout| test/infill/fabric/splitSeeds.test.ts (11 tests) 4114ms
+   ✓ a split child’s seed lies inside the parent’s kerb at the cut, on its side of the spine (J318, C-0338) (5)
+     ✓ fixture seed 4: the face splits (through_alley); each child's seed lies in the block's part on its side, never in the other component 833ms
+     ✓ fixture seed 24: the face splits (back_lane); each child's seed lies in the block's part on its side, never in the other component 531ms
+   ✓ the CITY reproductions: integrated 4 and 7, fusion 3 (J318) — red before, green after (4)
+     ✓ integrated 7 block:3db2tkbbrfw6r: each side's part of the kerb at the cut holds exactly one seed — the recorded ones after, not before; kerbSeed with the parent on the rebuilt arena 311ms
+     ✓ fusion 3 block:9hfkbahxmkdbk: each side's part of the kerb at the cut holds exactly one seed — the recorded ones after, not before; kerbSeed with the parent on the rebuilt arena 347ms
+   ✓ a split child whose kerb holds no part of the parent’s records no seed — fewer seeds than L1 faces, never a wrong one (notes N-26 C11; queue row L25) (2)
+     ✓ fixture seed 4: every back-lane / through-alley block records no seed, every other block its one; S8 commits 785ms
+     ✓ fixture seed 2: every back-lane / through-alley block records no seed, every other block its one; S8 commits 785ms
+ ✓ |layout| test/infill/fabric/stage.test.ts (8 tests) 935ms
+   ✓ S8 over two districts sharing an arterial (7)
+     ✓ each lane’s width reaches the kerb: the width map holds it, and every block’s kerb keeps half of it off the lane’s centreline 563ms
+
+ Test Files  6 passed (6)
+      Tests  70 passed (70)
+   Start at  06:39:19
+   Duration  23.88s (tests 68%, transform 16%, import 15%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/near/chunk-010.json

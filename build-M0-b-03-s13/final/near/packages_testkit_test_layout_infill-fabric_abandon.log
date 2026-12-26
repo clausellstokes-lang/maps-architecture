@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/layout/infill-fabric/abandon.test.ts (5 tests) 1273ms
+   ✓ an end row that cannot be written is a touched refusal: the ladder goes on on the live face (notes N-16) (2)
+     ✓ F-CUT holed #185, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 753ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  00:34:28
+   Duration  5.95s (transform 67%, tests 22%, import 11%, setup 1%)
+
+  Transform  |testkit| transforming modules took 3.84s · 67% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_testkit_test_layout_infill-fabric_abandon.json

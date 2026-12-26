@@ -1,0 +1,15 @@
+BLOCK {"how":"stop","seeds":[{"x":43007,"y":-81236}],"land":[]}
+relief-3000c 49 block block:d0a23das4bw2h how stop seeds 1 land  s9 ok true face m2 23.4
+  recorded 5 pts 0.3 m2 recorded:0 exact:0 exactClosed:0 served:- s9:653
+  exact 5 pts 0.3 m2 recorded:0 exact:0 exactClosed:0 served:- s9:653
+  exactClosed 5 pts 0.3 m2 recorded:0 exact:0 exactClosed:0 served:- s9:653
+  served 0 pts 0 m2 recorded:- exact:- exactClosed:- served:- s9:-
+  s9 4 pts 23.4 m2 recorded:653 exact:653 exactClosed:653 served:- s9:0
+  TIP exact beyond s9 (cm, x, y) 37 42983 -81247 | s9 beyond exact 653 42302 -81177 | district district:3fvjv43e8z408 | l1 face corners 4
+relief-3000c 49 block block:18cqj9tddym5p how unresolved seeds 1 land  s9 ok true face m2 46850.4
+  recorded 198 pts 43710.2 m2 recorded:0 exact:0 exactClosed:0 served:17 s9:36777
+  exact 198 pts 43710.2 m2 recorded:0 exact:0 exactClosed:0 served:17 s9:36777
+  exactClosed 198 pts 43710.2 m2 recorded:0 exact:0 exactClosed:0 served:17 s9:36777
+  served 210 pts 43713.2 m2 recorded:17 exact:17 exactClosed:17 served:0 s9:36777
+  s9 148 pts 36833 m2 recorded:36777 exact:36777 exactClosed:36777 served:36777 s9:0
+  TIP exact beyond s9 (cm, x, y) 36777 -66421 16745 | s9 beyond exact 801 -40997 51198 | district district:7gpjbymqddh1g | l1 face corners 225

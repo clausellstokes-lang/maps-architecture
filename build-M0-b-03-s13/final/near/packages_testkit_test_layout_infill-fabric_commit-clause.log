@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/layout/infill-fabric/commit-clause.test.ts (5 tests) 1546ms
+   ✓ T34-1’s commit clause on the M0 (b) face set (5)
+     ✓ curved: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 565ms
+     ✓ C-shaped: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 319ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  00:34:32
+   Duration  6.55s (transform 65%, tests 24%, import 10%, setup 1%)
+
+  Transform  |testkit| transforming modules took 4.14s · 65% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_testkit_test_layout_infill-fabric_commit-clause.json

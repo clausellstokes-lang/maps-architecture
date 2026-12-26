@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/seedless.test.ts (2 tests) 2045ms
+   ✓ a split block’s seedless part, named and counted (notes N-25; the KI of C-0344 corrected by C-0426) (2)
+     ✓ an ordinary split (the two-district fixture’s back lanes and through alleys): every part holds a seed 2010ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:17:27
+   Duration  6.53s (transform 58%, tests 32%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.68s · 58% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/b03-s16-work/near/f035.json

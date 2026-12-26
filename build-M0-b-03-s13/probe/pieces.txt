@@ -1,0 +1,66 @@
+7000 6000 s1 half+half - lanes 2 a:cut,deep:cut,deep:width
+7000 6000 s2 half+half lanes 1 deep:cut
+7000 6000 s3 half+half lanes 1 deep:cut
+8000 6500 s1 half+half - lanes 2 a:cut,deep:cut,deep:width
+8000 6500 s2 half+half lanes 1 deep:cut
+8000 6500 s3 half+half - lanes 2 a:cut,deep:cut,deep:width
+9000 6500 s1 half+half - lanes 2 a:cut,deep:cut,deep:width
+9000 6500 s2 half+half lanes 1 deep:cut
+9000 6500 s3 half+half half+half lanes 3 a:cut,deep:cut,deep:cut
+8000 7500 s1 half+half - lanes 2 a:cut,deep:cut,deep:width
+8000 7500 s2 half+half - lanes 2 a:cut,deep:cut,deep:width
+8000 7500 s3 half+half - lanes 2 a:cut,deep:cut,deep:width
+10000 7000 s1 half+half half+half lanes 3 a:cut,deep:cut,deep:cut
+10000 7000 s2 half+half half+half lanes 3 a:cut,deep:cut,deep:cut
+10000 7000 s3 half+half half+half lanes 3 a:cut,deep:cut,deep:cut
+12000 7000 s1 half+half - half+half lanes 4 a:cut,a:cut,deep:cut,deep:width,deep:cut
+12000 7000 s2 half+half - half+half lanes 4 a:cut,deep:cut,a:cut,deep:width,deep:cut
+12000 7000 s3 half+half - half+half lanes 4 a:cut,a:cut,deep:cut,deep:width,deep:cut
+J 9000 3100 s1 - lanes 0 
+J 9000 3100 s2 - lanes 0 
+J 9000 3100 s3 - lanes 0 
+J 9000 3100 s4 - lanes 0 
+J 20000 3100 s1 - lanes 0 
+J 20000 3100 s2 - lanes 0 
+J 20000 3100 s3 - lanes 0 
+J 20000 3100 s4 - lanes 0 
+J 9000 3500 s1 - lanes 0 
+J 9000 3500 s2 - lanes 0 
+J 9000 3500 s3 - lanes 0 
+J 9000 3500 s4 - lanes 0 
+J 20000 3500 s1 - lanes 0 
+J 20000 3500 s2 - lanes 0 
+J 20000 3500 s3 - lanes 0 
+J 20000 3500 s4 - lanes 0 
+J 9000 4000 s1 - lanes 0 
+J 9000 4000 s2 - lanes 0 
+J 9000 4000 s3 - lanes 0 
+J 9000 4000 s4 - lanes 0 
+J 20000 4000 s1 - lanes 0 
+J 20000 4000 s2 - lanes 0 
+J 20000 4000 s3 - lanes 0 
+J 20000 4000 s4 - lanes 0 
+J 9000 4500 s1 - lanes 0 
+J 9000 4500 s2 - lanes 0 
+J 9000 4500 s3 - lanes 0 
+J 9000 4500 s4 - lanes 0 
+J 20000 4500 s1 - lanes 0 
+J 20000 4500 s2 - lanes 0 
+J 20000 4500 s3 - lanes 0 
+J 20000 4500 s4 - lanes 0 
+J 9000 5000 s1 - lanes 0 
+J 9000 5000 s2 - lanes 0 
+J 9000 5000 s3 - lanes 0 
+J 9000 5000 s4 - lanes 0 
+J 20000 5000 s1 - lanes 0 
+J 20000 5000 s2 - lanes 0 
+J 20000 5000 s3 - lanes 0 
+J 20000 5000 s4 - lanes 0 
+J 9000 5600 s1 further lanes 0 
+J 9000 5600 s2 further lanes 0 
+J 9000 5600 s3 further lanes 0 
+J 9000 5600 s4 further lanes 0 
+J 20000 5600 s1 further lanes 0 
+J 20000 5600 s2 further lanes 0 
+J 20000 5600 s3 further lanes 0 
+J 20000 5600 s4 further lanes 0 

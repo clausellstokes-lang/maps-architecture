@@ -1,0 +1,53 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 268963815 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=268963815 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/planner/fillet.test.ts (10 tests | 2 failed) 323ms
+   ❯ T38-1: fillets on lane and street cuts only (2)
+     × a way cut rounds some kept corners on the face set and keeps the rest sharp by the draw 28ms
+   ❯ the width of the corner rule: cut.arc.frontageFactor times w_min, once (M0-b-03, hardening round S13, line 2; J857) (1)
+     × the chance to stay sharp and the least chord both take 1.75 w_min, read from the table; with a factor of 1 they are w_min's 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/planner/fillet.test.ts > T38-1: fillets on lane and street cuts only > a way cut rounds some kept corners on the face set and keeps the rest sharp by the draw
+AssertionError: expected 0.28177663287533306 to be 0.1630844630116841 // Object.is equality
+
+- Expected
++ Received
+
+- 0.1630844630116841
++ 0.28177663287533306
+
+ ❯ test/infill/planner/fillet.test.ts:47:27
+     45|         const { cosDelta, pSharp } = sharpChance(A, K, B, WIDTH);
+     46|         expect(fl.cosDelta).toBe(cosDelta);
+     47|         expect(fl.pSharp).toBe(pSharp);
+       |                           ^
+     48|         const u1 = { x: (K.x - A.x) / norm(sub(K, A)), y: (K.y - A.y) …
+     49|         const u2 = { x: (B.x - K.x) / norm(sub(B, K)), y: (B.y - K.y) …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/planner/fillet.test.ts > the width of the corner rule: cut.arc.frontageFactor times w_min, once (M0-b-03, hardening round S13, line 2; J857) > the chance to stay sharp and the least chord both take 1.75 w_min, read from the table; with a factor of 1 they are w_min's
+AssertionError: expected 0.35352167972933135 to be close to 0.20397735240726805, received difference is 0.1495443273220633, but expected 5e-13
+ ❯ test/infill/planner/fillet.test.ts:95:57
+     93|       const [sharp, round] = [met.filter((x) => x.fl.sharpBecause === …
+     94|       expect([sharp.length > 3, round.length > 10], String(width)).toE…
+     95|       for (const { s, l, fl } of met) expect(fl.pSharp).toBeCloseTo(s …
+       |                                                         ^
+     96|       for (const { fl } of sharp) expect(fl.chordCm).toBe(width);
+     97|       for (const { fl } of round) for (let i = 0; i + 1 < fl.arc.lengt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  04:46:02
+   Duration  3.74s (transform 77%, import 12%, tests 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.70s · 77% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

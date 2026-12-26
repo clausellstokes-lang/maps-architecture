@@ -1,0 +1,112 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/written-integrated-river.test.ts > integrated, with a river: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, integrated river: {"districts":96,"lanes":1646,"groups":5,"late":65,"pieces":1845,"moved":1,"seeds":1,"since":0,"minted":6862,"seams":443,"portals":270,"warned":83}
+
+ ✓ |bench| test/plan-first/written-integrated-river.test.ts (13 tests) 929319ms
+   ✓ integrated, with a river: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 81695ms
+     ✓ seed 2 113408ms
+     ✓ seed 3 107823ms
+     ✓ seed 4 89012ms
+     ✓ seed 5 63816ms
+     ✓ seed 6 77890ms
+     ✓ seed 7 80511ms
+     ✓ seed 8 60323ms
+     ✓ seed 9 22952ms
+     ✓ seed 10 85627ms
+     ✓ seed 11 89371ms
+     ✓ seed 12 56879ms
+stdout | test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, integrated: {"districts":96,"lanes":1646,"groups":5,"late":70,"pieces":1794,"moved":2,"seeds":0,"since":0,"minted":6796,"seams":503,"portals":272,"warned":83}
+
+ ✓ |bench| test/plan-first/written-integrated.test.ts (13 tests) 175725ms
+   ✓ integrated: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 17198ms
+     ✓ seed 2 13686ms
+     ✓ seed 3 14753ms
+     ✓ seed 4 14586ms
+     ✓ seed 5 14154ms
+     ✓ seed 6 14124ms
+     ✓ seed 7 18041ms
+     ✓ seed 8 13091ms
+     ✓ seed 9 12993ms
+     ✓ seed 10 14488ms
+     ✓ seed 11 13995ms
+     ✓ seed 12 14608ms
+stdout | test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first integrated river: {"districts":96,"replayed":96,"faces":1938,"lines":2398,"farLines":240,"ends":4796,"junctionEnds":4224,"levelZeroEnds":35,"levelZeroWays":0,"seams":738,"twoSeamLines":108,"portals":1107,"runs":2398,"runPortals":1331,"bounding":979,"seamAt":27328,"seamByFarSide":292,"junctionRows":3701,"cuts":1510,"refusedBoth":3,"takenOut":5,"lanes":1502,"slits":0,"lanePortals":261,"crossroads":0,"sequences":1536,"sequenceCuts":9135,"sequenceArms":1502}; stopped []
+
+ ✓ |bench| test/plan-first/town-integrated-river.test.ts (13 tests) 335594ms
+   ✓ integrated, with a river: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 32123ms
+     ✓ seed 2 36711ms
+     ✓ seed 3 34760ms
+     ✓ seed 4 29191ms
+     ✓ seed 5 25534ms
+     ✓ seed 6 30954ms
+     ✓ seed 7 28734ms
+     ✓ seed 8 24939ms
+     ✓ seed 9 15834ms
+     ✓ seed 10 26314ms
+     ✓ seed 11 28365ms
+     ✓ seed 12 22128ms
+stdout | test/plan-first/town-integrated.test.ts > integrated: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first integrated: {"districts":96,"replayed":96,"faces":1823,"lines":2635,"farLines":284,"ends":5270,"junctionEnds":4576,"levelZeroEnds":0,"levelZeroWays":0,"seams":1092,"twoSeamLines":214,"portals":1782,"runs":2635,"runPortals":2001,"bounding":1341,"seamAt":28223,"seamByFarSide":130,"junctionRows":3891,"cuts":1531,"refusedBoth":2,"takenOut":2,"lanes":1527,"slits":0,"lanePortals":304,"crossroads":0,"sequences":1536,"sequenceCuts":9050,"sequenceArms":1376}; stopped []
+
+ ✓ |bench| test/plan-first/town-integrated.test.ts (13 tests) 157098ms
+   ✓ integrated: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 13913ms
+     ✓ seed 2 13974ms
+     ✓ seed 3 12481ms
+     ✓ seed 4 12837ms
+     ✓ seed 5 13506ms
+     ✓ seed 6 12214ms
+     ✓ seed 7 14971ms
+     ✓ seed 8 12286ms
+     ✓ seed 9 12771ms
+     ✓ seed 10 12351ms
+     ✓ seed 11 12916ms
+     ✓ seed 12 12871ms
+stdout | test/plan-first/written-fusion-river.test.ts > fusion, with a river: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, fusion river: {"districts":227,"lanes":1147,"groups":6,"late":137,"pieces":1346,"moved":0,"seeds":0,"since":0,"minted":4647,"seams":0,"portals":0,"warned":81}
+
+ ✓ |bench| test/plan-first/written-fusion-river.test.ts (13 tests) 878287ms
+   ✓ fusion, with a river: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 76375ms
+     ✓ seed 2 109641ms
+     ✓ seed 3 105181ms
+     ✓ seed 4 83655ms
+     ✓ seed 5 60686ms
+     ✓ seed 6 75810ms
+     ✓ seed 7 78147ms
+     ✓ seed 8 56812ms
+     ✓ seed 9 18744ms
+     ✓ seed 10 75699ms
+     ✓ seed 11 94455ms
+     ✓ seed 12 43073ms
+stdout | test/plan-first/written-fusion.test.ts > fusion: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, fusion: {"districts":94,"lanes":990,"groups":6,"late":69,"pieces":1082,"moved":0,"seeds":0,"since":0,"minted":3940,"seams":0,"portals":0,"warned":70}
+
+ ✓ |bench| test/plan-first/written-fusion.test.ts (13 tests) 145988ms
+   ✓ fusion: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 14085ms
+     ✓ seed 2 11224ms
+     ✓ seed 3 11340ms
+     ✓ seed 4 11933ms
+     ✓ seed 5 12103ms
+     ✓ seed 6 11198ms
+     ✓ seed 7 12290ms
+     ✓ seed 8 10944ms
+     ✓ seed 9 11552ms
+     ✓ seed 10 13115ms
+     ✓ seed 11 13384ms
+     ✓ seed 12 12814ms
+
+ Test Files  6 passed (6)
+      Tests  78 passed (78)
+   Start at  06:51:45
+   Duration  2631.18s (tests 100%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/related1000/chunk-005.json

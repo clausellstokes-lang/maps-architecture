@@ -1,0 +1,12 @@
+packages/testkit/test/layout/growth-s5cd/bar-1.test.ts
+packages/testkit/test/layout/growth-s5cd/bar-2.test.ts
+packages/testkit/test/layout/growth-s5cd/bar-3.test.ts
+packages/testkit/test/layout/growth-s5cd/bar-4.test.ts
+packages/testkit/test/layout/growth-s5cd/bar-row.test.ts
+packages/testkit/test/layout/growth-s5cd/derivation-unit.test.ts
+packages/testkit/test/layout/growth-s5cd/drift-grown.test.ts
+packages/testkit/test/layout/growth-s5cd/drift.test.ts
+packages/testkit/test/layout/growth-s5cd/intermediates.test.ts
+packages/testkit/test/oracles/adapters.test.ts
+packages/testkit/test/oracles/agreement.test.ts
+packages/testkit/test/oracles/budget-arm.test.ts

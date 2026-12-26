@@ -1,0 +1,19 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/ladders/chain.test.ts (7 tests) 38453ms
+   ✓ the replaced adapters reproduce the registered ones (no option) (2)
+     ✓ the small flat town (60 ha walled, seed 1) through S8: S3, S4, S5, S6 with the fields, S8 replaced — the same digests and report 10856ms
+     ✓ the small river town (seed 2) through S4: S3 and S4 replaced over S1’s river and crossing sites — the same digests and report 17844ms
+   ✓ the cut and the overrides (3)
+     ✓ cut after S3: every base stage stays in the order, S4 – S8 write nothing, their stage-end digests S3’s 1296ms
+     ✓ S8’s district filter keeps the named district alone 3998ms
+   ✓ the quarters of a chain through S8 (M0-b-03, hardening round S13, line 5; J866) (1)
+     ✓ the chain’s own S6 step records the order of the town’s quarters, and S8 is handed each at its place in it, with the bands of that place and not of its mean 4448ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  00:38:50
+   Duration  43.80s (tests 88%, transform 10%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_testkit_test_ladders_chain.json

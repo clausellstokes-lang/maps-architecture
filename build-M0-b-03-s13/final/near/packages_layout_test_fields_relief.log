@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/fields/relief.test.ts (6 tests) 759ms
+   ✓ the water term (soft; weight 0 at M0, C-0049) and the wealth gradient (3)
+     ✓ the wealth ramp: absent without a bearing; with one it rises toward the bearing across the grid, at its table weight 304ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  00:35:32
+   Duration  7.01s (transform 65%, import 23%, tests 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.44s · 65% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_fields_relief.json

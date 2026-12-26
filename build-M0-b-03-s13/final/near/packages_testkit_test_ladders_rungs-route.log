@@ -1,0 +1,16 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/ladders/rungs-route.test.ts (4 tests) 38573ms
+   ✓ F-ROUTE on S4’s Stage object (the small river town, seed 2) (4)
+     ✓ route/another-site — the nearest site given up, the route re-solved: another_site held; the water-bound inward part unserved 16740ms
+     ✓ route/slope — through’s grade limit 0.01 %: the re-solve relaxes through → primary, held 7548ms
+     ✓ route/unserved — every class limited: through → primary → track → path, then the destination unserved (no path) 7042ms
+     ✓ work/route-s4 — route.nodes’ limit 1: the re-solve is cut, work_cut with the count, then unserved (F-WORK, C-0085) 7239ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  00:41:06
+   Duration  42.59s (tests 91%, transform 8%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_testkit_test_ladders_rungs-route.json

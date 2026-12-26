@@ -1,0 +1,1215 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m4
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1493405748 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1493405748 draws the same cases (Q96, C-0057)
+ ✓ |bench| test/fusion/lifecycle.test.ts (2 tests) 663ms
+   ✓ the generated lifecycle is the model's in every harness (§2.8) (2)
+     ✓ no source under bench/src spells an object with existence: 'generated' 658ms
+bentcut: unknown argument "--nope"; usage: corepack pnpm bench -- bentcut [--seed N] [--fcut N] [--districts N] [--sig N] [--t34 N] [--workers W] [--only fcut,residue,signature,t34] [--summary]
+bentcut: phases fcut, residue, signature, t34; seed 1; fcut 6 faces, 2 residue districts, 1 signature faces per kind, t34 60; 1 worker(s)
+bentcut: F-CUT 6 faces run of 6 (0 not built, 0 refused by S8): 0 ladders ended unresolved (every rung refused, the face left whole: the ladder ended, no pass of rung (c); reported, not judged); the ladder ends in ≤ 1 kernel calls, 0 face-count decreases — HOLDS
+bentcut: F-CUT depth-0 kernel calls {"0":4,"1":2}; outcomes {"slit":2,"block":4}
+bentcut: F-CUT at every depth of 2 whole districts of the same faces: 9 ladders, ≤ 1 kernel calls, 0 decreases, 0 districts refused or thrown on by S8, 0 ladders ended unresolved
+bentcut: residue (soft ≤ 5 %, reported) over 2 districts: 0 above it (0.00 %), land share 0.00 %, per district p50 0.00 % p99 0.00 % max 0.00 %
+bentcut: replay over 5 signature faces: 0 districts not replayed (S8's own run stood, its cuts unmeasured); 0 of 13 planner cuts missed (the bound 0) — HOLDS
+bentcut: signature over 13 planner cuts of 5 faces (13 replayed of 13, 0 misses; the ladder's own cuts 23.53 % of 17): corner within 0.10 of mid-course 100.00 % of 8 bent, 8 placed (≥ 80 %: HOLDS); arrival ≥ 85° 100.00 % (≥ 95 %: HOLDS)
+bentcut: arrival ≥ 85° read from the committed geometry (reported, not judged): planner lanes 96.15 % of 26 ends (0 unmeasured), all lanes 94.12 % of 34 ends (0 unmeasured)
+bentcut: reported, not judged (M0-b-05a / M0-b-05b): σ 0.1005 (plain 0.1100, ring 0.0148; first frame 0.1662; attempt 0 0.1049), fillet share 75.00 % of bent cuts
+bentcut: T34-1 mean of g over 60 faces' draws (7 districts): 0.24380 against 7/30 = 0.23333, s.e. 0.02260, 0.46 s.e. — HOLDS
+bentcut: bars HOLD ({"fcut":true,"replay":true,"corner":true,"arrival":true,"t34":true}); full report /tmp/bentcut-mFJ22C/bentcut/report.json (1 s CONTENDED, never judged)
+bentcut: phases fcut, residue, signature, t34; seed 1; fcut 6 faces, 2 residue districts, 1 signature faces per kind, t34 60; 1 worker(s)
+bentcut: F-CUT 6 faces run of 6 (0 not built, 0 refused by S8): 0 ladders ended unresolved (every rung refused, the face left whole: the ladder ended, no pass of rung (c); reported, not judged); the ladder ends in ≤ 1 kernel calls, 0 face-count decreases — HOLDS
+bentcut: F-CUT depth-0 kernel calls {"0":4,"1":2}; outcomes {"slit":2,"block":4}
+bentcut: F-CUT at every depth of 2 whole districts of the same faces: 9 ladders, ≤ 1 kernel calls, 0 decreases, 0 districts refused or thrown on by S8, 0 ladders ended unresolved
+bentcut: residue (soft ≤ 5 %, reported) over 2 districts: 0 above it (0.00 %), land share 0.00 %, per district p50 0.00 % p99 0.00 % max 0.00 %
+bentcut: replay over 5 signature faces: 0 districts not replayed (S8's own run stood, its cuts unmeasured); 0 of 13 planner cuts missed (the bound 0) — HOLDS
+bentcut: signature over 13 planner cuts of 5 faces (13 replayed of 13, 0 misses; the ladder's own cuts 23.53 % of 17): corner within 0.10 of mid-course 100.00 % of 8 bent, 8 placed (≥ 80 %: HOLDS); arrival ≥ 85° 100.00 % (≥ 95 %: HOLDS)
+bentcut: arrival ≥ 85° read from the committed geometry (reported, not judged): planner lanes 96.15 % of 26 ends (0 unmeasured), all lanes 94.12 % of 34 ends (0 unmeasured)
+bentcut: reported, not judged (M0-b-05a / M0-b-05b): σ 0.1005 (plain 0.1100, ring 0.0148; first frame 0.1662; attempt 0 0.1049), fillet share 75.00 % of bent cuts
+bentcut: T34-1 mean of g over 60 faces' draws (7 districts): 0.24380 against 7/30 = 0.23333, s.e. 0.02260, 0.46 s.e. — HOLDS
+bentcut: summary ../../../../../../../tmp/bentcut-mFJ22C/summary.json
+bentcut: bars HOLD ({"fcut":true,"replay":true,"corner":true,"arrival":true,"t34":true}); full report /tmp/bentcut-mFJ22C/bentcut/report.json (1 s CONTENDED, never judged)
+bentcut: phases fcut; seed 1; fcut 4 faces, 1000 residue districts, 100 signature faces per kind, t34 10000; 1 worker(s)
+bentcut: F-CUT 4 faces run of 4 (0 not built, 0 refused by S8): 0 ladders ended unresolved (every rung refused, the face left whole: the ladder ended, no pass of rung (c); reported, not judged); the ladder ends in ≤ 7 kernel calls, 0 face-count decreases — FAILS
+bentcut: F-CUT depth-0 kernel calls {"0":1,"1":1,"7":2}; outcomes {"slit":2,"block":2}
+bentcut: F-CUT at every depth of 0 whole districts of the same faces: 0 ladders, ≤ 0 kernel calls, 0 decreases, 0 districts refused or thrown on by S8, 0 ladders ended unresolved
+bentcut: bars FAIL ({"fcut":false,"replay":null,"corner":null,"arrival":null,"t34":null}); full report /tmp/bentcut-mFJ22C/bentcut/report.json (0 s CONTENDED, never judged)
+bentcut: phases fcut, residue, signature, t34; seed 1; fcut 6 faces, 2 residue districts, 1 signature faces per kind, t34 60; 1 worker(s)
+bentcut: F-CUT 6 faces run of 6 (0 not built, 0 refused by S8): 0 ladders ended unresolved (every rung refused, the face left whole: the ladder ended, no pass of rung (c); reported, not judged); the ladder ends in ≤ 1 kernel calls, 0 face-count decreases — HOLDS
+bentcut: F-CUT depth-0 kernel calls {"0":4,"1":2}; outcomes {"slit":2,"block":4}
+bentcut: F-CUT at every depth of 2 whole districts of the same faces: 9 ladders, ≤ 1 kernel calls, 0 decreases, 0 districts refused or thrown on by S8, 0 ladders ended unresolved
+bentcut: residue (soft ≤ 5 %, reported) over 2 districts: 0 above it (0.00 %), land share 0.00 %, per district p50 0.00 % p99 0.00 % max 0.00 %
+bentcut: replay over 5 signature faces: 0 districts not replayed (S8's own run stood, its cuts unmeasured); 0 of 13 planner cuts missed (the bound 0) — HOLDS
+bentcut: signature over 13 planner cuts of 5 faces (13 replayed of 13, 0 misses; the ladder's own cuts 23.53 % of 17): corner within 0.10 of mid-course 100.00 % of 8 bent, 8 placed (≥ 80 %: HOLDS); arrival ≥ 85° 100.00 % (≥ 95 %: HOLDS)
+bentcut: arrival ≥ 85° read from the committed geometry (reported, not judged): planner lanes 96.15 % of 26 ends (0 unmeasured), all lanes 94.12 % of 34 ends (0 unmeasured)
+bentcut: reported, not judged (M0-b-05a / M0-b-05b): σ 0.1005 (plain 0.1100, ring 0.0148; first frame 0.1662; attempt 0 0.1049), fillet share 75.00 % of bent cuts
+bentcut: T34-1 mean of g over 60 faces' draws (7 districts): 0.24380 against 7/30 = 0.23333, s.e. 0.02260, 0.46 s.e. — HOLDS
+bentcut: bars HOLD ({"fcut":true,"replay":true,"corner":true,"arrival":true,"t34":true}); full report /tmp/bentcut-mFJ22C/a/bentcut/report.json (1 s CONTENDED, never judged)
+bentcut: phases fcut, residue, signature, t34; seed 1; fcut 6 faces, 2 residue districts, 1 signature faces per kind, t34 60; 1 worker(s)
+bentcut: F-CUT 6 faces run of 6 (0 not built, 0 refused by S8): 0 ladders ended unresolved (every rung refused, the face left whole: the ladder ended, no pass of rung (c); reported, not judged); the ladder ends in ≤ 1 kernel calls, 0 face-count decreases — HOLDS
+bentcut: F-CUT depth-0 kernel calls {"0":4,"1":2}; outcomes {"slit":2,"block":4}
+bentcut: F-CUT at every depth of 2 whole districts of the same faces: 9 ladders, ≤ 1 kernel calls, 0 decreases, 0 districts refused or thrown on by S8, 0 ladders ended unresolved
+bentcut: residue (soft ≤ 5 %, reported) over 2 districts: 0 above it (0.00 %), land share 0.00 %, per district p50 0.00 % p99 0.00 % max 0.00 %
+bentcut: replay over 5 signature faces: 0 districts not replayed (S8's own run stood, its cuts unmeasured); 0 of 13 planner cuts missed (the bound 0) — HOLDS
+bentcut: signature over 13 planner cuts of 5 faces (13 replayed of 13, 0 misses; the ladder's own cuts 23.53 % of 17): corner within 0.10 of mid-course 100.00 % of 8 bent, 8 placed (≥ 80 %: HOLDS); arrival ≥ 85° 100.00 % (≥ 95 %: HOLDS)
+bentcut: arrival ≥ 85° read from the committed geometry (reported, not judged): planner lanes 96.15 % of 26 ends (0 unmeasured), all lanes 94.12 % of 34 ends (0 unmeasured)
+bentcut: reported, not judged (M0-b-05a / M0-b-05b): σ 0.1005 (plain 0.1100, ring 0.0148; first frame 0.1662; attempt 0 0.1049), fillet share 75.00 % of bent cuts
+bentcut: T34-1 mean of g over 60 faces' draws (7 districts): 0.24380 against 7/30 = 0.23333, s.e. 0.02260, 0.46 s.e. — HOLDS
+bentcut: bars HOLD ({"fcut":true,"replay":true,"corner":true,"arrival":true,"t34":true}); full report /tmp/bentcut-mFJ22C/b/bentcut/report.json (1 s CONTENDED, never judged)
+ ✓ |bench| test/bentcut/entry.test.ts (8 tests) 13802ms
+   ✓ bench -- bentcut: a toy run (3)
+     ✓ exits 0 when the bars hold, writes the full report, and the summary only with --summary 1709ms
+     ✓ the report reproduces byte for byte (seeded), and does not depend on the worker count 10743ms
+   ✓ bench -- bentcut: T34-1 does not depend on the worker count (C-0242 (7); the closing check of round S1) (1)
+     ✓ the report at 1 worker equals the one at 6 and 7 (batches of 10, 12, 14), and t34.faces counts the faces up to the n-th draw 719ms
+   ✓ bench -- bentcut: every bar the run judges reaches its exit code (hardening S3, N-4: the checker’s probe 2 as tests) (2)
+     ✓ the control holds (exit 0); each planted fault fails exactly its own bar (exit 1) 560ms
+ ✓ |bench| test/bentcut/faces.test.ts (5 tests) 266ms
+ ✓ |bench| test/bentcut/fcut.test.ts (12 tests) 7517ms
+   ✓ the F-CUT counters (2)
+     ✓ reproduce run to run (seeded): the same faces give the same records and the same fold 668ms
+     ✓ the bounded run’s depth-0 ladder is the whole run’s: the same rungs, kernel calls, outcome and faces left 1651ms
+   ✓ the substitution residue per district (soft ≤ 5 %, reported) (2)
+     ✓ on whole districts of the faces: each share is residue / built, flagged above 5 % 4219ms
+   ✓ F-CUT on the PR tier’s sample (2)
+     ✓ the ladder ends in ≤ 6 kernel calls and the face count never decreases (60 concave and holed faces) 479ms
+ ✓ |bench| test/bentcut/pool.test.ts (2 tests) 5721ms
+   ✓ runTasks (2)
+     ✓ a worker that exits without an error event fails the run, naming the exit — never hangs (hardening S3, N-8) 5713ms
+ ✓ |bench| test/bentcut/report.test.ts (6 tests) 2245ms
+   ✓ T34-1’s mean of g (3)
+     ✓ on S8’s own stop draws round the M0 (b) kinds: the first faces’ g lie in [0, 1] and their mean sits within 3 s.e. 2222ms
+ ✓ |bench| test/bentcut/signature.test.ts (18 tests) 5096ms
+   ✓ the signature measures on a hand-built face (4)
+     ✓ a hand-built rectangle through S8: every planner cut replayed, its arrival square, and the same start twice gives σ = 0 420ms
+   ✓ the replay (7)
+     ✓ runs S8 itself: the same report as runS8, and every planner cut was told of and lands on its committed lane 1259ms
+     ✓ a planned chain 40 cm beside its lane is missed, and so is every planner cut of a stage that runs the arena’s ladder and tells of none: the replay clause fails (M0-b-03 S13) 448ms
+   ✓ the fillet share (1)
+     ✓ is 0 on a face set whose legs are all shorter than w_min, and above 0 on the same faces at the shipped w_min 1069ms
+   ✓ §16 M0 (b)’s corner and arrival clauses on the PR tier’s sample of the M0 (b) faces (C-0073) (5)
+     ✓ the corner within 0.10 of mid-course on ≥ 80 % of bent cuts and the arrival ≥ 85° on ≥ 95 %, by M0-k-05’s metric functions 885ms
+   ✓ the arrival read from the committed geometry (hardening S3, N-2) (1)
+     ✓ equals, on S8’s committed arena, the ends counted apart; square on the hand-built rectangle 690ms
+ ❯ |bench| test/bentcut-ng/cells.test.ts (5 tests | 2 failed) 40ms
+   ❯ writeCells(table, cells, provenance) (5)
+     × changes only the named cells, bumps the version, sets the provenance, and round-trips through the loader 15ms
+     × the data files' own layout: the shipped hand-over tables reproduce byte for byte; a written one differs in the edited lines and the version alone 15ms
+     ✓ refuses a missing row or cell, a cell named twice, a non-calibratable cell, a value of another shape, a bad provenance, an empty list 6ms
+     ✓ reads a cells file and refuses anything else 2ms
+     ✓ compactJson writes a cell on one line as the data files do 1ms
+ ❯ |bench| test/bentcut-ng/entry.test.ts (4 tests | 1 failed) 954ms
+   ✓ bench -- bentcut-ng: its arguments (2)
+     ✓ takes a phase and the frame rule, the rest defaulted to the run sizes 4ms
+     ✓ refuses a run without a phase or a frame rule, an unknown or repeated argument, a phase's flag in the other phase, and --apply without its inputs (exit 64) 7ms
+   ❯ bench -- bentcut-ng: both phases dispatch (2)
+     ✓ phase a and phase b each run to a report; an earlier report never stands for a stopped run (N-h) 913ms
+     × --summary writes the run item's numbers-only summary with its reviewed block; --apply writes the searched cut.flattenM 29ms
+ ✓ |bench| test/bentcut-ng/flatten.test.ts (5 tests) 973ms
+   ✓ flattenSearch(faces, row) (5)
+     ✓ reproduces its result run to run and reports the row it met 961ms
+ ❯ |bench| test/bentcut-ng/ngruns.test.ts (4 tests | 1 failed) 24ms
+   ✓ placedPolygon (2)
+     ✓ moves the outer ring's box to the origin by whole centimetres, rings open, holes kept 4ms
+     ✓ accepts a face far from the frame's origin, refuses one wider than the bench frame less its margin 1ms
+   ❯ a face's label, seed and candidate table (1)
+     × labels by the first class flag; seeds by the run seed, the face and the seed index; sets flattenM in memory only 16ms
+   ✓ NG's recorded numbers by the same metric functions (1)
+     ✓ reads cornerT in thousandths, the flags as booleans, a ring face by its holes 2ms
+bentcut-ng: phase a; frame recorded, attempts 0 – 2; seed 1; 1 faces per kind; 1 worker(s)
+bentcut-ng: phase a 1 / 5 faces
+bentcut-ng: phase a 2 / 5 faces
+bentcut-ng: phase a 3 / 5 faces
+bentcut-ng: phase a 4 / 5 faces
+bentcut-ng: phase a 5 / 5 faces
+bentcut-ng: gate run: pass; ours 13 — 5 faces: 0 not built (generated faces the kernel refuses are not S8 inputs), 0 refused by S8; 13 cuts measured
+bentcut-ng: gate replay: pass; ours 0, reference 0 — 5 districts measured: 0 not replayed (S8's own run stood, its cuts unmeasured); 0 of 13 planner cuts missed by the replay (the bound 0)
+bentcut-ng: beside cut.sigma/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: gate cut.sigma/plain: fail; ours 0.10997609149524161, reference 0.084 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: gate cut.sigma/ring: fail; ours 0.01476245187910552, reference 0.094 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: beside cut.cornerMid/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.cornerMid/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.cornerMid/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside cut.arrival85/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.arrival85/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.arrival85/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside cut.fillet/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.fillet/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.fillet/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside corner: pass; ours 1, reference 0.8 — absolute on ours over 8 cuts (C-0073, C-0081); the row beside: missingBaseline
+bentcut-ng: beside arrival: pass; ours 1, reference 0.95 — absolute on ours over 13 cuts (C-0073, C-0081); the row beside: missingBaseline
+bentcut-ng: proposed granularity.json version 2 → 3, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: proposed regimes.json version 1 → 2, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: failing: cut.sigma/plain, cut.sigma/ring; report /home/user/maps-scratch/waves/check-M0-b-03/s13/m4/.mem-bentcut-ng/out/bentcut-ng/report-a.json (1 s CONTENDED, never judged)
+bentcut-ng: phase a; frame recorded, attempts 0 – 2; seed 1; 1 faces per kind; 1 worker(s)
+bentcut-ng: phase a 1 / 5 faces
+bentcut-ng: phase a 2 / 5 faces
+bentcut-ng: phase a 3 / 5 faces
+bentcut-ng: phase a 4 / 5 faces
+bentcut-ng: phase a 5 / 5 faces
+bentcut-ng: gate run: pass; ours 13 — 5 faces: 0 not built (generated faces the kernel refuses are not S8 inputs), 0 refused by S8; 13 cuts measured
+bentcut-ng: gate replay: pass; ours 0, reference 0 — 5 districts measured: 0 not replayed (S8's own run stood, its cuts unmeasured); 0 of 13 planner cuts missed by the replay (the bound 0)
+bentcut-ng: beside cut.sigma/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: gate cut.sigma/plain: fail; ours 0.10997609149524161, reference 0.084 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: gate cut.sigma/ring: fail; ours 0.01476245187910552, reference 0.094 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: beside cut.cornerMid/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.cornerMid/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.cornerMid/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside cut.arrival85/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.arrival85/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.arrival85/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside cut.fillet/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.fillet/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.fillet/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside corner: pass; ours 1, reference 0.8 — absolute on ours over 8 cuts (C-0073, C-0081); the row beside: missingBaseline
+bentcut-ng: beside arrival: pass; ours 1, reference 0.95 — absolute on ours over 13 cuts (C-0073, C-0081); the row beside: missingBaseline
+bentcut-ng: proposed granularity.json version 2 → 3, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: proposed regimes.json version 1 → 2, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: failing: cut.sigma/plain, cut.sigma/ring; report /home/user/maps-scratch/waves/check-M0-b-03/s13/m4/.mem-bentcut-ng/out/bentcut-ng/report-a.json (0 s CONTENDED, never judged)
+ ❯ |bench| test/bentcut-ng/phase-a.test.ts (9 tests | 2 failed) 1104ms
+   ✓ phase a on a hand-built face (the listed test) (6)
+     ✓ a fixed start gives σ = 0 and arrival 90° under a fixed frame rule 25ms
+     ✓ a different frame rule changes σ as computed by hand 3ms
+     ✓ σ ± 0.02 replaces the band rule's generic band on a target row (N-d), at both edges 4ms
+     ✓ a σ key with no cut, no row, or a descriptive row: notApplicable and missingBaseline fail the gate, descriptive holds 7ms
+     ✓ the replay clause gates phase a: a planner cut the replay missed, or a face not replayed, fails the run (hardening S1, note 7) 3ms
+     ✓ the corner, arrival and fillet rows are reported beside ours, never gating in phase a 1ms
+   ✓ the frame rule is a parameter, never a constant (1)
+     ✓ parseFrameRule refuses a missing, unknown or out-of-range rule 1ms
+   ❯ phase a end to end, in memory (2)
+     × runs M0-b-04's signature on the M0 (b) faces, judges σ under the rule, proposes and applies the cells 567ms
+     × --apply on a passing run prints the pass text beside each applied table and exits 0 (hardening S2, N11: probe P1) 491ms
+ ✓ |bench| test/bentcut-ng/phase-b.test.ts (13 tests) 1159ms
+   ✓ phase b on synthetic NG-shaped faces (1)
+     ✓ runs T34-1 – T41-1, measures with M0-b-04's metric functions, judges every gating clause, and reproduces byte for byte 1082ms
+ ✓ |bench| test/bentcut-ng/pool.test.ts (3 tests) 10028ms
+   ✓ runNgTasks (3)
+     ✓ gives the same records in task order across two worker threads as in this thread 4355ms
+     ✓ a worker that exits without an error event fails the run, naming the exit — never hangs (hardening S1, note 5) 5663ms
+ ✓ |bench| test/bentcut-ng/tbars.test.ts (15 tests) 33ms
+ ✓ |bench| test/bentcut-ng/verdicts.test.ts (10 tests) 27ms
+ ✓ |bench| test/fusion/derive.test.ts (12 tests) 35511ms
+   ✓ both runs (9)
+     ✓ the restart guard counts a registered stage the order never ran 6799ms
+ ✓ |bench| test/fusion/drift.test.ts (27 tests) 143807ms
+   ✓ S8 ≡ S9 on the river fixture (N-59’s routed finding; C-0437 (3), (4)) (2)
+     ✓ base river seeds 2 and 4 (900 ha, 30 ha walled): no block beyond the bound — S9’s block read where L2 holds no record (the L1 face itself) and its faces’ pinched holes loop by loop 126947ms
+     ✓ flat fusion seed 5 (test size): a split child whose kerb falls in two parts holds a seed in each; the record’s counts are its blocks’ (C-0439 (3), C-0570) 15869ms
+fusion: seeds 1 – 2, runs fusion, integrated (test size: 900 ha frame, 30 ha walled); 1 worker(s)
+fusion: [fusion] 2 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 6
+fusion: [fusion] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [fusion] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 60.00°, median 90.50°, 4-way 5.00 % of 40
+fusion: [fusion] turns: 3390 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 4 windows p50 21.00° p90 22.00°, 0 above 90° (median descriptive below 20 windows)
+fusion: [fusion] roads leaving the walled stages: 0 of 4 off N; lanes in a wall strip 0 of 200
+fusion: [fusion] S8 ≡ S9: 0 of 20 beyond 73.54 cm (max 0.00 cm); exact 20 (100.00 %), within 1 cm 20, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [fusion] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":2,"corpusSpine":2,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 2 seed(s)
+fusion: [fusion] skeleton corpus on 600 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion: [integrated] 2 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 6
+fusion: [integrated] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [integrated] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 60.00°, median 90.50°, 4-way 5.00 % of 40
+fusion: [integrated] turns: 3390 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 4 windows p50 21.00° p90 22.00°, 0 above 90° (median descriptive below 20 windows)
+fusion: [integrated] roads leaving the walled stages: 0 of 4 off N; lanes in a wall strip 0 of 200
+fusion: [integrated] S8 ≡ S9: 0 of 20 beyond 73.54 cm (max 0.00 cm); exact 20 (100.00 %), within 1 cm 20, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [integrated] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":2,"corpusSpine":2,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 2 seed(s)
+fusion: [integrated] skeleton corpus on 600 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion: S4 + S5 + S8 per fusion seed p50 12.00 ms (contended, never judged here)
+fusion: bars HOLD {"restarts":true,"bugs":true,"cliff":true,"junction":true,"drift":true,"roads":true,"strips":true,"s8s9":true,"corpus":true,"sharedS5":true}; full report /tmp/fusion-entry-LtLcyC/a/fusion/report.json (0 s)
+fusion: seeds 1 – 1, runs fusion (CITY); 1 worker(s)
+fusion: [fusion] 1 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 3
+fusion: [fusion] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [fusion] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 71.25°, median 90.50°, 4-way 5.00 % of 20
+fusion: [fusion] turns: 1695 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 2 windows p50 21.00° p90 21.80°, 0 above 90° (median descriptive below 20 windows)
+fusion: [fusion] roads leaving the walled stages: 0 of 2 off N; lanes in a wall strip 1 of 1
+fusion: [fusion] S8 ≡ S9: 0 of 10 beyond 73.54 cm (max 0.00 cm); exact 10 (100.00 %), within 1 cm 10, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [fusion] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":1,"corpusSpine":1,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 1 seed(s)
+fusion: [fusion] skeleton corpus on 300 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion:   fusion seed 1: 1 lane(s) cross a wall strip
+fusion: S4 + S5 + S8 per fusion seed p50 12.00 ms (contended, never judged here)
+fusion: bars FAIL {"restarts":true,"bugs":true,"cliff":true,"junction":null,"drift":null,"roads":true,"strips":false,"s8s9":true,"corpus":true,"sharedS5":null}; full report /tmp/fusion-entry-LtLcyC/b/fusion/report.json (0 s)
+fusion: unknown argument "--nope"; usage: corepack pnpm bench -- fusion [--from N] [--seeds N] [--runs fusion,integrated] [--workers W] [--frame-ha N --walled-ha N] [--summary] | --timing [--timing-seeds N]
+fusion: seeds 1 – 1000, runs fusion, integrated (CITY); 1 worker(s)
+fusion: 200 / 2000 runs
+fusion: 400 / 2000 runs
+fusion: 600 / 2000 runs
+fusion: 800 / 2000 runs
+fusion: 1000 / 2000 runs
+fusion: 1200 / 2000 runs
+fusion: 1400 / 2000 runs
+fusion: 1600 / 2000 runs
+fusion: 1800 / 2000 runs
+fusion: 2000 / 2000 runs
+fusion: [fusion] 1000 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 3000
+fusion: [fusion] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [fusion] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 60.00°, median 90.50°, 4-way 5.00 % of 20000
+fusion: [fusion] turns: 1695000 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 2000 windows p50 21.00° p90 22.00°, 0 above 90°
+fusion: [fusion] roads leaving the walled stages: 0 of 2000 off N; lanes in a wall strip 0 of 100000
+fusion: [fusion] S8 ≡ S9: 0 of 10000 beyond 73.54 cm (max 0.00 cm); exact 10000 (100.00 %), within 1 cm 10000, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [fusion] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":1000,"corpusSpine":1000,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 1000 seed(s)
+fusion: [fusion] skeleton corpus on 300000 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion: [integrated] 1000 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 3000
+fusion: [integrated] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [integrated] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 60.00°, median 90.50°, 4-way 5.00 % of 20000
+fusion: [integrated] turns: 1695000 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 2000 windows p50 21.00° p90 22.00°, 0 above 90°
+fusion: [integrated] roads leaving the walled stages: 0 of 2000 off N; lanes in a wall strip 0 of 100000
+fusion: [integrated] S8 ≡ S9: 0 of 10000 beyond 73.54 cm (max 0.00 cm); exact 10000 (100.00 %), within 1 cm 10000, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [integrated] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":1000,"corpusSpine":1000,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 1000 seed(s)
+fusion: [integrated] skeleton corpus on 300000 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion: summary ../../../../../../../tmp/fusion-entry-LtLcyC/d-summary.json
+fusion: S4 + S5 + S8 per fusion seed p50 12.00 ms (contended, never judged here)
+fusion: bars HOLD {"restarts":true,"bugs":true,"cliff":true,"junction":true,"drift":true,"roads":true,"strips":true,"s8s9":true,"corpus":true,"sharedS5":true}; full report /tmp/fusion-entry-LtLcyC/d/fusion/report.json (0 s)
+fusion: seeds 1 – 3, runs fusion, integrated (CITY); 1 worker(s)
+fusion: [fusion] 3 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 9
+fusion: [fusion] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [fusion] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 60.00°, median 90.50°, 4-way 5.00 % of 60
+fusion: [fusion] turns: 5085 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 6 windows p50 21.00° p90 22.00°, 0 above 90° (median descriptive below 20 windows)
+fusion: [fusion] roads leaving the walled stages: 0 of 6 off N; lanes in a wall strip 0 of 300
+fusion: [fusion] S8 ≡ S9: 0 of 30 beyond 73.54 cm (max 0.00 cm); exact 30 (100.00 %), within 1 cm 30, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [fusion] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":3,"corpusSpine":3,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 3 seed(s)
+fusion: [fusion] skeleton corpus on 900 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion: [integrated] 3 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 9
+fusion: [integrated] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [integrated] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 60.00°, median 90.50°, 4-way 5.00 % of 60
+fusion: [integrated] turns: 5085 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 6 windows p50 21.00° p90 22.00°, 0 above 90° (median descriptive below 20 windows)
+fusion: [integrated] roads leaving the walled stages: 0 of 6 off N; lanes in a wall strip 0 of 300
+fusion: [integrated] S8 ≡ S9: 0 of 30 beyond 73.54 cm (max 0.00 cm); exact 30 (100.00 %), within 1 cm 30, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [integrated] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":3,"corpusSpine":3,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 3 seed(s)
+fusion: [integrated] skeleton corpus on 900 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion: summary ../../../../../../../tmp/fusion-entry-LtLcyC/e-summary.json
+fusion: S4 + S5 + S8 per fusion seed p50 12.00 ms (contended, never judged here)
+fusion: bars HOLD {"restarts":true,"bugs":true,"cliff":true,"junction":true,"drift":true,"roads":true,"strips":true,"s8s9":true,"corpus":true,"sharedS5":true}; full report /tmp/fusion-entry-LtLcyC/e/fusion/report.json (0 s)
+ ✓ |bench| test/fusion/entry.test.ts (8 tests) 170ms
+ ✓ |bench| test/fusion/hausdorff.test.ts (12 tests) 94518ms
+   ✓ S8 ≡ S9 on the flat fixture (the test size) (5)
+     ✓ a planted 1 cm shift of one vertex of every working block fails the check (exact share 0 < the floor); a 1 m shift breaks the bound 35118ms
+     ✓ the census’s positive control (hardening round S1, notes row 3): a refused S9 union and a kerb read off every face are each counted where the run met them, and every block they touch reads beyond the bound 11263ms
+ ✓ |bench| test/fusion/measure.test.ts (5 tests) 20ms
+ ✓ |bench| test/fusion/pieces.test.ts (2 tests) 1051ms
+   ✓ a block with a list of its land is compared piece by piece (LINE 6) (2)
+     ✓ a block split by a back lane: each half with its own edge 532ms
+     ✓ a block with a further part: the block with its own edge, the part with its own 517ms
+ ✓ |bench| test/fusion/ramp.test.ts (4 tests) 15ms
+ ✓ |bench| test/fusion/report.test.ts (19 tests) 72417ms
+   ✓ the harness reproduces its report byte for byte (seeded) (1)
+     ✓ two runs of seed 1 (both runs, the test size) give the same report bytes; seed 2 another 72374ms
+ ✓ |bench| test/fusion/restart.test.ts (2 tests) 26118ms
+   ✓ the restart assertion (2)
+     ✓ a plain run counts 0 restarts: every registered stage ran once, S5 once per growth stage 11437ms
+     ✓ fires on a planted restart: a scratch stage that derives the whole map again 14679ms
+ ✓ |bench| test/fusion/stagework.test.ts (6 tests) 53029ms
+ ✓ |bench| test/fusion/timing.test.ts (3 tests) 7718ms
+   ✓ the fusion gate’s time clause: the harness and its record (judged only in the timing phase) (3)
+     ✓ times the fusion run in one stamped batch: the median S4 + S5 + S8 and the R12-4 rows; built readings are re-queued 4423ms
+     ✓ a contended result (no reference score) is re-queued, never a pass or a miss 3285ms
+ ✓ |bench| test/fusion-ng/entry.test.ts (8 tests) 71ms
+ ✓ |bench| test/fusion-ng/gate.test.ts (3 tests) 24667ms
+   ✓ the gate re-run through M0-c-06's entry (3)
+     ✓ seed 1, both runs, the test size: M0-c-06's report shape as its entry wrote it, its bars, the tables loaded, nothing refused; M0-c-06's summary untouched (N-03) 24657ms
+ ❯ |bench| test/fusion-ng/phase-a.test.ts (3 tests | 1 failed) 14514ms
+   ❯ phase a on the fixture (seed 1, the test size) (3)
+     × the seed's doc: every working block of S8 with its district, band, depth class and interior; the wall; the junction row equal to M0-c-06's measure 14372ms
+     ✓ through the entry: the junction row judged against the planted band, M0-c-06's verdict beside it, nothing refused; the report reproduces byte for byte 104ms
+     ✓ --summary writes the run item's numbers-only summary with its reviewed block; the parity CLI re-reads it as our side and gives the report's rows 34ms
+ ❯ |bench| test/fusion-ng/phase-b.test.ts (6 tests | 1 failed) 853ms
+   ✓ phase b: the loader's refusals stop the run naming the file and the record (exit 2, C-0101) (1)
+     ✓ a missing ng-faces.json, a missing baselines.json, a refused face record, a refused hood, a row lacking provenance 14ms
+   ❯ phase b: S8 on synthetic hood outlines (5)
+     ✓ each hood runs as one district through S1 + S8: its blocks, its lanes, the outline as the arena holds it with every lane junction on it 779ms
+     × a recalibrated cut table reaches S8 in the real hood stage (S8Input.tables.cut, C-0442 (6)): the shipped table given explicitly changes nothing, settings.flattenM 30 changes the hood's lanes and blocks 14ms
+     ✓ the report carries the block-area and junction-degree distributions, judged by the band rule; NG's own areas beside; nothing refused 38ms
+     ✓ a hood larger than the frame is not run: the run clause fails and the census names it (lawful input, a finding) 5ms
+     ✓ the seed docs keep each hood apart (a whole x step per hood), and a refused run measures nothing 1ms
+ ❯ |bench| test/fusion-ng/planted.test.ts (4 tests | 1 failed) 808ms
+   ✓ the gate re-run's tables record names workLimits.json (integration-g17 N-3) (3)
+     ✓ the shipped table: recorded at its version and pinning hash beside cut, bands, granularity and interior 12ms
+     ✓ a planted version, or a planted row at the same version, gives another tables record — the other tables' entries unchanged 3ms
+     ✓ two re-runs with the same records, one under a changed work-limit table: equal reports, different tables records 9ms
+   ❯ a hood S8 refuses (the M0-c-07 notes' row 3) (1)
+     × the real hood run records S8's refusal; the run clause fails, the hood is left out of the statistics, the census classes it LAWFUL / MAKE-IT-SUCCEED with its seed 781ms
+ ❯ |bench| test/fusion-ng/tables.test.ts (8 tests | 4 failed) 68ms
+   ❯ phase a: §4.6's fitted deep-interior shares as cells of interior.json (3)
+     × the written table carries the shares with provenance M-1 ⟨date⟩ and a version bump, round-trips through M0-s-02's loader, and differs from the shipped one in those cells' lines and the version line alone 20ms
+     ✓ refuses a cell that is not a share, a band row without its four shares, a row that does not sum to 1, a share outside [0, 1], a provenance of another form, a table phase a does not write — naming the file, the row and the cell 5ms
+     × through the entry: --cells proposes the table into the output folder; --apply writes the scratch data folder — never the committed table 20ms
+   ❯ phase b: the recalibration — recalibrate(constants, miss): a table change with provenance and its choices row (5)
+     ✓ is refused without a miss (§4.4: the fallback follows a failure on statistics) 1ms
+     × bumps each table it touches by one version, sets the cells and their provenance, and nothing else (a test over the diff) 3ms
+     ✓ refuses a cell outside the cut and band tables, a cell that is not calibratable, a provenance of another form — naming the table, the row and the cell 1ms
+     × through the entry: taken on this run's statistics miss and a phase-a summary's, the hood runs re-judged with the recalibrated cut table; refused with no miss; never the committed tables 10ms
+     ✓ a hood that does not fit fails the run clause, which is no statistics miss: with every statistics clause holding, --recalibrate is refused (exit 2, NO_MISS; the M0-c-07 notes' row 4) 6ms
+ ✓ |bench| test/fusion-ng/verdicts.test.ts (10 tests) 58ms
+ladder-coverage: unknown argument "--nope"
+usage: corepack pnpm bench -- ladder-coverage [--plain SEED | --no-plain] [--kernel-draws N] [--no-summary]
+ladder-coverage: --plain takes a seed (a whole number)
+usage: corepack pnpm bench -- ladder-coverage [--plain SEED | --no-plain] [--kernel-draws N] [--no-summary]
+ladder-coverage: --plain takes a seed (a whole number)
+usage: corepack pnpm bench -- ladder-coverage [--plain SEED | --no-plain] [--kernel-draws N] [--no-summary]
+ladder-coverage: --kernel-draws takes a whole number ≥ 1
+usage: corepack pnpm bench -- ladder-coverage [--plain SEED | --no-plain] [--kernel-draws N] [--no-summary]
+ladder-coverage: --kernel-draws takes a whole number ≥ 1
+usage: corepack pnpm bench -- ladder-coverage [--plain SEED | --no-plain] [--kernel-draws N] [--no-summary]
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S8 F-CUT commit: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/commit)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 46; kernel rows 16 covered true; stage rows 80 (51 deferred); table problems 0; control bugs 0; covered true
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S8 F-CUT commit: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/commit)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 46; kernel rows 16 covered true; stage rows 80 (51 deferred); table problems 0; control bugs 0; covered true
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S8 F-CUT commit: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/commit)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 46; kernel rows 16 covered true; stage rows 80 (51 deferred); table problems 0; control bugs 0; covered true
+S8 F-CUT pre: fixture 1, controls 0 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0 rung_uses; bugs 0 (cut/court)
+S8 F-CUT commit: fixture 1, controls 0 rung_uses; bugs 0 (cut/commit)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0 rung_uses; bugs 0 (work/kernel)
+ladders 46; kernel rows 16 covered true; stage rows 80 (51 deferred); table problems 0; control bugs 0; covered true
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S8 F-CUT commit: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/commit)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 46; kernel rows 16 covered true; stage rows 80 (51 deferred); table problems 0; control bugs 0; covered true
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S8 F-CUT commit: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/commit)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 46; kernel rows 16 covered true; stage rows 80 (51 deferred); table problems 0; control bugs 0; covered true
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 0, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S8 F-CUT commit: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/commit)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 46; kernel rows 16 covered true; stage rows 80 (51 deferred); table problems 0; control bugs 0; covered false
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S8 F-CUT commit: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/commit)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 46; kernel rows 16 covered false; stage rows 80 (51 deferred); table problems 0; control bugs 0; covered false
+ ❯ |bench| test/ladder-coverage/entry.test.ts (6 tests | 1 failed) 435ms
+   ❯ bench -- ladder-coverage (6)
+     ✓ refuses an unknown argument, a bad seed and a bad draw count (exit 64), running nothing 4ms
+     × the summary’s home is docs/build/summaries/M0-x-05.json (C-0067) 6ms
+     ✓ a whole run on the fixture registry: the plain baseline asked for at seed 1, the report written, the summary the same bytes twice, exit 0 403ms
+     ✓ `--plain 7` asks for the baseline at seed 7; `--no-plain`, `--kernel-draws` and `--no-summary` write no summary 12ms
+     ✓ exits 1 when a planted fixture reaches no rung, its row reported not reached 4ms
+     ✓ exits 1 when the kernel ladders are not covered, every stage rung covered (C-0109: one verdict over §5.2) 3ms
+stdout | test/plan-first/switched.test.ts > twelve towns with every switch on, in groups > none of it empty
+plan-first, switched: {"towns":12,"groups":6,"late":80,"pieces":1489,"halves":323,"spines":161}
+
+ ✓ |bench| test/plan-first/switched.test.ts (13 tests) 209116ms
+   ✓ twelve towns with every switch on, in groups (13)
+     ✓ fusion 1 9008ms
+     ✓ fusion 2 6502ms
+     ✓ fusion 3 40660ms
+     ✓ fusion 4 5296ms
+     ✓ fusion 5 4970ms
+     ✓ fusion 6 30450ms
+     ✓ integrated 1 12640ms
+     ✓ integrated 2 10976ms
+     ✓ integrated 3 43526ms
+     ✓ integrated 4 6531ms
+     ✓ integrated 5 5926ms
+     ✓ integrated 6 32623ms
+ ✓ |layout| test/infill/plan/commit.test.ts (16 tests) 19784ms
+   ✓ a plan refused is made again without its lane (line 2) (4)
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, alone 788ms
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three 633ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, alone 393ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three 583ms
+   ✓ today's form at the end (line 2) (4)
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone 1774ms
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three 1693ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, alone 989ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, in a group of three 1174ms
+   ✓ what a grouped run hands on (line 1) (4)
+     ✓ two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, as the arena's ladder cuts 514ms
+     ✓ two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, with every switch on 655ms
+     ✓ today's form cuts the first of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 3725ms
+     ✓ today's form cuts the second of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 4313ms
+   ✓ a record the door refuses (2)
+     ✓ after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, alone 856ms
+     ✓ after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, in a group of three 1096ms
+   ✓ the bar list (ladder.ts) (1)
+     ✓ a try on a barred chain, laid either way round, is charged as a candidate and refused `barred`; the lane in its place takes its id 331ms
+ ✓ |layout| test/infill/plan/fabric.test.ts (7 tests) 17825ms
+   ✓ S8 hands a fabric that cuts districts together all of its own (line 1) (5)
+     ✓ the output is that of the grouped run over the same districts, in lineage order, and nothing of it is lost on the way 2131ms
+     ✓ it is one and the same for the districts handed over in any order 2119ms
+     ✓ one call for them all, and one batch a group: the district with two holes in the batch of its group; the arena's ladder takes a batch a district 4531ms
+     ✓ a fabric without `partitionAll` beside it gets its own district at its turn, and the planned ones never see it; an unknown fabric is refused by name 2149ms
+   ✓ the commit rung through the stage (line 1) (2)
+     ✓ the proof refused once at the first lane: one line, the barred chain on no lane, the district whole, the others as they were 1568ms
+     ✓ refused again and again: a line for each, in order, the last for the arena's ladder, which is handed no fault 5186ms
+ ✓ |layout| test/infill/plan/ground.test.ts (11 tests) 847ms
+   ✓ the corner rule on a district (line 2) (1)
+     ✓ a kept corner's chance to stay sharp takes 1.75 times the band's least frontage, once 329ms
+ ✓ |layout| test/infill/plan/groups.test.ts (10 tests) 11322ms
+   ✓ districts in groups (line 2) (6)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 759ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 611ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2744ms
+     ✓ a district planned again after a refusal keeps them too (round S12, line 2) 3280ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 3832ms
+ ✓ |layout| test/infill/plan/judge.test.ts (6 tests) 8870ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 8729ms
+ ✓ |layout| test/infill/plan/ladder.test.ts (14 tests) 5956ms
+   ✓ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2801ms
+     ✓ Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 35 and 87 660ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 598ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 507ms
+     ✓ one junction added in one half, or one cut refused there, leaves every draw and every id of the other half as it was; on the running count it moves them 307ms
+     ✓ a junction two lanes share belongs to the cut that made it; the later lane adds its arm and no name 331ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 341ms
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1483ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1184ms
+ ✓ |layout| test/infill/plan/write.test.ts (9 tests) 7547ms
+   ✓ S8's output made of the plan is the arena ladder's (line 1) (6)
+     ✓ two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 3341ms
+     ✓ two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2294ms
+     ✓ the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1085ms
+   ✓ the layout's own two tests beside the kernel's proof (line 2) (3)
+     ✓ the lane a refusal belongs to: by the row set of the edge named; for a piece of a standing edge, and for the commit's row, the lane that ends on a point named 407ms
+ ✓ |layout| test/infill/planner/corner.test.ts (15 tests) 667ms
+ ✓ |layout| test/infill/planner/determinism.test.ts (12 tests) 723ms
+ ✓ |layout| test/infill/planner/ends.test.ts (22 tests) 214ms
+ ✓ |layout| test/infill/planner/faceset.test.ts (8 tests) 465ms
+ ✓ |layout| test/infill/planner/fillet.test.ts (10 tests) 565ms
+ ✓ |layout| test/infill/planner/frame.test.ts (7 tests) 26ms
+ ✓ |layout| test/infill/planner/holed.test.ts (8 tests) 206ms
+ ✓ |layout| test/infill/planner/sides.test.ts (15 tests) 110ms
+ ✓ |layout| test/infill/planner/start.test.ts (30 tests) 530ms
+ ✓ |layout| test/infill/planner/tau.test.ts (15 tests) 513ms
+ ✓ |layout| test/infill/fabric/batchDoor.test.ts (10 tests) 11657ms
+   ✓ S8’s district batches go through the runner’s batch door (queue row Q39, RL3) (8)
+     ✓ with a floor for `block` injected the row reads pass, counted once per committed district batch; the batches’ kernel work is charged under cut.kernelCalls: the registered fabric 758ms
+     ✓ with a floor for `block` injected the row reads pass, counted once per committed district batch; the batches’ kernel work is charged under cut.kernelCalls: the ladder on the arena 2187ms
+     ✓ with a floor no block meets every district is refused with the kernel’s code, nothing of it committed, and the row reads failed (M0-x-02’s note 32): the registered fabric 848ms
+     ✓ with a floor no block meets every district is refused with the kernel’s code, nothing of it committed, and the row reads failed (M0-x-02’s note 32): the ladder on the arena 728ms
+     ✓ the base run: S8’s blocks carry S8’s rank and every committed district batch counts one evaluation of the row 5100ms
+   ✓ a district the door refuses leaves the shared width map as it was (notes N-19, on the door’s way) (2)
+     ✓ a door that runs the batch’s callback and then refuses: every width of the refused run gone, the entries and their order kept: the registered fabric 755ms
+     ✓ a door that runs the batch’s callback and then refuses: every width of the refused run gone, the entries and their order kept: the ladder on the arena 618ms
+ ✓ |layout| test/infill/fabric/cells.test.ts (3 tests) 534ms
+   ✓ S8 refuses an unreadable cut cell instead of standing in a constant (notes N-12) (3)
+     ✓ the shipped cells read as numbers: the same fixture runs 432ms
+ ✓ |layout| test/infill/fabric/continuation.test.ts (4 tests) 1111ms
+   ✓ step 10 through S8: a crossroads at an interior junction (notes N-6) (2)
+     ✓ collinear (B due north): the antenna’s cut continues across L at J — admitted, a lane ends at J 507ms
+ ✓ |layout| test/infill/fabric/deep.test.ts (6 tests) 512ms
+   ✓ the deep test: 0.6 × the band’s plot depth (N-27, E12) (3)
+     ✓ chooses the treatment by the shares and the reach by the weights, cumulatively; a spine treatment is open 455ms
+ ✓ |layout| test/infill/fabric/fwork.test.ts (6 tests) 474ms
+   ✓ F-WORK on cut.recursionDepth (C-0085) (4)
+     ✓ cuts fewer faces than the unlimited run, with every block still recorded 326ms
+ ✓ |layout| test/infill/fabric/holedStars.test.ts (3 tests) 789ms
+   ✓ a holed face whose plan is refused E_NOT_TWO_CROSSINGS ends its ladder (queue row Q92 (a)) (2)
+     ✓ the shipped cells: ‘flatten’ and ‘far run’ are both met on faces with a hole; each such face ends cut, slit or, within rung (d)’s bound, a court; none stands unresolved, no district is refused 452ms
+ ✓ |layout| test/infill/fabric/holes.test.ts (8 tests) 1039ms
+   ✓ a deep block holding a hole: its spine never slits (N-52 (4), C-0288) (2)
+     ✓ over holed lands that stop as one deep block (two lengths, two depths, two holes, four seeds): ways agree with the blocks 920ms
+ ✓ |layout| test/infill/fabric/ladder.test.ts (19 tests) 18ms
+ ✓ |layout| test/infill/fabric/live-subset.test.ts (10 tests | 1 skipped) 15463ms
+   ✓ S8 beside retired live entries: the subset mint lists each entry once (F1 of check M0-d-05a S2; J741): the ladder on the arena (5)
+     ✓ (P-a) beside its own entities marked retired: S8 commits, every lineage kept, every address the old one with ~1, equal to the whole-list mint 1758ms
+     ✓ (P-b) the same with each old address’s ~1 held under a foreign lineage: every address ~2, every lineage kept, equal to the whole-list mint 1774ms
+     ✓ (P-c) every one-record mint of those runs is handed no entry and no id twice, in the order of the first reach — the dup chain, then the ~k chain — and some are handed a retired entry 7881ms
+     ✓ (P-d) the further shapes: a retired entry holding the natural’s ~1, a dup-chain survivor holding the reached address’s ~1 — every address ~2, equal to the whole-list mint 2779ms
+   ✓ S8 beside retired live entries: the subset mint lists each entry once (F1 of check M0-d-05a S2; J741): the registered fabric (5)
+     ✓ (P-a) beside its own entities marked retired: S8 commits, every lineage kept, every address the old one with ~1, equal to the whole-list mint 307ms
+     ✓ (P-b) the same with each old address’s ~1 held under a foreign lineage: every address ~2, every lineage kept, equal to the whole-list mint 313ms
+     ✓ (P-d) the further shapes: a retired entry holding the natural’s ~1, a dup-chain survivor holding the reached address’s ~1 — every address ~2, equal to the whole-list mint 642ms
+ ✓ |layout| test/infill/fabric/mint.test.ts (7 tests) 1602ms
+   ✓ the run’s mint against a live list that already holds the run’s own identities (queue row Q70) (4)
+     ✓ a third time beside both earlier runs (the lineages of dup 0 and dup 1 both taken): every entity walks the dup chain on to a free one 427ms
+   ✓ a run that takes a lane out again mints exactly what the whole-list mint gives (queue row Q70, NO-SHIFT) (1)
+     ✓ the needle wedge: a take-out then a re-mint at the same index; every identity, lane and block equal to the run whose every mint reads the whole live list 443ms
+ ✓ |layout| test/infill/fabric/needle.test.ts (15 tests) 3937ms
+   ✓ a child whose kerb cannot be read refuses the cut, under its own cause (queue row Q199) (2)
+     ✓ the cut is refused ‘kerb-unread’, its lane, junctions and portals out of the arena; a later rung cuts the face, and the run commits what the fault-free one does 3698ms
+ ✓ |layout| test/infill/fabric/partSeeds.test.ts (6 tests) 451ms
+ ✓ |layout| test/infill/fabric/portals.test.ts (7 tests) 100ms
+ ✓ |layout| test/infill/fabric/registry.test.ts (7 tests) 18ms
+ ✓ |layout| test/infill/fabric/seamPortalsRow.test.ts (16 tests) 4603ms
+   ✓ runS8 evaluates the seam-portal row at its end (standalone, a context with a report sink) (4)
+     ✓ a planted breach (drop): the row is evaluated once and fails, and S8 is refused E_INVARIANT naming the row 1340ms
+     ✓ a planted breach (repoint): the row is evaluated once and fails, and S8 is refused E_INVARIANT naming the row 850ms
+     ✓ a context with no sink still evaluates the row: the breach is refused all the same 855ms
+   ✓ through the runner: the report line of seam-portals counts its evaluation; a breach is a refused stage (2)
+     ✓ the planted breach: the line fails with its evaluation counted, one bug entry for S8, no output written, and nothing of S8 stays in the arena 926ms
+ ✓ |layout| test/infill/fabric/seedless.test.ts (2 tests) 686ms
+   ✓ a split block’s seedless part, named and counted (notes N-25; the KI of C-0344 corrected by C-0426) (2)
+     ✓ an ordinary split (the two-district fixture’s back lanes and through alleys): every part holds a seed 635ms
+ ✓ |layout| test/infill/fabric/seeds.test.ts (8 tests) 4968ms
+   ✓ a block’s seed is the pole of its L1 face’s kerb, split or not (N-57 (3)) (8)
+     ✓ two districts, seed 7: every seed S8 records is the pole of its part of the exact road edge on the finished map, the split blocks’ among them 504ms
+     ✓ property (two districts, seed 7): every recorded seed lies strictly inside one ring of kerb(its L1 face), the split blocks’ two among them: the registered fabric 956ms
+     ✓ property (two districts, seed 7): every recorded seed lies strictly inside one ring of kerb(its L1 face), the split blocks’ two among them: the ladder on the arena 1235ms
+     ✓ property (two districts, seed 11): every recorded seed lies strictly inside one ring of kerb(its L1 face), the split blocks’ two among them: the registered fabric 637ms
+     ✓ property (two districts, seed 11): every recorded seed lies strictly inside one ring of kerb(its L1 face), the split blocks’ two among them: the ladder on the arena 1196ms
+ ✓ |layout| test/infill/fabric/sharedVertex.test.ts (25 tests) 3325ms
+   ✓ the gap a spine’s end slides by reads the portals of every seam chain through its end vertices (N-57 (1)(a)) (10)
+     ✓ S8 on the bend (seed 6): every lane end near V stands the gap from the portal 44 cm past it, through V, and one that slid no more than that (Q108), and the row holds 510ms
+   ✓ the gap readings sized by both lanes, and the insertion read reached (N-23 (c), (d); queue row L25) (3)
+     ✓ with the planner’s and the ladder’s portal readings switched off (a test seam), only the insertion read keeps the gap: the tip’s lane is taken out again, S8 commits and its row holds (K12, K22) 1172ms
+ ✓ |layout| test/infill/fabric/splitSeeds.test.ts (11 tests) 5194ms
+   ✓ a split child’s seed lies inside the parent’s kerb at the cut, on its side of the spine (J318, C-0338) (5)
+     ✓ fixture seed 4: the face splits (through_alley); each child's seed lies in the block's part on its side, never in the other component 1141ms
+     ✓ fixture seed 24: the face splits (back_lane); each child's seed lies in the block's part on its side, never in the other component 724ms
+   ✓ the CITY reproductions: integrated 4 and 7, fusion 3 (J318) — red before, green after (4)
+     ✓ integrated 4 block:brek4wj2tntma: each side's part of the kerb at the cut holds exactly one seed — the recorded ones after, not before; kerbSeed with the parent on the rebuilt arena 336ms
+     ✓ integrated 7 block:3db2tkbbrfw6r: each side's part of the kerb at the cut holds exactly one seed — the recorded ones after, not before; kerbSeed with the parent on the rebuilt arena 368ms
+     ✓ fusion 3 block:9hfkbahxmkdbk: each side's part of the kerb at the cut holds exactly one seed — the recorded ones after, not before; kerbSeed with the parent on the rebuilt arena 377ms
+   ✓ a split child whose kerb holds no part of the parent’s records no seed — fewer seeds than L1 faces, never a wrong one (notes N-26 C11; queue row L25) (2)
+     ✓ fixture seed 4: every back-lane / through-alley block records no seed, every other block its one; S8 commits 980ms
+     ✓ fixture seed 2: every back-lane / through-alley block records no seed, every other block its one; S8 commits 946ms
+ ✓ |layout| test/infill/fabric/stage.test.ts (8 tests) 1059ms
+   ✓ S8 over two districts sharing an arterial (7)
+     ✓ each lane’s width reaches the kerb: the width map holds it, and every block’s kerb keeps half of it off the lane’s centreline 672ms
+ ✓ |layout| test/infill/fabric/strips.test.ts (4 tests) 220ms
+ ✓ |layout| test/infill/fabric/width.test.ts (8 tests) 66ms
+ ✓ |testkit| test/edge/repins.test.ts (29 tests) 40246ms
+   ✓ every refused-safe cell, re-pinned on a named seed of the committed tree (B4, Q14) (18)
+     ✓ every named seed of every rare pin refuses with the pin's code on its first state, the arena put back (c2-1) 2091ms
+     ✓ EP-01/S1/self-touching at seed 2893352673: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 364ms
+     ✓ EP-01/S3/zero-length at seed 2376620364: refused-safe E_DEGENERATE, the arena bit-identical to the stage's start 614ms
+     ✓ EP-01/S3/zero-area at seed 642402145: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 471ms
+     ✓ EP-01/S3/self-touching at seed 2065051154: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 430ms
+     ✓ EP-01/S3/collinear at seed 2401321442: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 511ms
+     ✓ EP-01/S5a/zero-length at seed 1924675773: refused-safe E_DEGENERATE, the arena bit-identical to the stage's start 1401ms
+     ✓ EP-01/S5a/zero-area at seed 2829448911: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1660ms
+     ✓ EP-01/S5a/self-touching at seed 3380957245: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1282ms
+     ✓ EP-01/S5a/collinear at seed 716606205: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1440ms
+     ✓ EP-01/S5b/zero-length at seed 3504584308: refused-safe E_DEGENERATE, the arena bit-identical to the stage's start 2754ms
+     ✓ EP-01/S5b/self-touching at seed 1745954339: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 2588ms
+     ✓ EP-01/S6/zero-area at seed 3899199413: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 2316ms
+   ✓ the outcomes the round names, re-pinned to the committed stages (N-56 (6), J267, Q22) (6)
+     ✓ EP-01/S1/self-touching at 2651453823 is laddered on S1's retry (M0-e-03 S3's declared Q45 shift, C-0434; Q113 — refused-safe before it) 369ms
+     ✓ EP-01/S6/self-touching at 2191303060 is absorbed (M0-e-04 s2: the collinear ring N-56 (2) read as a refusal) 1302ms
+     ✓ EP-01/S6/self-touching at 4101706098, 2461000155 and 3009257304 and EP-01/S6/coincident at 2708765650 and 14238338 — the seeds once pinned refused-safe — are absorbed on their first state (M0-e-04 S4's buffer rung C-0458; Q140, J691: both cells 1 000 of 1 000 on the landed tree) 8061ms
+     ✓ EP-01/S5a/coincident at the five seeds once pinned refused-safe is absorbed on its first state (M0-a-05 S9's declared shift, RQ3, item 130 (e); Q106) 4404ms
+     ✓ EP-01/S5a/coincident at Q22's seeds 3443032966 and 2300104848 is absorbed on its first state (M0-c-02 s3) 1433ms
+   ✓ bridge × frame where S4 builds a span (the hardening round S1, note 5) (3)
+     ✓ cell/bridge×frame at 22: a span built, both deck ends inside the frame, a site beyond it never spanned 691ms
+     ✓ cell/bridge×frame at 3418200249: a span built, both deck ends inside the frame, a site beyond it never spanned 569ms
+     ✓ cell/bridge×frame at 2148998138: a span built, both deck ends inside the frame, a site beyond it never spanned 2888ms
+   ✓ J264's census on the named lawful-input refusals (C-0342 (2), (3)) (2)
+     ✓ Q37's three seeds 957349493, 2306189499 and 4102748823: EP-01/S5a/coincident commits on its first state (M0-c-02 s5) 2253ms
+ ✓ |testkit| test/ladders/chain-bugs.test.ts (1 test) 3728ms
+   ✓ a chain fixture’s run carries its chain’s bugs (hardening round S2, notes row 2) (1)
+     ✓ wall/redraw’s run leaves bugs 1 beside its rung leaf; stageLadderCoverage over that row alone reports bugs 1, not covered 3726ms
+ ✓ |testkit| test/ladders/chain.test.ts (7 tests) 45406ms
+   ✓ the replaced adapters reproduce the registered ones (no option) (2)
+     ✓ the small flat town (60 ha walled, seed 1) through S8: S3, S4, S5, S6 with the fields, S8 replaced — the same digests and report 11668ms
+     ✓ the small river town (seed 2) through S4: S3 and S4 replaced over S1’s river and crossing sites — the same digests and report 19761ms
+   ✓ the cut and the overrides (3)
+     ✓ cut after S3: every base stage stays in the order, S4 – S8 write nothing, their stage-end digests S3’s 1774ms
+     ✓ S8’s district filter keeps the named district alone 5836ms
+   ✓ the quarters of a chain through S8 (M0-b-03, hardening round S13, line 5; J866) (1)
+     ✓ the chain’s own S6 step records the order of the town’s quarters, and S8 is handed each at its place in it, with the bands of that place and not of its mean 6356ms
+ ✓ |testkit| test/ladders/coverage.test.ts (17 tests) 158121ms
+   ✓ the combined report (C-0109) (5)
+     ✓ every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered 157674ms
+ ✓ |testkit| test/ladders/lifecycle.test.ts (2 tests) 115ms
+ ✓ |testkit| test/ladders/plain.test.ts (1 test) 21675ms
+   ✓ the plain flat fixture (runBase(FLAT_BLUEPRINT, 1)) (1)
+     ✓ reaches no stage rung outside F-CUT; F-CUT’s rungs counted (the baseline); bugs empty 21673ms
+ ✓ |testkit| test/ladders/rungs-growth.test.ts (12 tests) 61112ms
+   ✓ the plain chain (1)
+     ✓ plain/chain — the small flat town through S6 and the fields: no stage code at all 10078ms
+   ✓ F-WALL’s gate rungs and F-WORK on S3’s slice (3)
+     ✓ wall/redraw — two picks at one node: the later is re-drawn from its next candidate, and both stand 3124ms
+     ✓ wall/drop — the later pick ranks only the same node: three re-draws, then dropped and reported 2580ms
+     ✓ work/route-s3 — route.nodes’ limit 1: every gate route unserved, work_cut with the count 2080ms
+   ✓ F-NUM, F-WORK and F-BUDGET-STAGE on S5’s Stage objects (6)
+     ✓ growth/re-propose — proposal 2 refused E_BELOW_MIN_EDGE at attempt 0: re-proposed from the next attempt stream, and it stands 5932ms
+     ✓ growth/reject — proposal 2 refused at every attempt: re-proposed once, then rejected with a report line 5963ms
+     ✓ work/growth — growth.proposals floor 12: the queue closes at 12, work_cut with the count 5331ms
+     ✓ budget/top-up — stage 3 (unwalled) short by 30 %: one top-up, its shortfall reported 5798ms
+     ✓ budget/accept — stage 3 (unwalled) short by 75 %: one top-up, then the shortfall left accepted and reported (§5.2’s order; notes row 3) 5878ms
+     ✓ budget/accept, the walled form — stage 1 (walled) short by 50 %: its top-up is M1’s, the shortfall accepted and reported 2588ms
+   ✓ F-WORK on S6’s Stage object and the fields’ pass 1 (2)
+     ✓ work/grower — grower.turns floor 5: the grower stops at 5 turns, the leftover rule assigns the rest, work_cut 6142ms
+     ✓ work/fields — field.cells floor 1 000: the fields one step coarser, work_cut with the count 5612ms
+ ✓ |testkit| test/ladders/rungs-river.test.ts (9 tests) 6807ms
+   ✓ F-RIVER on S1’s RiverStrategy (5)
+     ✓ river/sink — a 3 m sink on the valley’s axis: carved deeper (rung 1, tier 2), within carveMaxCm, delivered full 610ms
+     ✓ river/ridge — a one-row ridge the hydrology cannot see: the carve plan fails past the second knot, re-traced from the last good knot (rung 2) 347ms
+     ✓ work/hydro — hydro.cells floor 1: the hydrology one step coarser (R12-5’s cell), work_cut with the count 647ms
+   ✓ F-WALL’s trace rungs on the registered EnceinteStrategy (3)
+     ✓ wall/reoffset — a 60 m notch whose walls the pull brings together: the re-offset rung holds 2493ms
+     ✓ wall/union-simplify — a bent slot whose walls the smoothing carries over each other, a gate on its wall: the re-offset loses the gate, the union-simplify holds 2240ms
+ ✓ |testkit| test/ladders/rungs-route.test.ts (4 tests) 50422ms
+   ✓ F-ROUTE on S4’s Stage object (the small river town, seed 2) (4)
+     ✓ route/another-site — the nearest site given up, the route re-solved: another_site held; the water-bound inward part unserved 21238ms
+     ✓ route/slope — through’s grade limit 0.01 %: the re-solve relaxes through → primary, held 10348ms
+     ✓ route/unserved — every class limited: through → primary → track → path, then the destination unserved (no path) 9892ms
+     ✓ work/route-s4 — route.nodes’ limit 1: the re-solve is cut, work_cut with the count, then unserved (F-WORK, C-0085) 8940ms
+ ✓ |testkit| test/ladders/rungs-s8.test.ts (13 tests) 15508ms
+   ✓ each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) (8)
+     ✓ cut/reflex — the L’s top face is split at its reflex vertex first: the pre-cut takes, nothing else 419ms
+     ✓ cut/turned-frame — the top face’s attempt-0 plan is refused and the frame turned once cuts (its turn 36°) 992ms
+     ✓ cut/antenna — the small flat town (seed 5): a face whose ring carries a dead-end way’s antenna is split from its tip 7927ms
+   ✓ S8’s warnings in the generation report (§5.4) (1)
+     ✓ the small flat town (seed 2) through the base chain, S8 on one district: the report’s S8 entry holds every code and count of the district’s record, no other stage any of them 5654ms
+ ✓ |testkit| test/ladders/table.test.ts (15 tests) 48ms
+ ✓ |testkit| test/layout/infill-fabric/abandon.test.ts (5 tests) 1480ms
+   ✓ an end row that cannot be written is a touched refusal: the ladder goes on on the live face (notes N-16) (2)
+     ✓ F-CUT holed #185, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 860ms
+ ✓ |testkit| test/layout/infill-fabric/commit-clause.test.ts (5 tests) 2014ms
+   ✓ T34-1’s commit clause on the M0 (b) face set (5)
+     ✓ curved: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 795ms
+     ✓ round-joined: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 407ms
+     ✓ C-shaped: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 376ms
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 2896ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 2218ms
+   ✓ blocks and lanes keyed by the face of the cutting tree, from the cell down (§6.3; Q241) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a face of the tree over one of the district’s cells: a block its face, a lane and its junctions the places 0, 3 and 4 of the face they cut 386ms
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 315ms
+ ✓ |testkit| test/layout/infill-fabric/relocate.test.ts (3 tests) 3598ms
+   ✓ S8 after a refusal that re-walked the face (C-0243) (3)
+     ✓ F-CUT holed #194 (seed 1): the rung after the 'floor' refusal cuts the live face 980ms
+     ✓ F-CUT holed #185 (seed 1): the rung after the 'floor' refusal cuts the live face 604ms
+     ✓ holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold 2012ms
+ ✓ |testkit| test/layout/infill-fabric/squared.test.ts (7 tests) 531ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/bentcut-ng/cells.test.ts > writeCells(table, cells, provenance) > changes only the named cells, bumps the version, sets the provenance, and round-trips through the loader
+AssertionError: expected 'M-1 2026-10-04' not to be 'M-1 2026-10-04' // Object.is equality
+ ❯ test/bentcut-ng/cells.test.ts:38:63
+     36|     expect([after.table, after.section]).toEqual([before.table, before…
+     37|     // The input is never mutated.
+     38|     expect(before.rows['modest']['depthM']['provenance']).not.toBe(PRO…
+       |                                                               ^
+     39|     // The written file round-trips through M0-s-02's loader: the cell…
+     40|     const t = parseTable('granularity', JSON.parse(tableText(after)));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  |bench| test/bentcut-ng/cells.test.ts > writeCells(table, cells, provenance) > the data files' own layout: the shipped hand-over tables reproduce byte for byte; a written one differs in the edited lines and the version alone
+AssertionError: expected [ '"version": 2', '"flattenM": ' ] to deeply equal [ '"version": 1', '"flattenM": ' ]
+
+- Expected
++ Received
+
+  [
+-   "\"version\": 1",
++   "\"version\": 2",
+    "\"flattenM\": ",
+  ]
+
+ ❯ test/bentcut-ng/cells.test.ts:57:56
+     55|     expect(b.length).toBe(a.length);
+     56|     const diff = a.map((l, i) => [i, l, b[i]] as const).filter(([, x, …
+     57|     expect(diff.map(([, x]) => x.trim().slice(0, 12))).toEqual(['"vers…
+       |                                                        ^
+     58|     expect(diff[1][2]).toContain('"value": 0.6');
+     59|     expect(diff[1][2]).toContain(`"provenance": "${PROV}"`);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  |bench| test/bentcut-ng/entry.test.ts > bench -- bentcut-ng: both phases dispatch > --summary writes the run item's numbers-only summary with its reviewed block; --apply writes the searched cut.flattenM
+AssertionError: expected [ { table: 'cut', from: 2, …(4) } ] to deeply equal [ { table: 'cut', from: 1, …(4) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "changes": [
+        {
+          "after": 0.7,
+-         "before": 0.7,
++         "before": 1.6,
+          "cell": "flattenM",
+          "row": "settings",
+        },
+      ],
+-     "from": 1,
++     "from": 2,
+      "mode": "applied",
+      "provenance": "M-1 2026-10-05",
+      "table": "cut",
+-     "to": 2,
++     "to": 3,
+    },
+  ]
+
+ ❯ test/bentcut-ng/entry.test.ts:124:25
+    122|     // The search met NG's one-bend share (its tolerance wide on nine …
+    123|     expect(rep?.flatten?.verdict).toBe('met');
+    124|     expect(rep?.tables).toEqual([{ table: 'cut', from: 1, to: 2, prove…
+       |                         ^
+    125|     // The run's verdict printed beside "applied" (hardening S1, note …
+    126|     expect(r.lines).toContain(`bentcut-ng: applied cut.json version 1 …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  |bench| test/bentcut-ng/ngruns.test.ts > a face's label, seed and candidate table > labels by the first class flag; seeds by the run seed, the face and the seed index; sets flattenM in memory only
+AssertionError: expected [ 1.25, 3, 'own' ] to deeply equal [ 1.25, 2, 'own' ]
+
+- Expected
++ Received
+
+  [
+    1.25,
+-   2,
++   3,
+    "own",
+  ]
+
+ ❯ test/bentcut-ng/ngruns.test.ts:47:99
+     45|     expect(ngSeed(1, 1, 0)).toBe(s);
+     46|     const t = cutTableAt(1.25);
+     47|     expect([t.num('settings', 'flattenM'), t.version, t.cell('settings…
+       |                                                                                                   ^
+     48|   });
+     49| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  |bench| test/bentcut-ng/phase-a.test.ts > phase a end to end, in memory > runs M0-b-04's signature on the M0 (b) faces, judges σ under the rule, proposes and applies the cells
+AssertionError: expected [ [ 'granularity', 2, 3, …(1) ], …(1) ] to deeply equal [ [ 'granularity', 1, 2, …(1) ], …(1) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    [
+      "granularity",
+-     1,
+      2,
++     3,
+      "proposed",
+    ],
+    [
+      "regimes",
+      1,
+
+ ❯ test/bentcut-ng/phase-a.test.ts:223:70
+    221|     expect(code).toBe(rep?.pass === true ? 0 : 1);
+    222|     // Proposed, not applied: the tables in the output folder, plat/'s…
+    223|     expect(rep?.tables?.map((t) => [t.table, t.from, t.to, t.mode])).t…
+       |                                                                      ^
+    224|       ['granularity', 1, 2, 'proposed'],
+    225|       ['regimes', 1, 2, 'proposed'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  |bench| test/bentcut-ng/phase-a.test.ts > phase a end to end, in memory > --apply on a passing run prints the pass text beside each applied table and exits 0 (hardening S2, N11: probe P1)
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    [
+      "granularity",
+-     1,
+      2,
++     3,
+      "applied",
+    ],
+    [
+      "regimes",
+      1,
+
+ ❯ test/bentcut-ng/phase-a.test.ts:290:70
+    288|     }
+    289|     expect([code, rep?.pass, rep?.failing]).toEqual([0, true, []]);
+    290|     expect(rep?.tables?.map((t) => [t.table, t.from, t.to, t.mode])).t…
+       |                                                                      ^
+    291|       ['granularity', 1, 2, 'applied'],
+    292|       ['regimes', 1, 2, 'applied'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  |bench| test/fusion-ng/phase-a.test.ts > phase a on the fixture (seed 1, the test size) > the seed's doc: every working block of S8 with its district, band, depth class and interior; the wall; the junction row equal to M0-c-06's measure
+AssertionError: expected 0.457 to be 0.45 // Object.is equality
+
+- Expected
++ Received
+
+- 0.45
++ 0.457
+
+ ❯ test/fusion-ng/phase-a.test.ts:80:46
+     78|       expect(v.ours, band).toBeCloseTo(deep.filter((b) => b.interior =…
+     79|     }
+     80|     expect(beside['modest']?.target ?? 0.45).toBe(0.45);
+       |                                              ^
+     81|   });
+     82|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  |bench| test/fusion-ng/phase-b.test.ts > phase b: S8 on synthetic hood outlines > a recalibrated cut table reaches S8 in the real hood stage (S8Input.tables.cut, C-0442 (6)): the shipped table given explicitly changes nothing, settings.flattenM 30 changes the hood's lanes and blocks
+AssertionError: expected [ 3, 30 ] to deeply equal [ 2, 30 ]
+
+- Expected
++ Received
+
+  [
+-   2,
++   3,
+    30,
+  ]
+
+ ❯ test/fusion-ng/phase-b.test.ts:129:64
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  |bench| test/fusion-ng/planted.test.ts > a hood S8 refuses (the M0-c-07 notes' row 3) > the real hood run records S8's refusal; the run clause fails, the hood is left out of the statistics, the census classes it LAWFUL / MAKE-IT-SUCCEED with its seed
+TypeError: .toMatch() expects to receive a string, but got object
+ ❯ test/fusion-ng/planted.test.ts:128:29
+    126|     // the record: placed and run, S8's refusal kept with its code, no…
+    127|     expect(refused.setup).toBeNull();
+    128|     expect(refused.refused).toMatch(/^E_INVARIANT S8 .*: a lane whose …
+       |                             ^
+    129|     expect(refused.seed).toBe(hoodSeed(1, h1.id, 0));
+    130|     expect(refused.blocks).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  |bench| test/fusion-ng/tables.test.ts > phase a: §4.6's fitted deep-interior shares as cells of interior.json > the written table carries the shares with provenance M-1 ⟨date⟩ and a version bump, round-trips through M0-s-02's loader, and differs from the shipped one in those cells' lines and the version line alone
+AssertionError: expected [ 'interior', 2, 3, …(2) ] to deeply equal [ 'interior', 1, 2, …(2) ]
+
+- Expected
++ Received
+
+  [
+    "interior",
+-   1,
+    2,
++   3,
+    "M-1 2026-10-04",
+    "proposed",
+  ]
+
+ ❯ test/fusion-ng/tables.test.ts:49:89
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  |bench| test/fusion-ng/tables.test.ts > phase a: §4.6's fitted deep-interior shares as cells of interior.json > through the entry: --cells proposes the table into the output folder; --apply writes the scratch data folder — never the committed table
+AssertionError: expected { table: 'interior', from: 2, …(4) } to match object { table: 'interior', from: 1, …(3) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "from": 1,
++   "from": 2,
+    "mode": "proposed",
+    "provenance": "M-1 2026-10-04",
+    "table": "interior",
+-   "to": 2,
++   "to": 3,
+  }
+
+ ❯ test/fusion-ng/tables.test.ts:96:35
+     94|     put(mem, 'cells.json', cellsText('M-1 2026-10-04', { interior: fit…
+     95|     const p = await entry(['--phase', 'a', '--seeds', '2', '--cells', …
+     96|     expect(p.report?.tables?.[0]).toMatchObject({ table: 'interior', f…
+       |                                   ^
+     97|     expect(p.report?.inputs.cells?.path).toBe('cells.json');
+     98|     const proposed = readFileSync(join(tmp, 'fusion-ng', 'interior.jso…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  |bench| test/fusion-ng/tables.test.ts > phase b: the recalibration — recalibrate(constants, miss): a table change with provenance and its choices row > bumps each table it touches by one version, sets the cells and their provenance, and nothing else (a test over the diff)
+AssertionError: expected [ [ 'cut', 2, 3, …(2) ], …(1) ] to deeply equal [ [ 'cut', 1, 2, …(2) ], …(1) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    [
+      "cut",
+-     1,
+      2,
++     3,
+      "M-1 2026-10-27",
+      1,
+    ],
+    [
+      "bands",
+
+ ❯ test/fusion-ng/tables.test.ts:122:120
+    120|   it('bumps each table it touches by one version, sets the cells and t…
+    121|     const r = recalibrate(constants, ['block.area/all'], { cut: raw('c…
+    122|     expect(r.writes.map((w) => [w.table.table, w.table.from, w.table.t…
+       |                                                                                                                        ^
+    123|       ['cut', 1, 2, 'M-1 2026-10-27', 1],
+    124|       ['bands', 1, 2, 'M-1 2026-10-27', 1],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  |bench| test/fusion-ng/tables.test.ts > phase b: the recalibration — recalibrate(constants, miss): a table change with provenance and its choices row > through the entry: taken on this run's statistics miss and a phase-a summary's, the hood runs re-judged with the recalibrated cut table; refused with no miss; never the committed tables
+AssertionError: expected [ [ 'cut', 2, 3, 'proposed' ] ] to deeply equal [ [ 'cut', 1, 2, 'proposed' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "cut",
+-     1,
+      2,
++     3,
+      "proposed",
+    ],
+  ]
+
+ ❯ test/fusion-ng/tables.test.ts:190:69
+    188|     const rec = r.report?.recalibration;
+    189|     expect(rec?.miss).toEqual(['block.area/template-area', 'block.area…
+    190|     expect(rec?.tables.map((t) => [t.table, t.from, t.to, t.mode])).to…
+       |                                                                     ^
+    191|     expect(rec?.rejudged?.map((c) => c.id)).toEqual(['run', 'block.are…
+    192|     expect(seen).toEqual([null, null, 30, 30]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL  |bench| test/ladder-coverage/entry.test.ts > bench -- ladder-coverage > the summary’s home is docs/build/summaries/M0-x-05.json (C-0067)
+AssertionError: expected '/home/user/maps-scratch/waves/check-M…' to match /\/plat\/docs\/build\/summaries\/…/plat\
+
+- Expected:
+/\/plat\/docs\/build\/summaries\/M0-x-05\.json$/
+
++ Received:
+"/home/user/maps-scratch/waves/check-M0-b-03/s13/m4/docs/build/summaries/M0-x-05.json"
+
+ ❯ test/ladder-coverage/entry.test.ts:44:46
+     42|
+     43|   it('the summary’s home is docs/build/summaries/M0-x-05.json (C-0067)…
+     44|     expect(SUMMARY_PATH.replace(/\\/g, '/')).toMatch(/\/plat\/docs\/bu…
+       |                                              ^
+     45|   });
+     46|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+
+ Test Files  9 failed | 85 passed (94)
+      Tests  14 failed | 834 passed | 1 skipped (849)
+   Start at  04:51:11
+   Duration  1396.64s (tests 93%, import 5%, transform 2%)
+
+    Isolate  94 workers spawned · ~145ms startup each (spawn + environment, per file)
+             at least ~13.46s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/mut/C13.broad.json

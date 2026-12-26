@@ -1,0 +1,29 @@
+3185 MFCG arena: calls 9
+3269 MFCG plan: c 113 arr 75 ab 3 calls 1
+3269 MFCG arena: c 113 arr 101 ab 4 calls 1
+3327 MFCG plan: c 160 arr 160 ab 2 calls 1
+3327 ship arena: c 160 arr 160 ab 1 calls 1
+3432 MFCG arena: c 127 arr 92 ab 2 calls 1
+3468 MFCG arena: calls 8
+3583 MFCG arena: calls 8
+3868 MFCG plan: c 119 arr 84 ab 2 calls 1
+3868 MFCG arena: c 119 arr 84 ab 3 calls 13; calls 13
+3868 ship arena: c 119 arr 84 ab 3 calls 13; calls 13
+3879 MFCG arena: calls 15
+3950 MFCG arena: calls 7
+3951 MFCG plan: c 99 arr 57 ab 4 calls 1
+3951 MFCG arena: c 99 arr 57 ab 4 calls 1
+4020 MFCG arena: c 126 arr 89 ab 2 calls 1
+4039 MFCG arena: calls 8
+4048 MFCG arena: calls 7
+4104 MFCG plan: c 127 arr 127 ab 3 calls 1
+4198 MFCG plan: c 140 arr 104 ab 4 calls 1
+4410 MFCG plan: c 114 arr 74 ab 4 calls 1
+4410 MFCG arena: c 114 arr 74 ab 4 calls 1
+4445 MFCG arena: c 119 arr 78 ab 3 calls 3
+4445 ship arena: c 118 arr 70 ab 0 calls 1
+4503 MFCG arena: c 117 arr 49 ab 1 calls 1
+4644 ship arena: c 128 arr 90 ab 2 calls 1
+4655 MFCG plan: c 133 arr 111 ab 2 calls 1
+4655 ship plan: c 133 arr 111 ab 2 calls 1
+4656 MFCG arena: c 101 arr 42 ab 2 calls 1

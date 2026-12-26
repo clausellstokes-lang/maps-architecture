@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1889180772 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1889180772 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/ground.test.ts (11 tests | 1 failed) 721ms
+   ❯ a piece of land the finished map no longer shows (line 3 (c)) (3)
+     × read again as the district's net is complete: one warning, one count, the record as it was; for an edge that holds no seed, an edge unread, a seed in no face 66ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ground.test.ts > a piece of land the finished map no longer shows (line 3 (c)) > read again as the district's net is complete: one warning, one count, the record as it was; for an edge that holds no seed, an edge unread, a seed in no face
+AssertionError: in no face: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "lost": 1,
++     "lost": 0,
+      "moved": 0,
+-     "read": 1,
++     "read": 0,
+    },
+    {
+-     "W_BLOCK_SEED_LOST": 1,
+      "W_DEEP_SPINE_REFUSED": 1,
+    },
+  ]
+
+ ❯ test/infill/plan/ground.test.ts:166:58
+    164|     for (const [why, parts] of [['no part holds it', readingFrom(reads…
+    165|       const p = one(parts);
+    166|       expect([p.counts.settled, p.report.warnings], why).toEqual([{ re…
+       |                                                          ^
+    167|       const west = (x: DistrictPlan): unknown => x.blockFaces.find((b)…
+    168|       expect(west(p), why).toEqual(west(before));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  04:47:33
+   Duration  4.44s (transform 70%, tests 17%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.00s · 70% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

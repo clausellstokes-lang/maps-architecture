@@ -1,0 +1,9 @@
+concave 44 k1.4 plan csq refC 209 arr 160 last slide undefined calls 1 area/bound 1.72 ab-arr 1
+concave 106 k1.4 plan csq refC 145 arr 99 last slide undefined calls 1 area/bound 1.14 ab-arr 2
+concave 266 k1.4 plan csq refC 337 arr 337 last slide 7 calls 1 area/bound 2.72 ab-arr 2
+concave 309 k1 plan csq refC 181 arr 137 last slide 181 calls 1 area/bound 2.36 ab-arr 1
+concave 309 k1.4 plan csq refC 253 arr 209 last slide 253 calls 1 area/bound 4.63 ab-arr 1
+concave 748 k1.4 plan csq refC 279 arr 232 last slide undefined calls 1 area/bound 1.72 ab-arr 2
+concave 1274 k1 plan csq refC 227 arr 217 last slide undefined calls 1 area/bound 2.68 ab-arr 1
+concave 1274 k1.4 plan csq refC 316 arr 316 last slide undefined calls 1 area/bound 5.26 ab-arr 1
+concave 1920 k1 plan csq refC 195 arr 135 last slide undefined calls 1 area/bound 1.96 ab-arr 1

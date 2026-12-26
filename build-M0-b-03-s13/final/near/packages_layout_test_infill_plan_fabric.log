@@ -1,0 +1,19 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/plan/fabric.test.ts (7 tests) 19093ms
+   ✓ S8 hands a fabric that cuts districts together all of its own (line 1) (5)
+     ✓ the output is that of the grouped run over the same districts, in lineage order, and nothing of it is lost on the way 2252ms
+     ✓ it is one and the same for the districts handed over in any order 2264ms
+     ✓ one call for them all, and one batch a group: the district with two holes in the batch of its group; the arena's ladder takes a batch a district 4880ms
+     ✓ a fabric without `partitionAll` beside it gets its own district at its turn, and the planned ones never see it; an unknown fabric is refused by name 2157ms
+   ✓ the commit rung through the stage (line 1) (2)
+     ✓ the proof refused once at the first lane: one line, the barred chain on no lane, the district whole, the others as they were 1890ms
+     ✓ refused again and again: a line for each, in order, the last for the arena's ladder, which is handed no fault 5474ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  00:36:49
+   Duration  24.01s (tests 80%, transform 17%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_infill_plan_fabric.json

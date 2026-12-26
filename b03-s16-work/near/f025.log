@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/holedStars.test.ts (3 tests) 3268ms
+   ✓ a holed face whose plan is refused E_NOT_TWO_CROSSINGS ends its ladder (queue row Q92 (a)) (2)
+     ✓ the shipped cells: ‘flatten’ and ‘far run’ are both met on faces with a hole; each such face ends cut, slit or, within rung (d)’s bound, a court; none stands unresolved, no district is refused 2174ms
+     ✓ the MFCG preset: ‘flatten’ and ‘far run’ are both met on faces with a hole; each such face ends cut, slit or, within rung (d)’s bound, a court; none stands unresolved, no district is refused 871ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:15:49
+   Duration  7.40s (transform 46%, tests 45%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.29s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/b03-s16-work/near/f025.json

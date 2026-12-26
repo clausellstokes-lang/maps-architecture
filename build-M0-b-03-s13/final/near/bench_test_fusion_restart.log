@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/fusion/restart.test.ts (2 tests) 27369ms
+   ✓ the restart assertion (2)
+     ✓ a plain run counts 0 restarts: every registered stage ran once, S5 once per growth stage 12535ms
+     ✓ fires on a planted restart: a scratch stage that derives the whole map again 14831ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:33:38
+   Duration  33.40s (tests 82%, transform 15%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/bench_test_fusion_restart.json

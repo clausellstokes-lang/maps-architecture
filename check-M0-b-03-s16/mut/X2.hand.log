@@ -1,0 +1,121 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -982463110 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-982463110 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/commit.test.ts (16 tests | 2 failed) 20994ms
+   ❯ what a grouped run hands on (line 1) (4)
+     × today's form cuts the first of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 3838ms
+     × today's form cuts the second of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 4449ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > what a grouped run hands on (line 1) > today's form cuts the first of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them
+AssertionError: expected undefined to deeply equal { id: 'way:f5aq4mcksb8zs', …(9) }
+
+- Expected:
+{
+  "class": "lane",
+  "epoch": 0,
+  "from": {
+    "id": "junction:bp3e107gq8zsq",
+    "kind": "junction",
+  },
+  "growthStage": 0,
+  "id": "way:f5aq4mcksb8zs",
+  "lifecycle": {
+    "existence": "generated",
+    "flags": {
+      "assigned": false,
+      "edited": false,
+      "locked": false,
+      "pinned": false,
+    },
+    "since": {
+      "epoch": 0,
+      "seq": 0,
+    },
+  },
+  "provisional": false,
+  "spine": {
+    "entity": "way:f5aq4mcksb8zs",
+    "role": "way",
+  },
+  "to": {
+    "id": "junction:d52z0f8accep0",
+    "kind": "junction",
+  },
+  "width": 447.03332828055136,
+}
+
++ Received:
+undefined
+
+ ❯ test/infill/plan/commit.test.ts:342:68
+    340|         // What the stage holds of it, read off the stage's records al…
+    341|         expect(portalsIn(r.shared)).toEqual(expect.arrayContaining(mad…
+    342|         for (const w of made.ways) expect(r.shared.ways.get(w.id)).toE…
+       |                                                                    ^
+    343|       } else {
+    344|         const plan = planDistrict(readDistrict(g.plat, GROUND, distric…
+ ❯ test/infill/plan/commit.test.ts:331:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > what a grouped run hands on (line 1) > today's form cuts the second of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them
+AssertionError: expected undefined to deeply equal { id: 'way:cyb27y2g23v9v', …(9) }
+
+- Expected:
+{
+  "class": "lane",
+  "epoch": 0,
+  "from": {
+    "id": "junction:6e6c0kqwy39mt",
+    "kind": "junction",
+  },
+  "growthStage": 0,
+  "id": "way:cyb27y2g23v9v",
+  "lifecycle": {
+    "existence": "generated",
+    "flags": {
+      "assigned": false,
+      "edited": false,
+      "locked": false,
+      "pinned": false,
+    },
+    "since": {
+      "epoch": 0,
+      "seq": 0,
+    },
+  },
+  "provisional": false,
+  "spine": {
+    "entity": "way:cyb27y2g23v9v",
+    "role": "way",
+  },
+  "to": {
+    "id": "junction:7y5psxm086961",
+    "kind": "junction",
+  },
+  "width": 423.5523415939784,
+}
+
++ Received:
+undefined
+
+ ❯ test/infill/plan/commit.test.ts:342:68
+    340|         // What the stage holds of it, read off the stage's records al…
+    341|         expect(portalsIn(r.shared)).toEqual(expect.arrayContaining(mad…
+    342|         for (const w of made.ways) expect(r.shared.ways.get(w.id)).toE…
+       |                                                                    ^
+    343|       } else {
+    344|         const plan = planDistrict(readDistrict(g.plat, GROUND, distric…
+ ❯ test/infill/plan/commit.test.ts:331:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 47 passed (49)
+   Start at  16:06:26
+   Duration  52.61s (tests 87%, transform 8%, import 4%)
+

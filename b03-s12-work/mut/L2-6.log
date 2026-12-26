@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s12/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1179815103 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1179815103 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/groups.test.ts (9 tests | 1 failed) 4175ms
+   ❯ districts in groups (line 2) (6)
+     ✓ each goes into the first group that holds none it shares an outline vertex with: a shared corner is enough 3ms
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 537ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 462ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2029ms
+     × a district planned again after a refusal keeps them too (round S12, line 2) 1134ms
+     · at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map
+   ↓ the edge a block records is the finished net's (line 3) (3)
+     · a street that ends at a stopped block's corner later in the same district: read again when the net is complete, no draw and no cut more
+     · the same from a later group's lane: read again on the finished map at the stage's end
+     · a district no later lane reaches is not read again
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > districts in groups (line 2) > a district planned again after a refusal keeps them too (round S12, line 2)
+AssertionError: districts whose L_ref read later would be another: expected 0 to be greater than 0
+ ❯ test/infill/plan/groups.test.ts:211:73
+    209|       }
+    210|     }
+    211|     expect(bulged, 'districts whose L_ref read later would be another'…
+       |                                                                         ^
+    212|   });
+    213|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (5)
+      Tests  1 failed | 4 passed (9)
+   Start at  10:32:08
+   Duration  7.51s (tests 57%, transform 36%, import 6%)
+
+  Transform  |layout| transforming modules took 2.68s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/mut/L2-6.json

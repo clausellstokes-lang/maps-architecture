@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/fields/pass1.test.ts (21 tests) 7820ms
+   ✓ FieldBands (the here-bar: the cuts give the shares' land within one cell; C-0049) (2)
+     ✓ on 8 seeds, all three fields: every band holds its share of the land within one cell; the middle band comfortable 2678ms
+   ✓ the soft terms at weight 0 (C-0049) (3)
+     ✓ byte-identical on a wet site too (a river strip, the terrain and a wells raster, where q(x) is not 0): rows at weight 0 equal rows removed 397ms
+   ✓ ε (§4.5: a low-frequency fBm from the field.chance stream with a declared share, 0.15) (6)
+     ✓ its raster is the blur of the stream's fBm normalised over the grid (its own mean subtracted), scaled once: read independently at every cell 424ms
+     ✓ kernels with no variance over the land carry no share to scale against: ε vanishes, the field is the kernels' constant, no NaN 1054ms
+   ✓ the per-face values and the driver-only state (3)
+     ✓ every face of the district fixture, seeds 1 – 8, all three fields: its value is the mean of the stored (clamped) values over its cells, read independently 466ms
+   ✓ pass 1 is a function of committed state (1)
+     ✓ two runs over two arenas built afresh at one seed are byte-identical; another seed differs 786ms
+ ✓ |layout| test/fields/relief.test.ts (6 tests) 731ms
+ ✓ |layout| test/fields/sources.test.ts (6 tests) 53ms
+ ✓ |layout| test/fields/work.test.ts (6 tests) 278ms
+ ✓ |layout| test/infill/fabric/batchDoor.test.ts (10 tests) 9782ms
+   ✓ S8’s district batches go through the runner’s batch door (queue row Q39, RL3) (8)
+     ✓ with a floor for `block` injected the row reads pass, counted once per committed district batch; the batches’ kernel work is charged under cut.kernelCalls: the registered fabric 594ms
+     ✓ with a floor for `block` injected the row reads pass, counted once per committed district batch; the batches’ kernel work is charged under cut.kernelCalls: the ladder on the arena 1815ms
+     ✓ with a floor no block meets every district is refused with the kernel’s code, nothing of it committed, and the row reads failed (M0-x-02’s note 32): the registered fabric 753ms
+     ✓ with a floor no block meets every district is refused with the kernel’s code, nothing of it committed, and the row reads failed (M0-x-02’s note 32): the ladder on the arena 670ms
+     ✓ the map is the one the façade gives: equal roots, lanes, blocks, portals and records; the door’s faces alone carry S8’s rank 353ms
+     ✓ the base run: S8’s blocks carry S8’s rank and every committed district batch counts one evaluation of the row 3998ms
+   ✓ a district the door refuses leaves the shared width map as it was (notes N-19, on the door’s way) (2)
+     ✓ a door that runs the batch’s callback and then refuses: every width of the refused run gone, the entries and their order kept: the registered fabric 675ms
+     ✓ a door that runs the batch’s callback and then refuses: every width of the refused run gone, the entries and their order kept: the ladder on the arena 633ms
+ ✓ |layout| test/infill/fabric/cells.test.ts (3 tests) 524ms
+   ✓ S8 refuses an unreadable cut cell instead of standing in a constant (notes N-12) (3)
+     ✓ the shipped cells read as numbers: the same fixture runs 419ms
+
+ Test Files  6 passed (6)
+      Tests  52 passed (52)
+   Start at  06:38:36
+   Duration  29.49s (tests 67%, import 19%, transform 14%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/near/chunk-007.json

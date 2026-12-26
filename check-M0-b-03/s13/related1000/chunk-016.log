@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/pipeline/base/watermask.test.ts (9 tests) 15449ms
+   ✓ the water mask by rows, on hand-built water (5)
+     ✓ equals it on star-shaped lakes with an island, every vertex on the half-cell lattice 3102ms
+   ✓ the water mask by rows, on the registered S1's water (4)
+     ✓ the river on plain ground, seed 1: the same array, no point located, one walk a face 2194ms
+     ✓ the river with an estuary, seed 2: the same array, no point located, one walk a face 2189ms
+     ✓ the river on rolling ground, seed 1: the same array, no point located, one walk a face 2399ms
+     ✓ the river and a tributary on hilly ground, seed 3: the same array, no point located, one walk a face 5500ms
+ ✓ |layout| test/pipeline/base/view.test.ts (3 tests) 9066ms
+   ✓ the base reads the run's one tables view (Q99, J480; x-04 S2, C-0464) (3)
+     ✓ runBase with no view: the arena, S6 and its sited features read the registered view the runner gives the stages 5088ms
+     ✓ runBase handed a view: the arena, S6 and its sited features read that very view 3969ms
+ ✓ |model| test/digest/canonical.test.ts (2 tests) 7ms
+ ✓ |model| test/digest/leaf.test.ts (19 tests) 29ms
+ ✓ |model| test/digest/model.test.ts (64 tests) 1049ms
+ ✓ |model| test/digest/records.test.ts (9 tests) 10178ms
+   ✓ the synthetic schema-shaped CITY workload (C-0015) (2)
+     ✓ runs: both trees built, finalised and recomputed, equal 4281ms
+   ✓ the bars' harness and record shape (timing phase only) (1)
+     ✓ emits its record, stamped contended here, with the oracle run alongside 2854ms
+   ✓ naming records and the persisted roots (2)
+     ✓ the persisted roots of syntheticCity(1) are the golden's: the model root and layers, the records root and nodes (N-c1-3) 2733ms
+
+ Test Files  6 passed (6)
+      Tests  106 passed (106)
+   Start at  07:03:24
+   Duration  44.88s (tests 81%, transform 13%, import 6%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/related1000/chunk-016.json

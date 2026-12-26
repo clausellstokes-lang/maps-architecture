@@ -1,0 +1,65 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -391890153 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-391890153 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/ground.test.ts (11 tests | 2 failed) 784ms
+   ❯ the two cuts the copy refuses and the arena would make, by name (line 3 (d); Q284, Q311) (2)
+     × off-rings 107ms
+     × across-tip 105ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ground.test.ts > the two cuts the copy refuses and the arena would make, by name (line 3 (d); Q284, Q311) > off-rings
+AssertionError: expected [ 'E_NOT_TWO_CROSSINGS', …(1) ] to deeply equal [ 'off-rings', 'E_NOT_TWO_CROSSINGS' ]
+
+- Expected
++ Received
+
+  [
+-   "off-rings",
++   "E_NOT_TWO_CROSSINGS",
+    "E_NOT_TWO_CROSSINGS",
+  ]
+
+ ❯ test/infill/plan/ground.test.ts:249:97
+    247|     const other = err('E_NOT_TWO_CROSSINGS', 'refused by the test');
+    248|     const p = planOf(f, { byTree: true }, REAR, 0, { ...PARTS, cutNet:…
+    249|     expect(p.report.rungs.filter((r) => r.outcome === 'refused').slice…
+       |                                                                                                 ^
+    250|   });
+    251| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/ground.test.ts > the two cuts the copy refuses and the arena would make, by name (line 3 (d); Q284, Q311) > across-tip
+AssertionError: expected [ 'E_NOT_TWO_CROSSINGS', …(1) ] to deeply equal [ 'across-tip', 'E_NOT_TWO_CROSSINGS' ]
+
+- Expected
++ Received
+
+  [
+-   "across-tip",
++   "E_NOT_TWO_CROSSINGS",
+    "E_NOT_TWO_CROSSINGS",
+  ]
+
+ ❯ test/infill/plan/ground.test.ts:249:97
+    247|     const other = err('E_NOT_TWO_CROSSINGS', 'refused by the test');
+    248|     const p = planOf(f, { byTree: true }, REAR, 0, { ...PARTS, cutNet:…
+    249|     expect(p.report.rungs.filter((r) => r.outcome === 'refused').slice…
+       |                                                                                                 ^
+    250|   });
+    251| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Start at  04:48:13
+   Duration  6.15s (transform 74%, tests 13%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.41s · 74% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

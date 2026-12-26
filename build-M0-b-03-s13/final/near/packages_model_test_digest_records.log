@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |model| test/digest/records.test.ts (9 tests) 11846ms
+   ✓ the synthetic schema-shaped CITY workload (C-0015) (2)
+     ✓ runs: both trees built, finalised and recomputed, equal 4359ms
+   ✓ the bars' harness and record shape (timing phase only) (1)
+     ✓ emits its record, stamped contended here, with the oracle run alongside 4131ms
+   ✓ naming records and the persisted roots (2)
+     ✓ the persisted roots of syntheticCity(1) are the golden's: the model root and layers, the records root and nodes (N-c1-3) 3074ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  00:38:26
+   Duration  14.73s (tests 82%, transform 15%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_model_test_digest_records.json

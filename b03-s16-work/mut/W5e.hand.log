@@ -1,0 +1,108 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s16/plat
+
+ ❯ |layout| test/infill/plan/commit.test.ts (16 tests | 4 failed | 12 skipped) 10141ms
+   ❯ what a grouped run hands on (line 1) (4)
+     × two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, as the arena's ladder cuts 1030ms
+     × two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, with every switch on 667ms
+     × today's form cuts the first of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 4114ms
+     × today's form cuts the second of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 4327ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 12 skipped (16)
+   Start at  14:39:29
+   Duration  14.01s (tests 73%, transform 22%, import 4%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 456017439 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=456017439 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > what a grouped run hands on (line 1) > two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, as the arena's ladder cuts
+AssertionError: expected { W_DEEP_SPINE_REFUSED: 172, …(1) } to deeply equal { W_DEEP_SPINE_REFUSED: 86, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "W_CUT_SLID": 32,
+-   "W_DEEP_SPINE_REFUSED": 86,
++   "W_CUT_SLID": 64,
++   "W_DEEP_SPINE_REFUSED": 172,
+  }
+
+ ❯ test/infill/plan/commit.test.ts:303:20
+    301|     for (const p of plans) for (const [code, n] of Object.entries(p.re…
+    302|     expect(Object.values(warned).some((n) => n > 1), 'something warned…
+    303|     expect(r.told).toEqual(warned);
+       |                    ^
+    304|
+    305|     const portals = portalsOf(plans);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > what a grouped run hands on (line 1) > two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, with every switch on
+AssertionError: expected { W_DEEP_SPINE_REFUSED: 132 } to deeply equal { W_DEEP_SPINE_REFUSED: 66 }
+
+- Expected
++ Received
+
+  {
+-   "W_DEEP_SPINE_REFUSED": 66,
++   "W_DEEP_SPINE_REFUSED": 132,
+  }
+
+ ❯ test/infill/plan/commit.test.ts:303:20
+    301|     for (const p of plans) for (const [code, n] of Object.entries(p.re…
+    302|     expect(Object.values(warned).some((n) => n > 1), 'something warned…
+    303|     expect(r.told).toEqual(warned);
+       |                    ^
+    304|
+    305|     const portals = portalsOf(plans);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > what a grouped run hands on (line 1) > today's form cuts the first of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them
+AssertionError: expected { W_DEEP_SPINE_REFUSED: 130, …(1) } to deeply equal { W_DEEP_SPINE_REFUSED: 86, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "W_CUT_SLID": 32,
+-   "W_DEEP_SPINE_REFUSED": 86,
++   "W_CUT_SLID": 64,
++   "W_DEEP_SPINE_REFUSED": 130,
+  }
+
+ ❯ test/infill/plan/commit.test.ts:362:20
+    360|     expect(r.live).toEqual(live);
+    361|     expect([...f.widths].sort()).toEqual([...g.widths].sort());
+    362|     expect(r.told).toEqual(told);
+       |                    ^
+    363|     expect(root(f)).toBe(root(g));
+    364|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > what a grouped run hands on (line 1) > today's form cuts the second of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them
+AssertionError: expected { W_DEEP_SPINE_REFUSED: 114, …(1) } to deeply equal { W_DEEP_SPINE_REFUSED: 72, …(1) }
+
+- Expected
++ Received
+
+  {
+    "W_CUT_SLID": 32,
+-   "W_DEEP_SPINE_REFUSED": 72,
++   "W_DEEP_SPINE_REFUSED": 114,
+  }
+
+ ❯ test/infill/plan/commit.test.ts:362:20
+    360|     expect(r.live).toEqual(live);
+    361|     expect([...f.widths].sort()).toEqual([...g.widths].sort());
+    362|     expect(r.told).toEqual(told);
+       |                    ^
+    363|     expect(root(f)).toBe(root(g));
+    364|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

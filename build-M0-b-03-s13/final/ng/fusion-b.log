@@ -1,0 +1,116 @@
+
+> plat-workspace@0.0.0 bench /home/user/maps-architecture/plat
+> tsx --conditions=plat-source scripts/bench.mjs -- fusion-ng --phase b --workers 3
+
+fusion-ng: phase b; seed 1, 5 derivation seeds per hood (CITY)
+fusion-ng: phase b 1 / 100 hood runs
+fusion-ng: phase b 2 / 100 hood runs
+fusion-ng: phase b 3 / 100 hood runs
+fusion-ng: phase b 4 / 100 hood runs
+fusion-ng: phase b 5 / 100 hood runs
+fusion-ng: phase b 6 / 100 hood runs
+fusion-ng: phase b 7 / 100 hood runs
+fusion-ng: phase b 8 / 100 hood runs
+fusion-ng: phase b 9 / 100 hood runs
+fusion-ng: phase b 10 / 100 hood runs
+fusion-ng: phase b 11 / 100 hood runs
+fusion-ng: phase b 12 / 100 hood runs
+fusion-ng: phase b 13 / 100 hood runs
+fusion-ng: phase b 14 / 100 hood runs
+fusion-ng: phase b 15 / 100 hood runs
+fusion-ng: phase b 16 / 100 hood runs
+fusion-ng: phase b 17 / 100 hood runs
+fusion-ng: phase b 18 / 100 hood runs
+fusion-ng: phase b 19 / 100 hood runs
+fusion-ng: phase b 20 / 100 hood runs
+fusion-ng: phase b 21 / 100 hood runs
+fusion-ng: phase b 22 / 100 hood runs
+fusion-ng: phase b 23 / 100 hood runs
+fusion-ng: phase b 24 / 100 hood runs
+fusion-ng: phase b 25 / 100 hood runs
+fusion-ng: phase b 26 / 100 hood runs
+fusion-ng: phase b 27 / 100 hood runs
+fusion-ng: phase b 28 / 100 hood runs
+fusion-ng: phase b 29 / 100 hood runs
+fusion-ng: phase b 30 / 100 hood runs
+fusion-ng: phase b 31 / 100 hood runs
+fusion-ng: phase b 32 / 100 hood runs
+fusion-ng: phase b 33 / 100 hood runs
+fusion-ng: phase b 34 / 100 hood runs
+fusion-ng: phase b 35 / 100 hood runs
+fusion-ng: phase b 36 / 100 hood runs
+fusion-ng: phase b 37 / 100 hood runs
+fusion-ng: phase b 38 / 100 hood runs
+fusion-ng: phase b 39 / 100 hood runs
+fusion-ng: phase b 40 / 100 hood runs
+fusion-ng: phase b 41 / 100 hood runs
+fusion-ng: phase b 42 / 100 hood runs
+fusion-ng: phase b 43 / 100 hood runs
+fusion-ng: phase b 44 / 100 hood runs
+fusion-ng: phase b 45 / 100 hood runs
+fusion-ng: phase b 46 / 100 hood runs
+fusion-ng: phase b 47 / 100 hood runs
+fusion-ng: phase b 48 / 100 hood runs
+fusion-ng: phase b 49 / 100 hood runs
+fusion-ng: phase b 50 / 100 hood runs
+fusion-ng: phase b 51 / 100 hood runs
+fusion-ng: phase b 52 / 100 hood runs
+fusion-ng: phase b 53 / 100 hood runs
+fusion-ng: phase b 54 / 100 hood runs
+fusion-ng: phase b 55 / 100 hood runs
+fusion-ng: phase b 56 / 100 hood runs
+fusion-ng: phase b 57 / 100 hood runs
+fusion-ng: phase b 58 / 100 hood runs
+fusion-ng: phase b 59 / 100 hood runs
+fusion-ng: phase b 60 / 100 hood runs
+fusion-ng: phase b 61 / 100 hood runs
+fusion-ng: phase b 62 / 100 hood runs
+fusion-ng: phase b 63 / 100 hood runs
+fusion-ng: phase b 64 / 100 hood runs
+fusion-ng: phase b 65 / 100 hood runs
+fusion-ng: phase b 66 / 100 hood runs
+fusion-ng: phase b 67 / 100 hood runs
+fusion-ng: phase b 68 / 100 hood runs
+fusion-ng: phase b 69 / 100 hood runs
+fusion-ng: phase b 70 / 100 hood runs
+fusion-ng: phase b 71 / 100 hood runs
+fusion-ng: phase b 72 / 100 hood runs
+fusion-ng: phase b 73 / 100 hood runs
+fusion-ng: phase b 74 / 100 hood runs
+fusion-ng: phase b 75 / 100 hood runs
+fusion-ng: phase b 76 / 100 hood runs
+fusion-ng: phase b 77 / 100 hood runs
+fusion-ng: phase b 78 / 100 hood runs
+fusion-ng: phase b 79 / 100 hood runs
+fusion-ng: phase b 80 / 100 hood runs
+fusion-ng: phase b 81 / 100 hood runs
+fusion-ng: phase b 82 / 100 hood runs
+fusion-ng: phase b 83 / 100 hood runs
+fusion-ng: phase b 84 / 100 hood runs
+fusion-ng: phase b 85 / 100 hood runs
+fusion-ng: phase b 86 / 100 hood runs
+fusion-ng: phase b 87 / 100 hood runs
+fusion-ng: phase b 88 / 100 hood runs
+fusion-ng: phase b 89 / 100 hood runs
+fusion-ng: phase b 90 / 100 hood runs
+fusion-ng: phase b 91 / 100 hood runs
+fusion-ng: phase b 92 / 100 hood runs
+fusion-ng: phase b 93 / 100 hood runs
+fusion-ng: phase b 94 / 100 hood runs
+fusion-ng: phase b 95 / 100 hood runs
+fusion-ng: phase b 96 / 100 hood runs
+fusion-ng: phase b 97 / 100 hood runs
+fusion-ng: phase b 98 / 100 hood runs
+fusion-ng: phase b 99 / 100 hood runs
+fusion-ng: phase b 100 / 100 hood runs
+fusion-ng: gate run: pass; ours 4884 — 100 hood runs: 0 not placed, 0 refused by the runner or S8; 4884 blocks measured
+fusion-ng: gate block.area/all: pass; ours 0.13475787865794836
+fusion-ng: gate block.area/template-area: pass; ours 0.09252316984275755
+fusion-ng: gate block.area/template-ring: pass; ours 0.20512282703537152
+fusion-ng: gate block.area/template-square: pass; ours 0.10195299569678914
+fusion-ng: gate block.area/template-street: pass; ours 0.15202702702702703
+fusion-ng: gate junction.share4/all: pass; ours 0.046341463414634146, reference 0.0522
+fusion-ng: beside junction.angles/all/median: pass; ours 90.76494553673383, reference 91.0993
+fusion-ng: beside junction.angles/all/p5: pass; ours 86.84075856323929, reference 87.1342
+fusion-ng: refusals 0
+fusion-ng: every gating clause holds; report /home/user/maps-scratch/waves/build-M0-b-03-s13/final/ng/fusion-b/fusion-ng/report-b.json (29 s CONTENDED, never judged)

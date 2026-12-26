@@ -1,0 +1,193 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1588695139 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1588695139 draws the same cases (Q96, C-0057)
+ ❯ |testkit| test/ladders/rungs-s8.test.ts (13 tests | 1 failed) 20388ms
+   ❯ each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) (8)
+     × cut/commit — the plain rectangle, the proof of its first plan refused at its first lane: the lane barred, the district planned again 13ms
+ ❯ |testkit| test/ladders/coverage.test.ts (17 tests | 2 failed) 180059ms
+   ❯ the combined report (C-0109) (5)
+     × every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered 179529ms
+   ❯ the check fails where it must (planted fixtures) (12)
+     × the shipped fixtures are the registry’s: one per built row 2ms
+ ❯ |testkit| test/ladders/table.test.ts (15 tests | 5 failed) 74ms
+   ❯ §5.2 in the table (C-0085, C-0109) (4)
+     × every §5.2 ladder appears in the table, built or with its milestone; the registry is whole (no problem) 15ms
+     × a ladder missing from the table fails, named: each §5.2 class removed in turn 2ms
+     × a ladder outside §5.2, a rung listed twice, a built row with no fixture, a deferred row with no milestone each fail 6ms
+   ❯ the classes §5.2 gained after M0’s list was drawn, deferred rows of the table (Q116, J552; J840) (3)
+     × the V14 row filed under plain F-SITE leaves its class missing, named 2ms
+   ❯ the rungs M0 builds (C-0085’s list) (3)
+     × every built row names its own fixture of the set; every fixture forces one row; no control is a row’s fixture 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/ladders/coverage.test.ts > the combined report (C-0109) > every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "F-CUT 'the commit rung: a planned lane refused by the proof or at the write is barred and the plan made again without it' names no fixture of the set ('cut/commit')",
++ ]
+
+ ❯ test/ladders/coverage.test.ts:28:29
+     26|   it('every built stage rung is reached by its fixture (≥ 1) and left …
+     27|     const [a] = twice();
+     28|     expect(a.tableProblems).toEqual([]);
+       |                             ^
+     29|     expect(a.plain).toBeNull();
+     30|     const built = a.stage.filter((r) => r.status === 'built');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |testkit| test/ladders/coverage.test.ts > the check fails where it must (planted fixtures) > the shipped fixtures are the registry’s: one per built row
+AssertionError: expected [ 'budget/accept', …(27) ] to deeply equal [ 'budget/accept', …(28) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,9 @@
+  [
+    "budget/accept",
+    "budget/top-up",
+    "cut/antenna",
+-   "cut/commit",
+    "cut/court",
+    "cut/mean-normal",
+    "cut/reflex",
+    "cut/slide",
+    "cut/turned-frame",
+
+ ❯ test/ladders/coverage.test.ts:185:53
+    183|
+    184|   it('the shipped fixtures are the registry’s: one per built row', () …
+    185|     expect(LADDER_FIXTURES.map((f) => f.id).sort()).toEqual(built.map(…
+       |                                                     ^
+    186|   });
+    187|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |testkit| test/ladders/rungs-s8.test.ts > each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) > cut/commit — the plain rectangle, the proof of its first plan refused at its first lane: the lane barred, the district planned again
+Error: no fixture cut/commit
+ ❯ fixture test/ladders/rungs-s8.test.ts:37:30
+     35| const fixture = (id: string) => {
+     36|   const f = LADDER_FIXTURES.find((x) => x.id === id) ?? LADDER_CONTROL…
+     37|   if (f === undefined) throw new Error(`no fixture ${id}`);
+       |                              ^
+     38|   return f;
+     39| };
+ ❯ test/ladders/rungs-s8.test.ts:165:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |testkit| test/ladders/table.test.ts > §5.2 in the table (C-0085, C-0109) > every §5.2 ladder appears in the table, built or with its milestone; the registry is whole (no problem)
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "F-CUT 'the commit rung: a planned lane refused by the proof or at the write is barred and the plan made again without it' names no fixture of the set ('cut/commit')",
++ ]
+
+ ❯ test/ladders/table.test.ts:140:87
+    138|
+    139|   it('every §5.2 ladder appears in the table, built or with its milest…
+    140|     expect(checkLadderTable(STAGE_LADDERS, SECTION_5_2, KERNEL_LADDERS…
+       |                                                                                       ^
+    141|     for (const c of SECTION_5_2) {
+    142|       if (c === 'F-SKELETON') continue;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |testkit| test/ladders/table.test.ts > §5.2 in the table (C-0085, C-0109) > a ladder missing from the table fails, named: each §5.2 class removed in turn
+AssertionError: F-NUM: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "F-CUT 'the commit rung: a planned lane refused by the proof or at the write is barred and the plan made again without it' names no fixture of the set ('cut/commit')",
++ ]
+
+ ❯ test/ladders/table.test.ts:155:27
+    153|       const problems = checkLadderTable(without, SECTION_5_2, KERNEL_L…
+    154|       // F-NUM stays named by the kernel's rows when its stage rows go…
+    155|       expect(problems, c).toEqual(c === 'F-NUM' ? [] : [`§5.2's ${c} i…
+       |                           ^
+    156|     }
+    157|     // Without the kernel's report, F-SKELETON (and F-NUM's kernel sid…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |testkit| test/ladders/table.test.ts > §5.2 in the table (C-0085, C-0109) > a ladder outside §5.2, a rung listed twice, a built row with no fixture, a deferred row with no milestone each fail
+AssertionError: expected [ 'outside', [ …(2) ] ] to deeply equal [ 'outside', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "outside",
+    [
++     "F-CUT 'the commit rung: a planned lane refused by the proof or at the write is barred and the plan made again without it' names no fixture of the set ('cut/commit')",
+      "'F-NOPE' is no §5.2 ladder",
+    ],
+  ]
+
+ ❯ test/ladders/table.test.ts:171:131
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |testkit| test/ladders/table.test.ts > the classes §5.2 gained after M0’s list was drawn, deferred rows of the table (Q116, J552; J840) > the V14 row filed under plain F-SITE leaves its class missing, named
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
++   "F-CUT 'the commit rung: a planned lane refused by the proof or at the write is barred and the plan made again without it' names no fixture of the set ('cut/commit')",
+    "§5.2's F-SITE†V14 is missing from the table",
+  ]
+
+ ❯ test/ladders/table.test.ts:205:81
+    203|   it('the V14 row filed under plain F-SITE leaves its class missing, n…
+    204|     const refiled = STAGE_LADDERS.map((r) => (r.ladder === 'F-SITE†V14…
+    205|     expect(checkLadderTable(refiled, SECTION_5_2, KERNEL_LADDERS, FIXT…
+       |                                                                                 ^
+    206|   });
+    207| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |testkit| test/ladders/table.test.ts > the rungs M0 builds (C-0085’s list) > every built row names its own fixture of the set; every fixture forces one row; no control is a row’s fixture
+AssertionError: cut/commit: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/ladders/table.test.ts:219:61
+    217|     const fixtures = builtRows.map((r) => r.fixture);
+    218|     expect(new Set(fixtures).size).toBe(fixtures.length);
+    219|     for (const f of fixtures) expect(FIXTURE_IDS.has(f), f).toBe(true);
+       |                                                             ^
+    220|     expect(LADDER_FIXTURES.map((f) => f.id).sort()).toEqual([...fixtur…
+    221|     for (const c of LADDER_CONTROLS) expect(fixtures.includes(c.id), c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  8 failed | 37 passed (45)
+   Start at  04:51:16
+   Duration  212.24s (tests 95%, transform 4%, import 1%)
+

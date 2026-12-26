@@ -1,0 +1,57 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s12/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 148923973 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=148923973 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/plan/commit.test.ts (10 tests) 6898ms
+   ✓ a plan refused is made again without its lane (line 2) (4)
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, alone 592ms
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three 522ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three 476ms
+   ✓ today's form at the end (line 2) (4)
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone 1418ms
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three 1344ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, alone 780ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, in a group of three 932ms
+   ✓ the bar list (ladder.ts) (1)
+     ✓ a try on a barred chain, laid either way round, is charged as a candidate and refused `barred`; the lane in its place takes its id 363ms
+ ❯ |layout| test/infill/plan/groups.test.ts (9 tests | 1 failed) 3178ms
+   ❯ districts in groups (line 2) (6)
+     ✓ each goes into the first group that holds none it shares an outline vertex with: a shared corner is enough 2ms
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 515ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 421ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2015ms
+     × a district planned again after a refusal keeps them too (round S12, line 2) 217ms
+     · at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map
+   ↓ the edge a block records is the finished net's (line 3) (3)
+     · a street that ends at a stopped block's corner later in the same district: read again when the net is complete, no draw and no cut more
+     · the same from a later group's lane: read again on the finished map at the stage's end
+     · a district no later lane reaches is not read again
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > districts in groups (line 2) > a district planned again after a refusal keeps them too (round S12, line 2)
+AssertionError: expected 20000.43119969472 to be 20000.414399706817 // Object.is equality
+
+- Expected
++ Received
+
+- 20000.414399706817
++ 20000.43119969472
+
+ ❯ test/infill/plan/groups.test.ts:206:39
+    204|       expect(planned.map((x) => x.commit)).toEqual([1, 1]);
+    205|       for (const x of planned) {
+    206|         expect(x.plan?.report.lRefCm).toBe(before[x.job.i].lRefCm);
+       |                                       ^
+    207|         expect(x.plan?.report.limits).toEqual(before[x.job.i].limits);
+    208|         if (readEntry(read(x.job.i), PARTS, inputOf(f, x.job.i)).lRefC…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (5)
+      Tests  1 failed | 14 passed (19)
+   Start at  10:31:53
+   Duration  14.01s (tests 73%, transform 19%, import 7%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/mut/L2-5.json

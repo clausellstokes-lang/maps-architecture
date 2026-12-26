@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/layout/infill-fabric/relocate.test.ts (3 tests) 16677ms
+   ✓ S8 after a refusal that re-walked the face (C-0243) (3)
+     ✓ F-CUT holed #330 (seed 1): the rung after the 'floor' refusal cuts the live face 750ms
+     ✓ F-CUT holed #464 (seed 1): the rung after the 'floor' refusal cuts the live face 2087ms
+     ✓ holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold 13837ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:18:57
+   Duration  21.20s (tests 79%, transform 18%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s16-work/near/f053.json

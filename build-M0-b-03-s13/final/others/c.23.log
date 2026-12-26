@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |tables| test/workLimits/table.test.ts (40 tests) 202ms
+ ✓ |testkit| test/constructive/coverage.test.ts (9 tests) 30ms
+ ✓ |testkit| test/constructive/deferred.test.ts (60 tests) 75ms
+ ✓ |testkit| test/constructive/halvings.test.ts (3 tests) 456ms
+   ✓ limit/cap-move-halvings: p beyond attractCm, every halving failing (N-2) (3)
+     ✓ is green on the kernel: a no-op after exactly 8 halvings, on seeds 0 … 39 429ms
+ ✓ |testkit| test/constructive/indexes.test.ts (13 tests) 1418ms
+   ✓ index/slot-reuse-stage reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 447ms
+   ✓ index/slot-reuse-districts reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 677ms
+ ✓ |testkit| test/constructive/numeric.test.ts (17 tests) 456ms
+ ✓ |testkit| test/constructive/profiles.test.ts (15 tests) 866ms
+   ✓ remove/split-rejoin-profile composed with the kernel (integration-g7 B-1) (2)
+     ✓ split then re-joined, the original profile bit for bit on 200 draws 672ms
+ ✓ |testkit| test/constructive/cases.test.ts (327 tests) 4929ms
+   ✓ every M0 case's generator, 1000 draws (139)
+     ✓ limit/cap-rebuild-threshold yields lattice input snap accepts, its witness holding 418ms
+ ✓ |testkit| test/constructive/replay.test.ts (140 tests) 2413ms
+   ✓ the fixtures insertion could erase survive their insertion prefix on M0-a-04 / 05's insertChain (6)
+     ✓ move/warp-kerb-near-vertex: the named geometry stands at the fixture’s step 353ms
+     ✓ remove/promotion-near-finer-vertex: the named geometry stands at the fixture’s step 302ms
+ ✓ |testkit| test/crosshost/blocked.test.ts (5 tests) 868ms
+   ✓ a browser absent from the cache is blocked by the no-download rule, never faked (5)
+     ✓ plans each browser leg blocked, naming the absent executable inside the empty cache 342ms
+     ✓ a run with the empty cache: the browser runs blocked with no cells, the Node legs ran, the folder still empty, verdict incomplete 521ms
+ ✓ |testkit| test/crosshost/answers.test.ts (3 tests) 1748ms
+   ✓ the runner checks the thread a Node leg's answer names (3)
+     ✓ a leg that never answers is killed at the time limit and failed with "no answer within <ms> ms" 1512ms
+ ✓ |testkit| test/crosshost/browser-stub.test.ts (4 tests) 684ms
+   ✓ the browser leg's time limit bounds the page's answer (row 5) (3)
+     ✓ an answer that never comes fails the run at timeoutMs, workers off and on, and the page is closed 614ms
+
+ Test Files  12 passed (12)
+      Tests  636 passed (636)
+   Start at  02:40:30
+   Duration  12.71s (tests 40%, transform 38%, import 21%, setup 1%)
+
+  Transform  |tables| transforming modules took 2.63s · 83% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+  Transform  |testkit| transforming modules took 10.50s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/others/c.23.json

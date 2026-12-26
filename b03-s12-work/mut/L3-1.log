@@ -1,0 +1,83 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s12/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 210910517 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=210910517 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/plan/commit.test.ts (10 tests) 6848ms
+   ✓ a plan refused is made again without its lane (line 2) (4)
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, alone 576ms
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three 482ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three 482ms
+   ✓ today's form at the end (line 2) (4)
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone 1459ms
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three 1320ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, alone 772ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, in a group of three 984ms
+   ✓ the bar list (ladder.ts) (1)
+     ✓ a try on a barred chain, laid either way round, is charged as a candidate and refused `barred`; the lane in its place takes its id 311ms
+ ✓ |layout| test/infill/plan/groups.test.ts (9 tests) 8445ms
+   ✓ districts in groups (line 2) (6)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 519ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 470ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 1966ms
+     ✓ a district planned again after a refusal keeps them too (round S12, line 2) 2481ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 2953ms
+ ✓ |layout| test/infill/plan/write.test.ts (8 tests) 5841ms
+   ✓ S8's output made of the plan is the arena ladder's (line 1) (6)
+     ✓ two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2201ms
+     ✓ two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1776ms
+     ✓ the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1143ms
+   ✓ the layout's own two tests beside the kernel's proof (line 2) (2)
+     ✓ the lane a refusal belongs to: by the row set of the edge named; for a piece of a standing edge, and for the commit's row, the lane that ends on a point named 353ms
+ ❯ |layout| test/infill/plan/ladder.test.ts (14 tests | 1 failed) 4461ms
+   ✓ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2187ms
+     ✓ Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 407ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 446ms
+     ✓ an id or a lineage taken already goes to the mint, whose collision rule names it 209ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 374ms
+     ✓ one junction added in one half, or one cut refused there, leaves every draw and every id of the other half as it was; on the running count it moves them 228ms
+     ✓ a junction two lanes share belongs to the cut that made it; the later lane adds its arm and no name 245ms
+   ✓ a face whose road edge stands in several parts (Q220) (5)
+     ✓ the largest is cut: the other goes with the child face that holds it and is found there 19ms
+     ✓ the largest stops: it is the block, whole and recorded once; the other is cut under the key of the face at index 7, and its pieces are blocks 14ms
+     ✓ a part under the bound is counted and not recorded; one that stops is an entry of its block, without an interior of its own 25ms
+     ✓ every face is written down as it ended: its block, a spine's two halves theirs, or no land of its own; once unless a further part was cut (round S12, line 2) 260ms
+     ✓ a cut that would cross land recorded already is refused `part` 7ms
+   ❯ the seed of a piece whose edge is read again (`record`) (2)
+     × a block's own: a cut of the neighbour moves the edge after the piece stopped, and its seed is the pole of the finished part, not the old one 34ms
+     · one of its further parts of land: a cut of the neighbour moves the edge after the piece stopped, and its seed is the pole of the finished part, not the old one
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > the seed of a piece whose edge is read again (`record`) > a block's own: a cut of the neighbour moves the edge after the piece stopped, and its seed is the pole of the finished part, not the old one
+AssertionError: expected { x: +0, y: 3000 } to deeply equal { x: 2, y: 2972 }
+
+- Expected
++ Received
+
+  {
+-   "x": 2,
+-   "y": 2972,
++   "x": 0,
++   "y": 3000,
+  }
+
+ ❯ test/infill/plan/ladder.test.ts:465:28
+    463|     if (part === undefined) throw new Error('no part of the finished e…
+    464|     expect(piece(on).kerb).toEqual(part.rings[0]);
+    465|     expect(piece(on).seed).toEqual(poleOf(part.rings));
+       |                            ^
+    466|     expect(piece(on).seed).not.toEqual(piece(off).seed);
+    467|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (5)
+      Tests  1 failed | 39 passed (41)
+   Start at  10:36:33
+   Duration  30.84s (tests 85%, transform 9%, import 6%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/mut/L3-1.json

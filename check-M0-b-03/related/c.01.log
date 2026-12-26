@@ -1,0 +1,88 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/plan/commit.test.ts (12 tests) 11590ms
+   ✓ a plan refused is made again without its lane (line 2) (4)
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, alone 635ms
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three 517ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three 617ms
+   ✓ today's form at the end (line 2) (4)
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone 2258ms
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three 1947ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, alone 1073ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, in a group of three 1228ms
+   ✓ a record the door refuses (2)
+     ✓ after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, alone 986ms
+     ✓ after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, in a group of three 1300ms
+   ✓ the bar list (ladder.ts) (1)
+     ✓ a try on a barred chain, laid either way round, is charged as a candidate and refused `barred`; the lane in its place takes its id 479ms
+ ✓ |layout| test/infill/plan/groups.test.ts (10 tests) 10261ms
+   ✓ districts in groups (line 2) (6)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 646ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 546ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2566ms
+     ✓ a district planned again after a refusal keeps them too (round S12, line 2) 3074ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 3342ms
+ ✓ |layout| test/infill/plan/judge.test.ts (6 tests) 1456ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 1342ms
+ ✓ |layout| test/infill/plan/ladder.test.ts (14 tests) 5811ms
+   ✓ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2886ms
+     ✓ Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 554ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 534ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 485ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 232ms
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1261ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1050ms
+ ✓ |layout| test/infill/plan/write.test.ts (9 tests) 6617ms
+   ✓ S8's output made of the plan is the arena ladder's (line 1) (6)
+     ✓ two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2622ms
+     ✓ two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1966ms
+     ✓ the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1184ms
+   ✓ the layout's own two tests beside the kernel's proof (line 2) (3)
+     ✓ the lane a refusal belongs to: by the row set of the edge named; for a piece of a standing edge, and for the commit's row, the lane that ends on a point named 441ms
+stdout | test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, integrated: {"districts":96,"lanes":2153,"groups":5,"late":70,"pieces":2300,"moved":4,"seeds":1,"since":0}
+
+ ✓ |bench| test/plan-first/written-integrated.test.ts (13 tests) 201064ms
+   ✓ integrated: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 21102ms
+     ✓ seed 2 16334ms
+     ✓ seed 3 15949ms
+     ✓ seed 4 16579ms
+     ✓ seed 5 16623ms
+     ✓ seed 6 15909ms
+     ✓ seed 7 20219ms
+     ✓ seed 8 15053ms
+     ✓ seed 9 14653ms
+     ✓ seed 10 15746ms
+     ✓ seed 11 15758ms
+     ✓ seed 12 17133ms
+stdout | test/plan-first/written-integrated-river.test.ts > integrated, with a river: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, integrated river: {"districts":96,"lanes":2105,"groups":5,"late":65,"pieces":2303,"moved":7,"seeds":1,"since":0}
+
+ ✓ |bench| test/plan-first/written-integrated-river.test.ts (13 tests) 974209ms
+   ✓ integrated, with a river: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 93341ms
+     ✓ seed 2 121727ms
+     ✓ seed 3 110012ms
+     ✓ seed 4 83583ms
+     ✓ seed 5 66113ms
+     ✓ seed 6 79357ms
+     ✓ seed 7 80706ms
+     ✓ seed 8 62978ms
+     ✓ seed 9 24125ms
+     ✓ seed 10 88340ms
+     ✓ seed 11 95516ms
+     ✓ seed 12 68403ms
+
+ Test Files  9 passed (9)
+      Tests  98 passed (98)
+   Start at  14:06:55
+   Duration  981.37s (tests 98%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/related/c.01.json

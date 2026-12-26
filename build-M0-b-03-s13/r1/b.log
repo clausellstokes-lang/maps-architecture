@@ -1,0 +1,213 @@
+bentcut: unknown argument "--nope"; usage: corepack pnpm bench -- bentcut [--seed N] [--fcut N] [--districts N] [--sig N] [--t34 N] [--workers W] [--only fcut,residue,signature,t34] [--summary]
+bentcut: phases fcut, residue, signature, t34; seed 1; fcut 6 faces, 2 residue districts, 1 signature faces per kind, t34 60; 1 worker(s)
+bentcut: F-CUT 6 faces run of 6 (0 not built, 0 refused by S8): 0 ladders ended unresolved (every rung refused, the face left whole: the ladder ended, no pass of rung (c); reported, not judged); the ladder ends in ≤ 1 kernel calls, 0 face-count decreases — HOLDS
+bentcut: F-CUT depth-0 kernel calls {"0":4,"1":2}; outcomes {"slit":2,"block":4}
+bentcut: F-CUT at every depth of 2 whole districts of the same faces: 9 ladders, ≤ 1 kernel calls, 0 decreases, 0 districts refused or thrown on by S8, 0 ladders ended unresolved
+bentcut: residue (soft ≤ 5 %, reported) over 2 districts: 0 above it (0.00 %), land share 0.00 %, per district p50 0.00 % p99 0.00 % max 0.00 %
+bentcut: replay over 5 signature faces: 0 districts not replayed (S8's own run stood, its cuts unmeasured); 0 of 13 planner cuts missed (the bound 0) — HOLDS
+bentcut: signature over 13 planner cuts of 5 faces (13 replayed of 13, 0 misses; the ladder's own cuts 23.53 % of 17): corner within 0.10 of mid-course 100.00 % of 8 bent, 8 placed (≥ 80 %: HOLDS); arrival ≥ 85° 100.00 % (≥ 95 %: HOLDS)
+bentcut: arrival ≥ 85° read from the committed geometry (reported, not judged): planner lanes 96.15 % of 26 ends (0 unmeasured), all lanes 94.12 % of 34 ends (0 unmeasured)
+bentcut: reported, not judged (M0-b-05a / M0-b-05b): σ 0.1005 (plain 0.1100, ring 0.0148; first frame 0.1662; attempt 0 0.1049), fillet share 75.00 % of bent cuts
+bentcut: T34-1 mean of g over 60 faces' draws (7 districts): 0.24380 against 7/30 = 0.23333, s.e. 0.02260, 0.46 s.e. — HOLDS
+bentcut: bars HOLD ({"fcut":true,"replay":true,"corner":true,"arrival":true,"t34":true}); full report /tmp/bentcut-iTvRH2/bentcut/report.json (1 s CONTENDED, never judged)
+bentcut: phases fcut, residue, signature, t34; seed 1; fcut 6 faces, 2 residue districts, 1 signature faces per kind, t34 60; 1 worker(s)
+bentcut: F-CUT 6 faces run of 6 (0 not built, 0 refused by S8): 0 ladders ended unresolved (every rung refused, the face left whole: the ladder ended, no pass of rung (c); reported, not judged); the ladder ends in ≤ 1 kernel calls, 0 face-count decreases — HOLDS
+bentcut: F-CUT depth-0 kernel calls {"0":4,"1":2}; outcomes {"slit":2,"block":4}
+bentcut: F-CUT at every depth of 2 whole districts of the same faces: 9 ladders, ≤ 1 kernel calls, 0 decreases, 0 districts refused or thrown on by S8, 0 ladders ended unresolved
+bentcut: residue (soft ≤ 5 %, reported) over 2 districts: 0 above it (0.00 %), land share 0.00 %, per district p50 0.00 % p99 0.00 % max 0.00 %
+bentcut: replay over 5 signature faces: 0 districts not replayed (S8's own run stood, its cuts unmeasured); 0 of 13 planner cuts missed (the bound 0) — HOLDS
+bentcut: signature over 13 planner cuts of 5 faces (13 replayed of 13, 0 misses; the ladder's own cuts 23.53 % of 17): corner within 0.10 of mid-course 100.00 % of 8 bent, 8 placed (≥ 80 %: HOLDS); arrival ≥ 85° 100.00 % (≥ 95 %: HOLDS)
+bentcut: arrival ≥ 85° read from the committed geometry (reported, not judged): planner lanes 96.15 % of 26 ends (0 unmeasured), all lanes 94.12 % of 34 ends (0 unmeasured)
+bentcut: reported, not judged (M0-b-05a / M0-b-05b): σ 0.1005 (plain 0.1100, ring 0.0148; first frame 0.1662; attempt 0 0.1049), fillet share 75.00 % of bent cuts
+bentcut: T34-1 mean of g over 60 faces' draws (7 districts): 0.24380 against 7/30 = 0.23333, s.e. 0.02260, 0.46 s.e. — HOLDS
+bentcut: summary ../../../../tmp/bentcut-iTvRH2/summary.json
+bentcut: bars HOLD ({"fcut":true,"replay":true,"corner":true,"arrival":true,"t34":true}); full report /tmp/bentcut-iTvRH2/bentcut/report.json (0 s CONTENDED, never judged)
+bentcut: phases fcut; seed 1; fcut 4 faces, 1000 residue districts, 100 signature faces per kind, t34 10000; 1 worker(s)
+bentcut: F-CUT 4 faces run of 4 (0 not built, 0 refused by S8): 0 ladders ended unresolved (every rung refused, the face left whole: the ladder ended, no pass of rung (c); reported, not judged); the ladder ends in ≤ 7 kernel calls, 0 face-count decreases — FAILS
+bentcut: F-CUT depth-0 kernel calls {"0":1,"1":1,"7":2}; outcomes {"slit":2,"block":2}
+bentcut: F-CUT at every depth of 0 whole districts of the same faces: 0 ladders, ≤ 0 kernel calls, 0 decreases, 0 districts refused or thrown on by S8, 0 ladders ended unresolved
+bentcut: bars FAIL ({"fcut":false,"replay":null,"corner":null,"arrival":null,"t34":null}); full report /tmp/bentcut-iTvRH2/bentcut/report.json (0 s CONTENDED, never judged)
+bentcut: phases fcut, residue, signature, t34; seed 1; fcut 6 faces, 2 residue districts, 1 signature faces per kind, t34 60; 1 worker(s)
+bentcut: F-CUT 6 faces run of 6 (0 not built, 0 refused by S8): 0 ladders ended unresolved (every rung refused, the face left whole: the ladder ended, no pass of rung (c); reported, not judged); the ladder ends in ≤ 1 kernel calls, 0 face-count decreases — HOLDS
+bentcut: F-CUT depth-0 kernel calls {"0":4,"1":2}; outcomes {"slit":2,"block":4}
+bentcut: F-CUT at every depth of 2 whole districts of the same faces: 9 ladders, ≤ 1 kernel calls, 0 decreases, 0 districts refused or thrown on by S8, 0 ladders ended unresolved
+bentcut: residue (soft ≤ 5 %, reported) over 2 districts: 0 above it (0.00 %), land share 0.00 %, per district p50 0.00 % p99 0.00 % max 0.00 %
+bentcut: replay over 5 signature faces: 0 districts not replayed (S8's own run stood, its cuts unmeasured); 0 of 13 planner cuts missed (the bound 0) — HOLDS
+bentcut: signature over 13 planner cuts of 5 faces (13 replayed of 13, 0 misses; the ladder's own cuts 23.53 % of 17): corner within 0.10 of mid-course 100.00 % of 8 bent, 8 placed (≥ 80 %: HOLDS); arrival ≥ 85° 100.00 % (≥ 95 %: HOLDS)
+bentcut: arrival ≥ 85° read from the committed geometry (reported, not judged): planner lanes 96.15 % of 26 ends (0 unmeasured), all lanes 94.12 % of 34 ends (0 unmeasured)
+bentcut: reported, not judged (M0-b-05a / M0-b-05b): σ 0.1005 (plain 0.1100, ring 0.0148; first frame 0.1662; attempt 0 0.1049), fillet share 75.00 % of bent cuts
+bentcut: T34-1 mean of g over 60 faces' draws (7 districts): 0.24380 against 7/30 = 0.23333, s.e. 0.02260, 0.46 s.e. — HOLDS
+bentcut: bars HOLD ({"fcut":true,"replay":true,"corner":true,"arrival":true,"t34":true}); full report /tmp/bentcut-iTvRH2/a/bentcut/report.json (0 s CONTENDED, never judged)
+bentcut: phases fcut, residue, signature, t34; seed 1; fcut 6 faces, 2 residue districts, 1 signature faces per kind, t34 60; 1 worker(s)
+bentcut: F-CUT 6 faces run of 6 (0 not built, 0 refused by S8): 0 ladders ended unresolved (every rung refused, the face left whole: the ladder ended, no pass of rung (c); reported, not judged); the ladder ends in ≤ 1 kernel calls, 0 face-count decreases — HOLDS
+bentcut: F-CUT depth-0 kernel calls {"0":4,"1":2}; outcomes {"slit":2,"block":4}
+bentcut: F-CUT at every depth of 2 whole districts of the same faces: 9 ladders, ≤ 1 kernel calls, 0 decreases, 0 districts refused or thrown on by S8, 0 ladders ended unresolved
+bentcut: residue (soft ≤ 5 %, reported) over 2 districts: 0 above it (0.00 %), land share 0.00 %, per district p50 0.00 % p99 0.00 % max 0.00 %
+bentcut: replay over 5 signature faces: 0 districts not replayed (S8's own run stood, its cuts unmeasured); 0 of 13 planner cuts missed (the bound 0) — HOLDS
+bentcut: signature over 13 planner cuts of 5 faces (13 replayed of 13, 0 misses; the ladder's own cuts 23.53 % of 17): corner within 0.10 of mid-course 100.00 % of 8 bent, 8 placed (≥ 80 %: HOLDS); arrival ≥ 85° 100.00 % (≥ 95 %: HOLDS)
+bentcut: arrival ≥ 85° read from the committed geometry (reported, not judged): planner lanes 96.15 % of 26 ends (0 unmeasured), all lanes 94.12 % of 34 ends (0 unmeasured)
+bentcut: reported, not judged (M0-b-05a / M0-b-05b): σ 0.1005 (plain 0.1100, ring 0.0148; first frame 0.1662; attempt 0 0.1049), fillet share 75.00 % of bent cuts
+bentcut: T34-1 mean of g over 60 faces' draws (7 districts): 0.24380 against 7/30 = 0.23333, s.e. 0.02260, 0.46 s.e. — HOLDS
+bentcut: bars HOLD ({"fcut":true,"replay":true,"corner":true,"arrival":true,"t34":true}); full report /tmp/bentcut-iTvRH2/b/bentcut/report.json (0 s CONTENDED, never judged)
+bentcut-ng: phase a; frame recorded, attempts 0 – 2; seed 1; 1 faces per kind; 1 worker(s)
+bentcut-ng: phase a 1 / 5 faces
+bentcut-ng: phase a 2 / 5 faces
+bentcut-ng: phase a 3 / 5 faces
+bentcut-ng: phase a 4 / 5 faces
+bentcut-ng: phase a 5 / 5 faces
+bentcut-ng: gate run: pass; ours 13 — 5 faces: 0 not built (generated faces the kernel refuses are not S8 inputs), 0 refused by S8; 13 cuts measured
+bentcut-ng: gate replay: pass; ours 0, reference 0 — 5 districts measured: 0 not replayed (S8's own run stood, its cuts unmeasured); 0 of 13 planner cuts missed by the replay (the bound 0)
+bentcut-ng: beside cut.sigma/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: gate cut.sigma/plain: fail; ours 0.10997609149524161, reference 0.084 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: gate cut.sigma/ring: fail; ours 0.01476245187910552, reference 0.094 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: beside cut.cornerMid/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.cornerMid/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.cornerMid/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside cut.arrival85/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.arrival85/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.arrival85/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside cut.fillet/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.fillet/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.fillet/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside corner: pass; ours 1, reference 0.8 — absolute on ours over 8 cuts (C-0073, C-0081); the row beside: missingBaseline
+bentcut-ng: beside arrival: pass; ours 1, reference 0.95 — absolute on ours over 13 cuts (C-0073, C-0081); the row beside: missingBaseline
+bentcut-ng: proposed granularity.json version 2 → 3, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: proposed regimes.json version 1 → 2, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: failing: cut.sigma/plain, cut.sigma/ring; report /home/user/maps-architecture/plat/.mem-bentcut-ng/out/bentcut-ng/report-a.json (0 s CONTENDED, never judged)
+bentcut-ng: phase a; frame recorded, attempts 0 – 2; seed 1; 1 faces per kind; 1 worker(s)
+bentcut-ng: phase a 1 / 5 faces
+bentcut-ng: phase a 2 / 5 faces
+bentcut-ng: phase a 3 / 5 faces
+bentcut-ng: phase a 4 / 5 faces
+bentcut-ng: phase a 5 / 5 faces
+bentcut-ng: gate run: pass; ours 13 — 5 faces: 0 not built (generated faces the kernel refuses are not S8 inputs), 0 refused by S8; 13 cuts measured
+bentcut-ng: gate replay: pass; ours 0, reference 0 — 5 districts measured: 0 not replayed (S8's own run stood, its cuts unmeasured); 0 of 13 planner cuts missed by the replay (the bound 0)
+bentcut-ng: beside cut.sigma/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: gate cut.sigma/plain: fail; ours 0.10997609149524161, reference 0.084 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: gate cut.sigma/ring: fail; ours 0.01476245187910552, reference 0.094 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: beside cut.cornerMid/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.cornerMid/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.cornerMid/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside cut.arrival85/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.arrival85/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.arrival85/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside cut.fillet/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.fillet/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.fillet/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside corner: pass; ours 1, reference 0.8 — absolute on ours over 8 cuts (C-0073, C-0081); the row beside: missingBaseline
+bentcut-ng: beside arrival: pass; ours 1, reference 0.95 — absolute on ours over 13 cuts (C-0073, C-0081); the row beside: missingBaseline
+bentcut-ng: proposed granularity.json version 2 → 3, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: proposed regimes.json version 1 → 2, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: failing: cut.sigma/plain, cut.sigma/ring; report /home/user/maps-architecture/plat/.mem-bentcut-ng/out/bentcut-ng/report-a.json (0 s CONTENDED, never judged)
+fusion: seeds 1 – 2, runs fusion, integrated (test size: 900 ha frame, 30 ha walled); 1 worker(s)
+fusion: [fusion] 2 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 6
+fusion: [fusion] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [fusion] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 60.00°, median 90.50°, 4-way 5.00 % of 40
+fusion: [fusion] turns: 3390 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 4 windows p50 21.00° p90 22.00°, 0 above 90° (median descriptive below 20 windows)
+fusion: [fusion] roads leaving the walled stages: 0 of 4 off N; lanes in a wall strip 0 of 200
+fusion: [fusion] S8 ≡ S9: 0 of 20 beyond 73.54 cm (max 0.00 cm); exact 20 (100.00 %), within 1 cm 20, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [fusion] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":2,"corpusSpine":2,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 2 seed(s)
+fusion: [fusion] skeleton corpus on 600 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion: [integrated] 2 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 6
+fusion: [integrated] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [integrated] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 60.00°, median 90.50°, 4-way 5.00 % of 40
+fusion: [integrated] turns: 3390 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 4 windows p50 21.00° p90 22.00°, 0 above 90° (median descriptive below 20 windows)
+fusion: [integrated] roads leaving the walled stages: 0 of 4 off N; lanes in a wall strip 0 of 200
+fusion: [integrated] S8 ≡ S9: 0 of 20 beyond 73.54 cm (max 0.00 cm); exact 20 (100.00 %), within 1 cm 20, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [integrated] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":2,"corpusSpine":2,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 2 seed(s)
+fusion: [integrated] skeleton corpus on 600 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion: S4 + S5 + S8 per fusion seed p50 12.00 ms (contended, never judged here)
+fusion: bars HOLD {"restarts":true,"bugs":true,"cliff":true,"junction":true,"drift":true,"roads":true,"strips":true,"s8s9":true,"corpus":true,"sharedS5":true}; full report /tmp/fusion-entry-kk3emb/a/fusion/report.json (0 s)
+fusion: seeds 1 – 1, runs fusion (CITY); 1 worker(s)
+fusion: [fusion] 1 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 3
+fusion: [fusion] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [fusion] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 71.25°, median 90.50°, 4-way 5.00 % of 20
+fusion: [fusion] turns: 1695 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 2 windows p50 21.00° p90 21.80°, 0 above 90° (median descriptive below 20 windows)
+fusion: [fusion] roads leaving the walled stages: 0 of 2 off N; lanes in a wall strip 1 of 1
+fusion: [fusion] S8 ≡ S9: 0 of 10 beyond 73.54 cm (max 0.00 cm); exact 10 (100.00 %), within 1 cm 10, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [fusion] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":1,"corpusSpine":1,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 1 seed(s)
+fusion: [fusion] skeleton corpus on 300 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion:   fusion seed 1: 1 lane(s) cross a wall strip
+fusion: S4 + S5 + S8 per fusion seed p50 12.00 ms (contended, never judged here)
+fusion: bars FAIL {"restarts":true,"bugs":true,"cliff":true,"junction":null,"drift":null,"roads":true,"strips":false,"s8s9":true,"corpus":true,"sharedS5":null}; full report /tmp/fusion-entry-kk3emb/b/fusion/report.json (0 s)
+fusion: unknown argument "--nope"; usage: corepack pnpm bench -- fusion [--from N] [--seeds N] [--runs fusion,integrated] [--workers W] [--frame-ha N --walled-ha N] [--summary] | --timing [--timing-seeds N]
+fusion: seeds 1 – 1000, runs fusion, integrated (CITY); 1 worker(s)
+fusion: 200 / 2000 runs
+fusion: 400 / 2000 runs
+fusion: 600 / 2000 runs
+fusion: 800 / 2000 runs
+fusion: 1000 / 2000 runs
+fusion: 1200 / 2000 runs
+fusion: 1400 / 2000 runs
+fusion: 1600 / 2000 runs
+fusion: 1800 / 2000 runs
+fusion: 2000 / 2000 runs
+fusion: [fusion] 1000 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 3000
+fusion: [fusion] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [fusion] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 60.00°, median 90.50°, 4-way 5.00 % of 20000
+fusion: [fusion] turns: 1695000 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 2000 windows p50 21.00° p90 22.00°, 0 above 90°
+fusion: [fusion] roads leaving the walled stages: 0 of 2000 off N; lanes in a wall strip 0 of 100000
+fusion: [fusion] S8 ≡ S9: 0 of 10000 beyond 73.54 cm (max 0.00 cm); exact 10000 (100.00 %), within 1 cm 10000, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [fusion] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":1000,"corpusSpine":1000,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 1000 seed(s)
+fusion: [fusion] skeleton corpus on 300000 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion: [integrated] 1000 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 3000
+fusion: [integrated] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [integrated] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 60.00°, median 90.50°, 4-way 5.00 % of 20000
+fusion: [integrated] turns: 1695000 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 2000 windows p50 21.00° p90 22.00°, 0 above 90°
+fusion: [integrated] roads leaving the walled stages: 0 of 2000 off N; lanes in a wall strip 0 of 100000
+fusion: [integrated] S8 ≡ S9: 0 of 10000 beyond 73.54 cm (max 0.00 cm); exact 10000 (100.00 %), within 1 cm 10000, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [integrated] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":1000,"corpusSpine":1000,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 1000 seed(s)
+fusion: [integrated] skeleton corpus on 300000 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion: summary ../../../../tmp/fusion-entry-kk3emb/d-summary.json
+fusion: S4 + S5 + S8 per fusion seed p50 12.00 ms (contended, never judged here)
+fusion: bars HOLD {"restarts":true,"bugs":true,"cliff":true,"junction":true,"drift":true,"roads":true,"strips":true,"s8s9":true,"corpus":true,"sharedS5":true}; full report /tmp/fusion-entry-kk3emb/d/fusion/report.json (0 s)
+fusion: seeds 1 – 3, runs fusion, integrated (CITY); 1 worker(s)
+fusion: [fusion] 3 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 9
+fusion: [fusion] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [fusion] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 60.00°, median 90.50°, 4-way 5.00 % of 60
+fusion: [fusion] turns: 5085 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 6 windows p50 21.00° p90 22.00°, 0 above 90° (median descriptive below 20 windows)
+fusion: [fusion] roads leaving the walled stages: 0 of 6 off N; lanes in a wall strip 0 of 300
+fusion: [fusion] S8 ≡ S9: 0 of 30 beyond 73.54 cm (max 0.00 cm); exact 30 (100.00 %), within 1 cm 30, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [fusion] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":3,"corpusSpine":3,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 3 seed(s)
+fusion: [fusion] skeleton corpus on 900 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion: [integrated] 3 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 9
+fusion: [integrated] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [integrated] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 60.00°, median 90.50°, 4-way 5.00 % of 60
+fusion: [integrated] turns: 5085 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 6 windows p50 21.00° p90 22.00°, 0 above 90° (median descriptive below 20 windows)
+fusion: [integrated] roads leaving the walled stages: 0 of 6 off N; lanes in a wall strip 0 of 300
+fusion: [integrated] S8 ≡ S9: 0 of 30 beyond 73.54 cm (max 0.00 cm); exact 30 (100.00 %), within 1 cm 30, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [integrated] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":3,"corpusSpine":3,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 3 seed(s)
+fusion: [integrated] skeleton corpus on 900 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion: summary ../../../../tmp/fusion-entry-kk3emb/e-summary.json
+fusion: S4 + S5 + S8 per fusion seed p50 12.00 ms (contended, never judged here)
+fusion: bars HOLD {"restarts":true,"bugs":true,"cliff":true,"junction":true,"drift":true,"roads":true,"strips":true,"s8s9":true,"corpus":true,"sharedS5":true}; full report /tmp/fusion-entry-kk3emb/e/fusion/report.json (0 s)
+determinism determinism-spike: 4 seeds (city), 3 stages; verdict fail
+cross-host fail: node-x64-rosetta/off ran on native-x64, node-x64-rosetta/on ran on native-x64 DIFFERS
+in-process (0 seeds) vs null: not compared
+distinctness: 0 stream keys, 0 lineage hashes, collisions 0 / 0, entity lineages shared 0
+oracle: 0 batches, 0 mismatches; dilation 0 runs, 0 differ (0 clock reads); op order 0 runs, 0 differ (0 batches permuted)
+matching: 0 pairs, survive 0 succeed 0 tombstone 0 fresh 0; duplicate ids 0 (after the mint; 0 suffixed ~k), silent re-binds 0
+refused stages: 0 (the 0 in-process seeds only; 4 cross-host-only seeds compared, not counted); timings: 0 stamped (0 contended — reported, never a result)
+first difference: seed 3, stage scratch.planted (cross-host node-x64-rosetta/on (model))
+FAIL cross-host: 1 run(s) differ, 0 failed
+determinism: summary /tmp/plat-determinism-nqAnTf/summary.json
+determinism: full report /tmp/plat-determinism-nqAnTf/determinism-spike.json
+determinism: --seeds takes a count, a range a..b or a list of distinct u32 seeds; usage: corepack pnpm bench -- determinism [--seeds N | a..b | s,s,…] [--pairs N] [--checks N] [--size city|test] [--legs <leg,…>] [--workers off|on|both] [--jobs N] [--no-timing] [--idle-ms N] [--repeats N] [--entry <plat path> --stages <id,…>]
+determinism determinism-spike: 4 seeds (city), 3 stages; verdict pass
+cross-host pass: node-x64-rosetta/off ran on native-x64
+in-process (0 seeds) vs null: not compared
+distinctness: 0 stream keys, 0 lineage hashes, collisions 0 / 0, entity lineages shared 0
+oracle: 0 batches, 0 mismatches; dilation 0 runs, 0 differ (0 clock reads); op order 0 runs, 0 differ (0 batches permuted)
+matching: 0 pairs, survive 0 succeed 0 tombstone 0 fresh 0; duplicate ids 0 (after the mint; 0 suffixed ~k), silent re-binds 0
+refused stages: 0 (the 0 in-process seeds only; 4 cross-host-only seeds compared, not counted); timings: 0 stamped (0 contended — reported, never a result)
+determinism: full report /tmp/plat-determinism-nqAnTf/determinism-spike.json
+determinism determinism-spike: 4 seeds (city), 3 stages; verdict incomplete
+cross-host incomplete: node-arm64/off blocked, node-x64-rosetta/off ran on native-x64
+in-process (0 seeds) vs null: not compared
+distinctness: 0 stream keys, 0 lineage hashes, collisions 0 / 0, entity lineages shared 0
+oracle: 0 batches, 0 mismatches; dilation 0 runs, 0 differ (0 clock reads); op order 0 runs, 0 differ (0 batches permuted)
+matching: 0 pairs, survive 0 succeed 0 tombstone 0 fresh 0; duplicate ids 0 (after the mint; 0 suffixed ~k), silent re-binds 0
+refused stages: 0 (the 0 in-process seeds only; 4 cross-host-only seeds compared, not counted); timings: 0 stamped (0 contended — reported, never a result)
+determinism: full report /tmp/plat-determinism-nqAnTf/determinism-spike.json
+determinism: crosshost: the entry "nowhere/at-all.ts" does not exist under plat/
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/r1/b.json

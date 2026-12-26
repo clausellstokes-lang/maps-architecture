@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1691730394 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1691730394 draws the same cases (Q96, C-0057)
+ ❯ |bench| test/bentcut/signature.test.ts (18 tests | 1 failed) 5517ms
+   ❯ the replay (7)
+     × a planned chain 40 cm beside its lane is missed, and so is every planner cut of a stage that runs the arena’s ladder and tells of none: the replay clause fails (M0-b-03 S13) 427ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/bentcut/signature.test.ts > the replay > a planned chain 40 cm beside its lane is missed, and so is every planner cut of a stage that runs the arena’s ladder and tells of none: the replay clause fails (M0-b-03 S13)
+AssertionError: expected { cuts: 13, planner: 9, …(5) } to match object { matched: +0, missed: 9, …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "matched": 0,
+-   "missed": 9,
+-   "misses": [
+-     StringContaining "the stage did not tell of it",
+-   ],
++   "missed": 0,
++   "misses": [],
+  }
+
+ ❯ test/bentcut/signature.test.ts:230:26
+    228|     const arena = run(ARENA.fabrics);
+    229|     expect(arena.counts.planner).toBeGreaterThan(3);
+    230|     expect(arena.counts).toMatchObject({ matched: 0, missed: arena.cou…
+       |                          ^
+    231|     expect(arena.cuts).toEqual([]);
+    232|     expect(clause(arena)).toEqual([arena.counts.planner, false]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  04:59:08
+   Duration  12.10s (tests 46%, transform 44%, import 9%)
+
+  Transform  |bench| transforming modules took 5.27s · 44% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

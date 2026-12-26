@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/ladders/table.test.ts (15 tests) 61ms
+ ✓ |testkit| test/layout/infill-fabric/abandon.test.ts (5 tests) 1673ms
+   ✓ an end row that cannot be written is a touched refusal: the ladder goes on on the live face (notes N-16) (2)
+     ✓ F-CUT holed #185, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 865ms
+   ✓ the run abandoned: a typed refusal, nothing committed, the width map as it was (notes N-17, N-19) (2)
+     ✓ F-CUT holed #185 with takeOutFails: E_INVARIANT 'a lane refused by the floor could not be taken out again', no lane, no block, the digests and widths unchanged 329ms
+     ✓ F-CUT holed #185 with faceLost: E_INVARIANT 'was not found as it was after a 'floor' refusal', no lane, no block, the digests and widths unchanged 315ms
+ ✓ |testkit| test/layout/infill-fabric/commit-clause.test.ts (5 tests) 2174ms
+   ✓ T34-1’s commit clause on the M0 (b) face set (5)
+     ✓ curved: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 916ms
+     ✓ round-joined: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 438ms
+     ✓ C-shaped: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 404ms
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 2954ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 2166ms
+   ✓ blocks and lanes keyed by the face of the cutting tree, from the cell down (§6.3; Q241) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a face of the tree over one of the district’s cells: a block its face, a lane and its junctions the places 0, 3 and 4 of the face they cut 398ms
+     ✓ a district’s lanes and blocks do not depend on a district after it in lineage order 386ms
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 268ms
+ ✓ |testkit| test/layout/infill-fabric/relocate.test.ts (3 tests) 3288ms
+   ✓ S8 after a refusal that re-walked the face (C-0243) (3)
+     ✓ F-CUT holed #194 (seed 1): the rung after the 'floor' refusal cuts the live face 905ms
+     ✓ F-CUT holed #185 (seed 1): the rung after the 'floor' refusal cuts the live face 477ms
+     ✓ holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold 1903ms
+ ✓ |testkit| test/ladders/rungs-s8.test.ts (13 tests) 15255ms
+   ✓ each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) (8)
+     ✓ cut/reflex — the L’s top face is split at its reflex vertex first: the pre-cut takes, nothing else 412ms
+     ✓ cut/turned-frame — the top face’s attempt-0 plan is refused and the frame turned once cuts (its turn 36°) 846ms
+     ✓ cut/antenna — the small flat town (seed 5): a face whose ring carries a dead-end way’s antenna is split from its tip 7558ms
+   ✓ S8’s warnings in the generation report (§5.4) (1)
+     ✓ the small flat town (seed 2) through the base chain, S8 on one district: the report’s S8 entry holds every code and count of the district’s record, no other stage any of them 5847ms
+ ✓ |testkit| test/layout/infill-fabric/squared.test.ts (7 tests) 396ms
+ ✓ |testkit| test/ladders/rungs-route.test.ts (4 tests) 49081ms
+   ✓ F-ROUTE on S4’s Stage object (the small river town, seed 2) (4)
+     ✓ route/another-site — the nearest site given up, the route re-solved: another_site held; the water-bound inward part unserved 23023ms
+     ✓ route/slope — through’s grade limit 0.01 %: the re-solve relaxes through → primary, held 8676ms
+     ✓ route/unserved — every class limited: through → primary → track → path, then the destination unserved (no path) 9148ms
+     ✓ work/route-s4 — route.nodes’ limit 1: the re-solve is cut, work_cut with the count, then unserved (F-WORK, C-0085) 8231ms
+
+ Test Files  9 passed (9)
+      Tests  60 passed (60)
+   Start at  01:27:51
+   Duration  53.97s (tests 80%, transform 13%, import 6%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/related/c.09.json

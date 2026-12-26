@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1049805679 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1049805679 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/fabric.test.ts (7 tests | 1 failed) 20188ms
+   ❯ the commit rung through the stage (line 1) (2)
+     × refused again and again: a line for each, in order, the last for the arena's ladder, which is handed no fault 4268ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/fabric.test.ts > the commit rung through the stage (line 1) > refused again and again: a line for each, in order, the last for the arena's ladder, which is handed no fault
+AssertionError: expected [ …(9) ] to deeply equal [ …(9) ]
+
+- Expected
++ Received
+
+@@ -56,10 +56,10 @@
+      "why": "E_INVARIANT subdivision meet: refused by the test at the edge (72104, 0)–(72104, 300)",
+    },
+    {
+      "attempt": 9,
+      "face": "",
+-     "outcome": "none",
++     "outcome": "cut",
+      "rung": "commit",
+      "why": "E_INVARIANT subdivision meet: refused by the test at the edge (71844, 0)–(71844, 300)",
+    },
+  ]
+
+ ❯ test/infill/plan/fabric.test.ts:248:33
+    246|     const { faults, said } = refusing(Infinity, true);
+    247|     const ran = s8(f, { faults: { ...faults, takeOutFails: true, kerbR…
+    248|     expect(linesOf(ran, third)).toEqual(said.map((why, i) => ({ face: …
+       |                                 ^
+    249|     expect(said).toHaveLength(9);
+    250|     expect(ran.out.infill.report.refused).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  04:45:10
+   Duration  25.40s (tests 80%, transform 17%, import 3%)
+

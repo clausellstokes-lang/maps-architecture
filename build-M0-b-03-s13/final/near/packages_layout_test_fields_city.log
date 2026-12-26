@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/fields/city.test.ts (1 test) 17087ms
+   ✓ pass 1 on the flat CITY fixture through S3, S4 and S6 (1)
+     ✓ the bar holds on all three fields; the sources are the plaza, markets, main streets, gates and the wall; two runs one digest 17084ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:35:18
+   Duration  22.31s (tests 77%, transform 19%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_fields_city.json

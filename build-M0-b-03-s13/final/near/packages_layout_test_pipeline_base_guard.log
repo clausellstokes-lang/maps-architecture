@@ -1,0 +1,19 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/pipeline/base/guard.test.ts (2 tests) 6473ms
+   ✓ the base S6 refuses a run whose land S6 cannot claim (C-0264 (9)) (1)
+     ✓ flat fixture under the pre-fix claimable rule: one bug S6 E_INVARIANT naming land:0, W_LAND_UNCLAIMED once, no districts, S8 idle 3640ms
+   ✓ the base S6's soft check: land under S5's last boundary that S6 left unclaimed is counted (x-04 note 8; C-0443 (4)) (1)
+     ✓ flat fixture, the western half of the town left to land:0: S6 commits its districts, W_LAND_UNCLAIMED counts the L1 faces left under the boundary 2830ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:37:41
+   Duration  10.59s (tests 62%, transform 32%, import 5%)
+
+  Transform  |layout| transforming modules took 3.37s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_pipeline_base_guard.json

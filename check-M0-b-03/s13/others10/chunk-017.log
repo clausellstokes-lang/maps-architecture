@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/faces/shared.test.ts (6 tests) 1867ms
+   ✓ src/faces: the shared predicates (kernel-plan.md §1.6) (6)
+     ✓ insideRing equals the folder's own ring test on random star faces, off the rings and at their vertices' heights 1658ms
+ ✓ |kernel| test/faces/split.test.ts (33 tests) 474ms
+ ✓ |kernel| test/gate/layers.test.ts (5 tests) 126ms
+ ✓ |kernel| test/gate/parts.test.ts (5 tests) 276ms
+ ✓ |kernel| test/hash/types.test.ts (2 tests) 5ms
+stdout | test/insert/step3-5/insertChain.test.ts > insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) > prints a contended figure over 2 000 two-point proposals into a street grid
+CONTENDED (informative, never a gate; §12.1): 1586.5 µs per proposal over 2 000 (1953 committed) under vitest's transform
+
+ ✓ |kernel| test/insert/step3-5/insertChain.test.ts (18 tests) 3700ms
+   ✓ the op is atomic: a refusal writes nothing (C-0177 (8)) (3)
+     ✓ E_WORK_LIMIT at every point of a long chain's insertion: each refusal leaves the content as it was and the arena valid 345ms
+   ✓ insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) (1)
+     ✓ prints a contended figure over 2 000 two-point proposals into a street grid 3268ms
+stdout | test/insert/step3-5/insertChain.test.ts > insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) > prints a contended figure over 2 000 two-point proposals into a street grid
+CONTENDED (informative, never a gate; §12.1): 1779.7 µs per proposal over 2 000 (1953 committed) under vitest's transform
+
+ ✓ |kernel-tiny| test/insert/step3-5/insertChain.test.ts (18 tests) 4055ms
+   ✓ the op is atomic: a refusal writes nothing (C-0177 (8)) (3)
+     ✓ E_WORK_LIMIT at every point of a long chain's insertion: each refusal leaves the content as it was and the arena valid 335ms
+   ✓ insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) (1)
+     ✓ prints a contended figure over 2 000 two-point proposals into a street grid 3619ms
+
+ Test Files  7 passed (7)
+      Tests  87 passed (87)
+   Start at  07:44:41
+   Duration  17.16s (tests 65%, transform 23%, import 11%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/others10/chunk-017.json

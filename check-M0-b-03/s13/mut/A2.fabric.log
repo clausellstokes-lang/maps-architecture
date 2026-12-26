@@ -1,0 +1,318 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1732738964 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1732738964 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/fabric.test.ts (7 tests | 1 failed) 22807ms
+   ❯ S8 hands a fabric that cuts districts together all of its own (line 1) (5)
+     × the output is that of the grouped run over the same districts, in lineage order, and nothing of it is lost on the way 2596ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/fabric.test.ts > S8 hands a fabric that cuts districts together all of its own (line 1) > the output is that of the grouped run over the same districts, in lineage order, and nothing of it is lost on the way
+AssertionError: each result has the seams as the whole town left them: expected [ [ { …(4) } ], [ { …(4) } ], …(1) ] to deeply equal [ [ { …(4) } ], [ { …(4) } ], …(1) ]
+
+- Expected
++ Received
+
+@@ -12,207 +12,11 @@
+            "wayClass": "primary",
+            "widthCm": 1000,
+          },
+        ],
+        "id": "seam:3304104345",
+-       "portals": [
+-         {
+-           "at": {
+-             "entity": "portal:fcb5d836j4p4f",
+-             "role": "portal",
+-           },
+-           "bearing": 27000,
+-           "by": "district:8m4z5arc4ds0q",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:fcb5d836j4p4f",
+-           "wayId": "way:74jtgj426sdmy",
+-           "widthCm": 494.4501444912277,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:33y2s4v08edk0",
+-             "role": "portal",
+-           },
+-           "bearing": 27000,
+-           "by": "district:8m4z5arc4ds0q",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:33y2s4v08edk0",
+-           "wayId": "way:bbszn3wheg2ae",
+-           "widthCm": 420.62639351411985,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:as19zra7dkpxm",
+-             "role": "portal",
+-           },
+-           "bearing": 27000,
+-           "by": "district:8m4z5arc4ds0q",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:as19zra7dkpxm",
+-           "wayId": "way:9d3b727qgpa48",
+-           "widthCm": 371.4238108952948,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:488jfrtewasyg",
+-             "role": "portal",
+-           },
+-           "bearing": 27000,
+-           "by": "district:8m4z5arc4ds0q",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:488jfrtewasyg",
+-           "wayId": "way:76v82fgcpqrgm",
+-           "widthCm": 371.4238108952948,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:fvfbrseqny7g3",
+-             "role": "portal",
+-           },
+-           "bearing": 27000,
+-           "by": "district:8m4z5arc4ds0q",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:fvfbrseqny7g3",
+-           "wayId": "way:2gj93xcb8y5re",
+-           "widthCm": 371.4238108952948,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:5cqsekca6gwvv",
+-             "role": "portal",
+-           },
+-           "bearing": 27000,
+-           "by": "district:8m4z5arc4ds0q",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:5cqsekca6gwvv",
+-           "wayId": "way:7nvtbbabp2fas",
+-           "widthCm": 368.3569827840372,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:a1rrnnyjhnmhr",
+-             "role": "portal",
+-           },
+-           "bearing": 27000,
+-           "by": "district:8m4z5arc4ds0q",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:a1rrnnyjhnmhr",
+-           "wayId": "way:43npjkd3h4qtr",
+-           "widthCm": 368.3569827840372,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:7edmfnmj948r8",
+-             "role": "portal",
+-           },
+-           "bearing": 27000,
+-           "by": "district:8m4z5arc4ds0q",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:7edmfnmj948r8",
+-           "wayId": "way:ekmx7ncz4vwv5",
+-           "widthCm": 384.3440049138318,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:b9krdz9cymm5b",
+-             "role": "portal",
+-           },
+-           "bearing": 27000,
+-           "by": "district:8m4z5arc4ds0q",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:b9krdz9cymm5b",
+-           "wayId": "way:1amkf4zw0chm8",
+-           "widthCm": 357.4523969788114,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:7azdxr6np3hs1",
+-             "role": "portal",
+-           },
+-           "bearing": 27000,
+-           "by": "district:8m4z5arc4ds0q",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:7azdxr6np3hs1",
+-           "wayId": "way:8p7d16xnhaepq",
+-           "widthCm": 357.4523969788114,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:666gpj76gkqmz",
+-             "role": "portal",
+-           },
+-           "bearing": 9160,
+-           "by": "district:ap1n478x1qdt7",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:666gpj76gkqmz",
+-           "wayId": "way:601wmy6m3tbdz",
+-           "widthCm": 491.45955778526866,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:9skj870gd2hfg",
+-             "role": "portal",
+-           },
+-           "bearing": 9492,
+-           "by": "district:ap1n478x1qdt7",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:9skj870gd2hfg",
+-           "wayId": "way:86c832xkn5gma",
+-           "widthCm": 393.73318087525104,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:7z1x0bn589shk",
+-             "role": "portal",
+-           },
+-           "bearing": 8554,
+-           "by": "district:ap1n478x1qdt7",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:7z1x0bn589shk",
+-           "wayId": "way:ew44m8vxh6z2t",
+-           "widthCm": 332.08252129236536,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:d337114nq7mh9",
+-             "role": "portal",
+-           },
+-           "bearing": 9057,
+-           "by": "district:ap1n478x1qdt7",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:d337114nq7mh9",
+-           "wayId": "way:25h9a2ewq2jcs",
+-           "widthCm": 331.8249489355442,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:8s9bqyja4ybp4",
+-             "role": "portal",
+-           },
+-           "bearing": 9480,
+-           "by": "district:ap1n478x1qdt7",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:8s9bqyja4ybp4",
+-           "wayId": "way:3wrjp3kd2bjts",
+-           "widthCm": 332.5143435855566,
+-         },
+-       ],
++       "portals": [],
+        "sides": [
+          "district:8m4z5arc4ds0q",
+          "district:ap1n478x1qdt7",
+        ],
+      },
+@@ -360,75 +164,10 @@
+            "class": "lane",
+            "from": "baseLane",
+            "id": "portal:7azdxr6np3hs1",
+            "wayId": "way:8p7d16xnhaepq",
+            "widthCm": 357.4523969788114,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:666gpj76gkqmz",
+-             "role": "portal",
+-           },
+-           "bearing": 9160,
+-           "by": "district:ap1n478x1qdt7",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:666gpj76gkqmz",
+-           "wayId": "way:601wmy6m3tbdz",
+-           "widthCm": 491.45955778526866,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:9skj870gd2hfg",
+-             "role": "portal",
+-           },
+-           "bearing": 9492,
+-           "by": "district:ap1n478x1qdt7",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:9skj870gd2hfg",
+-           "wayId": "way:86c832xkn5gma",
+-           "widthCm": 393.73318087525104,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:7z1x0bn589shk",
+-             "role": "portal",
+-           },
+-           "bearing": 8554,
+-           "by": "district:ap1n478x1qdt7",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:7z1x0bn589shk",
+-           "wayId": "way:ew44m8vxh6z2t",
+-           "widthCm": 332.08252129236536,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:d337114nq7mh9",
+-             "role": "portal",
+-           },
+-           "bearing": 9057,
+-           "by": "district:ap1n478x1qdt7",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:d337114nq7mh9",
+-           "wayId": "way:25h9a2ewq2jcs",
+-           "widthCm": 331.8249489355442,
+-         },
+-         {
+-           "at": {
+-             "entity": "portal:8s9bqyja4ybp4",
+-             "role": "portal",
+-           },
+-           "bearing": 9480,
+-           "by": "district:ap1n478x1qdt7",
+-           "class": "lane",
+-           "from": "baseLane",
+-           "id": "portal:8s9bqyja4ybp4",
+-           "wayId": "way:3wrjp3kd2bjts",
+-           "widthCm": 332.5143435855566,
+          },
+        ],
+        "sides": [
+          "district:8m4z5arc4ds0q",
+          "district:ap1n478x1qdt7",
+
+ ❯ test/infill/plan/fabric.test.ts:109:96
+    107|     expect(infill.report).toEqual({ districts: parts.map((x) => x.repo…
+    108|     expect(infill.seams).toEqual(shared.seams);
+    109|     expect(parts.map((x) => x.seams), 'each result has the seams as th…
+       |                                                                                                ^
+    110|     expect(infill.live).toEqual(shared.live);
+    111|     expect(ran.root).toBe(String(recomputeLevelDigest(g.plat, 1)));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  04:43:01
+   Duration  28.16s (tests 82%, transform 16%, import 2%)
+

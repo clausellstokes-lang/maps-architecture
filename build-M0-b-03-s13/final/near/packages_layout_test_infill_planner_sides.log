@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/planner/sides.test.ts (15 tests) 100ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  00:37:36
+   Duration  2.92s (transform 82%, import 13%, tests 4%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.27s · 82% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_infill_planner_sides.json

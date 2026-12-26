@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1529517739 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1529517739 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/ground.test.ts (11 tests | 1 failed) 859ms
+   ❯ a child is held to the class floor by its ground (line 3 (b); Q291) (2)
+     × by its box's short side as before, and by its largest circle: 0.58 of the floor, which half a square on legs of the floor passes 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ground.test.ts > a child is held to the class floor by its ground (line 3 (b); Q291) > by its box's short side as before, and by its largest circle: 0.58 of the floor, which half a square on legs of the floor passes
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/infill/plan/ground.test.ts:83:45
+     81|     expect(shortSide(half)).toBeCloseTo(FLOOR, 6);
+     82|     expect(circleOf([half]).thicknessCm / FLOOR).toBeCloseTo(2 - Math.…
+     83|     expect(underFloor([half], FLOOR, true)).toBe(false);
+       |                                             ^
+     84|     // Too narrow by its box though its circle is far over the share.
+     85|     const strip = [P(0, 0), P(4000, 0), P(4000, FLOOR - 1), P(0, FLOOR…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  04:46:30
+   Duration  5.59s (transform 72%, tests 16%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.86s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

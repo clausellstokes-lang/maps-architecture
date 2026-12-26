@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 282ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  16:52:19
+   Duration  4.54s (transform 80%, import 12%, tests 6%, setup 1%)
+
+  Transform  |testkit| transforming modules took 3.51s · 80% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03-s16/near/f052.json

@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/plan/groups.test.ts (10 tests) 8504ms
+   ✓ districts in groups (line 2) (6)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 507ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 424ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2087ms
+     ✓ a district planned again after a refusal keeps them too (round S12, line 2) 2632ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 2786ms
+ ✓ |layout| test/infill/plan/ground.test.ts (11 tests) 588ms
+ ✓ |layout| test/infill/plan/judge.test.ts (6 tests) 940ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 851ms
+ ✓ |layout| test/infill/plan/ladder.test.ts (14 tests) 4429ms
+   ✓ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2050ms
+     ✓ Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 35 and 87 414ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 461ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 422ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 246ms
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1287ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1101ms
+
+ Test Files  6 passed (6)
+      Tests  62 passed (62)
+   Start at  06:58:40
+   Duration  23.10s (tests 72%, transform 14%, import 13%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/related1000/chunk-012.json

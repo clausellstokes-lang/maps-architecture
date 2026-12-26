@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/pipeline/base/door.test.ts (2 tests) 8885ms
+   ✓ the base's `onBatch` sees the runner's batch door as it sees the façade (Q39; M0-x-02 notes 31, 33) (2)
+     ✓ a batch through the door and one through the façade are listed once each, in order, with equal fields; a refused batch and one that wrote nothing read committed false by either way 6540ms
+     ✓ a declared batch (an ops list) reads the form declared through the door as through the façade 2342ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:37:40
+   Duration  12.92s (tests 70%, transform 26%, import 4%)
+
+  Transform  |layout| transforming modules took 3.32s · 26% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_pipeline_base_door.json

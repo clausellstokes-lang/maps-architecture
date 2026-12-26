@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/holes.test.ts (8 tests) 1375ms
+   ✓ a deep block holding a hole: its spine never slits (N-52 (4), C-0288) (2)
+     ✓ over holed lands that stop as one deep block (two lengths, two depths, two holes, four seeds): ways agree with the blocks 1202ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  11:21:30
+   Duration  6.30s (transform 50%, import 27%, tests 22%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.06s · 50% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/near/f026.json

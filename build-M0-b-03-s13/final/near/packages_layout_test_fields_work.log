@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/fields/work.test.ts (6 tests) 336ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  00:35:41
+   Duration  6.49s (transform 69%, import 25%, tests 5%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.35s · 69% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_fields_work.json

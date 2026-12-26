@@ -1,0 +1,86 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2017913452 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2017913452 draws the same cases (Q96, C-0057)
+ ❯ |bench| test/plan-first/ladder-integrated.test.ts (13 tests | 1 failed | 12 skipped) 8957ms
+   ❯ integrated: the plan is the arena ladder's town (13)
+     × seed 1 8956ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/ladder-integrated.test.ts > integrated: the plan is the arena ladder's town > seed 1
+AssertionError: expected [ …(46) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "integrated 1, district 0.blocks: [{\"id\":\"block:82tb22gdddzhv\",\"face\":{\"owner\":\"block:82tb22gdddzhv\",\"level\":2},\"district\":\"district:1ddgq9j6m2wcf\",\"depthClass\":\"deep\",\"interior\":\"court\",\"reach\":\"open\",\"content\":\"ordinary\",\"lifecycle\":{\"existence\":\"generated\",\"flags\":{\"locked\":false,\"pinned\":false,\"edited\":false,\"assigned\":",
++   "integrated 1, district 0.ways: [{\"id\":\"way:4v92p24mcn8r6\",\"class\":\"lane\",\"spine\":{\"role\":\"way\",\"entity\":\"way:4v92p24mcn8r6\"},\"width\":439.6642684406602,\"from\":{\"kind\":\"junction\",\"id\":\"junction:bbb4vxxsv6cw7\"},\"to\":{\"kind\":\"junction\",\"id\":\"junction:ch87bf82k6403\"},\"growthStage\":0,\"epoch\":0,\"provisional\":false,\"lifecycle\":{\"e",
++   "integrated 1, district 0.junctions: [{\"id\":\"junction:bbb4vxxsv6cw7\",\"vertex\":{\"role\":\"junction\",\"entity\":\"junction:bbb4vxxsv6cw7\"},\"arms\":[\"way:4v92p24mcn8r6\"],\"kind\":\"end\",\"lifecycle\":{\"existence\":\"generated\",\"flags\":{\"locked\":false,\"pinned\":false,\"edited\":false,\"assigned\":false},\"since\":{\"epoch\":0,\"seq\":0}}},{\"id\":\"junct",
++   "integrated 1, district 0.seams: [{\"id\":\"seam:fddxzt51d53n4\",\"sides\":[\"district:2s9ett3zhrda8\",\"hinterland:fmfc8b22mckbw\"],\"edges\":[{\"chain\":{\"role\":\"district_bound\",\"entity\":\"hinterland:fmfc8b22mckbw\"},\"type\":\"field\",\"hard\":false}],\"portals\":[]},{\"id\":\"seam:8tmj06qsq0ted\",\"sides\":[\"district:4n5jpr9q6301t\",\"hinterland:fmfc8",
++   "integrated 1, district 0.portals: [{\"id\":\"portal:814zh1y1bhsvk\",\"wayId\":\"way:4v92p24mcn8r6\",\"class\":\"lane\",\"widthCm\":439.6642684406602,\"at\":{\"role\":\"portal\",\"entity\":\"portal:814zh1y1bhsvk\"},\"bearing\":12305,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"},{\"id\":\"portal:98r0bvcck7hpg\",\"wayId\":\"way:3acbrsgh6e7c1\",\"class\":\"lan",
++   "integrated 1, district 1.seams.13.portals.0: {\"id\":\"portal:98r0bvcck7hpg\",\"wayId\":\"way:3acbrsgh6e7c1\",\"class\":\"lane\",\"widthCm\":401.8445713167536,\"at\":{\"role\":\"portal\",\"entity\":\"portal:98r0bvcck7hpg\"},\"bearing\":4966,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 1.seams.13.portals.1: {\"id\":\"portal:96bwt7d9cb5hm\",\"wayId\":\"way:c237yf0kb4h8h\",\"class\":\"lane\",\"widthCm\":370.40132260631106,\"at\":{\"role\":\"portal\",\"entity\":\"portal:96bwt7d9cb5hm\"},\"bearing\":4166,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 1.seams.13.portals.2: {\"id\":\"portal:ckhr3emqk881x\",\"wayId\":\"way:axhjx5mjdpv5w\",\"class\":\"lane\",\"widthCm\":414.6588313465007,\"at\":{\"role\":\"portal\",\"entity\":\"portal:ckhr3emqk881x\"},\"bearing\":34875,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 1.seams.13.portals.3: {\"id\":\"portal:8jgjxywqb317v\",\"wayId\":\"way:562zm31f6hv9m\",\"class\":\"lane\",\"widthCm\":373.3450852613385,\"at\":{\"role\":\"portal\",\"entity\":\"portal:8jgjxywqb317v\"},\"bearing\":5675,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 1.seams.13.portals.4: {\"id\":\"portal:dvr38n9wgjg0n\",\"wayId\":\"way:9by4r9yzymvek\",\"class\":\"lane\",\"widthCm\":379.22074461451734,\"at\":{\"role\":\"portal\",\"entity\":\"portal:dvr38n9wgjg0n\"},\"bearing\":5889,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 2.seams.13.portals.0: {\"id\":\"portal:98r0bvcck7hpg\",\"wayId\":\"way:3acbrsgh6e7c1\",\"class\":\"lane\",\"widthCm\":401.8445713167536,\"at\":{\"role\":\"portal\",\"entity\":\"portal:98r0bvcck7hpg\"},\"bearing\":4966,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 2.seams.13.portals.1: {\"id\":\"portal:96bwt7d9cb5hm\",\"wayId\":\"way:c237yf0kb4h8h\",\"class\":\"lane\",\"widthCm\":370.40132260631106,\"at\":{\"role\":\"portal\",\"entity\":\"portal:96bwt7d9cb5hm\"},\"bearing\":4166,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 2.seams.13.portals.2: {\"id\":\"portal:ckhr3emqk881x\",\"wayId\":\"way:axhjx5mjdpv5w\",\"class\":\"lane\",\"widthCm\":414.6588313465007,\"at\":{\"role\":\"portal\",\"entity\":\"portal:ckhr3emqk881x\"},\"bearing\":34875,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 2.seams.13.portals.3: {\"id\":\"portal:8jgjxywqb317v\",\"wayId\":\"way:562zm31f6hv9m\",\"class\":\"lane\",\"widthCm\":373.3450852613385,\"at\":{\"role\":\"portal\",\"entity\":\"portal:8jgjxywqb317v\"},\"bearing\":5675,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 2.seams.13.portals.4: {\"id\":\"portal:dvr38n9wgjg0n\",\"wayId\":\"way:9by4r9yzymvek\",\"class\":\"lane\",\"widthCm\":379.22074461451734,\"at\":{\"role\":\"portal\",\"entity\":\"portal:dvr38n9wgjg0n\"},\"bearing\":5889,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 3.seams.13.portals.0: {\"id\":\"portal:98r0bvcck7hpg\",\"wayId\":\"way:3acbrsgh6e7c1\",\"class\":\"lane\",\"widthCm\":401.8445713167536,\"at\":{\"role\":\"portal\",\"entity\":\"portal:98r0bvcck7hpg\"},\"bearing\":4966,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 3.seams.13.portals.1: {\"id\":\"portal:96bwt7d9cb5hm\",\"wayId\":\"way:c237yf0kb4h8h\",\"class\":\"lane\",\"widthCm\":370.40132260631106,\"at\":{\"role\":\"portal\",\"entity\":\"portal:96bwt7d9cb5hm\"},\"bearing\":4166,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 3.seams.13.portals.2: {\"id\":\"portal:ckhr3emqk881x\",\"wayId\":\"way:axhjx5mjdpv5w\",\"class\":\"lane\",\"widthCm\":414.6588313465007,\"at\":{\"role\":\"portal\",\"entity\":\"portal:ckhr3emqk881x\"},\"bearing\":34875,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 3.seams.13.portals.3: {\"id\":\"portal:8jgjxywqb317v\",\"wayId\":\"way:562zm31f6hv9m\",\"class\":\"lane\",\"widthCm\":373.3450852613385,\"at\":{\"role\":\"portal\",\"entity\":\"portal:8jgjxywqb317v\"},\"bearing\":5675,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 3.seams.13.portals.4: {\"id\":\"portal:dvr38n9wgjg0n\",\"wayId\":\"way:9by4r9yzymvek\",\"class\":\"lane\",\"widthCm\":379.22074461451734,\"at\":{\"role\":\"portal\",\"entity\":\"portal:dvr38n9wgjg0n\"},\"bearing\":5889,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 4.seams.13.portals.0: {\"id\":\"portal:98r0bvcck7hpg\",\"wayId\":\"way:3acbrsgh6e7c1\",\"class\":\"lane\",\"widthCm\":401.8445713167536,\"at\":{\"role\":\"portal\",\"entity\":\"portal:98r0bvcck7hpg\"},\"bearing\":4966,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 4.seams.13.portals.1: {\"id\":\"portal:96bwt7d9cb5hm\",\"wayId\":\"way:c237yf0kb4h8h\",\"class\":\"lane\",\"widthCm\":370.40132260631106,\"at\":{\"role\":\"portal\",\"entity\":\"portal:96bwt7d9cb5hm\"},\"bearing\":4166,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 4.seams.13.portals.2: {\"id\":\"portal:ckhr3emqk881x\",\"wayId\":\"way:axhjx5mjdpv5w\",\"class\":\"lane\",\"widthCm\":414.6588313465007,\"at\":{\"role\":\"portal\",\"entity\":\"portal:ckhr3emqk881x\"},\"bearing\":34875,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 4.seams.13.portals.3: {\"id\":\"portal:8jgjxywqb317v\",\"wayId\":\"way:562zm31f6hv9m\",\"class\":\"lane\",\"widthCm\":373.3450852613385,\"at\":{\"role\":\"portal\",\"entity\":\"portal:8jgjxywqb317v\"},\"bearing\":5675,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 4.seams.13.portals.4: {\"id\":\"portal:dvr38n9wgjg0n\",\"wayId\":\"way:9by4r9yzymvek\",\"class\":\"lane\",\"widthCm\":379.22074461451734,\"at\":{\"role\":\"portal\",\"entity\":\"portal:dvr38n9wgjg0n\"},\"bearing\":5889,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 5.seams.13.portals.0: {\"id\":\"portal:98r0bvcck7hpg\",\"wayId\":\"way:3acbrsgh6e7c1\",\"class\":\"lane\",\"widthCm\":401.8445713167536,\"at\":{\"role\":\"portal\",\"entity\":\"portal:98r0bvcck7hpg\"},\"bearing\":4966,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 5.seams.13.portals.1: {\"id\":\"portal:96bwt7d9cb5hm\",\"wayId\":\"way:c237yf0kb4h8h\",\"class\":\"lane\",\"widthCm\":370.40132260631106,\"at\":{\"role\":\"portal\",\"entity\":\"portal:96bwt7d9cb5hm\"},\"bearing\":4166,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 5.seams.13.portals.2: {\"id\":\"portal:ckhr3emqk881x\",\"wayId\":\"way:axhjx5mjdpv5w\",\"class\":\"lane\",\"widthCm\":414.6588313465007,\"at\":{\"role\":\"portal\",\"entity\":\"portal:ckhr3emqk881x\"},\"bearing\":34875,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 5.seams.13.portals.3: {\"id\":\"portal:8jgjxywqb317v\",\"wayId\":\"way:562zm31f6hv9m\",\"class\":\"lane\",\"widthCm\":373.3450852613385,\"at\":{\"role\":\"portal\",\"entity\":\"portal:8jgjxywqb317v\"},\"bearing\":5675,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 5.seams.13.portals.4: {\"id\":\"portal:dvr38n9wgjg0n\",\"wayId\":\"way:9by4r9yzymvek\",\"class\":\"lane\",\"widthCm\":379.22074461451734,\"at\":{\"role\":\"portal\",\"entity\":\"portal:dvr38n9wgjg0n\"},\"bearing\":5889,\"from\":\"baseLane\",\"by\":\"district:1ddgq9j6m2wcf\"} | undefined",
++   "integrated 1, district 6.ways.18.width: 328.43934584685456 | 328.4211384310229",
++   "integrated 1, district 6.seams.13.portals.0.id: \"portal:98r0bvcck7hpg\" | \"portal:2mvcjr1qgatf1\"",
++   "integrated 1, district 6.seams.13.portals.0.wayId: \"way:3acbrsgh6e7c1\" | \"way:dwktfj0gppnq3\"",
++   "integrated 1, district 6.seams.13.portals.0.widthCm: 401.8445713167536 | 366.2462680626022",
++   "integrated 1, district 6.seams.13.portals.0.at.entity: \"portal:98r0bvcck7hpg\" | \"portal:2mvcjr1qgatf1\"",
++   "integrated 1, district 7.seams.13.portals.0.id: \"portal:98r0bvcck7hpg\" | \"portal:2mvcjr1qgatf1\"",
++   "integrated 1, district 7.seams.13.portals.0.wayId: \"way:3acbrsgh6e7c1\" | \"way:dwktfj0gppnq3\"",
++   "integrated 1, district 7.seams.13.portals.0.widthCm: 401.8445713167536 | 366.2462680626022",
++   "integrated 1, district 7.seams.13.portals.0.at.entity: \"portal:98r0bvcck7hpg\" | \"portal:2mvcjr1qgatf1\"",
++   "integrated 1, district 7.seams.13.portals.0.bearing: 4966 | 23754",
++   "integrated 1, S8's output.lanes.0.id: \"way:4v92p24mcn8r6\" | \"way:9twc6zj39jrr5\"",
++   "integrated 1, S8's output.lanes.0.spine.entity: \"way:4v92p24mcn8r6\" | \"way:9twc6zj39jrr5\"",
++   "integrated 1, S8's output.lanes.0.width: 439.6642684406602 | 330.88687210609476",
++   "integrated 1, S8's output.lanes.0.from.id: \"junction:bbb4vxxsv6cw7\" | \"junction:3v8ecwmypft91\"",
++   "integrated 1, S8's output.lanes.0.to.id: \"junction:ch87bf82k6403\" | \"junction:7jfrd33whs3d6\"",
++   "integrated 1: another map",
++ ]
+
+ ❯ test/plan-first/sameTowns.ts:15:46
+     13|   it.each(SEEDS)('seed %i', { timeout: 1_800_000 }, (seed) => {
+     14|     const districts = met.districts;
+     15|     expect(sameTown(kind, seed, river, met)).toEqual([]);
+       |                                              ^
+     16|     expect(met.districts).toBeGreaterThan(districts);
+     17|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  12:19:40
+   Duration  13.65s (tests 66%, transform 28%, import 5%)
+
+  Transform  |bench| transforming modules took 3.83s · 28% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

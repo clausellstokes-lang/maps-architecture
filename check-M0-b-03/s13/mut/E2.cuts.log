@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -448377450 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-448377450 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/fields/cuts.test.ts (15 tests | 1 failed) 1296ms
+   ❯ a quarter’s place in the order of its town’s quarters (M0-b-03, hardening round S13, line 5; J866) (6)
+     × within the hysteresis the land of one counts for the other by a linear ramp; without a hysteresis by a step, a half at equal means 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/fields/cuts.test.ts > a quarter’s place in the order of its town’s quarters (M0-b-03, hardening round S13, line 5; J866) > within the hysteresis the land of one counts for the other by a linear ramp; without a hysteresis by a step, a half at equal means
+AssertionError: expected 0.75 to be close to 0.625, received difference is 0.125, but expected 5e-13
+ ❯ test/fields/cuts.test.ts:149:18
+    147|     // 0.01 above: three quarters of the other's land.
+    148|     const [low, high] = placeOf(quarters([0.5, 4], [0.51, 4]));
+    149|     expect(high).toBeCloseTo((2 + 3) / 8, 12);
+       |                  ^
+    150|     expect(low).toBeCloseTo((2 + 1) / 8, 12);
+    151|     const at = (gap: number, h: number): number => placeInOrder(0.5 + …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  04:56:27
+   Duration  6.61s (transform 66%, tests 20%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.22s · 66% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

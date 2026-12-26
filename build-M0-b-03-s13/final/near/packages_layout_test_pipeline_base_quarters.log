@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/pipeline/base/quarters.test.ts (1 test) 4752ms
+   ✓ a town's quarters as S8 reads them (1)
+     ✓ on an integrated town each quarter is handed over at its place in the recorded order, with the bands of that place; the record stands in the model once 4750ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:37:53
+   Duration  8.60s (tests 56%, transform 38%, import 6%)
+
+  Transform  |layout| transforming modules took 3.17s · 38% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_pipeline_base_quarters.json

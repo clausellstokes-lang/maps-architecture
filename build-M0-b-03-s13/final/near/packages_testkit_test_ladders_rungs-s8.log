@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/ladders/rungs-s8.test.ts (13 tests) 10320ms
+   ✓ each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) (8)
+     ✓ cut/reflex — the L’s top face is split at its reflex vertex first: the pre-cut takes, nothing else 303ms
+     ✓ cut/turned-frame — the top face’s attempt-0 plan is refused and the frame turned once cuts (its turn 36°) 617ms
+     ✓ cut/antenna — the small flat town (seed 5): a face whose ring carries a dead-end way’s antenna is split from its tip 5033ms
+   ✓ S8’s warnings in the generation report (§5.4) (1)
+     ✓ the small flat town (seed 2) through the base chain, S8 on one district: the report’s S8 entry holds every code and count of the district’s record, no other stage any of them 3943ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  00:41:20
+   Duration  14.74s (tests 71%, transform 24%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_testkit_test_ladders_rungs-s8.json

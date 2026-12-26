@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/arr/bands/shadow.test.ts > LINES 3 – 5: the shadow serves nothing — each read off and on, equal in all it served, wrote and counted > a corpus slice: B-FUZZ chord networks (10), every live L1 face, and the children of three S8-style cuts per network
+SHADOW corpus: 10 networks, 104 reads compared off / on, 36 cut children
+
+ ✓ |kernel| test/arr/bands/shadow.test.ts (9 tests) 2822ms
+   ✓ LINE 1: the hook — one start, then one done, per read (kerb.ts setReadShadow; a recording ReadShadow, no shadow.ts) (5)
+     ✓ every read of line 8's fixtures: start, then done (readKerb and kerb()) 496ms
+   ✓ LINES 3 – 5: the shadow serves nothing — each read off and on, equal in all it served, wrote and counted (4)
+     ✓ every live L1 face of line 8's fixtures 708ms
+     ✓ a corpus slice: B-FUZZ chord networks (10), every live L1 face, and the children of three S8-style cuts per network 1260ms
+ ✓ |kernel| test/arr/booleans-buffers/booleans.test.ts (30 tests) 4264ms
+   ✓ a property over random rectangles (inclusion–exclusion within the split tolerance of §3.7) (1)
+     ✓ area(A ∪ B) + area(A ∩ B) = area(A) + area(B), and xor = union − intersection 3787ms
+ ✓ |kernel| test/arr/booleans-buffers/buffer.test.ts (28 tests) 5640ms
+   ✓ a property over random chains: valid output covering every chain point, inside the half-width (4)
+     ✓ every output ring simple, outer rings counter-clockwise, every vertex within 2 w (+ √2 · attractCm when attracted) of the chain 4788ms
+     ✓ Q211: the chain the scratch overlay finds no route on gives one ring that holds every clause 617ms
+ ✓ |kernel| test/arr/booleans-buffers/growth.test.ts (3 tests) 598ms
+   ✓ the scratch overlay reads the vertex columns after its last allocation (N-53 (5)) (3)
+     ✓ booleans, buffer, offsetFace and insetRing under planted growth equal their default-size results 525ms
+ ✓ |kernel| test/arr/booleans-buffers/inset-bisection.test.ts (3 tests) 72ms
+ ✓ |kernel| test/arr/booleans-buffers/offset-inset.test.ts (22 tests) 4425ms
+   ✓ §13.1 properties (2)
+     ✓ insetRing empties monotonically: each inset inside the one before, the area never growing, once collapsed always collapsed 1105ms
+     ✓ offset(−d) ∘ offset(+d) ⊆ original (within the snap, perimeter × 1 cm; within perimeter × √2 · attractCm where a step moved a feature, §3.7 — the perimeter of both sets) 2641ms
+
+ Test Files  6 passed (6)
+      Tests  95 passed (95)
+   Start at  07:42:56
+   Duration  21.69s (tests 85%, transform 9%, import 5%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/others10/chunk-012.json

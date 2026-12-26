@@ -1,0 +1,166 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -28661114 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-28661114 draws the same cases (Q96, C-0057)
+ ❯ |bench| test/plan-first/written-integrated.test.ts (13 tests | 1 failed | 12 skipped) 23184ms
+   ❯ integrated: a plan loaded is the plan written by the arena's doors (13)
+     × seed 4 23181ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 4
+AssertionError: expected [ Array(656) ] to deeply equal [ Array(664) ]
+
+- Expected
++ Received
+
+@@ -3757,24 +3757,10 @@
+        195436783,
+        1047197309,
+      ],
+    },
+    {
+-     "id": "way:3ykbq6x44ta20",
+-     "lineage": [
+-       1213016128,
+-       1062041399,
+-     ],
+-   },
+-   {
+-     "id": "way:3zn6rx638kv4j",
+-     "lineage": [
+-       2257185938,
+-       1070913769,
+-     ],
+-   },
+-   {
+      "id": "way:4196eq2nk1v7b",
+      "lineage": [
+        2872110315,
+        1084542648,
+      ],
+@@ -3922,17 +3908,10 @@
+    {
+      "id": "way:672phcjafp4tr",
+      "lineage": [
+        2499482456,
+        1670041956,
+-     ],
+-   },
+-   {
+-     "id": "way:69k1n64rmwf4p",
+-     "lineage": [
+-       827210902,
+-       1691104561,
+      ],
+    },
+    {
+      "id": "way:6encmxnwdraj8",
+      "lineage": [
+@@ -4195,17 +4174,10 @@
+    {
+      "id": "way:ae2t43whrh7t1",
+      "lineage": [
+        596156225,
+        2802533407,
+-     ],
+-   },
+-   {
+-     "id": "way:af5jyafcsdx53",
+-     "lineage": [
+-       3650548899,
+-       2811649619,
+      ],
+    },
+    {
+      "id": "way:afs44zwmrgmef",
+      "lineage": [
+@@ -4384,17 +4356,10 @@
+    {
+      "id": "way:cvexm80b663py",
+      "lineage": [
+        375590622,
+        3451630656,
+-     ],
+-   },
+-   {
+-     "id": "way:cy5xgzm86fyzr",
+-     "lineage": [
+-       275250168,
+-       3474436349,
+      ],
+    },
+    {
+      "id": "way:czmndyp4qk72j",
+      "lineage": [
+@@ -4412,17 +4377,10 @@
+    {
+      "id": "way:d569dkcwc1p9a",
+      "lineage": [
+        952162602,
+        3533254043,
+-     ],
+-   },
+-   {
+-     "id": "way:da4wshyzqjza8",
+-     "lineage": [
+-       3212410184,
+-       3574831503,
+      ],
+    },
+    {
+      "id": "way:db2y3rzsae0qm",
+      "lineage": [
+@@ -4457,17 +4415,10 @@
+        3947810872,
+        3639593733,
+      ],
+    },
+    {
+-     "id": "way:dksdtj59zsfxj",
+-     "lineage": [
+-       1409073074,
+-       3655711377,
+-     ],
+-   },
+-   {
+      "id": "way:dnhf6vqendf9r",
+      "lineage": [
+        3713449272,
+        3670402781,
+      ],
+@@ -4615,17 +4566,10 @@
+    {
+      "id": "way:ft82tdsysd0y4",
+      "lineage": [
+        2107016132,
+        4246755950,
+-     ],
+-   },
+-   {
+-     "id": "way:ftrma48trep9x",
+-     "lineage": [
+-       898062653,
+-       4251093538,
+      ],
+    },
+    {
+      "id": "way:fvprm5h9wse81",
+      "lineage": [
+
+ ❯ test/plan-first/writtenTowns.ts:57:24
+     55|     const { live, seams } = town.out.infill;
+     56|     const minted = town.planned.flatMap((x) => x.plan.minted);
+     57|     expect(byId(live)).toEqual(byId([...town.handed.live, ...minted]));
+       |                        ^
+     58|     expect(new Set(live.map((e) => e.id)).size).toBe(live.length);
+     59|     const portals = town.planned.flatMap(({ plan }) =>
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  16:12:57
+   Duration  29.34s (tests 80%, transform 17%, import 3%)
+

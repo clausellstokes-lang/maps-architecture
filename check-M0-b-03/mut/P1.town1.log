@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2103376894 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2103376894 draws the same cases (Q96, C-0057)
+ ❯ |bench| test/plan-first/written-integrated.test.ts (13 tests | 1 failed | 12 skipped) 8824ms
+   ❯ integrated: a plan loaded is the plan written by the arena's doors (13)
+     × seed 4 8823ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 4
+AssertionError: expected '2074380235,2018946076,835843564,22949…' to be '2544316366,1093012178,4227989433,1977…' // Object.is equality
+
+Expected: "2544316366,1093012178,4227989433,197732002"
+Received: "2074380235,2018946076,835843564,2294943970"
+
+ ❯ test/plan-first/writtenTowns.ts:29:20
+     27|     expect(a.results.map((r) => r.ok)).toEqual(a.results.map(() => tru…
+     28|     expect(differences(a.out, b.out)).toEqual([]);
+     29|     expect(a.root).toBe(b.root);
+       |                    ^
+     30|
+     31|     // In groups.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  12:18:49
+   Duration  13.73s (tests 65%, transform 30%, import 5%)
+
+  Transform  |bench| transforming modules took 4.03s · 30% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

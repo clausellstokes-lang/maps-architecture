@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first integrated river: {"districts":96,"replayed":96,"faces":2414,"lines":2948,"farLines":272,"ends":5896,"junctionEnds":5310,"levelZeroEnds":45,"levelZeroWays":0,"seams":734,"twoSeamLines":108,"portals":1353,"runs":2948,"runPortals":1644,"bounding":1110,"seamAt":40006,"seamByFarSide":296,"junctionRows":4722,"cuts":1985,"refusedBoth":4,"takenOut":3,"lanes":1978,"slits":0,"lanePortals":313,"crossroads":0,"sequences":1536,"sequenceCuts":9156,"sequenceArms":1444}; stopped []
+
+ ✓ |bench| test/plan-first/town-integrated-river.test.ts (13 tests) 395620ms
+   ✓ integrated, with a river: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 39290ms
+     ✓ seed 2 44069ms
+     ✓ seed 3 44270ms
+     ✓ seed 4 34464ms
+     ✓ seed 5 28321ms
+     ✓ seed 6 33618ms
+     ✓ seed 7 31271ms
+     ✓ seed 8 29685ms
+     ✓ seed 9 21191ms
+     ✓ seed 10 30174ms
+     ✓ seed 11 32149ms
+     ✓ seed 12 27110ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  11:03:55
+   Duration  399.51s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/near/f007.json

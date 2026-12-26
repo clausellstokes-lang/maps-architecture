@@ -1,0 +1,113 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s12/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1884266305 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1884266305 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/plan/write.test.ts (8 tests) 6246ms
+   ✓ S8's output made of the plan is the arena ladder's (line 1) (6)
+     ✓ two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2340ms
+     ✓ two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1915ms
+     ✓ the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1191ms
+   ✓ the layout's own two tests beside the kernel's proof (line 2) (2)
+     ✓ the lane a refusal belongs to: by the row set of the edge named; for a piece of a standing edge, and for the commit's row, the lane that ends on a point named 322ms
+ ✓ |layout| test/infill/plan/groups.test.ts (9 tests) 8595ms
+   ✓ districts in groups (line 2) (6)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 526ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 475ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 1973ms
+     ✓ a district planned again after a refusal keeps them too (round S12, line 2) 2506ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 3060ms
+ ❯ |layout| test/infill/plan/commit.test.ts (10 tests | 1 failed) 6705ms
+   ✓ a plan refused is made again without its lane (line 2) (4)
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, alone 608ms
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three 532ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, alone 281ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three 464ms
+   ✓ a group whose plans all hold is one batch, and so is a district alone 187ms
+   ✓ today's form at the end (line 2) (4)
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone 1410ms
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three 1330ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, alone 784ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, in a group of three 962ms
+   ❯ the bar list (ladder.ts) (1)
+     × a try on a barred chain, laid either way round, is charged as a candidate and refused `barred`; the lane in its place takes its id 119ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > the bar list (ladder.ts) > a try on a barred chain, laid either way round, is charged as a candidate and refused `barred`; the lane in its place takes its id
+AssertionError: expected [ …(27) ] to deeply equal [ …(25) ]
+
+- Expected
++ Received
+
+  [
+-   "14353,0 14353,300 14353,15700 14353,16000",
+-   "14353,7824 14106,7824 300,7824 0,7824",
+-   "8034,0 8034,300 8034,7584 8034,7824",
+-   "4587,0 4587,300 4587,7584 4587,7824",
+-   "4587,4615 4379,4615 300,4615 0,4615",
+-   "4587,2547 4379,2547 300,2547 0,2547",
+-   "2446,4615 2446,4804 2446,7584 2446,7824",
+-   "8034,2487 7826,2487 4795,2487 4587,2487",
+-   "8034,4695 7826,4695 4795,4695 4587,4695",
+-   "6568,4695 6568,4877 6568,7584 6568,7824",
+-   "14353,2800 14106,2800 8242,2800 8034,2800",
+-   "10972,2800 10972,3000 10972,7584 10972,7824",
+-   "7697,7824 7697,8064 7697,15700 7697,16000",
+-   "7697,11978 7487,11978 300,11978 0,11978",
+-   "3835,7824 3835,8064 3835,11770 3835,11978",
+-   "3835,10187 3649,10187 300,10187 0,10187",
+-   "7697,9436 7487,9436 4021,9436 3835,9436",
+-   "3994,11978 3994,12186 3994,15700 3994,16000",
+-   "3994,13500 3809,13500 300,13500 0,13500",
+-   "7697,13921 7487,13921 4179,13921 3994,13921",
+-   "14353,12201 14106,12201 7907,12201 7697,12201",
+-   "10673,7824 10673,8064 10673,11999 10673,12201",
+-   "14353,10328 14106,10328 10861,10328 10673,10328",
+-   "10416,12201 10416,12403 10416,15700 10416,16000",
+-   "12287,12201 12287,12403 12287,15700 12287,16000",
++   "8911,0 8911,300 8911,15700 8911,16000",
++   "8911,7824 8664,7824 300,7824 0,7824",
++   "4986,0 4986,300 4986,7610 4986,7824",
++   "4986,4464 4778,4464 300,4464 0,4464",
++   "2952,0 2952,300 2952,4272 2952,4464",
++   "1645,4464 1645,4656 1645,7610 1645,7824",
++   "4986,5874 4778,5874 1826,5874 1645,5874",
++   "8911,2809 8664,2809 5194,2809 4986,2809",
++   "8911,5143 8664,5143 5194,5143 4986,5143",
++   "4781,7824 4781,8038 4781,15700 4781,16000",
++   "4781,11965 4571,11965 300,11965 0,11965",
++   "2401,7824 2401,8038 2401,11775 2401,11965",
++   "2495,11965 2495,12155 2495,15700 2495,16000",
++   "8911,12189 8664,12189 4991,12189 4781,12189",
++   "8911,9807 8664,9807 4991,9807 4781,9807",
++   "6478,12189 6478,12375 6478,15700 6478,16000",
++   "16000,7474 15700,7474 9158,7474 8911,7474",
++   "16000,4621 15700,4621 9158,4621 8911,4621",
++   "12916,0 12916,300 12916,4417 12916,4621",
++   "12916,2014 12727,2014 9158,2014 8911,2014",
++   "16000,10974 15700,10974 9158,10974 8911,10974",
++   "12227,7474 12227,7678 12227,10770 12227,10974",
++   "12227,9578 12045,9578 9158,9578 8911,9578",
++   "13935,7474 13935,7678 13935,10770 13935,10974",
++   "12407,10974 12407,11178 12407,15700 12407,16000",
++   "12407,13446 12215,13446 9158,13446 8911,13446",
++   "16000,12965 15700,12965 12599,12965 12407,12965",
+  ]
+
+ ❯ test/infill/plan/commit.test.ts:281:29
+    279|       const { chain, id } = free.lanes[0];
+    280|       const [a, b] = [plan([chain]), plan([chain.slice().reverse()])];
+    281|       expect(lanePoints(b)).toEqual(lanePoints(a));
+       |                             ^
+    282|       const root0 = free.report.rungs[0].face;
+    283|       const tries = (p: DistrictPlan): (string | undefined)[] => p.rep…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (5)
+      Tests  1 failed | 26 passed (27)
+   Start at  10:36:05
+   Duration  26.41s (tests 83%, transform 11%, import 6%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/mut/L2-18.json

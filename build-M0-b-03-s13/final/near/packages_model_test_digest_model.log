@@ -1,0 +1,11 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |model| test/digest/model.test.ts (64 tests) 1165ms
+
+ Test Files  1 passed (1)
+      Tests  64 passed (64)
+   Start at  00:38:24
+   Duration  3.71s (transform 56%, tests 33%, import 9%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_model_test_digest_model.json

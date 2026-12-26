@@ -1,0 +1,185 @@
+jobs with a record: 162 ; jobs with a non-zero exit or no record: []
+towns without S8 (thrown or none): []
+
+## the cities, switched ( 33 )
+| town | S8 s | quarters | blocks | block land ha | over 7 000 m2 | their land ha | unresolved n, ha | no edge | far | refused | commit took | commit lines | lost | unread | off-rings, across-tip | most | S9 beyond, drift, refused | bugs |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| flat 1 | 7.2 | 19 | 904 | 223.09 | 10 | 8.83 | 0, 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| flat 2 | 7.57 | 19 | 934 | 222.66 | 11 | 10.07 | 0, 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| flat 3 | 6.57 | 19 | 928 | 222.1 | 12 | 9.92 | 0, 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| flat 4 | 7.1 | 19 | 963 | 221.95 | 9 | 6.94 | 0, 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| flat 5 | 6.85 | 19 | 905 | 223.8 | 10 | 8.13 | 0, 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| flat 6 | 9.61 | 19 | 954 | 222.66 | 21 | 16.96 | 0, 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 1, 0 | 0 |
+| fusion 3 | 6.16 | 32 | 812 | 172.98 | 4 | 3.25 | 0, 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| relief-3000 1 | 9 | 18 | 861 | 225.46 | 18 | 18.45 | 0, 0 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| relief-3000 16 | 10.67 | 17 | 932 | 225.52 | 17 | 23.31 | 3, 11.96 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 1, 0, 0 | 0 |
+| relief-3000 26 | 8.7 | 17 | 925 | 228.47 | 13 | 17.18 | 1, 6.28 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 1, 0 | 1 | 2, 0, 0 | 0 |
+| relief-3000 3 | 11.62 | 17 | 950 | 221.71 | 17 | 16.82 | 0, 0 | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 2, 0, 0 | 0 |
+| relief-3000 7 | 12.1 | 17 | 920 | 228.06 | 16 | 31.53 | 4, 21.63 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 2, 0, 0 | 0 |
+| relief-3000 98 | 7.91 | 19 | 932 | 224.36 | 15 | 17.49 | 1, 5.42 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| relief-3000c 100 | 9.67 | 17 | 973 | 223.79 | 13 | 17.96 | 1, 3.3 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 2, 0, 0 | 0 |
+| relief-3000c 49 | 8.63 | 17 | 878 | 226.09 | 17 | 25.53 | 2, 12.54 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 2, 1, 0 | 0 |
+| relief-60 2 | 8.65 | 19 | 945 | 222.31 | 15 | 12.09 | 0, 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 1, 0, 0 | 0 |
+| relief-60 3 | 9.46 | 19 | 1002 | 221.12 | 15 | 12.37 | 0, 0 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| relief-60 4 | 9.53 | 19 | 916 | 221.03 | 9 | 8.31 | 0, 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| relief-60 5 | 9.42 | 19 | 987 | 222.15 | 14 | 12.13 | 0, 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| relief-60 6 | 15.23 | 19 | 970 | 221.83 | 16 | 13.94 | 0, 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| relief-60 7 | 14.6 | 19 | 1015 | 220.91 | 6 | 5.44 | 0, 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 1, 1, 0 | 0 |
+| relief-60 8 | 14.26 | 19 | 980 | 219.94 | 7 | 5.52 | 0, 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| relief-60 9 | 12.16 | 19 | 972 | 223.21 | 9 | 7.65 | 0, 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| relief-60c 100 | 7.85 | 19 | 985 | 221.74 | 16 | 14.17 | 0, 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| relief-60c 18 | 7.15 | 19 | 928 | 221.93 | 12 | 10.65 | 0, 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| relief-60c 39 | 10.58 | 19 | 930 | 221.19 | 11 | 10.26 | 0, 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| relief-60c 89 | 7.71 | 19 | 1005 | 220.56 | 8 | 7.26 | 0, 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| river 1 | 10.25 | 19 | 941 | 223.58 | 17 | 14.43 | 0, 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| river 2 | 8.5 | 19 | 913 | 222.24 | 13 | 11.92 | 0, 0 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| river 3 | 8.75 | 19 | 916 | 221.43 | 13 | 11.61 | 0, 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| river 4 | 6.62 | 19 | 969 | 221.58 | 12 | 10.66 | 0, 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| river 5 | 8.32 | 19 | 926 | 221.74 | 10 | 8.76 | 0, 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+| river 6 | 8.88 | 19 | 932 | 221.73 | 12 | 10.73 | 0, 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 0, 0, 0 | 0 |
+
+all {'towns': 33, 'blocks': 31003, 'ha': 7302.919999999999, 'big': 418, 'bigHa': 420.27, 'unN': 12, 'unHa': 61.13, 'refused': 0, 'commit': 0, 'commitLines': 0, 'lost': 0, 'unread': 0, 'off': 1, 'acr': 0, 'beyond': 13, 'drift': 3, 's9refused': 0, 'bugs': 0, 'far': 3, 'noEdge': 160, 'landless': 0, 'bigUnHa': 61.140299999999996}
+the thirty (without fusion 3 and the two relief-3000 coarse) {'towns': 30, 'blocks': 28340, 'ha': 6680.0599999999995, 'big': 384, 'bigHa': 373.53000000000003, 'unN': 9, 'unHa': 45.290000000000006, 'refused': 0, 'commit': 0, 'commitLines': 0, 'lost': 0, 'unread': 0, 'off': 1, 'acr': 0, 'beyond': 9, 'drift': 2, 's9refused': 0, 'bugs': 0, 'far': 3, 'noEdge': 147, 'landless': 0, 'bigUnHa': 45.2943}
+THE 5 % BAR over the thirty: 373.53 of 6680.06 ha = 5.59 %; without the unresolved faces over 7 000 m2 (45.29 ha): 4.95 % of the land that was cut, 4.91 % of all block land
+
+## S9: the blocks beyond the bound, by name
+- flat 6: block:chkrgnwqmmt5q working → S9 0.00 cm; stop → working sliver 174.94 cm, one-sided 13.48 cm, Hausdorff 993.09 cm (needle 1943 cm); loops working 1, S9 1; seed (-24358, 85145)
+- relief-3000 16: block:ep458kwyzksx5 working → S9 2297.42 cm; stop → working sliver 20.32 cm, one-sided 19.81 cm, Hausdorff 21.54 cm (needle 0 cm); loops working 1, S9 1; seed (-65336, -7388)
+- relief-3000 26: block:aym6t75cymd7h working → S9 111.31 cm; stop → working sliver 18.91 cm, one-sided 18.92 cm, Hausdorff 63.79 cm (needle 0 cm); loops working 1, S9 1; seed (-53302, -5016)
+- relief-3000 26: block:93qwn9ck373ks working → S9 202.62 cm; stop → working sliver 8.56 cm, one-sided 8.65 cm, Hausdorff 8.65 cm (needle 0 cm); loops working 1, S9 1; seed (62630, -10205)
+- relief-3000 3: block:at7cet4216jfg working → S9 1210.85 cm; stop → working sliver 11.77 cm, one-sided 13.53 cm, Hausdorff 13.53 cm (needle 0 cm); loops working 1, S9 1; seed (63853, 18334)
+- relief-3000 3: block:3qp54p9x8gwtd working → S9 1369.32 cm; stop → working sliver 44.54 cm, one-sided 44.66 cm, Hausdorff 44.72 cm (needle 0 cm); loops working 1, S9 1; seed (56625, -35134)
+- relief-3000 7: block:aawjwdhc5ry3c working → S9 103.37 cm; stop → working sliver 15.46 cm, one-sided 14.28 cm, Hausdorff 103.37 cm (needle 50 cm); loops working 1, S9 1; seed (-58043, 23472)
+- relief-3000 7: block:11hr3dawna7c5 working → S9 106.83 cm; stop → working sliver 0.00 cm, one-sided 0.00 cm, Hausdorff 0.00 cm (needle 0 cm); loops working 1, S9 1; seed (17195, -62360)
+- relief-3000c 100: block:4kf434xjfbwrf working → S9 174.77 cm; stop → working sliver 0.00 cm, one-sided 0.07 cm, Hausdorff 0.07 cm (needle 0 cm); loops working 1, S9 1; seed (-62092, -19899)
+- relief-3000c 100: block:dq5e600thx98t working → S9 201.44 cm; stop → working sliver 19.97 cm, one-sided 176.37 cm, Hausdorff 176.37 cm (needle 198 cm); loops working 1, S9 1; seed (4910, -55246)
+- relief-3000c 49: block:d0a23das4bw2h no working block read
+- relief-3000c 49: block:18cqj9tddym5p working → S9 36776.65 cm; stop → working sliver 16.75 cm, one-sided 16.77 cm, Hausdorff 17.18 cm (needle 0 cm); loops working 1, S9 1; seed (-32058, 49292)
+- relief-60 2: block:3kaedn70e53c4 working → S9 407.09 cm; stop → working sliver 7.34 cm, one-sided 9.85 cm, Hausdorff 9.85 cm (needle 0 cm); loops working 1, S9 1; seed (42775, 79278)
+- relief-60 7: block:aq7zm7wp0akg6 no working block read
+
+## commit lines (must be none)
+
+## the arena ladder on the relief-3000 family at CITY (unresolved faces)
+- relief-3000 1: arena S8 76.2 s, unresolved [0, 0] [], refused 0, blocks 896; switched: unresolved [0, 0] []
+- relief-3000 16: arena S8 117.81 s, unresolved [2, 5.68] [(22050, -34948, -66191), (34792, -69951, 1002)], refused 0, blocks 955; switched: unresolved [3, 11.96] [(22049, -34982, -66191), (32608, -65362, -28381), (64950, -69955, 1010)]
+- relief-3000 26: arena S8 86.17 s, unresolved [1, 6.28] [(62778, -49776, -46040)], refused 0, blocks 930; switched: unresolved [1, 6.28] [(62775, -49786, -45977)]
+- relief-3000 3: arena S8 89.02 s, unresolved [0, 0] [], refused 0, blocks 949; switched: unresolved [0, 0] []
+- relief-3000 7: arena S8 83.66 s, unresolved [4, 17.32] [(19121, 51548, 37295), (34084, 11522, -65498), (47560, -31408, -77411), (72481, 61796, -41219)], refused 0, blocks 902; switched: unresolved [4, 21.63] [(62213, 53474, 34196), (34085, 11522, -65498), (47555, -31406, -77411), (72481, 61796, -41219)]
+- relief-3000 98: arena S8 82.41 s, unresolved [1, 5.42] [(54232, -21043, 37017)], refused 0, blocks 942; switched: unresolved [1, 5.42] [(54227, -21104, 37008)]
+- relief-3000c 100: arena S8 71.12 s, unresolved [2, 30.14] [(33032, 42335, 50998), (268405, -21790, -62725)], refused 0, blocks 922; switched: unresolved [1, 3.3] [(33032, 42331, 50998)]
+- relief-3000c 49: arena S8 87.78 s, unresolved [2, 10.62] [(81725, -66702, 16924), (24519, -66421, 16745)], refused 0, blocks 886; switched: unresolved [2, 12.54] [(81718, -66701, 16925), (43710, -66421, 16745)]
+
+## the pairs at the test size (same cells): arena, switched, and the base tree (old ladder)
+40 paired towns; the same S6 root in 40
+| row | base tree (old ladder) | arena ladder, this tree | switched | change against the arena |
+|---|---|---|---|---|
+| towns | 40.0 (40 towns) | 40.0 | 40.0 | +0.0 % |
+| refused | 0.0 (40 towns) | 0.0 | 0.0 | - |
+| unresolved | 0.0 (40 towns) | 0.0 | 0.0 | - |
+| commit | 0.0 (40 towns) | 0.0 | 0.0 | - |
+| s9 beyond | 0.0 (40 towns) | 0.0 | 0.0 | - |
+| s9 drift | 1.0 (40 towns) | 0.0 | 0.0 | - |
+| s9 refused | 0.0 (40 towns) | 0.0 | 0.0 | - |
+| blocks | 4425.0 (40 towns) | 4884.0 | 4913.0 | +0.6 % |
+| lanes | 3968.0 (40 towns) | 4535.0 | 5016.0 | +10.6 % |
+| lane km | 294.4 (40 towns) | 317.2 | 332.9 | +4.9 % |
+| big | 100.0 (40 towns) | 92.0 | 76.0 | -17.4 % |
+| court | 3419.0 (40 towns) | 3712.0 | 2536.0 | -31.7 % |
+| rear | 529.0 (40 towns) | 542.0 | 1315.0 | +142.6 % |
+| back lane | 71.0 (40 towns) | 122.0 | 94.0 | -23.0 % |
+| alley | 64.0 (40 towns) | 121.0 | 600.0 | +395.9 % |
+| four arms | 88.0 (40 towns) | 112.0 | 187.0 | +67.0 % |
+| dead ends | 4028.0 (40 towns) | 4670.0 | 4836.0 | +3.6 % |
+| sharp | 1076.0 (40 towns) | 1772.0 | 1753.0 | -1.1 % |
+| curved | 935.0 (40 towns) | 1022.0 | 1041.0 | +1.9 % |
+| straight | 1957.0 (40 towns) | 1741.0 | 2222.0 | +27.6 % |
+| street sharp | 1539.0 (40 towns) | 2024.0 | 2023.0 | -0.0 % |
+| small<600 | 119.0 (40 towns) | 183.0 | 181.0 | -1.1 % |
+| small<400 | 100.0 (40 towns) | 114.0 | 110.0 | -3.5 % |
+| s8 s | 349.5 (40 towns) | 301.5 | 63.1 | -79.1 % |
+| bugs | 0.0 (40 towns) | 0.0 | 0.0 | - |
+refused districts by town, any form: []
+
+## every recorded edge against the exact region of its face on the finished map (edges/dist-*.jsonl; the probe edges2.mts of this seat)
+| town | blocks | pieces | equal | differ | farthest cm | over 1 cm | over 27 cm | over 73.5 cm | no finished part |
+|---|---|---|---|---|---|---|---|---|---|
+| flat 1 | 904 | 1095 | 1079 | 16 | 1.4142135623730951 | 4 | 0 | 0 | 0 |
+| flat 2 | 934 | 1121 | 1101 | 20 | 1.494252349754666 | 7 | 0 | 0 | 0 |
+| flat 3 | 928 | 1130 | 1086 | 44 | 1.6135958621856612 | 10 | 0 | 0 | 0 |
+| flat 4 | 963 | 1163 | 1139 | 24 | 1.7327716032551035 | 6 | 0 | 0 | 0 |
+| flat 5 | 905 | 1078 | 1055 | 23 | 1.4142135623730951 | 2 | 0 | 0 | 0 |
+| flat 6 | 954 | 1134 | 1108 | 26 | 1.4142135623730951 | 5 | 0 | 0 | 0 |
+| fusion 3 | 812 | 1068 | 1026 | 42 | 1.4142135623730951 | 5 | 0 | 0 | 0 |
+| relief-3000 1 | 861 | 1046 | 982 | 64 | 1.7133120866397895 | 7 | 0 | 0 | 0 |
+| relief-3000 16 | 932 | 1131 | 1085 | 46 | 1.99249784227584 | 9 | 0 | 0 | 0 |
+| relief-3000 26 | 925 | 1138 | 1090 | 48 | 1.4142135623730951 | 7 | 0 | 0 | 0 |
+| relief-3000 3 | 950 | 1154 | 1119 | 35 | 2.1693045781873512 | 3 | 0 | 0 | 0 |
+| relief-3000 7 | 920 | 1097 | 1066 | 31 | 6.134312226620959 | 11 | 0 | 0 | 0 |
+| relief-3000 98 | 932 | 1126 | 1089 | 37 | 1.4142135623730951 | 5 | 0 | 0 | 0 |
+| relief-3000c 100 | 973 | 1175 | 1123 | 52 | 1.4142135623730951 | 7 | 0 | 0 | 0 |
+| relief-3000c 49 | 878 | 1086 | 1033 | 53 | 1.4142135623730951 | 10 | 0 | 0 | 0 |
+| relief-60 2 | 945 | 1136 | 1105 | 31 | 1.4142135623730951 | 3 | 0 | 0 | 0 |
+| relief-60 3 | 1002 | 1206 | 1187 | 19 | 1.494009685487146 | 3 | 0 | 0 | 0 |
+| relief-60 4 | 916 | 1082 | 1043 | 39 | 155.54027164767382 | 9 | 1 | 1 | 0 |
+   - block:d6bbn6z22vdk9 block seed (-34627, -23762): recorded 18 points 3413 m2, finished 18 points 3413 m2
+   - block:afkz0cpmht04c block seed (-19324, -46073): recorded 10 points 2433 m2, finished 10 points 2433 m2
+   - block:dyjvc1ccyaak1 block seed (59284, -26256): recorded 19 points 1802 m2, finished 19 points 1802 m2
+   - block:7gynbappe7147 block seed (61938, -23325): recorded 22 points 1742 m2, finished 22 points 1742 m2
+   - block:30039tsygjwvv block seed (66708, -23535): recorded 13 points 1454 m2, finished 13 points 1454 m2
+   - block:4gdn9hyx4f8tr block seed (53527, -37503): recorded 21 points 1441 m2, finished 22 points 1441 m2
+   - block:7y1pb3dhvg0hb block seed (-72132, -64287): recorded 11 points 2040 m2, finished 13 points 2040 m2
+   - block:c7tqmz8nn9t1x block seed (9847, 79501): recorded 9 points 1822 m2, finished 8 points 1822 m2
+   - block:8jyq6vnv24r4n block seed (13022, 82258): recorded 12 points 1268 m2, finished 13 points 1268 m2
+   - block:4d9f79gdxv2jg block seed (26631, 77599): recorded 20 points 2036 m2, finished 20 points 2036 m2
+   - block:1e3k2s697jy9b block seed (-10886, 69693): recorded 23 points 6243 m2, finished 22 points 6244 m2
+   - block:f48vvbzj1d69d half 1 seed (-841, -80284): recorded 19 points 1413 m2, finished 19 points 1413 m2
+   - block:dedx2aew2390y half 0 seed (29655, -58044): recorded 11 points 1085 m2, finished 12 points 1085 m2
+   - block:bt8pnzbfp40sm block seed (-7951, -77783): recorded 31 points 4643 m2, finished 31 points 4642 m2
+   - block:f5qrepzjtnwym half 0 seed (-14333, -74712): recorded 4 points 1384 m2, finished 4 points 1384 m2
+   - block:etxk8qahb1ada block seed (-18512, -76126): recorded 23 points 2482 m2, finished 23 points 2482 m2
+   - block:4vhcv67fr03jg block seed (-36410, -72031): recorded 20 points 1843 m2, finished 20 points 1843 m2
+   - block:b1q23mgh304dv block seed (-81519, -5123): recorded 40 points 2634 m2, finished 40 points 2634 m2
+   - block:0yxxchpkj8tp9 block seed (-75118, -26925): recorded 25 points 1961 m2, finished 27 points 1961 m2
+   - block:65bsjs61aqpe4 half 0 seed (-61137, -40604): recorded 11 points 738 m2, finished 12 points 738 m2
+   - block:65bsjs61aqpe4 half 1 seed (-60734, -43491): recorded 7 points 755 m2, finished 7 points 755 m2
+   - block:b8ahjr35yasn1 block seed (-104186, 3489): recorded 15 points 860 m2, finished 15 points 860 m2
+   - block:5320jwae9wwj2 block seed (-104332, -106): recorded 14 points 1264 m2, finished 14 points 1264 m2
+   - block:9wmjcwcs9q59m block seed (-75662, 42594): recorded 4 points 1784 m2, finished 5 points 1784 m2
+   - block:fzsdat92xakdr block seed (-67407, 57907): recorded 17 points 5011 m2, finished 19 points 5011 m2
+   - block:bv1wb1j85hctk block seed (45243, 10652): recorded 10 points 2881 m2, finished 11 points 2881 m2
+   - block:bc6dgtrprcn0q block seed (52487, 5294): recorded 15 points 5640 m2, finished 14 points 5640 m2
+   - block:0x2c3v0m3y142 block seed (49045, 1444): recorded 9 points 1480 m2, finished 9 points 1480 m2
+   - block:5rb696mvmhxwf half 0 seed (5485, 9552): recorded 26 points 1567 m2, finished 26 points 1567 m2
+   - block:07zrsdc54zhw6 block seed (12123, 12481): recorded 51 points 7466 m2, finished 51 points 7465 m2
+   - block:czzp9g6jqsxhv block seed (13898, 21273): recorded 32 points 3314 m2, finished 32 points 3314 m2
+   - block:cfjj3xgge4ng8 block seed (36043, -37181): recorded 18 points 6791 m2, finished 19 points 6791 m2
+   - block:0080gaqqhq1m1 block seed (26586, -46806): recorded 4 points 3310 m2, finished 6 points 3310 m2
+   - block:cqk2zgzg3cwkg block seed (5043, -36800): recorded 16 points 3440 m2, finished 17 points 3440 m2
+   - block:6s34m5sh8q2cr block seed (10185, -34421): recorded 20 points 4868 m2, finished 20 points 4868 m2
+   - block:17qgd94dakqbf block seed (-29435, 6111): recorded 22 points 2460 m2, finished 23 points 2460 m2
+   - block:dzx377hey8x9v block seed (-45332, 36267): recorded 11 points 2549 m2, finished 11 points 2550 m2
+   - block:dr92s5qckk805 block seed (-37664, 33742): recorded 20 points 3137 m2, finished 20 points 3136 m2
+   - block:1qnxe161fb91e block seed (-21752, 54735): recorded 45 points 11570 m2, finished 47 points 11569 m2
+| relief-60 5 | 987 | 1183 | 1156 | 27 | 1.884669861932811 | 7 | 0 | 0 | 0 |
+| relief-60 6 | 970 | 1156 | 1128 | 28 | 1.7270143656559482 | 4 | 0 | 0 | 0 |
+| relief-60 7 | 1015 | 1200 | 1175 | 25 | 1.4142135623730951 | 3 | 0 | 0 | 0 |
+| relief-60 8 | 980 | 1163 | 1133 | 30 | 5.737533715548308 | 8 | 0 | 0 | 0 |
+| relief-60 9 | 972 | 1152 | 1121 | 31 | 1.4142135623730951 | 8 | 0 | 0 | 0 |
+| relief-60c 100 | 985 | 1168 | 1147 | 21 | 1.4142135623730951 | 2 | 0 | 0 | 0 |
+| relief-60c 18 | 928 | 1090 | 1056 | 34 | 1.4142135623730951 | 4 | 0 | 0 | 0 |
+| relief-60c 39 | 930 | 1095 | 1067 | 28 | 1.4142135623730951 | 3 | 0 | 0 | 0 |
+| relief-60c 89 | 1005 | 1200 | 1168 | 32 | 1.4142135623730951 | 9 | 0 | 0 | 0 |
+| river 1 | 941 | 1117 | 1086 | 31 | 1.4142135623730951 | 7 | 0 | 0 | 0 |
+| river 2 | 913 | 1094 | 1064 | 30 | 1.4142135623730951 | 4 | 0 | 0 | 0 |
+| river 3 | 916 | 1085 | 1048 | 37 | 1.383090733175323 | 1 | 0 | 0 | 0 |
+| river 4 | 969 | 1175 | 1145 | 30 | 1.4142135623730951 | 4 | 0 | 0 | 0 |
+| river 5 | 926 | 1090 | 1071 | 19 | 1.3362237168618905 | 3 | 0 | 0 | 0 |
+| river 6 | 932 | 1118 | 1089 | 29 | 1.4142135623730951 | 5 | 0 | 0 | 0 |
+{'blocks': 31003, 'pieces': 37252, 'equal': 36170, 'noEdge': 160, 'landless': 0, 'differ': 1082, 'towns': 33, 'over1': 185, 'over27': 1, 'over73': 1, 'none': 0} farthest 155.54027164767382
+
+## the time bar, cold and alone
+flat-4-a.jsonl flat 4 S8 6.53 s
+flat-4-b.jsonl flat 4 S8 6.26 s
+fusion-3-a.jsonl fusion 3 S8 5.84 s
+fusion-3-b.jsonl fusion 3 S8 5.21 s

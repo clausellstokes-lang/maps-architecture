@@ -1,0 +1,66 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/determinism/census.test.ts (8 tests) 6200ms
+   ✓ over a spike run (1)
+     ✓ counts the run's stream keys and lineage hashes, none colliding, and the run is the same with the census on 6183ms
+ ✓ |bench| test/determinism/pair.test.ts (12 tests) 22839ms
+   ✓ the re-derivation pair at one seed (C-0090) (2)
+     ✓ re-draws S5, S6 and S8 and leaves S1, S3 and S4 as they were 16345ms
+   ✓ the mint after the matching on a real pair (C-0274; the CITY bar form found 196 pre-mint duplicates) (1)
+     ✓ a fresh entity whose natural address the batch retires and hands on takes ~k: 0 duplicate ids (the fusion spike at seed 6) 3826ms
+   ✓ the timing workload (1)
+     ✓ is the pair as M0-d-05b times it, stamped by M0-f-01's harness (CONTENDED here, never a result) 2497ms
+ ✓ |bench| test/determinism/planted.test.ts (3 tests) 2590ms
+   ✓ a planted nondeterminism (2)
+     ✓ is caught by the first differing seed, on the legs and in the check runs 458ms
+     ✓ the control: without the plant nothing differs 386ms
+   ✓ a planted clock read (hardening S1, check note 4) (1)
+     ✓ is named by the dilation runs as the first difference, and by nothing else 1743ms
+ ✓ |bench| test/determinism/records.test.ts (3 tests) 30739ms
+   ✓ the records tree (3)
+     ✓ gives one pair of roots per seed, and the batches move them 12007ms
+     ✓ runs the oracle after the build and every batch; the roots are the same with it on 6417ms
+     ✓ misses at the batch whose record was changed behind the digest's back (a negative control, model and records trees) 12311ms
+ ✓ |bench| test/determinism/report.test.ts (10 tests) 20ms
+determinism determinism-spike: 4 seeds (city), 3 stages; verdict fail
+cross-host fail: node-x64-rosetta/off ran on native-x64, node-x64-rosetta/on ran on native-x64 DIFFERS
+in-process (0 seeds) vs null: not compared
+distinctness: 0 stream keys, 0 lineage hashes, collisions 0 / 0, entity lineages shared 0
+oracle: 0 batches, 0 mismatches; dilation 0 runs, 0 differ (0 clock reads); op order 0 runs, 0 differ (0 batches permuted)
+matching: 0 pairs, survive 0 succeed 0 tombstone 0 fresh 0; duplicate ids 0 (after the mint; 0 suffixed ~k), silent re-binds 0
+refused stages: 0 (the 0 in-process seeds only; 4 cross-host-only seeds compared, not counted); timings: 0 stamped (0 contended — reported, never a result)
+first difference: seed 3, stage scratch.planted (cross-host node-x64-rosetta/on (model))
+FAIL cross-host: 1 run(s) differ, 0 failed
+determinism: summary /tmp/plat-determinism-IbNW4C/summary.json
+determinism: full report /tmp/plat-determinism-IbNW4C/determinism-spike.json
+determinism: --seeds takes a count, a range a..b or a list of distinct u32 seeds; usage: corepack pnpm bench -- determinism [--seeds N | a..b | s,s,…] [--pairs N] [--checks N] [--size city|test] [--legs <leg,…>] [--workers off|on|both] [--jobs N] [--no-timing] [--idle-ms N] [--repeats N] [--entry <plat path> --stages <id,…>]
+determinism determinism-spike: 4 seeds (city), 3 stages; verdict pass
+cross-host pass: node-x64-rosetta/off ran on native-x64
+in-process (0 seeds) vs null: not compared
+distinctness: 0 stream keys, 0 lineage hashes, collisions 0 / 0, entity lineages shared 0
+oracle: 0 batches, 0 mismatches; dilation 0 runs, 0 differ (0 clock reads); op order 0 runs, 0 differ (0 batches permuted)
+matching: 0 pairs, survive 0 succeed 0 tombstone 0 fresh 0; duplicate ids 0 (after the mint; 0 suffixed ~k), silent re-binds 0
+refused stages: 0 (the 0 in-process seeds only; 4 cross-host-only seeds compared, not counted); timings: 0 stamped (0 contended — reported, never a result)
+determinism: full report /tmp/plat-determinism-IbNW4C/determinism-spike.json
+determinism determinism-spike: 4 seeds (city), 3 stages; verdict incomplete
+cross-host incomplete: node-arm64/off blocked, node-x64-rosetta/off ran on native-x64
+in-process (0 seeds) vs null: not compared
+distinctness: 0 stream keys, 0 lineage hashes, collisions 0 / 0, entity lineages shared 0
+oracle: 0 batches, 0 mismatches; dilation 0 runs, 0 differ (0 clock reads); op order 0 runs, 0 differ (0 batches permuted)
+matching: 0 pairs, survive 0 succeed 0 tombstone 0 fresh 0; duplicate ids 0 (after the mint; 0 suffixed ~k), silent re-binds 0
+refused stages: 0 (the 0 in-process seeds only; 4 cross-host-only seeds compared, not counted); timings: 0 stamped (0 contended — reported, never a result)
+determinism: full report /tmp/plat-determinism-IbNW4C/determinism-spike.json
+determinism: crosshost: the entry "nowhere/at-all.ts" does not exist under plat/
+ ✓ |bench| test/determinism/runner.test.ts (4 tests) 139859ms
+   ✓ the runner reproduces its own report (1)
+     ✓ byte for byte on a second run (seeded): the whole spike city — the fusion spike, the site spike and the records tree — at seed 4, its pairs and the check runs (hardening S1, check note 5; seed 4 since M0-c-04 S5, J712) 139029ms
+   ✓ the command (1)
+     ✓ writes the report and the summary it is asked for, and exits by the verdict (a planted table: fail, 1) 796ms
+
+ Test Files  6 passed (6)
+      Tests  40 passed (40)
+   Start at  07:38:38
+   Duration  213.61s (tests 95%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/others10/chunk-002.json

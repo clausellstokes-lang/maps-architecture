@@ -1,0 +1,98 @@
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/CLEAN-ROOM.md and /home/user/maps-architecture/plat/CLEAN-ROOM.md differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/bench/src/bentcut/index.ts and /home/user/maps-architecture/plat/bench/src/bentcut/index.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/bench/src/bentcut/signature.ts and /home/user/maps-architecture/plat/bench/src/bentcut/signature.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/bench/src/fusion/measure.ts and /home/user/maps-architecture/plat/bench/src/fusion/measure.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/bench/src/fusion/runs.ts and /home/user/maps-architecture/plat/bench/src/fusion/runs.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/bench/test/bentcut/fcut.test.ts and /home/user/maps-architecture/plat/bench/test/bentcut/fcut.test.ts differ
+Only in /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/bench/test/bentcut: planner-old
+Only in /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/bench/test/bentcut: planner-scalars.test.ts
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/bench/test/bentcut/signature.test.ts and /home/user/maps-architecture/plat/bench/test/bentcut/signature.test.ts differ
+Only in /home/user/maps-architecture/plat/bench/test/bentcut: support.ts
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/bench/test/fusion/derive.test.ts and /home/user/maps-architecture/plat/bench/test/fusion/derive.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/bench/test/fusion/drift.test.ts and /home/user/maps-architecture/plat/bench/test/fusion/drift.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/bench/test/fusion/hausdorff.test.ts and /home/user/maps-architecture/plat/bench/test/fusion/hausdorff.test.ts differ
+Only in /home/user/maps-architecture/plat/bench/test/fusion: pieces.test.ts
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/bench/test/plan-first/fabric.ts and /home/user/maps-architecture/plat/bench/test/plan-first/fabric.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/bench/test/plan-first/finished.ts and /home/user/maps-architecture/plat/bench/test/plan-first/finished.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/bench/test/plan-first/judge-towns.test.ts and /home/user/maps-architecture/plat/bench/test/plan-first/judge-towns.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/bench/test/plan-first/support.ts and /home/user/maps-architecture/plat/bench/test/plan-first/support.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/bench/test/plan-first/writtenTowns.ts and /home/user/maps-architecture/plat/bench/test/plan-first/writtenTowns.ts differ
+Only in /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/bench: zz-draws.mts
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/docs/build/checks/M0-b-03-notes.md and /home/user/maps-architecture/plat/docs/build/checks/M0-b-03-notes.md differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/docs/build/checks/M0-s-02-notes.md and /home/user/maps-architecture/plat/docs/build/checks/M0-s-02-notes.md differ
+Only in /home/user/maps-architecture/plat/docs/build/checks: M0-s-02-s2.md
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/docs/build/choices.md and /home/user/maps-architecture/plat/docs/build/choices.md differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/docs/build/landed/M0-b-03.json and /home/user/maps-architecture/plat/docs/build/landed/M0-b-03.json differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/docs/build/landed/build-M0-b-03-notes.json and /home/user/maps-architecture/plat/docs/build/landed/build-M0-b-03-notes.json differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/docs/build/landed/check-M0-s-02-notes.json and /home/user/maps-architecture/plat/docs/build/landed/check-M0-s-02-notes.json differ
+Only in /home/user/maps-architecture/plat/docs/build/landed: check-M0-s-02-s2.json
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/docs/build/summaries/M0-x-05.json and /home/user/maps-architecture/plat/docs/build/summaries/M0-x-05.json differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/kernel/API.md and /home/user/maps-architecture/plat/packages/kernel/API.md differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/kernel/src/arr/index.ts and /home/user/maps-architecture/plat/packages/kernel/src/arr/index.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/kernel/src/faces/index.ts and /home/user/maps-architecture/plat/packages/kernel/src/faces/index.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/src/fields/cuts.ts and /home/user/maps-architecture/plat/packages/layout/src/fields/cuts.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/src/fields/pass1.ts and /home/user/maps-architecture/plat/packages/layout/src/fields/pass1.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/src/infill/bentCutFabric.ts and /home/user/maps-architecture/plat/packages/layout/src/infill/bentCutFabric.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/src/infill/deepInterior.ts and /home/user/maps-architecture/plat/packages/layout/src/infill/deepInterior.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/src/infill/index.ts and /home/user/maps-architecture/plat/packages/layout/src/infill/index.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/src/infill/plan/edge.ts and /home/user/maps-architecture/plat/packages/layout/src/infill/plan/edge.ts differ
+Only in /home/user/maps-architecture/plat/packages/layout/src/infill/plan: fabric.ts
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/src/infill/plan/groups.ts and /home/user/maps-architecture/plat/packages/layout/src/infill/plan/groups.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/src/infill/plan/judge.ts and /home/user/maps-architecture/plat/packages/layout/src/infill/plan/judge.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/src/infill/plan/ladder.ts and /home/user/maps-architecture/plat/packages/layout/src/infill/plan/ladder.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/src/infill/plan/parts.ts and /home/user/maps-architecture/plat/packages/layout/src/infill/plan/parts.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/src/infill/plan/refused.ts and /home/user/maps-architecture/plat/packages/layout/src/infill/plan/refused.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/src/infill/plan/town.ts and /home/user/maps-architecture/plat/packages/layout/src/infill/plan/town.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/src/infill/plan/write.ts and /home/user/maps-architecture/plat/packages/layout/src/infill/plan/write.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/src/infill/planner.ts and /home/user/maps-architecture/plat/packages/layout/src/infill/planner.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/src/infill/stage.ts and /home/user/maps-architecture/plat/packages/layout/src/infill/stage.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/src/pipeline/base.ts and /home/user/maps-architecture/plat/packages/layout/src/pipeline/base.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/fields/cuts.test.ts and /home/user/maps-architecture/plat/packages/layout/test/fields/cuts.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/fabric/batchDoor.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/fabric/batchDoor.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/fabric/cells.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/fabric/cells.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/fabric/holedStars.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/fabric/holedStars.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/fabric/holes.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/fabric/holes.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/fabric/live-subset.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/fabric/live-subset.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/fabric/needle.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/fabric/needle.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/fabric/partSeeds.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/fabric/partSeeds.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/fabric/registry.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/fabric/registry.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/fabric/seeds.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/fabric/seeds.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/fabric/sharedVertex.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/fabric/sharedVertex.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/fabric/splitSeeds.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/fabric/splitSeeds.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/fabric/support.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/fabric/support.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/plan/commit.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/plan/commit.test.ts differ
+Only in /home/user/maps-architecture/plat/packages/layout/test/infill/plan: fabric.test.ts
+Only in /home/user/maps-architecture/plat/packages/layout/test/infill/plan: ground.test.ts
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/plan/groups.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/plan/groups.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/plan/judge.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/plan/judge.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/plan/ladder.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/plan/ladder.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/plan/refused.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/plan/refused.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/plan/support.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/plan/support.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/plan/town.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/plan/town.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/plan/write.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/plan/write.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/planner/corner.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/planner/corner.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/planner/fillet.test.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/planner/fillet.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/infill/planner/support.ts and /home/user/maps-architecture/plat/packages/layout/test/infill/planner/support.ts differ
+Only in /home/user/maps-architecture/plat/packages/layout/test/pipeline/base: quarters.test.ts
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/layout/test/pipeline/base/table.test.ts and /home/user/maps-architecture/plat/packages/layout/test/pipeline/base/table.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/model/src/records/districts.ts and /home/user/maps-architecture/plat/packages/model/src/records/districts.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/model/src/schema/order.ts and /home/user/maps-architecture/plat/packages/model/src/schema/order.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/model/test/digest/leaf-snapshot.json and /home/user/maps-architecture/plat/packages/model/test/digest/leaf-snapshot.json differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/model/test/digest/leaf.test.ts and /home/user/maps-architecture/plat/packages/model/test/digest/leaf.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/model/test/schema/schema-order.json and /home/user/maps-architecture/plat/packages/model/test/schema/schema-order.json differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/model/test/schema/schema.test.ts and /home/user/maps-architecture/plat/packages/model/test/schema/schema.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/testkit/src/ladders/declared.ts and /home/user/maps-architecture/plat/packages/testkit/src/ladders/declared.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/testkit/src/ladders/fixtures.ts and /home/user/maps-architecture/plat/packages/testkit/src/ladders/fixtures.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/testkit/src/ladders/readers.ts and /home/user/maps-architecture/plat/packages/testkit/src/ladders/readers.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/testkit/src/ladders/table.ts and /home/user/maps-architecture/plat/packages/testkit/src/ladders/table.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/testkit/test/edge/repins.test.ts and /home/user/maps-architecture/plat/packages/testkit/test/edge/repins.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/testkit/test/ladders/chain.test.ts and /home/user/maps-architecture/plat/packages/testkit/test/ladders/chain.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/testkit/test/ladders/coverage.test.ts and /home/user/maps-architecture/plat/packages/testkit/test/ladders/coverage.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/testkit/test/ladders/plain.test.ts and /home/user/maps-architecture/plat/packages/testkit/test/ladders/plain.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/testkit/test/ladders/rungs-s8.test.ts and /home/user/maps-architecture/plat/packages/testkit/test/ladders/rungs-s8.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/testkit/test/ladders/table.test.ts and /home/user/maps-architecture/plat/packages/testkit/test/ladders/table.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/testkit/test/layout/infill-fabric/abandon.test.ts and /home/user/maps-architecture/plat/packages/testkit/test/layout/infill-fabric/abandon.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/testkit/test/layout/infill-fabric/derivation-unit.test.ts and /home/user/maps-architecture/plat/packages/testkit/test/layout/infill-fabric/derivation-unit.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/testkit/test/layout/infill-fabric/relocate.test.ts and /home/user/maps-architecture/plat/packages/testkit/test/layout/infill-fabric/relocate.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/testkit/test/layout/infill-fabric/squared.test.ts and /home/user/maps-architecture/plat/packages/testkit/test/layout/infill-fabric/squared.test.ts differ
+Files /home/user/maps-scratch/waves/check-M0-s-02-s2/m1/plat/packages/testkit/test/layout/infill-fabric/support.ts and /home/user/maps-architecture/plat/packages/testkit/test/layout/infill-fabric/support.ts differ

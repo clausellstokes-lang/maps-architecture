@@ -1,0 +1,12 @@
+packages/layout/test/districts/integration.test.ts
+packages/layout/test/districts/land.test.ts
+packages/layout/test/districts/law.test.ts
+packages/layout/test/districts/perimeter.test.ts
+packages/layout/test/districts/q133.test.ts
+packages/layout/test/districts/q217.test.ts
+packages/layout/test/districts/quarters.test.ts
+packages/layout/test/districts/seeds.test.ts
+packages/layout/test/districts/stage.test.ts
+packages/layout/test/districts/typing.test.ts
+packages/layout/test/districts/walls.test.ts
+packages/layout/test/enceinte/bend.test.ts

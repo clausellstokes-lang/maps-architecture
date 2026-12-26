@@ -1,0 +1,12 @@
+packages/kernel/test/faces/loadSubdivision.test.ts
+packages/kernel/test/faces/merge.test.ts
+packages/kernel/test/faces/net.test.ts
+packages/kernel/test/faces/netLand.test.ts
+packages/kernel/test/faces/netRecord.test.ts
+packages/kernel/test/faces/proveSubdivision.test.ts
+packages/kernel/test/faces/shared.test.ts
+packages/kernel/test/faces/split.test.ts
+packages/kernel/test/gate/layers.test.ts
+packages/kernel/test/gate/parts.test.ts
+packages/kernel/test/hash/types.test.ts
+packages/kernel/test/insert/step3-5/insertChain.test.ts

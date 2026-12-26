@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1498928062 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1498928062 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/planner/fillet.test.ts (10 tests | 1 failed) 647ms
+   ❯ the width of the corner rule: cut.arc.frontageFactor times w_min, once (M0-b-03, hardening round S13, line 2; J857) (1)
+     × the chance to stay sharp and the least chord both take 1.75 w_min, read from the table; with a factor of 1 they are w_min's 62ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/planner/fillet.test.ts > the width of the corner rule: cut.arc.frontageFactor times w_min, once (M0-b-03, hardening round S13, line 2; J857) > the chance to stay sharp and the least chord both take 1.75 w_min, read from the table; with a factor of 1 they are w_min's
+AssertionError: expected 0.2039773524072681 to be close to 0.11852345108037476, received difference is 0.08545390132689334, but expected 5e-13
+ ❯ test/infill/planner/fillet.test.ts:95:57
+     93|       const [sharp, round] = [met.filter((x) => x.fl.sharpBecause === …
+     94|       expect([sharp.length > 3, round.length > 10], String(width)).toE…
+     95|       for (const { s, l, fl } of met) expect(fl.pSharp).toBeCloseTo(s …
+       |                                                         ^
+     96|       for (const { fl } of sharp) expect(fl.chordCm).toBe(width);
+     97|       for (const { fl } of round) for (let i = 0; i + 1 < fl.arc.lengt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  04:46:07
+   Duration  3.88s (transform 70%, tests 18%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.55s · 70% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

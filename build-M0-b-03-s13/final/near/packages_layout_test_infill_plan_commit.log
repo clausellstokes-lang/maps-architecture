@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/plan/commit.test.ts (16 tests) 18809ms
+   ✓ a plan refused is made again without its lane (line 2) (4)
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, alone 675ms
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three 539ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three 520ms
+   ✓ today's form at the end (line 2) (4)
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone 1521ms
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three 1598ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, alone 987ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, in a group of three 1080ms
+   ✓ what a grouped run hands on (line 1) (4)
+     ✓ two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, as the arena's ladder cuts 527ms
+     ✓ two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, with every switch on 749ms
+     ✓ today's form cuts the first of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 3592ms
+     ✓ today's form cuts the second of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 4232ms
+   ✓ a record the door refuses (2)
+     ✓ after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, alone 909ms
+     ✓ after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, in a group of three 1053ms
+   ✓ the bar list (ladder.ts) (1)
+     ✓ a try on a barred chain, laid either way round, is charged as a candidate and refused `barred`; the lane in its place takes its id 355ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  00:36:46
+   Duration  23.29s (tests 81%, transform 16%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_infill_plan_commit.json

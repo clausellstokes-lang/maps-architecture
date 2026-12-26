@@ -1,0 +1,87 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-b-03-s13/base/plat
+
+stdout | test/faces/netLand.test.ts > LINE 2: the net and the insertion speak of the same cuts > PLAT_FUZZ_RUNS cuts on fuzz faces: the same refusal, or the same vertices and rings
+netLand: [["E_NOT_TWO_CROSSINGS",12],["built",1],["cuts",12],["same",12]]
+
+stdout | test/faces/net.test.ts > LINE 1: the net holds what the arena holds > on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit
+net: 1 readings, 4 faces, 0 with a hole, 1 on a coarser star; 0 hold 0 vertices on no ring
+
+stdout | test/faces/net.test.ts > LINE 1: cuts taken back leave the net a fresh one > PLAT_FUZZ_RUNS random sequences of cuts, all undone, field for field; the arena untouched
+net: 20 sequences, 24 cuts made and undone, at most 3 deep
+
+ ❯ |kernel| test/faces/net.test.ts (8 tests | 2 failed) 404ms
+   ❯ LINE 1: the net holds what the arena holds (2)
+     × on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit 136ms
+   ❯ LINE 1: cuts taken back leave the net a fresh one (1)
+     × PLAT_FUZZ_RUNS random sequences of cuts, all undone, field for field; the arena untouched 124ms
+ ❯ |kernel| test/faces/netLand.test.ts (46 tests | 1 failed) 963ms
+   ❯ LINE 2: the net and the insertion speak of the same cuts (1)
+     × PLAT_FUZZ_RUNS cuts on fuzz faces: the same refusal, or the same vertices and rings 80ms
+stdout | test/tx/oracle.test.ts > the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact > PLAT_FUZZ_RUNS batches (10) with the frame observer on — tiny tables
+oracle (tiny): 10 batches, 8 committed, 2 refused, 0 thrown, 2 partitions rebuilt, 0 s; marks {"batch":20,"op":32,"dry-run":0} compared {"batch":15,"op":26,"dry-run":0}; ops [["reown",2],["ring",4],["warp moved",4]]; undone [["compact faces[1].holes",4],["grow faces[1]",8],["grow faces[1].holes",4],["grow faces[2]",4],["grow pairs",28],["grow role rows",44],["grow vertices",24],["rehash faces[1].ownerHead",2],["rehash handles.slots",13],["rehash roles.head",13],["replace faces[1].holesStart",8],["replace faces[1].kind",8],["replace faces[1].nextOfOwner",8],["replace faces[1].owner",8],["replace faces[1].ownerHead.head",2],["replace faces[1].parent",8],["replace faces[1].stage",8],["replace faces[2].holesStart",4],["replace faces[2].kind",4],["replace faces[2].nextOfOwner",4],["replace faces[2].owner",4],["replace faces[2].parent",4],["replace faces[2].stage",4],["replace handles.hash",6],["replace handles.start",6],["replace handles.units",11],["replace indexHome.edge",28],["replace indexHome.face[1]",8],["replace indexHome.face[2]",4],["replace indexHome.vertex",24],["replace roles.edgeFirst",28],["replace roles.entity",44],["replace roles.head.first",13],["replace roles.head.k1",13],["replace roles.level",44],["replace roles.nextInSet",44],["replace roles.nextSameKey",44],["replace roles.ordinal",44],["replace roles.vertexFirst",24]]
+
+ ❯ |kernel-tiny| test/tx/oracle.test.ts (1 test | 1 failed) 137ms
+   ❯ the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact (1)
+     × PLAT_FUZZ_RUNS batches (10) with the frame observer on — tiny tables 135ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/faces/net.test.ts > LINE 1: the net holds what the arena holds > on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit
+AssertionError: expected 0 to be greater than 0
+ ❯ test/faces/net.test.ts:154:54
+    152|     console.log(`net: ${built} readings, ${faces} faces, ${holed} with…
+    153|     expect(built).toBeGreaterThan(RUNS / 20);
+    154|     for (const n of [holed, coarse, held]) expect(n).toBeGreaterThan(0…
+       |                                                      ^
+    155|   }, HARD);
+    156|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |kernel| test/faces/net.test.ts > LINE 1: cuts taken back leave the net a fresh one > PLAT_FUZZ_RUNS random sequences of cuts, all undone, field for field; the arena untouched
+AssertionError: expected 3 to be greater than 3
+ ❯ test/faces/net.test.ts:226:21
+    224|     expect(sequences).toBeGreaterThanOrEqual(RUNS);
+    225|     expect(cuts).toBeGreaterThan(RUNS / 2);
+    226|     expect(deepest).toBeGreaterThan(3);
+       |                     ^
+    227|   }, HARD);
+    228| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |kernel| test/faces/netLand.test.ts > LINE 2: the net and the insertion speak of the same cuts > PLAT_FUZZ_RUNS cuts on fuzz faces: the same refusal, or the same vertices and rings
+AssertionError: expected 0 to be greater than 1.2
+ ❯ test/faces/netLand.test.ts:111:22
+    109|     expect(of('offRings') + of('acrossTip') + of('outsideJoin') + of('…
+    110|     // The families were met.
+    111|     expect(of('ok')).toBeGreaterThan(of('cuts') / 10);
+       |                      ^
+    112|     for (const k of ['join', 'kept', 'keeper', 'E_NOT_TWO_CROSSINGS'])…
+    113|     if (RUNS >= 10_000) for (const k of ['E_HOLE_CONTACT', 'E_KEPT']) …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |kernel-tiny| test/tx/oracle.test.ts > the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact > PLAT_FUZZ_RUNS batches (10) with the frame observer on — tiny tables
+AssertionError: marks compared for dry-run frames: expected 0 to be greater than 0
+ ❯ test/tx/oracle.test.ts:402:91
+    400|     if (throws.length > 0) console.log(`oracle: throws (informative; a…
+    401|     expect(st.failures.slice(0, 10)).toEqual([]);
+    402|     for (const k of FRAME_KINDS) expect(st.compared[k], `marks compare…
+       |                                                                                           ^
+    403|     if (TINY_TABLES) for (const k of TINY_UNDONE) expect(st.undone.get…
+    404|   }, 3_600_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  4 failed | 52 passed (56)
+   Start at  03:47:51
+   Duration  3.19s (transform 60%, tests 26%, import 11%, setup 2%)
+
+  Transform  |kernel| transforming modules took 2.98s · 56% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

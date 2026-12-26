@@ -1,0 +1,88 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/oracles/budget-arm.test.ts (2 tests) 47ms
+ ✓ |testkit| test/oracles/adapters.test.ts (41 tests) 257ms
+stdout | test/oracles/agreement.test.ts > the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter > booleans: union, intersection, difference, xor under both fill rules
+oracles/booleans: seed 20261225 — 10000 of 10000 cases compared and agree; refusals {} (cap 10; replay with PLAT_FUZZ_SEED=20261225); face counts equal on 9982; worst |Δ| ÷ perimeter 0.0810 cm
+
+stdout | test/layout/growth-s5cd/bar-2.test.ts > the S5 bar on the flat fixture, seeds 7 – 12 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"7-12","junctions":{"p5":75.37095081496875,"median":92.04136315855351,"share4":0.03132530120481928},"drift":{"windows":0,"p50":null,"over90":0},"seeds":[{"seed":7,"p5":74.67511161104238,"median":92.95204531888204,"share4":0.05970149253731343,"grown":51},{"seed":8,"p5":75.24221694205687,"median":92.27344760419153,"share4":0.014285714285714285,"grown":57},{"seed":9,"p5":77.4799057535864,"median":92.42595537602402,"share4":0.043478260869565216,"grown":57},{"seed":10,"p5":67.26874981902567,"median":90.6780005983062,"share4":0.04225352112676056,"grown":55},{"seed":11,"p5":80.68767193637294,"median":91.98410890231811,"share4":0,"grown":55},{"seed":12,"p5":71.53435533923846,"median":92.39382458788359,"share4":0.02857142857142857,"grown":53}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-2.test.ts (7 tests) 60689ms
+   ✓ the S5 bar on the flat fixture, seeds 7 – 12 (7)
+     ✓ seed 7 10919ms
+     ✓ seed 8 11071ms
+     ✓ seed 9 10309ms
+     ✓ seed 10 8320ms
+     ✓ seed 11 9949ms
+     ✓ seed 12 10041ms
+stdout | test/layout/growth-s5cd/bar-1.test.ts > the S5 bar on the flat fixture, seeds 1 – 6 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"1-6","junctions":{"p5":75.63588239200763,"median":92.51744859103935,"share4":0.01937046004842615},"drift":{"windows":0,"p50":null,"over90":0},"seeds":[{"seed":1,"p5":70.86877099597154,"median":92.82461493034462,"share4":0,"grown":59},{"seed":2,"p5":80.86688332720209,"median":91.56587927845521,"share4":0,"grown":60},{"seed":3,"p5":79.07165915782,"median":91.25409865246661,"share4":0.015384615384615385,"grown":55},{"seed":4,"p5":64.28480071729325,"median":92.49081739775913,"share4":0.08108108108108109,"grown":59},{"seed":5,"p5":77.33354576069296,"median":93.0016694216088,"share4":0.013888888888888888,"grown":61},{"seed":6,"p5":77.73382892572208,"median":93.21526901597595,"share4":0,"grown":54}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-1.test.ts (7 tests) 63219ms
+   ✓ the S5 bar on the flat fixture, seeds 1 – 6 (7)
+     ✓ seed 1 13092ms
+     ✓ seed 2 12030ms
+     ✓ seed 3 9691ms
+     ✓ seed 4 10431ms
+     ✓ seed 5 8970ms
+     ✓ seed 6 8886ms
+stdout | test/oracles/agreement.test.ts > the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter > buffers: round, square and miter joins; round, square and flat ends; uniform and per-point half-widths
+oracles/buffers: seed 20261225 — 10000 of 10000 cases compared and agree; refusals {} (cap 10; replay with PLAT_FUZZ_SEED=20261225); face counts equal on 10000; worst |Δ| ÷ perimeter 0.1846 cm
+
+ ✓ |testkit| test/oracles/agreement.test.ts (2 tests) 97166ms
+   ✓ the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter (2)
+     ✓ booleans: union, intersection, difference, xor under both fill rules 55435ms
+     ✓ buffers: round, square and miter joins; round, square and flat ends; uniform and per-point half-widths 41716ms
+ ✓ |testkit| test/layout/growth-s5cd/bar-row.test.ts (2 tests) 12ms
+ ✓ |testkit| test/layout/growth-s5cd/derivation-unit.test.ts (2 tests) 4588ms
+   ✓ S5c’s batch through the issue-order harness (M0-d-08) (2)
+     ✓ commits bit for bit alike: fresh, again, slots reversed, slots renumbered 2567ms
+     ✓ its record — ways keyed by the growth stage in acceptance order — is the same on every slot assignment 2019ms
+stdout | test/layout/growth-s5cd/drift-grown.test.ts > §13.5 growth drift on S5c’s grown streets (a pool that can fail) > dense_core: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows
+{"regime":"dense_core","windows":192,"p50":20.334041099244185,"p90":47.406326220593165,"over90":0}
+
+stdout | test/layout/growth-s5cd/bar-3.test.ts > the S5 bar on the flat fixture, seeds 13 – 18 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"13-18","junctions":{"p5":75.24173597463958,"median":92.41525474555135,"share4":0.029411764705882353},"drift":{"windows":0,"p50":null,"over90":0},"seeds":[{"seed":13,"p5":79.08009745994873,"median":91.97722274300153,"share4":0.014705882352941176,"grown":57},{"seed":14,"p5":76.32878274352427,"median":91.38140464268778,"share4":0.024691358024691357,"grown":67},{"seed":15,"p5":69.29113248554256,"median":92.63574663685512,"share4":0.027777777777777776,"grown":57},{"seed":16,"p5":66.61281003670406,"median":91.78858725973689,"share4":0.04225352112676056,"grown":57},{"seed":17,"p5":76.42094191035285,"median":92.7466488408198,"share4":0.025974025974025976,"grown":62},{"seed":18,"p5":77.20539236315022,"median":92.96245776897369,"share4":0.0410958904109589,"grown":53}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-3.test.ts (7 tests) 65558ms
+   ✓ the S5 bar on the flat fixture, seeds 13 – 18 (7)
+     ✓ seed 13 11987ms
+     ✓ seed 14 10700ms
+     ✓ seed 15 11033ms
+     ✓ seed 16 11225ms
+     ✓ seed 17 10496ms
+     ✓ seed 18 10025ms
+stdout | test/layout/growth-s5cd/bar-4.test.ts > the S5 bar on the flat fixture, seeds 19 – 24 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"19-24","junctions":{"p5":65.0570868477075,"median":92.13300747507358,"share4":0.05057471264367816},"drift":{"windows":0,"p50":null,"over90":0},"seeds":[{"seed":19,"p5":61.457637693693044,"median":92.13576620982823,"share4":0.05333333333333334,"grown":62},{"seed":20,"p5":79.07633074695322,"median":91.176679862752,"share4":0.04411764705882353,"grown":59},{"seed":21,"p5":52.598575258309474,"median":92.06536158557942,"share4":0.07792207792207792,"grown":59},{"seed":22,"p5":74.83167095084765,"median":92.70874873498362,"share4":0.05555555555555555,"grown":53},{"seed":23,"p5":75.77086695470815,"median":92.26472052539452,"share4":0.029411764705882353,"grown":53},{"seed":24,"p5":63.50294211378288,"median":92.21050695377647,"share4":0.04,"grown":60}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-4.test.ts (7 tests) 64470ms
+   ✓ the S5 bar on the flat fixture, seeds 19 – 24 (7)
+     ✓ seed 19 12603ms
+     ✓ seed 20 10754ms
+     ✓ seed 21 11281ms
+     ✓ seed 22 10593ms
+     ✓ seed 23 9594ms
+     ✓ seed 24 9546ms
+ ✓ |testkit| test/layout/growth-s5cd/drift.test.ts (7 tests) 828ms
+ ✓ |testkit| test/layout/growth-s5cd/intermediates.test.ts (5 tests) 41067ms
+   ✓ S5c absorbs its own intermediates on the registered plain seeds (census R-36) (5)
+     ✓ plain seed 9: the stage succeeds; the unmarked end is an intermediate, never a refusal 10672ms
+     ✓ plain seed 17: the stage succeeds; the unmarked end is an intermediate, never a refusal 11156ms
+     ✓ plain seed 20: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 10078ms
+     ✓ plain seed 23: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 9159ms
+stdout | test/layout/growth-s5cd/drift-grown.test.ts > §13.5 growth drift on S5c’s grown streets (a pool that can fail) > ribbon: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows
+{"regime":"ribbon","windows":644,"p50":17.334206294378852,"p90":45.89565793086854,"over90":0}
+
+ ✓ |testkit| test/layout/growth-s5cd/drift-grown.test.ts (2 tests) 144897ms
+   ✓ §13.5 growth drift on S5c’s grown streets (a pool that can fail) (2)
+     ✓ dense_core: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows 13381ms
+     ✓ ribbon: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows 131514ms
+
+ Test Files  12 passed (12)
+      Tests  91 passed (91)
+   Start at  02:48:49
+   Duration  251.31s (tests 97%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/others/c.29.json

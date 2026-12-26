@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 534063395 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=534063395 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/fabric.test.ts (7 tests | 1 failed) 22630ms
+   ❯ S8 hands a fabric that cuts districts together all of its own (line 1) (5)
+     × a fabric without `partitionAll` beside it gets its own district at its turn, and the planned ones never see it; an unknown fabric is refused by name 2322ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/fabric.test.ts > S8 hands a fabric that cuts districts together all of its own (line 1) > a fabric without `partitionAll` beside it gets its own district at its turn, and the planned ones never see it; an unknown fabric is refused by name
+AssertionError: expected [ [ 'district:5by42gkmj8nyc', …(2) ] ] to deeply equal [ [ 'district:8m4z5arc4ds0q', …(1) ] ]
+
+- Expected
++ Received
+
+  [
+    [
++     "district:5by42gkmj8nyc",
+      "district:8m4z5arc4ds0q",
+      "district:ap1n478x1qdt7",
+    ],
+  ]
+
+ ❯ test/infill/plan/fabric.test.ts:163:21
+    161|     const other: FabricStrategy = { ...BentCutFabric, partition: (d, .…
+    162|     const ran = s8(f, { fabrics: new Map([[BENT_CUT, counted(PlannedFa…
+    163|     expect(planned).toEqual([inLineage(f).filter((id) => id !== apart)…
+       |                     ^
+    164|     expect(arena).toEqual([[apart]]);
+    165|     const { districts, refused } = ran.out.infill.report;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  04:44:01
+   Duration  28.29s (tests 81%, transform 17%, import 2%)
+

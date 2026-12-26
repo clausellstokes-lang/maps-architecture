@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -938647756 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-938647756 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/write.test.ts (9 tests | 1 failed) 5881ms
+   ❯ the layout's own two tests beside the kernel's proof (line 2) (3)
+     × every face is answered for: one left out, one named twice, a block the plan does not have 167ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > the layout's own two tests beside the kernel's proof (line 2) > every face is answered for: one left out, one named twice, a block the plan does not have
+AssertionError: expected null to be 'the face 0 ended twice, and no furthe…' // Object.is equality
+
+- Expected:
+"the face 0 ended twice, and no further part was cut"
+
++ Received:
+null
+
+ ❯ test/infill/plan/write.test.ts:130:39
+    128|     const [first] = p.ended;
+    129|     expect(said(p.ended.slice(1))).toBe(`the face ${String(first.face)…
+    130|     expect(said([...p.ended, first])).toBe(`the face ${String(first.fa…
+       |                                       ^
+    131|     expect(said([...p.ended, first], 1), 'after a further part\'s cut'…
+    132|     expect(said([{ ...first, block: -1 }, ...p.ended.slice(1)]), 'no l…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 44 passed (45)
+   Start at  12:20:09
+   Duration  33.00s (tests 84%, transform 10%, import 5%)
+

@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1469408554 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1469408554 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/fabric.test.ts (7 tests | 2 failed) 16083ms
+   ❯ the commit rung through the stage (line 1) (2)
+     × the proof refused once at the first lane: one line, the barred chain on no lane, the district whole, the others as they were 1493ms
+     × refused again and again: a line for each, in order, the last for the arena's ladder, which is handed no fault 973ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/fabric.test.ts > the commit rung through the stage (line 1) > the proof refused once at the first lane: one line, the barred chain on no lane, the district whole, the others as they were
+AssertionError: expected [] to deeply equal [ { face: '', rung: 'commit', …(3) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "attempt": 1,
+-     "face": "",
+-     "outcome": "cut",
+-     "rung": "commit",
+-     "why": "E_INVARIANT undefined",
+-   },
+- ]
++ []
+
+ ❯ test/infill/plan/fabric.test.ts:225:33
+    223|     const { faults, said } = refusing(1, true);
+    224|     const ran = s8(f, { faults });
+    225|     expect(linesOf(ran, third)).toEqual([{ face: '', rung: 'commit', a…
+       |                                 ^
+    226|     const { districts, refused } = ran.out.infill.report;
+    227|     expect(refused).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/fabric.test.ts > the commit rung through the stage (line 1) > refused again and again: a line for each, in order, the last for the arena's ladder, which is handed no fault
+AssertionError: expected [] to have a length of 9 but got +0
+
+- Expected
++ Received
+
+- 9
++ 0
+
+ ❯ test/infill/plan/fabric.test.ts:249:18
+    247|     const ran = s8(f, { faults: { ...faults, takeOutFails: true, kerbR…
+    248|     expect(linesOf(ran, third)).toEqual(said.map((why, i) => ({ face: …
+    249|     expect(said).toHaveLength(9);
+       |                  ^
+    250|     expect(ran.out.infill.report.refused).toEqual([]);
+    251|     const blocks = new Set(ran.out.blocks.filter((b) => b.district ===…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  04:45:33
+   Duration  21.33s (tests 76%, transform 20%, import 3%)
+

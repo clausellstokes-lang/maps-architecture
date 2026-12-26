@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/ladders/lifecycle.test.ts (2 tests) 90ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:39:35
+   Duration  3.89s (transform 82%, import 14%, tests 2%, setup 1%)
+
+  Transform  |testkit| transforming modules took 3.09s · 82% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_testkit_test_ladders_lifecycle.json

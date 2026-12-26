@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-b-03-s13/probe/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -916057268 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-916057268 draws the same cases (Q96, C-0057)
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Worker forks emitted error.
+ ❯ EventEmitter.onTaskError node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2_@types+node@24.12.4_esbuild@0.28.2_tsx@4.23.15_/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11532:21
+ ❯ EventEmitter.emit node:events:508:28
+ ❯ ChildProcess.emitUnexpectedExit node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2_@types+node@24.12.4_esbuild@0.28.2_tsx@4.23.15_/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11007:22
+ ❯ ChildProcess.emit node:events:508:28
+ ❯ Process.ChildProcess._handle.onexit node:internal/child_process:294:12
+
+Caused by: Error: Worker exited unexpectedly with signal SIGTERM during started state while running test file /home/user/maps-scratch/waves/build-M0-b-03-s13/probe/plat/packages/layout/test/infill/fabric/zzold.test.ts
+ ❯ ChildProcess.emitUnexpectedExit node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2_@types+node@24.12.4_esbuild@0.28.2_tsx@4.23.15_/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11005:33
+ ❯ ChildProcess.emit node:events:508:28
+ ❯ Process.ChildProcess._handle.onexit node:internal/child_process:294:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files   (1)
+      Tests   (1)
+     Errors  1 error
+   Start at  22:33:04
+   Duration  357.05s (transform 86%, import 13%, setup 1%)
+

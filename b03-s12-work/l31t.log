@@ -1,0 +1,3 @@
+36 mutants, every old text found once
+L3-1t* | as L3-1, on the towns | KILLED | ["written-integrated.test.ts 'seed 4' :: AssertionError: expected [ …(2) ] to deeply equal []"]
+done

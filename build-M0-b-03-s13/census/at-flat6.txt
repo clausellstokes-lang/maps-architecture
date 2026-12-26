@@ -1,0 +1,7 @@
+flat 6 block block:chkrgnwqmmt5q how stop seeds 1 land  s9 ok true face m2 2485.9
+  recorded 21 pts 2036.2 m2 recorded:0 exact:979 exactClosed:0 served:993 s9:993
+  exact 23 pts 2045.3 m2 recorded:979 exact:0 exactClosed:979 served:25 s9:25
+  exactClosed 21 pts 2036.2 m2 recorded:0 exact:979 exactClosed:0 served:993 s9:993
+  served 24 pts 2046.5 m2 recorded:993 exact:25 exactClosed:993 served:0 s9:0
+  s9 24 pts 2046.5 m2 recorded:993 exact:25 exactClosed:993 served:0 s9:0
+  TIP exact beyond s9 (cm, x, y) 2 -21443 89613 | s9 beyond exact 25 -21418 89620 | district district:68nj555embmh1 | l1 face corners 24

@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 756357407 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=756357407 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/fields/cuts.test.ts (15 tests | 1 failed) 298ms
+   ❯ a quarter’s place in the order of its town’s quarters (M0-b-03, hardening round S13, line 5; J866) (6)
+     × the record: every district with its mean and its land in cells, as the districts are handed in, one without a face left out; on the prosperity bands alone 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/fields/cuts.test.ts > a quarter’s place in the order of its town’s quarters (M0-b-03, hardening round S13, line 5; J866) > the record: every district with its mean and its land in cells, as the districts are handed in, one without a face left out; on the prosperity bands alone
+AssertionError: expected [ { district: 'd:b', …(2) }, …(1) ] to deeply equal [ { district: 'd:b', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "district": "d:b",
+-     "land": 4,
++     "land": 2,
+      "mean": 0.30000000000000004,
+    },
+    {
+      "district": "d:a",
+-     "land": 5,
++     "land": 1,
+      "mean": 0.9,
+    },
+  ]
+
+ ❯ test/fields/cuts.test.ts:180:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  04:58:49
+   Duration  4.88s (transform 75%, import 17%, tests 6%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.50s · 75% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

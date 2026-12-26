@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1167383011 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1167383011 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/fabric.test.ts (7 tests | 1 failed) 19258ms
+   ❯ the commit rung through the stage (line 1) (2)
+     × refused again and again: a line for each, in order, the last for the arena's ladder, which is handed no fault 2674ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/fabric.test.ts > the commit rung through the stage (line 1) > refused again and again: a line for each, in order, the last for the arena's ladder, which is handed no fault
+AssertionError: expected 1 to be greater than 8
+ ❯ test/infill/plan/fabric.test.ts:252:25
+    250|     expect(ran.out.infill.report.refused).toEqual([]);
+    251|     const blocks = new Set(ran.out.blocks.filter((b) => b.district ===…
+    252|     expect(blocks.size).toBeGreaterThan(8);
+       |                         ^
+    253|     expect(ran.out.infill.blockFaces.filter((b) => b.land === undefine…
+    254|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  04:45:36
+   Duration  25.18s (tests 77%, transform 20%, import 3%)
+

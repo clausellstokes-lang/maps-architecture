@@ -1,0 +1,166 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -497662296 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-497662296 draws the same cases (Q96, C-0057)
+ ❯ |bench| test/bentcut/signature.test.ts (18 tests | 7 failed) 3780ms
+   ❯ the signature measures on a hand-built face (4)
+     × a hand-built rectangle through S8: every planner cut replayed, its arrival square, and the same start twice gives σ = 0 240ms
+   ❯ the replay (7)
+     × runs S8 itself: the same report as runS8, and every planner cut was told of and lands on its committed lane 332ms
+     × a planned chain 40 cm beside its lane is missed, and so is every planner cut of a stage that runs the arena’s ladder and tells of none: the replay clause fails (M0-b-03 S13) 102ms
+     × a lane of a plan that was refused is not measured: the one laid in its place is, though it has its id (M0-b-03 S13) 132ms
+     × a rung-(c) lane is the ladder’s own: counted, never read as a planner cut (K12; F-CUT concave #1920, seed 1) 176ms
+   ❯ the fillet share (1)
+     × is 0 on a face set whose legs are all shorter than w_min, and above 0 on the same faces at the shipped w_min 792ms
+   ❯ §16 M0 (b)’s corner and arrival clauses on the PR tier’s sample of the M0 (b) faces (C-0073) (5)
+     × the corner within 0.10 of mid-course on ≥ 80 % of bent cuts and the arrival ≥ 85° on ≥ 95 %, by M0-k-05’s metric functions 992ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/bentcut/signature.test.ts > the signature measures on a hand-built face > a hand-built rectangle through S8: every planner cut replayed, its arrival square, and the same start twice gives σ = 0
+AssertionError: expected 9 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 9
+
+ ❯ run test/bentcut/signature.test.ts:123:31
+    121|       const r = replayDistrict(fd, 'curved');
+    122|       if ('error' in r) throw new Error(r.error);
+    123|       expect(r.counts.missed).toBe(0);
+       |                               ^
+    124|       expect(r.counts.matched).toBe(r.counts.planner);
+    125|       return r.cuts;
+ ❯ test/bentcut/signature.test.ts:127:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |bench| test/bentcut/signature.test.ts > the replay > runs S8 itself: the same report as runS8, and every planner cut was told of and lands on its committed lane
+AssertionError: expected 8 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 8
+
+ ❯ test/bentcut/signature.test.ts:151:33
+    149|         if (!own.ok) continue;
+    150|         expect(r.report).toEqual(own.value.infill.report.districts[0]);
+    151|         expect(r.counts.missed).toBe(0);
+       |                                 ^
+    152|         expect(r.counts.matched).toBe(r.counts.planner);
+    153|         expect(r.counts.planner + r.counts.fallback + r.counts.deep).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |bench| test/bentcut/signature.test.ts > the replay > a planned chain 40 cm beside its lane is missed, and so is every planner cut of a stage that runs the arena’s ladder and tells of none: the replay clause fails (M0-b-03 S13)
+AssertionError: expected [ 9, false ] to deeply equal [ +0, true ]
+
+- Expected
++ Received
+
+  [
+-   0,
+-   true,
++   9,
++   false,
+  ]
+
+ ❯ test/bentcut/signature.test.ts:221:26
+    219|     const good = run();
+    220|     expect(good.counts.planner).toBeGreaterThan(3);
+    221|     expect(clause(good)).toEqual([0, true]);
+       |                          ^
+    222|     const off = run(new Map([[BENT_CUT, beside(2)]]));
+    223|     expect(off.report).toEqual(good.report);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |bench| test/bentcut/signature.test.ts > the replay > a lane of a plan that was refused is not measured: the one laid in its place is, though it has its id (M0-b-03 S13)
+AssertionError: expected [ +0, 7 ] to deeply equal [ 7, +0 ]
+
+- Expected
++ Received
+
+  [
+-   7,
+    0,
++   7,
+  ]
+
+ ❯ test/bentcut/signature.test.ts:254:49
+    252|     expect(r.report.rungs.filter((x) => x.rung === 'commit').map((x) =…
+    253|     expect(r.counts.planner).toBeGreaterThan(3);
+    254|     expect([r.counts.matched, r.counts.missed]).toEqual([r.counts.plan…
+       |                                                 ^
+    255|     expect(r.counts.planner + r.counts.fallback + r.counts.deep).toBe(…
+    256|     expect(r.counts.cuts).toBe(r.report.lanes);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |bench| test/bentcut/signature.test.ts > the replay > a rung-(c) lane is the ladder’s own: counted, never read as a planner cut (K12; F-CUT concave #1920, seed 1)
+AssertionError: expected [ 9, +0 ] to deeply equal [ +0, 9 ]
+
+- Expected
++ Received
+
+  [
+-   0,
+    9,
++   0,
+  ]
+
+ ❯ test/bentcut/signature.test.ts:268:49
+    266|     expect(r.counts.fallback).toBeGreaterThanOrEqual(1);
+    267|     expect(r.counts.fallback).toBe(made.filter((x) => x.rung !== 'a' &…
+    268|     expect([r.counts.missed, r.counts.matched]).toEqual([0, r.counts.p…
+       |                                                 ^
+    269|     expect(r.cuts.length).toBe(r.counts.matched);
+    270|     // The committed arrival reads every lane, the ladder's own among …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |bench| test/bentcut/signature.test.ts > the fillet share > is 0 on a face set whose legs are all shorter than w_min, and above 0 on the same faces at the shipped w_min
+AssertionError: expected 0 to be greater than 5
+ ❯ test/bentcut/signature.test.ts:309:25
+    307|     const short = measure(true);
+    308|     const bent = short.filter((c) => c.bends === 1);
+    309|     expect(bent.length).toBeGreaterThan(5);
+       |                         ^
+    310|     // The precondition holds at the step under test: every leg of eve…
+    311|     for (const c of bent) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |bench| test/bentcut/signature.test.ts > §16 M0 (b)’s corner and arrival clauses on the PR tier’s sample of the M0 (b) faces (C-0073) > the corner within 0.10 of mid-course on ≥ 80 % of bent cuts and the arrival ≥ 85° on ≥ 95 %, by M0-k-05’s metric functions
+AssertionError: expected 113 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 113
+
+ ❯ test/bentcut/signature.test.ts:325:29
+    323|     const s = foldSignature(recs);
+    324|     expect(s.s8Refused).toBe(0);
+    325|     expect(s.replay.missed).toBe(0);
+       |                             ^
+    326|     expect(s.replay.matched).toBe(s.replay.planner);
+    327|     expect(s.corner.n).toBeGreaterThan(30);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 11 passed (18)
+   Start at  04:58:55
+   Duration  11.33s (transform 55%, tests 34%, import 11%)
+
+  Transform  |bench| transforming modules took 6.04s · 55% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,2 @@
+near rc=0: 119 of 119 files, 1173 tests passed, 0 failed, seed 271828182, strength full
+  case skipped in every job (a skip of its own, or a new case this script does not know): packages/layout/test/infill/fabric/live-subset.test.ts > S8 beside retired live entries: the subset mint lists each entry once (F1 of check M0-d-05a S2; J741): the registered fabric (P-c) every one-record mint of those runs is handed no entry and no id twice, in the order of the first reach — the dup chain, then the ~k chain — and some are handed a retired entry

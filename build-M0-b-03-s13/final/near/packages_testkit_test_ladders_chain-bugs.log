@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/ladders/chain-bugs.test.ts (1 test) 3525ms
+   ✓ a chain fixture’s run carries its chain’s bugs (hardening round S2, notes row 2) (1)
+     ✓ wall/redraw’s run leaves bugs 1 beside its rung leaf; stageLadderCoverage over that row alone reports bugs 1, not covered 3523ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:38:42
+   Duration  7.87s (transform 46%, tests 46%, import 8%)
+
+  Transform  |testkit| transforming modules took 3.54s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_testkit_test_ladders_chain-bugs.json

@@ -1,0 +1,20 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/bands/shipped.test.ts (6 tests) 22ms
+ ✓ |layout| test/fields/sources.test.ts (6 tests) 96ms
+ ✓ |layout| test/fields/work.test.ts (6 tests) 289ms
+ ✓ |layout| test/infill/bands/blockDepthRange.test.ts (14 tests) 13ms
+ ✓ |layout| test/infill/bands/granularityBands.test.ts (20 tests) 21ms
+ ✓ |layout| test/infill/bands/properties.test.ts (5 tests) 272ms
+
+ Test Files  6 passed (6)
+      Tests  57 passed (57)
+   Start at  06:56:21
+   Duration  9.01s (import 49%, transform 40%, tests 9%, setup 2%)
+
+     Import  |layout| 362 modules were evaluated 1654 times · 4.03s total, 49% of tracked time
+             ~3.15s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/related1000/chunk-007.json

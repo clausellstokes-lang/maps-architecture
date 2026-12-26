@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -369945337 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-369945337 draws the same cases (Q96, C-0057)
+
+ Test Files  11 passed (11)
+      Tests  277 passed (277)
+   Start at  21:34:14
+   Duration  4.02s (transform 51%, import 29%, tests 15%, setup 4%)
+
+     Import  |tables| 248 modules were evaluated 2540 times · 2.93s total, 29% of tracked time
+             ~703ms faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+

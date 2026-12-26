@@ -1,0 +1,101 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 639489908 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=639489908 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/fabric.test.ts (7 tests | 6 failed) 22945ms
+   ❯ S8 hands a fabric that cuts districts together all of its own (line 1) (5)
+     × the output is that of the grouped run over the same districts, in lineage order, and nothing of it is lost on the way 3096ms
+     × it is one and the same for the districts handed over in any order 2320ms
+     × one call for them all, and one batch a group: the district with two holes in the batch of its group; the arena's ladder takes a batch a district 2134ms
+     × a fabric without `partitionAll` beside it gets its own district at its turn, and the planned ones never see it; an unknown fabric is refused by name 2961ms
+   ❯ the commit rung through the stage (line 1) (2)
+     × the proof refused once at the first lane: one line, the barred chain on no lane, the district whole, the others as they were 2080ms
+     × refused again and again: a line for each, in order, the last for the arena's ladder, which is handed no fault 10028ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/fabric.test.ts > S8 hands a fabric that cuts districts together all of its own (line 1) > the output is that of the grouped run over the same districts, in lineage order, and nothing of it is lost on the way
+Error: seam-portals: 15 problem(s) at S8's end: not-a-lane-end (seam seam:3304104345, portal portal:fcb5d836j4p4f, lane way:74jtgj426sdmy); not-a-lane-end (seam seam:3304104345, portal portal:33y2s4v08edk0, lane way:bbszn3wheg2ae); not-a-lane-end (seam seam:3304104345, portal portal:as19zra7dkpxm, lane way:9d3b727qgpa48); not-a-lane-end (seam seam:3304104345, portal portal:488jfrtewasyg, lane way:76v82fgcpqrgm); not-a-lane-end (seam seam:3304104345, portal portal:fvfbrseqny7g3, lane way:2gj93xcb8y5re); not-a-lane-end (seam seam:3304104345, portal portal:5cqsekca6gwvv, lane way:7nvtbbabp2fas); not-a-lane-end (seam seam:3304104345, portal portal:a1rrnnyjhnmhr, lane way:43npjkd3h4qtr); not-a-lane-end (seam seam:3304104345, portal portal:7edmfnmj948r8, lane way:ekmx7ncz4vwv5); …
+ ❯ s8 test/infill/plan/fabric.test.ts:64:20
+     62|   const report = { warning: (code: string, n = 1) => void (told[code] …
+     63|   const r = runS8({ ...f.input, ...patch }, { report, batch } as never…
+     64|   if (!r.ok) throw new Error(r.detail);
+       |                    ^
+     65|   return { out: r.value, told, doors, root: String(recomputeLevelDiges…
+     66| }
+ ❯ test/infill/plan/fabric.test.ts:88:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |layout| test/infill/plan/fabric.test.ts > S8 hands a fabric that cuts districts together all of its own (line 1) > it is one and the same for the districts handed over in any order
+Error: seam-portals: 15 problem(s) at S8's end: not-a-lane-end (seam seam:3304104345, portal portal:fcb5d836j4p4f, lane way:74jtgj426sdmy); not-a-lane-end (seam seam:3304104345, portal portal:33y2s4v08edk0, lane way:bbszn3wheg2ae); not-a-lane-end (seam seam:3304104345, portal portal:as19zra7dkpxm, lane way:9d3b727qgpa48); not-a-lane-end (seam seam:3304104345, portal portal:488jfrtewasyg, lane way:76v82fgcpqrgm); not-a-lane-end (seam seam:3304104345, portal portal:fvfbrseqny7g3, lane way:2gj93xcb8y5re); not-a-lane-end (seam seam:3304104345, portal portal:5cqsekca6gwvv, lane way:7nvtbbabp2fas); not-a-lane-end (seam seam:3304104345, portal portal:a1rrnnyjhnmhr, lane way:43npjkd3h4qtr); not-a-lane-end (seam seam:3304104345, portal portal:7edmfnmj948r8, lane way:ekmx7ncz4vwv5); …
+ ❯ s8 test/infill/plan/fabric.test.ts:64:20
+     62|   const report = { warning: (code: string, n = 1) => void (told[code] …
+     63|   const r = runS8({ ...f.input, ...patch }, { report, batch } as never…
+     64|   if (!r.ok) throw new Error(r.detail);
+       |                    ^
+     65|   return { out: r.value, told, doors, root: String(recomputeLevelDiges…
+     66| }
+ ❯ test/infill/plan/fabric.test.ts:132:14
+ ❯ test/infill/plan/fabric.test.ts:130:52
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |layout| test/infill/plan/fabric.test.ts > S8 hands a fabric that cuts districts together all of its own (line 1) > one call for them all, and one batch a group: the district with two holes in the batch of its group; the arena's ladder takes a batch a district
+Error: seam-portals: 15 problem(s) at S8's end: not-a-lane-end (seam seam:3304104345, portal portal:fcb5d836j4p4f, lane way:74jtgj426sdmy); not-a-lane-end (seam seam:3304104345, portal portal:33y2s4v08edk0, lane way:bbszn3wheg2ae); not-a-lane-end (seam seam:3304104345, portal portal:as19zra7dkpxm, lane way:9d3b727qgpa48); not-a-lane-end (seam seam:3304104345, portal portal:488jfrtewasyg, lane way:76v82fgcpqrgm); not-a-lane-end (seam seam:3304104345, portal portal:fvfbrseqny7g3, lane way:2gj93xcb8y5re); not-a-lane-end (seam seam:3304104345, portal portal:5cqsekca6gwvv, lane way:7nvtbbabp2fas); not-a-lane-end (seam seam:3304104345, portal portal:a1rrnnyjhnmhr, lane way:43npjkd3h4qtr); not-a-lane-end (seam seam:3304104345, portal portal:7edmfnmj948r8, lane way:ekmx7ncz4vwv5); …
+ ❯ s8 test/infill/plan/fabric.test.ts:64:20
+     62|   const report = { warning: (code: string, n = 1) => void (told[code] …
+     63|   const r = runS8({ ...f.input, ...patch }, { report, batch } as never…
+     64|   if (!r.ok) throw new Error(r.detail);
+       |                    ^
+     65|   return { out: r.value, told, doors, root: String(recomputeLevelDiges…
+     66| }
+ ❯ test/infill/plan/fabric.test.ts:141:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |layout| test/infill/plan/fabric.test.ts > S8 hands a fabric that cuts districts together all of its own (line 1) > a fabric without `partitionAll` beside it gets its own district at its turn, and the planned ones never see it; an unknown fabric is refused by name
+Error: seam-portals: 5 problem(s) at S8's end: not-a-lane-end (seam seam:3304104345, portal portal:666gpj76gkqmz, lane way:601wmy6m3tbdz); not-a-lane-end (seam seam:3304104345, portal portal:9skj870gd2hfg, lane way:86c832xkn5gma); not-a-lane-end (seam seam:3304104345, portal portal:7z1x0bn589shk, lane way:ew44m8vxh6z2t); not-a-lane-end (seam seam:3304104345, portal portal:d337114nq7mh9, lane way:25h9a2ewq2jcs); not-a-lane-end (seam seam:3304104345, portal portal:8s9bqyja4ybp4, lane way:3wrjp3kd2bjts)
+ ❯ s8 test/infill/plan/fabric.test.ts:64:20
+     62|   const report = { warning: (code: string, n = 1) => void (told[code] …
+     63|   const r = runS8({ ...f.input, ...patch }, { report, batch } as never…
+     64|   if (!r.ok) throw new Error(r.detail);
+       |                    ^
+     65|   return { out: r.value, told, doors, root: String(recomputeLevelDiges…
+     66| }
+ ❯ test/infill/plan/fabric.test.ts:162:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |layout| test/infill/plan/fabric.test.ts > the commit rung through the stage (line 1) > the proof refused once at the first lane: one line, the barred chain on no lane, the district whole, the others as they were
+Error: seam-portals: 15 problem(s) at S8's end: not-a-lane-end (seam seam:3304104345, portal portal:fcb5d836j4p4f, lane way:74jtgj426sdmy); not-a-lane-end (seam seam:3304104345, portal portal:33y2s4v08edk0, lane way:bbszn3wheg2ae); not-a-lane-end (seam seam:3304104345, portal portal:as19zra7dkpxm, lane way:9d3b727qgpa48); not-a-lane-end (seam seam:3304104345, portal portal:488jfrtewasyg, lane way:76v82fgcpqrgm); not-a-lane-end (seam seam:3304104345, portal portal:fvfbrseqny7g3, lane way:2gj93xcb8y5re); not-a-lane-end (seam seam:3304104345, portal portal:5cqsekca6gwvv, lane way:7nvtbbabp2fas); not-a-lane-end (seam seam:3304104345, portal portal:a1rrnnyjhnmhr, lane way:43npjkd3h4qtr); not-a-lane-end (seam seam:3304104345, portal portal:7edmfnmj948r8, lane way:ekmx7ncz4vwv5); …
+ ❯ s8 test/infill/plan/fabric.test.ts:64:20
+     62|   const report = { warning: (code: string, n = 1) => void (told[code] …
+     63|   const r = runS8({ ...f.input, ...patch }, { report, batch } as never…
+     64|   if (!r.ok) throw new Error(r.detail);
+       |                    ^
+     65|   return { out: r.value, told, doors, root: String(recomputeLevelDiges…
+     66| }
+ ❯ test/infill/plan/fabric.test.ts:220:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |layout| test/infill/plan/fabric.test.ts > the commit rung through the stage (line 1) > refused again and again: a line for each, in order, the last for the arena's ladder, which is handed no fault
+Error: seam-portals: 15 problem(s) at S8's end: not-a-lane-end (seam seam:3304104345, portal portal:fcb5d836j4p4f, lane way:74jtgj426sdmy); not-a-lane-end (seam seam:3304104345, portal portal:33y2s4v08edk0, lane way:bbszn3wheg2ae); not-a-lane-end (seam seam:3304104345, portal portal:as19zra7dkpxm, lane way:9d3b727qgpa48); not-a-lane-end (seam seam:3304104345, portal portal:488jfrtewasyg, lane way:76v82fgcpqrgm); not-a-lane-end (seam seam:3304104345, portal portal:fvfbrseqny7g3, lane way:2gj93xcb8y5re); not-a-lane-end (seam seam:3304104345, portal portal:5cqsekca6gwvv, lane way:7nvtbbabp2fas); not-a-lane-end (seam seam:3304104345, portal portal:a1rrnnyjhnmhr, lane way:43npjkd3h4qtr); not-a-lane-end (seam seam:3304104345, portal portal:7edmfnmj948r8, lane way:ekmx7ncz4vwv5); …
+ ❯ s8 test/infill/plan/fabric.test.ts:64:20
+     62|   const report = { warning: (code: string, n = 1) => void (told[code] …
+     63|   const r = runS8({ ...f.input, ...patch }, { report, batch } as never…
+     64|   if (!r.ok) throw new Error(r.detail);
+       |                    ^
+     65|   return { out: r.value, told, doors, root: String(recomputeLevelDiges…
+     66| }
+ ❯ test/infill/plan/fabric.test.ts:247:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 1 passed (7)
+   Start at  04:43:00
+   Duration  28.23s (tests 82%, transform 16%, import 2%)
+

@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/ladder-integrated.test.ts > integrated: the plan is the arena ladder's town > none of it empty
+plan-first, the ladder, integrated: {"districts":96,"refused":0,"blocks":1599,"lanes":1527,"slits":0,"portals":304,"crossings":0,"courts":19,"stopped":0,"holed":0,"spines":76,"tries":2710,"live":6477,"why":{"angle":3,"contact":44,"kerb-arrival":392,"landing":35,"needle":6,"none":11,"width":518}}
+
+ ✓ |bench| test/plan-first/ladder-integrated.test.ts (13 tests) 90441ms
+   ✓ integrated: the plan is the arena ladder's town (13)
+     ✓ seed 1 9914ms
+     ✓ seed 2 7471ms
+     ✓ seed 3 7791ms
+     ✓ seed 4 7067ms
+     ✓ seed 5 8019ms
+     ✓ seed 6 7214ms
+     ✓ seed 7 9169ms
+     ✓ seed 8 6644ms
+     ✓ seed 9 6215ms
+     ✓ seed 10 7046ms
+     ✓ seed 11 6882ms
+     ✓ seed 12 6995ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  00:26:49
+   Duration  96.50s (tests 94%, transform 5%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/bench_test_plan-first_ladder-integrated.json

@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/pipeline/base/view.test.ts (3 tests) 9372ms
+   ✓ the base reads the run's one tables view (Q99, J480; x-04 S2, C-0464) (3)
+     ✓ runBase with no view: the arena, S6 and its sited features read the registered view the runner gives the stages 5681ms
+     ✓ runBase handed a view: the arena, S6 and its sited features read that very view 3675ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:38:03
+   Duration  13.68s (tests 69%, transform 26%, import 4%)
+
+  Transform  |layout| transforming modules took 3.54s · 26% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_pipeline_base_view.json

@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/skeleton/corpus.test.ts (4 tests) 302ms
+ ✓ |bench| test/skeleton/medial.test.ts (2 tests) 1652ms
+   ✓ the sampled medial axis over the committed corpus (C-0176): never split by the pruning, one cycle per hole (2)
+     ✓ every one of the 2 000 footprints: resolved, connected, exactly h independent cycles for its h holes, every node inside 1644ms
+skeleton (roof): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton (spine): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton: inputs opened 2 (outside plat/: 0); summary ../../../../tmp/plat-m0a12-ggw8Gl/summary-a.json; full report /tmp/plat-m0a12-ggw8Gl/out-a/skeleton-corpus.json
+skeleton (roof): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton (spine): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton: inputs opened 2 (outside plat/: 0); summary ../../../../tmp/plat-m0a12-ggw8Gl/s1.json; full report /tmp/plat-m0a12-ggw8Gl/o1/skeleton-corpus.json
+skeleton (roof): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton (spine): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton: inputs opened 2 (outside plat/: 0); summary ../../../../tmp/plat-m0a12-ggw8Gl/s2.json; full report /tmp/plat-m0a12-ggw8Gl/o2/skeleton-corpus.json
+skeleton (roof): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton: inputs opened 2 (outside plat/: 0); summary ../../../../tmp/plat-m0a12-ggw8Gl/summary-b.json; full report /tmp/plat-m0a12-ggw8Gl/out-b/skeleton-corpus.json
+skeleton (roof): 4 faces — 3 validated, 1 downgrades (25.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — FAIL
+skeleton (spine): 4 faces — 4 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton: inputs opened 2 (outside plat/: 0); summary ../../../../tmp/plat-m0a12-ggw8Gl/summary-c.json; full report /tmp/plat-m0a12-ggw8Gl/out-c/skeleton-corpus.json
+skeleton: unknown argument "--fast"; usage: corepack pnpm bench -- skeleton [--use roof|spine|both] [--timing [--rounds N] [--idle-ms N] [--every-ms N]] | --generate
+skeleton: --use takes roof, spine or both; usage: corepack pnpm bench -- skeleton [--use roof|spine|both] [--timing [--rounds N] [--idle-ms N] [--every-ms N]] | --generate
+skeleton: bad argument; usage: corepack pnpm bench -- skeleton [--use roof|spine|both] [--timing [--rounds N] [--idle-ms N] [--every-ms N]] | --generate
+skeleton: bad argument; usage: corepack pnpm bench -- skeleton [--use roof|spine|both] [--timing [--rounds N] [--idle-ms N] [--every-ms N]] | --generate
+skeleton: --generate takes no other argument; usage: corepack pnpm bench -- skeleton [--use roof|spine|both] [--timing [--rounds N] [--idle-ms N] [--every-ms N]] | --generate
+skeleton: wrote 2000 footprints (seed 20261004) to ../../../../tmp/plat-m0a12-ggw8Gl/gen/footprints.json; sha256 ba127abb3a1452970703644acf63251e5c1331afe88de7b6b959a576b901161d
+ ✓ |bench| test/skeleton/runner.test.ts (13 tests) 2536ms
+   ✓ the corpus runner opens no path outside plat/ (the file-open log, C-0067) (4)
+     ✓ bench -- skeleton reads only the fixture folder inside plat/, logs every file it reads, and writes only its outputs 654ms
+   ✓ the counts are reproducible run to run (seeded corpus, pure runner) (1)
+     ✓ two runs over the committed corpus give identical reports, and two dispatcher runs identical summaries 1269ms
+   ✓ the corpus bar (§3.8, C-0015): downgrades ≤ 0.5 %, work-limit hits ≤ 0.1 % on the synthetic footprints (2)
+     ✓ holds for both uses, with no failure; every spine downgrade carries a computed medial axis 301ms
+ ✓ |bench| test/skeleton/timing.test.ts (5 tests) 199ms
+ ✓ |bench| test/tier-jobs/cli.test.ts (35 tests) 12263ms
+   ✓ watch: a command in its own process group, stopped at its deadline (exit 124) (2)
+     ✓ passes the command's exit code through; a run past the deadline is stopped with its children and exits 124 2338ms
+   ✓ edge-hangs: the post-hoc hang attribution (the x-06 notes' row 10: a run that never returns, named with its seed) (5)
+     ✓ replayFixture over the progress protocol: a child that stops returning at a seed is stopped and the seed named; one that finishes counts its returns and throws 1579ms
+   ✓ the attribution's replay child and its wiring (the x-06 notes' row 10, this build's pin; C-0461 (3)) (4)
+     ✓ edge-replay over the real fixture list (one built fixture at n = 2): its seeds are edgeSeeds(id, 2), each started and then done or thrown 325ms
+   ✓ the attribution's default path end to end (fix round 2, B3-r: no injected replay; C-0462) (3)
+     ✓ edgeHangs WITHOUT replay reaches replayFixture with the run's seed count (never clamped) and its hang limit 1205ms
+     ✓ main's edge-hangs with no injected replay spawns `edge-replay <id> <edgeSeedCount()>` with its --hang-ms 401ms
+   ✓ the per-seed start marker (queue row Q146; x-06 row 10): a planted hang is named with its seed even when the child's stdout never delivers its start line (3)
+     ✓ replayFixture reads the marker file: the seed hung in synchronous code is stopped and named; a child that finishes counts its returns 1621ms
+     ✓ edgeHangs' default replay hands the child its marker file under the run's output (a stale one removed first) and names the planted hang's fixture and seed 1885ms
+   ✓ the watchdog's one clock and the whole-replay deadline (queue rows Q198 and Q175 (b) / N-11, (c) / N-13; hardening round S2) (7)
+     ✓ Q198: a wait of hangMs exactly declares nothing; hangMs + 0.3 declares the in-seed hang and reports hangMs + 1 (the whole milliseconds never under the wait) 336ms
+     ✓ Q175 (b): a child that prints nothing and never exits is stopped within hangMs plus one poll, a hang outside any seed before its first start 514ms
+     ✓ Q175 (b): a child that hangs after a done (no next start) is stopped within hangMs plus one poll, a hang outside any seed after the seed that ended 695ms
+     ✓ Q175 (b), fix round S3: the deadline runs from the LAST line — a done (or a crash) applied LATE after its start moves it; hangMs after it exactly declares nothing, + 0.3 stops the child outside any seed 921ms
+ ✓ |bench| test/tier-jobs/lists.test.ts (12 tests) 908ms
+   ✓ the manifests over a FIXTURE tree through the runner (C-0105: a planted executor, nothing spawned) (6)
+     ✓ the nightly's last job is `timing-phase (nightly contents)`, listed not-built: M1 and never run; no manifest job calls bench:timing-phase or a tier (C-0088) 836ms
+
+ Test Files  6 passed (6)
+      Tests  71 passed (71)
+   Start at  07:42:07
+   Duration  25.31s (tests 73%, transform 19%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/others10/chunk-007.json

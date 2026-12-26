@@ -1,0 +1,7 @@
+relief-60 2 block block:3kaedn70e53c4 how stop seeds 1 land  s9 ok true face m2 1207.5
+  recorded 19 pts 816.1 m2 recorded:0 exact:0 exactClosed:0 served:10 s9:417
+  exact 19 pts 816.1 m2 recorded:0 exact:0 exactClosed:0 served:10 s9:417
+  exactClosed 19 pts 816.1 m2 recorded:0 exact:0 exactClosed:0 served:10 s9:417
+  served 24 pts 816 m2 recorded:10 exact:10 exactClosed:10 served:0 s9:407
+  s9 17 pts 812 m2 recorded:417 exact:417 exactClosed:417 served:407 s9:0
+  TIP exact beyond s9 (cm, x, y) 417 39346 75207 | s9 beyond exact 1 39971 76896 | district district:25wg6rv78pjen | l1 face corners 19

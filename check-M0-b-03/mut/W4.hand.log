@@ -1,0 +1,992 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -93727656 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-93727656 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/write.test.ts (9 tests | 3 failed) 6489ms
+   ❯ S8's output made of the plan is the arena ladder's (line 1) (6)
+     × two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2381ms
+     × two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2059ms
+     × the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1319ms
+ ❯ |layout| test/infill/plan/commit.test.ts (12 tests | 6 failed) 6931ms
+   ❯ a plan refused is made again without its lane (line 2) (4)
+     × two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three 343ms
+     × a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three 325ms
+   × a group whose plans all hold is one batch, and so is a district alone 192ms
+   ❯ today's form at the end (line 2) (4)
+     × a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three 864ms
+     × a proof that refuses and names no edge: no plan is made again, today's form at once, in a group of three 508ms
+   ❯ a record the door refuses (2)
+     × after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, in a group of three 509ms
+ ❯ |layout| test/infill/plan/groups.test.ts (10 tests | 1 failed) 8491ms
+   ❯ the edge a block records is the finished net's (line 3) (4)
+     × S8's result of a district has its faces as the stage's end left them, not as they were written (write.ts; round S12, line 1) 19ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > a plan refused is made again without its lane (line 2) > two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three
+AssertionError: expected undefined to be 495.28777101046273 // Object.is equality
+
+- Expected:
+495.28777101046273
+
++ Received:
+undefined
+
+ ❯ othersWritten test/infill/plan/commit.test.ts:71:71
+     69|     expect([x.commit, x.today, x.refused]).toEqual([0, null, null]);
+     70|     expect(x.plan?.lanes.length).toBeGreaterThan(8);
+     71|     for (const l of x.plan?.lanes ?? []) expect(r.f.widths.get(l.id)).…
+       |                                                                       ^
+     72|   }
+     73| }
+ ❯ plannedAgain test/infill/plan/commit.test.ts:86:3
+ ❯ test/infill/plan/commit.test.ts:156:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > a plan refused is made again without its lane (line 2) > a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three
+AssertionError: expected undefined to be 496.01329713956494 // Object.is equality
+
+- Expected:
+496.01329713956494
+
++ Received:
+undefined
+
+ ❯ othersWritten test/infill/plan/commit.test.ts:71:71
+     69|     expect([x.commit, x.today, x.refused]).toEqual([0, null, null]);
+     70|     expect(x.plan?.lanes.length).toBeGreaterThan(8);
+     71|     for (const l of x.plan?.lanes ?? []) expect(r.f.widths.get(l.id)).…
+       |                                                                       ^
+     72|   }
+     73| }
+ ❯ plannedAgain test/infill/plan/commit.test.ts:86:3
+ ❯ test/infill/plan/commit.test.ts:192:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > a group whose plans all hold is one batch, and so is a district alone
+AssertionError: expected undefined to be 496.01329713956494 // Object.is equality
+
+- Expected:
+496.01329713956494
+
++ Received:
+undefined
+
+ ❯ othersWritten test/infill/plan/commit.test.ts:71:71
+     69|     expect([x.commit, x.today, x.refused]).toEqual([0, null, null]);
+     70|     expect(x.plan?.lanes.length).toBeGreaterThan(8);
+     71|     for (const l of x.plan?.lanes ?? []) expect(r.f.widths.get(l.id)).…
+       |                                                                       ^
+     72|   }
+     73| }
+ ❯ test/infill/plan/commit.test.ts:201:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > today's form at the end (line 2) > a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three
+AssertionError: expected undefined to be 496.01329713956494 // Object.is equality
+
+- Expected:
+496.01329713956494
+
++ Received:
+undefined
+
+ ❯ othersWritten test/infill/plan/commit.test.ts:71:71
+     69|     expect([x.commit, x.today, x.refused]).toEqual([0, null, null]);
+     70|     expect(x.plan?.lanes.length).toBeGreaterThan(8);
+     71|     for (const l of x.plan?.lanes ?? []) expect(r.f.widths.get(l.id)).…
+       |                                                                       ^
+     72|   }
+     73| }
+ ❯ asToday test/infill/plan/commit.test.ts:209:3
+ ❯ test/infill/plan/commit.test.ts:247:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > today's form at the end (line 2) > a proof that refuses and names no edge: no plan is made again, today's form at once, in a group of three
+AssertionError: expected undefined to be 496.01329713956494 // Object.is equality
+
+- Expected:
+496.01329713956494
+
++ Received:
+undefined
+
+ ❯ othersWritten test/infill/plan/commit.test.ts:71:71
+     69|     expect([x.commit, x.today, x.refused]).toEqual([0, null, null]);
+     70|     expect(x.plan?.lanes.length).toBeGreaterThan(8);
+     71|     for (const l of x.plan?.lanes ?? []) expect(r.f.widths.get(l.id)).…
+       |                                                                       ^
+     72|   }
+     73| }
+ ❯ asToday test/infill/plan/commit.test.ts:209:3
+ ❯ test/infill/plan/commit.test.ts:264:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > a record the door refuses > after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, in a group of three
+AssertionError: expected undefined to be 496.01329713956494 // Object.is equality
+
+- Expected:
+496.01329713956494
+
++ Received:
+undefined
+
+ ❯ othersWritten test/infill/plan/commit.test.ts:71:71
+     69|     expect([x.commit, x.today, x.refused]).toEqual([0, null, null]);
+     70|     expect(x.plan?.lanes.length).toBeGreaterThan(8);
+     71|     for (const l of x.plan?.lanes ?? []) expect(r.f.widths.get(l.id)).…
+       |                                                                       ^
+     72|   }
+     73| }
+ ❯ asToday test/infill/plan/commit.test.ts:209:3
+ ❯ test/infill/plan/commit.test.ts:290:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > the edge a block records is the finished net's (line 3) > S8's result of a district has its faces as the stage's end left them, not as they were written (write.ts; round S12, line 1)
+AssertionError: the west field's, read again: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/infill/plan/groups.test.ts:308:89
+    306|     expect(result).toEqual(planned.flatMap((x) => x.plan.blockFaces));
+    307|     expect(result.map((b) => b.block).sort()).toEqual(written.map((b) …
+    308|     expect(result.filter((b) => !written.includes(b)), 'the west field…
+       |                                                                                         ^
+    309|   });
+    310|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > S8's output made of the plan is the arena ladder's (line 1) > two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+AssertionError: expected { …(4) } to strictly equal { …(4) }
+
+- Expected
++ Received
+
+@@ -38454,399 +38454,7 @@
+      ],
+      [
+        "way:art",
+        1000,
+      ],
+-     [
+-       "way:f5aq4mcksb8zs",
+-       454.7010551081613,
+-     ],
+-     [
+-       "way:d7x8egs6c96pv",
+-       406.61885663226496,
+-     ],
+-     [
+-       "way:0gcbk7zcrxtg3",
+-       393.205623815191,
+-     ],
+-     [
+-       "way:8xxrkqdedew04",
+-       374.39396947328225,
+-     ],
+-     [
+-       "way:1xwmb8hx5gwm8",
+-       353.20847095398415,
+-     ],
+-     [
+-       "way:0bq609erepd6x",
+-       353.20847095398415,
+-     ],
+-     [
+-       "way:807preg7qdwnj",
+-       353.20847095398415,
+-     ],
+-     [
+-       "way:d7rm6f8zj0hvs",
+-       367.8199703977721,
+-     ],
+-     [
+-       "way:dsmgffe7satg1",
+-       367.8199703977721,
+-     ],
+-     [
+-       "way:195gnsdkfvxwt",
+-       350.9727451631112,
+-     ],
+-     [
+-       "way:c4feetya17kk4",
+-       350.9727451631112,
+-     ],
+-     [
+-       "way:3y41wck61e103",
+-       365.227426511806,
+-     ],
+-     [
+-       "way:0jrhg5h8whj4f",
+-       361.17986755587646,
+-     ],
+-     [
+-       "way:92f8817fnjnbt",
+-       350.13680583175545,
+-     ],
+-     [
+-       "way:111x81jwjjq49",
+-       360.57093148898355,
+-     ],
+-     [
+-       "way:358m4ap3qfqv8",
+-       360.57093148898355,
+-     ],
+-     [
+-       "way:4w38xfawawj5b",
+-       406.61885663226496,
+-     ],
+-     [
+-       "way:3xdvpw7mskvs5",
+-       384.99932144536103,
+-     ],
+-     [
+-       "way:567evwgkfm2r7",
+-       374.1150724415974,
+-     ],
+-     [
+-       "way:1vvjvakb76z8s",
+-       363.4381265790596,
+-     ],
+-     [
+-       "way:fg59y951bxj8r",
+-       354.2605256973866,
+-     ],
+-     [
+-       "way:db3d43nr72j12",
+-       354.2605256973866,
+-     ],
+-     [
+-       "way:1thb3pekc8f15",
+-       374.1150724415974,
+-     ],
+-     [
+-       "way:67gp87xzzbkbw",
+-       365.62111386257146,
+-     ],
+-     [
+-       "way:0p3vfzy01rv2x",
+-       356.982370215167,
+-     ],
+-     [
+-       "way:0v4bz6a56ssaz",
+-       353.4729149941592,
+-     ],
+-     [
+-       "way:24gnr1ny3kpj9",
+-       353.4729149941592,
+-     ],
+-     [
+-       "way:dqqt09vsa2frj",
+-       359.4708119694093,
+-     ],
+-     [
+-       "way:5c2mq0azm2e6j",
+-       359.4708119694093,
+-     ],
+-     [
+-       "way:1ja0j660199ee",
+-       358.7731848715004,
+-     ],
+-     [
+-       "way:9mb59tvb6p70c",
+-       359.4708119694093,
+-     ],
+-     [
+-       "way:0b2b6dtxbdfe6",
+-       453.26337502428174,
+-     ],
+-     [
+-       "way:bn5jvw1rzys27",
+-       397.3819728027313,
+-     ],
+-     [
+-       "way:0b6gvx7fpp4et",
+-       397.3819728027313,
+-     ],
+-     [
+-       "way:eeqy722jkym7a",
+-       372.5305838709979,
+-     ],
+-     [
+-       "way:axdjbaza911aa",
+-       368.2619251323789,
+-     ],
+-     [
+-       "way:f4cc15rj0w748",
+-       351.70508749673144,
+-     ],
+-     [
+-       "way:4h70x4qjn9cw3",
+-       351.70508749673144,
+-     ],
+-     [
+-       "way:042dghg9rzytv",
+-       358.89618209068743,
+-     ],
+-     [
+-       "way:e2fzst4hg31cv",
+-       352.1098047320351,
+-     ],
+-     [
+-       "way:fmh2v01a6bejz",
+-       352.1098047320351,
+-     ],
+-     [
+-       "way:7pbr1d503cb4r",
+-       365.9348134824175,
+-     ],
+-     [
+-       "way:edek90ahjd8qh",
+-       365.9348134824175,
+-     ],
+-     [
+-       "way:3m7r8bktnrjwe",
+-       351.5279393457369,
+-     ],
+-     [
+-       "way:dzbs0dmzmh7mm",
+-       351.5279393457369,
+-     ],
+-     [
+-       "way:bcv81rzn10v1h",
+-       355.3175478559672,
+-     ],
+-     [
+-       "way:65zymxwrqkge5",
+-       351.6009370341986,
+-     ],
+-     [
+-       "way:cwgzrnvkbqy4h",
+-       397.34934947186576,
+-     ],
+-     [
+-       "way:9vexwf1mycx7g",
+-       361.9575790744236,
+-     ],
+-     [
+-       "way:ftxm6rzjjkfmj",
+-       361.9575790744236,
+-     ],
+-     [
+-       "way:6ek8e0mvkszkj",
+-       361.9575790744236,
+-     ],
+-     [
+-       "way:btm86mn72dc70",
+-       361.93025321623094,
+-     ],
+-     [
+-       "way:amq31e20q3grk",
+-       361.93025321623094,
+-     ],
+-     [
+-       "way:a550h817gq623",
+-       365.192347254177,
+-     ],
+-     [
+-       "way:dapsncfjy4tkm",
+-       365.192347254177,
+-     ],
+-     [
+-       "way:asq3mm82xzbap",
+-       365.192347254177,
+-     ],
+-     [
+-       "way:9248f5x2mx6sp",
+-       361.60164609806804,
+-     ],
+-     [
+-       "way:4fgqhpjn5xzvs",
+-       361.60164609806804,
+-     ],
+-     [
+-       "way:38wnhmkprr4j7",
+-       407.2338493323236,
+-     ],
+-     [
+-       "way:ftnbawwnfncwb",
+-       395.61521227578766,
+-     ],
+-     [
+-       "way:b4f5czrnxpaxs",
+-       372.40077371137716,
+-     ],
+-     [
+-       "way:bwzhbrzhwvp1v",
+-       357.76309748367004,
+-     ],
+-     [
+-       "way:7ff1j3eb10sth",
+-       357.76309748367004,
+-     ],
+-     [
+-       "way:8nvj9r3rbve75",
+-       366.9812244003581,
+-     ],
+-     [
+-       "way:b3cpmk46c6fam",
+-       347.87386276448143,
+-     ],
+-     [
+-       "way:53nrgf88na39v",
+-       347.87386276448143,
+-     ],
+-     [
+-       "way:65f78ptgzhxbz",
+-       366.9812244003581,
+-     ],
+-     [
+-       "way:9gxzepqfx2c07",
+-       368.2195213120172,
+-     ],
+-     [
+-       "way:crv2ygaazxxqh",
+-       356.4672261204888,
+-     ],
+-     [
+-       "way:8ah3f19rgdfat",
+-       356.4672261204888,
+-     ],
+-     [
+-       "way:38zhpkb9q2hs3",
+-       368.16012327516813,
+-     ],
+-     [
+-       "way:ap03eeb6th80q",
+-       368.16012327516813,
+-     ],
+-     [
+-       "way:32yemxb4g33aa",
+-       407.2338493323236,
+-     ],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+    ],
+  }
+
+ ❯ test/infill/plan/write.test.ts:67:41
+     65|     const tables = { interior: drawing(treatment) };
+     66|     const [a, b] = [s8(make(), false, tables), s8(make(), true, tables…
+     67|     expect({ ...b, out: plain(b.out) }).toStrictEqual(a);
+       |                                         ^
+     68|     // Something of each was there.
+     69|     const { infill, lanes, blocks } = b.out;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > S8's output made of the plan is the arena ladder's (line 1) > two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+AssertionError: expected { …(4) } to strictly equal { …(4) }
+
+- Expected
++ Received
+
+@@ -38566,5 +38566,5 @@
+    },
+    "root": "4214929278,2850359577,2681083289,1497996555",
+    "told": [Object],
+    "widths": [Array],
+  }
+
+ ❯ test/infill/plan/write.test.ts:67:41
+     65|     const tables = { interior: drawing(treatment) };
+     66|     const [a, b] = [s8(make(), false, tables), s8(make(), true, tables…
+     67|     expect({ ...b, out: plain(b.out) }).toStrictEqual(a);
+       |                                         ^
+     68|     // Something of each was there.
+     69|     const { infill, lanes, blocks } = b.out;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > S8's output made of the plan is the arena ladder's (line 1) > the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+AssertionError: expected { …(4) } to strictly equal { …(4) }
+
+- Expected
++ Received
+
+@@ -24819,359 +24819,7 @@
+      ],
+      [
+        "way:ant",
+        400,
+      ],
+-     [
+-       "way:f5aq4mcksb8zs",
+-       431.8819128763938,
+-     ],
+-     [
+-       "way:d7x8egs6c96pv",
+-       408.32891850685945,
+-     ],
+-     [
+-       "way:0gcbk7zcrxtg3",
+-       393.68231088264054,
+-     ],
+-     [
+-       "way:8xxrkqdedew04",
+-       360.70671409764793,
+-     ],
+-     [
+-       "way:1xwmb8hx5gwm8",
+-       363.1139847014781,
+-     ],
+-     [
+-       "way:0bq609erepd6x",
+-       343.30975571537283,
+-     ],
+-     [
+-       "way:dgwqs6nx0dgtq",
+-       343.3282819429736,
+-     ],
+-     [
+-       "way:cf6sd1ysb0dj9",
+-       353.72540395316804,
+-     ],
+-     [
+-       "way:bkerngkhfm8mx",
+-       340.1593950726458,
+-     ],
+-     [
+-       "way:0yegm6npn1816",
+-       374.9327509890983,
+-     ],
+-     [
+-       "way:53vmtkr676cgt",
+-       362.0236580756792,
+-     ],
+-     [
+-       "way:aer98h9dmj9nh",
+-       353.513681437663,
+-     ],
+-     [
+-       "way:2z6anzj8bq3e3",
+-       363.3343463459028,
+-     ],
+-     [
+-       "way:5eebzyzxy9pm3",
+-       354.7709627275937,
+-     ],
+-     [
+-       "way:4w38xfawawj5b",
+-       343.10945427565343,
+-     ],
+-     [
+-       "way:3xdvpw7mskvs5",
+-       343.8438943755725,
+-     ],
+-     [
+-       "way:cd4q9h8bm9fgy",
+-       343.48231937055436,
+-     ],
+-     [
+-       "way:159kgrwh074ga",
+-       352.68118585027,
+-     ],
+-     [
+-       "way:b3gqeqrzwy3wk",
+-       379.4525503532416,
+-     ],
+-     [
+-       "way:3w4g9tf2p65c8",
+-       359.5356690723723,
+-     ],
+-     [
+-       "way:djmhdrhym7jrj",
+-       345.713311933088,
+-     ],
+-     [
+-       "way:dp1fwpj356yjg",
+-       356.80360619031455,
+-     ],
+-     [
+-       "way:7vrffpcmjtrme",
+-       345.93075920374906,
+-     ],
+-     [
+-       "way:0xcwsrj1krctf",
+-       369.4502132980424,
+-     ],
+-     [
+-       "way:dqqt09vsa2frj",
+-       359.0441384422765,
+-     ],
+-     [
+-       "way:5c2mq0azm2e6j",
+-       346.42495452186176,
+-     ],
+-     [
+-       "way:1ja0j660199ee",
+-       346.50566916694885,
+-     ],
+-     [
+-       "way:9mb59tvb6p70c",
+-       344.4517013463221,
+-     ],
+-     [
+-       "way:0b2b6dtxbdfe6",
+-       346.65662881249295,
+-     ],
+-     [
+-       "way:bn5jvw1rzys27",
+-       340.7564803182794,
+-     ],
+-     [
+-       "way:0b6gvx7fpp4et",
+-       344.1772532381775,
+-     ],
+-     [
+-       "way:eeqy722jkym7a",
+-       340.0001517365918,
+-     ],
+-     [
+-       "way:axdjbaza911aa",
+-       336.959846525991,
+-     ],
+-     [
+-       "way:f4cc15rj0w748",
+-       376.2372169999175,
+-     ],
+-     [
+-       "way:4h70x4qjn9cw3",
+-       376.2372169999175,
+-     ],
+-     [
+-       "way:ecmnzjdmq3k9n",
+-       361.533023439346,
+-     ],
+-     [
+-       "way:ep95228v9bm1m",
+-       351.6426158132655,
+-     ],
+-     [
+-       "way:f2dsexyjd8hth",
+-       347.74430133767964,
+-     ],
+-     [
+-       "way:00zzysm7gv2ck",
+-       341.5136484553433,
+-     ],
+-     [
+-       "way:7aenabyben9f4",
+-       346.6421816511393,
+-     ],
+-     [
+-       "way:fjaw4er4tda49",
+-       346.6421816511393,
+-     ],
+-     [
+-       "way:5ys8rv1kp8t24",
+-       346.5579053227291,
+-     ],
+-     [
+-       "way:c4w9pnxx9c1r1",
+-       376.2372169999175,
+-     ],
+-     [
+-       "way:9x6v0mnz7qwpq",
+-       364.315219348796,
+-     ],
+-     [
+-       "way:e8cen2btgk47a",
+-       346.81879736341403,
+-     ],
+-     [
+-       "way:7nfxfxk6kzwgk",
+-       342.9634672462154,
+-     ],
+-     [
+-       "way:av89qmv85e5wp",
+-       352.48906209901634,
+-     ],
+-     [
+-       "way:38e3p30h0478a",
+-       355.8380471561693,
+-     ],
+-     [
+-       "way:a550h817gq623",
+-       355.8380471561693,
+-     ],
+-     [
+-       "way:dapsncfjy4tkm",
+-       343.04394581538406,
+-     ],
+-     [
+-       "way:5p5fp5dj3f7cx",
+-       422.6557172069825,
+-     ],
+-     [
+-       "way:707syb9nkxe1d",
+-       381.0463524257783,
+-     ],
+-     [
+-       "way:aj3eza98mg907",
+-       377.64112117431625,
+-     ],
+-     [
+-       "way:6zd8f632wz320",
+-       354.6707860819354,
+-     ],
+-     [
+-       "way:edrb3t0w1zzb7",
+-       355.25225907974686,
+-     ],
+-     [
+-       "way:2yzg85a99eqht",
+-       347.3071756399403,
+-     ],
+-     [
+-       "way:58me7qhb33jxd",
+-       353.3737741913905,
+-     ],
+-     [
+-       "way:1b9drkfrz41ys",
+-       345.3558563137391,
+-     ],
+-     [
+-       "way:a7bkayxn25wfn",
+-       340.4491393718418,
+-     ],
+-     [
+-       "way:83j5zprjpahq6",
+-       351.47282483842775,
+-     ],
+-     [
+-       "way:fnbp5v2m3bt5a",
+-       375.8592670673173,
+-     ],
+-     [
+-       "way:2b4kpw0bw4hvb",
+-       356.45411803801534,
+-     ],
+-     [
+-       "way:fvca1mjd8xfzs",
+-       351.92266108882677,
+-     ],
+-     [
+-       "way:4942rckdr8bp4",
+-       346.1427094735394,
+-     ],
+-     [
+-       "way:dbspdzwx62y1m",
+-       351.62315131383616,
+-     ],
+-     [
+-       "way:8apj9xgesa2wt",
+-       351.7824063319528,
+-     ],
+-     [
+-       "way:ecf6djn8a6hpe",
+-       393.96898455338226,
+-     ],
+-     [
+-       "way:530p97bhwys9c",
+-       384.66194327257085,
+-     ],
+-     [
+-       "way:9cktrvt5cb23j",
+-       370.2335288019474,
+-     ],
+-     [
+-       "way:8m1dcg550fgax",
+-       349.33916912057055,
+-     ],
+-     [
+-       "way:32vmh9yb65sf2",
+-       348.8651078750001,
+-     ],
+-     [
+-       "way:5ymf093e0r18x",
+-       360.06612809694565,
+-     ],
+-     [
+-       "way:fw6br3qtcgzfn",
+-       355.12792894912303,
+-     ],
+-     [
+-       "way:bxrmrvgcegshd",
+-       349.15287224762994,
+-     ],
+-     [
+-       "way:5vf8zh737j44x",
+-       348.85415348349886,
+-     ],
+-     [
+-       "way:7gyp0zyy0b8aw",
+-       349.4716493704872,
+-     ],
+-     [
+-       "way:bz0m6np14krg8",
+-       385.3499274963009,
+-     ],
+-     [
+-       "way:e71x8pehdwve2",
+-       345.4913835339124,
+-     ],
+-     [
+-       "way:4cny9x1y70qm6",
+-       346.18998331601415,
+-     ],
+-     [
+-       "way:9fm6q4f7pgj07",
+-       349.32355259701393,
+-     ],
+-     [
+-       "way:de2cpxxrk6zrg",
+-       344.8832058550978,
+-     ],
+-     [
+-       "way:2cp0sdv189r88",
+-       378.78897871621473,
+-     ],
+-     [
+-       "way:9r43mjd6wh6fa",
+-       353.9697328659545,
+-     ],
+-     [
+-       "way:5nmgyjdaeym19",
+-       348.52784929181945,
+-     ],
+-     [
+-       "way:d4vdvfe9j9xxy",
+-       352.77731287017986,
+-     ],
+-     [
+-       "way:2s3n4vsvx3enn",
+-       354.20829394579846,
+-     ],
+-     [
+-       "way:9zdzb0kswsmpz",
+-       344.06142106876916,
+-     ],
+-     [
+-       "way:b3w38r76vf7m9",
+-       354.4267031006156,
+-     ],
+    ],
+  }
+
+ ❯ test/infill/plan/write.test.ts:67:41
+     65|     const tables = { interior: drawing(treatment) };
+     66|     const [a, b] = [s8(make(), false, tables), s8(make(), true, tables…
+     67|     expect({ ...b, out: plain(b.out) }).toStrictEqual(a);
+       |                                         ^
+     68|     // Something of each was there.
+     69|     const { infill, lanes, blocks } = b.out;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  10 failed | 35 passed (45)
+   Start at  12:14:12
+   Duration  31.90s (tests 84%, transform 10%, import 6%)
+

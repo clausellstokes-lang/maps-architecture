@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/ladders/rungs-growth.test.ts (12 tests) 48854ms
+   ✓ the plain chain (1)
+     ✓ plain/chain — the small flat town through S6 and the fields: no stage code at all 6837ms
+   ✓ F-WALL’s gate rungs and F-WORK on S3’s slice (3)
+     ✓ wall/redraw — two picks at one node: the later is re-drawn from its next candidate, and both stand 2284ms
+     ✓ wall/drop — the later pick ranks only the same node: three re-draws, then dropped and reported 2338ms
+     ✓ work/route-s3 — route.nodes’ limit 1: every gate route unserved, work_cut with the count 1860ms
+   ✓ F-NUM, F-WORK and F-BUDGET-STAGE on S5’s Stage objects (6)
+     ✓ growth/re-propose — proposal 2 refused E_BELOW_MIN_EDGE at attempt 0: re-proposed from the next attempt stream, and it stands 4741ms
+     ✓ growth/reject — proposal 2 refused at every attempt: re-proposed once, then rejected with a report line 4499ms
+     ✓ work/growth — growth.proposals floor 12: the queue closes at 12, work_cut with the count 4400ms
+     ✓ budget/top-up — stage 3 (unwalled) short by 30 %: one top-up, its shortfall reported 4595ms
+     ✓ budget/accept — stage 3 (unwalled) short by 75 %: one top-up, then the shortfall left accepted and reported (§5.2’s order; notes row 3) 4632ms
+     ✓ budget/accept, the walled form — stage 1 (walled) short by 50 %: its top-up is M1’s, the shortfall accepted and reported 2275ms
+   ✓ F-WORK on S6’s Stage object and the fields’ pass 1 (2)
+     ✓ work/grower — grower.turns floor 5: the grower stops at 5 turns, the leftover rule assigns the rest, work_cut 5205ms
+     ✓ work/fields — field.cells floor 1 000: the fields one step coarser, work_cut with the count 5180ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  00:40:01
+   Duration  53.63s (tests 91%, transform 7%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_testkit_test_ladders_rungs-growth.json

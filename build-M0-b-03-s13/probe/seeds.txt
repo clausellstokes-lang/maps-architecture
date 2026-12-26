@@ -1,0 +1,197 @@
+bend 2 gap 1000 1344 ok false
+bend 3 gap 1000 1341 ok false
+split plan 1 splits 12 target 1 outside 1 areas 1155/1155 seeds 2 spined 12
+bend 6 gap 1000 1000 ok true
+split plan 2 splits 12 target 0 spined 12
+bend 8 gap 1000 1000.2761107546285 ok true
+split plan 3 splits 9 target 0 spined 9
+bend 10 gap 1000 1000 ok true
+bend 11 gap 1000 1000 ok true
+bend 12 gap 1000 1120.4966326003996 ok false
+split plan 4 splits 10 target 1 outside 1 areas 1155/1155 seeds 2 spined 10
+split plan 5 splits 8 target 0 spined 8
+bend 15 gap 1000 1000 1377.0585133444074 ok true
+bend 16 gap 1000 1000 1470.3537429403696 ok true
+bend 17 gap 1000 1000 1208.8184407880926 ok true
+bend 18 gap 1000 1000.2761107546285 ok true
+split plan 6 splits 9 target 0 spined 9
+bend 19 gap 1000 1000 ok true
+bend 20 gap 1000 1000 ok true
+bend 21 gap 1000 1000 ok true
+split plan 7 splits 10 target 0 spined 10
+bend 23 gap 1000 1034 ok false
+split plan 8 splits 11 target 0 spined 11
+bend 25 gap 1000 1000 ok true
+bend 26 gap 1000 1000 ok true
+bend 27 gap 1000 1269 ok false
+bend 28 gap 1000 1000 ok true
+bend 29 gap 1000 1000 ok true
+split plan 9 splits 12 target 1 outside 1 areas 1155/1155 seeds 2 spined 12
+bend 31 gap 1000 1000 1233.514186548442 ok true
+bend 32 gap 1000 1000 1334.0124030411498 ok true
+split plan 10 splits 17 target 1 outside 1 areas 1155/1155 seeds 2 spined 17
+bend 34 gap 1000 1002 ok true
+bend 35 gap 1000 1000 ok true
+bend 36 gap 1000 1000 ok true
+bend 38 gap 1000 1000 ok true
+split plan 11 splits 14 target 0 spined 14
+bend 39 gap 1000 1071 ok false
+split plan 12 splits 8 target 1 outside 1 areas 1155/1155 seeds 2 spined 8
+bend 41 gap 1000 1000 ok true
+bend 43 gap 1000 1000 ok true
+bend 44 gap 1000 1000 ok true
+split plan 13 splits 12 target 0 spined 12
+bend 45 gap 1000 1038 ok false
+bend 46 gap 1000 1000 ok true
+split plan 14 splits 10 target 0 spined 10
+bend 47 gap 1000 1000.2761107546285 ok true
+bend 48 gap 1000 1000 ok true
+split plan 15 splits 13 target 1 outside 1 areas 1155/1155 seeds 2 spined 13
+bend 50 gap 1000 1000 ok true
+bend 51 gap 1000 1132 ok false
+bend 52 gap 1000 1000 1107.4627402969963 ok true
+bend 53 gap 1000 1000.2761107546285 ok true
+split plan 16 splits 10 target 1 outside 1 areas 1155/1155 seeds 2 spined 10
+bend 54 gap 1000 1000 ok true
+bend 55 gap 1000 1000 1014.167511309257 ok true
+split plan 17 splits 9 target 1 outside 1 areas 1155/1155 seeds 2 spined 9
+bend 58 gap 1000 1000 ok true
+split plan 18 splits 9 target 0 spined 9
+bend 59 gap 1000 1115 ok false
+bend 61 gap 1000 1000 ok true
+split plan 19 splits 11 target 0 spined 11
+bend 62 gap 1000 1331 ok false
+split plan 20 splits 10 target 1 outside 1 areas 1155/1155 seeds 2 spined 10
+bend 66 gap 1000 1256 1113.2936921164364 ok false
+split plan 21 splits 12 target 1 outside 1 areas 1155/1155 seeds 2 spined 12
+bend 69 gap 1000 1074.7065537775525 ok false
+bend 70 gap 1000 1000.2761107546285 ok true
+bend 71 gap 1000 1000 ok true
+split plan 22 splits 14 target 0 spined 14
+bend 74 gap 1000 1396 ok false
+bend 75 gap 1000 1000.2761107546285 1000 ok true
+split plan 23 splits 13 target 1 outside 1 areas 1155/1155 seeds 2 spined 13
+bend 77 gap 1000 1000 ok true
+bend 78 gap 1000 1000 ok true
+split plan 24 splits 10 target 1 outside 1 areas 1145/1145 seeds 2 spined 10
+bend 80 gap 1000 1000 1198.528475179368 ok true
+bend 81 gap 1000 1000 ok true
+split plan 25 splits 12 target 1 outside 1 areas 1155/1155 seeds 2 spined 12
+bend 86 gap 1000 1000 ok true
+split plan 26 splits 14 target 0 spined 14
+split plan 27 splits 11 target 1 outside 1 areas 1155/1155 seeds 2 spined 11
+bend 89 gap 1000 1080.537505351349 ok false
+bend 90 gap 1000 1065 ok false
+bend 92 gap 1000 1080 1247.4055841652043 ok false
+split plan 28 splits 13 target 1 outside 1 areas 1155/1155 seeds 2 spined 13
+bend 93 gap 1000 1034 ok false
+bend 94 gap 1000 1257 1000.2761107546285 ok true
+split plan 29 splits 7 target 0 spined 7
+bend 95 gap 1000 1000.2761107546285 ok true
+bend 96 gap 1000 1000 1030.2884973475047 ok true
+split plan 30 splits 8 target 0 spined 8
+bend 98 gap 1000 1000 1202.1299581653166 ok true
+bend 99 gap 1000 1450 ok false
+bend 100 gap 1000 1239 ok false
+split plan 31 splits 11 target 0 spined 11
+bend 101 gap 1000 1000 ok true
+bend 103 gap 1000 1235.7436804950958 ok false
+bend 104 gap 1000 1008 1000.2761107546285 ok true
+split plan 32 splits 13 target 1 outside 1 areas 1155/1155 seeds 2 spined 13
+bend 106 gap 1000 1223 1431.7665509731833 ok false
+bend 107 gap 1000 1000 ok true
+split plan 33 splits 15 target 1 outside 1 areas 1155/1155 seeds 2 spined 15
+bend 110 gap 1000 1000 1000.2761107546285 ok true
+split plan 34 splits 12 target 0 spined 12
+bend 113 gap 1000 1218.2508249943858 ok false
+bend 114 gap 1000 1000 ok true
+bend 115 gap 1000 1154.9680463451696 1069 ok false
+split plan 35 splits 11 target 1 outside 1 areas 1155/1155 seeds 2 spined 11
+bend 116 gap 1000 1000 1000.2761107546285 ok true
+bend 117 gap 1000 1386 ok false
+bend 120 gap 1000 1000 ok true
+split plan 36 splits 13 target 1 outside 1 areas 1155/1155 seeds 2 spined 13
+split plan 37 splits 12 target 1 outside 1 areas 1155/1155 seeds 2 spined 12
+split plan 38 splits 16 target 0 spined 16
+split plan 39 splits 7 target 0 spined 7
+split plan 40 splits 15 target 0 spined 15
+split plan 41 splits 10 target 1 outside 1 areas 1155/1155 seeds 2 spined 10
+split plan 42 splits 11 target 1 outside 1 areas 1155/1155 seeds 2 spined 11
+split plan 43 splits 7 target 0 spined 7
+split plan 44 splits 8 target 1 outside 1 areas 1155/1155 seeds 2 spined 8
+split plan 45 splits 7 target 0 spined 7
+split plan 46 splits 6 target 0 spined 6
+split plan 47 splits 18 target 1 outside 1 areas 1145/1145 seeds 2 spined 18
+split plan 48 splits 12 target 0 spined 12
+split plan 49 splits 4 target 0 spined 4
+split plan 50 splits 15 target 0 spined 15
+split plan 51 splits 9 target 0 spined 9
+split plan 52 splits 12 target 0 spined 12
+split plan 53 splits 13 target 1 outside 1 areas 1155/1155 seeds 2 spined 13
+split plan 54 splits 15 target 0 spined 15
+split plan 55 splits 4 target 0 spined 4
+split plan 56 splits 10 target 1 outside 1 areas 1155/1155 seeds 2 spined 10
+split plan 57 splits 8 target 0 spined 8
+split plan 58 splits 12 target 0 spined 12
+split plan 59 splits 10 target 0 spined 10
+split plan 60 splits 10 target 1 outside 1 areas 1155/1155 seeds 2 spined 10
+split arena 1 splits 3 target 0 spined 3
+split arena 2 splits 8 target 0 spined 8
+split arena 3 splits 3 target 0 spined 3
+split arena 4 splits 5 target 0 spined 5
+split arena 5 splits 7 target 0 spined 7
+split arena 6 splits 5 target 0 spined 5
+split arena 7 splits 5 target 0 spined 5
+split arena 8 splits 8 target 0 spined 8
+split arena 9 splits 5 target 0 spined 5
+split arena 10 splits 8 target 0 spined 8
+split arena 11 splits 7 target 0 spined 7
+split arena 12 splits 4 target 0 spined 4
+split arena 13 splits 8 target 0 spined 8
+split arena 14 splits 8 target 0 spined 8
+split arena 15 splits 5 target 1 outside 1 areas 1155/1155 seeds 2 spined 5
+split arena 16 splits 8 target 1 outside 1 areas 1155/1155 seeds 2 spined 8
+split arena 17 splits 8 target 0 spined 8
+split arena 18 splits 8 target 0 spined 8
+split arena 19 splits 5 target 0 spined 5
+split arena 20 splits 4 target 0 spined 4
+split arena 21 splits 7 target 1 outside 1 areas 1155/1155 seeds 2 spined 7
+split arena 22 splits 6 target 0 spined 6
+split arena 23 splits 4 target 1 outside 1 areas 1155/1155 seeds 2 spined 4
+split arena 24 splits 3 target 0 spined 3
+split arena 25 splits 9 target 0 spined 9
+split arena 26 splits 8 target 0 spined 8
+split arena 27 splits 6 target 0 spined 6
+split arena 28 splits 9 target 0 spined 9
+split arena 29 splits 1 target 0 spined 1
+split arena 30 splits 6 target 0 spined 6
+split arena 31 splits 6 target 0 spined 6
+split arena 32 splits 6 target 0 spined 6
+split arena 33 splits 12 target 1 outside 1 areas 1155/1155 seeds 2 spined 12
+split arena 34 splits 8 target 0 spined 8
+split arena 35 splits 5 target 0 spined 5
+split arena 36 splits 4 target 0 spined 4
+split arena 37 splits 9 target 1 outside 1 areas 1155/1155 seeds 2 spined 9
+split arena 38 splits 5 target 0 spined 5
+split arena 39 splits 3 target 0 spined 3
+split arena 40 splits 8 target 0 spined 8
+split arena 41 splits 6 target 0 spined 6
+split arena 42 splits 5 target 0 spined 5
+split arena 43 splits 6 target 0 spined 6
+split arena 44 splits 5 target 0 spined 5
+split arena 45 splits 9 target 0 spined 9
+split arena 46 splits 4 target 0 spined 4
+split arena 47 splits 9 target 1 outside 1 areas 1145/1145 seeds 2 spined 9
+split arena 48 splits 4 target 0 spined 4
+split arena 49 splits 5 target 0 spined 5
+split arena 50 splits 5 target 0 spined 5
+split arena 51 splits 9 target 0 spined 9
+split arena 52 splits 9 target 0 spined 9
+split arena 53 splits 4 target 1 outside 1 areas 1155/1155 seeds 2 spined 4
+split arena 54 splits 3 target 0 spined 3
+split arena 55 splits 4 target 0 spined 4
+split arena 56 splits 4 target 0 spined 4
+split arena 57 splits 8 target 1 outside 1 areas 1155/1155 seeds 2 spined 8
+split arena 58 splits 4 target 0 spined 4
+split arena 59 splits 6 target 0 spined 6
+split arena 60 splits 6 target 0 spined 6

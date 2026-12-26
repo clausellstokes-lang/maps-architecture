@@ -1,0 +1,80 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/determinism/spike.test.ts (7 tests) 21557ms
+   ✓ an un-instrumented run (1)
+     ✓ is runBase: the same roots at every stage, the same root and report 8966ms
+   ✓ the oracle after every batch (2)
+     ✓ compares every committed batch and finds the maintained root equal to the recomputed one; the run is unchanged 2880ms
+     ✓ misses at the batch after which a vertex was moved behind the digest's back (a negative control) 2542ms
+   ✓ op order (3)
+     ✓ permutes every declared batch of two ops or more and gives the same roots at every stage 2767ms
+     ✓ is seen when a switch really changes a batch (an op dropped: a negative control) 2076ms
+     ✓ renumbers the arena's slots before S1, derives on the renumbered arena, and gives the same roots 2312ms
+ ✓ |bench| test/determinism/stages.test.ts (5 tests) 11113ms
+   ✓ a seed through the table (2)
+     ✓ gives each stage the run's own digest there, derives each spike once, and leaves the switches to the carry 11098ms
+ ✓ |bench| test/fusion-ng/entry.test.ts (8 tests) 65ms
+ ✓ |bench| test/fusion-ng/gate.test.ts (3 tests) 26777ms
+   ✓ the gate re-run through M0-c-06's entry (3)
+     ✓ seed 1, both runs, the test size: M0-c-06's report shape as its entry wrote it, its bars, the tables loaded, nothing refused; M0-c-06's summary untouched (N-03) 26762ms
+ ❯ |bench| test/fusion-ng/phase-a.test.ts (3 tests | 1 failed) 16434ms
+   ❯ phase a on the fixture (seed 1, the test size) (3)
+     × the seed's doc: every working block of S8 with its district, band, depth class and interior; the wall; the junction row equal to M0-c-06's measure 16279ms
+     ✓ through the entry: the junction row judged against the planted band, M0-c-06's verdict beside it, nothing refused; the report reproduces byte for byte 98ms
+     ✓ --summary writes the run item's numbers-only summary with its reviewed block; the parity CLI re-reads it as our side and gives the report's rows 54ms
+ ❯ |bench| test/fusion-ng/phase-b.test.ts (6 tests | 1 failed) 1007ms
+   ✓ phase b: the loader's refusals stop the run naming the file and the record (exit 2, C-0101) (1)
+     ✓ a missing ng-faces.json, a missing baselines.json, a refused face record, a refused hood, a row lacking provenance 18ms
+   ❯ phase b: S8 on synthetic hood outlines (5)
+     ✓ each hood runs as one district through S1 + S8: its blocks, its lanes, the outline as the arena holds it with every lane junction on it 948ms
+     × a recalibrated cut table reaches S8 in the real hood stage (S8Input.tables.cut, C-0442 (6)): the shipped table given explicitly changes nothing, settings.flattenM 30 changes the hood's lanes and blocks 11ms
+     ✓ the report carries the block-area and junction-degree distributions, judged by the band rule; NG's own areas beside; nothing refused 21ms
+     ✓ a hood larger than the frame is not run: the run clause fails and the census names it (lawful input, a finding) 4ms
+     ✓ the seed docs keep each hood apart (a whole x step per hood), and a refused run measures nothing 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/fusion-ng/phase-a.test.ts > phase a on the fixture (seed 1, the test size) > the seed's doc: every working block of S8 with its district, band, depth class and interior; the wall; the junction row equal to M0-c-06's measure
+AssertionError: expected 0.457 to be 0.45 // Object.is equality
+
+- Expected
++ Received
+
+- 0.45
++ 0.457
+
+ ❯ test/fusion-ng/phase-a.test.ts:80:46
+     78|       expect(v.ours, band).toBeCloseTo(deep.filter((b) => b.interior =…
+     79|     }
+     80|     expect(beside['modest']?.target ?? 0.45).toBe(0.45);
+       |                                              ^
+     81|   });
+     82|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |bench| test/fusion-ng/phase-b.test.ts > phase b: S8 on synthetic hood outlines > a recalibrated cut table reaches S8 in the real hood stage (S8Input.tables.cut, C-0442 (6)): the shipped table given explicitly changes nothing, settings.flattenM 30 changes the hood's lanes and blocks
+AssertionError: expected [ 3, 30 ] to deeply equal [ 2, 30 ]
+
+- Expected
++ Received
+
+  [
+-   2,
++   3,
+    30,
+  ]
+
+ ❯ test/fusion-ng/phase-b.test.ts:129:64
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 30 passed (32)
+   Start at  07:38:43
+   Duration  89.83s (tests 87%, transform 8%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/others10/chunk-003.json

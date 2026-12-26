@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1393069155 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1393069155 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/pipeline/base/table.test.ts (23 tests | 1 failed) 252ms
+   ❯ the strategies the base registers by name (§4.12, §14) (1)
+     × terrain 'base' and 'flat', river 'base', enceinte 'base', network 'base', fabric 'bent-cut' — the items' own exports 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/pipeline/base/table.test.ts > the strategies the base registers by name (§4.12, §14) > terrain 'base' and 'flat', river 'base', enceinte 'base', network 'base', fabric 'bent-cut' — the items' own exports
+AssertionError: expected { …(3) } to be { …(4) } // Object.is equality
+
+- Expected
++ Received
+
+  {
+    "levelledUnits": [Function levelledUnits],
+    "partition": [Function partition],
+-   "partitionAll": [Function partitionAll],
+    "terracedEdges": true,
+  }
+
+ ❯ test/pipeline/base/table.test.ts:194:40
+    192|     expect(reg.enceinte.get('base')).toBe(baseEnceinte);
+    193|     expect(reg.network.get('base')).toBe(baseNetwork);
+    194|     expect(reg.fabric.get('bent-cut')).toBe(PlannedFabric);
+       |                                        ^
+    195|     expect([...reg.terrain.keys()].sort()).toEqual(['base', 'flat']);
+    196|     expect(reg.hooks.size).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+   Start at  04:45:02
+   Duration  6.14s (transform 83%, import 12%, tests 4%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.89s · 83% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

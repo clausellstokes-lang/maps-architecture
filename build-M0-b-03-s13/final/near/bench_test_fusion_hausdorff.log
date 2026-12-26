@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/fusion/hausdorff.test.ts (12 tests) 93701ms
+   ✓ S8 ≡ S9 on the flat fixture (the test size) (5)
+     ✓ a planted 1 cm shift of one vertex of every working block fails the check (exact share 0 < the floor); a 1 m shift breaks the bound 32986ms
+     ✓ the census’s positive control (hardening round S1, notes row 3): a refused S9 union and a kerb read off every face are each counted where the run met them, and every block they touch reads beyond the bound 11272ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  00:32:15
+   Duration  99.51s (tests 94%, transform 5%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/bench_test_fusion_hausdorff.json

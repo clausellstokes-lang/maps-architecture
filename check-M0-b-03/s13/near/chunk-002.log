@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/fusion/pieces.test.ts (2 tests) 1096ms
+   ✓ a block with a list of its land is compared piece by piece (LINE 6) (2)
+     ✓ a block split by a back lane: each half with its own edge 515ms
+     ✓ a block with a further part: the block with its own edge, the part with its own 573ms
+ ✓ |bench| test/fusion/ramp.test.ts (4 tests) 18ms
+ ✓ |bench| test/fusion/report.test.ts (19 tests) 65788ms
+   ✓ the harness reproduces its report byte for byte (seeded) (1)
+     ✓ two runs of seed 1 (both runs, the test size) give the same report bytes; seed 2 another 65738ms
+ ✓ |bench| test/fusion/restart.test.ts (2 tests) 23787ms
+   ✓ the restart assertion (2)
+     ✓ a plain run counts 0 restarts: every registered stage ran once, S5 once per growth stage 10571ms
+     ✓ fires on a planted restart: a scratch stage that derives the whole map again 13212ms
+ ✓ |bench| test/fusion/stagework.test.ts (6 tests) 46321ms
+ ✓ |bench| test/fusion/timing.test.ts (3 tests) 5997ms
+   ✓ the fusion gate’s time clause: the harness and its record (judged only in the timing phase) (3)
+     ✓ times the fusion run in one stamped batch: the median S4 + S5 + S8 and the R12-4 rows; built readings are re-queued 3378ms
+     ✓ a contended result (no reference score) is re-queued, never a pass or a miss 2615ms
+
+ Test Files  6 passed (6)
+      Tests  36 passed (36)
+   Start at  05:54:43
+   Duration  153.33s (tests 94%, transform 3%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/near/chunk-002.json

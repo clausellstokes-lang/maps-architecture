@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1460874891 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1460874891 draws the same cases (Q96, C-0057)
+ ❯ |bench| test/bentcut/signature.test.ts (18 tests | 1 failed) 5509ms
+   ❯ the replay (7)
+     × a lane of a plan that was refused is not measured: the one laid in its place is, though it has its id (M0-b-03 S13) 105ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/bentcut/signature.test.ts > the replay > a lane of a plan that was refused is not measured: the one laid in its place is, though it has its id (M0-b-03 S13)
+AssertionError: expected [ +0, 7 ] to deeply equal [ 7, +0 ]
+
+- Expected
++ Received
+
+  [
+-   7,
+    0,
++   7,
+  ]
+
+ ❯ test/bentcut/signature.test.ts:254:49
+    252|     expect(r.report.rungs.filter((x) => x.rung === 'commit').map((x) =…
+    253|     expect(r.counts.planner).toBeGreaterThan(3);
+    254|     expect([r.counts.matched, r.counts.missed]).toEqual([r.counts.plan…
+       |                                                 ^
+    255|     expect(r.counts.planner + r.counts.fallback + r.counts.deep).toBe(…
+    256|     expect(r.counts.cuts).toBe(r.report.lanes);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  04:59:04
+   Duration  12.06s (tests 47%, transform 44%, import 9%)
+
+  Transform  |bench| transforming modules took 5.16s · 44% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

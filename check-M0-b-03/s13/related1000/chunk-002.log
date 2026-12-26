@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/fusion/ramp.test.ts (4 tests) 23ms
+ ✓ |bench| test/fusion/report.test.ts (19 tests) 69925ms
+   ✓ the harness reproduces its report byte for byte (seeded) (1)
+     ✓ two runs of seed 1 (both runs, the test size) give the same report bytes; seed 2 another 69860ms
+ ✓ |bench| test/fusion/restart.test.ts (2 tests) 25318ms
+   ✓ the restart assertion (2)
+     ✓ a plain run counts 0 restarts: every registered stage ran once, S5 once per growth stage 11616ms
+     ✓ fires on a planted restart: a scratch stage that derives the whole map again 13699ms
+ ✓ |bench| test/fusion/stagework.test.ts (6 tests) 49333ms
+ ✓ |bench| test/fusion/timing.test.ts (3 tests) 6992ms
+   ✓ the fusion gate’s time clause: the harness and its record (judged only in the timing phase) (3)
+     ✓ times the fusion run in one stamped batch: the median S4 + S5 + S8 and the R12-4 rows; built readings are re-queued 4129ms
+     ✓ a contended result (no reference score) is re-queued, never a pass or a miss 2858ms
+stdout | test/plan-first/judge-towns.test.ts > every judgement of twelve towns is its original to the bit > all five asked
+plan-first, the judge on towns: {"interiorOf":1266,"judgeCut":1993,"underFloor":2442,"needleSuspected":2441,"poleOf":135}
+
+ ✓ |bench| test/plan-first/judge-towns.test.ts (13 tests) 34629ms
+   ✓ every judgement of twelve towns is its original to the bit (13)
+     ✓ fusion 1 4096ms
+     ✓ fusion 2 2665ms
+     ✓ fusion 3 2518ms
+     ✓ fusion 4 2476ms
+     ✓ fusion 5 2689ms
+     ✓ fusion 6 2501ms
+     ✓ integrated 1 3292ms
+     ✓ integrated 2 2999ms
+     ✓ integrated 3 2862ms
+     ✓ integrated 4 2904ms
+     ✓ integrated 5 2879ms
+     ✓ integrated 6 2739ms
+
+ Test Files  6 passed (6)
+      Tests  47 passed (47)
+   Start at  06:47:34
+   Duration  198.17s (tests 94%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/related1000/chunk-002.json

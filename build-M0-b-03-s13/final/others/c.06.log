@@ -1,0 +1,59 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/dmath/readers.test.ts (6 tests) 14ms
+ ✓ |kernel| test/dmath/properties.test.ts (7 tests) 29ms
+ ✓ |kernel| test/facade/facade.test.ts (55 tests) 2256ms
+   ✓ every writer on the façade is its module's writer (a twin arena each) (18)
+     ✓ the twins cover §3.4's seventeen writers, and they tell the writers apart (no two give one outcome) 358ms
+   ✓ the keyed and levelled doors forward their level and arguments (L0 … L4, non-default arguments) (8)
+     ✓ offsetFace forwards non-uniform per-edge distances and insetRing its dCm (values that change the answer) 416ms
+ ✓ |kernel| test/digest/levelDigest.test.ts (94 tests) 3932ms
+   ✓ the update on slots: many operations in one batch, slots freed and taken again (C-0569) (16)
+     ✓ 200 lanes cut by splitFace: in one batch, and in 200 batches, the digests are the recomputed ones and each other's 918ms
+stdout | test/arr/bands/shadow.test.ts > LINES 3 – 5: the shadow serves nothing — each read off and on, equal in all it served, wrote and counted > a corpus slice: B-FUZZ chord networks (10), every live L1 face, and the children of three S8-style cuts per network
+SHADOW corpus: 10 networks, 108 reads compared off / on, 32 cut children
+
+ ✓ |kernel| test/arr/bands/shadow.test.ts (9 tests) 3615ms
+   ✓ LINE 1: the hook — one start, then one done, per read (kerb.ts setReadShadow; a recording ReadShadow, no shadow.ts) (5)
+     ✓ every read of line 8's fixtures: start, then done (readKerb and kerb()) 548ms
+     ✓ a FAITHFUL-TAKEN read (hardening-s17.test.ts's MQ2 network, face 3; and row 127's network of hardening-s16.test.ts): done's read.k is the returned KerbRead.region, its census 'taken' 459ms
+   ✓ LINES 3 – 5: the shadow serves nothing — each read off and on, equal in all it served, wrote and counted (4)
+     ✓ every live L1 face of line 8's fixtures 894ms
+     ✓ a corpus slice: B-FUZZ chord networks (10), every live L1 face, and the children of three S8-style cuts per network 1607ms
+ ✓ |kernel| test/arr/booleans-buffers/growth.test.ts (3 tests) 760ms
+   ✓ the scratch overlay reads the vertex columns after its last allocation (N-53 (5)) (3)
+     ✓ booleans, buffer, offsetFace and insetRing under planted growth equal their default-size results 661ms
+ ✓ |kernel| test/arr/booleans-buffers/inset-bisection.test.ts (3 tests) 96ms
+ ✓ |kernel| test/arr/booleans-buffers/booleans.test.ts (30 tests) 4793ms
+   ✓ a property over random rectangles (inclusion–exclusion within the split tolerance of §3.7) (1)
+     ✓ area(A ∪ B) + area(A ∩ B) = area(A) + area(B), and xor = union − intersection 4223ms
+ ✓ |kernel| test/arr/booleans-buffers/buffer.test.ts (28 tests) 6891ms
+   ✓ a property over random chains: valid output covering every chain point, inside the half-width (4)
+     ✓ every output ring simple, outer rings counter-clockwise, every vertex within 2 w (+ √2 · attractCm when attracted) of the chain 5904ms
+     ✓ Q211: the chain the scratch overlay finds no route on gives one ring that holds every clause 674ms
+ ✓ |kernel| test/arr/booleans-buffers/offset-inset.test.ts (22 tests) 4584ms
+   ✓ §13.1 properties (2)
+     ✓ insetRing empties monotonically: each inset inside the one before, the area never growing, once collapsed always collapsed 1197ms
+     ✓ offset(−d) ∘ offset(+d) ⊆ original (within the snap, perimeter × 1 cm; within perimeter × √2 · attractCm where a step moved a feature, §3.7 — the perimeter of both sets) 2507ms
+ ✓ |kernel| test/arr/booleans-buffers/onepass.test.ts (21 tests) 3497ms
+   ✓ a crossing is rounded once, to its nearest lattice point, a half away from zero (§3.2 (1)) (3)
+     ✓ equals the exact quotient at every size up to the lattice’s edge, whichever segment comes first and whichever way each runs 339ms
+   ✓ the region is what the operands’ own winding numbers say, and its rings are valid (1)
+     ✓ over random operands, every operation and both fill rules 1933ms
+   ✓ the operands’ order: rings permuted or started elsewhere give the same bytes (1)
+     ✓ over random operands at every size 557ms
+   ✓ one operand, two, five; one reader, several (2)
+     ✓ several readers in one call get what one call each gives, at k = 1, 2 and 5, under both rules 455ms
+ ✓ |kernel| test/arr/booleans-buffers/second-try.test.ts (11 tests) 2545ms
+   ✓ the overlay first: a region it gives is its own, and the engine is never called (2)
+     ✓ booleans, buffer, offsetFace and insetRing on inputs the overlay commits 334ms
+   ✓ Q222: S6’s overlay at relief-60 seed 183 (1)
+     ✓ the overlay refuses for want of a route; booleans commits, its ring 50 m from the boundary at every vertex 1947ms
+
+ Test Files  12 passed (12)
+      Tests  289 passed (289)
+   Start at  01:49:43
+   Duration  15.84s (tests 80%, transform 13%, import 6%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/others/c.06.json

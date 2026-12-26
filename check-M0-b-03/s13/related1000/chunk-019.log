@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/layout/infill-fabric/abandon.test.ts (5 tests) 1186ms
+   ✓ an end row that cannot be written is a touched refusal: the ladder goes on on the live face (notes N-16) (2)
+     ✓ F-CUT holed #185, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 668ms
+ ✓ |testkit| test/ladders/table.test.ts (15 tests) 37ms
+ ✓ |testkit| test/layout/infill-fabric/commit-clause.test.ts (5 tests) 1506ms
+   ✓ T34-1’s commit clause on the M0 (b) face set (5)
+     ✓ curved: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 571ms
+     ✓ round-joined: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 300ms
+     ✓ C-shaped: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 310ms
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 2356ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 1771ms
+   ✓ blocks and lanes keyed by the face of the cutting tree, from the cell down (§6.3; Q241) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a face of the tree over one of the district’s cells: a block its face, a lane and its junctions the places 0, 3 and 4 of the face they cut 325ms
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 283ms
+ ✓ |testkit| test/layout/infill-fabric/relocate.test.ts (3 tests) 2488ms
+   ✓ S8 after a refusal that re-walked the face (C-0243) (3)
+     ✓ F-CUT holed #194 (seed 1): the rung after the 'floor' refusal cuts the live face 671ms
+     ✓ F-CUT holed #185 (seed 1): the rung after the 'floor' refusal cuts the live face 420ms
+     ✓ holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold 1394ms
+
+ Test Files  6 passed (6)
+      Tests  36 passed (36)
+   Start at  07:10:16
+   Duration  16.98s (tests 49%, transform 29%, import 21%, setup 1%)
+
+  Transform  |testkit| transforming modules took 4.75s · 29% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/related1000/chunk-019.json

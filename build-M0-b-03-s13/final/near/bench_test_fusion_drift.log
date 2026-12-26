@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/fusion/drift.test.ts (27 tests) 128218ms
+   ✓ S8 ≡ S9 on the river fixture (N-59’s routed finding; C-0437 (3), (4)) (2)
+     ✓ base river seeds 2 and 4 (900 ha, 30 ha walled): no block beyond the bound — S9’s block read where L2 holds no record (the L1 face itself) and its faces’ pinched holes loop by loop 112177ms
+     ✓ flat fusion seed 5 (test size): a split child whose kerb falls in two parts holds a seed in each; the record’s counts are its blocks’ (C-0439 (3), C-0570) 15066ms
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  00:30:30
+   Duration  133.71s (tests 96%, transform 3%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/bench_test_fusion_drift.json

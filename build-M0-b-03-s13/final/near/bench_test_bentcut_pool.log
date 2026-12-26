@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/bentcut/pool.test.ts (2 tests) 4887ms
+   ✓ runTasks (2)
+     ✓ a worker that exits without an error event fails the run, naming the exit — never hangs (hardening S3, N-8) 4884ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:35:00
+   Duration  11.75s (transform 49%, tests 42%, import 8%)
+
+  Transform  |bench| transforming modules took 5.71s · 49% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/bench_test_bentcut_pool.json

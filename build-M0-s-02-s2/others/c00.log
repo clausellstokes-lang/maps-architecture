@@ -1,0 +1,214 @@
+baselines:check bench/test/baselines-check/fixtures/pass/baselines.json (baselines, 3 rows, sha256 36ccd4b3b75a…): pass
+  C1 pass
+  C2 pass
+  C3 pass
+  C4 pass
+  C5 pass
+  C6 pass
+  C7 pass
+  C8 not run — not run at M0 (V12 §3.3, M1)
+  C9 not run — not run at M0 (V12 §3.3, M1)
+  C10 not run — not run at M0 (V12 §3.3, M1)
+  record pass
+baselines:check: report /tmp/plat-k05-check-out-P5N6a8/baselines-check.json (1196 bytes)
+baselines:check bench/test/baselines-check/fixtures/fail/baselines.json (baselines, 3 rows, sha256 7cc7587c070d…): fail
+  C1 pass
+  C2 fail — the notes read by length and character set (N-32); their token scan is corepack pnpm scan over this folder (N-26; M0-k-06, M0-k-07): row 0 (syn/junction.share4/NG/medium/all): note holds a character outside the note set (U+0023)
+  C3 fail: a string at [0].note holds a colour value
+  C4 pass
+  C5 pass
+  C6 pass
+  C7 pass
+  C8 not run — not run at M0 (V12 §3.3, M1)
+  C9 not run — not run at M0 (V12 §3.3, M1)
+  C10 not run — not run at M0 (V12 §3.3, M1)
+  record pass
+baselines:check: report /tmp/plat-k05-check-out-P5N6a8/baselines-check.json (1337 bytes)
+baselines:check bench/test/baselines-check/fixtures/norecord/baselines.json (baselines, 3 rows, sha256 36ccd4b3b75a…): fail
+  C1 pass
+  C2 pass
+  C3 pass
+  C4 pass
+  C5 pass
+  C6 pass
+  C7 pass
+  C8 not run — not run at M0 (V12 §3.3, M1)
+  C9 not run — not run at M0 (V12 §3.3, M1)
+  C10 not run — not run at M0 (V12 §3.3, M1)
+  record fail: record missing: no CrossingRecord names bench/test/baselines-check/fixtures/norecord/baselines.json (the countersigning checker seat appends one, C-0120)
+baselines:check: report /tmp/plat-k05-check-out-P5N6a8/baselines-check.json (1360 bytes)
+baselines:check bench/test/baselines-check/fixtures/appended/baselines.json (baselines, 3 rows, sha256 36ccd4b3b75a…): pass
+  C1 pass
+  C2 pass
+  C3 pass
+  C4 pass
+  C5 pass
+  C6 pass
+  C7 pass
+  C8 not run — not run at M0 (V12 §3.3, M1)
+  C9 not run — not run at M0 (V12 §3.3, M1)
+  C10 not run — not run at M0 (V12 §3.3, M1)
+  record pass
+baselines:check: report /tmp/plat-k05-check-out-P5N6a8/baselines-check.json (1146 bytes)
+baselines:check bench/test/baselines-check/fixtures/appended/baselines.json (baselines, 3 rows, sha256 36ccd4b3b75a…): fail
+  C1 pass
+  C2 pass
+  C3 pass
+  C4 fail: an earlier CrossingRecord names bench/test/baselines-check/fixtures/appended/baselines.json (sha256 4fdf299e2bf4…); pass --previous <file> holding that version
+  C5 pass
+  C6 pass
+  C7 pass
+  C8 not run — not run at M0 (V12 §3.3, M1)
+  C9 not run — not run at M0 (V12 §3.3, M1)
+  C10 not run — not run at M0 (V12 §3.3, M1)
+  record pass
+baselines:check: report /tmp/plat-k05-check-out-P5N6a8/baselines-check.json (1310 bytes)
+baselines:check bench/test/baselines-check/fixtures/deny/denylist.json (denylist, 12 rows, sha256 4011e64fcf06…): pass
+  C1 pass
+  C2 not applicable — nothing to read in a deny-list (N-22)
+  C3 pass
+  C4 not applicable — nothing to read in a deny-list (N-22)
+  C5 not applicable — nothing to read in a deny-list (N-22)
+  C6 not applicable — nothing to read in a deny-list (N-22)
+  C7 not applicable — nothing to read in a deny-list (N-22)
+  C8 not run — not run at M0 (V12 §3.3, M1)
+  C9 not run — not run at M0 (V12 §3.3, M1)
+  C10 not run — not run at M0 (V12 §3.3, M1)
+  record pass
+baselines:check: report /tmp/plat-k05-check-out-P5N6a8/baselines-check.json (1256 bytes)
+baselines:check stopped: bench/test/baselines-check/fixtures/absent/baselines.json: missing file
+baselines:check bench/test/baselines-check/fixtures/pass/baselines.json (baselines, 3 rows, sha256 36ccd4b3b75a…): pass
+  C1 pass
+  C2 pass
+  C3 pass
+  C4 pass
+  C5 pass
+  C6 pass
+  C7 pass
+  C8 not run — not run at M0 (V12 §3.3, M1)
+  C9 not run — not run at M0 (V12 §3.3, M1)
+  C10 not run — not run at M0 (V12 §3.3, M1)
+  record pass
+baselines:check: report /tmp/plat-k05-check-out-P5N6a8/baselines-check.json (1196 bytes)
+baselines:check stopped: bench/test/baselines-check/fixtures/absent/baselines.json: missing file
+baselines:check bench/test/baselines-check/fixtures/pass/baselines.json (baselines, 3 rows, sha256 36ccd4b3b75a…): pass
+  C1 pass
+  C2 pass
+  C3 pass
+  C4 pass
+  C5 pass
+  C6 pass
+  C7 pass
+  C8 not run — not run at M0 (V12 §3.3, M1)
+  C9 not run — not run at M0 (V12 §3.3, M1)
+  C10 not run — not run at M0 (V12 §3.3, M1)
+  record pass
+baselines:check: report /tmp/plat-k05-check-out-P5N6a8/baselines-check.json (1196 bytes)
+baselines:check: no file; usage: corepack pnpm baselines:check -- <file> [--previous <file>] (a file inside plat/ named baselines.json, ng-faces.json or denylist.json)
+baselines:check: no file; usage: corepack pnpm baselines:check -- <file> [--previous <file>] (a file inside plat/ named baselines.json, ng-faces.json or denylist.json)
+baselines:check: bench/test/baselines-check/fixtures/pass/crossings.json is not baselines.json, ng-faces.json or denylist.json; usage: corepack pnpm baselines:check -- <file> [--previous <file>] (a file inside plat/ named baselines.json, ng-faces.json or denylist.json)
+baselines:check: unknown argument "--strict"; usage: corepack pnpm baselines:check -- <file> [--previous <file>] (a file inside plat/ named baselines.json, ng-faces.json or denylist.json)
+baselines:check: /tmp/baselines.json lies outside plat/ (§17.1 (3), C-0067); usage: corepack pnpm baselines:check -- <file> [--previous <file>] (a file inside plat/ named baselines.json, ng-faces.json or denylist.json)
+baselines:check: /etc/hosts lies outside plat/ (§17.1 (3), C-0067); usage: corepack pnpm baselines:check -- <file> [--previous <file>] (a file inside plat/ named baselines.json, ng-faces.json or denylist.json)
+bentcut-ng: phase a; frame recorded, attempts 0 – 2; seed 1; 1 faces per kind; 1 worker(s)
+bentcut-ng: phase a 1 / 5 faces
+bentcut-ng: phase a 2 / 5 faces
+bentcut-ng: phase a 3 / 5 faces
+bentcut-ng: phase a 4 / 5 faces
+bentcut-ng: phase a 5 / 5 faces
+bentcut-ng: gate run: pass; ours 13 — 5 faces: 0 not built (generated faces the kernel refuses are not S8 inputs), 0 refused by S8; 13 cuts measured
+bentcut-ng: gate replay: pass; ours 0, reference 0 — 5 districts measured: 0 not replayed (S8's own run stood, its cuts unmeasured); 0 of 13 planner cuts missed by the replay (the bound 0)
+bentcut-ng: beside cut.sigma/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: gate cut.sigma/plain: pass; ours 0.0880329731932707, reference 0.084 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: gate cut.sigma/ring: fail; ours 0.005542121448130027, reference 0.094 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: beside cut.cornerMid/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.cornerMid/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.cornerMid/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside cut.arrival85/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.arrival85/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.arrival85/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside cut.fillet/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.fillet/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.fillet/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside corner: pass; ours 1, reference 0.8 — absolute on ours over 7 cuts (C-0073, C-0081); the row beside: missingBaseline
+bentcut-ng: beside arrival: pass; ours 1, reference 0.95 — absolute on ours over 13 cuts (C-0073, C-0081); the row beside: missingBaseline
+bentcut-ng: proposed granularity.json version 2 → 3, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: proposed regimes.json version 1 → 2, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: failing: cut.sigma/ring; report /home/user/maps-architecture/plat/.mem-bentcut-ng/out/bentcut-ng/report-a.json (1 s CONTENDED, never judged)
+bentcut-ng: phase a; frame recorded, attempts 0 – 2; seed 1; 1 faces per kind; 1 worker(s)
+bentcut-ng: phase a 1 / 5 faces
+bentcut-ng: phase a 2 / 5 faces
+bentcut-ng: phase a 3 / 5 faces
+bentcut-ng: phase a 4 / 5 faces
+bentcut-ng: phase a 5 / 5 faces
+bentcut-ng: gate run: pass; ours 13 — 5 faces: 0 not built (generated faces the kernel refuses are not S8 inputs), 0 refused by S8; 13 cuts measured
+bentcut-ng: gate replay: pass; ours 0, reference 0 — 5 districts measured: 0 not replayed (S8's own run stood, its cuts unmeasured); 0 of 13 planner cuts missed by the replay (the bound 0)
+bentcut-ng: beside cut.sigma/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: gate cut.sigma/plain: pass; ours 0.0880329731932707, reference 0.084 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: gate cut.sigma/ring: fail; ours 0.005542121448130027, reference 0.094 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: beside cut.cornerMid/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.cornerMid/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.cornerMid/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside cut.arrival85/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.arrival85/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.arrival85/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside cut.fillet/all: missingBaseline; ours n/a — no baseline row (NG, all)
+bentcut-ng: beside cut.fillet/plain: missingBaseline; ours n/a — no baseline row (NG, plain)
+bentcut-ng: beside cut.fillet/ring: missingBaseline; ours n/a — no baseline row (NG, ring)
+bentcut-ng: beside corner: pass; ours 1, reference 0.8 — absolute on ours over 7 cuts (C-0073, C-0081); the row beside: missingBaseline
+bentcut-ng: beside arrival: pass; ours 1, reference 0.95 — absolute on ours over 13 cuts (C-0073, C-0081); the row beside: missingBaseline
+bentcut-ng: proposed granularity.json version 2 → 3, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: proposed regimes.json version 1 → 2, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: failing: cut.sigma/ring; report /home/user/maps-architecture/plat/.mem-bentcut-ng/out/bentcut-ng/report-a.json (1 s CONTENDED, never judged)
+bentcut: unknown argument "--nope"; usage: corepack pnpm bench -- bentcut [--seed N] [--fcut N] [--districts N] [--sig N] [--t34 N] [--workers W] [--only fcut,residue,signature,t34] [--summary]
+bentcut: phases fcut, residue, signature, t34; seed 1; fcut 6 faces, 2 residue districts, 1 signature faces per kind, t34 60; 1 worker(s)
+bentcut: F-CUT 6 faces run of 6 (0 not built, 0 refused by S8): 0 ladders ended unresolved (every rung refused, the face left whole: the ladder ended, no pass of rung (c); reported, not judged); the ladder ends in ≤ 1 kernel calls, 0 face-count decreases — HOLDS
+bentcut: F-CUT depth-0 kernel calls {"0":4,"1":2}; outcomes {"slit":2,"block":4}
+bentcut: F-CUT at every depth of 2 whole districts of the same faces: 9 ladders, ≤ 1 kernel calls, 0 decreases, 0 districts refused or thrown on by S8, 0 ladders ended unresolved
+bentcut: residue (soft ≤ 5 %, reported) over 2 districts: 0 above it (0.00 %), land share 0.00 %, per district p50 0.00 % p99 0.00 % max 0.00 %
+bentcut: replay over 5 signature faces: 0 districts not replayed (S8's own run stood, its cuts unmeasured); 0 of 13 planner cuts missed (the bound 0) — HOLDS
+bentcut: signature over 13 planner cuts of 5 faces (13 replayed of 13, 0 misses; the ladder's own cuts 7.14 % of 14): corner within 0.10 of mid-course 100.00 % of 7 bent, 7 placed (≥ 80 %: HOLDS); arrival ≥ 85° 100.00 % (≥ 95 %: HOLDS)
+bentcut: arrival ≥ 85° read from the committed geometry (reported, not judged): planner lanes 96.15 % of 26 ends (0 unmeasured), all lanes 96.43 % of 28 ends (0 unmeasured)
+bentcut: reported, not judged (M0-b-05a / M0-b-05b): σ 0.0805 (plain 0.0880, ring 0.0055; first frame 0.1222; attempt 0 0.0840), fillet share 71.43 % of bent cuts
+bentcut: T34-1 mean of g over 60 faces' draws (7 districts): 0.23159 against 7/30 = 0.23333, s.e. 0.02245, -0.08 s.e. — HOLDS
+bentcut: bars HOLD ({"fcut":true,"replay":true,"corner":true,"arrival":true,"t34":true}); full report /tmp/bentcut-lLMJHZ/bentcut/report.json (6 s CONTENDED, never judged)
+bentcut: phases fcut, residue, signature, t34; seed 1; fcut 6 faces, 2 residue districts, 1 signature faces per kind, t34 60; 1 worker(s)
+bentcut: F-CUT 6 faces run of 6 (0 not built, 0 refused by S8): 0 ladders ended unresolved (every rung refused, the face left whole: the ladder ended, no pass of rung (c); reported, not judged); the ladder ends in ≤ 1 kernel calls, 0 face-count decreases — HOLDS
+bentcut: F-CUT depth-0 kernel calls {"0":4,"1":2}; outcomes {"slit":2,"block":4}
+bentcut: F-CUT at every depth of 2 whole districts of the same faces: 9 ladders, ≤ 1 kernel calls, 0 decreases, 0 districts refused or thrown on by S8, 0 ladders ended unresolved
+bentcut: residue (soft ≤ 5 %, reported) over 2 districts: 0 above it (0.00 %), land share 0.00 %, per district p50 0.00 % p99 0.00 % max 0.00 %
+bentcut: replay over 5 signature faces: 0 districts not replayed (S8's own run stood, its cuts unmeasured); 0 of 13 planner cuts missed (the bound 0) — HOLDS
+bentcut: signature over 13 planner cuts of 5 faces (13 replayed of 13, 0 misses; the ladder's own cuts 7.14 % of 14): corner within 0.10 of mid-course 100.00 % of 7 bent, 7 placed (≥ 80 %: HOLDS); arrival ≥ 85° 100.00 % (≥ 95 %: HOLDS)
+bentcut: arrival ≥ 85° read from the committed geometry (reported, not judged): planner lanes 96.15 % of 26 ends (0 unmeasured), all lanes 96.43 % of 28 ends (0 unmeasured)
+bentcut: reported, not judged (M0-b-05a / M0-b-05b): σ 0.0805 (plain 0.0880, ring 0.0055; first frame 0.1222; attempt 0 0.0840), fillet share 71.43 % of bent cuts
+bentcut: T34-1 mean of g over 60 faces' draws (7 districts): 0.23159 against 7/30 = 0.23333, s.e. 0.02245, -0.08 s.e. — HOLDS
+bentcut: summary ../../../../tmp/bentcut-lLMJHZ/summary.json
+bentcut: bars HOLD ({"fcut":true,"replay":true,"corner":true,"arrival":true,"t34":true}); full report /tmp/bentcut-lLMJHZ/bentcut/report.json (4 s CONTENDED, never judged)
+bentcut: phases fcut; seed 1; fcut 4 faces, 1000 residue districts, 100 signature faces per kind, t34 10000; 1 worker(s)
+bentcut: F-CUT 4 faces run of 4 (0 not built, 0 refused by S8): 0 ladders ended unresolved (every rung refused, the face left whole: the ladder ended, no pass of rung (c); reported, not judged); the ladder ends in ≤ 7 kernel calls, 0 face-count decreases — FAILS
+bentcut: F-CUT depth-0 kernel calls {"0":1,"1":1,"7":2}; outcomes {"slit":2,"block":2}
+bentcut: F-CUT at every depth of 0 whole districts of the same faces: 0 ladders, ≤ 0 kernel calls, 0 decreases, 0 districts refused or thrown on by S8, 0 ladders ended unresolved
+bentcut: bars FAIL ({"fcut":false,"replay":null,"corner":null,"arrival":null,"t34":null}); full report /tmp/bentcut-lLMJHZ/bentcut/report.json (0 s CONTENDED, never judged)
+bentcut: phases fcut, residue, signature, t34; seed 1; fcut 6 faces, 2 residue districts, 1 signature faces per kind, t34 60; 1 worker(s)
+bentcut: F-CUT 6 faces run of 6 (0 not built, 0 refused by S8): 0 ladders ended unresolved (every rung refused, the face left whole: the ladder ended, no pass of rung (c); reported, not judged); the ladder ends in ≤ 1 kernel calls, 0 face-count decreases — HOLDS
+bentcut: F-CUT depth-0 kernel calls {"0":4,"1":2}; outcomes {"slit":2,"block":4}
+bentcut: F-CUT at every depth of 2 whole districts of the same faces: 9 ladders, ≤ 1 kernel calls, 0 decreases, 0 districts refused or thrown on by S8, 0 ladders ended unresolved
+bentcut: residue (soft ≤ 5 %, reported) over 2 districts: 0 above it (0.00 %), land share 0.00 %, per district p50 0.00 % p99 0.00 % max 0.00 %
+bentcut: replay over 5 signature faces: 0 districts not replayed (S8's own run stood, its cuts unmeasured); 0 of 13 planner cuts missed (the bound 0) — HOLDS
+bentcut: signature over 13 planner cuts of 5 faces (13 replayed of 13, 0 misses; the ladder's own cuts 7.14 % of 14): corner within 0.10 of mid-course 100.00 % of 7 bent, 7 placed (≥ 80 %: HOLDS); arrival ≥ 85° 100.00 % (≥ 95 %: HOLDS)
+bentcut: arrival ≥ 85° read from the committed geometry (reported, not judged): planner lanes 96.15 % of 26 ends (0 unmeasured), all lanes 96.43 % of 28 ends (0 unmeasured)
+bentcut: reported, not judged (M0-b-05a / M0-b-05b): σ 0.0805 (plain 0.0880, ring 0.0055; first frame 0.1222; attempt 0 0.0840), fillet share 71.43 % of bent cuts
+bentcut: T34-1 mean of g over 60 faces' draws (7 districts): 0.23159 against 7/30 = 0.23333, s.e. 0.02245, -0.08 s.e. — HOLDS
+bentcut: bars HOLD ({"fcut":true,"replay":true,"corner":true,"arrival":true,"t34":true}); full report /tmp/bentcut-lLMJHZ/a/bentcut/report.json (4 s CONTENDED, never judged)
+bentcut: phases fcut, residue, signature, t34; seed 1; fcut 6 faces, 2 residue districts, 1 signature faces per kind, t34 60; 1 worker(s)
+bentcut: F-CUT 6 faces run of 6 (0 not built, 0 refused by S8): 0 ladders ended unresolved (every rung refused, the face left whole: the ladder ended, no pass of rung (c); reported, not judged); the ladder ends in ≤ 1 kernel calls, 0 face-count decreases — HOLDS
+bentcut: F-CUT depth-0 kernel calls {"0":4,"1":2}; outcomes {"slit":2,"block":4}
+bentcut: F-CUT at every depth of 2 whole districts of the same faces: 9 ladders, ≤ 1 kernel calls, 0 decreases, 0 districts refused or thrown on by S8, 0 ladders ended unresolved
+bentcut: residue (soft ≤ 5 %, reported) over 2 districts: 0 above it (0.00 %), land share 0.00 %, per district p50 0.00 % p99 0.00 % max 0.00 %
+bentcut: replay over 5 signature faces: 0 districts not replayed (S8's own run stood, its cuts unmeasured); 0 of 13 planner cuts missed (the bound 0) — HOLDS
+bentcut: signature over 13 planner cuts of 5 faces (13 replayed of 13, 0 misses; the ladder's own cuts 7.14 % of 14): corner within 0.10 of mid-course 100.00 % of 7 bent, 7 placed (≥ 80 %: HOLDS); arrival ≥ 85° 100.00 % (≥ 95 %: HOLDS)
+bentcut: arrival ≥ 85° read from the committed geometry (reported, not judged): planner lanes 96.15 % of 26 ends (0 unmeasured), all lanes 96.43 % of 28 ends (0 unmeasured)
+bentcut: reported, not judged (M0-b-05a / M0-b-05b): σ 0.0805 (plain 0.0880, ring 0.0055; first frame 0.1222; attempt 0 0.0840), fillet share 71.43 % of bent cuts
+bentcut: T34-1 mean of g over 60 faces' draws (7 districts): 0.23159 against 7/30 = 0.23333, s.e. 0.02245, -0.08 s.e. — HOLDS
+bentcut: bars HOLD ({"fcut":true,"replay":true,"corner":true,"arrival":true,"t34":true}); full report /tmp/bentcut-lLMJHZ/b/bentcut/report.json (4 s CONTENDED, never judged)
+JSON report written to /home/user/maps-scratch/waves/build-M0-s-02-s2/others/c00.json

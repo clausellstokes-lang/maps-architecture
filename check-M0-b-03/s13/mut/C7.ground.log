@@ -1,0 +1,101 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1072687737 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1072687737 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/ground.test.ts (11 tests | 3 failed) 707ms
+   ❯ a piece of land the finished map no longer shows (line 3 (c)) (3)
+     × read again as the district's net is complete: one warning, one count, the record as it was; for an edge that holds no seed, an edge unread, a seed in no face 48ms
+     × read again at the stage's end: told to the sink then, once, and to the district's report; its record as it was 33ms
+     × `record` says which it was: the same edge, a changed one, none that holds the seed 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ground.test.ts > a piece of land the finished map no longer shows (line 3 (c)) > read again as the district's net is complete: one warning, one count, the record as it was; for an edge that holds no seed, an edge unread, a seed in no face
+AssertionError: no part holds it: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "lost": 1,
++     "lost": 0,
+      "moved": 0,
+      "read": 1,
+    },
+    {
+-     "W_BLOCK_SEED_LOST": 1,
+      "W_DEEP_SPINE_REFUSED": 1,
+    },
+  ]
+
+ ❯ test/infill/plan/ground.test.ts:166:58
+    164|     for (const [why, parts] of [['no part holds it', readingFrom(reads…
+    165|       const p = one(parts);
+    166|       expect([p.counts.settled, p.report.warnings], why).toEqual([{ re…
+       |                                                          ^
+    167|       const west = (x: DistrictPlan): unknown => x.blockFaces.find((b)…
+    168|       expect(west(p), why).toEqual(west(before));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/infill/plan/ground.test.ts > a piece of land the finished map no longer shows (line 3 (c)) > read again at the stage's end: told to the sink then, once, and to the district's report; its record as it was
+AssertionError: elsewhere: expected [ [ 'W_DEEP_SPINE_REFUSED', 1 ] ] to deeply equal [ [ 'W_DEEP_SPINE_REFUSED', 1 ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "W_DEEP_SPINE_REFUSED",
+      1,
+    ],
+-   [
+-     "W_BLOCK_SEED_LOST",
+-     1,
+-   ],
+  ]
+
+ ❯ test/infill/plan/ground.test.ts:208:27
+    206|     for (const end of ['elsewhere', 'unread', 'no face'] as const) {
+    207|       const x = run(end);
+    208|       expect(x.told, end).toEqual([['W_DEEP_SPINE_REFUSED', 1], ['W_BL…
+       |                           ^
+    209|       expect(x.lost).toEqual(x.lost.map((_, i) => (i === x.at ? 1 : 0)…
+    210|       expect([x.report, x.list]).toEqual([{ ...REFUSED, W_BLOCK_SEED_L…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/infill/plan/ground.test.ts > a piece of land the finished map no longer shows (line 3 (c)) > `record` says which it was: the same edge, a changed one, none that holds the seed
+AssertionError: expected [ 'same', 'moved', 'same' ] to deeply equal [ 'same', 'moved', 'lost' ]
+
+- Expected
++ Received
+
+  [
+    "same",
+    "moved",
+-   "lost",
++   "same",
+  ]
+
+ ❯ test/infill/plan/ground.test.ts:221:117
+    219|     const grown = [P(0, 0), P(200, 0), P(200, 200), P(0, 200)];
+    220|     const [a, b, c] = [faces(), faces(), faces()];
+    221|     expect([record(a, s(), [ring]), record(b, s(), [grown]), record(c,…
+       |                                                                                                                     ^
+    222|     expect([a, c]).toEqual([faces(), faces()]);
+    223|     expect([b[0].kerb, b[0].seeds]).toEqual([partsOf([grown])[0].rings…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 8 passed (11)
+   Start at  04:47:27
+   Duration  4.86s (transform 72%, tests 15%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.36s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

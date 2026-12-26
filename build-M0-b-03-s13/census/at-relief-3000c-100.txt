@@ -1,0 +1,14 @@
+relief-3000c 100 block block:4kf434xjfbwrf how stop seeds 1 land  s9 ok true face m2 398.1
+  recorded 7 pts 61.5 m2 recorded:0 exact:0 exactClosed:0 served:0 s9:175
+  exact 7 pts 61.5 m2 recorded:0 exact:0 exactClosed:0 served:0 s9:175
+  exactClosed 7 pts 61.5 m2 recorded:0 exact:0 exactClosed:0 served:0 s9:175
+  served 6 pts 61.5 m2 recorded:0 exact:0 exactClosed:0 served:0 s9:175
+  s9 7 pts 57 m2 recorded:175 exact:175 exactClosed:175 served:175 s9:0
+  TIP exact beyond s9 (cm, x, y) 0 -62396 -19587 | s9 beyond exact 83 -62466 -19854 | district district:dfmabwjq55k29 | l1 face corners 22
+relief-3000c 100 block block:dq5e600thx98t how court seeds 1 land  s9 ok true face m2 34576.6
+  recorded 76 pts 33255.3 m2 recorded:0 exact:0 exactClosed:0 served:176 s9:209
+  exact 76 pts 33255.3 m2 recorded:0 exact:0 exactClosed:0 served:176 s9:209
+  exactClosed 76 pts 33255.3 m2 recorded:0 exact:0 exactClosed:0 served:176 s9:209
+  served 75 pts 33256.2 m2 recorded:176 exact:176 exactClosed:176 served:0 s9:201
+  s9 148 pts 33178 m2 recorded:209 exact:209 exactClosed:209 served:201 s9:0
+  TIP exact beyond s9 (cm, x, y) 209 19961 -59766 | s9 beyond exact 801 -11848 -60073 | district district:fw3g616078gbw | l1 face corners 161

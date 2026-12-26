@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/fwork.test.ts (6 tests) 1720ms
+   ✓ F-WORK on cut.recursionDepth (C-0085) (4)
+     ✓ cuts fewer faces than the unlimited run, with every block still recorded 1358ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  16:49:12
+   Duration  6.13s (transform 50%, tests 29%, import 20%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.97s · 50% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03-s16/near/f024.json

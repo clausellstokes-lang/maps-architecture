@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/continuation.test.ts (4 tests) 1146ms
+   ✓ step 10 through S8: a crossroads at an interior junction (notes N-6) (2)
+     ✓ collinear (B due north): the antenna’s cut continues across L at J — admitted, a lane ends at J 498ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  00:35:49
+   Duration  6.23s (transform 70%, tests 19%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.27s · 70% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_infill_fabric_continuation.json

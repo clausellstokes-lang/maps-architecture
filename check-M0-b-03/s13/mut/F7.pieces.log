@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2082075430 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2082075430 draws the same cases (Q96, C-0057)
+ ❯ |bench| test/fusion/pieces.test.ts (2 tests | 1 failed) 1006ms
+   ❯ a block with a list of its land is compared piece by piece (LINE 6) (2)
+     × a block split by a back lane: each half with its own edge 377ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/fusion/pieces.test.ts > a block with a list of its land is compared piece by piece (LINE 6) > a block split by a back lane: each half with its own edge
+AssertionError: expected [ 2, 2, +0, +0 ] to deeply equal [ 2, +0, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+    2,
+-   0,
++   2,
+    0,
+    0,
+  ]
+
+ ❯ heldByPiece test/fusion/pieces.test.ts:52:81
+     50|   expect(pieces).toHaveLength((halves === 0 ? 1 : 0) + land.length);
+     51|   const plain = t.read(t.faces);
+     52|   expect([plain.compared, plain.driftBeyond, plain.s9Refused, plain.ke…
+       |                                                                                 ^
+     53|   land.forEach((x, i) => {
+     54|     const one = t.read([{ ...b, land: land.map((y, j) => (j === i ? { …
+ ❯ test/fusion/pieces.test.ts:64:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  04:59:26
+   Duration  7.15s (transform 69%, import 16%, tests 14%, setup 1%)
+
+  Transform  |bench| transforming modules took 4.80s · 69% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

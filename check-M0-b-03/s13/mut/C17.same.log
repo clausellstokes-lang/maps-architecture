@@ -1,0 +1,160 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 543221773 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=543221773 draws the same cases (Q96, C-0057)
+ ❯ |bench| test/plan-first/ladder-faces.test.ts (7 tests | 5 failed) 302729ms
+   ❯ stress faces: the plan is the arena ladder's (7)
+     × curved 60828ms
+     × round-joined 46349ms
+     × C-shaped 68983ms
+     × holed 55065ms
+     × concave 49096ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/ladder-faces.test.ts > stress faces: the plan is the arena ladder's > curved
+AssertionError: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "curved 102, district 0.report.work.kernelCalls: 13 | 14",
++   "curved 102, district 0.report.rungs.15.why: \"needle\" | \"floor\"",
++   "curved 102, S8's output.infill.report.districts.0.work.kernelCalls: 13 | 14",
++   "curved 102, S8's output.infill.report.districts.0.rungs.15.why: \"needle\" | \"floor\"",
++   "curved 119, district 0.blocks.23.id: \"block:9fatcw17dvpsb\" | \"block:04gc9gw1ygsxv\"",
++   "curved 119, district 0.blocks.23.face.owner: \"block:9fatcw17dvpsb\" | \"block:04gc9gw1ygsxv\"",
++   "curved 119, district 0.blocks.23.depthClass: \"deep\" | \"standard\"",
++   "curved 119, district 0.blocks.24.id: \"block:023d7nkdajf1x\" | \"block:1ccw7c4nk3jda\"",
++ ]
+
+ ❯ test/plan-first/sameFaces.ts:33:31
+     31|       wrong.push(...d);
+     32|     }
+     33|     expect(wrong.slice(0, 8)).toEqual([]);
+       |                               ^
+     34|   });
+     35|   it('none of it empty', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |bench| test/plan-first/ladder-faces.test.ts > stress faces: the plan is the arena ladder's > round-joined
+AssertionError: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "round-joined 8, district 0.blocks.4.id: \"block:807preg7qdwnj\" | \"block:57xsfpzx7gjnk\"",
++   "round-joined 8, district 0.blocks.4.face.owner: \"block:807preg7qdwnj\" | \"block:57xsfpzx7gjnk\"",
++   "round-joined 8, district 0.blocks.4.depthClass: \"standard\" | \"deep\"",
++   "round-joined 8, district 0.blocks.4.interior: \"plots\" | \"court\"",
++   "round-joined 8, district 0.blocks.4.reach: \"open\" | \"passage\"",
++   "round-joined 8, S8's output.lanes.5.width: 415.4521454239205 | 368.80439236395983",
++   "round-joined 8, S8's output.lanes.6.width: 322.02812812891904 | 352.7169071539106",
++   "round-joined 8, S8's output.lanes.7.class: \"lane\" | \"alley\"",
++ ]
+
+ ❯ test/plan-first/sameFaces.ts:33:31
+     31|       wrong.push(...d);
+     32|     }
+     33|     expect(wrong.slice(0, 8)).toEqual([]);
+       |                               ^
+     34|   });
+     35|   it('none of it empty', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |bench| test/plan-first/ladder-faces.test.ts > stress faces: the plan is the arena ladder's > C-shaped
+AssertionError: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "C-shaped 41, district 0.blocks.0.id: \"block:exghba9r64b5r\" | \"block:242h2km49qfs4\"",
++   "C-shaped 41, district 0.blocks.0.face.owner: \"block:exghba9r64b5r\" | \"block:242h2km49qfs4\"",
++   "C-shaped 41, district 0.blocks.1: {\"id\":\"block:35t7hkx3vdr9p\",\"face\":{\"owner\":\"block:35t7hkx3vdr9p\",\"level\":2},\"district\":\"district:8m4z5arc4ds0q\",\"depthClass\":\"standard\",\"interior\":\"plots\",\"reach\":\"open\",\"content\":\"ordinary\",\"lifecycle\":{\"existence\":\"generated\",\"flags\":{\"locked\":false,\"pinned\":false,\"edited\":false,\"assig",
++   "C-shaped 41, district 0.ways.0: {\"id\":\"way:f5aq4mcksb8zs\",\"class\":\"lane\",\"spine\":{\"role\":\"way\",\"entity\":\"way:f5aq4mcksb8zs\"},\"width\":341.5004529681436,\"from\":{\"kind\":\"junction\",\"id\":\"junction:bp3e107gq8zsq\"},\"to\":{\"kind\":\"junction\",\"id\":\"junction:d52z0f8accep0\"},\"growthStage\":0,\"epoch\":0,\"provisional\":false,\"lifecycle\":{\"",
++   "C-shaped 41, district 0.junctions.0: {\"id\":\"junction:bp3e107gq8zsq\",\"vertex\":{\"role\":\"junction\",\"entity\":\"junction:bp3e107gq8zsq\"},\"arms\":[\"way:f5aq4mcksb8zs\"],\"kind\":\"end\",\"lifecycle\":{\"existence\":\"generated\",\"flags\":{\"locked\":false,\"pinned\":false,\"edited\":false,\"assigned\":false},\"since\":{\"epoch\":0,\"seq\":0}}} | undefined",
++   "C-shaped 41, S8's output.lanes.0: {\"id\":\"way:f5aq4mcksb8zs\",\"class\":\"lane\",\"spine\":{\"role\":\"way\",\"entity\":\"way:f5aq4mcksb8zs\"},\"width\":341.5004529681436,\"from\":{\"kind\":\"junction\",\"id\":\"junction:bp3e107gq8zsq\"},\"to\":{\"kind\":\"junction\",\"id\":\"junction:d52z0f8accep0\"},\"growthStage\":0,\"epoch\":0,\"provisional\":false,\"lifecycle\":{",
++   "C-shaped 41, S8's output.blocks.0.id: \"block:exghba9r64b5r\" | \"block:242h2km49qfs4\"",
++   "C-shaped 41, S8's output.blocks.0.face.owner: \"block:exghba9r64b5r\" | \"block:242h2km49qfs4\"",
++ ]
+
+ ❯ test/plan-first/sameFaces.ts:33:31
+     31|       wrong.push(...d);
+     32|     }
+     33|     expect(wrong.slice(0, 8)).toEqual([]);
+       |                               ^
+     34|   });
+     35|   it('none of it empty', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |bench| test/plan-first/ladder-faces.test.ts > stress faces: the plan is the arena ladder's > holed
+AssertionError: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "holed 49, district 0.blocks.8.depthClass: \"standard\" | \"deep\"",
++   "holed 49, district 0.blocks.8.interior: \"plots\" | \"court\"",
++   "holed 49, district 0.blocks.9.id: \"block:1dhephz2t771p\" | \"block:67d82rq3q95jv\"",
++   "holed 49, district 0.blocks.9.face.owner: \"block:1dhephz2t771p\" | \"block:67d82rq3q95jv\"",
++   "holed 49, district 0.blocks.9.interior: \"court\" | \"through_alley\"",
++   "holed 49, S8's output.lanes.9.width: 354.31375660113787 | 341.2934684138294",
++   "holed 49, S8's output.lanes.10.class: \"lane\" | \"alley\"",
++   "holed 49, S8's output.lanes.10.width: 314.4907650148043 | 210.35855758203638",
++ ]
+
+ ❯ test/plan-first/sameFaces.ts:33:31
+     31|       wrong.push(...d);
+     32|     }
+     33|     expect(wrong.slice(0, 8)).toEqual([]);
+       |                               ^
+     34|   });
+     35|   it('none of it empty', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |bench| test/plan-first/ladder-faces.test.ts > stress faces: the plan is the arena ladder's > concave
+AssertionError: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "concave 58, district 0.blocks.1.depthClass: \"standard\" | \"deep\"",
++   "concave 58, district 0.blocks.1.interior: \"plots\" | \"rear_plots\"",
++   "concave 58, district 0.blocks.2.id: \"block:a8b3jg5m0pfzm\" | \"block:9ebk2maqabex1\"",
++   "concave 58, district 0.blocks.2.face.owner: \"block:a8b3jg5m0pfzm\" | \"block:9ebk2maqabex1\"",
++   "concave 58, district 0.blocks.2.interior: \"plots\" | \"court\"",
++   "concave 58, S8's output.lanes.2.width: 497.30428945348046 | 424.2803009696546",
++   "concave 58, S8's output.lanes.3: {\"id\":\"way:8xxrkqdedew04\",\"class\":\"lane\",\"spine\":{\"role\":\"way\",\"entity\":\"way:8xxrkqdedew04\"},\"width\":409.7524098650305,\"from\":{\"kind\":\"junction\",\"id\":\"junction:63ahxae93cvmj\"},\"to\":{\"kind\":\"junction\",\"id\":\"junction:1g5j6nm490vf8\"},\"growthStage\":0,\"epoch\":0,\"provisional\":false,\"lifecycle\":{",
++   "concave 58, S8's output.lanes.4: {\"id\":\"way:1xwmb8hx5gwm8\",\"class\":\"lane\",\"spine\":{\"role\":\"way\",\"entity\":\"way:1xwmb8hx5gwm8\"},\"width\":377.9956447960858,\"from\":{\"kind\":\"junction\",\"id\":\"junction:6fq0pr86qvx20\"},\"to\":{\"kind\":\"junction\",\"id\":\"junction:e6s120pxy0ctg\"},\"growthStage\":0,\"epoch\":0,\"provisional\":false,\"lifecycle\":{",
++ ]
+
+ ❯ test/plan-first/sameFaces.ts:33:31
+     31|       wrong.push(...d);
+     32|     }
+     33|     expect(wrong.slice(0, 8)).toEqual([]);
+       |                               ^
+     34|   });
+     35|   it('none of it empty', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 2 passed (7)
+   Start at  04:47:35
+   Duration  307.67s (tests 98%, transform 1%)
+

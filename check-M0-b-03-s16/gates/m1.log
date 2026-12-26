@@ -1,0 +1,31 @@
+Scope: all 13 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +139
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 139, reused 139, downloaded 0, added 139, done
+
+devDependencies:
++ @types/node 24.12.4
++ esbuild 0.28.2
++ eslint 10.12.0
++ fast-check 4.10.2
++ playwright-core 1.60.0
++ tsx 4.23.15
++ typescript 6.0.3
++ typescript-eslint 8.71.0
++ vite 8.3.2
++ vitest 5.0.3
+
+Done in 850ms using pnpm v10.34.6
+
+> plat-workspace@0.0.0 build /home/user/maps-scratch/waves/check-M0-b-03/m1
+> node scripts/build.mjs
+
+build: tsc -b ok
+build: esbuild @plat/kernel -> packages/kernel/dist/index.js (991972 bytes) + LICENSE, THIRD-PARTY-NOTICES.txt
+build: esbuild @plat/layout -> packages/layout/dist/index.js (686246 bytes) + LICENSE, THIRD-PARTY-NOTICES.txt
+build: esbuild @plat/model -> packages/model/dist/index.js (116268 bytes) + LICENSE, THIRD-PARTY-NOTICES.txt
+build: esbuild @plat/site -> packages/site/dist/index.js (159736 bytes) + LICENSE, THIRD-PARTY-NOTICES.txt
+build: esbuild @plat/tables -> packages/tables/dist/index.js (106784 bytes) + LICENSE, THIRD-PARTY-NOTICES.txt
+build: esbuild @plat/testkit -> packages/testkit/dist/index.js (825566 bytes) + LICENSE, THIRD-PARTY-NOTICES.txt

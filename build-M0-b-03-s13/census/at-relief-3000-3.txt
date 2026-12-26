@@ -1,0 +1,14 @@
+relief-3000 3 block block:at7cet4216jfg how stop seeds 1 land  s9 ok true face m2 1799.9
+  recorded 33 pts 1114.5 m2 recorded:0 exact:0 exactClosed:0 served:14 s9:1211
+  exact 33 pts 1114.5 m2 recorded:0 exact:0 exactClosed:0 served:14 s9:1211
+  exactClosed 33 pts 1114.5 m2 recorded:0 exact:0 exactClosed:0 served:14 s9:1211
+  served 39 pts 1115 m2 recorded:14 exact:14 exactClosed:14 served:0 s9:1211
+  s9 46 pts 1011.9 m2 recorded:1211 exact:1211 exactClosed:1211 served:1211 s9:0
+  TIP exact beyond s9 (cm, x, y) 1211 66475 19021 | s9 beyond exact 346 64950 15185 | district district:07hhf84fbcmg1 | l1 face corners 41
+relief-3000 3 block block:3qp54p9x8gwtd how stop seeds 1 land  s9 ok true face m2 5653.1
+  recorded 24 pts 4989.4 m2 recorded:0 exact:1 exactClosed:1 served:45 s9:1369
+  exact 25 pts 4989.4 m2 recorded:1 exact:0 exactClosed:0 served:45 s9:1369
+  exactClosed 25 pts 4989.4 m2 recorded:1 exact:0 exactClosed:0 served:45 s9:1369
+  served 25 pts 4997 m2 recorded:45 exact:45 exactClosed:45 served:0 s9:1369
+  s9 20 pts 4443.8 m2 recorded:1369 exact:1369 exactClosed:1369 served:1369 s9:0
+  TIP exact beyond s9 (cm, x, y) 856 51813 -37212 | s9 beyond exact 433 53056 -38445 | district district:2kzjx10xn4yk5 | l1 face corners 41

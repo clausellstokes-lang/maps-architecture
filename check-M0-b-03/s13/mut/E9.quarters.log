@@ -1,0 +1,51 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -429511797 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-429511797 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/pipeline/base/quarters.test.ts (1 test | 1 failed) 7039ms
+   ❯ a town's quarters as S8 reads them (1)
+     × on an integrated town each quarter is handed over at its place in the recorded order, with the bands of that place; the record stands in the model once 7037ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/pipeline/base/quarters.test.ts > a town's quarters as S8 reads them > on an integrated town each quarter is handed over at its place in the recorded order, with the bands of that place; the record stands in the model once
+AssertionError: district:1ddgq9j6m2wcf: expected { frontageM: [ …(2) ], …(1) } to deeply equal { frontageM: [ …(2) ], …(1) }
+
+- Expected
++ Received
+
+  {
+    "depthM": [
+-     28.092050947286587,
+-     46.658627194983865,
++     26.235462119835713,
++     45.23888279752143,
+    ],
+    "frontageM": [
+-     8.15013562845409,
+-     12.583559380756816,
++     7.494868983471428,
++     11.491448305785713,
+    ],
+  }
+
+ ❯ test/pipeline/base/quarters.test.ts:45:29
+     43|       const p = placeOf(x.id, bands);
+     44|       expect(x.prosperity, x.id).toBeCloseTo(p, 12);
+     45|       expect(x.bands, x.id).toEqual(granularityBands(x.prosperity, pro…
+       |                             ^
+     46|       const mean = bands.order?.find((q) => q.district === x.id)?.mean…
+     47|       if (JSON.stringify(granularityBands(mean, profile)) !== JSON.str…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  04:57:37
+   Duration  11.49s (tests 63%, transform 30%, import 7%)
+
+  Transform  |layout| transforming modules took 3.39s · 30% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

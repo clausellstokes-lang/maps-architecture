@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 15796677 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=15796677 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/ground.test.ts (11 tests | 1 failed) 797ms
+   ❯ the corner rule on a district (line 2) (1)
+     × a kept corner's chance to stay sharp takes 1.75 times the band's least frontage, once 109ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ground.test.ts > the corner rule on a district (line 2) > a kept corner's chance to stay sharp takes 1.75 times the band's least frontage, once
+AssertionError: expected 0.33060717427382674 to be close to 0.19597369522808933, received difference is 0.13463347904573741, but expected 5e-13
+ ❯ Object.laid test/infill/plan/ground.test.ts:35:35
+     33|         const [la, lb] = [Math.hypot(a.x, a.y), Math.hypot(b.x, b.y)];
+     34|         const s = (1 - (a.x * b.x + a.y * b.y) / (la * lb)) / 2;
+     35|         expect(cut.fillet.pSharp).toBeCloseTo(s + (1 - s) * Math.min(1…
+       |                                   ^
+     36|         corners += 1;
+     37|       },
+ ❯ Run.ladder src/infill/plan/ladder.ts:976:24
+ ❯ Run.plan src/infill/plan/ladder.ts:1100:51
+ ❯ planDistrict src/infill/plan/ladder.ts:1185:58
+ ❯ planOf test/infill/plan/support.ts:50:10
+ ❯ test/infill/plan/ground.test.ts:27:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  04:46:06
+   Duration  5.53s (transform 72%, tests 15%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.86s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

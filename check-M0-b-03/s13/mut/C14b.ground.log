@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1368570523 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1368570523 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/ground.test.ts (11 tests | 1 failed) 746ms
+   ❯ the band's flag: may a refused back lane fall to an alley (line 3 (a)) (2)
+     × through S8: a back lane too wide for its block becomes an alley below the cut, and rear plots at it 55ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ground.test.ts > the band's flag: may a refused back lane fall to an alley (line 3 (a)) > through S8: a back lane too wide for its block becomes an alley below the cut, and rear plots at it
+AssertionError: expected [ Array(3) ] to deeply equal [ [ 'rear_plots' ], [], [ 'width' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "rear_plots",
++     "through_alley",
+    ],
+-   [],
+    [
+-     "width",
++     "alley",
+    ],
++   [],
+  ]
+
+ ❯ test/infill/plan/ground.test.ts:73:31
+     71|     };
+     72|     expect(interiorAt(0.674 - 1e-9)).toEqual([['through_alley'], ['all…
+     73|     expect(interiorAt(0.674)).toEqual([['rear_plots'], [], ['width']]);
+       |                               ^
+     74|   });
+     75| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  04:46:24
+   Duration  5.19s (transform 72%, tests 15%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.58s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

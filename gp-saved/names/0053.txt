@@ -1,0 +1,12 @@
+packages/layout/test/enceinte/chord.test.ts
+packages/layout/test/enceinte/commit.test.ts
+packages/layout/test/enceinte/corridor.test.ts
+packages/layout/test/enceinte/frame.test.ts
+packages/layout/test/enceinte/fwall.test.ts
+packages/layout/test/enceinte/gatefloor.test.ts
+packages/layout/test/enceinte/pull.test.ts
+packages/layout/test/enceinte/q173sites.test.ts
+packages/layout/test/enceinte/s3seeds.test.ts
+packages/layout/test/enceinte/s5seeds.test.ts
+packages/layout/test/enceinte/sides.test.ts
+packages/layout/test/enceinte/simplify.test.ts

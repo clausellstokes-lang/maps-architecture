@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -413385502 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-413385502 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/fabric.test.ts (7 tests | 1 failed) 22243ms
+   ❯ S8 hands a fabric that cuts districts together all of its own (line 1) (5)
+     × one call for them all, and one batch a group: the district with two holes in the batch of its group; the arena's ladder takes a batch a district 5683ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/fabric.test.ts > S8 hands a fabric that cuts districts together all of its own (line 1) > one call for them all, and one batch a group: the district with two holes in the batch of its group; the arena's ladder takes a batch a district
+Error: seam-portals: 8 problem(s) at S8's end: lane-end-without-portal (seam seam:3304104345, lane way:f5aq4mcksb8zs); lane-end-without-portal (seam seam:3304104345, lane way:0v4bz6a56ssaz); lane-end-without-portal (seam seam:3304104345, lane way:023d7nkdajf1x); lane-end-without-portal (seam seam:3304104345, lane way:amq31e20q3grk); lane-end-without-portal (seam seam:3304104345, lane way:cyb27y2g23v9v); lane-end-without-portal (seam seam:3304104345, lane way:f85p2kffv9wkj); lane-end-without-portal (seam seam:3304104345, lane way:2jhp8m572k10k); lane-end-without-portal (seam seam:3304104345, lane way:57067xsfwp5gx)
+ ❯ s8 test/infill/plan/fabric.test.ts:64:20
+     62|   const report = { warning: (code: string, n = 1) => void (told[code] …
+     63|   const r = runS8({ ...f.input, ...patch }, { report, batch } as never…
+     64|   if (!r.ok) throw new Error(r.detail);
+       |                    ^
+     65|   return { out: r.value, told, doors, root: String(recomputeLevelDiges…
+     66| }
+ ❯ test/infill/plan/fabric.test.ts:153:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  04:45:04
+   Duration  27.91s (tests 80%, transform 17%, import 3%)
+

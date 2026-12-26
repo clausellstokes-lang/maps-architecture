@@ -1,0 +1,12 @@
+bench/test/fusion-ng/planted.test.ts
+bench/test/fusion-ng/tables.test.ts
+bench/test/fusion-ng/verdicts.test.ts
+bench/test/fuzz-bar/entry.test.ts
+bench/test/fuzz-bar/s11.test.ts
+bench/test/ladder-coverage/entry.test.ts
+bench/test/parity/parity.test.ts
+bench/test/profile/analysers.test.ts
+bench/test/profile/entry.test.ts
+bench/test/scaffold/smoke.test.ts
+bench/test/scan/scan.test.ts
+bench/test/site/compose.test.ts

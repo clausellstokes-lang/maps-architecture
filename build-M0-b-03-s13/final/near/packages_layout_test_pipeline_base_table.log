@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/pipeline/base/table.test.ts (23 tests) 207ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  00:37:58
+   Duration  5.02s (transform 82%, import 13%, tests 4%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.97s · 82% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_pipeline_base_table.json

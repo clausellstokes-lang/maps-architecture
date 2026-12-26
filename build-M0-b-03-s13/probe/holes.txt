@@ -1,0 +1,151 @@
+k 6000 4000 250 seed 1 through_alley seeds 3
+k 6000 4000 250 seed 3 through_alley seeds 3
+k 6000 4000 250 seed 8 through_alley seeds 3
+k 6000 4000 250 seed 12 through_alley seeds 3
+k 6000 4600 250 seed 1 through_alley seeds 3
+k 6000 4600 250 seed 3 through_alley seeds 3
+k 6000 4600 250 seed 8 through_alley seeds 3
+k 6000 4600 250 seed 12 through_alley seeds 3
+k 6000 5200 250 seed 1 through_alley seeds 3
+k 6000 5200 250 seed 3 through_alley seeds 3
+k 6000 5200 250 seed 8 through_alley seeds 3
+k 6000 5200 250 seed 12 through_alley seeds 3
+W 12000 H 5900 hole 600x200 seed 12 back_lane lane 0,3352 300,3352 300,3352 11700,3352 11700,3352 12000,3352 seeds 2 lanes 1
+W 12000 H 5900 hole 600x200 seed 15 back_lane lane 0,3352 300,3352 300,3352 11700,3352 11700,3352 12000,3352 seeds 2 lanes 1
+W 12000 H 5900 hole 600x200 seed 16 back_lane lane 0,3352 300,3352 300,3352 11700,3352 11700,3352 12000,3352 seeds 2 lanes 1
+k 6000 5800 250 seed 3 through_alley seeds 3
+W 12000 H 5900 hole 600x200 seed 33 back_lane lane 0,3352 300,3352 300,3352 11700,3352 11700,3352 12000,3352 seeds 2 lanes 1
+k 6000 5800 250 seed 8 through_alley seeds 3
+W 12000 H 5900 hole 600x200 seed 42 back_lane lane 0,3352 300,3352 300,3352 11700,3352 11700,3352 12000,3352 seeds 2 lanes 1
+W 12000 H 5900 hole 600x200 seed 44 back_lane lane 0,3352 300,3352 300,3352 11700,3352 11700,3352 12000,3352 seeds 2 lanes 1
+W 12000 H 5900 hole 600x200 seed 48 back_lane lane 0,3352 300,3352 300,3352 11700,3352 11700,3352 12000,3352 seeds 2 lanes 1
+W 12000 H 5900 hole 600x200 seed 56 back_lane lane 0,3352 300,3352 300,3352 11700,3352 11700,3352 12000,3352 seeds 2 lanes 1
+k 7000 4000 250 seed 1 through_alley seeds 3
+k 7000 4000 250 seed 3 through_alley seeds 3
+k 7000 4000 250 seed 8 through_alley seeds 3
+k 7000 4000 250 seed 12 through_alley seeds 3
+W 12000 H 6200 hole 600x200 seed 16 back_lane lane 0,2698 300,2698 300,2698 11700,2698 11700,2698 12000,2698 seeds 2 lanes 1
+k 7000 4600 250 seed 1 through_alley seeds 3
+k 7000 4600 250 seed 3 through_alley seeds 3
+k 7000 4600 250 seed 8 through_alley seeds 3
+k 7000 4600 250 seed 12 through_alley seeds 3
+W 12000 H 6200 hole 600x200 seed 33 back_lane lane 0,2698 300,2698 300,2698 11700,2698 11700,2698 12000,2698 seeds 2 lanes 1
+k 7000 5200 250 seed 1 through_alley seeds 3
+k 7000 5200 250 seed 3 through_alley seeds 3
+k 7000 5200 250 seed 8 through_alley seeds 3
+W 12000 H 6200 hole 600x200 seed 42 back_lane lane 0,2698 300,2698 300,2698 11700,2698 11700,2698 12000,2698 seeds 2 lanes 1
+k 7000 5200 250 seed 12 through_alley seeds 3
+W 12000 H 6200 hole 600x200 seed 48 back_lane lane 0,2698 300,2698 300,2698 11700,2698 11700,2698 12000,2698 seeds 2 lanes 1
+W 12000 H 6200 hole 600x200 seed 56 back_lane lane 0,2698 300,2698 300,2698 11700,2698 11700,2698 12000,2698 seeds 2 lanes 1
+k 7000 5800 250 seed 3 through_alley seeds 3
+k 7000 5800 250 seed 8 through_alley seeds 3
+W 12000 H 6500 hole 600x200 seed 16 back_lane lane 0,3002 300,3002 300,3002 11700,3002 11700,3002 12000,3002 seeds 2 lanes 1
+k 8000 4000 250 seed 1 through_alley seeds 3
+k 8000 4000 250 seed 3 through_alley seeds 3
+k 8000 4000 250 seed 8 through_alley seeds 3
+k 8000 4000 250 seed 12 through_alley seeds 3
+k 8000 4600 250 seed 1 through_alley seeds 3
+k 8000 4600 250 seed 3 through_alley seeds 3
+k 8000 4600 250 seed 8 through_alley seeds 3
+W 12000 H 6500 hole 600x200 seed 42 back_lane lane 0,3002 300,3002 300,3002 11700,3002 11700,3002 12000,3002 seeds 2 lanes 1
+k 8000 4600 250 seed 12 through_alley seeds 3
+W 12000 H 6500 hole 600x200 seed 48 back_lane lane 0,3002 300,3002 300,3002 11700,3002 11700,3002 12000,3002 seeds 2 lanes 1
+k 8000 5200 250 seed 1 through_alley seeds 3
+k 8000 5200 250 seed 3 through_alley seeds 3
+k 8000 5200 250 seed 8 through_alley seeds 3
+k 8000 5200 250 seed 12 through_alley seeds 3
+k 9000 4000 250 seed 1 through_alley seeds 3
+k 9000 4000 250 seed 3 through_alley seeds 3
+k 9000 4000 250 seed 8 through_alley seeds 3
+k 9000 4000 250 seed 12 through_alley seeds 3
+W 15000 H 5900 hole 600x200 seed 12 back_lane lane 0,3352 300,3352 300,3352 14700,3352 14700,3352 15000,3352 seeds 2 lanes 1
+W 15000 H 5900 hole 600x200 seed 15 back_lane lane 0,3352 300,3352 300,3352 14700,3352 14700,3352 15000,3352 seeds 2 lanes 1
+W 15000 H 5900 hole 600x200 seed 16 back_lane lane 0,3352 300,3352 300,3352 14700,3352 14700,3352 15000,3352 seeds 2 lanes 1
+k 9000 4600 250 seed 1 through_alley seeds 3
+k 9000 4600 250 seed 3 through_alley seeds 3
+k 9000 4600 250 seed 8 through_alley seeds 3
+W 15000 H 5900 hole 600x200 seed 33 back_lane lane 0,3352 300,3352 300,3352 14700,3352 14700,3352 15000,3352 seeds 2 lanes 1
+k 9000 4600 250 seed 12 through_alley seeds 3
+W 15000 H 5900 hole 600x200 seed 42 back_lane lane 0,3352 300,3352 300,3352 14700,3352 14700,3352 15000,3352 seeds 2 lanes 1
+W 15000 H 5900 hole 600x200 seed 44 back_lane lane 0,3352 300,3352 300,3352 14700,3352 14700,3352 15000,3352 seeds 2 lanes 1
+W 15000 H 5900 hole 600x200 seed 48 back_lane lane 0,3352 300,3352 300,3352 14700,3352 14700,3352 15000,3352 seeds 2 lanes 1
+W 15000 H 5900 hole 600x200 seed 56 back_lane lane 0,3352 300,3352 300,3352 14700,3352 14700,3352 15000,3352 seeds 2 lanes 1
+k 9000 5200 250 seed 3 through_alley seeds 3
+k 9000 5200 250 seed 8 through_alley seeds 3
+W 15000 H 6200 hole 600x200 seed 16 back_lane lane 0,3502 300,3502 300,3502 14700,3502 14700,3502 15000,3502 seeds 2 lanes 1
+W 15000 H 6200 hole 600x200 seed 33 back_lane lane 0,3502 300,3502 300,3502 14700,3502 14700,3502 15000,3502 seeds 2 lanes 1
+W 15000 H 6200 hole 600x200 seed 42 back_lane lane 0,3502 300,3502 300,3502 14700,3502 14700,3502 15000,3502 seeds 2 lanes 1
+W 15000 H 6200 hole 600x200 seed 48 back_lane lane 0,3502 300,3502 300,3502 14700,3502 14700,3502 15000,3502 seeds 2 lanes 1
+W 15000 H 6200 hole 600x200 seed 56 back_lane lane 0,3502 300,3502 300,3502 14700,3502 14700,3502 15000,3502 seeds 2 lanes 1
+W 15000 H 6500 hole 600x200 seed 16 back_lane lane 0,3652 300,3652 300,3652 14700,3652 14700,3652 15000,3652 seeds 2 lanes 1
+W 15000 H 6500 hole 600x200 seed 42 back_lane lane 0,3652 300,3652 300,3652 14700,3652 14700,3652 15000,3652 seeds 2 lanes 1
+W 15000 H 6500 hole 600x200 seed 48 back_lane lane 0,3652 300,3652 300,3652 14700,3652 14700,3652 15000,3652 seeds 2 lanes 1
+q 1 1.35 150 seed 12 back_lane seeds 3
+q 1 1.35 150 seed 15 back_lane seeds 3
+q 1 1.35 150 seed 16 back_lane seeds 3
+q 1 1.35 150 seed 33 back_lane seeds 3
+q 1 1.35 150 seed 41 back_lane seeds 3
+q 1 1.35 150 seed 42 back_lane seeds 3
+q 1 1.35 150 seed 44 back_lane seeds 3
+q 1 1.35 150 seed 48 back_lane seeds 3
+q 1 1.35 150 seed 56 back_lane seeds 3
+q 1 1.35 300 seed 12 back_lane seeds 3
+q 1 1.35 300 seed 15 back_lane seeds 3
+q 1 1.35 300 seed 16 back_lane seeds 3
+q 1 1.35 300 seed 33 back_lane seeds 3
+q 1 1.35 300 seed 41 back_lane seeds 3
+q 1 1.35 300 seed 42 back_lane seeds 3
+q 1 1.35 300 seed 44 back_lane seeds 3
+q 1 1.35 300 seed 48 back_lane seeds 3
+q 1 1.35 300 seed 56 back_lane seeds 3
+q 1.2 1.35 150 seed 12 back_lane seeds 3
+q 1.2 1.35 150 seed 15 back_lane seeds 3
+q 1.2 1.35 150 seed 16 back_lane seeds 3
+q 1.2 1.35 150 seed 33 back_lane seeds 3
+q 1.2 1.35 150 seed 41 back_lane seeds 3
+q 1.2 1.35 150 seed 42 back_lane seeds 3
+q 1.2 1.35 150 seed 44 back_lane seeds 3
+q 1.2 1.35 150 seed 48 back_lane seeds 3
+q 1.2 1.35 150 seed 56 back_lane seeds 3
+q 1.2 1.35 300 seed 12 back_lane seeds 3
+q 1.2 1.35 300 seed 15 back_lane seeds 3
+q 1.2 1.35 300 seed 16 back_lane seeds 3
+q 1.2 1.35 300 seed 33 back_lane seeds 3
+q 1.2 1.35 300 seed 41 back_lane seeds 3
+q 1.2 1.35 300 seed 42 back_lane seeds 3
+q 1.2 1.35 300 seed 44 back_lane seeds 3
+q 1.2 1.35 300 seed 48 back_lane seeds 3
+q 1.2 1.35 300 seed 56 back_lane seeds 3
+q 1 1.45 150 seed 16 back_lane seeds 3
+q 1 1.45 150 seed 33 back_lane seeds 3
+q 1 1.45 150 seed 42 back_lane seeds 3
+q 1 1.45 150 seed 48 back_lane seeds 3
+q 1 1.45 150 seed 56 back_lane seeds 3
+q 1 1.45 300 seed 16 back_lane seeds 3
+q 1 1.45 300 seed 33 back_lane seeds 3
+q 1 1.45 300 seed 42 back_lane seeds 3
+q 1 1.45 300 seed 48 back_lane seeds 3
+q 1 1.45 300 seed 56 back_lane seeds 3
+q 1.2 1.45 150 seed 16 back_lane seeds 3
+q 1.2 1.45 150 seed 33 back_lane seeds 3
+q 1.2 1.45 150 seed 42 back_lane seeds 3
+q 1.2 1.45 150 seed 48 back_lane seeds 3
+q 1.2 1.45 150 seed 56 back_lane seeds 3
+q 1.2 1.45 300 seed 16 back_lane seeds 3
+q 1.2 1.45 300 seed 33 back_lane seeds 3
+q 1.2 1.45 300 seed 42 back_lane seeds 3
+q 1.2 1.45 300 seed 48 back_lane seeds 3
+q 1.2 1.45 300 seed 56 back_lane seeds 3
+q 1 1.55 300 seed 16 back_lane seeds 3
+q 1 1.55 300 seed 42 back_lane seeds 3
+q 1 1.55 300 seed 48 back_lane seeds 3
+q 1.2 1.55 150 seed 16 back_lane seeds 3
+q 1.2 1.55 150 seed 42 back_lane seeds 3
+q 1.2 1.55 150 seed 48 back_lane seeds 3
+q 1.2 1.55 300 seed 16 back_lane seeds 3
+q 1.2 1.55 300 seed 42 back_lane seeds 3
+q 1.2 1.55 300 seed 48 back_lane seeds 3
+q 1 1.65 300 seed 16 back_lane seeds 3
+q 1 1.65 300 seed 42 back_lane seeds 3
+q 1.2 1.65 300 seed 16 back_lane seeds 3
+q 1.2 1.65 300 seed 42 back_lane seeds 3

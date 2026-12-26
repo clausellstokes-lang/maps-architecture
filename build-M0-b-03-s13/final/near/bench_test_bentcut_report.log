@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/bentcut/report.test.ts (6 tests) 1711ms
+   ✓ T34-1’s mean of g (3)
+     ✓ on S8’s own stop draws round the M0 (b) kinds: the first faces’ g lie in [0, 1] and their mean sits within 3 s.e. 1689ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  00:35:07
+   Duration  8.28s (transform 67%, tests 21%, import 12%, setup 1%)
+
+  Transform  |bench| transforming modules took 5.38s · 67% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/bench_test_bentcut_report.json

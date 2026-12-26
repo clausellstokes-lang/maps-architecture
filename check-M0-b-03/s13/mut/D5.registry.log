@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1117452632 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1117452632 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/fabric/registry.test.ts (7 tests | 1 failed) 41ms
+   ❯ S8’s declaration (§4.1, §4.12) and the fabric slot (§4.6) (4)
+     × is the callback form under S8’s id, with F-CUT’s and F-WORK’s ladders, the three cut counters and its two rows 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/fabric/registry.test.ts > S8’s declaration (§4.1, §4.12) and the fabric slot (§4.6) > is the callback form under S8’s id, with F-CUT’s and F-WORK’s ladders, the three cut counters and its two rows
+AssertionError: expected [ Array(6) ] to deeply equal [ Array(7) ]
+
+- Expected
++ Received
+
+@@ -3,7 +3,6 @@
+    "antennaSplit",
+    "turnedFrame",
+    "meanNormal",
+    "perpendicularSlide",
+    "substitution",
+-   "commit",
+  ]
+
+ ❯ test/infill/fabric/registry.test.ts:50:31
+     48|     expect(s.txForm).toBe('callback');
+     49|     expect(s.ladder.map((l) => l.failureClass)).toEqual(['F-CUT', 'F-W…
+     50|     expect(s.ladder[0].rungs).toEqual(['reflexPreCut', 'antennaSplit',…
+       |                               ^
+     51|     expect(s.workLimits.map((l) => l.counter)).toEqual([...S8_COUNTERS…
+     52|     expect(s.workLimits.find((l) => l.counter === 'cut.recursionDepth'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  04:56:09
+   Duration  4.39s (transform 79%, import 19%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 3.25s · 79% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

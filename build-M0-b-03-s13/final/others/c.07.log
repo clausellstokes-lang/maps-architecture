@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/facade/reflection.test.ts (12 tests) 62ms
+ ✓ |kernel| test/facade/stamps.test.ts (24 tests) 230ms
+ ✓ |kernel| test/faces/bent.test.ts (8 tests) 192ms
+stdout | test/faces/bfuzz.test.ts > B-FUZZ (§13.1): every partitioner on PLAT_FUZZ_RUNS random concave and holed faces > 0 crashes, 0 hangs, 0 invalid outputs; splitFace never bends a cut into a pinch
+B-FUZZ faces: 10 built of 10; commits [["absorb",10],["claim",9],["hole",7],["merge",7],["pin",10],["split",3],["thin",6],["thin cut",1],["tip",6],["tip cut",3]]
+
+stdout | test/faces/bfuzz.test.ts > B-FUZZ (§13.1): every partitioner on PLAT_FUZZ_RUNS random concave and holed faces > with isolated vertex-role points inside the face (integration g8 B-1): 0 crashes, every point left isolated
+B-FUZZ faces, isolated points: 10 built of 10, 8 holding a point inside the face; commits [["absorb",10],["claim",9],["hole",6],["merge",7],["pin",10],["split",2]]
+
+ ✓ |kernel| test/faces/bfuzz.test.ts (2 tests) 1044ms
+   ✓ B-FUZZ (§13.1): every partitioner on PLAT_FUZZ_RUNS random concave and holed faces (2)
+     ✓ 0 crashes, 0 hangs, 0 invalid outputs; splitFace never bends a cut into a pinch 672ms
+     ✓ with isolated vertex-role points inside the face (integration g8 B-1): 0 crashes, every point left isolated 370ms
+ ✓ |kernel| test/facade/stubs.test.ts (12 tests) 1777ms
+   ✓ the stub table equals M0.md §4b's kernel entries (the exit bar) (6)
+     ✓ every notBuilt('…') the kernel's sources throw is a refused row's site with its milestone, and every site throws it 1695ms
+ ✓ |kernel| test/faces/claim.test.ts (11 tests) 183ms
+ ✓ |kernel| test/faces/fan.test.ts (14 tests) 281ms
+ ✓ |kernel| test/faces/hole.test.ts (8 tests) 208ms
+ ✓ |kernel| test/faces/limits.test.ts (11 tests) 137ms
+ ✓ |kernel| test/faces/isolated.test.ts (17 tests) 325ms
+ ✓ |kernel| test/facade/mixer.test.ts (7 tests) 4347ms
+   ✓ Rng.stream is the one mixer call site (the lint test) (5)
+     ✓ outside the mixer's own file, the model calls mixInto or streamKey once — in Rng.stream (kernel/src/rng/rng.ts) — and the harness's listed measurements of streamKey are the only other calls 2454ms
+     ✓ no model package builds a stream from a key outside the rng module; the harness streams are exactly the listed ones 1856ms
+stdout | test/faces/loadSubdivision.fuzz.test.ts > random planned faces > a record read off the doors' result is proved, loaded, and leaves the same arena: 0 refusals
+loadSubdivision on random planned faces: {"drawn":10,"loaded":7,"holes":5,"slits":1,"coarse":4,"level1":3,"spurs":2,"inner":4,"finer":2,"rows":7,"two":1}
+
+stdout | test/faces/loadSubdivision.fuzz.test.ts > random planned faces > a lawful record with one or two of its numbers changed is refused, writing nothing, or leaves a valid arena: 0 throws, 0 silent faults
+changed records: {"refused":45,"loaded":3}, refused by [["shape",37],["outline",6],["meet",1],["sign",1]]
+
+ ✓ |kernel| test/faces/loadSubdivision.fuzz.test.ts (3 tests) 34438ms
+   ✓ random planned faces (3)
+     ✓ a record read off the doors' result is proved, loaded, and leaves the same arena: 0 refusals 312ms
+     ✓ 10³ loads one after another into one arena: the whole-arena checks after them, the listener's digests as recomputed 34016ms
+
+ Test Files  12 passed (12)
+      Tests  129 passed (129)
+   Start at  01:50:00
+   Duration  41.31s (tests 82%, transform 10%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/others/c.07.json

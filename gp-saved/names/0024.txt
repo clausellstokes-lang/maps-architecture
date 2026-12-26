@@ -1,0 +1,874 @@
+{
+  "schema": "plat.scan-report/1",
+  "normalisationVersion": 1,
+  "list": {
+    "file": "packages/testkit/baselines/denylist.json",
+    "digestHexDigits": 16
+  },
+  "files": {
+    "scanned": 2894,
+    "byMode": {
+      "whole": 25,
+      "source": 1530,
+      "strings": 124,
+      "bytes": 1215
+    }
+  },
+  "counts": {
+    "token": 8,
+    "trigram": 50,
+    "colour": 0,
+    "file": 0,
+    "list": 62,
+    "hits": 120,
+    "allowed": 120,
+    "unreviewed": 0
+  },
+  "unusedAllow": [],
+  "hits": [
+    {
+      "file": "bench/src/bentcut-ng/tbars.ts",
+      "line": 9,
+      "check": "trigram",
+      "allowedBy": 0
+    },
+    {
+      "file": "bench/src/fusion/ramp.ts",
+      "line": 21,
+      "check": "trigram",
+      "allowedBy": 1
+    },
+    {
+      "file": "bench/src/site/receipts.ts",
+      "line": 357,
+      "check": "trigram",
+      "allowedBy": 2
+    },
+    {
+      "file": "bench/src/timing/sampler.ts",
+      "line": 32,
+      "check": "token",
+      "allowedBy": 3
+    },
+    {
+      "file": "bench/src/timing/sampler.ts",
+      "line": 40,
+      "check": "token",
+      "allowedBy": 3
+    },
+    {
+      "file": "bench/src/timing/sampler.ts",
+      "line": 42,
+      "check": "token",
+      "allowedBy": 3
+    },
+    {
+      "file": "bench/test/site/entry.test.ts",
+      "line": 28,
+      "check": "token",
+      "allowedBy": 4
+    },
+    {
+      "file": "bench/test/site/spike.test.ts",
+      "line": 97,
+      "check": "trigram",
+      "allowedBy": 5
+    },
+    {
+      "file": "bench/test/site/spike.test.ts",
+      "line": 361,
+      "check": "trigram",
+      "allowedBy": 6
+    },
+    {
+      "file": "bench/test/skeleton/corpus.test.ts",
+      "line": 2,
+      "check": "trigram",
+      "allowedBy": 7
+    },
+    {
+      "file": "bench/test/skeleton/corpus.test.ts",
+      "line": 77,
+      "check": "trigram",
+      "allowedBy": 8
+    },
+    {
+      "file": "bench/test/tiers/modes.test.ts",
+      "line": 209,
+      "check": "trigram",
+      "allowedBy": 9
+    },
+    {
+      "file": "bench/test/timing/contention.test.ts",
+      "line": 125,
+      "check": "trigram",
+      "allowedBy": 10
+    },
+    {
+      "file": "bench/test/timing/sampler.test.ts",
+      "line": 56,
+      "check": "token",
+      "allowedBy": 11
+    },
+    {
+      "file": "docs/digest/README.md",
+      "line": 6,
+      "check": "trigram",
+      "allowedBy": 12
+    },
+    {
+      "file": "packages/kernel/src/arena/roles.json",
+      "line": 5,
+      "check": "list",
+      "where": "column",
+      "list": 66,
+      "allowedBy": 53
+    },
+    {
+      "file": "packages/kernel/src/arr/kerb.ts",
+      "line": 891,
+      "check": "trigram",
+      "allowedBy": 13
+    },
+    {
+      "file": "packages/kernel/src/faces/fan.ts",
+      "line": 145,
+      "check": "trigram",
+      "allowedBy": 14
+    },
+    {
+      "file": "packages/kernel/src/faces/split.ts",
+      "line": 228,
+      "check": "trigram",
+      "allowedBy": 15
+    },
+    {
+      "file": "packages/kernel/src/insert/placement.ts",
+      "line": 140,
+      "check": "trigram",
+      "allowedBy": 16
+    },
+    {
+      "file": "packages/kernel/src/invariants/rows.ts",
+      "line": 14,
+      "check": "list",
+      "where": "column",
+      "list": 8,
+      "allowedBy": 54
+    },
+    {
+      "file": "packages/kernel/src/registry/concerns.json",
+      "line": 859,
+      "check": "trigram",
+      "allowedBy": 17
+    },
+    {
+      "file": "packages/kernel/src/registry/concerns.json",
+      "line": 872,
+      "check": "trigram",
+      "allowedBy": 17
+    },
+    {
+      "file": "packages/kernel/src/registry/concerns.json",
+      "line": 885,
+      "check": "trigram",
+      "allowedBy": 17
+    },
+    {
+      "file": "packages/kernel/src/registry/concerns.json",
+      "line": 8,
+      "check": "list",
+      "where": "column",
+      "list": 8,
+      "allowedBy": 55
+    },
+    {
+      "file": "packages/kernel/src/registry/concerns.json",
+      "line": 8,
+      "check": "list",
+      "where": "column",
+      "list": 10,
+      "allowedBy": 55
+    },
+    {
+      "file": "packages/kernel/src/registry/concerns.json",
+      "line": 8,
+      "check": "list",
+      "where": "column",
+      "list": 32,
+      "allowedBy": 55
+    },
+    {
+      "file": "packages/kernel/src/registry/concerns.json",
+      "line": 8,
+      "check": "list",
+      "where": "column",
+      "list": 43,
+      "allowedBy": 55
+    },
+    {
+      "file": "packages/kernel/src/registry/concerns.json",
+      "line": 8,
+      "check": "list",
+      "where": "column",
+      "list": 66,
+      "allowedBy": 55
+    },
+    {
+      "file": "packages/kernel/src/registry/concerns.json",
+      "line": 8,
+      "check": "list",
+      "where": "column",
+      "list": 102,
+      "allowedBy": 55
+    },
+    {
+      "file": "packages/kernel/src/registry/concerns.json",
+      "line": 8,
+      "check": "list",
+      "where": "column",
+      "list": 108,
+      "allowedBy": 55
+    },
+    {
+      "file": "packages/kernel/src/registry/concerns.json",
+      "line": 8,
+      "check": "list",
+      "where": "column",
+      "list": 154,
+      "allowedBy": 55
+    },
+    {
+      "file": "packages/kernel/src/registry/ids.ts",
+      "line": 10,
+      "check": "list",
+      "where": "column",
+      "list": 154,
+      "allowedBy": 56
+    },
+    {
+      "file": "packages/kernel/test/arena/frozen.test.ts",
+      "line": 3,
+      "check": "token",
+      "allowedBy": 18
+    },
+    {
+      "file": "packages/kernel/test/facade/stubs.test.ts",
+      "line": 58,
+      "check": "list",
+      "where": "column",
+      "list": 102,
+      "allowedBy": 57
+    },
+    {
+      "file": "packages/kernel/test/facade/stubs.test.ts",
+      "line": 58,
+      "check": "list",
+      "where": "column",
+      "list": 154,
+      "allowedBy": 57
+    },
+    {
+      "file": "packages/kernel/test/geom/hull-obb.test.ts",
+      "line": 173,
+      "check": "trigram",
+      "allowedBy": 19
+    },
+    {
+      "file": "packages/kernel/test/rng/registry.snapshot.json",
+      "line": 6,
+      "check": "list",
+      "where": "column",
+      "list": 154,
+      "allowedBy": 58
+    },
+    {
+      "file": "packages/kernel/test/rng/registry.test.ts",
+      "line": 45,
+      "check": "list",
+      "where": "column",
+      "list": 154,
+      "allowedBy": 59
+    },
+    {
+      "file": "packages/kernel/test/skeleton/property.test.ts",
+      "line": 6,
+      "check": "trigram",
+      "allowedBy": 20
+    },
+    {
+      "file": "packages/kernel/test/skeleton/support.ts",
+      "line": 284,
+      "check": "trigram",
+      "allowedBy": 21
+    },
+    {
+      "file": "packages/layout/src/districts/perimeter.ts",
+      "line": 224,
+      "check": "trigram",
+      "allowedBy": 22
+    },
+    {
+      "file": "packages/layout/src/districts/s6.json",
+      "line": 7,
+      "check": "list",
+      "where": "column",
+      "list": 154,
+      "allowedBy": 60
+    },
+    {
+      "file": "packages/layout/src/districts/table.ts",
+      "line": 7,
+      "check": "trigram",
+      "allowedBy": 23
+    },
+    {
+      "file": "packages/layout/src/growth/boundary.ts",
+      "line": 3,
+      "check": "trigram",
+      "allowedBy": 24
+    },
+    {
+      "file": "packages/layout/src/infill/planner.ts",
+      "line": 11,
+      "check": "trigram",
+      "allowedBy": 25
+    },
+    {
+      "file": "packages/layout/src/siting/field.ts",
+      "line": 6,
+      "check": "trigram",
+      "allowedBy": 26
+    },
+    {
+      "file": "packages/layout/src/siting/geom.ts",
+      "line": 4,
+      "check": "trigram",
+      "allowedBy": 27
+    },
+    {
+      "file": "packages/layout/test/enceinte/strips.test.ts",
+      "line": 182,
+      "check": "trigram",
+      "allowedBy": 28
+    },
+    {
+      "file": "packages/layout/test/enceinte/ways.test.ts",
+      "line": 69,
+      "check": "list",
+      "where": "line",
+      "list": 10,
+      "allowedBy": 61
+    },
+    {
+      "file": "packages/layout/test/fields/sources.test.ts",
+      "line": 29,
+      "check": "trigram",
+      "allowedBy": 29
+    },
+    {
+      "file": "packages/layout/test/growth/s5ab/checks.ts",
+      "line": 205,
+      "check": "trigram",
+      "allowedBy": 30
+    },
+    {
+      "file": "packages/model/src/records/districts.ts",
+      "line": 223,
+      "check": "trigram",
+      "allowedBy": 31
+    },
+    {
+      "file": "packages/model/src/schema/order.ts",
+      "line": 21,
+      "check": "trigram",
+      "allowedBy": 32
+    },
+    {
+      "file": "packages/model/src/types/vocabulary.ts",
+      "line": 33,
+      "check": "list",
+      "where": "line",
+      "list": 42,
+      "allowedBy": 62
+    },
+    {
+      "file": "packages/model/src/types/vocabulary.ts",
+      "line": 84,
+      "check": "trigram",
+      "allowedBy": 33
+    },
+    {
+      "file": "packages/model/test/match/split.test.ts",
+      "line": 25,
+      "check": "trigram",
+      "allowedBy": 34
+    },
+    {
+      "file": "packages/model/test/stage/stage.test.ts",
+      "line": 141,
+      "check": "list",
+      "where": "line",
+      "list": 42,
+      "allowedBy": 63
+    },
+    {
+      "file": "packages/site/test/hydro/river.test.ts",
+      "line": 980,
+      "check": "trigram",
+      "allowedBy": 35
+    },
+    {
+      "file": "packages/site/test/hydro/river.test.ts",
+      "line": 1018,
+      "check": "trigram",
+      "allowedBy": 36
+    },
+    {
+      "file": "packages/site/test/water/support.ts",
+      "line": 189,
+      "check": "trigram",
+      "allowedBy": 37
+    },
+    {
+      "file": "packages/tables/data/district.json",
+      "line": 16,
+      "check": "trigram",
+      "allowedBy": 38
+    },
+    {
+      "file": "packages/tables/data/ladder.json",
+      "line": 21,
+      "check": "trigram",
+      "allowedBy": 39
+    },
+    {
+      "file": "packages/tables/data/ladder.json",
+      "line": 57,
+      "check": "trigram",
+      "allowedBy": 39
+    },
+    {
+      "file": "packages/tables/data/ladder.json",
+      "line": 79,
+      "check": "trigram",
+      "allowedBy": 40
+    },
+    {
+      "file": "packages/tables/data/ladder.json",
+      "line": 85,
+      "check": "trigram",
+      "allowedBy": 41
+    },
+    {
+      "file": "packages/tables/src/workLimits/report.ts",
+      "line": 18,
+      "check": "list",
+      "where": "line",
+      "list": 42,
+      "allowedBy": 64
+    },
+    {
+      "file": "packages/tables/test/data/string-values.json",
+      "line": 2,
+      "check": "list",
+      "where": "column",
+      "list": 25,
+      "allowedBy": 65
+    },
+    {
+      "file": "packages/testkit/baselines/baselines.json",
+      "line": 6,
+      "check": "list",
+      "where": "column",
+      "list": 2,
+      "allowedBy": 66
+    },
+    {
+      "file": "packages/testkit/baselines/baselines.json",
+      "line": 6,
+      "check": "list",
+      "where": "column",
+      "list": 10,
+      "allowedBy": 66
+    },
+    {
+      "file": "packages/testkit/baselines/baselines.json",
+      "line": 6,
+      "check": "list",
+      "where": "column",
+      "list": 66,
+      "allowedBy": 66
+    },
+    {
+      "file": "packages/testkit/baselines/baselines.json",
+      "line": 6,
+      "check": "list",
+      "where": "column",
+      "list": 73,
+      "allowedBy": 66
+    },
+    {
+      "file": "packages/testkit/baselines/baselines.json",
+      "line": 6,
+      "check": "list",
+      "where": "column",
+      "list": 102,
+      "allowedBy": 66
+    },
+    {
+      "file": "packages/testkit/baselines/baselines.json",
+      "line": 6,
+      "check": "list",
+      "where": "column",
+      "list": 108,
+      "allowedBy": 66
+    },
+    {
+      "file": "packages/testkit/baselines/baselines.json",
+      "line": 6,
+      "check": "list",
+      "where": "column",
+      "list": 147,
+      "allowedBy": 66
+    },
+    {
+      "file": "packages/testkit/baselines/baselines.json",
+      "line": 6,
+      "check": "list",
+      "where": "column",
+      "list": 154,
+      "allowedBy": 66
+    },
+    {
+      "file": "packages/testkit/baselines/baselines.json",
+      "line": 24058,
+      "check": "list",
+      "where": "column",
+      "list": 102,
+      "allowedBy": 66
+    },
+    {
+      "file": "packages/testkit/src/constructive/cases/deferred.ts",
+      "line": 25,
+      "check": "list",
+      "where": "column",
+      "list": 66,
+      "allowedBy": 67
+    },
+    {
+      "file": "packages/testkit/src/constructive/cases/limits.ts",
+      "line": 535,
+      "check": "list",
+      "where": "column",
+      "list": 8,
+      "allowedBy": 68
+    },
+    {
+      "file": "packages/testkit/src/constructive/cases/limits.ts",
+      "line": 535,
+      "check": "list",
+      "where": "column",
+      "list": 66,
+      "allowedBy": 68
+    },
+    {
+      "file": "packages/testkit/src/constructive/cases/moves.ts",
+      "line": 20,
+      "check": "trigram",
+      "allowedBy": 42
+    },
+    {
+      "file": "packages/testkit/src/constructive/coverage.ts",
+      "line": 38,
+      "check": "list",
+      "where": "column",
+      "list": 8,
+      "allowedBy": 69
+    },
+    {
+      "file": "packages/testkit/src/constructive/coverage.ts",
+      "line": 38,
+      "check": "list",
+      "where": "column",
+      "list": 10,
+      "allowedBy": 69
+    },
+    {
+      "file": "packages/testkit/src/constructive/coverage.ts",
+      "line": 38,
+      "check": "list",
+      "where": "column",
+      "list": 38,
+      "allowedBy": 69
+    },
+    {
+      "file": "packages/testkit/src/constructive/coverage.ts",
+      "line": 38,
+      "check": "list",
+      "where": "column",
+      "list": 66,
+      "allowedBy": 69
+    },
+    {
+      "file": "packages/testkit/src/constructive/coverage.ts",
+      "line": 38,
+      "check": "list",
+      "where": "column",
+      "list": 102,
+      "allowedBy": 69
+    },
+    {
+      "file": "packages/testkit/src/constructive/coverage.ts",
+      "line": 38,
+      "check": "list",
+      "where": "column",
+      "list": 108,
+      "allowedBy": 69
+    },
+    {
+      "file": "packages/testkit/src/constructive/coverage.ts",
+      "line": 38,
+      "check": "list",
+      "where": "column",
+      "list": 147,
+      "allowedBy": 69
+    },
+    {
+      "file": "packages/testkit/src/constructive/coverage.ts",
+      "line": 38,
+      "check": "list",
+      "where": "column",
+      "list": 148,
+      "allowedBy": 69
+    },
+    {
+      "file": "packages/testkit/src/constructive/coverage.ts",
+      "line": 38,
+      "check": "list",
+      "where": "column",
+      "list": 154,
+      "allowedBy": 69
+    },
+    {
+      "file": "packages/testkit/src/constructive/properties.ts",
+      "line": 9,
+      "check": "list",
+      "where": "column",
+      "list": 8,
+      "allowedBy": 70
+    },
+    {
+      "file": "packages/testkit/src/constructive/properties.ts",
+      "line": 9,
+      "check": "list",
+      "where": "column",
+      "list": 38,
+      "allowedBy": 70
+    },
+    {
+      "file": "packages/testkit/src/constructive/properties.ts",
+      "line": 9,
+      "check": "list",
+      "where": "column",
+      "list": 66,
+      "allowedBy": 70
+    },
+    {
+      "file": "packages/testkit/src/constructive/properties.ts",
+      "line": 9,
+      "check": "list",
+      "where": "column",
+      "list": 147,
+      "allowedBy": 70
+    },
+    {
+      "file": "packages/testkit/src/crosshost/browser-main.ts",
+      "line": 5,
+      "check": "token",
+      "allowedBy": 43
+    },
+    {
+      "file": "packages/testkit/src/crosshost/runner.ts",
+      "line": 161,
+      "check": "token",
+      "allowedBy": 44
+    },
+    {
+      "file": "packages/testkit/src/edge/coverage.ts",
+      "line": 39,
+      "check": "list",
+      "where": "column",
+      "list": 154,
+      "allowedBy": 71
+    },
+    {
+      "file": "packages/testkit/src/fuzz/field.ts",
+      "line": 7,
+      "check": "trigram",
+      "allowedBy": 45
+    },
+    {
+      "file": "packages/testkit/src/invariants/constructive.ts",
+      "line": 552,
+      "check": "trigram",
+      "allowedBy": 46
+    },
+    {
+      "file": "packages/testkit/src/ladders/fixtures.ts",
+      "line": 234,
+      "check": "list",
+      "where": "column",
+      "list": 10,
+      "allowedBy": 72
+    },
+    {
+      "file": "packages/testkit/src/ladders/fixtures.ts",
+      "line": 234,
+      "check": "list",
+      "where": "column",
+      "list": 66,
+      "allowedBy": 72
+    },
+    {
+      "file": "packages/testkit/src/ladders/fixtures.ts",
+      "line": 234,
+      "check": "list",
+      "where": "column",
+      "list": 108,
+      "allowedBy": 72
+    },
+    {
+      "file": "packages/testkit/src/ladders/fixtures.ts",
+      "line": 234,
+      "check": "list",
+      "where": "column",
+      "list": 147,
+      "allowedBy": 72
+    },
+    {
+      "file": "packages/testkit/src/ladders/fixtures.ts",
+      "line": 234,
+      "check": "list",
+      "where": "column",
+      "list": 154,
+      "allowedBy": 72
+    },
+    {
+      "file": "packages/testkit/src/ladders/table.ts",
+      "line": 75,
+      "check": "list",
+      "where": "column",
+      "list": 8,
+      "allowedBy": 73
+    },
+    {
+      "file": "packages/testkit/src/ladders/table.ts",
+      "line": 75,
+      "check": "list",
+      "where": "column",
+      "list": 10,
+      "allowedBy": 73
+    },
+    {
+      "file": "packages/testkit/src/ladders/table.ts",
+      "line": 75,
+      "check": "list",
+      "where": "column",
+      "list": 66,
+      "allowedBy": 73
+    },
+    {
+      "file": "packages/testkit/src/ladders/table.ts",
+      "line": 75,
+      "check": "list",
+      "where": "column",
+      "list": 108,
+      "allowedBy": 73
+    },
+    {
+      "file": "packages/testkit/src/ladders/table.ts",
+      "line": 75,
+      "check": "list",
+      "where": "column",
+      "list": 147,
+      "allowedBy": 73
+    },
+    {
+      "file": "packages/testkit/src/ladders/table.ts",
+      "line": 75,
+      "check": "list",
+      "where": "column",
+      "list": 148,
+      "allowedBy": 73
+    },
+    {
+      "file": "packages/testkit/src/ladders/table.ts",
+      "line": 75,
+      "check": "list",
+      "where": "column",
+      "list": 154,
+      "allowedBy": 73
+    },
+    {
+      "file": "packages/testkit/src/metrics/blocks.ts",
+      "line": 3,
+      "check": "trigram",
+      "allowedBy": 47
+    },
+    {
+      "file": "packages/testkit/src/parity/baselines.ts",
+      "line": 12,
+      "check": "list",
+      "where": "line",
+      "list": 42,
+      "allowedBy": 74
+    },
+    {
+      "file": "packages/testkit/src/parity/ours.ts",
+      "line": 19,
+      "check": "list",
+      "where": "line",
+      "list": 42,
+      "allowedBy": 75
+    },
+    {
+      "file": "packages/testkit/test/kernel/arr-bands/harness.test.ts",
+      "line": 18,
+      "check": "trigram",
+      "allowedBy": 48
+    },
+    {
+      "file": "packages/testkit/test/kernel/arr-booleans-buffers/harness.test.ts",
+      "line": 109,
+      "check": "trigram",
+      "allowedBy": 49
+    },
+    {
+      "file": "tools/lint/fixtures/no-nondeterminism/pass-unread-code-neighbours.ts",
+      "line": 2,
+      "check": "trigram",
+      "allowedBy": 50
+    },
+    {
+      "file": "tools/lint/fixtures/vendor-scan/delaunator@5.1.0-unpatched/delaunator.js",
+      "line": 336,
+      "check": "trigram",
+      "allowedBy": 51
+    },
+    {
+      "file": "tools/lint/fixtures/vendor-scan/delaunator@5.1.0-unpatched/index.js",
+      "line": 67,
+      "check": "trigram",
+      "allowedBy": 52
+    },
+    {
+      "file": "tools/lint/kernel-boundary.allow.json",
+      "line": 6,
+      "check": "list",
+      "where": "column",
+      "list": 154,
+      "allowedBy": 76
+    }
+  ]
+}

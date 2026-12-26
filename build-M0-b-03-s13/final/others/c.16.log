@@ -1,0 +1,165 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5cd/growth.test.ts (22 tests) 6725ms
+   ✓ S5c on a walled hand case (9)
+     ✓ every junction it made has its arms ≥ 30° apart (the 30° rule) 450ms
+     ✓ both sides of the arterial grow streets: the seeds alternate sides along it (C-0254 (3)), walled and ribbon 490ms
+     ✓ at growthArea’s own spacing — seeds half a seed spacing apart, the sides alternating — every seed’s street grows, on both sides (C-0260 (1)) 1722ms
+     ✓ walled, at growthArea’s spacing and at 0.9 of it, no street leaving the arterial dead-ends after one or two steps: every later step reads the far side of the way its street left (C-0263 (1)) 881ms
+     ✓ on a bent arterial at growthArea’s spacing — 8° (walled) and 6° (ribbon) per seed spacing, short segments — every seed’s street grows, on its own side (C-0262 (1)) 2290ms
+ ✓ |layout| test/growth/s5cd/heading.test.ts (9 tests) 92ms
+ ✓ |layout| test/growth/s5cd/legality.test.ts (40 tests) 42ms
+ ✓ |layout| test/growth/s5cd/locator.test.ts (8 tests) 31614ms
+   ✓ faceLocator equals pointLocate on the CITY fixture (2)
+     ✓ for every cell and its three neighbour points 27539ms
+     ✓ every vertex of level 1 or coarser lies on an edge of level 1 or coarser 3821ms
+ ✓ |layout| test/growth/s5cd/city.test.ts (11 tests) 52354ms
+   ✓ S5 on the flat fixture (5)
+     ✓ seed 1 {"frameAreaHa":400,"walledHa":60}: streets in their stage, no wall crossed, records = arena 5298ms
+     ✓ seed 2 {"frameAreaHa":400,"walledHa":60}: streets in their stage, no wall crossed, records = arena 4061ms
+     ✓ seed 1 {}: streets in their stage, no wall crossed, records = arena 12852ms
+     ✓ is deterministic: two runs give the same records and the same level digests 7387ms
+   ✓ the seeds (C-0254 (3)) (4)
+     ✓ lie on the arterials inside stage 1’s wall, half a seed spacing apart along each, their sides alternating, clear of the bands 1594ms
+     ✓ each seed’s side follows its position along its run — left at an even n, right at an odd one — never the count of seeds kept (C-0260 (2)) 10100ms
+     ✓ seed 2 {}: S5c's streets leave their arterials on both sides 11048ms
+ ✓ |layout| test/growth/s5cd/rim.test.ts (4 tests) 23541ms
+   ✓ S5d's rim: a street of several steps keeps the part on its main road (Q247) (2)
+     ✓ seed 28: way:23 7669ms
+     ✓ seed 54: way:23 7644ms
+ ✓ |layout| test/growth/s5cd/prune.test.ts (6 tests) 40052ms
+   ✓ the prune and trim on the CITY town (frame 900 ha) (5)
+     ✓ seed 1: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 10717ms
+     ✓ seed 2: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 10202ms
+     ✓ seed 3: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 9472ms
+     ✓ an arterial handed to the trim as a provisional street is never trimmed 9646ms
+ ✓ |layout| test/growth/s5cd/standing.test.ts (3 tests) 103ms
+ ✓ |layout| test/growth/s5cd/seeds.test.ts (3 tests) 23022ms
+   ✓ Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect (3)
+     ✓ seed 2: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 8834ms
+     ✓ seed 3: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 7403ms
+     ✓ seed 6: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 6783ms
+ ✓ |layout| test/infill/bands/blockDepthRange.test.ts (14 tests) 18ms
+ ❯ |layout| test/growth/s5cd/trim.test.ts (42 tests | 2 failed) 161026ms
+   ✓ the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) (6)
+     ✓ a real trim beside it (the end 10 m beyond the boundary): cut at the exit, a new `end` row there, the old one dropped 69ms
+     ✓ a trim of 30 cm (the exit beyond attractCm of the end): cut at the exit, a new `end` row 16ms
+     ✓ the exit 0.4 cm short of the end (on the lattice, the end itself): no stretch removed, no refusal, the street final with its own `end` row 9ms
+     ✓ the exit 2 cm short of the end (way:65's case: within attractCm, the cut lands on the end vertex): no stretch removed, no refusal, the street final with its own `end` row 7ms
+     ✓ the exit 26 cm short of the end (attractCm, inclusive): no stretch removed, no refusal, the street final with its own `end` row 7ms
+     ✓ a real trim after it in the same batch takes the next junction id: the untrimmed street burns none (B-1, M8) 8ms
+   ✓ the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) (6)
+     ✓ its `to` names no row: `E_DEGENERATE` counted, the street left provisional, nothing written 20ms
+     ✓ its `to` is a bearing (an end the kernel would not mark): `E_DEGENERATE` counted, the street left provisional, nothing written 14ms
+     ✓ its end row holds a second arm: `E_DEGENERATE` counted, the street left provisional, nothing written 12ms
+     ✓ its end row is of another kind (a T): `E_DEGENERATE` counted, the street left provisional, nothing written 17ms
+     ✓ its end row is another street's: `E_DEGENERATE` counted, the street left provisional, nothing written 9ms
+     ✓ a street whose step ends within the snap reach of a dead end does not snap to it: the `end` row keeps its one arm 12ms
+   ✓ the trim asks what else stands on the part it removes, just beyond the boundary (Q243) (15)
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond 19ms
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond, the street running south (the trim reads its run in reverse) 14ms
+     ✓ an arterial across the provisional end, 45 degrees, 35 cm beyond 13ms
+     ✓ an arterial across the provisional end, 42 degrees, 27 cm beyond 11ms
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond, on the end vertex itself: nothing to trim 10ms
+     ✓ an arterial across the provisional end, control: 45 degrees, 6 m beyond: the cut stays at the exit 14ms
+     ✓ an arterial across the provisional end, control: 90 degrees, 60 cm beyond, the street ending on it: the cut stays at the exit 14ms
+     ✓ two provisional ends that cross, 45 degrees, 28 cm beyond, the straight one first: both end on the vertex they share 21ms
+     ✓ two provisional ends that cross, 45 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share 12ms
+     ✓ two provisional ends that cross, 35 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share 16ms
+     ✓ by hand: a way that ends on its end vertex, 30 cm beyond the boundary: nothing to trim 5ms
+     ✓ by hand: control: an arterial across the part that stays, 40 cm inside: the cut stays at the exit 8ms
+     ✓ by hand: control: a way that ends on the street 10 cm inside the boundary: the cut lands on its vertex 6ms
+     ✓ by hand: a way that ends on the street within reach of the street's own T, the exit 10 cm beyond that T 19ms
+     ✓ control, by hand: a lane's own junction on the street 10 cm inside the boundary: the cut lands on it, the street stays, the junction stands on both ways 8ms
+   ✓ the trim reads a street from the vertex its `from` junction stands on (Q247) (12)
+     ✓ north, the first point 19 cm from a bend of the main road, which takes it: cut at the boundary, the part on the main road kept 7ms
+     ✓ north, an oblique main road with no bend near: the T stands on the lattice point beside, 1 cm off: cut at the boundary, the part on the main road kept 5ms
+     ✓ south, the same as the first: cut at the boundary, the part on the main road kept 4ms
+     ✓ north, the first point on the bend itself: cut at the boundary, the part on the main road kept 4ms
+     ✓ south, the first point on the bend itself: cut at the boundary, the part on the main road kept 5ms
+     ✓ goes whole, with its T and its end row: 9 m inside, 50 m outside: the inner part is shorter than a block 9ms
+     ✓ goes whole, with its T and its end row: the exit 20 cm beyond its own T, on which the cut lands: nothing of it is inside 7ms
+     ✓ goes whole, with its T and its end row: the same, its first point on the bend itself 6ms
+     ✓ goes whole, with its T and its end row: the same, a lane 8ms
+     ✓ goes whole, with its T and its end row: the same, a lane whose first point the bend took 9ms
+     ✓ a street that comes back beside its own T: the end nearer to the recorded point is the wrong one 7ms
+     ✓ its `from` row on neither end: counted `E_RUNS`, nothing written, still provisional 4ms
+   ❯ the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) (2)
+     × the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand 72410ms
+     × the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand 79900ms
+   ✓ the trim on a town whose street it read from the wrong end (Q247) (1)
+     ✓ flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more 8246ms
+ ✓ |layout| test/growth/s5cd/draws.test.ts (15 tests) 291167ms
+   ✓ Q150: the growth stage draws at every seed of the site fixture from the sweep's boundary frame (1 100 ha, 50 ha walled) (12)
+     ✓ seed 1: S5c seeds stage 1 and draws from the growth stage's own streams 23851ms
+     ✓ seed 2: S5c seeds stage 1 and draws from the growth stage's own streams 27069ms
+     ✓ seed 3: S5c seeds stage 1 and draws from the growth stage's own streams 26261ms
+     ✓ seed 4: S5c seeds stage 1 and draws from the growth stage's own streams 27852ms
+     ✓ seed 5: S5c seeds stage 1 and draws from the growth stage's own streams 18729ms
+     ✓ seed 6: S5c seeds stage 1 and draws from the growth stage's own streams 23730ms
+     ✓ seed 7: S5c seeds stage 1 and draws from the growth stage's own streams 21210ms
+     ✓ seed 8: S5c seeds stage 1 and draws from the growth stage's own streams 21833ms
+     ✓ seed 9: S5c seeds stage 1 and draws from the growth stage's own streams 20548ms
+     ✓ seed 10: S5c seeds stage 1 and draws from the growth stage's own streams 23966ms
+     ✓ seed 11: S5c seeds stage 1 and draws from the growth stage's own streams 21308ms
+     ✓ seed 12: S5c seeds stage 1 and draws from the growth stage's own streams 11564ms
+   ✓ Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for (3)
+     ✓ seed 1: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 6509ms
+     ✓ seed 4: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 10459ms
+     ✓ seed 9: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 6273ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) > the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+AssertionError: expected [ 14, 11 ] to deeply equal [ 13, 11 ]
+
+- Expected
++ Received
+
+  [
+-   13,
++   14,
+    11,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:504:55
+    502|       ]);
+    503|       const pr3 = s5.prune[2];
+    504|       expect([pr3.trimmed.length, pr3.pruned.length]).toEqual([c.trims…
+       |                                                       ^
+    505|       expect(pr3.trimmed.some((x) => x.way === c.way)).toBe(false);
+    506|       const g3 = s5.growth[2];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) > the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+AssertionError: expected [ 8, 6 ] to deeply equal [ 9, 9 ]
+
+- Expected
++ Received
+
+  [
+-   9,
+-   9,
++   8,
++   6,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:504:55
+    502|       ]);
+    503|       const pr3 = s5.prune[2];
+    504|       expect([pr3.trimmed.length, pr3.pruned.length]).toEqual([c.trims…
+       |                                                       ^
+    505|       expect(pr3.trimmed.some((x) => x.way === c.way)).toBe(false);
+    506|       const g3 = s5.growth[2];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  2 failed | 175 passed (177)
+   Start at  02:30:40
+   Duration  294.39s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/others/c.16.json

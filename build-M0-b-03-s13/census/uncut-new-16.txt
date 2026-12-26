@@ -1,0 +1,9 @@
+relief-3000 16 new block:635t0nm1dm8cm area 22049 depth 0 {"antenna:none":1,"a:crossing":3,"b:crossing":1,"c:crossing":114,"unresolved:ladder":1}
+  l1 rings 152pts 24512m2
+  outline m by role {"district_bound+way":202,"way":292,"district_bound+wall":305,"setback":662} covered {"district_bound+wall under way:2 w1267":9}
+relief-3000 16 new block:ep458kwyzksx5 area 32608 depth 3 {"antenna:none":1,"a:crossing":3,"b:crossing":1,"c:crossing":450,"c:landing":4,"unresolved:ladder":1,"deep:cut":1}
+  l1 rings 114pts 15762m2
+  outline m by role {"way":387,"district_bound+wall":316,"setback":602,"district_bound+way":66} covered {"district_bound+wall under way:11 w800":10,"district_bound+wall under way:4 w867":9}
+relief-3000 16 new block:dzt64nr018mh6 area 64950 depth 2 {"antenna:none":1,"a:crossing":2,"a:failed":1,"b:crossing":1,"c:crossing":533,"c:landing":9,"unresolved:ladder":1}
+  l1 rings 172pts 65733m2
+  outline m by role {"way":297,"district_bound+setback":411,"district_bound+way":43,"district_bound+wall":385,"setback":992,"district_bound+setback+wall":1} covered {"district_bound+setback under way:da4wshyzqjza8 w305.5521521709148":1,"district_bound+wall under way:13 w800":17}

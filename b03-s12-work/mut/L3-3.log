@@ -1,0 +1,61 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s12/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -456371144 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-456371144 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/ladder.test.ts (14 tests | 1 failed) 4438ms
+   ✓ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2220ms
+     ✓ Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 397ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 449ms
+     ✓ an id or a lineage taken already goes to the mint, whose collision rule names it 211ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 377ms
+     ✓ one junction added in one half, or one cut refused there, leaves every draw and every id of the other half as it was; on the running count it moves them 205ms
+     ✓ a junction two lanes share belongs to the cut that made it; the later lane adds its arm and no name 240ms
+   ✓ a face whose road edge stands in several parts (Q220) (5)
+     ✓ the largest is cut: the other goes with the child face that holds it and is found there 18ms
+     ✓ the largest stops: it is the block, whole and recorded once; the other is cut under the key of the face at index 7, and its pieces are blocks 15ms
+     ✓ a part under the bound is counted and not recorded; one that stops is an entry of its block, without an interior of its own 20ms
+     ✓ every face is written down as it ended: its block, a spine's two halves theirs, or no land of its own; once unless a further part was cut (round S12, line 2) 238ms
+     ✓ a cut that would cross land recorded already is refused `part` 10ms
+   ❯ the seed of a piece whose edge is read again (`record`) (2)
+     × a block's own: a cut of the neighbour moves the edge after the piece stopped, and its seed is the pole of the finished part, not the old one 31ms
+     · one of its further parts of land: a cut of the neighbour moves the edge after the piece stopped, and its seed is the pole of the finished part, not the old one
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > the seed of a piece whose edge is read again (`record`) > a block's own: a cut of the neighbour moves the edge after the piece stopped, and its seed is the pole of the finished part, not the old one
+AssertionError: expected { x: +0, y: 3000 } to deeply equal { x: 2, y: 2972 }
+
+- Expected
++ Received
+
+  {
+-   "x": 2,
+-   "y": 2972,
++   "x": 0,
++   "y": 3000,
+  }
+
+ ❯ test/infill/plan/ladder.test.ts:465:28
+    463|     if (part === undefined) throw new Error('no part of the finished e…
+    464|     expect(piece(on).kerb).toEqual(part.rings[0]);
+    465|     expect(piece(on).seed).toEqual(poleOf(part.rings));
+       |                            ^
+    466|     expect(piece(on).seed).not.toEqual(piece(off).seed);
+    467|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (5)
+      Tests  1 failed | 12 passed (14)
+   Start at  10:37:13
+   Duration  7.64s (tests 59%, transform 34%, import 6%)
+
+  Transform  |layout| transforming modules took 2.56s · 34% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/mut/L3-3.json

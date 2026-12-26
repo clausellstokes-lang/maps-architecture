@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |site| test/terrain/sampler.test.ts (7 tests) 271ms
+ ✓ |site| test/terrain/resources.test.ts (17 tests) 624ms
+ ✓ |site| test/water/crossings.test.ts (12 tests) 136ms
+ ✓ |site| test/terrain/strategy.test.ts (13 tests) 2547ms
+   ✓ baseTerrain.terrain(bp, ctx, k) (§4.12) (8)
+     ✓ two runs of one blueprint and seed are byte-identical; another seed gives another terrain 1346ms
+   ✓ S1 (1)'s heightfield mechanism (§4.2 S1 (1)) (5)
+     ✓ adds the fine octave inside the frame (the built extent at S1) only: the margin is the coarse grid's bilinear refinement 622ms
+ ✓ |site| test/water/faces.test.ts (8 tests) 618ms
+   ✓ §4.2 S1 (8): water faces with shore and bank edges; land components by flood fill (7)
+     ✓ note 4: a part holding no course point deep inside it is seeded from an interior point; a part with no point 1 m inside is dropped and reported, never silent 462ms
+ ✓ |site| test/water/hardening-s5.test.ts (4 tests) 8ms
+ ✓ |site| test/water/outfalls-rows.test.ts (8 tests) 8927ms
+   ✓ a body's cells by rows give the outfalls the reading of every side gives: hand-built water (5)
+     ✓ a square whose four sides pass through centres: a centre on a side is land 337ms
+     ✓ a square with a square hole, a diamond with a diamond hole: every vertex on a centre, centres level with each 362ms
+     ✓ two bodies one over the other: the first in body order holds the cells both cover 408ms
+     ✓ a body no centre lies in, one off the grid, one of two parts, and none at all 389ms
+     ✓ rings drawn on the half-cell lattice, crossing themselves or not 2077ms
+   ✓ the river fixtures' outfalls (3)
+     ✓ seed 1, rolling: the same list, no centre read against every side 359ms
+     ✓ seed 2, rolling: the same list, no centre read against every side 1292ms
+     ✓ seed 5, hilly: the same list, no centre read against every side 3696ms
+ ✓ |site| test/water/outfalls.test.ts (7 tests) 23ms
+ ✓ |site| test/water/references-row.test.ts (9 tests) 1663ms
+   ✓ Q31: S1 evaluates and reports its declared stage-end row references-resolve (9)
+     ✓ the honest twin: one evaluation reported, passing (the line reads pass with count 1); the row finds zero problems over the committed references 430ms
+ ✓ |site| test/water/rings.test.ts (12 tests) 20ms
+ ✓ |site| test/water/hardening-s4.test.ts (6 tests) 16919ms
+   ✓ Q114: a bank outfall the snap moves across a hydro cell edge takes the cell holding its moved point (2)
+     ✓ seed 1 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 587ms
+     ✓ seed 2 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 473ms
+   ✓ Q115: SMALL_RIVER seeds 1890815356 and 2893352673 — the fast ring's `near the edge` is the river's own bank grazing the edge; the kernel's ring commits (lawful) (2)
+     ✓ seed 2893352673: a course point lies its half-width plus 18 cm inside the edge; the fast ring is refused `near the edge`, the kernel's ring commits with every hard row green, nothing refused 418ms
+   ✓ Q122 (S1): a ring the clean leaves under SLIVER_AREA_CM2 is dropped before the proofs — relief-3000 seed 184 commits (2)
+     ✓ relief-3000 (default configuration) seed 184: the river's fast ring refused `a pocket inside a pocket`, the kernel's ring commits — S1 no longer refuses the lawful river 15278ms
+ ✓ |site| test/water/exit-bar.test.ts (2 tests) 81762ms
+   ✓ the exit bar: S1's L0 batch on 100 river seeds (§4.2 S1 (5), (8), (9); §16 M0 (e)) (2)
+     ✓ 100 seeds on the CITY rung (100 ha frame): every commit holds every hard invariant, every deck_end resolves, sites ≥ 40 m apart, every deck within ±10° of the averaged flow's normal 21364ms
+     ✓ three full CITY frames, among them a ring the fast path refuses (the kernel's buffer takes it): the same checks 60395ms
+
+ Test Files  12 passed (12)
+      Tests  105 passed (105)
+   Start at  02:38:53
+   Duration  86.24s (tests 89%, transform 7%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/others/c.21.json

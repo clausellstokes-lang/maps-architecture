@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/cells.test.ts (3 tests) 1944ms
+   ✓ S8 refuses an unreadable cut cell instead of standing in a constant (notes N-12) (3)
+     ✓ the shipped cells read as numbers: the same fixture runs 1882ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  16:48:45
+   Duration  6.34s (transform 58%, tests 32%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.56s · 58% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03-s16/near/f021.json

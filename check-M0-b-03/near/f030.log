@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/needle.test.ts (15 tests) 5832ms
+   ✓ a child whose kerb cannot be read refuses the cut, under its own cause (queue row Q199) (2)
+     ✓ the cut is refused ‘kerb-unread’, its lane, junctions and portals out of the arena; a later rung cuts the face, and the run commits what the fault-free one does 5488ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  13:41:23
+   Duration  12.21s (tests 48%, import 33%, transform 19%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/near/f030.json

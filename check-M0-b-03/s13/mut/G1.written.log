@@ -1,0 +1,299 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1380033659 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1380033659 draws the same cases (Q96, C-0057)
+stdout | test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, integrated: {"districts":0,"lanes":0,"groups":0,"late":0,"pieces":0,"moved":0,"seeds":0,"since":0,"minted":0,"seams":0,"portals":0,"warned":83}
+
+ ❯ |bench| test/plan-first/written-integrated.test.ts (13 tests | 13 failed) 181242ms
+   ❯ integrated: a plan loaded is the plan written by the arena's doors (13)
+     × seed 1 19496ms
+     × seed 2 14282ms
+     × seed 3 14070ms
+     × seed 4 14773ms
+     × seed 5 15054ms
+     × seed 6 13874ms
+     × seed 7 17879ms
+     × seed 8 13422ms
+     × seed 9 13958ms
+     × seed 10 14641ms
+     × seed 11 14342ms
+     × seed 12 15445ms
+     × none of it empty 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 1
+AssertionError: expected { W_DEEP_SPINE_REFUSED: 10 } to deeply equal { W_DEEP_SPINE_REFUSED: 17 }
+
+- Expected
++ Received
+
+  {
+-   "W_DEEP_SPINE_REFUSED": 17,
++   "W_DEEP_SPINE_REFUSED": 10,
+  }
+
+ ❯ test/plan-first/writtenTowns.ts:70:30
+     68|       for (const [code, n] of Object.entries(own)) warned[code] = (war…
+     69|     }
+     70|     expect(town.handed.told).toEqual(warned);
+       |                              ^
+     71|     met.minted += minted.length;
+     72|     met.seams += seams.length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 2
+AssertionError: expected { W_DEEP_SPINE_REFUSED: 8 } to deeply equal { W_DEEP_SPINE_REFUSED: 27 }
+
+- Expected
++ Received
+
+  {
+-   "W_DEEP_SPINE_REFUSED": 27,
++   "W_DEEP_SPINE_REFUSED": 8,
+  }
+
+ ❯ test/plan-first/writtenTowns.ts:70:30
+     68|       for (const [code, n] of Object.entries(own)) warned[code] = (war…
+     69|     }
+     70|     expect(town.handed.told).toEqual(warned);
+       |                              ^
+     71|     met.minted += minted.length;
+     72|     met.seams += seams.length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 3
+AssertionError: expected { W_DEEP_SPINE_REFUSED: 18, …(1) } to deeply equal { W_DEEP_SPINE_REFUSED: 23, …(1) }
+
+- Expected
++ Received
+
+  {
+    "W_CUT_SLID": 24,
+-   "W_DEEP_SPINE_REFUSED": 23,
++   "W_DEEP_SPINE_REFUSED": 18,
+  }
+
+ ❯ test/plan-first/writtenTowns.ts:70:30
+     68|       for (const [code, n] of Object.entries(own)) warned[code] = (war…
+     69|     }
+     70|     expect(town.handed.told).toEqual(warned);
+       |                              ^
+     71|     met.minted += minted.length;
+     72|     met.seams += seams.length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 4
+AssertionError: expected { W_DEEP_SPINE_REFUSED: 12 } to deeply equal { W_DEEP_SPINE_REFUSED: 27, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "W_CUT_SLID": 122,
+-   "W_DEEP_SPINE_REFUSED": 27,
++   "W_DEEP_SPINE_REFUSED": 12,
+  }
+
+ ❯ test/plan-first/writtenTowns.ts:70:30
+     68|       for (const [code, n] of Object.entries(own)) warned[code] = (war…
+     69|     }
+     70|     expect(town.handed.told).toEqual(warned);
+       |                              ^
+     71|     met.minted += minted.length;
+     72|     met.seams += seams.length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 5
+AssertionError: expected { W_DEEP_SPINE_REFUSED: 8 } to deeply equal { W_DEEP_SPINE_REFUSED: 17 }
+
+- Expected
++ Received
+
+  {
+-   "W_DEEP_SPINE_REFUSED": 17,
++   "W_DEEP_SPINE_REFUSED": 8,
+  }
+
+ ❯ test/plan-first/writtenTowns.ts:70:30
+     68|       for (const [code, n] of Object.entries(own)) warned[code] = (war…
+     69|     }
+     70|     expect(town.handed.told).toEqual(warned);
+       |                              ^
+     71|     met.minted += minted.length;
+     72|     met.seams += seams.length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 6
+AssertionError: expected { W_DEEP_SPINE_REFUSED: 21 } to deeply equal { W_DEEP_SPINE_REFUSED: 25 }
+
+- Expected
++ Received
+
+  {
+-   "W_DEEP_SPINE_REFUSED": 25,
++   "W_DEEP_SPINE_REFUSED": 21,
+  }
+
+ ❯ test/plan-first/writtenTowns.ts:70:30
+     68|       for (const [code, n] of Object.entries(own)) warned[code] = (war…
+     69|     }
+     70|     expect(town.handed.told).toEqual(warned);
+       |                              ^
+     71|     met.minted += minted.length;
+     72|     met.seams += seams.length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 7
+AssertionError: expected { W_DEEP_SPINE_REFUSED: 17 } to deeply equal { W_DEEP_SPINE_REFUSED: 23, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "W_CUT_SLID": 8,
+-   "W_DEEP_SPINE_REFUSED": 23,
++   "W_DEEP_SPINE_REFUSED": 17,
+  }
+
+ ❯ test/plan-first/writtenTowns.ts:70:30
+     68|       for (const [code, n] of Object.entries(own)) warned[code] = (war…
+     69|     }
+     70|     expect(town.handed.told).toEqual(warned);
+       |                              ^
+     71|     met.minted += minted.length;
+     72|     met.seams += seams.length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 8
+AssertionError: expected { W_DEEP_SPINE_REFUSED: 15 } to deeply equal { W_DEEP_SPINE_REFUSED: 31 }
+
+- Expected
++ Received
+
+  {
+-   "W_DEEP_SPINE_REFUSED": 31,
++   "W_DEEP_SPINE_REFUSED": 15,
+  }
+
+ ❯ test/plan-first/writtenTowns.ts:70:30
+     68|       for (const [code, n] of Object.entries(own)) warned[code] = (war…
+     69|     }
+     70|     expect(town.handed.told).toEqual(warned);
+       |                              ^
+     71|     met.minted += minted.length;
+     72|     met.seams += seams.length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 9
+AssertionError: expected { W_CUT_SLID: 9, …(1) } to deeply equal { W_CUT_SLID: 9, …(1) }
+
+- Expected
++ Received
+
+  {
+    "W_CUT_SLID": 9,
+-   "W_DEEP_SPINE_REFUSED": 22,
++   "W_DEEP_SPINE_REFUSED": 14,
+  }
+
+ ❯ test/plan-first/writtenTowns.ts:70:30
+     68|       for (const [code, n] of Object.entries(own)) warned[code] = (war…
+     69|     }
+     70|     expect(town.handed.told).toEqual(warned);
+       |                              ^
+     71|     met.minted += minted.length;
+     72|     met.seams += seams.length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 10
+AssertionError: expected { W_DEEP_SPINE_REFUSED: 7 } to deeply equal { W_DEEP_SPINE_REFUSED: 35 }
+
+- Expected
++ Received
+
+  {
+-   "W_DEEP_SPINE_REFUSED": 35,
++   "W_DEEP_SPINE_REFUSED": 7,
+  }
+
+ ❯ test/plan-first/writtenTowns.ts:70:30
+     68|       for (const [code, n] of Object.entries(own)) warned[code] = (war…
+     69|     }
+     70|     expect(town.handed.told).toEqual(warned);
+       |                              ^
+     71|     met.minted += minted.length;
+     72|     met.seams += seams.length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 11
+AssertionError: expected { W_DEEP_SPINE_REFUSED: 6 } to deeply equal { W_DEEP_SPINE_REFUSED: 26 }
+
+- Expected
++ Received
+
+  {
+-   "W_DEEP_SPINE_REFUSED": 26,
++   "W_DEEP_SPINE_REFUSED": 6,
+  }
+
+ ❯ test/plan-first/writtenTowns.ts:70:30
+     68|       for (const [code, n] of Object.entries(own)) warned[code] = (war…
+     69|     }
+     70|     expect(town.handed.told).toEqual(warned);
+       |                              ^
+     71|     met.minted += minted.length;
+     72|     met.seams += seams.length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 12
+AssertionError: expected { W_DEEP_SPINE_REFUSED: 15 } to deeply equal { W_DEEP_SPINE_REFUSED: 41 }
+
+- Expected
++ Received
+
+  {
+-   "W_DEEP_SPINE_REFUSED": 41,
++   "W_DEEP_SPINE_REFUSED": 15,
+  }
+
+ ❯ test/plan-first/writtenTowns.ts:70:30
+     68|       for (const [code, n] of Object.entries(own)) warned[code] = (war…
+     69|     }
+     70|     expect(town.handed.told).toEqual(warned);
+       |                              ^
+     71|     met.minted += minted.length;
+     72|     met.seams += seams.length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > none of it empty
+AssertionError: lanes: expected 0 to be greater than 0
+ ❯ test/plan-first/writtenTowns.ts:114:97
+    112|     console.log(`plan-first, written, ${kind}${river ? ' river' : ''}:…
+    113|     // How many pieces changed hangs on where the lanes run: it is tol…
+    114|     for (const k of ['lanes', 'late', 'pieces', 'minted', 'warned'] as…
+       |                                                                                                 ^
+    115|     // The fusion towns hand S8 no seam.
+    116|     expect([met.seams > 0, met.portals > 0]).toEqual([kind === 'integr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed (13)
+   Start at  04:59:29
+   Duration  187.43s (tests 97%, transform 3%, import 1%)
+

@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/ladder-fusion.test.ts > fusion: the plan is the arena ladder's town > none of it empty
+plan-first, the ladder, fusion: {"districts":94,"refused":0,"blocks":1337,"lanes":1356,"slits":0,"portals":0,"crossings":0,"courts":6,"stopped":0,"holed":0,"spines":113,"tries":2052,"live":5489,"why":{"E_NOT_TWO_CROSSINGS":5,"angle":13,"contact":36,"kerb-arrival":222,"landing":46,"needle":4,"width":343}}
+
+ ✓ |bench| test/plan-first/ladder-fusion.test.ts (13 tests) 81231ms
+   ✓ fusion: the plan is the arena ladder's town (13)
+     ✓ seed 1 9361ms
+     ✓ seed 2 6959ms
+     ✓ seed 3 6308ms
+     ✓ seed 4 7098ms
+     ✓ seed 5 6427ms
+     ✓ seed 6 6618ms
+     ✓ seed 7 6671ms
+     ✓ seed 8 5508ms
+     ✓ seed 9 6213ms
+     ✓ seed 10 7021ms
+     ✓ seed 11 6671ms
+     ✓ seed 12 6369ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  11:14:08
+   Duration  86.32s (tests 94%, transform 5%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/near/f016.json

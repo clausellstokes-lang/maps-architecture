@@ -1,0 +1,12 @@
+packages/kernel/test/facade/mixer.test.ts
+packages/kernel/test/facade/reflection.test.ts
+packages/kernel/test/facade/stamps.test.ts
+packages/kernel/test/facade/stubs.test.ts
+packages/kernel/test/faces/bent.test.ts
+packages/kernel/test/faces/bfuzz.test.ts
+packages/kernel/test/faces/claim.test.ts
+packages/kernel/test/faces/fan.test.ts
+packages/kernel/test/faces/hole.test.ts
+packages/kernel/test/faces/isolated.test.ts
+packages/kernel/test/faces/limits.test.ts
+packages/kernel/test/faces/loadSubdivision.fuzz.test.ts

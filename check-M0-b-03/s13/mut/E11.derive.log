@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 279858233 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=279858233 draws the same cases (Q96, C-0057)
+ ❯ |bench| test/fusion/derive.test.ts (12 tests | 1 failed) 39533ms
+   ❯ the integrated run’s districts (1)
+     × banded by the district’s rank among the quarters of its town, read between the default cuts, as S8 reads it; the corpus on S6’s faces, before S8 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/fusion/derive.test.ts > the integrated run’s districts > banded by the district’s rank among the quarters of its town, read between the default cuts, as S8 reads it; the corpus on S6’s faces, before S8
+AssertionError: district:1ddgq9j6m2wcf: expected 'prosperous' to be 'comfortable' // Object.is equality
+
+Expected: "comfortable"
+Received: "prosperous"
+
+ ❯ test/fusion/derive.test.ts:85:69
+     83|     const { order = [], hysteresis } = fields.prosperity.bands;
+     84|     expect(order.map((q) => q.district)).toEqual(districts.map((x) => …
+     85|     for (const x of districts) expect(d.ins.bandOf.get(x.id), x.id).to…
+       |                                                                     ^
+     86|     // Which is not the band of its mean, by the town's cuts or by the…
+     87|     expect(districts.some((x) => d.ins.bandOf.get(x.id) !== bandOf(dis…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  04:58:18
+   Duration  45.46s (tests 87%, transform 10%, import 2%)
+

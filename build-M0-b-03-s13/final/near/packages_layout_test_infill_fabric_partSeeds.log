@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/partSeeds.test.ts (6 tests) 329ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  00:36:16
+   Duration  4.76s (transform 79%, import 13%, tests 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.62s · 79% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_infill_fabric_partSeeds.json

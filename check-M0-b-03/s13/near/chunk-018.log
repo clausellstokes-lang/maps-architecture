@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/ladders/rungs-growth.test.ts (12 tests) 56092ms
+   ✓ the plain chain (1)
+     ✓ plain/chain — the small flat town through S6 and the fields: no stage code at all 7312ms
+   ✓ F-WALL’s gate rungs and F-WORK on S3’s slice (3)
+     ✓ wall/redraw — two picks at one node: the later is re-drawn from its next candidate, and both stand 2665ms
+     ✓ wall/drop — the later pick ranks only the same node: three re-draws, then dropped and reported 2361ms
+     ✓ work/route-s3 — route.nodes’ limit 1: every gate route unserved, work_cut with the count 1912ms
+   ✓ F-NUM, F-WORK and F-BUDGET-STAGE on S5’s Stage objects (6)
+     ✓ growth/re-propose — proposal 2 refused E_BELOW_MIN_EDGE at attempt 0: re-proposed from the next attempt stream, and it stands 4946ms
+     ✓ growth/reject — proposal 2 refused at every attempt: re-proposed once, then rejected with a report line 5400ms
+     ✓ work/growth — growth.proposals floor 12: the queue closes at 12, work_cut with the count 5819ms
+     ✓ budget/top-up — stage 3 (unwalled) short by 30 %: one top-up, its shortfall reported 5933ms
+     ✓ budget/accept — stage 3 (unwalled) short by 75 %: one top-up, then the shortfall left accepted and reported (§5.2’s order; notes row 3) 5108ms
+     ✓ budget/accept, the walled form — stage 1 (walled) short by 50 %: its top-up is M1’s, the shortfall accepted and reported 2417ms
+   ✓ F-WORK on S6’s Stage object and the fields’ pass 1 (2)
+     ✓ work/grower — grower.turns floor 5: the grower stops at 5 turns, the leftover rule assigns the rest, work_cut 5797ms
+     ✓ work/fields — field.cells floor 1 000: the fields one step coarser, work_cut with the count 6417ms
+ ✓ |testkit| test/ladders/rungs-river.test.ts (9 tests) 5527ms
+   ✓ F-RIVER on S1’s RiverStrategy (5)
+     ✓ river/sink — a 3 m sink on the valley’s axis: carved deeper (rung 1, tier 2), within carveMaxCm, delivered full 330ms
+     ✓ work/hydro — hydro.cells floor 1: the hydrology one step coarser (R12-5’s cell), work_cut with the count 393ms
+   ✓ F-WALL’s trace rungs on the registered EnceinteStrategy (3)
+     ✓ wall/reoffset — a 60 m notch whose walls the pull brings together: the re-offset rung holds 2138ms
+     ✓ wall/union-simplify — a bent slot whose walls the smoothing carries over each other, a gate on its wall: the re-offset loses the gate, the union-simplify holds 2062ms
+ ✓ |testkit| test/ladders/rungs-route.test.ts (4 tests) 47468ms
+   ✓ F-ROUTE on S4’s Stage object (the small river town, seed 2) (4)
+     ✓ route/another-site — the nearest site given up, the route re-solved: another_site held; the water-bound inward part unserved 23249ms
+     ✓ route/slope — through’s grade limit 0.01 %: the re-solve relaxes through → primary, held 8078ms
+     ✓ route/unserved — every class limited: through → primary → track → path, then the destination unserved (no path) 7886ms
+     ✓ work/route-s4 — route.nodes’ limit 1: the re-solve is cut, work_cut with the count, then unserved (F-WORK, C-0085) 8251ms
+ ✓ |testkit| test/ladders/rungs-s8.test.ts (13 tests) 11632ms
+   ✓ each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) (8)
+     ✓ cut/turned-frame — the top face’s attempt-0 plan is refused and the frame turned once cuts (its turn 36°) 597ms
+     ✓ cut/antenna — the small flat town (seed 5): a face whose ring carries a dead-end way’s antenna is split from its tip 5524ms
+   ✓ S8’s warnings in the generation report (§5.4) (1)
+     ✓ the small flat town (seed 2) through the base chain, S8 on one district: the report’s S8 entry holds every code and count of the district’s record, no other stage any of them 4842ms
+ ✓ |testkit| test/ladders/table.test.ts (15 tests) 42ms
+ ✓ |testkit| test/layout/infill-fabric/abandon.test.ts (5 tests) 918ms
+   ✓ an end row that cannot be written is a touched refusal: the ladder goes on on the live face (notes N-16) (2)
+     ✓ F-CUT holed #185, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 450ms
+
+ Test Files  6 passed (6)
+      Tests  58 passed (58)
+   Start at  06:45:01
+   Duration  132.94s (tests 92%, transform 5%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/near/chunk-018.json

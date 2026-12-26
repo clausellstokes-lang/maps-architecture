@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/tier-jobs/summary.test.ts (9 tests) 5136ms
+   ✓ the section a tier run gives the summary (numbers, names and statuses; the run it came from) (3)
+     ✓ names the run (its source, time, mode, report sha256 and the manifest digest), the verdict, the counts, every job and the pending and not-built entries 5073ms
+ ✓ |bench| test/tier-jobs/units.test.ts (14 tests) 19ms
+ ✓ |bench| test/tiers/exec.test.ts (12 tests) 1668ms
+   ✓ spawnExecutor (3)
+     ✓ measures a busy child's CPU time and wall-clock, passes its exit code, and reports its pid 684ms
+   ✓ the command entry (tier:pr | tier:nightly | tier:milestone) (1)
+     ✓ a bad tier or argument exits 64; --list derives the statuses and runs nothing 897ms
+ ✓ |bench| test/tiers/manifest.test.ts (11 tests) 107ms
+ ✓ |bench| test/tiers/status.test.ts (18 tests) 84ms
+bundle.test: built the production bundle in 917 ms (18216264 bytes); its --list ran in 475 ms
+ ✓ |bench| test/timing-phase/bundle.test.ts (13 tests) 1591ms
+   ✓ (a) the production bundle: built by the recipe, its --list answers production (RL10 (a); Q8: no bar runs) (1)
+     ✓ builds with no error, no __name and the flag defined; 'node <bundle> --list' from outside plat/ exits 0 with the thirteen ids and its build line 'production' 1517ms
+
+ Test Files  6 passed (6)
+      Tests  77 passed (77)
+   Start at  07:42:13
+   Duration  12.81s (tests 71%, import 17%, transform 10%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/others10/chunk-008.json

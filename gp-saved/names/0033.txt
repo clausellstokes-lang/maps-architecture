@@ -1,0 +1,12 @@
+bench/test/determinism/census.test.ts
+bench/test/determinism/pair.test.ts
+bench/test/determinism/planted.test.ts
+bench/test/determinism/records.test.ts
+bench/test/determinism/report.test.ts
+bench/test/determinism/runner.test.ts
+bench/test/determinism/spike.test.ts
+bench/test/determinism/stages.test.ts
+bench/test/fusion-ng/entry.test.ts
+bench/test/fusion-ng/gate.test.ts
+bench/test/fusion-ng/phase-a.test.ts
+bench/test/fusion-ng/phase-b.test.ts

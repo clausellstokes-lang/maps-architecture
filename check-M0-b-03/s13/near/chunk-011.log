@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/strips.test.ts (4 tests) 185ms
+ ✓ |layout| test/infill/fabric/width.test.ts (8 tests) 48ms
+ ✓ |layout| test/infill/plan/commit.test.ts (16 tests) 17204ms
+   ✓ a plan refused is made again without its lane (line 2) (4)
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, alone 497ms
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three 509ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, alone 314ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three 444ms
+   ✓ today's form at the end (line 2) (4)
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone 1453ms
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three 1293ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, alone 778ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, in a group of three 959ms
+   ✓ what a grouped run hands on (line 1) (4)
+     ✓ two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, as the arena's ladder cuts 429ms
+     ✓ two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, with every switch on 811ms
+     ✓ today's form cuts the first of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 3440ms
+     ✓ today's form cuts the second of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 3913ms
+   ✓ a record the door refuses (2)
+     ✓ after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, alone 799ms
+     ✓ after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, in a group of three 1001ms
+   ✓ the bar list (ladder.ts) (1)
+     ✓ a try on a barred chain, laid either way round, is charged as a candidate and refused `barred`; the lane in its place takes its id 365ms
+ ✓ |layout| test/infill/plan/fabric.test.ts (7 tests) 17578ms
+   ✓ S8 hands a fabric that cuts districts together all of its own (line 1) (5)
+     ✓ the output is that of the grouped run over the same districts, in lineage order, and nothing of it is lost on the way 1910ms
+     ✓ it is one and the same for the districts handed over in any order 2231ms
+     ✓ one call for them all, and one batch a group: the district with two holes in the batch of its group; the arena's ladder takes a batch a district 4167ms
+     ✓ a fabric without `partitionAll` beside it gets its own district at its turn, and the planned ones never see it; an unknown fabric is refused by name 2072ms
+   ✓ the commit rung through the stage (line 1) (2)
+     ✓ the proof refused once at the first lane: one line, the barred chain on no lane, the district whole, the others as they were 1673ms
+     ✓ refused again and again: a line for each, in order, the last for the arena's ladder, which is handed no fault 5358ms
+ ✓ |layout| test/infill/plan/ground.test.ts (11 tests) 638ms
+ ✓ |layout| test/infill/plan/groups.test.ts (10 tests) 8922ms
+   ✓ districts in groups (line 2) (6)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 561ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 510ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2217ms
+     ✓ a district planned again after a refusal keeps them too (round S12, line 2) 2645ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 2911ms
+
+ Test Files  6 passed (6)
+      Tests  56 passed (56)
+   Start at  06:39:38
+   Duration  54.81s (tests 83%, import 10%, transform 7%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/near/chunk-011.json

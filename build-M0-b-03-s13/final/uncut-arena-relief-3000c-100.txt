@@ -1,0 +1,6 @@
+relief-3000c 100 arena block:f04ej0sea685n area 33032 depth 0 {"antenna:none":1,"a:crossing":3,"b:crossing":1,"c:crossing":124,"unresolved:ladder":1}
+  l1 rings 197pts 36053m2
+  outline m by role {"way":355,"district_bound+wall":360,"setback":902,"district_bound+way":230} covered {"district_bound+wall under way:11 w1000":33}
+relief-3000c 100 arena block:5ytcb687vy65h area 268405 depth 1 {"pre:landing":1,"antenna:crossing":1,"a:landing":2,"a:crossing":1,"b:landing":1,"c:crossing":198,"c:landing":119,"unresolved:ladder":1}
+  l1 rings 389pts 284348m2
+  outline m by role {"way":948,"district_bound+way":2548,"district_bound+way+way":17,"district_bound+reserved":111,"district_bound+wall":368,"setback":1339,"district_bound+setback+wall":1} covered {"district_bound+wall under way:2 w1000":10,"district_bound+wall under way:14 w1000":65}

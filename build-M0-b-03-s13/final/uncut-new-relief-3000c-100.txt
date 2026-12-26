@@ -1,0 +1,3 @@
+relief-3000c 100 new block:f04ej0sea685n area 33032 depth 0 {"antenna:none":1,"a:crossing":3,"b:crossing":1,"c:crossing":125,"unresolved:ladder":1}
+  l1 rings 199pts 36053m2
+  outline m by role {"way":356,"district_bound+wall":360,"setback":902,"district_bound+way":231} covered {"district_bound+wall under way:11 w1000":33}

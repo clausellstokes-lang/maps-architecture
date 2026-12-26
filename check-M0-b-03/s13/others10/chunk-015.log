@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/faces/claim.test.ts (11 tests) 155ms
+ ✓ |kernel| test/faces/fan.test.ts (14 tests) 238ms
+ ✓ |kernel| test/faces/hole.test.ts (8 tests) 172ms
+ ✓ |kernel| test/faces/isolated.test.ts (17 tests) 264ms
+ ✓ |kernel| test/faces/limits.test.ts (11 tests) 140ms
+stdout | test/faces/loadSubdivision.fuzz.test.ts > random planned faces > a record read off the doors' result is proved, loaded, and leaves the same arena: 0 refusals
+loadSubdivision on random planned faces: {"drawn":10,"loaded":8,"holes":5,"slits":1,"coarse":5,"level1":4,"spurs":3,"inner":7,"finer":7,"rows":5,"two":0}
+
+stdout | test/faces/loadSubdivision.fuzz.test.ts > random planned faces > a lawful record with one or two of its numbers changed is refused, writing nothing, or leaves a valid arena: 0 throws, 0 silent faults
+changed records: {"refused":51,"loaded":5}, refused by [["shape",35],["outline",9],["bend",3],["twice",2],["area",1],["meet",1]]
+
+ ✓ |kernel| test/faces/loadSubdivision.fuzz.test.ts (3 tests) 39456ms
+   ✓ random planned faces (3)
+     ✓ a record read off the doors' result is proved, loaded, and leaves the same arena: 0 refusals 357ms
+     ✓ 10³ loads one after another into one arena: the whole-arena checks after them, the listener's digests as recomputed 38962ms
+
+ Test Files  6 passed (6)
+      Tests  64 passed (64)
+   Start at  07:43:47
+   Duration  43.99s (tests 94%, transform 3%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/others10/chunk-015.json

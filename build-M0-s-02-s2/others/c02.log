@@ -1,0 +1,30 @@
+determinism determinism-spike: 4 seeds (city), 3 stages; verdict fail
+cross-host fail: node-x64-rosetta/off ran on native-x64, node-x64-rosetta/on ran on native-x64 DIFFERS
+in-process (0 seeds) vs null: not compared
+distinctness: 0 stream keys, 0 lineage hashes, collisions 0 / 0, entity lineages shared 0
+oracle: 0 batches, 0 mismatches; dilation 0 runs, 0 differ (0 clock reads); op order 0 runs, 0 differ (0 batches permuted)
+matching: 0 pairs, survive 0 succeed 0 tombstone 0 fresh 0; duplicate ids 0 (after the mint; 0 suffixed ~k), silent re-binds 0
+refused stages: 0 (the 0 in-process seeds only; 4 cross-host-only seeds compared, not counted); timings: 0 stamped (0 contended — reported, never a result)
+first difference: seed 3, stage scratch.planted (cross-host node-x64-rosetta/on (model))
+FAIL cross-host: 1 run(s) differ, 0 failed
+determinism: summary /tmp/plat-determinism-yvonn6/summary.json
+determinism: full report /tmp/plat-determinism-yvonn6/determinism-spike.json
+determinism: --seeds takes a count, a range a..b or a list of distinct u32 seeds; usage: corepack pnpm bench -- determinism [--seeds N | a..b | s,s,…] [--pairs N] [--checks N] [--size city|test] [--legs <leg,…>] [--workers off|on|both] [--jobs N] [--no-timing] [--idle-ms N] [--repeats N] [--entry <plat path> --stages <id,…>]
+determinism determinism-spike: 4 seeds (city), 3 stages; verdict pass
+cross-host pass: node-x64-rosetta/off ran on native-x64
+in-process (0 seeds) vs null: not compared
+distinctness: 0 stream keys, 0 lineage hashes, collisions 0 / 0, entity lineages shared 0
+oracle: 0 batches, 0 mismatches; dilation 0 runs, 0 differ (0 clock reads); op order 0 runs, 0 differ (0 batches permuted)
+matching: 0 pairs, survive 0 succeed 0 tombstone 0 fresh 0; duplicate ids 0 (after the mint; 0 suffixed ~k), silent re-binds 0
+refused stages: 0 (the 0 in-process seeds only; 4 cross-host-only seeds compared, not counted); timings: 0 stamped (0 contended — reported, never a result)
+determinism: full report /tmp/plat-determinism-yvonn6/determinism-spike.json
+determinism determinism-spike: 4 seeds (city), 3 stages; verdict incomplete
+cross-host incomplete: node-arm64/off blocked, node-x64-rosetta/off ran on native-x64
+in-process (0 seeds) vs null: not compared
+distinctness: 0 stream keys, 0 lineage hashes, collisions 0 / 0, entity lineages shared 0
+oracle: 0 batches, 0 mismatches; dilation 0 runs, 0 differ (0 clock reads); op order 0 runs, 0 differ (0 batches permuted)
+matching: 0 pairs, survive 0 succeed 0 tombstone 0 fresh 0; duplicate ids 0 (after the mint; 0 suffixed ~k), silent re-binds 0
+refused stages: 0 (the 0 in-process seeds only; 4 cross-host-only seeds compared, not counted); timings: 0 stamped (0 contended — reported, never a result)
+determinism: full report /tmp/plat-determinism-yvonn6/determinism-spike.json
+determinism: crosshost: the entry "nowhere/at-all.ts" does not exist under plat/
+JSON report written to /home/user/maps-scratch/waves/build-M0-s-02-s2/others/c02.json

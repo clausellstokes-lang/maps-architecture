@@ -1,0 +1,7 @@
+relief-3000 16 block block:ep458kwyzksx5 how unresolved seeds 2 land half,half s9 ok true face m2 15762
+  recorded 48 pts 14701.2 m2 recorded:0 exact:0 exactClosed:0 served:22 s9:2297
+  exact 48 pts 14701.2 m2 recorded:0 exact:0 exactClosed:0 served:22 s9:2297
+  exactClosed 48 pts 14701.2 m2 recorded:0 exact:0 exactClosed:0 served:22 s9:2297
+  served 52 pts 14700.7 m2 recorded:22 exact:22 exactClosed:22 served:0 s9:2297
+  s9 112 pts 14649 m2 recorded:2297 exact:2297 exactClosed:2297 served:2297 s9:0
+  TIP exact beyond s9 (cm, x, y) 2297 -54771 -24760 | s9 beyond exact 1501 -67095 -4257 | district district:2s9ett3zhrda8 | l1 face corners 123

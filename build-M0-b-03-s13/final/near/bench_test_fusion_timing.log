@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/fusion/timing.test.ts (3 tests) 8180ms
+   ✓ the fusion gate’s time clause: the harness and its record (judged only in the timing phase) (3)
+     ✓ times the fusion run in one stamped batch: the median S4 + S5 + S8 and the R12-4 rows; built readings are re-queued 4811ms
+     ✓ a contended result (no reference score) is re-queued, never a pass or a miss 3360ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:34:12
+   Duration  14.19s (tests 58%, transform 35%, import 6%)
+
+  Transform  |bench| transforming modules took 4.90s · 35% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/bench_test_fusion_timing.json

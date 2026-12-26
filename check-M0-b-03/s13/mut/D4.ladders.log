@@ -1,0 +1,210 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1798348210 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1798348210 draws the same cases (Q96, C-0057)
+ ❯ |testkit| test/ladders/coverage.test.ts (17 tests | 6 failed) 182604ms
+   ❯ the combined report (C-0109) (5)
+     × every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered 182107ms
+   ❯ the check fails where it must (planted fixtures) (12)
+     × every planted fixture leaving its leaf, the controls nothing: covered 210ms
+     × a table missing a ladder fails the check even when every fixture passes 2ms
+     × a table that lost a row a stage declares fails the check, with the walker’s message, though every fixture passes (notes row 1, C-0435 (1)) 3ms
+     × the kernel ladders are the kernel report’s own: a report that lost F-SKELETON leaves it missing from the table (notes row 4) 2ms
+     × a kernel report not covered makes the whole report not covered 1ms
+ ❯ |testkit| test/ladders/table.test.ts (15 tests | 3 failed) 48ms
+   ❯ the stages’ own ladder declarations (registerBase; notes row 1) (3)
+     × the base stages declare their ladders: S3, S4, S5, S6 and S8 (S1 reports its river’s uses as §5.4 ladderUses) 7ms
+     × every declared (stage, class, rung) is a table row of that class or a declared extra with its reason; nothing stale 3ms
+     × a stage declaring a rung the table does not hold fails, named; so do a lost row, a blank extra and a stale mapping 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/ladders/coverage.test.ts > the combined report (C-0109) > every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "S8 declares F-CUT 'commit', which is no table row and no declared extra",
++ ]
+
+ ❯ test/ladders/coverage.test.ts:28:29
+     26|   it('every built stage rung is reached by its fixture (≥ 1) and left …
+     27|     const [a] = twice();
+     28|     expect(a.tableProblems).toEqual([]);
+       |                             ^
+     29|     expect(a.plain).toBeNull();
+     30|     const built = a.stage.filter((r) => r.status === 'built');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |testkit| test/ladders/coverage.test.ts > the check fails where it must (planted fixtures) > every planted fixture leaving its leaf, the controls nothing: covered
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/ladders/coverage.test.ts:77:28
+     75|   it('every planted fixture leaving its leaf, the controls nothing: co…
+     76|     const r = stageLadderCoverage({ kernel: kernel1(), fixtures: built…
+     77|     expect(r.stageCovered).toBe(true);
+       |                            ^
+     78|     expect(r.covered).toBe(r.kernel.covered);
+     79|     // C-0109: the kernel report's rows first, unchanged, then the sta…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |testkit| test/ladders/coverage.test.ts > the check fails where it must (planted fixtures) > a table missing a ladder fails the check even when every fixture passes
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    "§5.2's F-CORRIDOR is missing from the table",
++   "S8 declares F-CUT 'commit', which is no table row and no declared extra",
+  ]
+
+ ❯ test/ladders/coverage.test.ts:118:29
+    116|     const rows = STAGE_LADDERS.filter((r) => r.ladder !== 'F-CORRIDOR'…
+    117|     const r = stageLadderCoverage({ kernel: kernel1(), rows, fixtures:…
+    118|     expect(r.tableProblems).toEqual(["§5.2's F-CORRIDOR is missing fro…
+       |                             ^
+    119|     expect(r.ladders.includes('F-CORRIDOR')).toBe(false);
+    120|     expect(r.stageCovered).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |testkit| test/ladders/coverage.test.ts > the check fails where it must (planted fixtures) > a table that lost a row a stage declares fails the check, with the walker’s message, though every fixture passes (notes row 1, C-0435 (1))
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    "S8's F-CUT 'antennaSplit' maps to 'S8 F-CUT antenna', which the table does not hold",
++   "S8 declares F-CUT 'commit', which is no table row and no declared extra",
+  ]
+
+ ❯ test/ladders/coverage.test.ts:129:29
+    127|     const fixtures = rows.filter((r) => r.milestone === undefined).map…
+    128|     const r = stageLadderCoverage({ kernel: kernel1(), rows, fixtures,…
+    129|     expect(r.tableProblems).toEqual(["S8's F-CUT 'antennaSplit' maps t…
+       |                             ^
+    130|     // Every remaining built row is reached and clean: the declared pr…
+    131|     expect(r.stage.every((x) => x.status !== 'built' || (x.exercised !…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |testkit| test/ladders/coverage.test.ts > the check fails where it must (planted fixtures) > the kernel ladders are the kernel report’s own: a report that lost F-SKELETON leaves it missing from the table (notes row 4)
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    "§5.2's F-SKELETON is missing from the table",
++   "S8 declares F-CUT 'commit', which is no table row and no declared extra",
+  ]
+
+ ❯ test/ladders/coverage.test.ts:159:32
+    157|     expect([...k.ladders]).toEqual(['F-NUM', 'F-SKELETON']);
+    158|     const lost = stageLadderCoverage({ kernel: { ...k, ladders: ['F-NU…
+    159|     expect(lost.tableProblems).toEqual(["§5.2's F-SKELETON is missing …
+       |                                ^
+    160|     expect(lost.ladders.includes('F-SKELETON')).toBe(false);
+    161|     expect(lost.stageCovered).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  |testkit| test/ladders/coverage.test.ts > the check fails where it must (planted fixtures) > a kernel report not covered makes the whole report not covered
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/ladders/coverage.test.ts:171:28
+    169|     const k = kernel1();
+    170|     const r = stageLadderCoverage({ kernel: { ...k, covered: false }, …
+    171|     expect(r.stageCovered).toBe(true);
+       |                            ^
+    172|     expect(r.covered).toBe(false);
+    173|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  |testkit| test/ladders/table.test.ts > the stages’ own ladder declarations (registerBase; notes row 1) > the base stages declare their ladders: S3, S4, S5, S6 and S8 (S1 reports its river’s uses as §5.4 ladderUses)
+AssertionError: expected 31 to be 30 // Object.is equality
+
+- Expected
++ Received
+
+- 30
++ 31
+
+ ❯ test/ladders/table.test.ts:266:29
+    264|   it('the base stages declare their ladders: S3, S4, S5, S6 and S8 (S1…
+    265|     expect([...new Set(declared.map((d) => d.stage))]).toEqual(['S3', …
+    266|     expect(declared.length).toBe(Object.keys(DECLARED_RUNGS).length);
+       |                             ^
+    267|   });
+    268|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  |testkit| test/ladders/table.test.ts > the stages’ own ladder declarations (registerBase; notes row 1) > every declared (stage, class, rung) is a table row of that class or a declared extra with its reason; nothing stale
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "S8 declares F-CUT 'commit', which is no table row and no declared extra",
++ ]
+
+ ❯ test/ladders/table.test.ts:270:36
+    268|
+    269|   it('every declared (stage, class, rung) is a table row of that class…
+    270|     expect(declaredRungProblems()).toEqual([]);
+       |                                    ^
+    271|     // The two extras the stages declare beside §5.2's rungs: S3's gat…
+    272|     const extras = Object.entries(DECLARED_RUNGS).filter(([, t]) => 'e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  |testkit| test/ladders/table.test.ts > the stages’ own ladder declarations (registerBase; notes row 1) > a stage declaring a rung the table does not hold fails, named; so do a lost row, a blank extra and a stale mapping
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
++   "S8 declares F-CUT 'commit', which is no table row and no declared extra",
+    "S3 declares F-WALL 'gateShift', which is no table row and no declared extra",
+  ]
+
+ ❯ test/ladders/table.test.ts:283:43
+    281|   it('a stage declaring a rung the table does not hold fails, named; s…
+    282|     const planted = [...declared, { stage: 'S3', failureClass: 'F-WALL…
+    283|     expect(declaredRungProblems(planted)).toEqual(["S3 declares F-WALL…
+       |                                           ^
+    284|     const lost = STAGE_LADDERS.filter((r) => !(r.ladder === 'F-CUT' &&…
+    285|     expect(declaredRungProblems(declared, lost)).toEqual(["S8's F-CUT …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  9 failed | 36 passed (45)
+   Start at  04:54:50
+   Duration  206.40s (tests 97%, transform 2%, import 1%)
+

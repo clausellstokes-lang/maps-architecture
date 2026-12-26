@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/fields/pass1.test.ts (21 tests) 9109ms
+   ✓ FieldBands (the here-bar: the cuts give the shares' land within one cell; C-0049) (2)
+     ✓ on 8 seeds, all three fields: every band holds its share of the land within one cell; the middle band comfortable 3111ms
+   ✓ the soft terms at weight 0 (C-0049) (3)
+     ✓ byte-identical on a wet site too (a river strip, the terrain and a wells raster, where q(x) is not 0): rows at weight 0 equal rows removed 523ms
+   ✓ ε (§4.5: a low-frequency fBm from the field.chance stream with a declared share, 0.15) (6)
+     ✓ a function of the stream alone: moving the drivers leaves its pattern; another seed's stream changes it 341ms
+     ✓ its raster is the blur of the stream's fBm normalised over the grid (its own mean subtracted), scaled once: read independently at every cell 542ms
+     ✓ kernels with no variance over the land carry no share to scale against: ε vanishes, the field is the kernels' constant, no NaN 1186ms
+   ✓ the per-face values and the driver-only state (3)
+     ✓ every face of the district fixture, seeds 1 – 8, all three fields: its value is the mean of the stored (clamped) values over its cells, read independently 591ms
+   ✓ pass 1 is a function of committed state (1)
+     ✓ two runs over two arenas built afresh at one seed are byte-identical; another seed differs 833ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  00:35:30
+   Duration  13.98s (tests 66%, transform 29%, import 5%)
+
+  Transform  |layout| transforming modules took 3.93s · 29% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_fields_pass1.json

@@ -1,0 +1,2 @@
+crosshost kernel: node-arm64/off:blocked node-arm64/on:blocked node-x64-rosetta/off:ran node-x64-rosetta/on:ran chromium/off:blocked chromium/on:blocked firefox/off:blocked firefox/on:blocked webkit/off:blocked webkit/on:blocked → incomplete
+JSON report written to /home/user/maps-scratch/waves/build-M0-s-02-s2/others/c24.json

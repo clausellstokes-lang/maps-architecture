@@ -1,0 +1,232 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -4801702 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-4801702 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/commit.test.ts (16 tests | 4 failed) 22839ms
+   ❯ what a grouped run hands on (line 1) (4)
+     × two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, as the arena's ladder cuts 547ms
+     × two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, with every switch on 600ms
+     × today's form cuts the first of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 4532ms
+     × today's form cuts the second of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 5440ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > what a grouped run hands on (line 1) > two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, as the arena's ladder cuts
+AssertionError: expected [] to deeply equal [ …(21) ]
+
+- Expected
++ Received
+
+- [
+-   "seam:3304104345 portal:303bt200z2px7",
+-   "seam:3304104345 portal:36ps20e4a6aq7",
+-   "seam:3304104345 portal:3r24fpma1ynze",
+-   "seam:3304104345 portal:5spstc78nnjxs",
+-   "seam:3304104345 portal:73z2mbz4wvadm",
+-   "seam:3304104345 portal:87zh9neacx1cx",
+-   "seam:3304104345 portal:8ha8e3m5rzxms",
+-   "seam:3304104345 portal:91b8zkp2nfjxc",
+-   "seam:3304104345 portal:9jewc14fxn23v",
+-   "seam:3304104345 portal:a7btsatr8ryjp",
+-   "seam:3304104345 portal:andvqs4kc2t55",
+-   "seam:3304104345 portal:bbv34jm9czmnp",
+-   "seam:3304104345 portal:bc2t8gasny3h1",
+-   "seam:3304104345 portal:bzpg5e1hbgpgk",
+-   "seam:3304104345 portal:c3b51hr26hsmq",
+-   "seam:3304104345 portal:d3qh8a1qf9tqp",
+-   "seam:3304104345 portal:df21frk8cjpnt",
+-   "seam:3304104345 portal:eb43dp5bzzh0c",
+-   "seam:3304104345 portal:epcbs1tkzcb1f",
+-   "seam:3304104345 portal:fjy12nn154aa8",
+-   "seam:3304104345 portal:fknw2adtkcz84",
+- ]
++ []
+
+ ❯ test/infill/plan/commit.test.ts:307:40
+    305|     const portals = portalsOf(plans);
+    306|     expect(plans.every((p) => portalsOf([p]).length > 0), 'each distri…
+    307|     expect(portalsIn(r.shared).sort()).toEqual(portals.slice().sort());
+       |                                        ^
+    308|
+    309|     const lanes = plans.flatMap((p) => p.lanes);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > what a grouped run hands on (line 1) > two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, with every switch on
+AssertionError: expected [] to deeply equal [ …(19) ]
+
+- Expected
++ Received
+
+- [
+-   "seam:3304104345 portal:0af26ggfxyvr7",
+-   "seam:3304104345 portal:0rrag4s4njd7r",
+-   "seam:3304104345 portal:1g8c3n9h9yg5n",
+-   "seam:3304104345 portal:2af7b2p757as2",
+-   "seam:3304104345 portal:33y2s4v08edk0",
+-   "seam:3304104345 portal:3da7mgc0zaq63",
+-   "seam:3304104345 portal:3kn7z75xa39jy",
+-   "seam:3304104345 portal:5cqsekca6gwvv",
+-   "seam:3304104345 portal:666gpj76gkqmz",
+-   "seam:3304104345 portal:75ta0tvn1tp6w",
+-   "seam:3304104345 portal:9q1yqrh9efrht",
+-   "seam:3304104345 portal:9z8w7cqejq0g9",
+-   "seam:3304104345 portal:9ztkmxt92bg91",
+-   "seam:3304104345 portal:as19zra7dkpxm",
+-   "seam:3304104345 portal:b6vzkkfxgqj5b",
+-   "seam:3304104345 portal:bd0sn3j2858se",
+-   "seam:3304104345 portal:brjb6dncz1dpp",
+-   "seam:3304104345 portal:cjsfer57hyhh9",
+-   "seam:3304104345 portal:fcb5d836j4p4f",
+- ]
++ []
+
+ ❯ test/infill/plan/commit.test.ts:307:40
+    305|     const portals = portalsOf(plans);
+    306|     expect(plans.every((p) => portalsOf([p]).length > 0), 'each distri…
+    307|     expect(portalsIn(r.shared).sort()).toEqual(portals.slice().sort());
+       |                                        ^
+    308|
+    309|     const lanes = plans.flatMap((p) => p.lanes);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > what a grouped run hands on (line 1) > today's form cuts the first of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them
+AssertionError: expected [ { id: 'seam:3304104345', …(3) } ] to deeply equal [ { id: 'seam:3304104345', …(3) } ]
+
+- Expected
++ Received
+
+@@ -155,88 +155,10 @@
+          "from": "baseLane",
+          "id": "portal:cj77ch6sm5jz9",
+          "wayId": "way:fh1v54qxmeqr4",
+          "widthCm": 340.1673090468816,
+        },
+-       {
+-         "at": {
+-           "entity": "portal:5spstc78nnjxs",
+-           "role": "portal",
+-         },
+-         "bearing": 9092,
+-         "by": "district:ap1n478x1qdt7",
+-         "class": "lane",
+-         "from": "baseLane",
+-         "id": "portal:5spstc78nnjxs",
+-         "wayId": "way:cyb27y2g23v9v",
+-         "widthCm": 423.5523415939784,
+-       },
+-       {
+-         "at": {
+-           "entity": "portal:andvqs4kc2t55",
+-           "role": "portal",
+-         },
+-         "bearing": 9023,
+-         "by": "district:ap1n478x1qdt7",
+-         "class": "lane",
+-         "from": "baseLane",
+-         "id": "portal:andvqs4kc2t55",
+-         "wayId": "way:f85p2kffv9wkj",
+-         "widthCm": 352.73667985157147,
+-       },
+-       {
+-         "at": {
+-           "entity": "portal:8ha8e3m5rzxms",
+-           "role": "portal",
+-         },
+-         "bearing": 9000,
+-         "by": "district:ap1n478x1qdt7",
+-         "class": "lane",
+-         "from": "baseLane",
+-         "id": "portal:8ha8e3m5rzxms",
+-         "wayId": "way:bxhqaxeezjz0z",
+-         "widthCm": 313.5392587858008,
+-       },
+-       {
+-         "at": {
+-           "entity": "portal:a7btsatr8ryjp",
+-           "role": "portal",
+-         },
+-         "bearing": 9492,
+-         "by": "district:ap1n478x1qdt7",
+-         "class": "lane",
+-         "from": "baseLane",
+-         "id": "portal:a7btsatr8ryjp",
+-         "wayId": "way:1zsydq2f95vg9",
+-         "widthCm": 333.29589229865894,
+-       },
+-       {
+-         "at": {
+-           "entity": "portal:303bt200z2px7",
+-           "role": "portal",
+-         },
+-         "bearing": 9023,
+-         "by": "district:ap1n478x1qdt7",
+-         "class": "lane",
+-         "from": "baseLane",
+-         "id": "portal:303bt200z2px7",
+-         "wayId": "way:a5ayczd9ftzjj",
+-         "widthCm": 367.4746506068074,
+-       },
+-       {
+-         "at": {
+-           "entity": "portal:epcbs1tkzcb1f",
+-           "role": "portal",
+-         },
+-         "bearing": 9023,
+-         "by": "district:ap1n478x1qdt7",
+-         "class": "lane",
+-         "from": "baseLane",
+-         "id": "portal:epcbs1tkzcb1f",
+-         "wayId": "way:76k59tjrthhx4",
+-         "widthCm": 335.6389814987123,
+-       },
+      ],
+      "sides": [
+        "district:8m4z5arc4ds0q",
+        "district:ap1n478x1qdt7",
+      ],
+
+ ❯ test/infill/plan/commit.test.ts:358:28
+    356|       expect({ ...got.value, seams: [] }).toEqual({ ...made, seams: []…
+    357|     });
+    358|     expect(r.shared.seams).toEqual(seams);
+       |                            ^
+    359|     expect(r.shared.ways).toEqual(ways);
+    360|     expect(r.live).toEqual(live);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > what a grouped run hands on (line 1) > today's form cuts the second of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them
+AssertionError: expected { id: 'way:cyb27y2g23v9v', …(9) } to deeply equal { id: 'way:cyb27y2g23v9v', …(9) }
+
+- Expected
++ Received
+
+@@ -27,7 +27,7 @@
+    },
+    "to": {
+      "id": "junction:7y5psxm086961",
+      "kind": "junction",
+    },
+-   "width": 423.5523415939784,
++   "width": 423.5340565051234,
+  }
+
+ ❯ test/infill/plan/commit.test.ts:342:68
+    340|         // What the stage holds of it, read off the stage's records al…
+    341|         expect(portalsIn(r.shared)).toEqual(expect.arrayContaining(mad…
+    342|         for (const w of made.ways) expect(r.shared.ways.get(w.id)).toE…
+       |                                                                    ^
+    343|       } else {
+    344|         const plan = planDistrict(readDistrict(g.plat, GROUND, distric…
+ ❯ test/infill/plan/commit.test.ts:331:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  4 failed | 45 passed (49)
+   Start at  16:10:31
+   Duration  57.17s (tests 87%, transform 9%, import 4%)
+

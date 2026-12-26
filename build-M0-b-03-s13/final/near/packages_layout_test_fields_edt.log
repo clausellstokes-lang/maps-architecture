@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/fields/edt.test.ts (4 tests) 1667ms
+   ✓ distanceTransform: exact (Felzenszwalb–Huttenlocher) (4)
+     ✓ equals the brute-force squared distance on 300 random grids and masks, its nearest index a source at that distance 1384ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  00:35:24
+   Duration  6.77s (transform 65%, tests 25%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.28s · 65% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_fields_edt.json

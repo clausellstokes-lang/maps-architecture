@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1358081000 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1358081000 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/ground.test.ts (11 tests | 1 failed) 724ms
+   ❯ a piece of land the finished map no longer shows (line 3 (c)) (3)
+     × read again at the stage's end: told to the sink then, once, and to the district's report; its record as it was 49ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ground.test.ts > a piece of land the finished map no longer shows (line 3 (c)) > read again at the stage's end: told to the sink then, once, and to the district's report; its record as it was
+AssertionError: elsewhere: expected [ [ 'W_DEEP_SPINE_REFUSED', 1 ] ] to deeply equal [ [ 'W_DEEP_SPINE_REFUSED', 1 ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "W_DEEP_SPINE_REFUSED",
+      1,
+    ],
+-   [
+-     "W_BLOCK_SEED_LOST",
+-     1,
+-   ],
+  ]
+
+ ❯ test/infill/plan/ground.test.ts:208:27
+    206|     for (const end of ['elsewhere', 'unread', 'no face'] as const) {
+    207|       const x = run(end);
+    208|       expect(x.told, end).toEqual([['W_DEEP_SPINE_REFUSED', 1], ['W_BL…
+       |                           ^
+    209|       expect(x.lost).toEqual(x.lost.map((_, i) => (i === x.at ? 1 : 0)…
+    210|       expect([x.report, x.list]).toEqual([{ ...REFUSED, W_BLOCK_SEED_L…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  04:47:49
+   Duration  4.41s (transform 69%, tests 17%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.94s · 69% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

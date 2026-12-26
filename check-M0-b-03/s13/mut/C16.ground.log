@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1179027850 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1179027850 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/ground.test.ts (11 tests | 1 failed) 717ms
+   ❯ a block whose road edge cannot be read (line 3 (b); Q286) (1)
+     × has the ground of its face in the built area and in the residue, and a warning; without `ground` an area of 0 and none 22ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ground.test.ts > a block whose road edge cannot be read (line 3 (b); Q286) > has the ground of its face in the built area and in the residue, and a warning; without `ground` an area of 0 and none
+AssertionError: expected [ 19200000, 19200000, 1, {} ] to deeply equal [ 19200000, 19200000, 1, { …(1) } ]
+
+- Expected
++ Received
+
+  [
+    19200000,
+    19200000,
+    1,
+-   {
+-     "W_BLOCK_EDGE_UNREAD": 1,
+-   },
++   {},
+  ]
+
+ ❯ test/infill/plan/ground.test.ts:130:36
+    128|       return [report.builtAreaCm2, report.residueAreaCm2, report.resid…
+    129|     };
+    130|     expect(told({ ground: true })).toEqual([6400 * 3000, 6400 * 3000, …
+       |                                    ^
+    131|     expect(told({})).toEqual([0, 0, 0, {}]);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  04:47:21
+   Duration  4.82s (transform 72%, tests 15%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.33s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,12 @@
+packages/kernel/test/insert/step3-5/insertChain.test.ts
+packages/kernel/test/io/roundtrip.test.ts
+packages/kernel/test/num/exact.test.ts
+packages/kernel/test/scaffold/smoke.test.ts
+packages/kernel/test/tx/cost.test.ts
+packages/kernel/test/tx/cost.test.ts
+packages/kernel/test/tx/dryrun.test.ts
+packages/kernel/test/tx/dryrun.test.ts
+packages/kernel/test/tx/forms.test.ts
+packages/kernel/test/tx/forms.test.ts
+packages/kernel/test/tx/oracle.test.ts
+packages/kernel/test/tx/oracle.test.ts

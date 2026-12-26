@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1242458009 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1242458009 draws the same cases (Q96, C-0057)
+stdout | test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 1
+PROBE groups 5 of 8 districts; plans [["W_DEEP_SPINE_REFUSED",14]]; told [["W_DEEP_SPINE_REFUSED",10]]
+
+stdout | test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 4
+PROBE groups 5 of 8 districts; plans [["W_CUT_SLID",103],["W_DEEP_SPINE_REFUSED",35]]; told [["W_DEEP_SPINE_REFUSED",20]]
+
+ ❯ |bench| test/plan-first/written-integrated.test.ts (13 tests | 2 failed | 11 skipped) 36414ms
+   ❯ integrated: a plan loaded is the plan written by the arena's doors (13)
+     × seed 1 19597ms
+     × seed 4 16814ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 1
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 4
+Error: PROBE: the sink was told something else than the plans hold
+ ❯ Object.partition test/plan-first/fabric.ts:149:44
+    147|       const sort = (r: Record<string, number>): string => JSON.stringi…
+    148|       console.log(`PROBE groups ${String(new Set(planned.map((x) => x.…
+    149|       if (sort(want) !== sort(told)) throw new Error('PROBE: the sink …
+       |                                            ^
+    150|     }
+    151|     return results.get(d.id) ?? err('E_INVARIANT', `${d.id} was never …
+ ❯ Object.partition test/plan-first/fabric.ts:160:22
+ ❯ runS8 ../packages/layout/src/infill/stage.ts:125:22
+ ❯ Object.run ../packages/layout/src/infill/stage.ts:233:14
+ ❯ Object.run ../packages/layout/src/pipeline/base.ts:985:22
+ ❯ Object.run src/fusion/runs.ts:204:24
+ ❯ run ../packages/layout/src/pipeline/runner.ts:394:21
+ ❯ derive src/fusion/runs.ts:434:29
+ ❯ test/plan-first/fabric.ts:180:58
+ ❯ withFabric test/plan-first/fabric.ts:171:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 skipped (13)
+   Start at  16:13:40
+   Duration  42.74s (tests 86%, transform 12%, import 2%)
+

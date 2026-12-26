@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |tables| test/cell/cell.test.ts (75 tests) 28ms
+ ✓ |tables| test/data/census.test.ts (5 tests) 15ms
+stdout | test/data/golden.test.ts > golden hash of every data file > granularity.json: at its pinned version its bytes are the pinned bytes
+granularity.json: version 2 past the pin 1 — a declared change (sha256 aa430cb47cc615e142105430804f3173bede9e02401d490240bbf9e4b79bcc9a)
+
+stdout | test/data/golden.test.ts > golden hash of every data file > cut.json: at its pinned version its bytes are the pinned bytes
+cut.json: version 2 past the pin 1 — a declared change (sha256 c5e0ef8ab902eeed94653b57c32eac4f2c61b68a604b84c906086b7429592435)
+
+stdout | test/data/golden.test.ts > golden hash of every data file > interior.json: at its pinned version its bytes are the pinned bytes
+interior.json: version 2 past the pin 1 — a declared change (sha256 8e3dc470cade9f2cbf5217474039bc933a9231894623e34059d8b500aa4bc477)
+
+ ✓ |tables| test/data/golden.test.ts (14 tests) 13ms
+ ✓ |tables| test/data/tables.test.ts (39 tests) 89ms
+ ✓ |tables| test/scaffold/smoke.test.ts (3 tests) 6ms
+ ✓ |site| test/water/slow-rings.test.ts (19 tests) 2549ms
+   ✓ Q20 class A: the lawful SMALL_RIVER river commits on the seeds S1 refused (N-56 (1)) (7)
+     ✓ seed 2651453823: S1 commits the river on the kernel's proved ring, every hard row green, its shore clear 520ms
+ ✓ |site| test/water/stage.test.ts (10 tests) 2982ms
+   ✓ §4.1's S1 row under a hand-built StageContext (C-0123) (10)
+     ✓ the outer ring is the first L0 chain, committed alone: every L0 face has a boundary before any water exists 398ms
+     ✓ deterministic: two runs on fresh arenas give the same arena, water, sites, land and outfalls 1405ms
+ ✓ |tables| test/loader/bands.test.ts (15 tests) 16ms
+ ✓ |tables| test/loader/ladder.test.ts (24 tests) 46ms
+ ✓ |tables| test/loader/loader.test.ts (44 tests) 29ms
+ ✓ |tables| test/workLimits/law.test.ts (13 tests) 16ms
+ ✓ |tables| test/workLimits/report.test.ts (5 tests) 276ms
+
+ Test Files  12 passed (12)
+      Tests  266 passed (266)
+   Start at  02:40:21
+   Duration  6.92s (transform 45%, tests 33%, import 20%, setup 2%)
+
+     Import  |tables| 252 modules were evaluated 2358 times · 2.98s total, 42% of tracked time
+             ~689ms faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/others/c.22.json

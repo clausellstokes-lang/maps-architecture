@@ -1,0 +1,24 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/bentcut/signature.test.ts (18 tests) 4259ms
+   ✓ the replay (7)
+     ✓ runs S8 itself: the same report as runS8, and every planner cut was told of and lands on its committed lane 1004ms
+     ✓ a planned chain 40 cm beside its lane is missed, and so is every planner cut of a stage that runs the arena’s ladder and tells of none: the replay clause fails (M0-b-03 S13) 340ms
+   ✓ the fillet share (1)
+     ✓ is 0 on a face set whose legs are all shorter than w_min, and above 0 on the same faces at the shipped w_min 963ms
+   ✓ §16 M0 (b)’s corner and arrival clauses on the PR tier’s sample of the M0 (b) faces (C-0073) (5)
+     ✓ the corner within 0.10 of mid-course on ≥ 80 % of bent cuts and the arrival ≥ 85° on ≥ 95 %, by M0-k-05’s metric functions 660ms
+   ✓ the arrival read from the committed geometry (hardening S3, N-2) (1)
+     ✓ equals, on S8’s committed arena, the ends counted apart; square on the hand-built rectangle 705ms
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  00:35:13
+   Duration  10.57s (transform 51%, tests 41%, import 8%)
+
+  Transform  |bench| transforming modules took 5.27s · 51% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/bench_test_bentcut_signature.json

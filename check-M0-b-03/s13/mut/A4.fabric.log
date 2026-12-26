@@ -1,0 +1,61 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1562706678 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1562706678 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/fabric.test.ts (7 tests | 2 failed) 23174ms
+   ❯ S8 hands a fabric that cuts districts together all of its own (line 1) (5)
+     × the output is that of the grouped run over the same districts, in lineage order, and nothing of it is lost on the way 3159ms
+     × a fabric without `partitionAll` beside it gets its own district at its turn, and the planned ones never see it; an unknown fabric is refused by name 2023ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/fabric.test.ts > S8 hands a fabric that cuts districts together all of its own (line 1) > the output is that of the grouped run over the same districts, in lineage order, and nothing of it is lost on the way
+AssertionError: expected {} to deeply equal { W_DEEP_SPINE_REFUSED: 12, …(1) }
+
+- Expected
++ Received
+
+- {
+-   "W_CUT_SLID": 99,
+-   "W_DEEP_SPINE_REFUSED": 12,
+- }
++ {}
+
+ ❯ test/infill/plan/fabric.test.ts:122:22
+    120|     const warned = sumOf(infill.report.districts.map((d) => d.warnings…
+    121|     expect(Object.keys(warned).length).toBeGreaterThan(0);
+    122|     expect(ran.told).toEqual(warned);
+       |                      ^
+    123|     const portals = infill.seams.flatMap((s) => s.portals.map((q) => q…
+    124|     expect(portals.sort()).toEqual(plans.flatMap((p) => p.lanes.flatMa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/fabric.test.ts > S8 hands a fabric that cuts districts together all of its own (line 1) > a fabric without `partitionAll` beside it gets its own district at its turn, and the planned ones never see it; an unknown fabric is refused by name
+AssertionError: expected { W_DEEP_SPINE_REFUSED: 20 } to deeply equal { W_DEEP_SPINE_REFUSED: 25, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "W_CUT_SLID": 99,
+-   "W_DEEP_SPINE_REFUSED": 25,
++   "W_DEEP_SPINE_REFUSED": 20,
+  }
+
+ ❯ test/infill/plan/fabric.test.ts:172:22
+    170|     expect(withLand).toEqual(new Set([west, east]));
+    171|     expect(new Set(ran.out.infill.live.map((e) => e.id)).size).toBe(ra…
+    172|     expect(ran.told).toEqual(sumOf(districts.map((d) => d.warnings)));
+       |                      ^
+    173|
+    174|     const g = town('nowhere');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  04:43:30
+   Duration  28.85s (tests 81%, transform 17%, import 2%)
+

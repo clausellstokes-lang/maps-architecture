@@ -1,0 +1,85 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -842812058 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-842812058 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/fields/cuts.test.ts (15 tests | 5 failed) 1458ms
+   ❯ a quarter’s place in the order of its town’s quarters (M0-b-03, hardening round S13, line 5; J866) (6)
+     × the share of the quarters’ land that is poorer, its own by half: three far apart, of land 1, 2 and 1, stand at 0.125, 0.5 and 0.875; their order in the list is nothing 15ms
+     × two of one mean stand at one place; a quarter without land gets a place and takes none; no land at all is a half 1ms
+     × within the hysteresis the land of one counts for the other by a linear ramp; without a hysteresis by a step, a half at equal means 1ms
+     × as a quarter’s mean goes from 0 to 1 past close neighbours its place never falls, and stays in [0, 1] 45ms
+     × a brushed quarter: its mean as it reads now against the others’ recorded ones, its own land by half whatever it was recorded at; the record is not changed 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/fields/cuts.test.ts > a quarter’s place in the order of its town’s quarters (M0-b-03, hardening round S13, line 5; J866) > the share of the quarters’ land that is poorer, its own by half: three far apart, of land 1, 2 and 1, stand at 0.125, 0.5 and 0.875; their order in the list is nothing
+AssertionError: expected +0 to be close to 0.125, received difference is 0.125, but expected 5e-15
+ ❯ test/fields/cuts.test.ts:128:59
+    126|   it('the share of the quarters’ land that is poorer, its own by half:…
+    127|     const p = placeOf(quarters([0.2, 1], [0.5, 2], [0.8, 1]));
+    128|     [0.125, 0.5, 0.875].forEach((want, i) => expect(p[i]).toBeCloseTo(…
+       |                                                           ^
+    129|     const turned = placeOf(quarters([0.8, 1], [0.2, 1], [0.5, 2]));
+    130|     [0.875, 0.125, 0.5].forEach((want, i) => expect(turned[i]).toBeClo…
+ ❯ test/fields/cuts.test.ts:128:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/fields/cuts.test.ts > a quarter’s place in the order of its town’s quarters (M0-b-03, hardening round S13, line 5; J866) > two of one mean stand at one place; a quarter without land gets a place and takes none; no land at all is a half
+AssertionError: expected 0.1875 to be close to 0.375, received difference is 0.1875, but expected 5e-15
+ ❯ test/fields/cuts.test.ts:137:15
+    135|     const [a, b, c] = placeOf(quarters([0.4, 3], [0.4, 3], [0.9, 2]));
+    136|     expect(a).toBe(b);
+    137|     expect(a).toBeCloseTo((1.5 + 1.5) / 8, 14);
+       |               ^
+    138|     expect(c).toBeCloseTo(7 / 8, 14);
+    139|     const bare = quarters([0.4, 3], [0.6, 0], [0.9, 1]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/fields/cuts.test.ts > a quarter’s place in the order of its town’s quarters (M0-b-03, hardening round S13, line 5; J866) > within the hysteresis the land of one counts for the other by a linear ramp; without a hysteresis by a step, a half at equal means
+AssertionError: expected 0.3750000000000001 to be close to 0.625, received difference is 0.2499999999999999, but expected 5e-13
+ ❯ test/fields/cuts.test.ts:149:18
+    147|     // 0.01 above: three quarters of the other's land.
+    148|     const [low, high] = placeOf(quarters([0.5, 4], [0.51, 4]));
+    149|     expect(high).toBeCloseTo((2 + 3) / 8, 12);
+       |                  ^
+    150|     expect(low).toBeCloseTo((2 + 1) / 8, 12);
+    151|     const at = (gap: number, h: number): number => placeInOrder(0.5 + …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/fields/cuts.test.ts > a quarter’s place in the order of its town’s quarters (M0-b-03, hardening round S13, line 5; J866) > as a quarter’s mean goes from 0 to 1 past close neighbours its place never falls, and stays in [0, 1]
+AssertionError: expected +0 to be close to 0.09090909090909091, received difference is 0.09090909090909091, but expected 5e-15
+ ❯ test/fields/cuts.test.ts:165:46
+    163|       last = p;
+    164|     }
+    165|     expect(placeInOrder(0, 'd:7', order, H)).toBeCloseTo(2 / 22, 14);
+       |                                              ^
+    166|     expect(last).toBeCloseTo(20 / 22, 14);
+    167|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/fields/cuts.test.ts > a quarter’s place in the order of its town’s quarters (M0-b-03, hardening round S13, line 5; J866) > a brushed quarter: its mean as it reads now against the others’ recorded ones, its own land by half whatever it was recorded at; the record is not changed
+AssertionError: expected 0.7999999999999999 to be close to 0.9, received difference is 0.10000000000000009, but expected 5e-15
+ ❯ test/fields/cuts.test.ts:172:48
+    170|     const order = quarters([0.1, 2], [0.4, 3], [0.7, 5]);
+    171|     const before = structuredClone(order);
+    172|     expect(placeInOrder(0.9, 'd:1', order, H)).toBeCloseTo((1 + 3 + 5)…
+       |                                                ^
+    173|     expect(placeInOrder(0.1, 'd:1', order, H)).toBeCloseTo(1 / 10, 14);
+    174|     expect(order).toEqual(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 10 passed (15)
+   Start at  04:56:42
+   Duration  8.00s (transform 67%, tests 19%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 5.20s · 67% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

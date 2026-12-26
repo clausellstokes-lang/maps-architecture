@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/continuation.test.ts (4 tests) 897ms
+   ✓ step 10 through S8: a crossroads at an interior junction (notes N-6) (2)
+     ✓ collinear (B due north): the antenna’s cut continues across L at J — admitted, a lane ends at J 397ms
+ ✓ |layout| test/infill/fabric/deep.test.ts (6 tests) 456ms
+   ✓ the deep test: 0.6 × the band’s plot depth (N-27, E12) (3)
+     ✓ chooses the treatment by the shares and the reach by the weights, cumulatively; a spine treatment is open 399ms
+ ✓ |layout| test/infill/fabric/fwork.test.ts (6 tests) 447ms
+ ✓ |layout| test/infill/fabric/holedStars.test.ts (3 tests) 616ms
+   ✓ a holed face whose plan is refused E_NOT_TWO_CROSSINGS ends its ladder (queue row Q92 (a)) (2)
+     ✓ the shipped cells: ‘flatten’ and ‘far run’ are both met on faces with a hole; each such face ends cut, slit or, within rung (d)’s bound, a court; none stands unresolved, no district is refused 384ms
+ ✓ |layout| test/infill/fabric/holes.test.ts (8 tests) 717ms
+   ✓ a deep block holding a hole: its spine never slits (N-52 (4), C-0288) (2)
+     ✓ over holed lands that stop as one deep block (two lengths, two depths, two holes, four seeds): ways agree with the blocks 649ms
+ ✓ |layout| test/infill/fabric/ladder.test.ts (19 tests) 19ms
+
+ Test Files  6 passed (6)
+      Tests  46 passed (46)
+   Start at  06:39:06
+   Duration  11.92s (transform 37%, import 33%, tests 28%, setup 2%)
+
+     Import  |layout| 361 modules were evaluated 2121 times · 3.67s total, 33% of tracked time
+             ~3.05s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/near/chunk-008.json

@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/switched.test.ts > twelve towns with every switch on, in groups > none of it empty
+plan-first, switched: {"towns":12,"groups":6,"late":80,"pieces":1485,"halves":321,"spines":160}
+
+ ✓ |bench| test/plan-first/switched.test.ts (13 tests) 213994ms
+   ✓ twelve towns with every switch on, in groups (13)
+     ✓ fusion 1 10616ms
+     ✓ fusion 2 7800ms
+     ✓ fusion 3 41563ms
+     ✓ fusion 4 4547ms
+     ✓ fusion 5 4725ms
+     ✓ fusion 6 31401ms
+     ✓ integrated 1 11508ms
+     ✓ integrated 2 10842ms
+     ✓ integrated 3 44732ms
+     ✓ integrated 4 6484ms
+     ✓ integrated 5 7067ms
+     ✓ integrated 6 32697ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  00:28:27
+   Duration  219.96s (tests 97%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/bench_test_plan-first_switched.json

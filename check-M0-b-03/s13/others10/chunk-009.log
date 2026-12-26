@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/timing-phase/groups.test.ts (15 tests) 85ms
+ ✓ |bench| test/timing-phase/preflight.test.ts (48 tests) 2944ms
+   ✓ the harness probe's child (the units' own loader) (1)
+     ✓ says whether an index exports `run`, whatever it prints as it loads, and gives the load error of one that fails 2537ms
+ ✓ |bench| test/timing-phase/receipts.test.ts (17 tests) 309ms
+ ✓ |bench| test/timing-phase/rules.test.ts (21 tests) 174ms
+ ✓ |bench| test/timing-phase/scoreStates.test.ts (12 tests) 7378ms
+   ✓ by source: the committed score is named by its guards, its state test and the helper alone (2)
+     ✓ no other file under bench/test names it 713ms
+   ✓ by running: the default file null (5)
+     ✓ the harness, on this machine and on a planted quiet one 2276ms
+     ✓ bench -- timing, with and without --batch 1619ms
+   ✓ by running: the default file written (5)
+     ✓ the harness, on this machine and on a planted quiet one 1556ms
+     ✓ bench -- timing, with and without --batch 920ms
+script.test: the live table's other named processes (listed, not judged): the real detector: process: MainThread (pid 29005) at ≥ 10 % CPU; process: MainThread (pid 29568) at ≥ 10 % CPU; process: MainThread (pid 30107) at ≥ 10 % CPU; the second table: process: MainThread (pid 29005) at ≥ 10 % CPU; process: MainThread (pid 29568) at ≥ 10 % CPU; process: MainThread (pid 30107) at ≥ 10 % CPU
+ ✓ |bench| test/timing-phase/script.test.ts (22 tests) 447ms
+
+ Test Files  6 passed (6)
+      Tests  135 passed (135)
+   Start at  07:42:27
+   Duration  23.30s (tests 50%, transform 25%, import 24%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/others10/chunk-009.json

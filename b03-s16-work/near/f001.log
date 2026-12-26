@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/written-fusion-river.test.ts > fusion, with a river: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, fusion river: {"districts":227,"lanes":1623,"groups":6,"late":137,"pieces":1821,"moved":3,"seeds":1,"since":0,"minted":6460,"seams":0,"portals":0}
+
+ ✓ |bench| test/plan-first/written-fusion-river.test.ts (13 tests) 924897ms
+   ✓ fusion, with a river: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 82629ms
+     ✓ seed 2 119694ms
+     ✓ seed 3 112109ms
+     ✓ seed 4 86777ms
+     ✓ seed 5 64748ms
+     ✓ seed 6 84650ms
+     ✓ seed 7 83353ms
+     ✓ seed 8 60190ms
+     ✓ seed 9 22519ms
+     ✓ seed 10 83179ms
+     ✓ seed 11 83412ms
+     ✓ seed 12 41628ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  14:43:51
+   Duration  931.27s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s16-work/near/f001.json

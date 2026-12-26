@@ -1,0 +1,20 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 6238ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 3292ms
+   ✓ blocks and lanes keyed by the cell (§6.3) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a lineage whose unit is one of the district’s cells 1290ms
+     ✓ a district’s lanes and blocks do not depend on a district after it in lineage order 1652ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:18:56
+   Duration  10.63s (tests 60%, transform 35%, import 5%)
+
+  Transform  |testkit| transforming modules took 3.62s · 35% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/b03-s16-work/near/f051.json

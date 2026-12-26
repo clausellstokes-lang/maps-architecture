@@ -1,0 +1,55 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 296790900 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=296790900 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/fabric.test.ts (7 tests | 2 failed) 23902ms
+   ❯ S8 hands a fabric that cuts districts together all of its own (line 1) (5)
+     × the output is that of the grouped run over the same districts, in lineage order, and nothing of it is lost on the way 2786ms
+     × `partition` is the same for one district: its result, its seams copied, the widths and the live list grown 222ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/fabric.test.ts > S8 hands a fabric that cuts districts together all of its own (line 1) > the output is that of the grouped run over the same districts, in lineage order, and nothing of it is lost on the way
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) } ] to have a length of 826 but got 3
+
+- Expected
++ Received
+
+- 826
++ 3
+
+ ❯ test/infill/plan/fabric.test.ts:117:25
+    115|     expect(plans.every((p) => p.lanes.length > 8)).toBe(true);
+    116|     const minted = plans.flatMap((p) => p.minted);
+    117|     expect(infill.live).toHaveLength(handed.length + minted.length);
+       |                         ^
+    118|     expect(new Set(infill.live.map((e) => e.id))).toEqual(new Set([...…
+    119|     expect([...f.widths].sort()).toEqual([...widths, ...plans.flatMap(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/fabric.test.ts > S8 hands a fabric that cuts districts together all of its own (line 1) > `partition` is the same for one district: its result, its seams copied, the widths and the live list grown
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) } ] to have a length of 242 but got 3
+
+- Expected
++ Received
+
+- 242
++ 3
+
+ ❯ test/infill/plan/fabric.test.ts:188:22
+    186|     const v = r.value;
+    187|     expect(v.ways.length).toBeGreaterThan(8);
+    188|     expect(ctx.live).toHaveLength(live + v.minted.length);
+       |                      ^
+    189|     for (const w of v.ways) expect(ctx.widths.get(w.id)).toBe(w.width);
+    190|     expect(seams.flatMap((s) => s.portals), 'the seams handed in stand…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  04:43:30
+   Duration  29.41s (tests 82%, transform 16%, import 2%)
+

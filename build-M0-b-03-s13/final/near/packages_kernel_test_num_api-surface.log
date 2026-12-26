@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/num/api-surface.test.ts (4 tests) 28ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  00:35:13
+   Duration  3.80s (transform 62%, import 36%, setup 1%, tests 1%)
+
+  Transform  |kernel| transforming modules took 2.23s · 62% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_kernel_test_num_api-surface.json

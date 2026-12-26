@@ -1,0 +1,8 @@
+packages/testkit/test/runner/constructive.test.ts
+packages/testkit/test/runner/deferred.test.ts
+packages/testkit/test/runner/judges.test.ts
+packages/testkit/test/runner/ladders.test.ts
+packages/testkit/test/runner/planted.test.ts
+packages/testkit/test/runner/primitives.test.ts
+packages/testkit/test/scaffold/smoke.test.ts
+packages/testkit/test/scanner/scanner.test.ts

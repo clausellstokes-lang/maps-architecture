@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1508652495 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1508652495 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/groups.test.ts (10 tests | 1 failed) 6058ms
+   ❯ districts in groups (line 2) (6)
+     × a district planned again after a refusal keeps them too (round S12, line 2) 203ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > districts in groups (line 2) > a district planned again after a refusal keeps them too (round S12, line 2)
+AssertionError: expected 20000.43119969472 to be 20000.414399706817 // Object.is equality
+
+- Expected
++ Received
+
+- 20000.414399706817
++ 20000.43119969472
+
+ ❯ test/infill/plan/groups.test.ts:207:39
+    205|       expect(planned.map((x) => x.commit)).toEqual([1, 1]);
+    206|       for (const x of planned) {
+    207|         expect(x.plan?.report.lRefCm).toBe(before[x.job.i].lRefCm);
+       |                                       ^
+    208|         expect(x.plan?.report.limits).toEqual(before[x.job.i].limits);
+    209|         if (readEntry(read(x.job.i), PARTS, inputOf(f, x.job.i)).lRefC…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 44 passed (45)
+   Start at  12:21:51
+   Duration  30.46s (tests 82%, transform 11%, import 6%)
+

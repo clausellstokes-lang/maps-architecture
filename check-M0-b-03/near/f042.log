@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/plan/commit.test.ts (12 tests) 9487ms
+   ✓ a plan refused is made again without its lane (line 2) (4)
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, alone 604ms
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three 533ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three 503ms
+   ✓ today's form at the end (line 2) (4)
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone 1474ms
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three 1539ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, alone 895ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, in a group of three 1136ms
+   ✓ a record the door refuses (2)
+     ✓ after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, alone 827ms
+     ✓ after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, in a group of three 1144ms
+   ✓ the bar list (ladder.ts) (1)
+     ✓ a try on a barred chain, laid either way round, is charged as a candidate and refused `barred`; the lane in its place takes its id 343ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  13:42:28
+   Duration  13.66s (tests 70%, transform 25%, import 4%)
+
+  Transform  |layout| transforming modules took 3.41s · 25% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/near/f042.json

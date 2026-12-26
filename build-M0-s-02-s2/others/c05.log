@@ -1,0 +1,5 @@
+profile: --seed is required; usage: corepack pnpm bench -- profile --seed N [--run fusion|integrated] [--stage S8] [--mode plain|cpu|count] [--cuts] [--window N] [--out DIR] [--tag T] [--interval µs] [--top N] [--frame-ha N --walled-ha N] [--no-cut-count] [--load-max L] [--load-wait S] [--fns a,b] [--joint A>B] [--exclude F]
+scan: 2891 files (whole text 25, sources 1529, JSON strings 124, bytes only 1213); normalisationVersion 1
+scan: 120 hits (token 8, 3-gram 50, colour 0, file 0, list 62); 120 allowed, 0 unreviewed
+scan: report /tmp/plat-k06-scan-out-BcL3w0/scan-report.json (19400 bytes)
+JSON report written to /home/user/maps-scratch/waves/build-M0-s-02-s2/others/c05.json

@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2013314685 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2013314685 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/pipeline/base/table.test.ts (23 tests | 1 failed) 316ms
+   ❯ S8's input from S5's and S6's records and the fields (C-0264 (6)) (4)
+     × each district: S6's lineage, the town root's S8 reroll, its place among the town's quarters and its pass-1 density, its growth stage's regime row and walled flag 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/pipeline/base/table.test.ts > S8's input from S5's and S6's records and the fields (C-0264 (6)) > each district: S6's lineage, the town root's S8 reroll, its place among the town's quarters and its pass-1 density, its growth stage's regime row and walled flag
+AssertionError: expected 0.6 to be close to 0.4, received difference is 0.19999999999999996, but expected 5e-13
+ ❯ test/pipeline/base/table.test.ts:388:40
+    386|     expect(s8.districts.map((d) => d.reroll)).toEqual([2, 2, 2]);
+    387|     // its mean as it reads now (0.3, 0.9, 0.5) against the recorded o…
+    388|     expect(s8.districts[0].prosperity).toBeCloseTo((4 * 0.5) / 5, 12);
+       |                                        ^
+    389|     expect(s8.districts[1].prosperity).toBeCloseTo((1 * 0.5) / 5, 12);
+    390|     expect(s8.districts[2].prosperity).toBeCloseTo(0, 12);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+   Start at  04:57:04
+   Duration  5.34s (transform 76%, import 16%, tests 6%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.92s · 76% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

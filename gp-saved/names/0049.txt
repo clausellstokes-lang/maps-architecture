@@ -1,0 +1,12 @@
+packages/testkit/test/fuzz/coverage.test.ts
+packages/testkit/test/fuzz/lattice.test.ts
+packages/testkit/test/fuzz/seeds.test.ts
+packages/testkit/test/fuzz/shapes.test.ts
+packages/testkit/test/kernel/arr-bands/agreement-corridor.test.ts
+packages/testkit/test/kernel/arr-bands/agreement-tilerings.test.ts
+packages/testkit/test/kernel/arr-bands/attracted-input.test.ts
+packages/testkit/test/kernel/arr-bands/guard.test.ts
+packages/testkit/test/kernel/arr-bands/harness.test.ts
+packages/testkit/test/kernel/arr-bands/representation.test.ts
+packages/testkit/test/kernel/arr-booleans-buffers/agreement-booleans.test.ts
+packages/testkit/test/kernel/arr-booleans-buffers/agreement-buffer.test.ts

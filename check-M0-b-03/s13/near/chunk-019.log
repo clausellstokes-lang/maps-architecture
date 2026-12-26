@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/layout/infill-fabric/commit-clause.test.ts (5 tests) 1570ms
+   ✓ T34-1’s commit clause on the M0 (b) face set (5)
+     ✓ curved: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 626ms
+     ✓ round-joined: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 321ms
+     ✓ C-shaped: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 330ms
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 2521ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 1906ms
+   ✓ blocks and lanes keyed by the face of the cutting tree, from the cell down (§6.3; Q241) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a face of the tree over one of the district’s cells: a block its face, a lane and its junctions the places 0, 3 and 4 of the face they cut 329ms
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 269ms
+ ✓ |testkit| test/layout/infill-fabric/relocate.test.ts (3 tests) 2747ms
+   ✓ S8 after a refusal that re-walked the face (C-0243) (3)
+     ✓ F-CUT holed #194 (seed 1): the rung after the 'floor' refusal cuts the live face 721ms
+     ✓ F-CUT holed #185 (seed 1): the rung after the 'floor' refusal cuts the live face 508ms
+     ✓ holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold 1515ms
+ ✓ |testkit| test/layout/infill-fabric/squared.test.ts (7 tests) 323ms
+
+ Test Files  5 passed (5)
+      Tests  23 passed (23)
+   Start at  06:45:30
+   Duration  15.92s (tests 49%, transform 31%, import 19%, setup 1%)
+
+  Transform  |testkit| transforming modules took 4.73s · 31% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s13/near/chunk-019.json

@@ -1,0 +1,12 @@
+packages/testkit/test/oracles/budget.test.ts
+packages/testkit/test/oracles/crosscheck.test.ts
+packages/testkit/test/oracles/load.test.ts
+packages/testkit/test/oracles/region-check.test.ts
+packages/testkit/test/oracles/regression.test.ts
+packages/testkit/test/oracles/report.test.ts
+packages/testkit/test/oracles/rings.test.ts
+packages/testkit/test/oracles/split.test.ts
+packages/testkit/test/parity/check.test.ts
+packages/testkit/test/parity/metrics.test.ts
+packages/testkit/test/parity/ngfaces.test.ts
+packages/testkit/test/parity/parity.test.ts

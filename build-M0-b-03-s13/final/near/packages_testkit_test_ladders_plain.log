@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/ladders/plain.test.ts (1 test) 15659ms
+   ✓ the plain flat fixture (runBase(FLAT_BLUEPRINT, 1)) (1)
+     ✓ reaches no stage rung outside F-CUT; F-CUT’s rungs counted (the baseline); bugs empty 15657ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:39:40
+   Duration  20.28s (tests 78%, transform 19%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_testkit_test_ladders_plain.json

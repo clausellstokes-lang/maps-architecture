@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1552066 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1552066 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/fabric.test.ts (7 tests | 1 failed) 21819ms
+   ❯ S8 hands a fabric that cuts districts together all of its own (line 1) (5)
+     × a fabric without `partitionAll` beside it gets its own district at its turn, and the planned ones never see it; an unknown fabric is refused by name 1560ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/fabric.test.ts > S8 hands a fabric that cuts districts together all of its own (line 1) > a fabric without `partitionAll` beside it gets its own district at its turn, and the planned ones never see it; an unknown fabric is refused by name
+RangeError: PlannedFabric: district district:5by42gkmj8nyc asks for fabric 'other', not bent-cut
+ ❯ partitionAll src/infill/plan/fabric.ts:20:87
+     18|   const out = new Map<Id, KernelResult<PartitionResult>>();
+     19|   if (districts.length === 0) return out;
+     20|   for (const { district, record } of districts) if (record.fabric !== …
+       |                                                                                       ^
+     21|   const { key, faults } = districts[0].ctx;
+     22|   const { prove, laid } = faults ?? {};
+ ❯ Object.partitionAll test/infill/plan/fabric.test.ts:79:118
+ ❯ cut src/infill/stage.ts:136:20
+ ❯ runS8 src/infill/stage.ts:147:15
+ ❯ s8 test/infill/plan/fabric.test.ts:63:13
+ ❯ test/infill/plan/fabric.test.ts:162:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  04:44:00
+   Duration  27.51s (tests 80%, transform 17%, import 2%)
+

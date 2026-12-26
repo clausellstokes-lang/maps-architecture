@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/registry.test.ts (7 tests) 20ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  00:36:21
+   Duration  3.68s (transform 84%, import 14%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 2.99s · 84% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s13/final/near/packages_layout_test_infill_fabric_registry.json

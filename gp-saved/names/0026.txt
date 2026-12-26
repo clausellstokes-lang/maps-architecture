@@ -1,0 +1,12 @@
+packages/testkit/test/kernel/arr-booleans-buffers/agreement-faces.test.ts
+packages/testkit/test/kernel/arr-booleans-buffers/exact.test.ts
+packages/testkit/test/kernel/arr-booleans-buffers/guard.test.ts
+packages/testkit/test/kernel/arr-booleans-buffers/harness.test.ts
+packages/testkit/test/kernel/arr-booleans-buffers/pins.test.ts
+packages/testkit/test/kernel/arr-booleans-buffers/register.test.ts
+packages/testkit/test/kernel/io/city.test.ts
+packages/testkit/test/kernel/io/constructive.test.ts
+packages/testkit/test/kernel/io/fuzz.test.ts
+packages/testkit/test/kernel/io/renumbering.test.ts
+packages/testkit/test/layout/districts/collinear-chain.test.ts
+packages/testkit/test/layout/districts/renumber.test.ts

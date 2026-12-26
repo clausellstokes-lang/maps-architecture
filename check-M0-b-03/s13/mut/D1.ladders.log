@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s13/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1785813719 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1785813719 draws the same cases (Q96, C-0057)
+ ❯ |testkit| test/ladders/rungs-s8.test.ts (13 tests | 1 failed) 13149ms
+   ❯ the plain district and the reader (3)
+     × readS8 counts a rung where it took: refusals, attempt-0 cuts and the deep spine are not counted; W_CUT_SLID summed; work_cut per record 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/ladders/rungs-s8.test.ts > the plain district and the reader > readS8 counts a rung where it took: refusals, attempt-0 cuts and the deep spine are not counted; W_CUT_SLID summed; work_cut per record
+AssertionError: expected { 'S8 F-CUT pre': 1, …(7) } to deeply equal { 'S8 F-CUT pre': 1, …(7) }
+
+- Expected
++ Received
+
+  {
+    "S8 F-CUT W_CUT_SLID": 5,
+    "S8 F-CUT a@attempt>=1": 2,
+    "S8 F-CUT antenna": 1,
+    "S8 F-CUT b": 1,
+-   "S8 F-CUT commit": 1,
++   "S8 F-CUT commit": 2,
+    "S8 F-CUT d": 1,
+    "S8 F-CUT pre": 1,
+    "S8 F-WORK work_cut": 2,
+  }
+
+ ❯ test/ladders/rungs-s8.test.ts:267:15
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 44 passed (45)
+   Start at  04:48:20
+   Duration  175.27s (tests 96%, transform 3%, import 1%)
+
