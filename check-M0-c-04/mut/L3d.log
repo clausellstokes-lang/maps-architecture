@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/m1/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -679590351 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-679590351 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-bank.test.ts (23 tests | 1 failed) 103274ms
+   ❯ the quay is no land of the last stage (LINE 3) (6)
+     × the made town: no node of the stage between the wall and the river, town at the far end of the bridge, the land exact, what the wall holds still land 40ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > the quay is no land of the last stage (LINE 3) > the made town: no node of the stage between the wall and the river, town at the far end of the bridge, the land exact, what the wall holds still land
+AssertionError: expected [ 1, +0 ] to deeply equal [ +0, Infinity ]
+
+- Expected
++ Received
+
+  [
++   1,
+    0,
+-   Infinity,
+  ]
+
+ ❯ test/growth/s5ab/later-bank.test.ts:265:53
+    263|     const { water } = g.slice.lattice;
+    264|     lattice.points.forEach((_, i) => {
+    265|       expect([lattice.water[i], lattice.room?.[i]]).toEqual(quay.has(i…
+       |                                                     ^
+    266|     });
+    267|     // The ground the wall encloses beside the river, up to 60 m from …
+ ❯ test/growth/s5ab/later-bank.test.ts:264:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (23)
+   Start at  01:58:49
+   Duration  107.90s (tests 96%, transform 3%, import 1%)
+

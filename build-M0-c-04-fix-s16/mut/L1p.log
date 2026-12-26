@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 172280109 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=172280109 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shared-towns.test.ts (14 tests | 1 failed | 10 skipped) 10311ms
+   ❯ the later wall is laid on the older one's edges, and its strips end on the older one's (LINE 2) (4)
+     × a joined line with a side over the river is none: the two lines of before stand, the report says why, and nothing is shared 5339ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-towns.test.ts > the later wall is laid on the older one's edges, and its strips end on the older one's (LINE 2) > a joined line with a side over the river is none: the two lines of before stand, the report says why, and nothing is shared
+AssertionError: expected { stretches: [], …(3) } to match object { stretches: [], …(1) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "stretches": [],
+-   "why": "a side of the joined line lies over a river that bounds the town",
++   "why": "no clear side between the two walls at an end of the stretch about (25578, 39183)",
+  }
+
+ ❯ test/growth/s5ab/shared-towns.test.ts:166:23
+    164|     const s2 = secondStage(g);
+    165|     astray = false;
+    166|     expect(s2.shared).toMatchObject({ stretches: [], why: 'a side of t…
+       |                       ^
+    167|     expect(walls(g).both).toEqual([]);
+    168|     // Every crossing of the edge has a gate of this wall's own then, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 10 skipped (14)
+   Start at  00:56:48
+   Duration  14.09s (tests 74%, transform 22%, import 4%)
+

@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/m3/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1749307366 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1749307366 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-bank.test.ts (25 tests | 1 failed | 23 skipped) 12627ms
+   ❯ the quay is no land of the last stage (LINE 3) (8)
+     × a river of 25 m: the far bank across from the wall is no quay, it stays open ground and the stage stands on it 6586ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > the quay is no land of the last stage (LINE 3) > a river of 25 m: the far bank across from the wall is no quay, it stays open ground and the stage stands on it
+AssertionError: expected [ 1, +0 ] to deeply equal [ +0, Infinity ]
+
+- Expected
++ Received
+
+  [
++   1,
+    0,
+-   Infinity,
+  ]
+
+ ❯ test/growth/s5ab/later-bank.test.ts:356:75
+    354|     const across = points.flatMap((p, i) => (water[i] === 0 && bank.ow…
+    355|     expect(across.length).toBeGreaterThanOrEqual(8);
+    356|     for (const i of across) expect([lattice.water[i], lattice.room?.[i…
+       |                                                                           ^
+    357|     expect(across.some((i) => s3.boundary.set.selected[i] === 1)).toBe…
+    358|     // The quay is the plaza's bank alone, and closed as by the river …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 23 skipped (25)
+   Start at  03:01:31
+   Duration  16.28s (tests 78%, transform 18%, import 3%)
+

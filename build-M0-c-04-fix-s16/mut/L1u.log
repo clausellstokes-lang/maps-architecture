@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1875444443 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1875444443 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shared-line.test.ts (13 tests | 1 failed) 1686ms
+   ❯ the joined line (8)
+     × a joint meets no road and keeps 15 m off every water; where every side is shut the line is not shared, and the reason names the place 99ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-line.test.ts > the joined line > a joint meets no road and keeps 15 m off every water; where every side is shut the line is not shared, and the reason names the place
+AssertionError: expected 978.0090324352243 to be greater than or equal to 1499
+ ❯ test/growth/s5ab/shared-line.test.ts:216:74
+    214|     const pond = [-1, 1].flatMap((i) => [-1, 1].map((j) => P(Math.roun…
+    215|     const byPond = sideAt(join(MADE, { waters: [pond] }), 'to');
+    216|     expect(Math.min(...pond.map((q) => segDist(q, byPond.w, byPond.p))…
+       |                                                                          ^
+    217|     const moat = [polar(41_000, 5), ...Array.from({ length: 86 }, (_, …
+    218|     const none = shareLine(MADE, OLDER, readNear(MADE, OLDER, D), { ..…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  00:44:50
+   Duration  6.86s (transform 63%, tests 25%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.18s · 63% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

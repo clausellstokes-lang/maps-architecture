@@ -1,0 +1,451 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/siting/rounded.test.ts (28 tests | 1 failed) 49721ms
+   ✓ landShare: the weight of the chosen land over the weight of the ground (5)
+     ✓ amid land, beside the rim and beside water, by hand 4ms
+     ✓ reads -1 where no ground lies within the reach, and 0 there over water that counts 1ms
+     ✓ towards water beyond the reach of all land the value is 0, no mark: the line falls where the share passes the level 4ms
+     ✓ the same nodes in another order of indices give the same shares, bit for bit 589ms
+     ✓ refuses a reach that is no whole number of centimetres from 1 up, or whose sums could pass 2^53 1ms
+   ✓ spannedWater: the water between two chosen banks (2)
+     ✓ needs both banks, the first land node each way, at most twice the reach apart 1ms
+     ✓ reads all three axes 0ms
+   ✓ crossingAt: where the line crosses a lattice edge (4)
+     ✓ interpolates the values, held in [0.1, 0.9]; the middle where u does not pass 0ms
+     ✓ shares as small and as near as they can be still give a parameter, no throw 0ms
+     ✓ beside a held node the value is 1, so the line stands well outside it 33ms
+     ✓ towards the rim it stops at 0.1 for the first walled stage and at 0.5 for a later one 39ms
+   ✓ the land is the nearest any level gives (4)
+     ✓ over 200 drawn connected choices, with water, held nodes and land asked beside what was chosen 1313ms
+     ✓ at the jump, where a part cut off joins again whole, the smaller miss is taken: less land or more 2736ms
+     ✓ two equally near: the larger land 3ms
+     ✓ less land than asked: all of it; nothing chosen: nothing; nothing asked: the least town there is 21ms
+   ✓ the shapes, flat ground, a reach of 150 m (9)
+     ✓ a finger 60 m wide and 300 m long is cut back to within 100 m of its disc 28ms
+     ✓ a notch as narrow is filled 24ms
+     ✓ two discs and a neck 60 m wide become the one that holds the seeds, its land as asked 16ms
+     ✓ joined by a neck 150 m wide, both stay 19ms
+     ✓ a town that fills an island keeps its shore 22ms
+     ✓ a town on one bank does not take a river 75 m wide; on both banks it takes it, and one 200 m wide, in one ring 98ms
+     ✓ along a bank that curves no outward corner is over 60 degrees 150ms
+     ✓ held nodes joined to the seeds stay whatever their share; a held part that is not joined goes 40ms
+     ✓ the flat fixture's stage 1: the same land, and the points on the roads gone 3910ms
+   ❯ a bank the rounding takes itself: the water between two banks of the result is the town's (C-0604) (4)
+     ✓ a river 60 m wide along the edge, both banks chosen: no water between two banks of the result is left out 4408ms
+     ✓ it holds always: random land on random rivers, straight or bent, and the land stays the nearest to what is asked 13827ms
+     ✓ without water, and where the first pass leaves no such node, the values are the first pass's 267ms
+     × relief-60 at CITY, seed 95: S3 commits, and no two sides of the edge fold onto one another 22158ms
+ ❯ |layout| test/siting/picks.test.ts (15 tests | 7 failed) 2993ms
+   ❯ nested picks (§4.2 S3 (4)) (11)
+     ✓ a smaller N is a prefix of a larger one on the same contour and stream 69ms
+     × holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 921ms
+     ✓ picks lie on the pick contour (inside ends of its crossed edges), distinct, with their ordinals in order 6ms
+     ✓ spreads the picks: every later pick takes (near) the largest angular gap left, the jitter at most 900 cdeg 8ms
+     × draws 360 uniforms a pick, one per whole degree of bearing, however many candidates there are 1ms
+     × a candidate takes the number of its own degree: the first pick stands in the degree with the greatest number, the lowest node there 23ms
+     ✓ bearingDraws: one number a degree, the first draw north, whole centidegrees up to 35 999 0ms
+     × a candidate added beside a pick already taken, which its gap keeps from ever winning, changes no pick 60ms
+     ✓ a requested bearing pulls its pick toward it 1ms
+     ✓ never a node inside the plaza, though the contour runs past its side: every pick is reached and every gate placed (C-0604) 1160ms
+     ✓ N = 0 picks nothing; a non-integer N is refused 1ms
+   ❯ §4.2 S3 (7)'s deck rule excludes a straddling deck edge in both directions (C-0397) (2)
+     ✓ a pick reached only across a deck that enters the selection from outside is unserved, never routed across it 250ms
+     × a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only 210ms
+   ❯ picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) (2)
+     × seed 21, river at x 100–140 m, deck at y 200 m: no pick or gate on water, every route served, N gates 144ms
+     × seed 3, river at x 200–240 m, deck at y 0 m: no pick or gate on water, every route served, N gates 136ms
+ ❯ |layout| test/siting/selection.test.ts (13 tests | 2 failed) 17234ms
+   ❯ levelSet answers as on a fresh field, whatever it was asked before (11)
+     ✓ with pins A, then B, then A 119ms
+     ✓ with another threshold between 83ms
+     ✓ with other rings kept clear between: none, one on the edge of the selection, another there, both; and a ring added to the list handed in 138ms
+     ✓ with a second field between, on the same lattice object, at the same threshold, with other costs 51ms
+     ✓ with a rounding at the same threshold between, and none between two roundings: neither hands out the other 234ms
+     ✓ with another reach, other nodes held (by the array handed in) and a later stage between 510ms
+     × with an unwalled stage's reach over water between, on a town with a river 570ms
+     × beside the rounding the reach over water changes nothing, on a town where the two rules differ 518ms
+     ✓ an empty selection, asked twice 36ms
+     ✓ two calls that differ in pins alone take the selection once 4ms
+     ✓ after S3 to S5 of the small fixture every stage holds the level set a fresh field gives 3069ms
+   ✓ no source of the package writes what a kept selection stands on (2)
+     ✓ no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 5980ms
+     ✓ it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value 5611ms
+ ❯ |layout| test/siting/radius.test.ts (11 tests | 2 failed) 3540ms
+   ✓ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     ✓ a pick at 30, 45 and 60 degrees ends within 3 degrees of its own bearing, by the least-cost way to that rim node 101ms
+     ✓ two picks 20 degrees apart end 20 degrees apart 6ms
+     ✓ a ridge across the radius: a metre at most 2.5 times as dear is climbed, a dearer one keeps the cheapest way out 142ms
+     ✓ under 500 m of open ground a direction means nothing: a pick 400 m from the frame's side leaves by that side 19ms
+     ✓ the radius is seen from the nucleus the caller names, in the deck rule too 16ms
+     ✓ a slice whose nucleus stands off the frame's centre sends its roads along that nucleus's radii 126ms
+     ✓ a requested bearing is served as before: no radius 1ms
+     ✓ every search is charged; the one along the radius, cut at the limit, leaves the first course and refuses nothing 59ms
+     ✓ flat CITY 1 to 10: at most 12 of 70 outer courses within 5 degrees of one of the four axes (an even spread has 7.8) 3061ms
+   ❯ a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) (2)
+     × its one target is the rim node it had, by the least-cost way outside the stage 5ms
+     × where no way leads there it goes to the nearest of all rim nodes 1ms
+ ❯ |layout| test/siting/rings.test.ts (8 tests | 2 failed) 3476ms
+   ❯ the walls of a town by the option (3)
+     × without it the walls are drawn; two walls and a growth of 1.6 give the split of the CITY row 24ms
+     × one wall: the core is all the walled land and the ribbon follows it 9ms
+     ✓ the walled stages hold the walled land and all of them the whole, whatever the growth; a growth of 1 or less is refused 143ms
+   ✓ the walls drawn by the town's key (5)
+     ✓ one wall in one town of three, and the growth even over two to five 51ms
+     ✓ holds the first towns: the order of the two uniforms and the row they are read by 0ms
+     ✓ the share outside the last wall: even over its range, the walls where they were, the walled land untouched 61ms
+     ✓ is the town's own whatever its size and its frame, and the run's as the bare fixture's 3184ms
+     ✓ a rung whose row has no draw refuses it 1ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 3400ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 1500ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 762ms
+     ✓ seed 7: the slice's plaza is at the nucleus and its vertices are the attach points 505ms
+     ✓ seed 20251005: the slice's plaza is at the nucleus and its vertices are the attach points 506ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+@@ -7,13 +7,13 @@
+      "forced": false,
+      "node": 18887,
+      "ordinal": 0,
+      "ranked": [
+        18887,
+-       18888,
+        19717,
+        17897,
++       26728,
+      ],
+    },
+    {
+      "at": {
+        "x": 53380,
+
+ ❯ test/siting/picks.test.ts:64:33
+     62|     const s = sliceOf(1);
+     63|     const three = gatePicks(s.pickSet, 3, s.site.stream(CONCERNS['gate…
+     64|     expect(s.picks.slice(0, 3)).toEqual(three);
+       |                                 ^
+     65|   });
+     66|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > draws 360 uniforms a pick, one per whole degree of bearing, however many candidates there are
+AssertionError: expected 11 to be less than 11
+ ❯ test/siting/picks.test.ts:99:40
+     97|   it('draws 360 uniforms a pick, one per whole degree of bearing, howe…
+     98|     const few: LevelSet = { ...CONTOUR, contourEdges: CONTOUR.contourE…
+     99|     expect(pickCandidates(few).length).toBeLessThan(pickCandidates(CON…
+       |                                        ^
+    100|     for (const contour of [CONTOUR, few]) {
+    101|       const s1 = streamFromKey([5, 6, 7, 8]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > a candidate takes the number of its own degree: the first pick stands in the degree with the greatest number, the lowest node there
+AssertionError: expected 41 to be greater than 60
+ ❯ test/siting/picks.test.ts:125:26
+    123|       degrees.add(degreeOf(p.node));
+    124|     }
+    125|     expect(degrees.size).toBeGreaterThan(60);
+       |                          ^
+    126|   });
+    127|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > a candidate added beside a pick already taken, which its gap keeps from ever winning, changes no pick
+AssertionError: expected 12 to be greater than 20
+ ❯ test/siting/picks.test.ts:153:19
+    151|       expect(again.map((p) => p.node)).toEqual(picks.map((p) => p.node…
+    152|     }
+    153|     expect(tried).toBeGreaterThan(20);
+       |                   ^
+    154|   });
+    155|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > §4.2 S3 (7)'s deck rule excludes a straddling deck edge in both directions (C-0397) > a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only
+AssertionError: expected [ { ordinal: +0, …(8) }, …(2) ] to deeply equal [ { ordinal: +0, …(8) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -3,28 +3,20 @@
+      "attach": {
+        "x": 3565,
+        "y": 1845,
+      },
+      "attachIndex": 2,
+-     "bearingCdeg": 7189,
+-     "charged": 1203,
+-     "cost": 107786.99206269199,
++     "bearingCdeg": 8714,
++     "charged": 956,
++     "cost": 101410.8785440887,
+      "middles": [
+        3877,
+        3881,
+-       3970,
+-       4053,
+-       4215,
+-       4219,
+-       4381,
+-       4384,
+-       4544,
+-       4546,
+-       4628,
+-       4790,
+-       4872,
+-       4874,
++       3968,
++       3981,
++       3985,
++       4068,
+      ],
+      "nodes": [
+        3797,
+        3877,
+        3878,
+@@ -36,43 +28,39 @@
+        3964,
+        3965,
+        3966,
+        3967,
+        3968,
+-       3969,
+-       3970,
+-       4051,
+-       4052,
+-       4053,
+-       4134,
+-       4135,
+-       4215,
+-       4216,
+-       4217,
+-       4218,
+-       4219,
+-       4299,
+-       4300,
+-       4301,
+-       4381,
+-       4382,
+-       4383,
+-       4384,
+-       4464,
+-       4544,
+-       4545,
+-       4546,
+-       4627,
+-       4628,
+-       4708,
+-       4709,
+-       4790,
+-       4791,
+-       4872,
+-       4873,
+-       4874,
+-       4954,
++       3888,
++       3889,
++       3890,
++       3891,
++       3892,
++       3893,
++       3894,
++       3895,
++       3896,
++       3897,
++       3898,
++       3899,
++       3900,
++       3981,
++       3982,
++       3983,
++       3984,
++       3985,
++       4066,
++       4067,
++       4068,
++       4149,
++       4150,
++       4151,
++       4152,
++       4153,
++       4154,
++       4155,
++       4156,
+      ],
+      "ordinal": 0,
+      "pickAt": 8,
+    },
+    {
+
+ ❯ test/siting/picks.test.ts:218:28
+    216|     const L = unlaid(s);
+    217|     const solved = gateRoutes(plazaTree(L), s.picks, { nodeLimit: s.re…
+    218|     expect(s.solvedRoutes).toEqual(solved);
+       |                            ^
+    219|     const g = s.gates.find((q) => q.ordinal === 1);
+    220|     expect(g?.at).toEqual(P(24_203, 6_546));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) > seed 21, river at x 100–140 m, deck at y 200 m: no pick or gate on water, every route served, N gates
+ FAIL  |layout| test/siting/picks.test.ts > picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) > seed 3, river at x 200–240 m, deck at y 0 m: no pick or gate on water, every route served, N gates
+AssertionError: expected 0 to be greater than 0
+ ❯ test/siting/picks.test.ts:251:27
+    249|       let wetSelected = 0;
+    250|       for (let i = 0; i < L.points.length; i += 1) if (L.water[i] === …
+    251|       expect(wetSelected).toBeGreaterThan(0);
+       |                           ^
+    252|       expect(contour.contourEdges.some(([u]) => L.water[u] === 1)).toB…
+    253|       // The candidates are exactly the land inside ends of the contou…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) > its one target is the rim node it had, by the least-cost way outside the stage
+AssertionError: expected 0 to be greater than 0
+ ❯ test/siting/radius.test.ts:205:23
+    203|   it('its one target is the rim node it had, by the least-cost way out…
+    204|     const re = s.report.gateRungs.filter((r) => r.rung === 'reroute');
+    205|     expect(re.length).toBeGreaterThan(0);
+       |                       ^
+    206|     for (const r of re) expect(r.to).toBe(r.from);
+    207|     // The nearest of all rim nodes, outside the stage, is another one…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) > where no way leads there it goes to the nearest of all rim nodes
+TypeError: Cannot read properties of undefined (reading 'ordinal')
+ ❯ test/siting/radius.test.ts:198:59
+    196|   const rerouted = (s: S3Slice): { route: GateRoute; gate: number } =>…
+    197|     const [rung] = s.report.gateRungs.filter((r) => r.rung === 'rerout…
+    198|     const i = s.gates.findIndex((g) => g.ordinal === rung.ordinal);
+       |                                                           ^
+    199|     return { route: s.solvedRoutes[i], gate: s.gates[i].routeIndex };
+    200|   };
+ ❯ rerouted test/siting/radius.test.ts:198:23
+ ❯ test/siting/radius.test.ts:219:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  |layout| test/siting/rings.test.ts > the walls of a town by the option > without it the walls are drawn; two walls and a growth of 1.6 give the split of the CITY row
+AssertionError: expected { walledHa: 220, …(4) } to deeply equal { walledHa: 220, …(2) }
+
+- Expected
++ Received
+
+@@ -1,11 +1,13 @@
+  {
++   "between": false,
+    "regimes": [
+      "dense_core",
+      "walled_rings",
+      "ribbon",
+    ],
++   "riverLimitM": 24.60422127360836,
+    "stagesHa": [
+      137.5,
+      82.5,
+      30,
+    ],
+
+ ❯ test/siting/rings.test.ts:15:71
+     13| describe('the walls of a town by the option', () => {
+     14|   it('without it the walls are drawn; two walls and a growth of 1.6 gi…
+     15|     expect(flatFixture(1, { rings: { walls: 2, growth: 1.6 } }).land).…
+       |                                                                       ^
+     16|     for (const walledHa of [6, 30, 40, 58, 60, 100, 220, 333.3]) {
+     17|       const { stagesHa } = flatFixture(1, { walledHa, rings: { walls: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  |layout| test/siting/rings.test.ts > the walls of a town by the option > one wall: the core is all the walled land and the ribbon follows it
+AssertionError: expected { walledHa: 220, …(4) } to deeply equal { walledHa: 220, …(2) }
+
+- Expected
++ Received
+
+@@ -1,10 +1,12 @@
+  {
++   "between": false,
+    "regimes": [
+      "dense_core",
+      "ribbon",
+    ],
++   "riverLimitM": 24.60422127360836,
+    "stagesHa": [
+      220,
+      30,
+    ],
+    "walledHa": 220,
+
+ ❯ test/siting/rings.test.ts:24:58
+     22|
+     23|   it('one wall: the core is all the walled land and the ribbon follows…
+     24|     expect(flatFixture(1, { rings: { walls: 1 } }).land).toEqual({ wal…
+       |                                                          ^
+     25|   });
+     26|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  |layout| test/siting/rounded.test.ts > a bank the rounding takes itself: the water between two banks of the result is the town's (C-0604) > relief-60 at CITY, seed 95: S3 commits, and no two sides of the edge fold onto one another
+AssertionError: expected 145459.18061111541 to be greater than 145500
+ ❯ test/siting/rounded.test.ts:621:100
+    619|       for (let j = i + 3; j < points.length; j += 1) {
+    620|         const way = Math.min((j - i) * 1_000, length - (j - i) * 1_000…
+    621|         if (way >= 3_000) expect(Math.hypot(points[i].x - points[j].x,…
+       |                                                                                                    ^
+    622|       }
+    623|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > with an unwalled stage's reach over water between, on a town with a river
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ test/siting/selection.test.ts:149:76
+    147|     const want = asked.map((o) => fresh(field, threshold.t, o));
+    148|     expect(asked.map((o) => record(levelSet(f, threshold.t, o)))).toEq…
+    149|     expect(new Set(want.slice(0, 3).map((w) => w.selected.join(''))).s…
+       |                                                                            ^
+    150|     // A rounded stage has its own rule for water: the reach is not re…
+    151|     expect(want[4]).toEqual(want[5]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > beside the rounding the reach over water changes nothing, on a town where the two rules differ
+AssertionError: expected 1 to be greater than 5
+ ❯ test/siting/selection.test.ts:165:24
+    163|     const [spanned, share] = [spannedWater(field, plain.selected, 15_0…
+    164|     const out = [...plain.selected.keys()].filter((i) => plain.selecte…
+    165|     expect(out.length).toBeGreaterThan(5);
+       |                        ^
+    166|   });
+    167|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+
+ Test Files  5 failed | 1 passed (6)
+      Tests  14 failed | 69 passed (83)
+   Start at  20:32:24
+   Duration  90.18s (tests 90%, import 5%, transform 5%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-fix-s18/t1/chunk-005.json

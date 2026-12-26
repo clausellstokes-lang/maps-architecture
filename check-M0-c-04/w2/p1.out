@@ -1,0 +1,81 @@
+[
+ {
+  "town": "river 51 at 110 m",
+  "bugs": [
+   {
+    "stage": "S3",
+    "cls": "E_INVARIANT",
+    "keys": [
+     "cls",
+     "entity",
+     "key",
+     "stage"
+    ]
+   }
+  ]
+ },
+ {
+  "town": {
+   "fix": "river",
+   "seed": 50,
+   "centre": [
+    60,
+    300
+   ],
+   "widthM": 110
+  },
+  "k": 2,
+  "t": 129969.08636079039,
+  "askedCells": 5451.265271630626,
+  "thresholdCells": 5451,
+  "setCells": 5481,
+  "filled": 30,
+  "rings": 3,
+  "dryAtT": 5451,
+  "selDry": 5481,
+  "selDryAboveT": 30,
+  "ofThemOwnBank": 0,
+  "selWetOfBoundingRiver": 58,
+  "selClosed": 0,
+  "capped": false,
+  "thresholdKeys": [
+   "t",
+   "landCm2",
+   "askedCm2",
+   "capped",
+   "shortfallCm2"
+  ]
+ },
+ {
+  "town": {
+   "fix": "relief",
+   "seed": 50,
+   "centre": [
+    60,
+    300
+   ],
+   "widthM": 45
+  },
+  "k": 2,
+  "t": 129779.84751108104,
+  "askedCells": 5451.265271630626,
+  "thresholdCells": 5451,
+  "setCells": 5458,
+  "filled": 7,
+  "rings": 3,
+  "dryAtT": 5451,
+  "selDry": 5458,
+  "selDryAboveT": 7,
+  "ofThemOwnBank": 0,
+  "selWetOfBoundingRiver": 88,
+  "selClosed": 0,
+  "capped": false,
+  "thresholdKeys": [
+   "t",
+   "landCm2",
+   "askedCm2",
+   "capped",
+   "shortfallCm2"
+  ]
+ }
+]

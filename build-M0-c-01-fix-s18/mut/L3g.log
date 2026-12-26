@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/m2/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 37449ms
+   ❯ a walled stage grows on its own bank behind a strip of quay (LINE 3) (10)
+     × two walls: 185 m where town is to stand between them, 30 m where not, or where the plaza leaves no room for it, which the report says 979ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a walled stage grows on its own bank behind a strip of quay (LINE 3) > two walls: 185 m where town is to stand between them, 30 m where not, or where the plaza leaves no room for it, which the report says
+AssertionError: expected [ [ true, 'stands' ], …(2) ] to deeply equal [ [ true, 'stands' ], …(2) ]
+
+- Expected
++ Received
+
+@@ -6,9 +6,9 @@
+    [
+      false,
+      undefined,
+    ],
+    [
+-     false,
+-     "no room",
++     true,
++     "stands",
+    ],
+  ]
+
+ ❯ test/siting/bank.test.ts:236:87
+    234|     const at = (o: Made): S3Slice => s3Slice(made({ growth: 2.5, ha: 2…
+    235|     const [apart, one, near] = [at({ x: 26_000, between: true }), at({…
+    236|     expect([apart, one, near].map((s) => [s.bank?.between, s.report.ri…
+       |                                                                                       ^
+    237|     expect([apart, one, near].map((s) => Math.round(median(quayOf(s)) …
+    238|     onItsBank(apart, 18_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (31)
+   Start at  21:32:06
+   Duration  41.92s (tests 90%, transform 9%, import 1%)
+

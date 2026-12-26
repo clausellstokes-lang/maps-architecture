@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 317618084 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=317618084 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shared-line.test.ts (13 tests | 1 failed) 1651ms
+   ❯ the joined line (8)
+     × no seat within 23 m of a gate of the older wall: with one 20 m from the best seat it moves, with one 25 m off it stays 114ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-line.test.ts > the joined line > no seat within 23 m of a gate of the older wall: with one 20 m from the best seat it moves, with one 25 m off it stays
+AssertionError: expected { x: 31350, y: 24789 } to not deeply equal { x: 31350, y: 24789 }
+
+Compared values have no visual difference.
+
+ ❯ test/growth/s5ab/shared-line.test.ts:167:22
+    165|     const gate = (m: number): XY => polar(40_000, deg + m / (400 * RAD…
+    166|     const [near, off] = [20, 25].map((m) => join(MADE, { olderGates: […
+    167|     expect(near).not.toEqual(best);
+       |                      ^
+    168|     expect(Math.hypot(near.x - gate(20).x, near.y - gate(20).y)).toBeG…
+    169|     expect(off).toEqual(best);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (13)
+   Start at  00:45:06
+   Duration  7.44s (transform 67%, tests 23%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.81s · 67% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

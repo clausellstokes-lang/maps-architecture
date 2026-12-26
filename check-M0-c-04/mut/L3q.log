@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/m3/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1923157882 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1923157882 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-bank.test.ts (23 tests | 1 failed) 127309ms
+   ❯ the quay is no land of the last stage (LINE 3) (6)
+     × beyond a long bridge the far bank is land where another standing bridge of 300 m or less leads there, but not where one no road takes does 11102ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > the quay is no land of the last stage (LINE 3) > beyond a long bridge the far bank is land where another standing bridge of 300 m or less leads there, but not where one no road takes does
+AssertionError: expected 0 to be greater than 0.5
+ ❯ test/growth/s5ab/later-bank.test.ts:341:18
+    339|     expect(shut.longBridges).toHaveLength(1);
+    340|     const [some, open] = far(true);
+    341|     expect(some).toBeGreaterThan(0.5);
+       |                  ^
+    342|     expect(open.longBridges).toBeUndefined();
+    343|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (23)
+   Start at  02:01:41
+   Duration  131.76s (tests 97%, transform 3%)
+

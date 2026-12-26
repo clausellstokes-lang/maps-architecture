@@ -1,0 +1,3 @@
+import { town } from './town.mts';
+const { piecesBetween } = await import('/home/user/maps-architecture/plat/packages/layout/test/growth/s5ab/pieces.ts');
+for (const a of process.argv.slice(2)) { const t = town({ ...JSON.parse(a), upTo: 'S5' }); const g = t.out.model.data.get('s5.growth'); const pl = g.kernel.plat(g.key); const at = (s: any) => s.gates.filter((q: any) => q.kind === 'main').map((q: any) => { const v = g.kernel.resolve({ role: 'gate', entity: q.id }, g.key).vertices[0]; return { x: pl.vertices.x[v], y: pl.vertices.y[v] }; }); const t0 = Date.now(); console.log(a, JSON.stringify(piecesBetween(g.stages[0].wall, g.stages[1].wall, at(g.stages[0]), at(g.stages[1]))), Date.now() - t0, 'ms', JSON.stringify(g.stages[1].shared)); }

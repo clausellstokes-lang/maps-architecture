@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/m3/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2092809659 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2092809659 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-bank.test.ts (23 tests | 1 failed) 100267ms
+   ❯ the quay is no land of the last stage (LINE 3) (6)
+     × the made town: no node of the stage between the wall and the river, town at the far end of the bridge, the land exact, what the wall holds still land 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > the quay is no land of the last stage (LINE 3) > the made town: no node of the stage between the wall and the river, town at the far end of the bridge, the land exact, what the wall holds still land
+AssertionError: expected 54 to be less than or equal to 1
+ ❯ exactLand test/growth/s5ab/later-bank.test.ts:101:86
+     99| function exactLand(g: GrowthState, b: StageBoundary): void {
+    100|   const cell = g.slice.lattice.cellAreaCm2;
+    101|   expect(Math.abs(Math.round(b.set.landCm2 / cell) - Math.round(b.aske…
+       |                                                                                      ^
+    102| }
+    103|
+ ❯ test/growth/s5ab/later-bank.test.ts:260:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (23)
+   Start at  01:59:56
+   Duration  103.90s (tests 97%, transform 3%, import 1%)
+

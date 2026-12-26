@@ -1,0 +1,171 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s16/snap4/plat
+
+ ❯ |layout| test/enceinte/banks.test.ts (8 tests | 1 failed) 16082ms
+   ✓ a river as wide as the band: the course and the plain line both commit (3)
+     ✓ river-190-2: the wall stands on the town's bank, over 40 m from the edge 4551ms
+     ✓ river-239-1: the wall stands on the town's bank, over 40 m from the edge 2473ms
+     ✓ river-413-1: the wall stands on the town's bank, over 40 m from the edge 1293ms
+   ✓ a made river 60 m wide, the edge in it 45 m from the town's bank for 200 m (2)
+     ✓ laid on the bank, by the course and by the plain line 1690ms
+     ✓ the band is 40 m from the bank as it is from the edge: a wall 39 m inland commits, one 41 m inland is refused 1581ms
+   ✓ a headland 120 m wide and 50 m deep, the edge in the water 5 m off its shore (1)
+     ✓ a line round it commits; one straight across its neck is refused, for the chord of the stretch stands for nothing 138ms
+   ✓ F-WALL's rung reads the same rule (1)
+     ✓ a boundary with a slot in one side and a lake 100 m deep across another: the union is taken, and goes round the lake 505ms
+   ❯ through S1 to S3: commit.ts hands the course's stretches on (1)
+     × relief-60 121 on the small frame: the wall stands on its course, 40.4 m from the edge at the farthest 3844ms
+ ❯ |layout| test/enceinte/corridor.test.ts (32 tests | 1 failed) 16512ms
+   ✓ the corridor clause up to the fidelity bound (N-56 (3) Q22; C-0311) (8)
+     ✓ the slack is N-43 B's fidelity bound, 2·√2·attractCm 2ms
+     ✓ a cap attracted onto a trace vertex 15 cm inside the corridor: the strips commit, each side's face holding that vertex typed wall_strip 173ms
+     ✓ a vertex deeper in the corridor than the bound is no cap's: the cap closes on the corridor's edge and the strips commit beside it 94ms
+     ✓ a face beyond the setback line is no strip however near the trace its vertices stand (RQ5, by area): the town inside a closed inner setback stays untyped 79ms
+     ✓ a way run along the trace (RQ5): the strips stop at its corridor along its whole length — the corridor's own face, holding the gate's vertex, is no strip's, and the strips on either side of it commit 81ms
+     ✓ a way along the trace 110 cm wide, off the trace's vertices (N-22 (b) under RQ5): the face that held a vertex 110 cm in is cut along the corridor's edge, the strips commit beside it 57ms
+     ✓ a gate whose way runs inward only (N-23): the outer side's one face holds the gate's vertex, so the outer side is refused, named, nothing written 49ms
+     ✓ a probe meeting open ground beyond the strip's width (N-24): the glacis line cut away by the frame on the west and no border laid, the outer side's one face is the open ground — refused, named 33ms
+   ✓ RQ5 on hand fixtures: each way's corridor stops the strips along its whole length (N-26; §4.8 as amended, item 130 (b)) (3)
+     ✓ a way along the wall's outside, its corridor over the trace (given as a corridor, no gate on it): the faces inside the corridor hold no vertex deeper than the slack, yet they are no strip's — membership by area 43ms
+     ✓ a gate's way read from the arena bends along the wall inside: the way chain through the gate's vertex is read whole, and the strips stop at its corridor there too 65ms
+     ✓ a way of the arena with no gate on it runs along the wall inside: read from the arena at `wayHalfWidthCm`, its corridor stops the strips there 39ms
+   ✓ the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) (7)
+     ✓ seed 3443032966: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 726ms
+     ✓ seed 3027099408: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 493ms
+     ✓ seed 1318978557: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 415ms
+     ✓ seed 3198053629: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 322ms
+     ✓ seed 957349493: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1007ms
+     ✓ seed 2306189499: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 964ms
+     ✓ seed 4102748823: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 881ms
+   ✓ a strips chain below the insertion's floor is not laid (census R-31; Q52 F) (1)
+     ✓ seed 1933152649: S3 commits (refused E_DEGENERATE `empty` before the round — the insertion of a ~15 cm inner chain), both strips typed 3016ms
+   ✓ RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) (4)
+     ✓ seed 1842059696 (stage 1, the arterial bending along the wall 10 – 47 m from its gate): no corridor point of a stop in a strip face, both sides of every enceinte typed 922ms
+     ✓ seed 2537277803 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed 907ms
+     ✓ seed 889845538 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed 1081ms
+     ✓ seed 1671642301 (stage 2's inner strip at the stand-in corridor's far end): no corridor point of a stop in a strip face, both sides of every enceinte typed 909ms
+   ✓ every piece of the strip zone typed (N-28; N-22 (a); C-0311 (4)) (8)
+     ✓ seed 2704069009 (N-28 (146 cm)): no untyped face in the strip zone outside the stops' corridors 611ms
+     ✓ seed 1793505783 (N-28 (200 cm)): no untyped face in the strip zone outside the stops' corridors 589ms
+     ✓ seed 3435165676 (N-28 (110 cm)): no untyped face in the strip zone outside the stops' corridors 492ms
+     ✓ seed 671252167 (N-28 (163 cm)): no untyped face in the strip zone outside the stops' corridors 500ms
+     ✓ seed 3568440702 (N-28 (102 cm)): no untyped face in the strip zone outside the stops' corridors 462ms
+     ✓ seed 3709170404 (N-28 (167 cm)): no untyped face in the strip zone outside the stops' corridors 404ms
+     ✓ seed 1149953023 (N-22 (a): a stage-1 outer face holding a vertex 50.3 cm in): no untyped face in the strip zone outside the stops' corridors 394ms
+     ✓ seed 3436289613 (N-22 (a): a face holding a vertex 50.0 cm in): no untyped face in the strip zone outside the stops' corridors 447ms
+   ❯ a face holding a vertex inside a corridor between the attraction distance and the slack is typed (N-22 (a)) (1)
+     × seed 3980833922: that face is wall_strip:2-outer 234ms
+ ✓ |layout| test/enceinte/course.test.ts (62 tests) 213525ms
+   ✓ the shape on hand rings (18)
+     ✓ P1: on level ground the points keep their places on the edge, and no side is over 77 m 701ms
+     ✓ P1b: a steady slope moves the wall uphill, by at most 17 m at 30 % 736ms
+     ✓ P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn 2617ms
+     ✓ P3: a gate on a tip of 25 degrees slides along its street to the straight side 828ms
+     ✓ P4: a slanting river is crossed by the shortest chord the slides allow 515ms
+     ✓ a wide river: the ends slide only as far as the whole chord keeps the band 1288ms
+     ✓ a slid crossing keeps the clearance too: a river that narrows outward 1334ms
+     ✓ P12: a gate with a river's bank inside its arm turns outward, and is told with its angle 506ms
+     ✓ P5: between a crossing and a gate 28 m from it stands no point 497ms
+     ✓ a street that ends just outside the edge draws its side out to it 342ms
+     ✓ two ways that cross a side less than a metre apart are one crossing: the side is not moved for them (N-109) 303ms
+     ✓ a point the ground draws inward stops 2 m short of the core (N-111) 12566ms
+     ✓ gates at one place, alone on the ring, leave the whole ring to its points 425ms
+     ✓ a pond across the edge is passed on dry land 536ms
+   ✓ the stored CITY edges (22)
+     ✓ P6: flat-1-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 7247ms
+     ✓ P6: relief-3000-7-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 4014ms
+     ✓ P6: relief-3000-8-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 9295ms
+     ✓ P6: relief-60-1-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 19554ms
+     ✓ P6: relief-60-5-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 15650ms
+     ✓ P6: relief-60-42-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 25983ms
+     ✓ P6: relief-60-156-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 18154ms
+     ✓ P6: relief-60-coarse-197-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 8018ms
+     ✓ P6: relief-60-coarse-242-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 32141ms
+     ✓ P6: river-9-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 11937ms
+     ✓ P7, P9, P12, P14: flat-1-wall1: in few steps, every outward turn told, no end beside a corner of its shore 725ms
+     ✓ P7, P9, P12, P14: relief-3000-7-wall1: in few steps, every outward turn told, no end beside a corner of its shore 362ms
+     ✓ P7, P9, P12, P14: relief-3000-8-wall1: in few steps, every outward turn told, no end beside a corner of its shore 837ms
+     ✓ P7, P9, P12, P14: relief-60-1-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1921ms
+     ✓ P7, P9, P12, P14: relief-60-5-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1562ms
+     ✓ P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore 2763ms
+     ✓ P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end beside a corner of its shore 2162ms
+     ✓ P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore 889ms
+     ✓ P7, P9, P12, P14: relief-60-coarse-242-wall1: in few steps, every outward turn told, no end beside a corner of its shore 3476ms
+     ✓ P7, P9, P12, P14: river-9-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1333ms
+     ✓ P15: a gate whose street meets its side far along the wall stands there, on its street 850ms
+     ✓ P8: the input is unchanged, two calls and the edge the other way round give the same bytes 1541ms
+   ✓ P10: why there is no course, and what is left as it was (16)
+     ✓ over the core: a core that reaches farther across the edge than the wall can go round it 726ms
+     ✓ over water: a pond lies across the edge, and a gate in it stays where it was 639ms
+     ✓ out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid 331ms
+     ✓ a gate whose street misses its side keeps its place, and the reason is given 342ms
+     ✓ no gate stands within 54 cm of water 1004ms
+     ✓ a side stands half a metre clear of water 719ms
+     ✓ a gate whose street meets its side more than 120 m away keeps its place, told once with its turn 338ms
+     ✓ a gate whose street cuts its side beyond the band keeps its place, and the reason is given 314ms
+     ✓ a crossing whose cheapest chord cannot be cleared takes the next 1017ms
+     ✓ a crossing no pair of ends clears stays as it was found, and the reason is given 526ms
+   ✓ a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) (4)
+     ✓ an edge 30 m behind a waving bank: 15 m at the least, on level ground and on ground that rises 10 m to the bank; without it 3 m and none 1999ms
+     ✓ an edge that stands nearer than asked: the wall keeps what the edge keeps, less half a metre, and a course is given 1314ms
+     ✓ a finger of the edge narrower than two sides falls out at its neck, every gate on the line; with a gate at its tip there is no course 2357ms
+     ✓ told of none, the course is that without the word 7247ms
+ ✓ |layout| test/enceinte/bend.test.ts (14 tests) 44230ms
+   ✓ a crossing whose chord would leave the water is routed along its banks within the band (Q40 (1); C-0324 (1)) (9)
+     ✓ crossWater with the band: the oblique crossing walks the shore to the inner corner and crosses there as one clear chord; without the band it is left as before 469ms
+     ✓ crossWater: a pair whose chord leaves the band is no route (the inner corner's chord 18.6 m from the boundary under a 15 m band, its walk 11.7 m) 392ms
+     ✓ crossWater: a chord through a thin land needle between its nine samples is not clear — another pair is taken, its chord crossing no shore 457ms
+     ✓ through the strategy: the L-bend commits, each water gate one wall_gate edge across the water joining its two gate_end vertices on the shores, no other wall edge over water 680ms
+     ✓ a routed chord settles as every chord does (Y12): a way's vertex in the water 10 cm off it, no shore's, leaves it not clear — refused before the batch, named, nothing written 479ms
+   ✓ water gate ids across enceintes (Q40 (2); C-0324 (3)) (1)
+     ✓ a second trace crossing the river where the first holds gate:w0 and gate:w1 takes gate:w2 and gate:w3, each gate_end resolving to one vertex 373ms
+   ✓ the base RIVER fixture from the north at seed 5, 900 ha, 30 ha walled (KI-10; Q46; C-0292 (2)) (1)
+     ✓ runBase commits every stage with no bug; no setback vertex of either enceinte lies in the water 18575ms
+   ✓ the base RIVER fixture at seed 2, 900 ha, 45 ha walled (Q40; the replay of M0-x-02 s2 finding (b)) (1)
+     ✓ runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 and gate:w3, each one chord from shore to shore, and S6 and S8 run 22275ms
+ ✓ |layout| test/enceinte/chord.test.ts (12 tests) 6199ms
+   ✓ the relief-60 CITY seed 9 stage-2 replay: gate:w0's chord from pin to pin (N-54 (1) residual) (3)
+     ✓ commits with every water gate's chord one wall edge from gate_end 0 to gate_end 1: 0 ungated wet sides under the strict reading 2888ms
+     ✓ the twin with the pin withheld — a stage-1 wall vertex in the water 10 cm off the chord, no shore vertex to settle on — is refused E_INVARIANT `water` before the batch, nothing written 1239ms
+     ✓ the twin whose chord the insertion splits — a stage-1 wall stub crossing gate:w0's chord in the water, 3 m each side — is refused inside the batch (the wall_gate run is 2 edges), nothing written 1940ms
+ ✓ |layout| test/enceinte/commit.test.ts (7 tests) 5014ms
+   ✓ S3's L1 batch (§4.1 S3: the map border, then the plaza as a barrier face) (4)
+     ✓ lays the border as one closed L1 chain on the frame rectangle carrying border on the Terrain entity, and adds no L0 edge 1442ms
+   ✓ the slice's trace keeps out of the plaza (N-39, A08: `traceWithStrips` hands the S3 batch's plaza to the strategy) (1)
+     ✓ the plaza is the one reservation the strategy is handed, on the course and on the edge alike: one laid across the wall refuses both 883ms
+   ✓ the slice's commits report the trace's warnings, then the strips' (N-39, A07; C-0336) (1)
+     ✓ a way's vertex 10 cm off the wall draws the trace onto it: commitS3Slice's warnings begin with the trace's W_ATTRACTED there 2238ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/banks.test.ts > through S1 to S3: commit.ts hands the course's stretches on > relief-60 121 on the small frame: the wall stands on its course, 40.4 m from the edge at the farthest
+AssertionError: expected 3391.5600006226164 to be greater than 4000
+ ❯ test/enceinte/banks.test.ts:123:34
+    121|     const { traced: t } = out.model.data.get('s3.commit') as S3Commit;
+    122|     expect(t.report.course).toMatchObject({ laid: true, why: null });
+    123|     expect(t.report.departureCm).toBeGreaterThan(4000);
+       |                                  ^
+    124|     expect(t.report.departureCm).toBeLessThan(4060);
+    125|     expect(t.line).toHaveLength(32);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > a face holding a vertex inside a corridor between the attraction distance and the slack is typed (N-22 (a)) > seed 3980833922: that face is wall_strip:2-outer
+AssertionError: expected [] to include 'wall_strip:2-outer'
+ ❯ test/enceinte/corridor.test.ts:365:48
+    363|     const has = (ring: readonly LatticePoint[], x: number, y: number):…
+    364|     const faces = v.faces().filter((f) => { const ring = v.rings(f)[0]…
+    365|     expect(faces.map((f) => v.owner(f) ?? '')).toContain('wall_strip:2…
+       |                                                ^
+    366|   }, 120_000);
+    367| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 133 passed (135)
+   Start at  00:55:00
+   Duration  308.86s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s16/near10/chunk-005.json

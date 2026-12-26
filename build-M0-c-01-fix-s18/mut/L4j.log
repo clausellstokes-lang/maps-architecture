@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/m2/plat
+
+ ❯ |layout| test/siting/bank.test.ts (35 tests | 1 failed) 17308ms
+   ❯ a narrower river bounds a stage that would take no real piece beyond it (LINE 2) (4)
+     × river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the river bounds, S3 lays the town, and its wall does not meet the river 5998ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a narrower river bounds a stage that would take no real piece beyond it (LINE 2) > river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the river bounds, S3 lays the town, and its wall does not meet the river
+AssertionError: expected [ 23495, 23695, 23696, 23697, …(155) ] to deeply equal [ 23495, 23695, 23696, 23697, …(155) ]
+
+- Expected
++ Received
+
+@@ -19,11 +19,11 @@
+    24708,
+    24709,
+    24710,
+    24911,
+    24912,
+-   24913,
++   25113,
+    25114,
+    25115,
+    25315,
+    25514,
+    25715,
+
+ ❯ landAndBridge test/siting/bank.test.ts:430:21
+    428|     const r = s.routes.find((q) => q.ordinal === 0) as S3Slice['routes…
+    429|     // Its course is the one found whole: not laid again, not joined.
+    430|     expect(r.nodes).toEqual(s.solvedRoutes.find((q) => q.ordinal === 0…
+       |                     ^
+    431|     const cs = crossingsOf(rg, r.nodes).filter((c) => c.deck.id === s.…
+    432|     expect(cs).toHaveLength(1);
+ ❯ test/siting/bank.test.ts:190:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (35)
+   Start at  21:55:04
+   Duration  22.14s (tests 79%, transform 18%, import 3%)
+

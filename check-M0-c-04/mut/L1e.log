@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/m2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2009278078 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2009278078 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-bank.test.ts (23 tests | 1 failed) 51988ms
+   ❯ a later walled stage grows on the same bank (LINE 1) (6)
+     × the later wall's course keeps 15 m off the river and off the wall before it 150 m, or 23 m where no town is to stand between; by no river nothing is asked 6918ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > a later walled stage grows on the same bank (LINE 1) > the later wall's course keeps 15 m off the river and off the wall before it 150 m, or 23 m where no town is to stand between; by no river nothing is asked
+AssertionError: expected [ [ { …(2) } ] ] to deeply equal [ [ { …(2) }, …(1) ] ]
+
+- Expected
++ Received
+
+@@ -1,29 +1,8 @@
+  [
+    [
+      {
+-       "cm": 1500,
+-       "ring": [
+-         {
+-           "x": 26000,
+-           "y": -152000,
+-         },
+-         {
+-           "x": 32000,
+-           "y": -152000,
+-         },
+-         {
+-           "x": 32000,
+-           "y": 152000,
+-         },
+-         {
+-           "x": 26000,
+-           "y": 152000,
+-         },
+-       ],
+-     },
+-     {
+        "cm": 15000,
+        "ring": [
+          {
+            "x": -12784,
+            "y": -69794,
+
+ ❯ test/growth/s5ab/later-bank.test.ts:185:41
+    183|       const g = town({ between });
+    184|       stage(g, 2);
+    185|       expect(asked.map((c) => c.apart)).toEqual([[{ ring: bankOfTown(g…
+       |                                         ^
+    186|       asked.splice(0);
+    187|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (23)
+   Start at  01:44:19
+   Duration  56.49s (tests 92%, transform 6%, import 1%)
+

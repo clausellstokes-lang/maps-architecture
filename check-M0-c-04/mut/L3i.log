@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/m2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1335682992 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1335682992 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-bank.test.ts (23 tests | 1 failed) 119521ms
+   ❯ the quay is no land of the last stage (LINE 3) (6)
+     × a bridge of 310 m gives the far bank no land, and the stage names its road and its length; one of 290 m does 5894ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > the quay is no land of the last stage (LINE 3) > a bridge of 310 m gives the far bank no land, and the stage names its road and its length; one of 290 m does
+AssertionError: expected 29.98612960603619 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 29.98612960603619
+
+ ❯ test/growth/s5ab/later-bank.test.ts:317:29
+    315|       const over = g.ways.find((q) => q.bridge !== undefined);
+    316|       const far = haOf(g, s3.boundary.set.selected, (i) => bankOfTown(…
+    317|       if (long) expect(far).toBe(0);
+       |                             ^
+    318|       else expect(far).toBeGreaterThan(0.5);
+    319|       expect(s3.longBridges).toEqual(long ? [{ way: over?.id, bridge: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (23)
+   Start at  01:57:40
+   Duration  123.27s (tests 97%, transform 2%)
+

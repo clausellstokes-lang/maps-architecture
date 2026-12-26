@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 679120220 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=679120220 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/enceinte/joined.test.ts (3 tests | 1 failed) 6031ms
+   ❯ a wall laid on an older wall's line (3)
+     × the older wall's water gates serve it: laid whole, no water gate of its own, both walls' rows on each gate's edge 6023ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/joined.test.ts > a wall laid on an older wall's line > the older wall's water gates serve it: laid whole, no water gate of its own, both walls' rows on each gate's edge
+AssertionError: expected 'E_INVARIANT water: the committed wall…' to be 'ok' // Object.is equality
+
+Expected: "ok"
+Received: "E_INVARIANT water: the committed wall edge 30000,-87075 → 34000,-62686 lies over water or a reservation and carries no wall_gate (§4.4 *Water and the waterfront*; N-54 (1))"
+
+ ❯ test/enceinte/joined.test.ts:29:51
+     27|   it('the older wall\'s water gates serve it: laid whole, no water gat…
+     28|     const { r, plat, gates } = second((l) => l, true, 2);
+     29|     expect(r.ok ? 'ok' : `${r.code} ${r.detail}`).toBe('ok');
+       |                                                   ^
+     30|     expect(gates.length).toBeGreaterThan(0);
+     31|     expect(r.ok && r.value.traced.waterGates).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (3)
+   Start at  00:45:38
+   Duration  11.50s (tests 54%, transform 40%, import 6%)
+
+  Transform  |layout| transforming modules took 4.55s · 40% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

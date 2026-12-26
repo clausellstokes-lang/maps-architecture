@@ -1,0 +1,16 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s14/tree/plat
+
+ ❯ |layout| test/growth/s5ab/resettle.test.ts (5 tests | 2 failed) 713ms
+   ❯ resettleT (5)
+     × equals a full recompute over the extended road set, lowering exactly the nodes whose T falls (60 road sets) 529ms
+     ✓ with the water pull, as fieldT computes it 140ms
+     ✓ is idempotent, and order-free: two roads one after the other equal both at once 3ms
+     × a node the new roads reach at exactly its cost is not lowered: lowered lists strict falls only 32ms
+     ✓ a road along edges already in the road set lowers nothing; a road of non-neighbours is refused 2ms
+ ✓ |layout| test/growth/s5ab/site.test.ts (4 tests) 145536ms
+   ✓ the gate squares that folded against each other: the seeds commit S5 (relief-3000, CITY; C-0475 (1)) (4)
+     ✓ relief-3000 default seed 162: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 57473ms
+     ✓ relief-3000 default seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 19767ms
+     ✓ relief-3000 coarse seed 162: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 49310ms
+     ✓ relief-3000 coarse seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 18978ms

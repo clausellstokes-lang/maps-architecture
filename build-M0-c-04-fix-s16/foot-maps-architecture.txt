@@ -1,0 +1,28 @@
+/home/user/maps-architecture/plat/packages/kernel/src/tx/tx.ts:617
+  return new Error(`tx ${String(t.spec.stage)}/L${t.level}/${form}/${t.op}: ${message}`, { cause: e });
+         ^
+
+Error: tx 5/L1/callback/fn: siting: segment foot: a area denominator below its floor (0.8568774244193489)
+    at rethrown (/home/user/maps-architecture/plat/packages/kernel/src/tx/tx.ts:617:10)
+    at tx (/home/user/maps-architecture/plat/packages/kernel/src/tx/tx.ts:575:11)
+    at Object.runTx (/home/user/maps-architecture/plat/packages/kernel/src/facade/kernel.ts:356:11)
+    at form (/home/user/maps-architecture/plat/packages/layout/src/growth/mainRoads.ts:1636:22)
+    at onCourse (/home/user/maps-architecture/plat/packages/layout/src/growth/mainRoads.ts:1644:15)
+    at laidOrTraced (/home/user/maps-architecture/plat/packages/layout/src/growth/mainRoads.ts:1656:27)
+    at Module.traceStep (/home/user/maps-architecture/plat/packages/layout/src/growth/mainRoads.ts:1688:15)
+    at mk (/home/user/maps-scratch/waves/build-M0-c-04-fix-s16/probe/foot.mts:9:404)
+    at <anonymous> (/home/user/maps-scratch/waves/build-M0-c-04-fix-s16/probe/foot.mts:11:16) {
+  [cause]: RangeError: siting: segment foot: a area denominator below its floor (0.8568774244193489)
+      at quot (/home/user/maps-architecture/plat/packages/layout/src/siting/geom.ts:29:20)
+      at distToSegment2 (/home/user/maps-architecture/plat/packages/layout/src/siting/geom.ts:163:28)
+      at <anonymous> (/home/user/maps-architecture/plat/packages/layout/src/enceinte/wet.ts:136:15)
+      at eachSide (/home/user/maps-architecture/plat/packages/layout/src/enceinte/wet.ts:121:9)
+      at nearDist (/home/user/maps-architecture/plat/packages/layout/src/enceinte/wet.ts:135:3)
+      at overRing (/home/user/maps-architecture/plat/packages/layout/src/enceinte/wet.ts:181:15)
+      at Object.over (/home/user/maps-architecture/plat/packages/layout/src/enceinte/wet.ts:225:11)
+      at foreign (/home/user/maps-architecture/plat/packages/layout/src/enceinte/strips.ts:782:23)
+      at <anonymous> (/home/user/maps-architecture/plat/packages/layout/src/enceinte/strips.ts:809:28)
+      at <anonymous> (/home/user/maps-architecture/plat/packages/layout/src/growth/boundary.ts:1065:17)
+}
+
+Node.js v24.12.0

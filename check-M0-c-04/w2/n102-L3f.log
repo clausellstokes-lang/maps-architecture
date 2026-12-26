@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/m1/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 748259635 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=748259635 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-bank.test.ts (25 tests | 1 failed | 23 skipped) 12850ms
+   ❯ the quay is no land of the last stage (LINE 3) (8)
+     × the quay's nodes and the bounding river's are rim of the stage's lattice, each kind for itself, and no other node is more 5935ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > the quay is no land of the last stage (LINE 3) > the quay's nodes and the bounding river's are rim of the stage's lattice, each kind for itself, and no other node is more
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/growth/s5ab/later-bank.test.ts:373:61
+    371|     expect([...quay].every((i) => bank.wet[i] === 0 && frame[i] === 0)…
+    372|     expect(bank.wet.some((v, i) => v === 1 && frame[i] === 0)).toBe(tr…
+    373|     lattice.points.forEach((_, i) => expect(lattice.rim[i]).toBe(quay.…
+       |                                                             ^
+    374|   });
+    375|
+ ❯ test/growth/s5ab/later-bank.test.ts:373:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 23 skipped (25)
+   Start at  02:43:40
+   Duration  16.20s (tests 80%, transform 17%, import 3%)
+

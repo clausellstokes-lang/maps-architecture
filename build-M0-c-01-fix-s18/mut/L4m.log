@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/m2/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 83287ms
+   ❯ the gates by the river and the bridge's (LINE 4) (8)
+     × the picks count from the bridge's and draw what they draw without it 512ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > the picks count from the bridge's and draw what they draw without it
+AssertionError: expected 0.8841568667325967 to be less than 0.5
+ ❯ test/siting/bank.test.ts:473:95
+    471|     // The first drawn one stands across the town from the bridge.
+    472|     const bearing = (v: number): number => Math.atan2(s.lattice.points…
+    473|     expect(Math.abs(Math.abs(bearing(s.picks[0].node) - bearing(s.pick…
+       |                                                                                               ^
+    474|   });
+    475|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 26 passed (31)
+   Start at  21:44:41
+   Duration  87.81s (tests 95%, transform 4%, import 1%)
+

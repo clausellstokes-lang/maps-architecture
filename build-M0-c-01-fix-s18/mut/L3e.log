@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/m2/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 39600ms
+   ❯ a walled stage grows on its own bank behind a strip of quay (LINE 3) (10)
+     × with the centre 80 m from the bank the plaza stands inside and clear, the line nearer the bank before it alone, and never past it 336ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a walled stage grows on its own bank behind a strip of quay (LINE 3) > with the centre 80 m from the bank the plaza stands inside and clear, the line nearer the bank before it alone, and never past it
+AssertionError: expected 0 to be greater than 0
+ ❯ test/siting/bank.test.ts:275:25
+    273|     onItsBank(s, 800);
+    274|     const near = along(s.levelSet.outline).filter((p) => toBank(s.bank…
+    275|     expect(near.length).toBeGreaterThan(0);
+       |                         ^
+    276|     for (const p of near) expect(Math.abs(p.y)).toBeLessThan(9_000);
+    277|     expect(Math.abs(median(quayOf(s)) - 3_000)).toBeLessThan(100);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (31)
+   Start at  21:31:21
+   Duration  43.77s (tests 91%, transform 8%, import 2%)
+

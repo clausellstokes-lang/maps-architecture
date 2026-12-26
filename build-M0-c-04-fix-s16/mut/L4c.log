@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 284866016 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=284866016 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/foot.test.ts (4 tests | 1 failed | 1 skipped) 14142ms
+   ❯ a stage without a wall: off the last wall (1)
+     × its ring shut, each road leaves a standing road outside and stays 45 m clear of the wall to the frame, from 260 m off it and round to its far side among them 7614ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/foot.test.ts > a stage without a wall: off the last wall > its ring shut, each road leaves a standing road outside and stays 45 m clear of the wall to the frame, from 260 m off it and round to its far side among them
+AssertionError: expected 0 to be greater than 20
+ ❯ test/growth/s5ab/foot.test.ts:115:23
+    113|     }
+    114|     // The stage's own edge, on which no wall will stand, is no line t…
+    115|     expect(byTheEdge).toBeGreaterThan(20);
+       |                       ^
+    116|   });
+    117| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 1 skipped (4)
+   Start at  01:09:49
+   Duration  17.47s (tests 82%, transform 15%, import 3%)
+

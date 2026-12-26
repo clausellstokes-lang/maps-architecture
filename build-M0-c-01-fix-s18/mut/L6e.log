@@ -1,0 +1,319 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (62 tests | 1 failed | 58 skipped) 7698ms
+   ❯ a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) (4)
+     × a finger of the edge narrower than two sides falls out at its neck, every gate on the line; with a gate at its tip there is no course 3348ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) > a finger of the edge narrower than two sides falls out at its neck, every gate on the line; with a gate at its tip there is no course
+AssertionError: expected { line: [ …(60) ], …(5) } to deeply equal { why: 'touches itself' }
+
+- Expected
++ Received
+
+  {
+-   "why": "touches itself",
++   "counts": {
++     "layings": [
++       {
++         "newtonSteps": 1,
++         "pass": 0,
++         "unslid": [],
++       },
++       {
++         "newtonSteps": 2,
++         "pass": 1,
++         "unslid": [],
++       },
++     ],
++   },
++   "crossings": [],
++   "gates": [
++     {
++       "x": 4197,
++       "y": 59185,
++     },
++     {
++       "x": -57364,
++       "y": -15162,
++     },
++     {
++       "x": 72000,
++       "y": 0,
++     },
++   ],
++   "held": [
++     {
++       "at": "gate",
++       "index": 2,
++       "turnCdeg": 12797,
++       "why": "missed",
++     },
++   ],
++   "line": [
++     {
++       "x": 63332,
++       "y": 3245,
++     },
++     {
++       "x": 58846,
++       "y": 8096,
++     },
++     {
++       "x": 56729,
++       "y": 14424,
++     },
++     {
++       "x": 55148,
++       "y": 20837,
++     },
++     {
++       "x": 52971,
++       "y": 27140,
++     },
++     {
++       "x": 49893,
++       "y": 33099,
++     },
++     {
++       "x": 45982,
++       "y": 38572,
++     },
++     {
++       "x": 41393,
++       "y": 43503,
++     },
++     {
++       "x": 36259,
++       "y": 47865,
++     },
++     {
++       "x": 30673,
++       "y": 51631,
++     },
++     {
++       "x": 24700,
++       "y": 54751,
++     },
++     {
++       "x": 18399,
++       "y": 57134,
++     },
++     {
++       "x": 11844,
++       "y": 58640,
++     },
++     {
++       "x": 4197,
++       "y": 59185,
++     },
++     {
++       "x": -3431,
++       "y": 59728,
++     },
++     {
++       "x": -9975,
++       "y": 59191,
++     },
++     {
++       "x": -16398,
++       "y": 57783,
++     },
++     {
++       "x": -22611,
++       "y": 55625,
++     },
++     {
++       "x": -28544,
++       "y": 52795,
++     },
++     {
++       "x": -34136,
++       "y": 49342,
++     },
++     {
++       "x": -39321,
++       "y": 45307,
++     },
++     {
++       "x": -44038,
++       "y": 40734,
++     },
++     {
++       "x": -48229,
++       "y": 35675,
++     },
++     {
++       "x": -51844,
++       "y": 30189,
++     },
++     {
++       "x": -54842,
++       "y": 24342,
++     },
++     {
++       "x": -57190,
++       "y": 18204,
++     },
++     {
++       "x": -58861,
++       "y": 11847,
++     },
++     {
++       "x": -59823,
++       "y": 5341,
++     },
++     {
++       "x": -60012,
++       "y": -1232,
++     },
++     {
++       "x": -59322,
++       "y": -7761,
++     },
++     {
++       "x": -57364,
++       "y": -15162,
++     },
++     {
++       "x": -55406,
++       "y": -22566,
++     },
++     {
++       "x": -52698,
++       "y": -28734,
++     },
++     {
++       "x": -49172,
++       "y": -34486,
++     },
++     {
++       "x": -44978,
++       "y": -39772,
++     },
++     {
++       "x": -40216,
++       "y": -44549,
++     },
++     {
++       "x": -34955,
++       "y": -48766,
++     },
++     {
++       "x": -29260,
++       "y": -52373,
++     },
++     {
++       "x": -23199,
++       "y": -55324,
++     },
++     {
++       "x": -16846,
++       "y": -57579,
++     },
++     {
++       "x": -10280,
++       "y": -59106,
++     },
++     {
++       "x": -3585,
++       "y": -59886,
++     },
++     {
++       "x": 3156,
++       "y": -59910,
++     },
++     {
++       "x": 9858,
++       "y": -59178,
++     },
++     {
++       "x": 16435,
++       "y": -57700,
++     },
++     {
++       "x": 22805,
++       "y": -55494,
++     },
++     {
++       "x": 28890,
++       "y": -52591,
++     },
++     {
++       "x": 34614,
++       "y": -49027,
++     },
++     {
++       "x": 39899,
++       "y": -44838,
++     },
++     {
++       "x": 44656,
++       "y": -40060,
++     },
++     {
++       "x": 48783,
++       "y": -34736,
++     },
++     {
++       "x": 52175,
++       "y": -28935,
++     },
++     {
++       "x": 54813,
++       "y": -22783,
++     },
++     {
++       "x": 56941,
++       "y": -16466,
++     },
++     {
++       "x": 59339,
++       "y": -10130,
++     },
++     {
++       "x": 63670,
++       "y": -3824,
++     },
++     {
++       "x": 67835,
++       "y": -1912,
++     },
++     {
++       "x": 72000,
++       "y": 0,
++     },
++     {
++       "x": 70500,
++       "y": 0,
++     },
++     {
++       "x": 65515,
++       "y": 3435,
++     },
++   ],
++   "shores": [],
+  }
+
+ ❯ test/enceinte/course.test.ts:590:81
+    588|     expect(laid(input(farther, [a, b], { apart: elsewhere })).line.len…
+    589|     const atTip = [...input(farther, [a, b]).streets, { at: P(72_000, …
+    590|     expect(layCourse(input(farther, [], { streets: atTip, apart: elsew…
+       |                                                                                 ^
+    591|   });
+    592|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 58 skipped (62)
+   Start at  21:51:21
+   Duration  13.69s (tests 57%, transform 37%, import 5%)
+
+  Transform  |layout| transforming modules took 5.02s · 37% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

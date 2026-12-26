@@ -1,0 +1,12 @@
+{"fix":"relief","seed":12,"centre":[60,300],"widthM":45} ok
+{"fix":"river","seed":23,"centre":[60,300],"widthM":110} ok
+{"fix":"river","seed":23,"centre":[60,300],"widthM":60} ok
+{"fix":"relief","seed":25,"centre":[60,300],"widthM":45} trace 2 E_INVARIANT layStrips: a setback vertex (-250005, 2969) lies beyond the frame (§4.13 wall × frame; N-54 (1))
+{"fix":"relief","seed":29,"centre":[60,300],"widthM":45} ok
+{"fix":"relief","seed":1,"centre":[60,300],"widthM":45} ok
+{"fix":"river","seed":13,"centre":[60,300],"widthM":110} trace 2 E_INVARIANT layStrips: a setback vertex (-250008, -113536) lies beyond the frame (§4.13 wall × frame; N-54 (1))
+{"fix":"relief","seed":25,"centre":[60,300],"widthM":110} before S5
+{"fix":"river","seed":31,"centre":[60,300],"widthM":45} ok
+{"fix":"river","seed":91} ok
+{"fix":"relief","seed":1,"centre":[60,300],"widthM":110} ok
+{"fix":"river","seed":1,"centre":[60,300],"widthM":45} ok

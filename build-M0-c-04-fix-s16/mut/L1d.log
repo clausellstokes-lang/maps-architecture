@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1391639461 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1391639461 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shared-line.test.ts (13 tests | 1 failed) 375ms
+   ❯ the near stretches of a line (5)
+     × a near place of 120 m is no stretch but a waist, named by its place and length; a line nowhere nearer than 160 m has neither, and one near all along is not shared 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-line.test.ts > the near stretches of a line > a near place of 120 m is no stretch but a waist, named by its place and length; a line nowhere nearer than 160 m has neither, and one near all along is not shared
+AssertionError: expected [ { from: 224069.61957977148, …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "foot": 119402.95343997401,
++     "from": 224069.61957977148,
++     "olderCm": 12441.966627534057,
++     "to": 258080.18683741536,
++   },
++ ]
+
+ ❯ test/growth/s5ab/shared-line.test.ts:88:29
+     86|     const line = later([[-8, 8]]);
+     87|     const short = readNear(line, OLDER, D);
+     88|     expect(short.stretches).toEqual([]);
+       |                             ^
+     89|     expect(short.waists).toHaveLength(1);
+     90|     expect(Math.hypot(short.waists[0].at.x - 44_000, short.waists[0].a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (13)
+   Start at  00:43:28
+   Duration  7.13s (transform 83%, import 11%, tests 5%, setup 1%)
+
+  Transform  |layout| transforming modules took 5.72s · 83% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

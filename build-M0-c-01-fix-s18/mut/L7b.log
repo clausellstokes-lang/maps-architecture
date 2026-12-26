@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/wide.test.ts (12 tests | 1 failed | 10 skipped) 149ms
+   ❯ the lattice the roads lie on (C-0604) (6)
+     × a middle node stays where an open edge would then meet water off a deck, or a reservation (Q349); a closed one does not hold it, nor a deck's own 123ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > the lattice the roads lie on (C-0604) > a middle node stays where an open edge would then meet water off a deck, or a reservation (Q349); a closed one does not hold it, nor a deck's own
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/siting/wide.test.ts:330:90
+    328|     const weights = L0.graph.weights.slice();
+    329|     for (const e of [edgeBetween(L0, v, behind), edgeBetween(L0, behin…
+    330|     for (const l of [wet, kept]) expect(moved({ ...l, graph: { ...l.gr…
+       |                                                                                          ^
+    331|     // A deck along it: the edge would be the deck's.
+    332|     const over: Lattice = { ...wet, costs: { ...wet.costs, water: { fa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 skipped (12)
+   Start at  21:52:01
+   Duration  5.09s (transform 81%, import 15%, tests 3%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.92s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,131 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/m1/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1840452508 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1840452508 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-bank.test.ts (23 tests | 1 failed) 125700ms
+   ❯ the quay is no land of the last stage (LINE 3) (6)
+     × S5d's top-up grows on the stage's own lattice: no quay by it either 6719ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > the quay is no land of the last stage (LINE 3) > S5d's top-up grows on the stage's own lattice: no quay by it either
+AssertionError: expected [ 3666, 3787, 3907, 3908, 4028, …(90) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   3666,
++   3787,
++   3907,
++   3908,
++   4028,
++   4147,
++   4268,
++   4387,
++   4508,
++   4628,
++   4748,
++   4868,
++   4869,
++   4989,
++   5109,
++   5230,
++   5350,
++   5470,
++   5590,
++   5711,
++   5830,
++   5831,
++   5950,
++   6069,
++   6190,
++   6309,
++   6430,
++   6549,
++   6670,
++   6789,
++   6909,
++   7029,
++   7030,
++   7150,
++   7269,
++   7389,
++   7509,
++   7629,
++   7749,
++   7870,
++   7989,
++   8109,
++   8228,
++   8349,
++   8468,
++   8588,
++   8708,
++   8829,
++   8948,
++   9068,
++   9188,
++   9308,
++   9428,
++   9548,
++   9668,
++   9788,
++   9908,
++   9909,
++   10029,
++   10149,
++   10269,
++   10389,
++   10510,
++   10629,
++   10750,
++   10869,
++   10990,
++   11110,
++   11230,
++   11349,
++   11350,
++   11470,
++   11590,
++   11710,
++   11830,
++   11950,
++   12070,
++   12191,
++   12311,
++   12432,
++   12551,
++   12552,
++   12671,
++   12791,
++   12792,
++   12911,
++   13030,
++   13151,
++   13270,
++   13390,
++   13509,
++   13629,
++   13747,
++   13748,
++   13867,
++ ]
+
+ ❯ test/growth/s5ab/later-bank.test.ts:359:66
+    357|     const grown = c.value.boundary as StageBoundary;
+    358|     expect(grown.landCm2).toBeGreaterThan(landCm2);
+    359|     expect([...quay].filter((i) => grown.set.selected[i] === 1)).toEqu…
+       |                                                                  ^
+    360|   });
+    361| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (23)
+   Start at  02:06:26
+   Duration  128.77s (tests 98%, transform 2%)
+

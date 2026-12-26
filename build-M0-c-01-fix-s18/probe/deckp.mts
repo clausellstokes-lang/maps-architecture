@@ -1,0 +1,2 @@
+import { L, Sup } from './made.mts'; const R = '/home/user/maps-architecture/plat/packages/layout/'; const ES: any = await import(R + 'test/enceinte/support.ts'); const P = Sup.P;
+for (const y of [0, 1000, 2000, -1000, 3000, 5000, 10000]) console.log(y, [1, 2, 3, 5, 7].map((seed) => { const s = L.s3Slice(Sup.unbounded(L.flatFixture(seed, { water: { faces: [ES.RIVER], decks: [{ id: 'bridge:1', a: P(30000, y), b: P(34000, y) }] } }))); const r = s.report.river.rivers[0]; return `${seed}:${r.role} ${r.ha ?? ''}`; }).join(' | '));

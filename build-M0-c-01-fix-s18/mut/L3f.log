@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 41274ms
+   ❯ a walled stage grows on its own bank behind a strip of quay (LINE 3) (10)
+     × the slice hands on T over every deck as its own field, and the walled one with its level set, both on the lattice the roads lie on 1281ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a walled stage grows on its own bank behind a strip of quay (LINE 3) > the slice hands on T over every deck as its own field, and the walled one with its level set, both on the lattice the roads lie on
+Error: node 5093: Infinity for 29856 cm
+ ❯ test/siting/bank.test.ts:317:65
+    315|     s.lattice.points.forEach((p, i) => {
+    316|       const cm = Math.min(Math.abs(p.x - 15_000), Math.abs(p.x - 21_00…
+    317|       if (bank.off[i] !== (cm <= 30_000 ? cm : Infinity)) throw new Er…
+       |                                                                 ^
+    318|       if (p.x !== before[i].x && cm <= 30_000) moved += 1;
+    319|     });
+ ❯ test/siting/bank.test.ts:315:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 passed (31)
+   Start at  21:31:31
+   Duration  45.06s (tests 92%, transform 6%, import 2%)
+

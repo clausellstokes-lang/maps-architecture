@@ -1,0 +1,132 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/growth/s5cd/capacity.test.ts (13 tests | 1 failed) 67558ms
+   ❯ the plain fixture takes no top-up (the stand-in demand, C-0016) (7)
+     ✓ seed 1 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: every stage within 5 %, no top-up, a whole report 3470ms
+     ✓ seed 2 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: every stage within 5 %, no top-up, a whole report 3178ms
+     ✓ seed 1 {}: every stage within 5 %, no top-up, a whole report 18967ms
+     ✓ faces: built land = land − reserve, floored at 0; a reservation or a wall strip holds none; the bands from the centroid 3ms
+     × the ramp reaches as far as the land grown so far: no built face of a walled stage is priced at 0, however small the first wall (Q293) 3094ms
+     ✓ stage 2’s cut points split the built land of stages 1 and 2 together by the shares (over the land grown so far) 1ms
+     ✓ the cut points split the built land grown so far by the household shares (within one face’s land) 1ms
+   ✓ the 5 % test (capacityCheck) (1)
+     ✓ a demand 4 % above the land is within 5 %; 6 % above is short; a demand moved between bands is short by the move 23ms
+   ✓ the top-up (F-BUDGET-STAGE) (5)
+     ✓ an unwalled stage short by > 5 % takes ONE top-up: its level set grows, S5c grows the rim, the remainder is reported 6665ms
+     ✓ the rim’s streets continue the stage’s acceptance index: their lineage keys are the stage’s next, none reused (§6.3) 13784ms
+     ✓ a stage within 5 % takes none 8242ms
+     ✓ a walled stage short by > 5 % accepts and reports its shortfall (its arc’s re-trace is M1’s); its boundary unchanged 2256ms
+     ✓ a capped stage (no reachable land left) takes none: its shortfall reported 7865ms
+ ✓ |layout| test/growth/s5ab/later-gates.test.ts (8 tests) 15459ms
+   ✓ a later wall's strips and the road that stands through its gate (C-0567) (8)
+     ✓ R1: a road that runs 150 m along the wall outside its gate: no metre of it in a strip 1834ms
+     ✓ R2: one road through the wall three times is one corridor: three strips a side, no setback line loose 1524ms
+     ✓ R3: a gate 10 m from the north frame, straight: the strips commit, no road in them 1499ms
+     ✓ R3: a gate 10 m from the south frame, straight: the strips commit, no road in them 1501ms
+     ✓ R3: a gate 10 m from the south frame, laid from the border in: the strips commit, no road in them 1548ms
+     ✓ R3: a gate 10 m from the south frame, along the wall: the strips commit, no road in them 1556ms
+     ✓ R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of the wall, as before the round 4156ms
+     ✓ R4: a T at the gate whose ending road stands first in the arena: the road that passes is read 1837ms
+ ❯ |layout| test/growth/s5ab/later-towns.test.ts (7 tests | 4 failed) 123382ms
+   ❯ later stages of whole towns (M0-c-04 S9) (7)
+     ✓ relief-60 coarse 242 at CITY: the second wall, whose first runs along the river, builds on its course, its edge round the first 23815ms
+     × river CITY 9: no point of the last edge more than 200 m beyond the last wall (603 m where the edge ran up the river) 19919ms
+     ✓ river CITY 16 with two walls, the second 1.6 times the first and let over the river: eight gates (one was lost to a place only a bridge led on from) 17817ms
+     × relief-3000 CITY 1: every gate of the second wall this stage spawned keeps the floor, 22.5 degrees, from every other (three stood within 3 degrees of a road) 22827ms
+     × the hill of 200 m, seed 3, its rings drawn: no two gates of the second wall nearer than 60 m 13706ms
+     ✓ relief-60 CITY 9, its rings drawn: no two gates of the second wall nearer than 60 m 21113ms
+     × the flat town that fills its frame (240 ha, 220 ha walled), seeds 1 to 30: none is refused, every wall inside the next edge 4183ms
+ ✓ |layout| test/growth/s5cd/reach.test.ts (1 test) 6326ms
+   ✓ S5d's top-up lays the edge with its stage's reach over water (1)
+     ✓ hands on the reach the stage's boundary carries, and none where it carries none 6324ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-towns.test.ts > later stages of whole towns (M0-c-04 S9) > river CITY 9: no point of the last edge more than 200 m beyond the last wall (603 m where the edge ran up the river)
+AssertionError: expected 44846.51051085245 to be less than or equal to 20000
+ ❯ test/growth/s5ab/later-towns.test.ts:41:87
+     39|     const edge = g.stages[2].boundary?.set.outline ?? [];
+     40|     expect(edge.length).toBeGreaterThan(100);
+     41|     expect(Math.max(...edge.map((p) => (insideOf(wall, p) ? 0 : ringDi…
+       |                                                                                       ^
+     42|   });
+     43|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-towns.test.ts > later stages of whole towns (M0-c-04 S9) > relief-3000 CITY 1: every gate of the second wall this stage spawned keeps the floor, 22.5 degrees, from every other (three stood within 3 degrees of a road)
+AssertionError: expected [ 8, 3, 5 ] to deeply equal [ 8, 5, 3 ]
+
+- Expected
++ Received
+
+  [
+    8,
+-   5,
+    3,
++   5,
+  ]
+
+ ❯ test/growth/s5ab/later-towns.test.ts:52:61
+     50|   it('relief-3000 CITY 1: every gate of the second wall this stage spa…
+     51|     const s = grown(RELIEF_3000, 1, 'default', 2).stages[1];
+     52|     expect([s.count.n, s.crossings.length, s.roads.length]).toEqual([8…
+       |                                                             ^
+     53|     const all = [...s.crossings.map((x) => x.bearingCdeg), ...s.roads.…
+     54|     s.roads.forEach((_r, i) => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-towns.test.ts > later stages of whole towns (M0-c-04 S9) > the hill of 200 m, seed 3, its rings drawn: no two gates of the second wall nearer than 60 m
+AssertionError: expected 164.59647626847908 to be greater than or equal to 6000
+ ❯ test/growth/s5ab/later-towns.test.ts:64:31
+     62|       const g = grown({ ...bp, rings: 'drawn' }, seed, 'default', 2);
+     63|       expect(gatesOf(g).count).toBeGreaterThanOrEqual(g.stages[1].coun…
+     64|       expect(gatesOf(g).near).toBeGreaterThanOrEqual(6_000);
+       |                               ^
+     65|     });
+     66|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-towns.test.ts > later stages of whole towns (M0-c-04 S9) > the flat town that fills its frame (240 ha, 220 ha walled), seeds 1 to 30: none is refused, every wall inside the next edge
+AssertionError: seed 1: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "stage 2: 3 points of the wall before it outside its boundary",
++ ]
+
+ ❯ test/growth/s5ab/later-towns.test.ts:70:108
+     68|   it('the flat town that fills its frame (240 ha, 220 ha walled), seed…
+     69|     const bp: BaseBlueprint = { ...FLAT_BLUEPRINT, size: { ...FLAT_BLU…
+     70|     for (let seed = 1; seed <= 30; seed += 1) expect(roundBreaks(grown…
+       |                                                                                                            ^
+     71|   });
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/growth/s5cd/capacity.test.ts > the plain fixture takes no top-up (the stand-in demand, C-0016) > the ramp reaches as far as the land grown so far: no built face of a walled stage is priced at 0, however small the first wall (Q293)
+AssertionError: expected 0 to be greater than 0
+ ❯ test/growth/s5cd/capacity.test.ts:104:44
+    102|     const built = g.run.capacity[1].check.faces.filter((f) => f.builtC…
+    103|     expect(built.length).toBeGreaterThan(2);
+    104|     for (const f of built) expect(f.value).toBeGreaterThan(0);
+       |                                            ^
+    105|     expect(() => stageReach(state, 0)).toThrow(RangeError);
+    106|     expect(() => stageReach(state, 4)).toThrow(RangeError);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  5 failed | 24 passed (29)
+   Start at  02:13:59
+   Duration  218.24s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/near/chunk-001.json

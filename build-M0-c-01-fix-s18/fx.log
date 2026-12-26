@@ -1,0 +1,140 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/backbone/frame.test.ts (7 tests | 5 failed) 3692ms
+   ❯ S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) (6)
+     × 3535584350: gate:0/out's site given up with no other site in the band — re-solved round it, served dry to the frame 1289ms
+     × 3207739920: gate:1/out's site given up, the band's other site unusable, no path — unserved by rule, and S4's report lists it 439ms
+     × 3418200249: gate:0/out spans bridge:1 on the deck's wet edges only — 11 points, the span after the third 358ms
+     × 3418200249: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*) 389ms
+   ❯ the run's gate records where the first wall crosses the river (c-03 S6; Q275) (1)
+     × 6: every gate the wall names has its record after S4, its two water gates as S3 wrote them 303ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/frame.test.ts > S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) > 3535584350: gate:0/out's site given up with no other site in the band — re-solved round it, served dry to the frame
+AssertionError: expected [] to deeply equal [ { route: 'gate:0/out', …(4) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "from": "bridge:2",
+-     "held": true,
+-     "route": "gate:0/out",
+-     "rung": "another_site",
+-     "to": null,
+-   },
+- ]
++ []
+
+ ❯ test/backbone/frame.test.ts:65:29
+     63|     // The precondition: S4's graph holds only decks inside the frame,…
+     64|     for (const d of slice.lattice.costs.water.decks) expect(insideRing…
+     65|     expect(s4.report.rungs).toEqual([{ route: 'gate:0/out', rung: 'ano…
+       |                             ^
+     66|     expect(s4.report.unserved).toEqual([]);
+     67|     // Roads leaving the walled stage = N: an inward and an outward pa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/backbone/frame.test.ts > S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) > 3207739920: gate:1/out's site given up, the band's other site unusable, no path — unserved by rule, and S4's report lists it
+AssertionError: expected [] to deeply equal [ { route: 'gate:1/out', …(5) }, …(2) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "from": "bridge:1",
+-     "held": false,
+-     "route": "gate:1/out",
+-     "rung": "another_site",
+-     "to": null,
+-     "why": "no usable site in the band",
+-   },
+-   {
+-     "held": false,
+-     "route": "gate:1/out",
+-     "rung": "extra_bridge",
+-     "why": "notBuilt(M1)",
+-   },
+-   {
+-     "held": true,
+-     "route": "gate:1/out",
+-     "rung": "unserved",
+-     "why": "no path",
+-   },
+- ]
++ []
+
+ ❯ test/backbone/frame.test.ts:98:29
+     96|     expect(slice.gates).toHaveLength(2);
+     97|     // The ladder's three rungs, in order, each labelled: the band was…
+     98|     expect(s4.report.rungs).toEqual([
+       |                             ^
+     99|       { route: 'gate:1/out', rung: 'another_site', from: 'bridge:1', t…
+    100|       { route: 'gate:1/out', rung: 'extra_bridge', held: false, why: '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/backbone/frame.test.ts > S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) > 3418200249: gate:0/out spans bridge:1 on the deck's wet edges only — 11 points, the span after the third
+AssertionError: expected [ { …(3) }, { …(2) }, …(10) ] to have a length of 11 but got 12
+
+- Expected
++ Received
+
+- 11
++ 12
+
+ ❯ test/backbone/frame.test.ts:117:25
+    115|     expect(s4.report.unserved).toEqual([]);
+    116|     const out = s4.routes.find((r) => r.id === 'gate:0/out');
+    117|     expect(out?.points).toHaveLength(11);
+       |                         ^
+    118|     expect(out?.spans).toEqual([{ at: 3, bridge: 'bridge:1' }]);
+    119|     expect(out?.points.at(-1)?.pin).toBe('frame');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/backbone/frame.test.ts > S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) > 3418200249: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*)
+AssertionError: expected 0 to be greater than 0
+ ❯ test/backbone/frame.test.ts:143:28
+    141|       const { s4, water } = throughS4(seed);
+    142|       const spans = s4.graph.chains.filter((c) => c.span !== null);
+    143|       expect(spans.length).toBeGreaterThan(0);
+       |                            ^
+    144|       for (const c of spans) {
+    145|         const sp = s4.spines[c.index];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/backbone/frame.test.ts > the run's gate records where the first wall crosses the river (c-03 S6; Q275) > 6: every gate the wall names has its record after S4, its two water gates as S3 wrote them
+AssertionError: expected [] to deeply equal [ 'gate:w0', 'gate:w1' ]
+
+- Expected
++ Received
+
+- [
+-   "gate:w0",
+-   "gate:w1",
+- ]
++ []
+
+ ❯ test/backbone/frame.test.ts:174:48
+    172|   it('6: every gate the wall names has its record after S4, its two wa…
+    173|     const { commit, enceintes, gates } = throughS4(6);
+    174|     expect(commit.waterGates.map((g) => g.id)).toEqual(['gate:w0', 'ga…
+       |                                                ^
+    175|     expect(enceintes.map((e) => e.id)).toEqual([commit.enceinte.id]);
+    176|     expect(gates.map((g) => g.id)).toEqual(enceintes[0].gates);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  5 failed | 41 passed (46)
+   Start at  21:34:36
+   Duration  118.52s (tests 94%, transform 4%, import 1%)
+

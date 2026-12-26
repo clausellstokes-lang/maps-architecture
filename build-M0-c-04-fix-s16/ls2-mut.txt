@@ -1,0 +1,11 @@
+relief 11 TypeError: Cannot read properties of null (reading 'strips')
+river 11 TypeError: Cannot read properties of null (reading 'strips')
+relief 12 1 null 7/42287 7/80870 
+river 12 undefined undefined 8/42644 8/81017 
+relief 62 1 null 8/37046 7/70866 
+river 62 1 null 7/41071 7/78034 
+relief 15 1 null 7/46203 10/85897 
+river 15 undefined undefined 8/43043 8/81611 
+relief 84 1 null 7/42696 7/81377 
+river 84 undefined undefined 7/43854 7/83111 
+relief 33 undefined undefined 8/42278 8/80420 

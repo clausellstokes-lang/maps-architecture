@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/m2/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 93810ms
+   ❯ the wall's course is told of the rivers that bound the town (LINE 6) (1)
+     × 15 m from the bank for the last wall and for one whose line the next shares; 180 m where town stands between them 943ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the wall's course is told of the rivers that bound the town (LINE 6) > 15 m from the bank for the last wall and for one whose line the next shares; 180 m where town stands between them
+AssertionError: expected [ 1500 ] to deeply equal [ 18000 ]
+
+- Expected
++ Received
+
+  [
+-   18000,
++   1500,
+  ]
+
+ ❯ test/siting/bank.test.ts:525:86
+    523|     expect(asked(s3Slice(made()))).toEqual([1_500]);
+    524|     expect(asked(s3Slice(made({ growth: 2.5, ha: 220, x: 26_000 })))).…
+    525|     expect(asked(s3Slice(made({ growth: 2.5, ha: 220, x: 26_000, betwe…
+       |                                                                                      ^
+    526|     expect(asked(s3Slice(made({ limit: 70 })))).toBeUndefined();
+    527|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 passed (31)
+   Start at  21:51:43
+   Duration  97.54s (tests 96%, transform 3%, import 1%)
+

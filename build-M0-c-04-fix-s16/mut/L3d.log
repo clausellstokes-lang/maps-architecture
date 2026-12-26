@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 767259573 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=767259573 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shared-towns.test.ts (14 tests | 1 failed | 13 skipped) 6114ms
+   ❯ one gate serves both walls where they are one (LINE 3) (1)
+     × the bridge's gate is among the gates of both, the older wall's by name; the later wall lays six of its own for the seven it owes, no two within 60 m 6103ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-towns.test.ts > one gate serves both walls where they are one (LINE 3) > the bridge's gate is among the gates of both, the older wall's by name; the later wall lays six of its own for the seven it owes, no two within 60 m
+AssertionError: expected 11 to be 10 // Object.is equality
+
+- Expected
++ Received
+
+- 10
++ 11
+
+ ❯ test/growth/s5ab/shared-towns.test.ts:240:31
+    238|     expect([s2.gates.length, two.length]).toEqual([6, 7]);
+    239|     expect(s2.gates.map((q) => q.id)).toEqual([4, 5, 6, 7, 8, 9].map((…
+    240|     expect(g.nextGateOrdinal).toBe(10);
+       |                               ^
+    241|     const places = two.flatMap((q) => verticesWith(g.kernel.plat(GROUN…
+    242|     expect(places).toHaveLength(7);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 skipped (14)
+   Start at  01:00:33
+   Duration  10.57s (tests 59%, transform 34%, import 7%)
+
+  Transform  |layout| transforming modules took 3.56s · 34% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

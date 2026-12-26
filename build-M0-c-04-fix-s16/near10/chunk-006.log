@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s16/snap4/plat
+
+ ✓ |layout| test/enceinte/gatefloor.test.ts (4 tests) 15614ms
+   ✓ (c) property over the item's own seeds: no committed trace carries an angle under its gate's floor (C-0556) (2)
+     ✓ the small flat site, seeds 1 – 12, on its course and traced on its edge: every gate at or above its floor 10349ms
+     ✓ property: the smoothing with floors keeps every gate's floor, where the free smoothing breaks some (fast-check) 5178ms
+ ✓ |layout| test/enceinte/joined.test.ts (3 tests) 8617ms
+   ✓ a wall laid on an older wall's line (3)
+     ✓ the older wall's water gates serve it: laid whole, no water gate of its own, both walls' rows on each gate's edge 5294ms
+     ✓ without the older line it is refused as today, before anything is written 3258ms
+ ✓ |layout| test/enceinte/fwall.test.ts (18 tests) 3633ms
+   ✓ F-WALL's trace rung (C-0085, C-0650) (7)
+     ✓ a bent slot 2 m wide, lawful as given, that the smoothing makes touch itself: the union holds it, the gates on it 442ms
+   ✓ the repairs the overlay refused, stored (C-0650 line 5; relief-60, relief-3000 and river towns at CITY) (9)
+     ✓ relief-3000-coarse-2-city.t2 (579 points): the exact union gives a line, and simplified it is lawful 356ms
+     ✓ relief-60-coarse-10-city.t2 (664 points): the exact union gives a line, and simplified it is lawful 433ms
+     ✓ relief-60-default-1-city.t2 (807 points): the exact union gives a line, and simplified it is lawful 516ms
+     ✓ river-default-1-city.t2 (641 points): the exact union gives a line, and simplified it is lawful 442ms
+ ✓ |layout| test/enceinte/frame.test.ts (6 tests) 1039ms
+   ✓ the strips at the frame: a corridor cap on the border, and the frame refusal (2)
+     ✓ a frame-arc gate whose corridor's flat cap lies on the map border: every setback vertex inside the frame 664ms
+ ✓ |layout| test/enceinte/crossing.test.ts (16 tests) 920ms
+   ✓ the two towns' own inputs, frozen (relief-60 `coarse`, CITY; C-0567) (2)
+     ✓ seed 242, stage 1: four crossings, each clear, no side of the ring over the water 387ms
+     ✓ seed 239, stage 2: no vertex of the ring twice, every kept point on it, every crossing clear 339ms
+ ✓ |layout| test/enceinte/exact-lines.test.ts (12 tests) 149ms
+
+ Test Files  6 passed (6)
+      Tests  59 passed (59)
+   Start at  00:57:57
+   Duration  37.13s (tests 82%, transform 10%, import 8%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s16/near10/chunk-006.json

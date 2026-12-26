@@ -1,0 +1,61 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/m2/plat
+
+ ❯ |layout| test/backbone/bridge.test.ts (8 tests | 1 failed) 4119ms
+   ❯ a gate on the quay and its bridge (c-01 S18; Q339) (8)
+     × seed 1, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up 4108ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/bridge.test.ts > a gate on the quay and its bridge (c-01 S18; Q339) > seed 1, a deck of 45 m: the outward way holds the span, the bridge is built, no part is given up
+AssertionError: expected [ { route: 'gate:0/out', …(5) }, …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "from": "bridge:0",
++     "held": false,
++     "route": "gate:0/out",
++     "rung": "another_site",
++     "to": null,
++     "why": "no other site in the band",
++   },
++   {
++     "held": false,
++     "route": "gate:0/out",
++     "rung": "extra_bridge",
++     "why": "notBuilt(M1)",
++   },
++   {
++     "from": "bridge:0",
++     "held": true,
++     "route": "gate:0/out",
++     "rung": "another_site",
++     "target": "bank",
++     "to": null,
++   },
++ ]
+
+ ❯ test/backbone/bridge.test.ts:31:31
+     29|       expect((gate?.at.x ?? 0) > 11_000 && (gate?.at.x ?? 0) < 14_000)…
+     30|       expect(s4.report.unserved).toEqual([]);
+     31|       expect(s4.report.rungs).toEqual([]);
+       |                               ^
+     32|       const out = s4.routes.find((r) => r.id === 'gate:0/out');
+     33|       expect(out?.spans.map((x) => x.bridge)).toEqual(['bridge:0']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (8)
+   Start at  21:49:40
+   Duration  8.16s (tests 52%, transform 38%, import 9%)
+
+  Transform  |layout| transforming modules took 3.05s · 38% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

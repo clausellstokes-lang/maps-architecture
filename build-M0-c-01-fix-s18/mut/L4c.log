@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/m2/plat
+
+ ❯ |layout| test/siting/bank.test.ts (31 tests | 1 failed) 80391ms
+   ❯ the gates by the river and the bridge's (LINE 4) (8)
+     × no land pick within 100 m of the river's line where another place is left; in a town all of whose edge lies so near they are made there 467ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > the gates by the river and the bridge's (LINE 4) > no land pick within 100 m of the river's line where another place is left; in a town all of whose edge lies so near they are made there
+AssertionError: expected [] to deeply equal [ 7858, 7859, 7860, 7980, 7981, …(6) ]
+
+- Expected
++ Received
+
+- [
+-   7858,
+-   7859,
+-   7860,
+-   7980,
+-   7981,
+-   8579,
+-   8580,
+-   8697,
+-   8698,
+-   8699,
+-   8819,
+- ]
++ []
+
+ ❯ test/siting/bank.test.ts:454:50
+    452|     const rooms = pickCandidates(tiny.pickSet).map((v) => (tiny.pickSe…
+    453|     expect(Math.max(...rooms)).toBeLessThan(10_000);
+    454|     expect(pickCandidates(tiny.pickSet, 10_000)).toEqual(pickCandidate…
+       |                                                  ^
+    455|     expect(tiny.picks.length).toBeGreaterThan(1);
+    456|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 25 passed (31)
+   Start at  21:37:12
+   Duration  84.69s (tests 95%, transform 4%, import 1%)
+

@@ -1,0 +1,4 @@
+import { town } from './town.mts'; import { L, Sup } from './made.mts';
+for (const g of [1.6, 1.4, 1.25, 1.1]) for (const w of [30, 45, 60]) { const t = town({ fix: 'river', seed: 2, area: 900, walled: w, rings: { walls: 2, growth: g, riverLimitM: 1000 }, upTo: 'S3' }); console.log(g, w, JSON.stringify(t.bare.report.river.rivers), t.commit?.waterGates.length, t.bugs); }
+const R = '/home/user/maps-architecture/plat/packages/layout/'; const ES: any = await import(R + 'test/enceinte/support.ts');
+for (const seed of [1, 5]) for (const rings of [undefined, { walls: 1 }, { walls: 2, growth: 1.6 }]) { const s = L.s3Slice(Sup.unbounded(L.flatFixture(seed, { ...(rings ? { rings } : {}), water: { faces: [ES.RIVER], decks: [ES.RIVER_DECK] } }))); console.log(seed, JSON.stringify(rings), JSON.stringify(s.report.river.rivers)); }

@@ -1,0 +1,53 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-01-fix-s18/near/plat
+
+ ❯ |layout| test/siting/wide.test.ts (12 tests | 2 failed) 173502ms
+   ✓ the long steps of a lattice (C-0604) (3)
+     ✓ one between every two neighbouring directions whose four short edges are open and take no deck, at the cost of its own straight segment 579ms
+     ✓ of two middle nodes as cheap the one in the lower of its three upward directions is taken, both ways 21ms
+     ✓ a factor on the short steps holds for a long one: the mean of the two it is written as, closed when a node beside it is 98ms
+   ❯ a course at 30 degrees to an axis is straight (C-0604) (3)
+     ✓ without jitter: within 1 m of its line over 1 km, by the least-cost search and by the one with a price on its turns 95ms
+     ✓ on the fixture's lattice, whose nodes are moved by up to 5 m: within 10 m of its line over 1 km, by the least-cost search and by the one with a price on its turns 65ms
+     × the deck rule's re-solve keeps the six directions: no middle node in its course 295ms
+   ❯ the lattice the roads lie on (C-0604) (6)
+     × a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small 1548ms
+     ✓ a triangle that would fold or fall under 50 square metres keeps the node, one that would not lets it move 17ms
+     ✓ a middle node stays where an open edge would then meet water off a deck, or a reservation (Q349); a closed one does not hold it, nor a deck's own 8ms
+     ✓ no open edge of a slice's lattice meets water off a deck, or the plaza: river CITY 11, 18, 25 and 59, relief-60 CITY 9, 11, 15, 34, 64 and 88, small river towns 69011ms
+     ✓ flat CITY 1 to 20: the slice's lattice sound, no two roads across one another but at a node, the axes no longer seen 27631ms
+     ✓ river CITY 1 to 20: the same lattice and no road across another 74129ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > a course at 30 degrees to an axis is straight (C-0604) > the deck rule's re-solve keeps the six directions: no middle node in its course
+AssertionError: expected 5 to be greater than 5
+ ❯ test/siting/wide.test.ts:151:46
+    149|     const off = resolveOffDecks(L, pick, new Uint8Array(L.points.lengt…
+    150|     expect(off.routes[0].middles).toEqual([]);
+    151|     expect(s.solvedRoutes[0].middles.length).toBeGreaterThan(5);
+       |                                              ^
+    152|   });
+    153| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > the lattice the roads lie on (C-0604) > a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small
+AssertionError: expected 1 to be less than or equal to 0.69
+ ❯ test/siting/wide.test.ts:265:20
+    263|       });
+    264|       // Only a triangle keeps one that may move: a few in a hundred a…
+    265|       expect(stay).toBeLessThanOrEqual(0.03 * may.size);
+       |                    ^
+    266|       // The line was read before: the slice's own is the level set of…
+    267|       const set = levelSet(solvedField(s), s.threshold.t, { keepClear:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed (12)
+   Start at  22:12:36
+   Duration  176.83s (tests 98%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-fix-s18/near10/chunk-022.json

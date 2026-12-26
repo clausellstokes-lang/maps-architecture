@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/m2/plat
+
+ ❯ |layout| test/siting/bank.test.ts (35 tests | 1 failed) 17456ms
+   ❯ a narrower river bounds a stage that would take no real piece beyond it (LINE 2) (4)
+     × river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the river bounds, S3 lays the town, and its wall does not meet the river 5876ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/bank.test.ts > a narrower river bounds a stage that would take no real piece beyond it (LINE 2) > river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the river bounds, S3 lays the town, and its wall does not meet the river
+AssertionError: expected 123 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 123
+
+ ❯ landAndBridge test/siting/bank.test.ts:419:20
+    417|     if (byBridge && r.ordinal === 0) expect(over).toBeGreaterThan(1);
+    418|     else {
+    419|       expect(over).toBe(0);
+       |                    ^
+    420|       expect(r.nodes.every((v) => room[v] > 0)).toBe(true);
+    421|     }
+ ❯ test/siting/bank.test.ts:190:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (35)
+   Start at  21:55:27
+   Duration  21.50s (tests 82%, transform 15%, import 3%)
+

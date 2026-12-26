@@ -1,0 +1,3 @@
+const ROOT = process.env.ROOT!; const L: any = await import(`${ROOT}/packages/layout/src/index.ts`); const R: any = await import(`${ROOT}/packages/layout/test/growth/s5ab/rivertown.ts`); const F: any = await import(`${ROOT}/packages/layout/test/growth/s5ab/sitefix.ts`);
+const g = F.deriveToS5({ ...F.RELIEF_60, rings: { walls: 2, growth: 4.51, riverLimitM: 15, between: false } }, 20, 'coarse'); const s = R.secondStage(g); console.log('relief-60 coarse 20', JSON.stringify(s.shared), s.trace.traced.report.course.laid);
+for (const seed of [62, 1, 9, 30]) { const h = F.deriveToS5({ ...L.RIVER_BLUEPRINT, rings: 'drawn' }, seed, 'default'); const t = R.secondStage(h); console.log(seed, JSON.stringify(t.shared?.stretches.map((x: any) => x.lengthCm))); }

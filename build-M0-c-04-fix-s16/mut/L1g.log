@@ -1,0 +1,268 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1996344 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1996344 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shared-towns.test.ts (14 tests | 1 failed | 10 skipped) 29153ms
+   ❯ two walls on one bank share one line (LINE 1) (4)
+     × what its course is asked: the crossings off the stretch, the plaza alone for a core, the river and the older wall in `apart`; where the walls stand 160 m apart, what it was asked before, and the same wall 3904ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-towns.test.ts > two walls on one bank share one line (LINE 1) > what its course is asked: the crossings off the stretch, the plaza alone for a core, the river and the older wall in `apart`; where the walls stand 160 m apart, what it was asked before, and the same wall
+AssertionError: expected [ 6, [ [ …(5) ], [ …(56) ] ], [] ] to deeply equal [ 6, [ [ …(5) ] ], [] ]
+
+- Expected
++ Received
+
+@@ -21,8 +21,234 @@
+        {
+          "x": -1172,
+          "y": -4490,
+        },
+      ],
++     [
++       {
++         "x": -27019,
++         "y": -59317,
++       },
++       {
++         "x": -20072,
++         "y": -60126,
++       },
++       {
++         "x": -13107,
++         "y": -60283,
++       },
++       {
++         "x": -6116,
++         "y": -59774,
++       },
++       {
++         "x": 1318,
++         "y": -58093,
++       },
++       {
++         "x": 8679,
++         "y": -56429,
++       },
++       {
++         "x": 14548,
++         "y": -53743,
++       },
++       {
++         "x": 19727,
++         "y": -49633,
++       },
++       {
++         "x": 21858,
++         "y": -46134,
++       },
++       {
++         "x": 23266,
++         "y": -39668,
++       },
++       {
++         "x": 23504,
++         "y": -33200,
++       },
++       {
++         "x": 23343,
++         "y": -26731,
++       },
++       {
++         "x": 23148,
++         "y": -20262,
++       },
++       {
++         "x": 23029,
++         "y": -13794,
++       },
++       {
++         "x": 22979,
++         "y": -7325,
++       },
++       {
++         "x": 22973,
++         "y": -3475,
++       },
++       {
++         "x": 22967,
++         "y": 375,
++       },
++       {
++         "x": 22961,
++         "y": 4225,
++       },
++       {
++         "x": 22955,
++         "y": 8075,
++       },
++       {
++         "x": 22956,
++         "y": 14654,
++       },
++       {
++         "x": 22987,
++         "y": 21233,
++       },
++       {
++         "x": 23100,
++         "y": 27812,
++       },
++       {
++         "x": 23360,
++         "y": 34390,
++       },
++       {
++         "x": 23753,
++         "y": 40969,
++       },
++       {
++         "x": 24002,
++         "y": 47548,
++       },
++       {
++         "x": 23273,
++         "y": 54127,
++       },
++       {
++         "x": 20559,
++         "y": 59098,
++       },
++       {
++         "x": 16688,
++         "y": 61824,
++       },
++       {
++         "x": 10230,
++         "y": 62847,
++       },
++       {
++         "x": 2946,
++         "y": 60708,
++       },
++       {
++         "x": -4391,
++         "y": 58553,
++       },
++       {
++         "x": -10392,
++         "y": 55023,
++       },
++       {
++         "x": -15920,
++         "y": 50794,
++       },
++       {
++         "x": -21259,
++         "y": 46342,
++       },
++       {
++         "x": -26612,
++         "y": 41919,
++       },
++       {
++         "x": -32040,
++         "y": 37577,
++       },
++       {
++         "x": -37526,
++         "y": 33315,
++       },
++       {
++         "x": -43139,
++         "y": 29214,
++       },
++       {
++         "x": -48968,
++         "y": 25482,
++       },
++       {
++         "x": -55054,
++         "y": 22280,
++       },
++       {
++         "x": -61337,
++         "y": 19303,
++       },
++       {
++         "x": -67403,
++         "y": 15778,
++       },
++       {
++         "x": -72144,
++         "y": 10645,
++       },
++       {
++         "x": -74002,
++         "y": 4514,
++       },
++       {
++         "x": -72821,
++         "y": -1911,
++       },
++       {
++         "x": -72114,
++         "y": -5761,
++       },
++       {
++         "x": -71407,
++         "y": -9610,
++       },
++       {
++         "x": -68283,
++         "y": -15872,
++       },
++       {
++         "x": -64770,
++         "y": -21851,
++       },
++       {
++         "x": -61397,
++         "y": -27946,
++       },
++       {
++         "x": -58166,
++         "y": -34144,
++       },
++       {
++         "x": -54719,
++         "y": -40219,
++       },
++       {
++         "x": -50667,
++         "y": -45818,
++       },
++       {
++         "x": -45755,
++         "y": -50720,
++       },
++       {
++         "x": -40049,
++         "y": -54694,
++       },
++       {
++         "x": -33734,
++         "y": -57567,
++       },
++     ],
+    ],
+    [],
+  ]
+
+ ❯ test/growth/s5ab/shared-towns.test.ts:129:59
+    127|     const mine = asked.at(-1) as CourseInput;
+    128|     const older = g.stages[0].wall ?? [];
+    129|     expect([mine.streets.length, mine.core, mine.waters]).toEqual([6, …
+       |                                                           ^
+    130|     expect(mine.apart?.map((x) => x.cm)).toEqual([1_500, 15_100]);
+    131|     expect(Math.max(...(mine.apart?.[1].ring ?? []).map((p) => ringDis…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed | 10 skipped (14)
+   Start at  00:53:02
+   Duration  32.34s (tests 91%, transform 8%, import 2%)
+

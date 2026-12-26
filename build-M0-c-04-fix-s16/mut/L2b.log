@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s16/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1256149333 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1256149333 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shared-towns.test.ts (14 tests | 1 failed | 10 skipped) 14067ms
+   ❯ the later wall is laid on the older one's edges, and its strips end on the older one's (LINE 2) (4)
+     × the older wall's strips are what they were, but where the later wall's side cuts one: both parts keep the owner; the later strips end on them, and nothing of its line hangs loose at a joint 4059ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shared-towns.test.ts > the later wall is laid on the older one's edges, and its strips end on the older one's (LINE 2) > the older wall's strips are what they were, but where the later wall's side cuts one: both parts keep the owner; the later strips end on them, and nothing of its line hangs loose at a joint
+AssertionError: expected [ 9.055385138137417, 1, 1, 1, …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   9.055385138137417,
++   1,
++   1,
++   1,
++   23.430749027719965,
++   22.022715545545243,
++   11.40175425099138,
++   9.848857801796104,
++   5.8309518948453,
++   8.94427190999916,
++ ]
+
+ ❯ test/growth/s5ab/shared-towns.test.ts:211:52
+    209|     const off = ring.map((q) => Math.min(...was.map((w) => Math.hypot(…
+    210|     expect(off.filter((cm) => cm === 0).length).toBeGreaterThan(20);
+    211|     expect(off.filter((cm) => cm > 0 && cm < 100)).toEqual([]);
+       |                                                    ^
+    212|     // The later wall's setback line keeps out of the older wall's str…
+    213|     const mine = roleEdges(g.kernel.plat(GROUND), 'setback').get('ence…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 10 skipped (14)
+   Start at  01:05:44
+   Duration  17.26s (tests 82%, transform 15%, import 3%)
+

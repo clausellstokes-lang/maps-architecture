@@ -1,0 +1,122 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s14/tree/plat
+
+ ✓ |layout| test/siting/join.test.ts (17 tests) 31782ms
+   ✓ in the land: two roads that come together are one from there to the frame (5)
+     ✓ a pair with water between the two is not joined, a deck over it or not 550ms
+   ✓ the courses of whole towns (C-0604) (4)
+     ✓ flat CITY 1 to 10 and small sites: no two streets meet, part and meet again, inside or outside; the middle nodes go with the joined way 11785ms
+     ✓ relief-3000 at CITY, seed 1: no such pair inside 5983ms
+     ✓ relief-3000 at CITY, seed 2: no such pair inside 8285ms
+     ✓ relief-3000 at CITY, seed 3: no such pair inside 5040ms
+ ❯ |layout| test/siting/gates.test.ts (25 tests | 1 failed) 11158ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (13)
+     ✓ seed 1: N gates, each on the level set where its route first leaves the stage, none shared 732ms
+     ✓ seed 1: on T's own set, not rounded, a gate is the midpoint of its route's first edge out of {T ≤ t₁} 525ms
+     ✓ seed 1: roads leaving the walled stage = N — each route leaves the selection once and never re-enters 1ms
+     ✓ seed 7: N gates, each on the level set where its route first leaves the stage, none shared 539ms
+     ✓ seed 7: on T's own set, not rounded, a gate is the midpoint of its route's first edge out of {T ≤ t₁} 376ms
+     ✓ seed 7: roads leaving the walled stage = N — each route leaves the selection once and never re-enters 0ms
+     ✓ seed 20251005: N gates, each on the level set where its route first leaves the stage, none shared 609ms
+     ✓ seed 20251005: on T's own set, not rounded, a gate is the midpoint of its route's first edge out of {T ≤ t₁} 345ms
+     ✓ seed 20251005: roads leaving the walled stage = N — each route leaves the selection once and never re-enters 1ms
+     ✓ takes the first exit when a route leaves, re-enters and leaves again 1ms
+     ✓ a requested bearing routes the pick to the frame at that bearing (§4.2 S3 (4), (5)) 86ms
+     ✓ a requested bearing is measured from the pick: the route ends at the frame on the pick's ray, not the centre's 118ms
+     ✓ gatesOnBoundary refuses a level set at another t, and gives null for a route that never leaves 1ms
+   ❯ gate routes (§4.2 S3 (5)) (10)
+     ✓ seed 1: each route starts at a plaza attach point (a plaza vertex) and its attach node 0ms
+     ✓ seed 1: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps 2337ms
+     ✓ seed 7: each route starts at a plaza attach point (a plaza vertex) and its attach node 0ms
+     ✓ seed 7: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps 1619ms
+     ✓ seed 20251005: each route starts at a plaza attach point (a plaza vertex) and its attach node 0ms
+     ✓ seed 20251005: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps 1636ms
+     ✓ a spur at the pick (C-0249) (2)
+       ✓ a pick whose least-cost way to its rim node doubles back is routed through the pick as a simple path 403ms
+       ✓ a pick whose only way out is back along its tree path takes the unserved rung (detect and refuse) 38ms
+     ✓ charges route.nodes: the tree's settled nodes plus each A*'s labelled nodes, under the law's limit 467ms
+     × F-WORK (C-0085): a route whose search reaches route.nodes' limit takes F-ROUTE's unserved rung, reported work_cut with the count 594ms
+   ✓ destinations and gate sites (§4.2 S3 (13), C-0032) (2)
+     ✓ types the plaza attach points and each gate with its bearing 1ms
+     ✓ is deterministic: the same seed gives the same slice, byte for byte 717ms
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 30154ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 1134ms
+   ✓ the lattice's edges by rows equal the reading of every side: hand-laid shores (7)
+     ✓ a reservation inside the frame beside water, its attach nodes with it 1007ms
+     ✓ rings drawn through nodes, edge midpoints and free points, crossing themselves or not 440ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: under a tenth of the vertex reads that every side takes 27275ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 4901ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ takes the lattice table's spacing (25 m) and jitter (5 m), and its draws from the route stream 345ms
+     ✓ covers the frame: every node inside it, about one per s² · √3 ÷ 2 of its area; the rim on its edge 306ms
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 1889ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 1080ms
+   ✓ the segment distance (geom.ts distToSegment, distToSegment2) (2)
+     ✓ equals √ of the squared form bit for bit on the folder's fixtures: every lattice point against the deck and the plaza's sides 785ms
+ ❯ |layout| test/siting/land.test.ts (12 tests | 1 failed) 24189ms
+   ✓ the land's factor (C-0604) (3)
+     ✓ every edge of the lattice costs `edgeCost` times it, and so does every long step, by a second reading of the rule 865ms
+     ✓ an edge along its furlong's direction costs its length times the ground, one across it twice that, one at 45 degrees half as much again 14ms
+     ✓ T, the pick contour and the threshold read the same weights as the routes 1020ms
+   ❯ what the draw hangs on (C-0604) (5)
+     ✓ one stream, 'site.land', opened once: three uniforms a furlong, then one a corner of each noise, by the frame alone 998ms
+     ✓ one more town stage, one more pick or another walled area leaves the land as it is 448ms
+     ✓ the draw is the frame's: the same seed on a frame twice as wide is another land 7ms
+     ✓ one strength at 0 leaves the other's numbers as they are 3ms
+     × both strengths 0: no stream is opened, every edge costs `edgeCost` alone, and the slice is that of the sources without the land 259ms
+   ✓ the grain is no stronger than 1 (C-0604) (1)
+     ✓ on ground of one furlong direction a course straight across the grain stays straight, within 1 m over 1 km; at 1.5 it is a zigzag 105ms
+   ✓ what the land does to a town (C-0604) (3)
+     ✓ flat CITY 1 to 30, the rings drawn: at most 6 of the 170 outer roads end more than 20 degrees off their gate, no side of a first wall stands bare 19266ms
+     ✓ flat CITY 1 to 20: the median length over width of the edge of all the walled land is at least 1.2 966ms
+     ✓ the picks keep their own stream: their draws are those of a town without the land 231ms
+ ✓ |layout| test/siting/geom.test.ts (4 tests) 280ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/gates.test.ts > gate routes (§4.2 S3 (5)) > F-WORK (C-0085): a route whose search reaches route.nodes' limit takes F-ROUTE's unserved rung, reported work_cut with the count
+AssertionError: expected [ { ordinal: 3, …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "code": "work_cut",
++     "count": 22567,
++     "limit": 22567,
++     "ordinal": 3,
++   },
++ ]
+
+ ❯ test/siting/gates.test.ts:348:73
+    346|       }),
+    347|     );
+    348|     expect(gateRoutes(tree, s.picks, { nodeLimit: most + 1 }).unserved…
+       |                                                                         ^
+    349|     expect(gateRoutes(tree, s.picks, { nodeLimit: most }).unserved.len…
+    350|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/land.test.ts > what the draw hangs on (C-0604) > both strengths 0: no stream is opened, every edge costs `edgeCost` alone, and the slice is that of the sources without the land
+AssertionError: expected '8bb502c8035f66f6' to be '9e8233640c542191' // Object.is equality
+
+Expected: "9e8233640c542191"
+Received: "8bb502c8035f66f6"
+
+ ❯ test/siting/land.test.ts:191:25
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 84 passed (86)
+   Start at  23:30:57
+   Duration  111.89s (tests 92%, import 4%, transform 4%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s14/near10/chunk-019.json

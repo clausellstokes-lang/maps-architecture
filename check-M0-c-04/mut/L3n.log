@@ -1,0 +1,84 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/m1/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 308699863 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=308699863 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-bank.test.ts (23 tests | 1 failed) 96350ms
+   ❯ the quay is no land of the last stage (LINE 3) (6)
+     × the made town: no node of the stage between the wall and the river, town at the far end of the bridge, the land exact, what the wall holds still land 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > the quay is no land of the last stage (LINE 3) > the made town: no node of the stage between the wall and the river, town at the far end of the bridge, the land exact, what the wall holds still land
+AssertionError: expected [ 5590, 5711, 5830, 5831, 5950, …(43) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   5590,
++   5711,
++   5830,
++   5831,
++   5950,
++   6069,
++   6190,
++   6309,
++   6430,
++   6549,
++   6670,
++   6789,
++   6909,
++   7029,
++   7030,
++   7150,
++   7269,
++   7389,
++   7509,
++   7629,
++   7749,
++   7870,
++   7989,
++   8109,
++   8228,
++   8349,
++   8468,
++   8588,
++   8708,
++   8829,
++   8948,
++   9068,
++   9188,
++   9308,
++   9428,
++   9548,
++   9668,
++   9788,
++   9908,
++   9909,
++   10029,
++   10149,
++   10269,
++   10389,
++   10510,
++   10629,
++   10750,
++   10869,
++ ]
+
+ ❯ test/growth/s5ab/later-bank.test.ts:258:62
+    256|     const quay = strip(g);
+    257|     expect(quay.size).toBeGreaterThan(40);
+    258|     expect([...quay].filter((i) => b.set.selected[i] === 1)).toEqual([…
+       |                                                              ^
+    259|     expect(haOf(g, b.set.selected, (i) => bankOfTown(g).own[i] === 0))…
+    260|     exactLand(g, b);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (23)
+   Start at  02:08:36
+   Duration  99.77s (tests 97%, transform 3%)
+

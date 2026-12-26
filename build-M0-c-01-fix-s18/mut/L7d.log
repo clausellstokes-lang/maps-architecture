@@ -1,0 +1,171 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s18/plat
+
+ ❯ |layout| test/siting/wide.test.ts (12 tests | 1 failed | 10 skipped) 478ms
+   ❯ the lattice the roads lie on (C-0604) (6)
+     × a middle node stays where an open edge would then meet water off a deck, or a reservation (Q349); a closed one does not hold it, nor a deck's own 460ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > the lattice the roads lie on (C-0604) > a middle node stays where an open edge would then meet water off a deck, or a reservation (Q349); a closed one does not hold it, nor a deck's own
+AssertionError: expected { Object (spacingCm, jitterCm, ...) } to be { Object (spacingCm, jitterCm, ...) } // Object.is equality
+
+- Expected
++ Received
+
+@@ -36494,12 +36494,12 @@
+        0,
+        -2500,
+        0,
+        0,
+        0,
+-       2500,
+-       0,
++       1875,
++       1083,
+        5000,
+        0,
+        7500,
+        0,
+        10000,
+@@ -45379,18 +45379,18 @@
+      2499.9449993949866,
+      2500,
+      2499.9449993949866,
+      2499.9449993949866,
+      2500,
+-     2499.9449993949866,
++     3307.5865823890385,
+      2499.9449993949866,
+      2500,
+      2499.9449993949866,
+      2499.9449993949866,
+      2500,
+      2499.9449993949866,
+-     2499.9449993949866,
++     3750.3505169517157,
+      2500,
+      2499.9449993949866,
+      2499.9449993949866,
+      2500,
+      2499.9449993949866,
+@@ -45490,24 +45490,18 @@
+      2499.9449993949866,
+      2500,
+      2499.9449993949866,
+      2499.9449993949866,
+      2500,
+-     2499.9449993949866,
+      2499.9449993949866,
+      2499.9449993949866,
+-     2500,
+      2499.9449993949866,
+      2500,
+-     2499.9449993949866,
+-     2499.9449993949866,
+      2499.9449993949866,
+-     2499.9449993949866,
+      2500,
+      2499.9449993949866,
+      2499.9449993949866,
+-     2500,
+      2499.9449993949866,
+      2499.9449993949866,
+      2500,
+      2499.9449993949866,
+      2499.9449993949866,
+@@ -45614,20 +45608,26 @@
+      2499.9449993949866,
+      2499.9449993949866,
+      2500,
+      2499.9449993949866,
+      2499.9449993949866,
+-     2500,
++     2165.297670067559,
+      2499.9449993949866,
+      2499.9449993949866,
+      2500,
+      2499.9449993949866,
+      2499.9449993949866,
++     3307.342437668044,
++     2164.7976810778414,
++     1249.5395151814928,
++     2165.297670067559,
++     3307.5865823890385,
++     3750.3505169517157,
+      2500,
+      2499.9449993949866,
+      2499.9449993949866,
+-     2500,
++     3307.342437668044,
+      2499.9449993949866,
+      2499.9449993949866,
+      2500,
+      2499.9449993949866,
+      2499.9449993949866,
+@@ -45849,16 +45849,16 @@
+      2500,
+      2499.9449993949866,
+      2499.9449993949866,
+      2500,
+      2499.9449993949866,
+-     2499.9449993949866,
++     1249.5395151814928,
+      2500,
+      2499.9449993949866,
+      2499.9449993949866,
+      2500,
+-     2499.9449993949866,
++     2164.7976810778414,
+      2499.9449993949866,
+      2500,
+      2499.9449993949866,
+      2499.9449993949866,
+      2500,
+@@ -62155,11 +62155,11 @@
+        -1,
+        1816,
+        -1,
+        -1,
+      ],
+-     "minCostPerCm": 1,
++     "minCostPerCm": 0.794646664932298,
+      "to": Int32Array [
+        41,
+        -1,
+        -1,
+        -1,
+@@ -84445,11 +84445,11 @@
+        4330.095264540954,
+        Infinity,
+        Infinity,
+      ],
+    },
+-   "minCostPerCm": 1,
++   "minCostPerCm": 0.6665896929087421,
+    "points": [Array],
+    "reservedNodes": [Array],
+    "rim": [Uint8Array],
+    "rimInsetCm": 2500,
+    "slope": [Float64Array],
+
+ ❯ test/siting/wide.test.ts:325:44
+    323|     for (const l of [wet, kept]) {
+    324|       expect([open(l, (i) => L0.points[i]), open(l, (i) => (i === v ? …
+    325|       expect(straighten(l, [route], none)).toBe(l);
+       |                                            ^
+    326|     }
+    327|     // The edge closed by its weight, both ways: it may lie where it w…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 skipped (12)
+   Start at  21:52:18
+   Duration  7.60s (transform 83%, import 10%, tests 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 6.02s · 83% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

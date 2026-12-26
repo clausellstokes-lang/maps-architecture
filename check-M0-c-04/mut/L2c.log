@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/m3/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 470401710 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=470401710 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-bank.test.ts (23 tests | 1 failed) 78058ms
+   ❯ a later walled stage's gates by the river (LINE 2) (3)
+     × the made town: seven gates for eight, one on the river's side and that one the bridge's; every road laid there ends on its own bank's frame 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-bank.test.ts > a later walled stage's gates by the river (LINE 2) > the made town: seven gates for eight, one on the river's side and that one the bridge's; every road laid there ends on its own bank's frame
+AssertionError: expected { n: 8, …(3) } to match object { n: 7, rule: 'gateLaw' }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "n": 7,
++   "n": 8,
+    "rule": "gateLaw",
+  }
+
+ ❯ test/growth/s5ab/later-bank.test.ts:201:22
+    199|     const { points } = g.slice.lattice;
+    200|     expect(gateCount((s2.boundary as StageBoundary).landCm2 / HA_CM2, …
+    201|     expect(s2.count).toMatchObject({ n: 7, rule: 'gateLaw' });
+       |                      ^
+    202|     const mains = s2.gates.filter((q) => q.kind === 'main');
+    203|     expect(mains).toHaveLength(7);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (23)
+   Start at  01:45:46
+   Duration  82.96s (tests 94%, transform 5%, import 1%)
+
