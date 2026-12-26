@@ -5,4 +5,6 @@
 - Since then: a new stretch keeps off the other roads and joins them at 30 degrees or more; a road goes straight from a gate on a quay to the deck; a last resort where the kernel refuses the batch. Without the first, relief-3000 7 had no map in one intermediate form.
 - Second count, 300 towns (`compare-second-count.md`): gates 1 525 -> 82, hooks 355 -> 29, bridges 45 -> 6 of 67 towns, road on the wall 89 -> 22, narrow forks 20 -> 19 towns, no town lost. S5 on 24 towns, best of two each by turns: -0.4 %, S3 +6.4 % (cured since, not timed again).
 - Then the turn into a deck was counted when a passage picks its direction: river 62 and relief-60 15 are straight.
-- Running: a third count on the 300 with the patch as it stands; M0-c-04 S17 with M0-c-03 S12's prototype alone and with mine (`s17-s12-alone.patch`, `joined-with-s17-s12.patch`, 102 towns); the near tests.
+- Third count, 300 towns (`compare-third-count.md`): gates 82, hooks 30 of 1 104 ends, bridges 4 of 67 towns, road on the wall 22; with S17 and S12 laid, 102 towns (`compare-with-s17-s12.md`): 510 -> 33, 133 -> 14, 10 -> 1.
+- Found by looking: a main road inside a wall's strips (`strips.py`), which no row of the sheet counts. Base 36 towns, third form 43. Cause of the new ones: S4 solved a course again and dropped the whole passage. Cured in the fourth form: the straight piece always stands, the bend alone is found anew.
+- Running: the fourth count on the 300 (`prototype.patch` as it stands), then the near tests on trial and base.

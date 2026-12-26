@@ -98,14 +98,14 @@ index c1f05d00..d81a79c1 100644
    return { points: out, anchor: out.map((p) => heldAt.has(`${String(p.x)},${String(p.y)}`)) };
  }
 diff --git a/plat/packages/layout/src/backbone/stage.ts b/plat/packages/layout/src/backbone/stage.ts
-index d520140a..4f22d7f5 100644
+index d520140a..f71e76b9 100644
 --- a/plat/packages/layout/src/backbone/stage.ts
 +++ b/plat/packages/layout/src/backbone/stage.ts
 @@ -48,11 +48,13 @@ import type { S3Commit } from '../enceinte/commit.js';
  import { WAY_SPAN_NODES } from '../enceinte/commit.js';
  import { d2, TOUCH_CM, unitOf } from '../enceinte/plane.js';
  import { toFrame } from '../enceinte/strips.js';
-+import { dropAtSquare, joinRule, LEAD_NODES, type Lead } from '../enceinte/passage.js';
++import { dropAtSquare, joinRule, LEAD_NODES, leadFrom, type Lead } from '../enceinte/passage.js';
  import type { EnceinteEnv } from '../enceinte/types.js';
  import { bearingCdeg, distToSegment2, insideRing, segmentMeetsRing, segmentsMeet } from '../siting/geom.js';
  import type { Gate as SliceGate, GateRoute, Lattice, S3Slice, Site } from '../siting/types.js';
@@ -124,40 +124,60 @@ index d520140a..4f22d7f5 100644
  }
  
  /** The outward course S4 committed for a gate, on S3's lattice (c-03 S7). */
-@@ -407,10 +411,17 @@ export function routesFromSlice(
+@@ -407,10 +411,32 @@ export function routesFromSlice(
      const inNodes = inward === null ? null : simple([...inward.nodes, ...r.nodes.slice(keepIn + 1, gi + 1)], inward.class, `${gate.id}/in`);
      const outer = outward === null ? null : simple([...r.nodes.slice(gi + 1, outFrom), ...outward.nodes], outward.class, `${gate.id}/out`, r.nodes.slice(0, gi + 1));
      const outNodes = outer === null ? null : cutAtEdge(outer);
 +    // The road through the wall is the passage the strips stop at (c-03 S13): straight, and beyond it a bend.
-+    const passage = atGate === undefined && opts.plain !== 2 ? (commit.passages[i] ?? null) : null;
++    // The strips stop at that piece whatever S4 makes of the course beyond it, so it stands always; where the course was solved again, only
++    // the bend that follows is found anew on the course as it is.
++    const door = opts.plain === 2 ? null : (commit.passages[i] ?? null);
++    const follows = (e: LatticePoint, l: Lead, same: boolean, ahead: readonly RoutePoint[]): Lead => {
++      if (same) return l;
++      const d = unitOf({ x: e.x - g.at.x, y: e.y - g.at.y });
++      const pin = ahead.findIndex((p) => p.pin !== undefined);
++      const reads = ahead.slice(0, pin === -1 ? LEAD_NODES + 4 : pin + (ahead[pin].pin === 'deck_end' ? 2 : 1)).map((p) => p.at);
++      const shut = [...faces, slice.plaza.ring, wall].flatMap((ring) => ring.map((p, j) => [p, ring[(j + 1) % ring.length]] as const));
++      const free = (p: { x: number; y: number }, q: { x: number; y: number }): boolean => {
++        const [u, v] = [0.03, 0.97].map((t) => ({ x: Math.round(p.x + (q.x - p.x) * t), y: Math.round(p.y + (q.y - p.y) * t) }));
++        return !shut.some(([x, y]) => segmentsMeet(u, v, x, y));
++      };
++      return (d === null ? null : leadFrom(e, d, reads, radius('primary'), Math.min(LEAD_NODES, pin === -1 ? reads.length - 1 : pin), free)) ?? { bend: null, drop: 0, miss: 0 };
++    };
 +    const lead = (l: Lead): RoutePoint[] => (l.bend === null ? [] : [{ at: l.bend, held: true, bend: true }]);
-+    const passable = passage !== null && inNodes !== null && outNodes !== null && inNodes.length > passage.before.drop && outNodes.length > passage.after.drop
-+      && inNodes.slice(-1 - passage.before.drop).every((n, j) => n === r.nodes[gi - passage.before.drop + j]) && outNodes.slice(0, passage.after.drop + 1).every((n, j) => n === r.nodes[gi + 1 + j]);
-+    const door = passable ? passage : null;
      if (inward !== null && inNodes !== null) {
        const nodes = inNodes;
 -      const made = pointsOf(rg, nodes, crossingsOf(rg, nodes), heldNode);
 -      const held = onGateSide([{ at: r.attach, pin: 'attach', pinId: commit.plaza.id, pinOrdinal: r.attachIndex }, ...made.points, { at: g.at, pin: 'gate', pinId: gate.id }], made.spans.map((s) => ({ at: s.at + 1, bridge: s.bridge })), wall, true);
 +      const made = pointsOf(rg, nodes, crossingsOf(rg, nodes), door === null ? heldNode : () => false);
-+      const way = door === null ? made.points : [...made.points.slice(0, made.points.length - door.before.drop), ...lead(door.before), { at: door.inner, held: true }];
-+      const held = onGateSide([{ at: r.attach, pin: 'attach', pinId: commit.plaza.id, pinOrdinal: r.attachIndex }, ...way, { at: g.at, pin: 'gate', pinId: gate.id }], made.spans.map((s) => ({ at: s.at + 1, bridge: s.bridge })), wall, true);
++      const corner: RoutePoint = { at: r.attach, pin: 'attach', pinId: commit.plaza.id, pinOrdinal: r.attachIndex };
++      const n0 = door?.before.drop ?? 0;
++      const kept = nodes.length >= n0 && nodes.slice(Math.max(0, nodes.length - 1 - n0)).every((n, j, x) => n === r.nodes[gi + 1 - x.length + j]);
++      const before = door === null ? null : follows(door.inner, door.before, kept, [...made.points.slice().reverse(), corner]);
++      const way = door === null || before === null ? made.points : [...made.points.slice(0, made.points.length - before.drop), ...lead(before), { at: door.inner, held: true }];
++      const held = onGateSide([corner, ...way, { at: g.at, pin: 'gate', pinId: gate.id }], made.spans.map((s) => ({ at: s.at + 1, bridge: s.bridge })), wall, true);
        const points = held.points;
        const part: S4Route = {
          id: `${gate.id}/in`,
-@@ -432,8 +443,10 @@ export function routesFromSlice(
+@@ -432,8 +458,15 @@ export function routesFromSlice(
        // Over a deck that begins on the gate's own edge the gate stands for the dry node inside it.
        const from = atGate === undefined ? [] : [r.nodes[gi]];
        const course = [...from, ...nodes];
 -      const made = pointsOf(rg, course, crossingsOf(rg, course), heldNode);
 -      const raw: RoutePoint[] = [{ at: g.at, pin: 'gate', pinId: gate.id }, ...made.points.slice(from.length)];
 +      const made = pointsOf(rg, course, crossingsOf(rg, course), door === null ? heldNode : () => false);
-+      const door1: RoutePoint[] = door === null || slice.lattice.costs.water.decks.some((x) => [x.a, x.b].some((e) => e.x === door.outer.x && e.y === door.outer.y)) ? [] : [{ at: door.outer, held: true }, ...lead(door.after)];
-+      const gone = door === null ? 0 : door.after.drop;
++      const beyond = made.points.slice(from.length);
++      const onDeck = (p: LatticePoint): boolean => beyond.some((x) => x.pin === 'deck_end' && x.at.x === p.x && x.at.y === p.y);
++      const n1 = door?.after.drop ?? 0;
++      const quay = door !== null && onDeck(door.outer);
++      const after = door === null || atGate !== undefined ? null : quay ? door.after : follows(door.outer, door.after, !slice.lattice.costs.water.decks.some((x) => [x.a, x.b].some((e) => e.x === door.outer.x && e.y === door.outer.y)) && nodes.length > n1 && nodes.slice(0, n1 + 1).every((n, j) => n === r.nodes[gi + 1 + j]), beyond);
++      const door1: RoutePoint[] = door === null || after === null || quay ? [] : [{ at: door.outer, held: true }, ...lead(after)];
++      const gone = after === null ? 0 : after.drop;
 +      const raw: RoutePoint[] = [{ at: g.at, pin: 'gate', pinId: gate.id }, ...door1, ...made.points.slice(from.length + gone)];
        const last = raw[raw.length - 1];
        const prev = raw[raw.length - 2];
        raw[raw.length - 1] = { ...last, pin: 'frame' };
-@@ -443,7 +456,7 @@ export function routesFromSlice(
+@@ -443,7 +476,7 @@ export function routesFromSlice(
          if (end.beyond) raw.splice(raw.length - 1, 1, last, { at: end.at, pin: 'frame' });
          else if (!meetsWaterOff(prev.at, end.at, sides, prev.pin === 'deck_end' ? [prev.at] : [])) raw[raw.length - 1] = { ...last, at: end.at, pin: 'frame' };
        }
@@ -166,7 +186,7 @@ index d520140a..4f22d7f5 100644
        const points = held.points;
        const endAt = points[points.length - 1].at;
        const part: S4Route = {
-@@ -463,8 +476,63 @@ export function routesFromSlice(
+@@ -463,8 +496,63 @@ export function routesFromSlice(
        }
      } else unserved.push(`${gate.id}/out`);
    });
@@ -230,7 +250,7 @@ index d520140a..4f22d7f5 100644
    function laddered(given: number[], sources: number[], targets: number[], mask: Uint8Array, cls: RouteClass, name: string, taken: RouteRung[], excludedDecks?: ReadonlySet<string>, lead: readonly number[] = []): Laddered | null {
      const out = routeLadder(rg, sources, targets, { class: cls, lead, radiusCm: radius, searchBandCm: band, route: name, mask, nodeLimit: limit, ...(excludedDecks === undefined ? {} : { excludedDecks }), ...(opts.gradeLimits === undefined ? {} : { gradeLimits: opts.gradeLimits }) }, taken, work, given);
      if (!out.ok || out.value === null) return null;
-@@ -559,7 +627,7 @@ export function runS4(input: S4Input, opts: S4Options = {}): KernelResult<S4Outp
+@@ -559,7 +647,7 @@ export function runS4(input: S4Input, opts: S4Options = {}): KernelResult<S4Outp
      offGate: built.wallCrossings.length,
      ...(opts.workLimit === undefined ? {} : { workLimit: opts.workLimit }),
    });
@@ -253,7 +273,7 @@ index c7e46c12..3e5a9c4a 100644
  
  /**
 diff --git a/plat/packages/layout/src/enceinte/commit.ts b/plat/packages/layout/src/enceinte/commit.ts
-index 5a6ff6c7..8fba4010 100644
+index 5a6ff6c7..bb1c2246 100644
 --- a/plat/packages/layout/src/enceinte/commit.ts
 +++ b/plat/packages/layout/src/enceinte/commit.ts
 @@ -20,6 +20,8 @@ import { withGatesAt } from '../siting/slice.js';
@@ -283,7 +303,7 @@ index 5a6ff6c7..8fba4010 100644
  
  /**
   * S5a's trace for the slice and its strips (§4.4 S5a for k = 1; C-0033, C-0226 (2), (10), C-0650). The arena must already
-@@ -318,6 +322,52 @@ export function traceWithStrips(slice: S3Slice, k: Kernel, arena: PlatKey, water
+@@ -318,6 +322,55 @@ export function traceWithStrips(slice: S3Slice, k: Kernel, arena: PlatKey, water
    return told(second.ok ? second : first, course);
  }
  
@@ -317,7 +337,10 @@ index 5a6ff6c7..8fba4010 100644
 +    const [end, far] = deck ?? [null, null];
 +    return { ...(end === null || far === null ? {} : { quay: { end, far, drop: land.length } }), at: deck === null ? land : [...land, ...deck], most: Math.min(LEAD_NODES, deck === null ? land.length - 1 : land.length) };
 +  };
-+  const inside = dry(route.nodes.slice(Math.max(0, g.routeIndex + 1 - reads), g.routeIndex + 1).reverse());
++  const within = dry(route.nodes.slice(Math.max(0, g.routeIndex + 1 - reads), g.routeIndex + 1).reverse());
++  // A gate near the square: the course ends in the square's corner, and every point before that may go.
++  const all = g.routeIndex + 1 <= reads && within.at.length === g.routeIndex + 1;
++  const inside = all ? { at: [...within.at, route.attach], most: Math.min(LEAD_NODES, within.at.length) } : within;
 +  const outside = dry(route.nodes.slice(g.routeIndex + 1, g.routeIndex + 1 + reads));
 +  const at = (nodes: readonly number[]): LatticePoint[] => nodes.map((n) => pts[n]);
 +  const gi = g.routeIndex;
@@ -329,14 +352,14 @@ index 5a6ff6c7..8fba4010 100644
 +    return first === -1 ? x.most : Math.min(x.most, first);
 +  };
 +  // A deck's end stands on the shore: a way to it is read up to a step before it.
-+  const ends = slice.lattice.costs.water.decks.flatMap((x) => [x.a, x.b]);
++  const ends = [...slice.lattice.costs.water.decks.flatMap((x) => [x.a, x.b]), route.attach];
 +  return passageOf({ at: g.at, line, inside: inside.at, outside: outside.at, widths, half, radius: radius('primary'), mostIn: most(inside), mostOut: most(outside), join: rule.join, ...(outside.quay === undefined || most(outside) < outside.quay.drop ? {} : { quay: outside.quay }), clear: (a, b) => { if (!others.free(a, b)) return false; const e = ends.find((q) => q.x === b.x && q.y === b.y); return clear(a, e === undefined ? b : { x: Math.round(b.x + (a.x - b.x) * 0.05), y: Math.round(b.y + (a.y - b.y) * 0.05) }); } });
 +}
 +
  /**
   * One form of the wall, written through `k`: the registered strategy `base` on S3's outline and gate sites around the
   * plaza, then the strip stand-in — the strips stopping at each main gate's way, taken along the gate route's own lattice
-@@ -343,18 +393,27 @@ function wallOf(slice: S3Slice, k: Kernel, arena: PlatKey, water: WaterSet, plaz
+@@ -343,18 +396,27 @@ function wallOf(slice: S3Slice, k: Kernel, arena: PlatKey, water: WaterSet, plaz
    const half = Math.round(site.tables.table('ways').pair('through', `widthM.${site.rung}`)[1] * 50);
    const stops: StripStop[] = [];
    const corridors: Extract<StripStop, { kind: 'way' }>[] = [];
@@ -367,7 +390,7 @@ index 5a6ff6c7..8fba4010 100644
        toRim(whole);
        corridors.push({ kind: 'way', gate: t.gates[i].id, at: g.at, path: whole, halfWidthCm: half });
      }
-@@ -367,7 +426,7 @@ function wallOf(slice: S3Slice, k: Kernel, arena: PlatKey, water: WaterSet, plaz
+@@ -367,7 +429,7 @@ function wallOf(slice: S3Slice, k: Kernel, arena: PlatKey, water: WaterSet, plaz
    if (!strips.ok) return err(strips.code, strips.detail);
    return {
      ok: true,
