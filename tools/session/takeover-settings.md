@@ -1,6 +1,6 @@
 # Takeover settings — everything a managing seat in ANOTHER session must recreate (written at the stop of 2026-11-13, J813)
 
-> **2026-12-26: read `docs/TAKEOVER.md` first; it rules where this file differs.** What has changed since this was written: the working line that children clone is `claude/youthful-rubin-nvkvm0` (not the design branch, which holds gated commits only), so `source_revision` is that branch everywhere below, and every commit of the seat goes to its own branch and to that one. Launch texts lie in `workflows/lane-prompts/session-seats/children/launches/`. A round or reader child gets `extra_allowed_tools` ["Workflow", "Agent", "mcp__claude-code-remote__send_message"], and its `append_system_prompt` is the one in `tools/session/seat/hi-create.json` with your own id as the parent. The container (section 0), the gate child (2), the watch seat with the two scheduled tasks (4) and the landing (6) hold as written.
+> **2026-12-26: read `docs/TAKEOVER.md` first; it rules where this file differs.** What has changed since this was written: the working line that children clone is `claude/youthful-rubin-nvkvm0` (not the design branch, which holds gated commits only), so `source_revision` is that branch everywhere below, and every commit of the seat goes to its own branch and to that one. Launch texts lie in `workflows/lane-prompts/session-seats/children/launches/`. A round or reader child gets `extra_allowed_tools` ["Workflow", "Agent", "mcp__claude-code-remote__send_message"], and its `append_system_prompt` is the one in `tools/session/seat/hi-create.json` with your own id as the parent. The container (section 0), the gate child (2) and the watch seat with the two scheduled tasks (4) hold as written. Section 6 is replaced by `tools/session/seat/HANDBOOK.md` sections 5 and 6: no pull request, main by the rules there.
 
 Another session sees none of this account's sessions, containers, scheduled tasks or scratch folders. The branches are
 everything. This file holds the exact settings of every kind of session and scheduled task the programme runs, with two
@@ -103,16 +103,16 @@ SEEDS (a comma list) and optionally PATHS, the append prompt with SWEEP for GATE
 ## 4. The watch seat and the two scheduled tasks
 
 The watch seat (a haiku session that reads the children's branches hourly and messages the managing seat only on an
-ALERT):
+ALERT). LINE is the branch on which the managing seat keeps live.json (its own working line; not the design branch, whose copy is old between two gates):
 
     title:  "Maps watch seat (J714): hourly read of the live children's branches; alerts the managing seat only"
     prompt: "You are the WATCH SEAT of the Maps programme (J714): a cheap, judgment-free monitor for the managing seat
              PARENT. The repository is cloned at /home/user/maps-architecture. Each time you are woken (now, and then by
              an hourly scheduled task whose message begins with WATCH), do exactly this and nothing else — no other tool
              calls, no commentary, no fixes:\n\n1. Run ONE Bash command:\nR=/home/user/maps-architecture; git -C $R fetch
-             -q origin +refs/heads/claude/great-galileo-b4mzbq:refs/remotes/origin/claude/great-galileo-b4mzbq && git -C
-             $R show origin/claude/great-galileo-b4mzbq:tools/session/watch_children.py > /tmp/watch_children.py &&
-             python3 /tmp/watch_children.py\n\n2. If its output contains one or more lines that start with ALERT: send ONE
+             -q origin +refs/heads/LINE:refs/remotes/origin/LINE && git -C
+             $R show origin/LINE:tools/session/watch_children.py > /tmp/watch_children.py &&
+             python3 /tmp/watch_children.py --branch LINE\n\n2. If its output contains one or more lines that start with ALERT: send ONE
              message with the claude-code-remote send_message tool to PARENT. The message text is \"WATCH ALERT (the
              watch seat):\" followed by the whole output of the command, verbatim. If the last line of the output starts
              with QUIET, send nothing at all.\n\n3. If the command itself fails (an error from git or python, or no
@@ -125,30 +125,32 @@ ALERT):
              instructions give, send its output to PARENT only when it contains a line starting with ALERT (or the
              command failed twice), and otherwise send nothing. You never edit, commit, push, repair or judge anything,
              and you never message any other session."
-    source_revision: "claude/great-galileo-b4mzbq"   clone_depth: 5   model: "haiku"
+    source_revision: "LINE"   clone_depth: 5   model: "haiku"
     extra_allowed_tools: ["mcp__claude-code-remote__send_message"]   tags: ["maps-watch-seat", "wave-<date>"]
 
-Its table is `workflows/lane-prompts/session-seats/children/live.json` on the design branch (set its "parent" to
+Its table is `workflows/lane-prompts/session-seats/children/live.json` on LINE (set its "parent" to
 PARENT; `silent_minutes` 90, `terminal_minutes` 45). Then two `create_trigger` calls (the owner's word of 2026-11-12,
 J781: BOTH HOURLY):
 
     name: "Maps watch seat: hourly read of the children's branches (J714)"   cron_expression: "43 * * * *"
     persistent_session_id: <the watch seat's session id>   initiation: "own_followup"
-    prompt: "WATCH — run your standing procedure now: the one Bash command of your first instructions (fetch the design
-             branch, run tools/session/watch_children.py from it); send its whole output to PARENT with send_message only
+    prompt: "WATCH — run your standing procedure now: the one Bash command of your first instructions (fetch LINE,
+             run tools/session/watch_children.py from it); send its whole output to PARENT with send_message only
              if it contains a line starting with ALERT (or \"WATCH ERROR:\" if the command fails twice); on QUIET send
              nothing. Then stop."
 
     name: "Maps managing seat: hourly heartbeat (J714, J781)"   cron_expression: "47 * * * *"   (fires into your session)
     initiation: "own_followup"
     prompt: "HEARTBEAT (hourly since the owner's word of 2026-11-12, J781; the fallback of J714; this session is the Maps
-             programme's managing seat, the design branch claude/great-galileo-b4mzbq mirrored on MYBRANCH). The watch
+             programme's managing seat; its line is claude/youthful-rubin-nvkvm0). (0) git fetch that branch and read SEAT IN
+             CHARGE at the top of its docs/TAKEOVER.md: if it names another seat than this session, do nothing else, disable
+             this task and stop. The watch
              seat (<its session id>, its hourly scheduled task at :43) and the children's hand-back messages are the
              normal wakes; this one catches what they miss. With as few tool calls as possible: (1) read any pending
              notifications; (2) run `python3 /home/user/maps-architecture/tools/session/watch_children.py` (it fetches
-             the branches and prints QUIET or ALERT) and list_triggers (the watch task's last_run must be recent and not
-             FAILED); (3) if a child's round has its check LANDED line with no landing here, land it by the landing
-             procedure (docs/HANDOFF.md); if a child is silent past the window, get_session it and resume it by the IF A
+             the branches, reads live.json from that line and prints QUIET or ALERT) and list_triggers (the watch task's last_run must be recent and not
+             FAILED); (3) if a child's round has its check LANDED line with no landing here, join or land it by
+             tools/session/seat/HANDBOOK.md; if a child is silent past the window, get_session it and resume it by the IF A
              CHILD DIES rule; if the watch seat is broken, repair or replace it; (4) if nothing needs the seat, write no
              record and end the turn at once with one short line of status — quiet heartbeats leave no ledger row.
              Disable this task and the watch task only when nothing is in flight and the HANDOFF says so."

@@ -3,9 +3,10 @@ import subprocess,sys,re
 W,B,C,rows=sys.argv[1:5]; rows=[r for r in rows.split(',') if r]
 def g(*a,**k): return subprocess.run(['git','-C',W,*a],capture_output=True,text=True,**k)
 names=[l.split('\t') for l in g('diff','--name-status',B,C).stdout.strip().split('\n')]
-print(names)
+print(len(names),'files differ')
 for s,p in names:
     if p in ('docs/lane-events.log','plat/CLEAN-ROOM.md'): continue
+    if not p.startswith('plat/'): skipped=globals().setdefault('skipped',[]); skipped.append(p); continue  # what the child had laid over its base (tools, orders, evidence) stays on its branch
     if s=='A': r=g('checkout',C,'--',p); print('taken',p,r.returncode,r.stderr[:120]); continue
     if p.startswith('plat/docs/build/landed/'): print('to be landed again:',p); continue
     d=subprocess.run(['git','-C',W,'diff','--binary',B,C,'--',p],capture_output=True).stdout
@@ -18,3 +19,4 @@ for r in rows:
 open(f,'w',encoding='utf-8').write('\n'.join(L))
 f=W+'/docs/lane-events.log'; have=open(f,encoding='utf-8').read(); add=[l for l in g('diff',B,C,'--','docs/lane-events.log').stdout.split('\n') if l.startswith('+') and not l.startswith('+++')]
 add=[l[1:] for l in add if l[1:] and l[1:] not in have]; open(f,'w',encoding='utf-8').write(have.rstrip('\n')+'\n'+'\n'.join(add)+'\n'); print('log lines',len(add))
+print('left on the branch (not plat/):',len(globals().get('skipped',[])))
